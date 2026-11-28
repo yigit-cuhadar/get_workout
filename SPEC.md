@@ -16,7 +16,7 @@ Updated 2026-11-28. Keep this block and Open true with every change.
   1. The next animation batch (Feature notes › Exercise animations: Where it
      stands, then A batch, step by step).
   2. The App Review result, then what waits on it (Open › Waits outside).
-- **Waits on the owner**: each animation batch's approval; two playback
+- **Waits on the owner**: two playback
   details to draw and ask; checks on a real device (Open).
 - **Waits outside**: App Review of 1.0.0; the Google Play Console is not
   opened, which holds all Android work (Open).
@@ -137,9 +137,10 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   skeletal animation on the app's own body model, not as video; Claude
   writes them all. The rules live only in this SPEC (Feature notes ›
   Exercise animations). Each exercise is one recipe file,
-  `content/animations/<id>.json`, which also carries its status. The owner
-  approves batch by batch after watching the drafts in the released app;
-  drafts may be on `main`, and only approved recipes reach other users. The recipe (poses, timing, gear) is stored in
+  `content/animations/<id>.json`, which also carries its status. A batch
+  that passes the checks and the Reviewer is approved and released to
+  everyone without waiting for the owner, who reports any mistake later
+  (2026-11-28, the owner: waiting on PRs slowed the work). The recipe (poses, timing, gear) is stored in
   Firestore next to the catalogue and solved on the phone; body models and
   the solver ship in the app. Batches follow the equipment families. An
   exercise gets its correct form and, in the same batch, its mistakes.
@@ -175,7 +176,7 @@ animations, whose "Where it stands" entry is kept current)
 - [x] Solver on the phone — the pose solver and the gear builder in Dart, in a Forge package (`forge_motion`)
 - [x] Recipes in Firestore — the import writes approved recipes to `exercises/{id}/animation/main`, rules, the app reads and caches them
 - [x] Animations in the app — Exercise detail's first card with the movement and muscles tabs and the mistake chips, the workout's play button and its sheet, both body models — plays on the simulator
-- [ ] All exercises — batches by family, most popular first, each exercise with its correct form and its mistakes, each batch approved by the owner — every live exercise has an approved recipe (2026-11-27: 326 of 419 live exercises approved)
+- [ ] All exercises — batches by family, most popular first, each exercise with its correct form and its mistakes, each batch passing the checks and the Reviewer — every live exercise has an approved recipe (2026-11-27: 326 of 419 live exercises approved)
 
 After release (owner's list, 2026-11-19; not before the first release):
 - Health improvements.
@@ -198,8 +199,7 @@ behaviour and traps are under Feature notes.
 - **Next animation batch** (Features, Group 15): 93 live exercises have no
   recipe. Nearly every exercise left needs a kit not built yet (bands,
   machines, rings, suspension, rack, plates, sled). Read Feature notes ›
-  Exercise animations: Where it stands, then A batch, step by step (it starts with `python3 tool/animation/batch.py`); the
-  owner approves each batch. Sample every clip frame by frame for body
+  Exercise animations: Where it stands, then A batch, step by step (it starts with `python3 tool/animation/batch.py`). Sample every clip frame by frame for body
   parts inside gear: the owner caught feet passing through a box.
 - **Exercise page parts** (2026-11-26, 2026-11-27): studio component cards and Widgetbook
   use cases are owed for the stage (its Widgetbook use cases exist), the playing-mistake strip, the page's tab bar (Material's TabBar in Forge's theme, no Forge component yet), the
@@ -333,8 +333,7 @@ Paths are from the app root; `tools/` is the forge's, run from the forge root.
   content with `dart run tool/import_content.dart --project <id>`, which
   validates and writes only what changed. `firestore.rules`,
   `firestore.indexes.json` and `storage.rules` are wired in `firebase.json`.
-- **TestFlight**: bump the build number in `pubspec.yaml`, then from the forge
-  root `tools/ios_upload.sh <app dir> <prod GoogleService-Info.plist>
+- **TestFlight**: from the forge root, on `main`, `tools/ios_upload.sh <app dir> <prod GoogleService-Info.plist>
   --dart-define=REVENUECAT_IOS_KEY=...` (the plist is
   `ios/Firebase/prod/GoogleService-Info.plist`).
 - **Secrets**, by name. macOS Keychain through `tools/secret.sh`:
@@ -1543,12 +1542,11 @@ files, not here.
   tones (`gear`, `steel`, `pad`, `plate`). A recipe only names kits, says
   where each stands and sets the few values a kit offers (a plate's size);
   the validator refuses anything else. A new kit, or a change to one, is
-  shown to the owner on its own before any exercise that uses it goes to
-  review; a change to a kit changes every exercise using it, so those are
+  rendered on its own and checked before any exercise uses it; a change to a kit changes every exercise using it, so those are
   rendered again. Under every exercise lies a light floor disc with the
   body's soft shadow, in the preview and in the app.
 - **Status** (in the recipe file): `draft` (being written), `review`
-  (rendered, checked, waiting for the owner), `approved`, `fix` with the
+  (rendered, waiting for the Reviewer), `approved`, `fix` with the
   owner's `note`. A mistake carries its own status. Only `approved`
   recipes are imported. `batch.py` prints the counts and the next batch;
   the count in Where it stands is the only state kept here.
@@ -1558,29 +1556,21 @@ files, not here.
   15 exercises with their mistakes (2026-11-27, the owner: fewer, bigger
   reviews), never splits a family, and is shared by three writers, each
   with whole families and their kits.
-- **A batch, step by step**: (1) list the batch (`batch.py`), build any
-  kit it lacks and get that kit approved; (2) write the recipes, one
-  family per Implementer so no two touch a file, rendering the key poses
-  and correcting until `validate.py` and the checks below pass; (3) the
-  Reviewer looks at every sheet against the checks and the exercise's own
-  `setup`, `execution`, `mistakes` and `cues` text; (4) import the
-  drafts to dev and to prod, where they land in the draft documents only
-  admins see (a standing exception to asking before prod, 2026-11-26), so
-  the owner watches them in the released app, with a line per exercise on
-  what to look at; (5)
-  ask the owner which exercises need a fix, then what to change in each;
-  (6) fixes go back through 2-4 and are shown again; (7) when the owner
-  approves, statuses become `approved`, the count here is updated, the
-  batch's PR is merged, and the batch is imported to dev and to prod at
-  once (2026-11-26: an approved batch goes straight to prod, no second
-  question). A batch that needs a solver, body file or app change not yet
-  in a released build is held from prod until that build is out, and the
-  owner is told. No recipe is marked `approved` and no batch is merged
-  without the owner's answer. Where a batch is reviewed today (2026-11-26):
-  its drafts are imported as draft documents and the owner reviews them in
-  the released app with the admin account (Drafts for admins, under In
-  Firestore); a `page.py` review page is an optional local aid.
-- **Checks before the owner sees an exercise**: a standing pose has locked
+- **A batch, step by step** (2026-11-28: nothing waits for the owner):
+  (1) list the batch (`batch.py`) and build any kit it lacks; (2) write the
+  recipes, one family per Implementer so no two touch a file, rendering the
+  key poses and correcting until `validate.py` and the checks below pass;
+  (3) the Reviewer looks at every sheet against the checks and the
+  exercise's own `setup`, `execution`, `mistakes` and `cues` text, and
+  fixes go back through 2-3; (4) statuses become `approved`, the count here
+  is updated, the batch's PR is opened with auto-merge, and once merged the
+  batch is imported to dev and to prod (a standing exception to asking
+  before prod); (5) the owner is told what shipped, with a line per
+  exercise on what to look at. A mistake the owner reports later sets that
+  recipe to `fix` with the note and goes into the next batch. A batch that
+  needs a solver, body file or app change not yet in a released build is
+  held from prod until that build is out, and the owner is told.
+- **Checks before an exercise is approved**: a standing pose has locked
   knees (leg stretch 0.995 or more); a grip matches how the bar is really
   held, looked at in the `hands` close-ups of both bodies, not only
   solved: the bar runs through the closed fist at the base of the fingers,
@@ -1645,7 +1635,7 @@ files, not here.
     written to `exercises/{id}/animation/draft` and every kit, draft ones
     included, to `animationKits/draft`. The app reads the draft pair in
     place of the approved one only for a user whose ID token has the
-    `admin` claim (`tool/set_admin.sh`), so the owner reviews drafts in
+    `admin` claim (`tool/set_admin.sh`), so an admin can watch drafts in
     the released app while nobody else sees them; approving a recipe
     deletes its draft. An approved recipe sent back with `fix` keeps its
     published animation until the fix is approved (2026-11-26: a flagged
