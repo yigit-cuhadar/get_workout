@@ -5,21 +5,28 @@ To resume, read Now and Open, then only the sections they point to.
 
 ## Now
 
-Updated 2026-11-28. Keep this block and Open true with every change.
+Updated 2026-11-29. Keep this block and Open true with every change.
 
 - **State**: feature groups 1-14 and the animation code of Group 15 are on
   main, the exercise page redesign included (#303, #309, #311). iOS 1.0.0
   (build 7) was submitted to App Review on 2026-11-24; its result is not
   known here. TestFlight builds 8-15 followed (2026-11-25 to 2026-11-27).
-  326 of 419 live exercises have an approved animation.
+  326 of 419 live exercises have an approved animation. Android builds and
+  runs (2026-11-29, emulator against dev), release bundles are signed with
+  the upload key, and the Play service account exists; the Play Console
+  account is in verification.
 - **Next**:
   1. The next animation batch (Feature notes › Exercise animations: Where it
      stands, then A batch, step by step).
   2. The App Review result, then what waits on it (Open › Waits outside).
+  3. Google Play, once the owner has created the app there (Open › Waits
+     outside › Google Play).
 - **Waits on the owner**: two playback
-  details to draw and ask; checks on a real device (Open).
-- **Waits outside**: App Review of 1.0.0; the Google Play Console is not
-  opened, which holds all Android work (Open).
+  details to draw and ask; checks on a real device (Open); in Play Console,
+  creating the app, inviting the service account and uploading the first
+  bundle; 12 Android testers for the closed test.
+- **Waits outside**: App Review of 1.0.0; verification of the Play Console
+  account (Open).
 
 ## Product
 
@@ -129,9 +136,11 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   camera with it and drop the copy and its `dependency_overrides` entry.
 - **Notifications**: local for rest end, workout reminders and measurement
   reminders; FCM topic push for announcements.
-- **Accounts not opened yet**: Google Play Console; it blocks Play billing,
-  Play Integrity, the prod signing SHA and the Health apps declaration
-  (Open › Waits outside). The Apple Developer account exists (2026-11-17,
+- **Google Play Console** (2026-11-29): a personal developer account, so a
+  closed test with 12 or more testers for 14 days comes before production.
+  It blocks Play billing, Play Integrity, the prod signing SHA and the Health
+  apps declaration until the app exists there (Open › Waits outside). The
+  Apple Developer account exists (2026-11-17,
   team A8J42TV74R); RevenueCat is set up for iOS.
 - **Exercise animations** (2026-11-25): every exercise is shown as a
   skeletal animation on the app's own body model, not as video; Claude
@@ -293,8 +302,13 @@ behaviour and traps are under Feature notes.
   Turkish screenshots.
 - **Win-back offers**, once the subscriptions are approved: one per plan
   (Feature notes › Subscription and paywall › Win-back offer).
-- **Play Console, not opened** (Decisions › Accounts not opened yet). Once it
-  exists: the Health apps declaration (steps, exercise, distance, total
+- **Google Play** (Decisions › Google Play Console), in order: the owner
+  creates the app (GetWorkout, App, Free) and invites
+  `play-publisher@getworkout-prod.iam.gserviceaccount.com`; the first bundle
+  (`tools/android_upload.sh <app> none`) goes up by hand to Internal
+  testing; then the closed test with 12 testers; then production access.
+  Also in Play Console: the content rating, target audience, the Health apps
+  declaration (steps, exercise, distance, total
   calories burned, heart rate); Data safety (App activity, and App info and
   performance › Crash logs, collected and linked to the user).
 - **Play billing**: Android / Play is not set up: products, the service
@@ -306,10 +320,9 @@ behaviour and traps are under Feature notes.
 - **App Check, Play Integrity** (`playIntegrityConfig`), per project, once the
   Play Console exists: link the Cloud project in Play Console › App integrity
   and add the Play app signing SHA-256 to the Android app.
-- **Android has never been built or run** with the changes since the rest
-  timer; it waits for the Android release to be prepared. What is unbuilt and
-  unchecked until then is under Feature notes › App shell, settings and
-  onboarding › Android.
+- **Android, unchecked**: what the emulator could not show (Feature notes ›
+  App shell, settings and onboarding › Android) waits for a real Android
+  phone, at the latest the closed test's.
 - **Android, first topic subscription**: on a fresh emulator install it failed
   twice with "FCM Registration failed" and succeeded at the next resume. If
   real devices show it too, retry shortly after the failure.
@@ -336,10 +349,16 @@ Paths are from the app root; `tools/` is the forge's, run from the forge root.
 - **TestFlight**: from the forge root, on `main`, `tools/ios_upload.sh <app dir> <prod GoogleService-Info.plist>
   --dart-define=REVENUECAT_IOS_KEY=...` (the plist is
   `ios/Firebase/prod/GoogleService-Info.plist`).
+- **Google Play**: from the forge root, on `main`, `tools/android_upload.sh
+  <app dir> <internal|alpha|production> --dart-define=REVENUECAT_ANDROID_KEY=...`
+  (`none` only builds the bundle).
 - **Secrets**, by name. macOS Keychain through `tools/secret.sh`:
   `ASC_API_KEY_P8`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_IAP_KEY_P8`,
   `REVENUECAT_IOS_KEY`, `REVENUECAT_SECRET_KEY`, `RC_WEBHOOK_AUTH_dev`,
-  `RC_WEBHOOK_AUTH_prod`, and a copy of `SUPPORT_GMAIL_APP_PASSWORD`. Firebase Functions secrets, per
+  `RC_WEBHOOK_AUTH_prod`, `PLAY_SERVICE_ACCOUNT_JSON`,
+  `ANDROID_UPLOAD_KEYSTORE_get_workout`,
+  `ANDROID_UPLOAD_KEYSTORE_PASSWORD_get_workout`, and a copy of
+  `SUPPORT_GMAIL_APP_PASSWORD`. Firebase Functions secrets, per
   project: `REVENUECAT_WEBHOOK_AUTHORIZATION`, `APPLE_SIGN_IN_KEY`,
   `SUPPORT_GMAIL_APP_PASSWORD`, `REVENUECAT_API_KEY` (Data model › Cloud
   Functions).
@@ -1370,17 +1389,19 @@ files, not here.
     gate's keys take a fetched value mid-session; `paywall_layout` keeps
     one value per session. The app stays mounted under a gate page and
     comes back as it was.
-- **Android** has never been built or run with the changes since the rest
-  timer; CI does not build it, and Forge runs no Android check until the
-  Android release is prepared. The first build needs Android platform 37 and
-  AGP 9.1.1 downloaded. Unbuilt and unchecked until then: the steps changes
-  (minSdk 26, `FlutterFragmentActivity`, `PrivacyPolicyActivity`), the camera
-  manifest changes and backup rules, the FCM manifest entries (default
-  channel, icon, auto-init flag; an announcement to a fresh install must land
-  on the `workout` channel), and the workout's ongoing notification (workout
-  and rest modes with the app in front, in the background and killed, with and
-  without exact alarms; no duplicate after a relaunch; removed on finish,
-  discard and sign-out; the Android 16 status bar chip; taps).
+- **Android** (2026-11-29): builds with AGP 9.3.1, Gradle 9.5.0 and Kotlin
+  2.4.21; CI does not build it. Seen on the Android 36 emulator against dev:
+  onboarding end to end (the 3D body models, the notification permission,
+  Health Connect's permission screen with the privacy policy link, the
+  program offer and the paywall), the exact alarm settings page when a
+  workout starts, the workout's ongoing notification on the `rest` channel
+  with its running time in front and in the background, and the workout
+  restored after the process was killed. Unchecked: a tap on that
+  notification (a debug build relaunched without `flutter run` cannot load
+  its code), rest mode and its removal on finish, discard and sign-out, the
+  Android 16 status bar chip, FCM announcements on a fresh install (the
+  `workout` channel), the camera and backup rules, Google sign-in and Play
+  purchases.
 
 ### Exercises and content
 

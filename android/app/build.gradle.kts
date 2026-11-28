@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
@@ -49,11 +51,26 @@ android {
         resValue("string", "privacy_policy_url", privacyPolicyUrl)
     }
 
+    // The upload key comes from the gitignored android/key.properties that
+    // the forge's tools/android_upload.sh writes; without it release builds
+    // are signed with the debug key, so `flutter run --release` still works.
+    val keyProperties = rootProject.file("key.properties")
+    signingConfigs {
+        if (keyProperties.exists()) {
+            val props = Properties().apply { keyProperties.inputStream().use { load(it) } }
+            create("upload") {
+                storeFile = rootProject.file(props.getProperty("storeFile"))
+                storePassword = props.getProperty("storePassword")
+                keyAlias = props.getProperty("keyAlias")
+                keyPassword = props.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig =
+                signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
         }
     }
 }
