@@ -5,17 +5,17 @@ To resume, read Now and Open, then only the sections they point to.
 
 ## Now
 
-Updated 2026-11-27. Keep this block and Open true with every change.
+Updated 2026-11-28. Keep this block and Open true with every change.
 
 - **State**: feature groups 1-14 and the animation code of Group 15 are on
-  main. iOS 1.0.0 (build 7) was submitted to App Review on 2026-11-24; its
-  result is not known here. TestFlight builds 8-15 followed (2026-11-25 to
-  2026-11-27). 326 of 419 live exercises have an approved animation.
+  main, the exercise page redesign included (#303, #309, #311). iOS 1.0.0
+  (build 7) was submitted to App Review on 2026-11-24; its result is not
+  known here. TestFlight builds 8-15 followed (2026-11-25 to 2026-11-27).
+  326 of 419 live exercises have an approved animation.
 - **Next**:
-  1. The owner's verdict on the exercise page redesign PR (Open).
-  2. The next animation batch (Feature notes › Exercise animations: Where it
+  1. The next animation batch (Feature notes › Exercise animations: Where it
      stands, then A batch, step by step).
-  3. The App Review result, then what waits on it (Open › Waits outside).
+  2. The App Review result, then what waits on it (Open › Waits outside).
 - **Waits on the owner**: each animation batch's approval; two playback
   details to draw and ask; checks on a real device (Open).
 - **Waits outside**: App Review of 1.0.0; the Google Play Console is not
@@ -201,12 +201,8 @@ behaviour and traps are under Feature notes.
   Exercise animations: Where it stands, then A batch, step by step (it starts with `python3 tool/animation/batch.py`); the
   owner approves each batch. Sample every clip frame by frame for body
   parts inside gear: the owner caught feet passing through a box.
-- **Exercise page redesign** (Design, 2026-11-27): built on its own PR,
-  which the owner may turn down and ask to revert as one. Left to the
-  build: a custom exercise keeps its short page (no tabs). The tab bar is Material's
-  TabBar in Forge's theme, with no Forge component or studio card yet.
 - **Exercise page parts** (2026-11-26, 2026-11-27): studio component cards and Widgetbook
-  use cases are owed for the stage (its Widgetbook use cases exist), the playing-mistake strip, the page's tab bar, the
+  use cases are owed for the stage (its Widgetbook use cases exist), the playing-mistake strip, the page's tab bar (Material's TabBar in Forge's theme, no Forge component yet), the
   motion view, the playback buttons, the workout card's play button and the
   similar-exercise rows; `widgetbook/lib/use_cases`
   and the studio page have none of them.
