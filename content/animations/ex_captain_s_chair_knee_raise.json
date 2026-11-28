@@ -23,8 +23,8 @@
       "status": "review",
       "ring": ["clavicle_L", "clavicle_R"],
       "poses": {
-        "hang": {"pelvis": [0, 0, 1.13], "clavicle": [26, 0], "neck": 6},
-        "top": {"pelvis": [0, -0.077, 1.142], "clavicle": [26, 0], "neck": 6}
+        "hang": {"pelvis": [0, 0, 1.08], "clavicle": [26, 0], "neck": 6, "foot": {"pos": [0.09, -0.16, -0.8]}, "knee": [0, -1, 0.15]},
+        "top": {"pelvis": [0, -0.077, 1.092], "clavicle": [26, 0], "neck": 6}
       }
     }
   ]

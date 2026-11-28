@@ -24,7 +24,7 @@
       "status": "review",
       "ring": ["elbow_L", "elbow_R"],
       "poses": {
-        "short": {"extends": "hang", "pelvis": [0, 0.02, 1.45], "pelvis_rot": [-5, 0, 0], "clavicle": [6, -4]}
+        "short": {"extends": "hang", "pelvis": [0, 0.02, 1.45], "pelvis_rot": [-5, 0, 0], "clavicle": [6, -4], "hand": {"pos": [0.26, 0, 2.25], "fingers": [-0.1341, 0.0, 0.991], "palm": [-0.991, 0.0, -0.1341], "curl": 75}}
       },
       "keys": [[0, "short"], [0.8, "top"], [1.1, "top"], [2.1, "short"], [2.4, "short"]]
     }
