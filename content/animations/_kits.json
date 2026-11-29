@@ -1960,7 +1960,7 @@
     ]
   },
   "suspension_trainer_feet": {
-    "status": "draft",
+    "status": "approved",
     "values": {"ay": -0.65, "az": 2.4, "top": 2.9, "sy": -0.043, "sz": 0.055},
     "pieces": [
       {"box": [0, "$ay", "$top"], "size": [0.8, 0.08, 0.08]},
@@ -1973,7 +1973,7 @@
     ]
   },
   "side_bend_45_bench": {
-    "status": "draft",
+    "status": "approved",
     "pieces": [
       {"cyl": [[0.338, 0.7192, 0.2849], [-0.338, 0.7192, 0.2849]], "r": 0.025, "colour": "gear"},
       {"cyl": [[0.338, 0.6809, 0.2528], [-0.338, 0.6809, 0.2528]], "r": 0.025, "colour": "gear"},
@@ -2001,7 +2001,7 @@
     ]
   },
   "rotary_torso_machine": {
-    "status": "draft",
+    "status": "approved",
     "movers": {"stack": {"follows": {"hand": "R", "at": [0, 0, 0]}, "axis": [1, 0, 0], "along": [0, 0, 0.4]}},
     "pieces": [
       {"box": [0, 0.25, 0.02], "size": [0.5, 1.0, 0.04]},
@@ -2032,7 +2032,7 @@
     ]
   },
   "hamstring_stretch_band_sole": {
-    "status": "draft",
+    "status": "approved",
     "values": {"side": "L", "xa": 0.1, "xb": -0.06, "sy": -0.12, "sz": -0.12, "ea": 0, "eo": 0, "el": 0.05, "er": -0.05},
     "pieces": [
       {"cyl": [{"foot": "$side", "at": ["$xa", "$sy", "$sz"]}, {"foot": "$side", "at": ["$xb", "$sy", "$sz"]}], "r": 0.009, "colour": "pad"},
