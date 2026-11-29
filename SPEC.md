@@ -225,6 +225,25 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
+- **Forge moves land** (2026-11-29): the integration branch
+  `integration/forge-moves` uses the new and changed forge packages
+  (forge_admin, forge_support, forge_device, forge_account, forge_functions;
+  devices in forge_messaging, paywall mechanics and layout in
+  forge_purchases, the notification permission flow in forge_notifications,
+  locale resolution and SettingsGroup in forge_ui) through local overrides.
+  It lands after the forge PR is merged and tagged: every forge `ref` (app
+  and `widgetbook/`) moves to the tag, `functions/package.json` to the tag's
+  `forge_functions` release asset (`npm install`), then the app PR.
+- **Next after the moves** (the owner's picks, 2026-11-29): the remaining
+  generic app code to Forge (`lib/core` helpers such as
+  UserStreamFollower, unsaved changes, AppPage, the text and number
+  formatters, choice and number sheets, the question page, and the app's
+  second `tap_band.dart`), the admin App settings and Dashboard pages into
+  forge_admin, per-arm paywall A/B statistics in the admin dashboard from
+  the existing BigQuery pipeline (the test itself stays a Firebase A/B
+  Testing experiment), and push deep links: a pushed announcement carries a
+  `link` that opens an allowed route (forge_messaging passes it as the tap
+  payload; the panel picks the screen).
 - **Next animation batch** (Features, Group 15): 37 live exercises have no
   recipe; 8 of them wait for `forge_motion` (below), and the other 29 are
   the second of the two batches the owner split the last 58 into
@@ -286,6 +305,11 @@ behaviour and traps are under Feature notes.
 
 ### Waits on the owner
 
+- **Universal Links / App Links** (2026-11-29, later): web links such as a
+  shared program opening the app at that page. Needs a domain (Firebase
+  Hosting can serve it), `apple-app-site-association` and `assetlinks.json`,
+  Associated Domains on iOS and an intent filter on Android; it reuses the
+  push deep links' allowed routes. The owner says when.
 - **Review marks on the owner's prod account** (2026-11-27): the account
   has the admin claim, which shows animations under review, and the 271
   animated exercises were set as its favourites to tell them apart. The
