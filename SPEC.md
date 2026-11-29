@@ -11,7 +11,7 @@ Updated 2026-11-29. Keep this block and Open true with every change.
   main, the exercise page redesign included (#303, #309, #311). iOS 1.0.0
   (build 7) was submitted to App Review on 2026-11-24; its result is not
   known here. TestFlight builds 8-15 followed (2026-11-25 to 2026-11-27).
-  357 of 419 live exercises have an approved animation. Android builds and
+  382 of 419 live exercises have an approved animation. Android builds and
   runs (2026-11-29, emulator against dev), release bundles are signed with
   the upload key, and the Play service account exists; the Play Console
   account is in verification.
@@ -202,7 +202,7 @@ animations, whose "Where it stands" entry is kept current)
 - [x] Solver on the phone — the pose solver and the gear builder in Dart, in a Forge package (`forge_motion`)
 - [x] Recipes in Firestore — the import writes approved recipes to `exercises/{id}/animation/main`, rules, the app reads and caches them
 - [x] Animations in the app — Exercise detail's first card with the movement and muscles tabs and the mistake chips, the workout's play button and its sheet, both body models — plays on the simulator
-- [ ] All exercises — batches by family, most popular first, each exercise with its correct form and its mistakes, each batch passing the checks and the Reviewer — every live exercise has an approved recipe (2026-11-29: 357 of 419 live exercises approved)
+- [ ] All exercises — batches by family, most popular first, each exercise with its correct form and its mistakes, each batch passing the checks and the Reviewer — every live exercise has an approved recipe (2026-11-29: 382 of 419 live exercises approved)
 
 After release (owner's list, 2026-11-19; not before the first release):
 - Health improvements.
@@ -230,10 +230,17 @@ behaviour and traps are under Feature notes.
   them; publish them as a new rules version on dev and prod (the panel's
   split editor or a one-off publish), merging into the live rules by split
   id. Until then those names fall back to English.
-- **Next animation batch** (Features, Group 15): 62 live exercises have no
-  recipe, most of them with bands or the suspension trainer. Read Feature notes ›
+- **Next animation batch** (Features, Group 15): 37 live exercises have no
+  recipe; 8 of them wait for `forge_motion` (below), and the other 29 are
+  the second of the two batches the owner split the last 58 into
+  (2026-11-29): suspension trainer, sleds, plates, rings, the kettlebell
+  clean and the remaining bands. Read Feature notes ›
   Exercise animations: Where it stands, then A batch, step by step (it starts with `python3 tool/animation/batch.py`). Sample every clip frame by frame for body
   parts inside gear: the owner caught feet passing through a box.
+- **Band leg curl text**: its catalogue `setup` says to anchor the band
+  "low in front of you", but a band anchored at the head assists the curl;
+  the recipe anchors it past the feet (2026-11-29). Correct the line in
+  every language.
 - **Animations that need `forge_motion`** (2026-11-29, the owner: held
   until one change brings them together; each new piece goes into
   `recipe.py`, `pose.py`, `validate.py` and `forge_motion` together, and
@@ -241,7 +248,11 @@ behaviour and traps are under Feature notes.
   `ex_jump_rope` (a gear piece that turns round the body),
   `ex_kettlebell_snatch` (a kit value set per pose: the bell hangs from the
   hand, then rests on the forearm), `ex_banded_glute_bridge` (a kit point
-  on the knee or thigh), `ex_sled_push` (a loop that travels forward), and
+  on the knee or thigh; also `ex_banded_clamshell`,
+  `ex_seated_band_abduction` and `ex_spanish_squat`, whose band follows the
+  knees), `ex_sled_push` (a loop that travels forward), `ex_weighted_plank`
+  (gear that follows a body bone, so the plate sits on either body's back,
+  and gear placed per mistake, for the plate on the lower back), and
   the battle rope's "using only the hands" mistake, `shown: false` until
   movers can measure from a pose other than the first key.
 - **Exercise page parts** (2026-11-26, 2026-11-27): studio component cards and Widgetbook
@@ -1562,11 +1573,10 @@ files, not here.
 - **Where it stands** (keep this entry current): built end to end and on
   main; animations play in exercise detail and on the open workout card
   for every approved recipe, solved on the phone by `forge_motion`.
-  Recipes approved: 357 of 419 live exercises (the last 12 on
-  2026-11-29, with fixes to `ex_pull_up` and `ex_back_extension`), and all
-  78 kits; dev and prod hold all of them since 2026-11-29. Not started:
-  about 62 exercises (mostly bands and suspension), four held for a
-  `forge_motion` change (Open). What is open is under Open.
+  Recipes approved: 382 of 419 live exercises (the last 25 on
+  2026-11-29: bands, suspension, rings, machines and stretches), and all
+  85 kits; dev and prod hold all of them since 2026-11-29. Not started: 29 exercises (Open › Next animation batch), eight
+  held for a `forge_motion` change (Open). What is open is under Open.
 - **Tools** (`tool/animation/`; prerequisites under Operations; each
   script's header says what it does, and
   `recipe.py`'s is the reference of the recipe and kit format):
@@ -1677,7 +1687,9 @@ files, not here.
   by frame where it has one; it says which recipes it only checked by
   numbers. Known and accepted: one pose cannot seat both bodies, so a back
   sinks 1-3 cm into a pad on the male body where it just touches on the
-  female one.
+  female one; a band that crosses the body where a real band rubs may
+  press in by up to its own radius (2026-11-29, the owner on the band
+  chest fly).
 - **Hands** (2026-11-26): the grip point is 6.4 cm from the wrist along
   the fingers and 3.6 cm into the palm, where two finger joints curled 75
   degrees each close round a 28 mm bar; the thumb turns about its base by

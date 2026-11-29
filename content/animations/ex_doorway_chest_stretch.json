@@ -1,0 +1,18 @@
+{
+  "status": "approved",
+  "view": [90, 12],
+  "poses": {
+    "start": {"pelvis": [0, 0.0, 0.926], "pelvis_rot": [4, 0, 0], "lumbar": [0, 0.0, 0], "chest": [0, 0.0, 0], "neck": [0, 0.0, 0], "clavicle": [0, 0], "foot_L": {"at": [0.12, -0.22], "floor": 0, "yaw": 8}, "foot_R": {"at": [-0.12, 0.3], "floor": 0, "yaw": 12}, "knee_L": [0.1, -1, 0], "knee_R": [-0.1, -1, 0], "hand_R": {"pos": [-0.19, -0.02, 0.06], "fingers": [0, -1, -0.4], "palm": [1, 0, 0], "curl": 20, "rel": "pelvis"}, "elbow_R": [-1, 0.6, 0], "hand": {"pos": [0.4734, 0.0298, 1.6844], "fingers": [0, -0.12, 1], "palm": [0, -1, 0], "curl": 0, "hold": [0.05, 0]}, "elbow": [0.3, 0.15, -1]},
+    "stretch": {"extends": "start", "pelvis": [0, -0.03, 0.914], "lumbar": [0, -5.6000000000000005, 0], "chest": [0, -8.4, 0], "neck": [0, 7.0, 0], "elbow": [0.3, 0.3, -1], "clavicle_L": [0, -8.0]}
+  },
+  "keys": [[0, "start"], [1.5, "stretch"], [4.5, "stretch"], [5.7, "start"], [6.1, "start"]],
+  "gear": [
+    {"kit": "block", "at": [0.81, -0.064, 0], "w": 0.78, "d": 0.12, "h": 2.2},
+    {"kit": "block", "at": [-0.81, -0.064, 0], "w": 0.78, "d": 0.12, "h": 2.2},
+    {"kit": "block", "at": [0, -0.064, 2.05], "w": 0.84, "d": 0.12, "h": 0.15}
+  ],
+  "mistakes": [
+    {"line": 0, "shown": false, "why": "Pain cannot be shown by a pose."},
+    {"line": 1, "status": "approved", "ring": ["clavicle_L", "clavicle_R"], "poses": {"stretch": {"clavicle": [18, 0], "clavicle_L": [18, -8], "neck": [-4, 7.0, 0]}}}
+  ]
+}
