@@ -1,0 +1,17 @@
+{
+  "status": "draft",
+  "view": [40, 8],
+  "poses": {
+    "chest": {"pelvis": [0, 0, 0.98], "pelvis_rot": [0, 0, 0], "lumbar": 0, "chest": 0, "neck": 0, "foot": {"at": [0.13, 0.037], "floor": 0, "yaw": 10}, "clavicle": [0, 4], "elbow": [1, 0.2, -0.5], "hand": {"pos": [0.042, -0.3402, 0.0094], "fingers": [0.0, -0.8575, 0.5145], "palm": [-1.0, 0.0, 0.0], "curl": 10, "hold": [0.05, 0], "rel": "chest"}, "hand_R": {"pos": [-0.042, -0.3402, 0.0094], "fingers": [0.0, -0.8575, 0.5145], "palm": [1.0, 0.0, 0.0], "curl": 10, "hold": [0.05, 0], "rel": "chest"}},
+    "mid": {"extends": "chest", "elbow": [1, 0.25, -0.55], "hand": {"pos": [0.042, -0.4204, 0.0094], "fingers": [0.0, -0.9439, 0.3304], "palm": [-1.0, 0.0, 0.0], "curl": 10, "hold": [0.05, 0], "rel": "chest"}, "hand_R": {"pos": [-0.042, -0.4204, 0.0094], "fingers": [0.0, -0.9439, 0.3304], "palm": [1.0, 0.0, 0.0], "curl": 10, "hold": [0.05, 0], "rel": "chest"}},
+    "press": {"extends": "chest", "elbow": [1, 0.3, -0.6], "hand": {"pos": [0.042, -0.5357, 0.0094], "fingers": [0.0, -0.995, 0.0995], "palm": [-1.0, 0.0, 0.0], "curl": 10, "hold": [0.05, 0], "rel": "chest"}, "hand_R": {"pos": [-0.042, -0.5357, 0.0094], "fingers": [0.0, -0.995, 0.0995], "palm": [1.0, 0.0, 0.0], "curl": 10, "hold": [0.05, 0], "rel": "chest"}}
+  },
+  "keys": [[0, "chest"], [0.45, "mid"], [0.9, "press"], [1.2, "press"], [1.85, "mid"], [2.5, "chest"], [2.9, "chest"]],
+  "gear": [
+    {"kit": "svend_press_plates"}
+  ],
+  "mistakes": [
+    {"line": 0, "shown": false, "why": "How hard the palms squeeze the plates cannot be shown by a pose."},
+    {"line": 1, "status": "draft", "ring": ["lumbar", "pelvis"], "poses": {"mid": {"pelvis": [0, -0.025, 0.978], "pelvis_rot": [-4.5, 0, 0], "lumbar": -4, "neck": 4}, "press": {"pelvis": [0, -0.05, 0.975], "pelvis_rot": [-9, 0, 0], "lumbar": -8, "neck": 8}}}
+  ]
+}
