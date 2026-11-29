@@ -12,8 +12,8 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   (build 7) was submitted to App Review on 2026-11-24; its result is not
   known here. TestFlight builds 8-15 followed (2026-11-25 to 2026-11-27).
   403 of 419 live exercises have an approved animation; the format the
-  other 16 need is built in the tools and in `forge_motion` (2026-11-30),
-  and their recipes are still to write. Android builds and
+  other 16 need is built in the tools and in `forge_motion` (Forge
+  v0.67.0, pinned 2026-11-30), and their recipes are still to write. Android builds and
   runs (2026-11-29, emulator against dev), release bundles are signed with
   the upload key, and the Play service account exists; the Play Console
   account is in verification. Generic code moved to Forge v0.66.0
@@ -21,9 +21,8 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   and changes to five other packages); `functions/` uses forge_functions'
   release asset. Nothing is deployed from it yet.
 - **Next**:
-  1. The last 16 animations: release `forge_motion`, pin it, draw the
-     floor marks, write the recipes (Open › Animations that need
-     `forge_motion`).
+  1. The last 16 animations: write the recipes (Open › Animations that
+     need `forge_motion`).
   2. The App Review result, then what waits on it (Open › Waits outside).
   3. Google Play, once the owner has created the app there (Open › Waits
      outside › Google Play).
@@ -248,11 +247,9 @@ behaviour and traps are under Feature notes.
 - **Animations that need `forge_motion`** (2026-11-29, the owner: held
   until one change brings them together). The format they need is built
   in `tool/animation` and in `forge_motion` (2026-11-30: Feature notes ›
-  Exercise animations › Format additions). What remains: (1) release
-  `forge_motion` and pin the new tag in the app and its `widgetbook/`;
-  (2) add `floor_mark` to `partColors` and `groundParts` in
-  `lib/features/exercises/presentation/widgets/exercise_motion_view.dart`;
-  (3) write the 16 recipes, which reach prod only after an app build with
+  Exercise animations › Format additions), released in Forge v0.67.0
+  and pinned, with the floor marks drawn. What remains: write the 16
+  recipes, which reach prod only after an app build with
   the new `forge_motion` is out: `ex_jump_rope` (an arc that turns round
   the body), `ex_kettlebell_snatch` and `ex_kettlebell_clean` (the bell
   turns onto the forearm by a value set per pose; the same for
