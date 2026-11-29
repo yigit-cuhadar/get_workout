@@ -1,0 +1,243 @@
+{
+  "status": "review",
+  "view": [
+    -50,
+    8
+  ],
+  "poses": {
+    "top": {
+      "pelvis": [
+        0,
+        0.04,
+        1.42
+      ],
+      "pelvis_rot": [
+        6,
+        0,
+        0
+      ],
+      "lumbar": 0,
+      "chest": 0,
+      "neck": 0,
+      "foot": {
+        "pos": [
+          0.09,
+          0.25,
+          -0.78
+        ],
+        "yaw": 5,
+        "pitch": 35,
+        "rel": "pelvis"
+      },
+      "knee": [
+        0,
+        -1,
+        0
+      ],
+      "hand": {
+        "pos": [
+          0.26,
+          0,
+          1.25
+        ],
+        "fingers": [
+          0.15,
+          -0.08,
+          -1
+        ],
+        "palm": [
+          -1,
+          -0.25,
+          0
+        ],
+        "curl": 75
+      },
+      "elbow": [
+        0.3,
+        1,
+        0
+      ],
+      "clavicle": [
+        -2,
+        0
+      ]
+    },
+    "bottom": {
+      "extends": "top",
+      "pelvis": [
+        0,
+        -0.06,
+        1.11
+      ],
+      "pelvis_rot": [
+        20,
+        0,
+        0
+      ],
+      "neck": -8,
+      "clavicle": [
+        3,
+        8
+      ],
+      "hand": {
+        "fingers": [
+          0.12,
+          -0.17,
+          -1
+        ]
+      }
+    }
+  },
+  "keys": [
+    [
+      0,
+      "top"
+    ],
+    [
+      1.5,
+      "bottom"
+    ],
+    [
+      1.7,
+      "bottom"
+    ],
+    [
+      2.6,
+      "top"
+    ],
+    [
+      3.1,
+      "top"
+    ]
+  ],
+  "gear": [
+    {
+      "kit": "rings_support",
+      "ay": 0,
+      "top": 2.9
+    }
+  ],
+  "mistakes": [
+    {
+      "line": 0,
+      "status": "review",
+      "ring": [
+        "hand_L",
+        "hand_R"
+      ],
+      "poses": {
+        "bottom": {
+          "hand": {
+            "pos": [
+              0.42,
+              -0.06,
+              1.2453
+            ],
+            "fingers": [
+              0.0,
+              -0.15,
+              -1
+            ]
+          },
+          "elbow": [
+            0.8,
+            0.6,
+            0
+          ]
+        },
+        "half": {
+          "extends": "bottom",
+          "pelvis": [
+            0.0,
+            -0.01,
+            1.265
+          ],
+          "pelvis_rot": [
+            13.0,
+            0.0,
+            0.0
+          ],
+          "neck": -4,
+          "clavicle": [
+            0.5,
+            4.0
+          ],
+          "hand": {
+            "pos": [
+              0.35,
+              -0.03,
+              1.2451
+            ],
+            "fingers": [
+              0.07,
+              -0.12,
+              -1
+            ]
+          },
+          "elbow": [
+            0.55,
+            0.8,
+            0
+          ]
+        }
+      },
+      "keys": [
+        [
+          0,
+          "top"
+        ],
+        [
+          0.75,
+          "half"
+        ],
+        [
+          1.5,
+          "bottom"
+        ],
+        [
+          1.7,
+          "bottom"
+        ],
+        [
+          2.15,
+          "half"
+        ],
+        [
+          2.6,
+          "top"
+        ],
+        [
+          3.1,
+          "top"
+        ]
+      ]
+    },
+    {
+      "line": 1,
+      "status": "review",
+      "ring": [
+        "shoulder_L",
+        "shoulder_R"
+      ],
+      "poses": {
+        "bottom": {
+          "pelvis": [
+            0,
+            -0.02,
+            0.96
+          ],
+          "pelvis_rot": [
+            22,
+            0,
+            0
+          ],
+          "clavicle": [
+            16,
+            12
+          ],
+          "neck": 0
+        }
+      }
+    }
+  ]
+}
