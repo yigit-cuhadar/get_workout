@@ -1,5 +1,5 @@
 {
-  "status": "review",
+  "status": "approved",
   "view": [60, 10],
   "poses": {
     "bottom": {"pelvis": [0.0, -0.0463, 0.5581], "pelvis_rot": [-60.0, 0, 0], "lumbar": 0, "chest": 0, "neck": 0, "foot": {"pos": [0.12, -0.8, 0.123], "pitch": -65, "yaw": 8}, "knee": [0, -0.3, 1], "clavicle": [8, 12], "hand": {"pos": [0.2179, 0.0524, 1.2933], "fingers": [-0.1461, -0.4268, 0.8925], "palm": [-0.289, -0.8444, -0.4511], "curl": 75}, "elbow": [1, 0.2, -0.6]},
@@ -12,7 +12,7 @@
   "mistakes": [
     {
       "line": 0,
-      "status": "review",
+      "status": "approved",
       "ring": ["hip_L", "hip_R"],
       "poses": {
         "bottom": {"pelvis": [0.0, -0.0208, 0.5081], "pelvis_rot": [-48.2, 0, 0], "lumbar": -6, "hand": {"pos": [0.2179, 0.0467, 1.2906], "fingers": [-0.1456, -0.4242, 0.8938], "palm": [-0.2901, -0.8454, -0.4485], "curl": 75}},
@@ -23,7 +23,7 @@
     },
     {
       "line": 1,
-      "status": "review",
+      "status": "approved",
       "ring": ["elbow_L", "elbow_R"],
       "poses": {
         "mid": {"pelvis": [0.0, -0.1263, 0.6738], "pelvis_rot": [-50.73, 0, 0], "hand": {"pos": [0.2988, -0.105, 1.229], "fingers": [-0.3498, -0.7276, 0.5901], "palm": [-0.4351, -0.4316, -0.7902], "curl": 75}, "elbow": [1, 0.55, -0.25]},

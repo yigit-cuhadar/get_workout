@@ -1004,7 +1004,7 @@
     ]
   },
   "neutral_grip_handles": {
-    "status": "draft",
+    "status": "approved",
     "pieces": [
       {"cyl": [[0.26, -0.15, 2.25], [0.26, 0.15, 2.25]], "r": 0.016, "colour": "steel"},
       {"cyl": [[0.26, -0.15, 2.25], [0.26, -0.15, 2.72]], "r": 0.018, "colour": "steel"},
@@ -1017,7 +1017,7 @@
     ]
   },
   "pull_up_band": {
-    "status": "draft",
+    "status": "approved",
     "values": {"side": "L"},
     "pieces": [
       {"cyl": [[-0.03, 0, 2.25], {"foot": "$side", "at": [-0.035, -0.06, -0.105]}], "r": 0.008, "colour": "pad"},
@@ -1028,7 +1028,7 @@
     ]
   },
   "captains_chair": {
-    "status": "draft",
+    "status": "approved",
     "pieces": [
       {"box": [0, 0.18, 1.495], "size": [0.32, 0.06, 0.45], "colour": "pad"},
       {"box": [0, 0.22499999999999998, 1.495], "size": [0.68, 0.03, 0.3]},
@@ -1056,7 +1056,7 @@
     ]
   },
   "suspension_trainer": {
-    "status": "draft",
+    "status": "approved",
     "values": {"ay": -1.3, "az": 2.4, "top": 2.9, "t": 0.07},
     "pieces": [
       {"box": [0, "$ay", "$top"], "size": [0.8, 0.08, 0.08]},
@@ -1073,7 +1073,7 @@
     ]
   },
   "rings": {
-    "status": "draft",
+    "status": "approved",
     "values": {"ay": -0.7, "top": 2.9},
     "pieces": [
       {"box": [0, "$ay", "$top"], "size": [0.9, 0.08, 0.08]},
@@ -1146,7 +1146,7 @@
     ]
   },
   "assisted_pull_up_machine": {
-    "status": "draft",
+    "status": "approved",
     "pieces": [
       {"box": {"between": [{"foot": "L", "at": [-0.1, 0.2059, 0.1654]}, {"foot": "R", "at": [0.1, 0.2059, 0.1654]}], "t": 0.5}, "size": [0.42, 0.36, 0.05], "colour": "pad"},
       {"box": {"between": [{"foot": "L", "at": [-0.1, 0.1939, 0.1983]}, {"foot": "R", "at": [0.1, 0.1939, 0.1983]}], "t": 0.5}, "size": [0.36, 0.3, 0.02]},
@@ -1179,7 +1179,7 @@
     ]
   },
   "shoulder_press_machine": {
-    "status": "draft",
+    "status": "approved",
     "movers": {"stack": {"follows": {"grips": [0, 0, 0]}, "axis": [0, 0, 1], "along": [0, 0, 0.6]}},
     "pieces": [
       {"box": [0, 0.62, 0.03], "size": [0.6, 0.24, 0.06]},
@@ -1218,7 +1218,7 @@
     ]
   },
   "row_machine": {
-    "status": "draft",
+    "status": "approved",
     "movers": {"stack": {"follows": {"grips": [0, 0, 0]}, "axis": [0, 1, 0], "along": [0, 0, 0.9]}},
     "pieces": [
       {"box": [0, -0.06, 0.415], "size": [0.42, 0.42, 0.07], "colour": "pad"},
@@ -1253,7 +1253,7 @@
     ]
   },
   "incline_chest_press_machine": {
-    "status": "draft",
+    "status": "approved",
     "movers": {"stack": {"follows": {"grips": [0, 0, 0]}, "axis": [0, -0.643, 0.766], "along": [0, 0, 0.7]}},
     "pieces": [
       {"box": [0, -0.17, 0.368], "size": [0.42, 0.36, 0.07], "colour": "pad"},
@@ -1293,7 +1293,7 @@
     ]
   },
   "glute_kickback_machine": {
-    "status": "draft",
+    "status": "approved",
     "movers": {"stack": {"follows": {"foot": "L", "at": [0.17, -0.07, -0.14]}, "axis": [0, 1, 0], "along": [0, 0, 0.6]}},
     "pieces": [
       {"cyl": [[-0.105, -0.2896, 0.9809], [-0.105, -0.4861, 1.1187]], "r": 0.035, "colour": "pad"},
@@ -1336,7 +1336,7 @@
     ]
   },
   "biceps_curl_machine": {
-    "status": "draft",
+    "status": "approved",
     "movers": {"stack": {"follows": {"grips": [0, 0, 0]}, "axis": [0, 0, 1], "along": [0, 0, 0.6]}},
     "pieces": [
       {"box": [0, 0.06, 0.468], "size": [0.36, 0.3, 0.07], "colour": "pad"},
@@ -1384,7 +1384,7 @@
     ]
   },
   "band_ankles": {
-    "status": "draft",
+    "status": "approved",
     "pieces": [
       {"cyl": [{"foot": "L", "at": [0, 0.004, 0.035]}, {"foot": "L", "at": [0, 0.004, 0.06]}], "r": 0.072, "colour": "pad"},
       {"cyl": [{"foot": "R", "at": [0, 0.004, 0.035]}, {"foot": "R", "at": [0, 0.004, 0.06]}], "r": 0.072, "colour": "pad"},
@@ -1393,7 +1393,7 @@
     ]
   },
   "band_hands": {
-    "status": "draft",
+    "status": "approved",
     "pieces": [
       {"cyl": [{"hand": "L", "at": [0, 0, -0.05]}, {"hand": "L", "at": [0, 0, 0.05]}], "r": 0.009, "colour": "pad"},
       {"cyl": [{"hand": "R", "at": [0, 0, -0.05]}, {"hand": "R", "at": [0, 0, 0.05]}], "r": 0.009, "colour": "pad"},
@@ -1401,7 +1401,7 @@
     ]
   },
   "band_feet_hands": {
-    "status": "draft",
+    "status": "approved",
     "values": {"fy": -0.06, "fz": -0.1, "xl": 0.05, "xr": -0.05, "ty": -0.24, "ea": -0.03, "eo": 0.03, "el": 0, "er": 0},
     "pieces": [
       {"cyl": [{"foot": "L", "at": [0, "$fy", "$fz"]}, {"foot": "R", "at": [0, "$fy", "$fz"]}], "r": 0.009, "colour": "pad"},
@@ -1418,14 +1418,14 @@
     ]
   },
   "band_post": {
-    "status": "draft",
+    "status": "approved",
     "pieces": [
       {"box": [0, 0, 0.02], "size": [0.4, 0.4, 0.04]},
       {"box": [0, 0, 0.84], "size": [0.1, 0.08, 1.6]}
     ]
   },
   "band_post_hand": {
-    "status": "draft",
+    "status": "approved",
     "values": {"h": 1.0, "side": "L", "e": 0.045},
     "pieces": [
       {"box": [0, 0, "$h"], "size": [0.112, 0.092, 0.03], "colour": "pad"},
@@ -1434,7 +1434,7 @@
     ]
   },
   "band_post_foot": {
-    "status": "draft",
+    "status": "approved",
     "values": {"h": 0.15, "side": "L", "cx": 0.02, "fx": 0.02, "fy": -0.097, "fz": -0.003},
     "pieces": [
       {"box": [0, 0, "$h"], "size": [0.112, 0.092, 0.03], "colour": "pad"},
@@ -1443,7 +1443,7 @@
     ]
   },
   "post_handle": {
-    "status": "draft",
+    "status": "approved",
     "values": {"h": 1.1},
     "pieces": [
       {"box": [0, 0.055, "$h"], "size": [0.04, 0.03, 0.04]},
