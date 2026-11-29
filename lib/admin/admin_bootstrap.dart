@@ -3,7 +3,6 @@ import 'package:flutter/widgets.dart';
 import 'package:forge_admin/forge_admin.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
-import 'package:forge_support/forge_support.dart';
 
 import '../app/functions_region.dart';
 import '../features/exercises/domain/content_rules.dart';
@@ -14,6 +13,7 @@ import 'dashboard/dashboard_admin_module.dart';
 import 'exercises/exercise_admin_module.dart';
 import 'generator/generator_admin_module.dart';
 import 'programs/program_admin_module.dart';
+import 'support/support_admin_module.dart';
 import 'workout_activity.dart';
 
 const usersSetup = UsersSetup(
@@ -53,11 +53,7 @@ Future<void> bootstrapAdmin(AppEnv env, FirebaseOptions options) async {
     ProgramAdminModule(),
     GeneratorAdminModule(),
     AnnouncementAdminModule(announcementsSetup),
-    SupportInboxModule(
-      feedback: 'feedback',
-      replyFunction: 'sendSupportReply',
-      functionsRegion: functionsRegion,
-    ),
+    SupportAdminModule(),
     AppSettingsAdminModule(),
   ]);
   runApp(AdminApp(env: env, projectId: options.projectId, panel: adminPanel));

@@ -40,6 +40,7 @@ import '../features/notifications/data/notification_payloads.dart';
 import '../features/generator/presentation/generator_page.dart';
 import '../features/generator/presentation/generator_preview_page.dart';
 import '../features/generator/presentation/generator_profile_question_page.dart';
+import '../features/feedback/domain/feedback_source.dart';
 import '../features/feedback/presentation/feedback_strings.dart';
 import '../features/profile/domain/user_profile.dart';
 import '../features/profile/presentation/onboarding_page.dart';
@@ -534,7 +535,7 @@ GoRouter buildRouter(
         routes: [
           ..._pickerRoutes(limit: WorkoutLimits.maxExercises, root: root),
           _workoutExercise(Routes.workoutExercise, ExerciseViewSource.workout),
-          _feedback('rating'),
+          _feedback(FeedbackSource.rating),
         ],
       ),
       _route(
@@ -648,7 +649,7 @@ GoRouter buildRouter(
                   _page('body_indices', 'bmi-ffmi', const BodyIndicesPage()),
                 ],
               ),
-              _feedback('rating'),
+              _feedback(FeedbackSource.rating),
             ],
           ),
           _tab(
@@ -1024,7 +1025,7 @@ GoRouter buildRouter(
                 pageBuilder: (_, state) =>
                     _pushed(state, const BarPlatesPage()),
               ),
-              _feedback('profile'),
+              _feedback(FeedbackSource.profile),
               _route(
                 'warmup_settings',
                 path: 'warmups',
@@ -1145,16 +1146,13 @@ GoRoute _workoutExercise(
   ),
 );
 
-/// The feedback form, opened from [source], stored with the message:
-/// `profile` (Profile › Help & feedback) or `rating` ("Write to us" after
-/// answering "Not really" to the review prompt).
-GoRoute _feedback(String source) => _route(
+GoRoute _feedback(FeedbackSource source) => _route(
   'feedback',
   path: 'feedback',
   pageBuilder: (context, state) => _pushed(
     state,
     FeedbackPage(
-      source: source,
+      source: source.name,
       strings: localizedFeedbackStrings(AppLocalizations.of(context)),
     ),
   ),

@@ -30,6 +30,11 @@ class NotificationsModule implements FeatureModule {
   /// newer one replaces it.
   static const _announcementNotificationId = 300;
 
+  /// User [uid]'s device records, for forge_messaging's `DevicesModule`
+  /// (`bootstrap`); `firestore.rules` matches them as
+  /// `users/{uid}/devices/{installId}`.
+  static String devices(String uid) => 'users/$uid/devices';
+
   @override
   void register(GetIt sl) {
     final taps = NotificationTaps();
