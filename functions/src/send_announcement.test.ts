@@ -332,7 +332,7 @@ describe("sendAnnouncementOf", () => {
       [request({ requestId: undefined }), "requestId"],
       [request({ requestId: "short" }), "requestId"],
       [request({ requestId: "has/slash_123" }), "requestId"],
-      [request({ locale: "de" }), "locale"],
+      [request({ locale: "zh" }), "locale"],
       [request({ locale: undefined }), "locale"],
       [request({ title: "   " }), "title"],
       [request({ title: 42 }), "title"],

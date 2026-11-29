@@ -47,6 +47,34 @@
     "tr": {
       "name": "Upper/Lower 4 Gün",
       "summary": "Haftada iki üst vücut ve iki alt vücut antrenmanı; ağır bileşik hareketleri makine ve kablo çalışmasıyla eşleştirir. Full body antrenman rutinleştiğinde dengeli bir sonraki adım."
+    },
+    "es": {
+      "name": "Upper/Lower 4 días",
+      "summary": "Dos sesiones de tren superior y dos de tren inferior por semana, que combinan compuestos pesados con trabajo en máquinas y poleas. Un siguiente paso equilibrado cuando el entrenamiento de cuerpo completo ya se te hace rutina."
+    },
+    "de": {
+      "name": "Upper/Lower 4 Tage",
+      "summary": "Zwei Oberkörper- und zwei Unterkörper-Einheiten pro Woche, die schwere Grundübungen mit Maschinen- und Kabelzugübungen kombinieren. Ein ausgewogener nächster Schritt, sobald sich Ganzkörpertraining nach Routine anfühlt."
+    },
+    "fr": {
+      "name": "Upper/Lower 4 jours",
+      "summary": "Deux séances haut du corps et deux séances bas du corps par semaine, qui associent polyarticulaires lourds et travail aux machines et aux poulies. L'étape suivante équilibrée quand le full body devient une routine."
+    },
+    "pt": {
+      "name": "Upper/Lower 4 dias",
+      "summary": "Duas sessões de membros superiores e duas de inferiores por semana, combinando compostos pesados com trabalho em máquinas e polias. Um próximo passo equilibrado quando o treino de corpo inteiro já virou rotina."
+    },
+    "it": {
+      "name": "Upper/Lower 4 giorni",
+      "summary": "Due allenamenti per la parte superiore e due per la parte inferiore a settimana, che abbinano multiarticolari pesanti a lavoro con macchine e cavi. Un passo successivo equilibrato quando il full body è diventato routine."
+    },
+    "ja": {
+      "name": "Upper/Lower 週4日",
+      "summary": "上半身と下半身のセッションを週2回ずつ行い、高重量のコンパウンド種目にマシンとケーブルの種目を組み合わせます。全身トレーニングに慣れてきたら、次のバランスの良いステップです。"
+    },
+    "ko": {
+      "name": "Upper/Lower 주 4일",
+      "summary": "무거운 복합 운동과 머신·케이블 운동을 짝지은 상체 세션 두 번과 하체 세션 두 번이 매주 있어요. 전신 운동이 익숙해졌을 때 균형 잡힌 다음 단계예요."
     }
   },
   "days": [

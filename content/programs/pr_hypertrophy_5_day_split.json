@@ -51,6 +51,34 @@
     "tr": {
       "name": "Beş Günlük Hipertrofi Split",
       "summary": "Bir üst ve bir alt vücut gününü itiş, çekiş ve bacak günleri izler; her kas haftada yaklaşık iki kez çalışır. 6-15 tekrar aralığında orta ağırlıklar ve düzenli haftalık artış."
+    },
+    "es": {
+      "name": "Split de hipertrofia de cinco días",
+      "summary": "Un día de tren superior y otro de inferior seguidos de push, pull y legs, para trabajar cada músculo unas dos veces por semana. Pesos moderados en el rango de 6-15 repeticiones con un aumento semanal constante."
+    },
+    "de": {
+      "name": "Fünf-Tage-Hypertrophie-Split",
+      "summary": "Ein Ober- und ein Unterkörpertag, gefolgt von Push, Pull und Beinen, sodass jeder Muskel etwa zweimal pro Woche trainiert wird. Moderate Gewichte im Bereich von 6-15 Wiederholungen mit stetiger wöchentlicher Steigerung."
+    },
+    "fr": {
+      "name": "Split hypertrophie 5 jours",
+      "summary": "Un jour haut et un jour bas du corps, suivis de push, pull et jambes : chaque muscle travaille environ deux fois par semaine. Charges modérées entre 6 et 15 répétitions, avec une progression hebdo régulière."
+    },
+    "pt": {
+      "name": "Split de hipertrofia de cinco dias",
+      "summary": "Um dia de superiores e um de inferiores seguidos de push, pull e pernas, para que cada músculo seja treinado cerca de duas vezes por semana. Cargas moderadas na faixa de 6-15 reps com um aumento semanal constante."
+    },
+    "it": {
+      "name": "Split ipertrofia in cinque giorni",
+      "summary": "Un giorno upper e uno lower seguiti da spinta, tirata e gambe, così ogni muscolo viene allenato circa due volte a settimana. Pesi moderati tra 6 e 15 ripetizioni con un aumento costante ogni settimana."
+    },
+    "ja": {
+      "name": "週5日 筋肥大分割",
+      "summary": "上半身と下半身の日に続いてプッシュ、プル、脚の日を行い、すべての筋肉を週約2回鍛えます。6〜15回の範囲の中重量で、毎週着実に負荷を上げていきます。"
+    },
+    "ko": {
+      "name": "근비대 주 5일 Split",
+      "summary": "Upper 날과 Lower 날에 이어 push, pull, 하체를 해서 모든 근육을 주 2회 정도 운동해요. 6-15회 범위의 적당한 무게로, 매주 꾸준히 늘려 가요."
     }
   },
   "days": [

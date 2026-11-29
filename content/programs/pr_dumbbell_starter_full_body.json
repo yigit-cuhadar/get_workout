@@ -39,6 +39,34 @@
     "tr": {
       "name": "Dambıl ile Başlangıç: Full Body 3 Gün",
       "summary": "Sadece bir çift dambıl ve bir sehpa gerektiren, yeni başlayanlar için full body plan. Her antrenman bacak, itiş ve çekişi basit, tekrarlanabilir hareketlerle çalıştırır."
+    },
+    "es": {
+      "name": "Inicio con mancuernas: Full Body 3 días",
+      "summary": "Un plan de cuerpo completo para principiantes que solo necesita un par de mancuernas y un banco. Cada sesión trabaja piernas, empuje y tracción con ejercicios sencillos y fáciles de repetir."
+    },
+    "de": {
+      "name": "Kurzhantel-Einstieg: Full Body 3 Tage",
+      "summary": "Ein Ganzkörperplan für Anfänger, der nur ein Paar Kurzhanteln und eine Bank braucht. Jede Einheit trainiert Beine, Drücken und Ziehen mit einfachen, wiederholbaren Übungen."
+    },
+    "fr": {
+      "name": "Débuter aux haltères : Full Body 3 jours",
+      "summary": "Un plan full body débutant qui ne demande qu'une paire d'haltères et un banc. Chaque séance fait travailler jambes, poussée et tirage avec des exercices simples et reproductibles."
+    },
+    "pt": {
+      "name": "Começando com halteres: Full Body 3 dias",
+      "summary": "Um plano de corpo inteiro para iniciantes que só precisa de um par de halteres e um banco. Cada sessão treina pernas, empurrar e puxar com exercícios simples e fáceis de repetir."
+    },
+    "it": {
+      "name": "Primi passi con manubri: Full Body 3 giorni",
+      "summary": "Un piano full body per principianti che richiede solo un paio di manubri e una panca. Ogni allenamento lavora su gambe, spinta e tirata con esercizi semplici e ripetibili."
+    },
+    "ja": {
+      "name": "ダンベル入門：Full Body 週3日",
+      "summary": "ダンベル1組とベンチだけで行う初心者向けの全身プランです。毎回、脚・押す動作・引く動作をシンプルで繰り返しやすい種目で鍛えます。"
+    },
+    "ko": {
+      "name": "덤벨 입문: Full Body 주 3일",
+      "summary": "덤벨 한 쌍과 벤치만 있으면 되는 초보자용 전신 플랜이에요. 매 세션 간단하고 반복하기 쉬운 운동으로 하체, 미는 운동, 당기는 운동을 해요."
     }
   },
   "days": [

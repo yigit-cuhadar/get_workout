@@ -12,7 +12,7 @@ import { logger } from "firebase-functions/v2";
 import { REGION } from "./config";
 
 /** The languages announcements can go to; the app's (`languages`). */
-export const LOCALES = ["en"];
+export const LOCALES = ["en", "tr", "es", "de", "fr", "pt", "it", "ja", "ko"];
 
 /**
  * Who an announcement goes to. The app follows `announcements_<locale>`

@@ -1,0 +1,4 @@
+/* Portuguese (Brazil) texts of Info.plist. */
+"NSCameraUsageDescription" = "O GetWorkout usa a câmera para suas fotos de progresso. Elas ficam privadas no app e nunca são salvas na sua galeria de fotos.";
+"NSHealthShareUsageDescription" = "O GetWorkout lê seus passos, treinos e frequência cardíaca do app Saúde para mostrar sua atividade. Ele nunca grava dados no app Saúde.";
+"NSHealthUpdateUsageDescription" = "O GetWorkout apenas lê dados do app Saúde para mostrar sua atividade. Ele não salva nem altera nenhum dos seus dados do app Saúde.";

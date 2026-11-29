@@ -1,0 +1,4 @@
+/* French texts of the rest buttons' intent titles; the visible labels come from Dart. */
+"Shorten rest" = "Raccourcir le repos";
+"Extend rest" = "Prolonger le repos";
+"Skip rest" = "Passer le repos";

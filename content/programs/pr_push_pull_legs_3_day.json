@@ -43,6 +43,34 @@
     "tr": {
       "name": "Push Pull Legs 3 Gün",
       "summary": "Haftada bir itiş, bir çekiş ve bir bacak antrenmanı; her biri ağır bir bileşik hareket üzerine kurulu ve yüksek tekrarlı yardımcı hareketlerle biter. Her kası yine de sıkı çalıştırırken yoğun bir haftaya uyar."
+    },
+    "es": {
+      "name": "Push Pull Legs 3 días",
+      "summary": "Una sesión de empuje, una de tracción y una de piernas por semana, cada una basada en un compuesto pesado y terminada con accesorios de más repeticiones. Ideal para una semana ocupada sin dejar de entrenar duro cada músculo."
+    },
+    "de": {
+      "name": "Push Pull Legs 3 Tage",
+      "summary": "Eine Push-, eine Pull- und eine Bein-Einheit pro Woche, jeweils um eine schwere Grundübung aufgebaut und mit Zusatzübungen im höheren Wiederholungsbereich abgeschlossen. Passt in eine volle Woche und trainiert trotzdem jeden Muskel hart."
+    },
+    "fr": {
+      "name": "Push Pull Legs 3 jours",
+      "summary": "Une séance push, une pull et une jambes par semaine, chacune construite autour d'un polyarticulaire lourd et terminée par des exercices accessoires à plus de répétitions. Idéal pour une semaine chargée tout en travaillant dur chaque muscle."
+    },
+    "pt": {
+      "name": "Push Pull Legs 3 dias",
+      "summary": "Uma sessão de push, uma de pull e uma de pernas por semana, cada uma construída em torno de um composto pesado e finalizada com acessórios de mais reps. Serve para uma semana corrida e ainda treina cada músculo com intensidade."
+    },
+    "it": {
+      "name": "Push Pull Legs 3 giorni",
+      "summary": "Un allenamento di spinta, uno di tirata e uno di gambe a settimana, ognuno costruito su un multiarticolare pesante e chiuso con esercizi complementari ad alte ripetizioni. Adatto a una settimana piena, allenando comunque ogni muscolo a fondo."
+    },
+    "ja": {
+      "name": "Push Pull Legs 週3日",
+      "summary": "プッシュ、プル、脚のセッションを週1回ずつ行い、それぞれ高重量のコンパウンド種目を軸に、高回数の補助種目で締めくくります。忙しい週でも、すべての筋肉をしっかり鍛えられます。"
+    },
+    "ko": {
+      "name": "Push Pull Legs 주 3일",
+      "summary": "push, pull, 하체 세션을 매주 한 번씩 하고, 각각 무거운 복합 운동 하나를 중심으로 고반복 보조 운동으로 마무리해요. 바쁜 주에도 모든 근육을 강하게 운동할 수 있어요."
     }
   },
   "days": [

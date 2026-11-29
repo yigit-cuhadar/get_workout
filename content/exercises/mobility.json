@@ -68,6 +68,180 @@
         "cues": [
           "İçe al ve sık"
         ]
+      },
+      "es": {
+        "name": "Kneeling Hip Flexor Stretch",
+        "aliases": [
+          "Half-Kneeling Hip Flexor Stretch",
+          "Lunge Stretch",
+          "Estiramiento de flexores de cadera",
+          "Estiramiento de psoas",
+          "Estiramiento en zancada"
+        ],
+        "setup": [
+          "Arrodíllate sobre una rodilla con el otro pie apoyado delante.",
+          "Mete la pelvis y aprieta el glúteo de atrás."
+        ],
+        "execution": [
+          "Lleva la cadera un poco hacia delante hasta notar un estiramiento en la parte delantera de la cadera de atrás.",
+          "Mantén y respira, luego cambia de lado."
+        ],
+        "mistakes": [
+          "Arquear la zona lumbar en lugar de meter la pelvis.",
+          "Adelantarse mucho en la zancada."
+        ],
+        "cues": [
+          "Mete la pelvis y aprieta"
+        ]
+      },
+      "de": {
+        "name": "Kneeling Hip Flexor Stretch",
+        "aliases": [
+          "Half-Kneeling Hip Flexor Stretch",
+          "Lunge Stretch",
+          "Hüftbeuger-Dehnung",
+          "Hüftbeuger dehnen kniend"
+        ],
+        "setup": [
+          "Knie dich auf ein Knie, der andere Fuß steht flach vor dir.",
+          "Kipp das Becken nach hinten und spann den hinteren Po an."
+        ],
+        "execution": [
+          "Schieb die Hüfte leicht nach vorn, bis du eine Dehnung vorne an der hinteren Hüfte spürst.",
+          "Halten und atmen, dann die Seite wechseln."
+        ],
+        "mistakes": [
+          "Ins Hohlkreuz gehen, statt das Becken zu kippen.",
+          "Weit nach vorn ausfallen."
+        ],
+        "cues": [
+          "Becken kippen, Po an"
+        ]
+      },
+      "fr": {
+        "name": "Kneeling Hip Flexor Stretch",
+        "aliases": [
+          "Half-Kneeling Hip Flexor Stretch",
+          "Lunge Stretch",
+          "Étirement des fléchisseurs de hanche",
+          "Étirement du psoas",
+          "Étirement psoas à genou"
+        ],
+        "setup": [
+          "Mets un genou au sol, l'autre pied à plat devant toi.",
+          "Rétroverse le bassin et serre le fessier arrière."
+        ],
+        "execution": [
+          "Avance légèrement les hanches jusqu'à sentir un étirement à l'avant de la hanche arrière.",
+          "Tiens et respire, puis change de côté."
+        ],
+        "mistakes": [
+          "Cambrer le bas du dos au lieu de rétroverser le bassin.",
+          "Avancer beaucoup trop loin."
+        ],
+        "cues": [
+          "Rétroverse et serre"
+        ]
+      },
+      "pt": {
+        "name": "Kneeling Hip Flexor Stretch",
+        "aliases": [
+          "Half-Kneeling Hip Flexor Stretch",
+          "Lunge Stretch",
+          "Alongamento de flexor do quadril",
+          "Alongamento de iliopsoas",
+          "Alongamento ajoelhado"
+        ],
+        "setup": [
+          "Ajoelhe com um joelho no chão e o outro pé apoiado à frente.",
+          "Encaixe a pelve e contraia o glúteo de trás."
+        ],
+        "execution": [
+          "Leve o quadril um pouco à frente até sentir alongar a frente do quadril de trás.",
+          "Segure respirando e troque de lado."
+        ],
+        "mistakes": [
+          "Arquear a lombar em vez de encaixar a pelve.",
+          "Avançar demais à frente."
+        ],
+        "cues": [
+          "Encaixe e contraia"
+        ]
+      },
+      "it": {
+        "name": "Kneeling Hip Flexor Stretch",
+        "aliases": [
+          "Half-Kneeling Hip Flexor Stretch",
+          "Lunge Stretch",
+          "Allungamento flessori dell'anca",
+          "Allungamento ileopsoas",
+          "Stretching psoas"
+        ],
+        "setup": [
+          "Mettiti con un ginocchio a terra e l'altro piede appoggiato davanti.",
+          "Ruota il bacino in retroversione e contrai il gluteo della gamba dietro."
+        ],
+        "execution": [
+          "Sposta leggermente le anche in avanti finché senti un allungamento davanti all'anca della gamba dietro.",
+          "Mantieni e respira, poi cambia lato."
+        ],
+        "mistakes": [
+          "Inarcare la zona lombare invece di portare il bacino in retroversione.",
+          "Spingersi troppo in avanti in affondo."
+        ],
+        "cues": [
+          "Bacino sotto, stringi"
+        ]
+      },
+      "ja": {
+        "name": "Kneeling Hip Flexor Stretch",
+        "aliases": [
+          "Half-Kneeling Hip Flexor Stretch",
+          "Lunge Stretch",
+          "腸腰筋ストレッチ",
+          "ヒップフレクサーストレッチ",
+          "股関節前側のストレッチ"
+        ],
+        "setup": [
+          "片膝をつき、もう一方の足を前について足裏を床につけます。",
+          "骨盤を後傾させ、後ろ脚の臀筋を締めます。"
+        ],
+        "execution": [
+          "後ろ脚の股関節の前側にストレッチを感じるまで、腰を少し前に移します。",
+          "呼吸しながら保持し、反対側も行います。"
+        ],
+        "mistakes": [
+          "骨盤を後傾させずに腰を反らす。",
+          "大きく前に踏み込みすぎる。"
+        ],
+        "cues": [
+          "骨盤を後傾して締める"
+        ]
+      },
+      "ko": {
+        "name": "Kneeling Hip Flexor Stretch",
+        "aliases": [
+          "Half-Kneeling Hip Flexor Stretch",
+          "Lunge Stretch",
+          "고관절 굴곡근 스트레칭",
+          "장요근 스트레칭",
+          "런지 스트레칭"
+        ],
+        "setup": [
+          "한쪽 무릎을 꿇고 다른 발은 앞에 평평하게 둬요.",
+          "골반을 말아 넣고 뒤쪽 둔근을 조여요."
+        ],
+        "execution": [
+          "뒤쪽 고관절 앞이 늘어나는 느낌이 들 때까지 골반을 살짝 앞으로 옮겨요.",
+          "숨 쉬며 버틴 뒤 반대쪽으로 바꿔요."
+        ],
+        "mistakes": [
+          "골반을 말아 넣는 대신 허리 꺾기.",
+          "앞으로 너무 많이 나가기."
+        ],
+        "cues": [
+          "골반 말고, 조이기"
+        ]
       }
     }
   },
@@ -142,6 +316,175 @@
         "cues": [
           "Kalça düz"
         ]
+      },
+      "es": {
+        "name": "Pigeon Stretch",
+        "aliases": [
+          "Pigeon Pose",
+          "Postura de la paloma",
+          "Estiramiento de la paloma"
+        ],
+        "setup": [
+          "Desde cuadrupedia, lleva una rodilla hacia delante y colócala detrás de la muñeca del mismo lado.",
+          "Estira la otra pierna hacia atrás."
+        ],
+        "execution": [
+          "Baja la cadera hacia el suelo e inclínate sobre la pierna delantera si te resulta cómodo.",
+          "Mantén y luego cambia de lado."
+        ],
+        "mistakes": [
+          "Forzar la rodilla delantera hasta sentir dolor.",
+          "Dejar caer el peso sobre una cadera."
+        ],
+        "safety": "Afloja si notas dolor en la rodilla delantera.",
+        "cues": [
+          "Cadera cuadrada"
+        ]
+      },
+      "de": {
+        "name": "Pigeon Stretch",
+        "aliases": [
+          "Pigeon Pose",
+          "Taube",
+          "Tauben-Dehnung"
+        ],
+        "setup": [
+          "Bring aus dem Vierfüßlerstand ein Knie nach vorn hinter das Handgelenk derselben Seite.",
+          "Streck das andere Bein gerade nach hinten."
+        ],
+        "execution": [
+          "Senk die Hüfte Richtung Boden und beug dich über das vordere Bein, wenn es angenehm ist.",
+          "Halten, dann die Seite wechseln."
+        ],
+        "mistakes": [
+          "Das vordere Knie in den Schmerz drücken.",
+          "Auf eine Hüfte kippen."
+        ],
+        "safety": "Lass nach, wenn du Schmerzen im vorderen Knie spürst.",
+        "cues": [
+          "Hüfte gerade"
+        ]
+      },
+      "fr": {
+        "name": "Pigeon Stretch",
+        "aliases": [
+          "Pigeon Pose",
+          "Posture du pigeon",
+          "Étirement pigeon"
+        ],
+        "setup": [
+          "À quatre pattes, amène un genou vers l'avant derrière le poignet du même côté.",
+          "Tends l'autre jambe droit derrière toi."
+        ],
+        "execution": [
+          "Descends les hanches vers le sol et penche-toi sur la jambe avant si c'est confortable.",
+          "Tiens, puis change de côté."
+        ],
+        "mistakes": [
+          "Forcer le genou avant jusqu'à la douleur.",
+          "S'affaisser sur une hanche."
+        ],
+        "safety": "Relâche si tu sens une douleur au genou avant.",
+        "cues": [
+          "Hanches de face"
+        ]
+      },
+      "pt": {
+        "name": "Pigeon Stretch",
+        "aliases": [
+          "Pigeon Pose",
+          "Alongamento do pombo",
+          "Pombo",
+          "Postura do pombo"
+        ],
+        "setup": [
+          "De quatro, traga um joelho à frente e coloque-o atrás do punho do mesmo lado.",
+          "Estique a outra perna para trás."
+        ],
+        "execution": [
+          "Desça o quadril em direção ao chão e incline o tronco sobre a perna da frente se for confortável.",
+          "Segure e troque de lado."
+        ],
+        "mistakes": [
+          "Forçar o joelho da frente até doer.",
+          "Apoiar o peso em um lado do quadril."
+        ],
+        "safety": "Alivie se sentir dor no joelho da frente.",
+        "cues": [
+          "Quadril alinhado"
+        ]
+      },
+      "it": {
+        "name": "Pigeon Stretch",
+        "aliases": [
+          "Pigeon Pose",
+          "Posizione del piccione",
+          "Piccione"
+        ],
+        "setup": [
+          "Da quadrupedia, porta un ginocchio in avanti e appoggialo dietro il polso dello stesso lato.",
+          "Distendi l'altra gamba dritta indietro."
+        ],
+        "execution": [
+          "Abbassa le anche verso il pavimento e piegati sulla gamba avanti se ti è comodo.",
+          "Mantieni, poi cambia lato."
+        ],
+        "mistakes": [
+          "Forzare il ginocchio avanti fino al dolore.",
+          "Appoggiarsi su un'anca sola."
+        ],
+        "safety": "Allenta se senti dolore al ginocchio avanti.",
+        "cues": [
+          "Anche dritte"
+        ]
+      },
+      "ja": {
+        "name": "Pigeon Stretch",
+        "aliases": [
+          "Pigeon Pose",
+          "鳩のポーズ",
+          "ピジョンストレッチ"
+        ],
+        "setup": [
+          "四つ這いから片膝を前に出し、同じ側の手首の後ろに置きます。",
+          "もう一方の脚を後ろにまっすぐ伸ばします。"
+        ],
+        "execution": [
+          "腰を床に向けて下ろし、無理がなければ前脚の上に上体を倒します。",
+          "保持してから反対側も行います。"
+        ],
+        "mistakes": [
+          "前の膝が痛むほど無理に押し込む。",
+          "片方の腰に寄りかかる。"
+        ],
+        "cues": [
+          "腰は水平"
+        ],
+        "safety": "前の膝に痛みを感じたら緩めてください。"
+      },
+      "ko": {
+        "name": "Pigeon Stretch",
+        "aliases": [
+          "Pigeon Pose",
+          "비둘기 자세",
+          "피전 스트레칭"
+        ],
+        "setup": [
+          "네발 자세에서 한쪽 무릎을 앞으로 가져와 같은 쪽 손목 뒤에 둬요.",
+          "다른 다리는 뒤로 곧게 뻗어요."
+        ],
+        "execution": [
+          "골반을 바닥 쪽으로 내리고, 편하다면 앞다리 위로 상체를 숙여요.",
+          "버틴 뒤 반대쪽으로 바꿔요."
+        ],
+        "mistakes": [
+          "통증이 있는데도 앞무릎 밀어붙이기.",
+          "한쪽 골반에 기대기."
+        ],
+        "cues": [
+          "골반은 정면"
+        ],
+        "safety": "앞무릎에 통증이 있으면 강도를 낮추세요."
       }
     }
   },
@@ -216,6 +559,176 @@
         "cues": [
           "Omur omur hareket et"
         ]
+      },
+      "es": {
+        "name": "Cat-Cow",
+        "aliases": [
+          "Cat-Camel",
+          "Gato-vaca",
+          "Gato-camello"
+        ],
+        "setup": [
+          "Ponte en cuadrupedia con las manos bajo los hombros y las rodillas bajo la cadera.",
+          "Empieza con la espalda recta."
+        ],
+        "execution": [
+          "Redondea la espalda hacia el techo y mete la barbilla.",
+          "Luego deja caer el abdomen y levanta el pecho y el coxis.",
+          "Muévete despacio entre las dos posiciones."
+        ],
+        "mistakes": [
+          "Ir con prisa.",
+          "Mover solo el cuello."
+        ],
+        "cues": [
+          "Vértebra a vértebra"
+        ]
+      },
+      "de": {
+        "name": "Cat-Cow",
+        "aliases": [
+          "Cat-Camel",
+          "Katze-Kuh",
+          "Katzenbuckel"
+        ],
+        "setup": [
+          "Geh in den Vierfüßlerstand, die Hände unter den Schultern, die Knie unter der Hüfte.",
+          "Starte mit geradem Rücken."
+        ],
+        "execution": [
+          "Mach einen runden Rücken Richtung Decke und zieh das Kinn zur Brust.",
+          "Lass dann den Bauch sinken und heb Brust und Steißbein.",
+          "Wechsle langsam zwischen beiden Positionen."
+        ],
+        "mistakes": [
+          "Hetzen.",
+          "Nur den Nacken bewegen."
+        ],
+        "cues": [
+          "Wirbel für Wirbel"
+        ]
+      },
+      "fr": {
+        "name": "Cat-Cow",
+        "aliases": [
+          "Cat-Camel",
+          "Chat-vache",
+          "Dos rond dos creux"
+        ],
+        "setup": [
+          "À quatre pattes, mains sous les épaules et genoux sous les hanches.",
+          "Pars dos plat."
+        ],
+        "execution": [
+          "Arrondis le dos vers le plafond et rentre le menton.",
+          "Puis laisse descendre le ventre et relève la poitrine et le coccyx.",
+          "Passe lentement de l'un à l'autre."
+        ],
+        "mistakes": [
+          "Aller trop vite.",
+          "Ne bouger que la nuque."
+        ],
+        "cues": [
+          "Vertèbre par vertèbre"
+        ]
+      },
+      "pt": {
+        "name": "Cat-Cow",
+        "aliases": [
+          "Cat-Camel",
+          "Gato-vaca",
+          "Gato e camelo"
+        ],
+        "setup": [
+          "Fique de quatro com as mãos embaixo dos ombros e os joelhos embaixo do quadril.",
+          "Comece com as costas retas."
+        ],
+        "execution": [
+          "Arredonde as costas para o teto e recolha o queixo.",
+          "Depois deixe a barriga cair e suba o peito e o cóccix.",
+          "Alterne devagar entre as duas posições."
+        ],
+        "mistakes": [
+          "Ter pressa.",
+          "Mexer só o pescoço."
+        ],
+        "cues": [
+          "Uma vértebra por vez"
+        ]
+      },
+      "it": {
+        "name": "Cat-Cow",
+        "aliases": [
+          "Cat-Camel",
+          "Gatto-mucca",
+          "Gatto e mucca",
+          "Gatto-cammello"
+        ],
+        "setup": [
+          "Mettiti in quadrupedia con le mani sotto le spalle e le ginocchia sotto le anche.",
+          "Parti con la schiena piatta."
+        ],
+        "execution": [
+          "Inarca la schiena verso il soffitto e porta il mento al petto.",
+          "Poi lascia scendere la pancia e solleva petto e coccige.",
+          "Passa lentamente da una posizione all'altra."
+        ],
+        "mistakes": [
+          "Andare di fretta.",
+          "Muovere solo il collo."
+        ],
+        "cues": [
+          "Una vertebra alla volta"
+        ]
+      },
+      "ja": {
+        "name": "Cat-Cow",
+        "aliases": [
+          "Cat-Camel",
+          "キャットアンドカウ",
+          "猫と牛のポーズ",
+          "キャットカウ"
+        ],
+        "setup": [
+          "手を肩の真下、膝を腰の真下にして四つ這いになります。",
+          "背中をまっすぐにした姿勢から始めます。"
+        ],
+        "execution": [
+          "背中を天井に向けて丸め、あごを引きます。",
+          "次にお腹を下ろし、胸と尾骨を持ち上げます。",
+          "2つの姿勢の間をゆっくり行き来します。"
+        ],
+        "mistakes": [
+          "急いで行う。",
+          "首だけを動かす。"
+        ],
+        "cues": [
+          "背骨を一つずつ動かす"
+        ]
+      },
+      "ko": {
+        "name": "Cat-Cow",
+        "aliases": [
+          "Cat-Camel",
+          "고양이 소 자세",
+          "캣카우"
+        ],
+        "setup": [
+          "손은 어깨 아래, 무릎은 골반 아래에 두고 네발 자세를 만들어요.",
+          "등을 평평하게 하고 시작해요."
+        ],
+        "execution": [
+          "등을 천장 쪽으로 둥글게 말고 턱을 당겨요.",
+          "그다음 배를 떨어뜨리고 가슴과 꼬리뼈를 들어요.",
+          "두 자세 사이를 천천히 오가요."
+        ],
+        "mistakes": [
+          "서두르기.",
+          "목만 움직이기."
+        ],
+        "cues": [
+          "척추 마디마디 움직이기"
+        ]
       }
     }
   },
@@ -284,6 +797,160 @@
         ],
         "cues": [
           "Kalçadan eğil, çökme"
+        ]
+      },
+      "es": {
+        "name": "Standing Hamstring Stretch",
+        "aliases": [
+          "Estiramiento de isquiotibiales de pie",
+          "Estiramiento de isquios"
+        ],
+        "setup": [
+          "Apoya un talón en un escalón bajo con la pierna recta.",
+          "Ponte erguido con las manos en la cadera."
+        ],
+        "execution": [
+          "Inclínate desde la cadera hasta notar un estiramiento detrás del muslo.",
+          "Mantén y luego cambia de lado."
+        ],
+        "mistakes": [
+          "Redondear la espalda para llegar más lejos.",
+          "Bloquear la rodilla con fuerza."
+        ],
+        "cues": [
+          "Bisagra, sin encorvarte"
+        ]
+      },
+      "de": {
+        "name": "Standing Hamstring Stretch",
+        "aliases": [
+          "Beinbeuger-Dehnung stehend",
+          "Oberschenkelrückseite dehnen"
+        ],
+        "setup": [
+          "Stell eine Ferse mit gestrecktem Bein auf eine niedrige Stufe.",
+          "Steh aufrecht, die Hände an der Hüfte."
+        ],
+        "execution": [
+          "Kipp aus der Hüfte nach vorn, bis du eine Dehnung hinten am Oberschenkel spürst.",
+          "Halten, dann die Seite wechseln."
+        ],
+        "mistakes": [
+          "Den Rücken runden, um weiter zu kommen.",
+          "Das Knie hart durchdrücken."
+        ],
+        "cues": [
+          "Aus der Hüfte, nicht einsacken"
+        ]
+      },
+      "fr": {
+        "name": "Standing Hamstring Stretch",
+        "aliases": [
+          "Étirement des ischios debout",
+          "Étirement ischio-jambiers"
+        ],
+        "setup": [
+          "Pose un talon sur une marche basse, jambe tendue.",
+          "Tiens-toi droit, mains sur les hanches."
+        ],
+        "execution": [
+          "Bascule vers l'avant depuis les hanches jusqu'à sentir un étirement derrière la cuisse.",
+          "Tiens, puis change de côté."
+        ],
+        "mistakes": [
+          "Arrondir le dos pour aller plus loin.",
+          "Verrouiller fort le genou."
+        ],
+        "cues": [
+          "Bascule, ne t'affaisse pas"
+        ]
+      },
+      "pt": {
+        "name": "Standing Hamstring Stretch",
+        "aliases": [
+          "Alongamento de posterior em pé",
+          "Alongamento de posterior de coxa"
+        ],
+        "setup": [
+          "Apoie um calcanhar em um degrau baixo com a perna esticada.",
+          "Fique em pé com as mãos no quadril."
+        ],
+        "execution": [
+          "Incline à frente a partir do quadril até sentir alongar atrás da coxa.",
+          "Segure e troque de lado."
+        ],
+        "mistakes": [
+          "Curvar as costas para ir mais longe.",
+          "Travar demais o joelho."
+        ],
+        "cues": [
+          "Incline, não curve"
+        ]
+      },
+      "it": {
+        "name": "Standing Hamstring Stretch",
+        "aliases": [
+          "Allungamento femorali in piedi",
+          "Stretching femorali"
+        ],
+        "setup": [
+          "Appoggia un tallone su un gradino basso con la gamba tesa.",
+          "Stai dritto con le mani sui fianchi."
+        ],
+        "execution": [
+          "Piegati in avanti dalle anche finché senti un allungamento dietro la coscia.",
+          "Mantieni, poi cambia lato."
+        ],
+        "mistakes": [
+          "Incurvare la schiena per arrivare più lontano.",
+          "Bloccare forte il ginocchio."
+        ],
+        "cues": [
+          "Dalle anche, non curvarti"
+        ]
+      },
+      "ja": {
+        "name": "Standing Hamstring Stretch",
+        "aliases": [
+          "立ったままのハムストリングストレッチ",
+          "ハムストリングストレッチ"
+        ],
+        "setup": [
+          "片方のかかとを低い段差に乗せ、脚をまっすぐにします。",
+          "手を腰に置いてまっすぐ立ちます。"
+        ],
+        "execution": [
+          "太ももの裏側にストレッチを感じるまで、股関節から前に倒れます。",
+          "保持してから反対側も行います。"
+        ],
+        "mistakes": [
+          "遠くまで届かせようと背中を丸める。",
+          "膝を強くロックする。"
+        ],
+        "cues": [
+          "股関節から倒す、背中は丸めない"
+        ]
+      },
+      "ko": {
+        "name": "Standing Hamstring Stretch",
+        "aliases": [
+          "서서 햄스트링 스트레칭",
+          "햄스트링 스트레칭"
+        ],
+        "setup": [
+          "다리를 편 채 한쪽 뒤꿈치를 낮은 스텝에 올려요.",
+          "손을 허리에 두고 곧게 서요."
+        ],
+        "execution": [
+          "허벅지 뒤가 늘어나는 느낌이 들 때까지 고관절에서부터 앞으로 숙여요.",
+          "버틴 뒤 반대쪽으로 바꿔요."
+        ],
+        "mistakes": [
+          "더 내려가려고 등 말기.",
+          "무릎을 세게 잠그기."
+        ],
+        "cues": [
+          "접기, 구부정하지 않게"
         ]
       }
     }
@@ -359,6 +1026,166 @@
         "cues": [
           "Sırtına nefes al"
         ]
+      },
+      "es": {
+        "name": "Child's Pose",
+        "aliases": [
+          "Child Pose",
+          "Postura del niño",
+          "Balasana"
+        ],
+        "setup": [
+          "Arrodíllate con los dedos gordos juntos y las rodillas separadas.",
+          "Siéntate hacia los talones."
+        ],
+        "execution": [
+          "Lleva las manos hacia delante y baja el pecho hacia el suelo.",
+          "Respira despacio hacia la espalda."
+        ],
+        "mistakes": [
+          "Forzar la cadera hacia abajo.",
+          "Aguantar la respiración."
+        ],
+        "cues": [
+          "Respira hacia la espalda"
+        ]
+      },
+      "de": {
+        "name": "Child's Pose",
+        "aliases": [
+          "Child Pose",
+          "Kindhaltung",
+          "Stellung des Kindes"
+        ],
+        "setup": [
+          "Knie dich hin, die großen Zehen zusammen, die Knie auseinander.",
+          "Setz dich zurück Richtung Fersen."
+        ],
+        "execution": [
+          "Lauf mit den Händen nach vorn und senk die Brust Richtung Boden.",
+          "Atme langsam in den Rücken."
+        ],
+        "mistakes": [
+          "Die Hüfte nach unten zwingen.",
+          "Die Luft anhalten."
+        ],
+        "cues": [
+          "In den Rücken atmen"
+        ]
+      },
+      "fr": {
+        "name": "Child's Pose",
+        "aliases": [
+          "Child Pose",
+          "Posture de l'enfant"
+        ],
+        "setup": [
+          "À genoux, gros orteils joints et genoux écartés.",
+          "Assieds-toi vers les talons."
+        ],
+        "execution": [
+          "Avance les mains et laisse la poitrine descendre vers le sol.",
+          "Respire lentement dans le dos."
+        ],
+        "mistakes": [
+          "Forcer les hanches vers le bas.",
+          "Bloquer la respiration."
+        ],
+        "cues": [
+          "Respire dans le dos"
+        ]
+      },
+      "pt": {
+        "name": "Child's Pose",
+        "aliases": [
+          "Child Pose",
+          "Postura da criança",
+          "Alongamento da criança"
+        ],
+        "setup": [
+          "Ajoelhe com os dedões juntos e os joelhos afastados.",
+          "Sente para trás em direção aos calcanhares."
+        ],
+        "execution": [
+          "Leve as mãos à frente e deixe o peito descer em direção ao chão.",
+          "Respire devagar levando o ar para as costas."
+        ],
+        "mistakes": [
+          "Forçar o quadril para baixo.",
+          "Prender a respiração."
+        ],
+        "cues": [
+          "Respire nas costas"
+        ]
+      },
+      "it": {
+        "name": "Child's Pose",
+        "aliases": [
+          "Child Pose",
+          "Posizione del bambino",
+          "Balasana"
+        ],
+        "setup": [
+          "Inginocchiati con gli alluci uniti e le ginocchia divaricate.",
+          "Siediti indietro verso i talloni."
+        ],
+        "execution": [
+          "Porta le mani in avanti e lascia scendere il petto verso il pavimento.",
+          "Respira lentamente verso la schiena."
+        ],
+        "mistakes": [
+          "Forzare le anche verso il basso.",
+          "Trattenere il respiro."
+        ],
+        "cues": [
+          "Respira nella schiena"
+        ]
+      },
+      "ja": {
+        "name": "Child's Pose",
+        "aliases": [
+          "Child Pose",
+          "チャイルドポーズ",
+          "子どものポーズ"
+        ],
+        "setup": [
+          "両足の親指をそろえ、膝を開いて膝立ちになります。",
+          "お尻をかかとの方へ下ろします。"
+        ],
+        "execution": [
+          "手を前に歩かせ、胸を床の方へ下ろします。",
+          "背中に息を入れるようにゆっくり呼吸します。"
+        ],
+        "mistakes": [
+          "無理に腰を下ろす。",
+          "息を止める。"
+        ],
+        "cues": [
+          "背中に息を入れる"
+        ]
+      },
+      "ko": {
+        "name": "Child's Pose",
+        "aliases": [
+          "Child Pose",
+          "아기 자세",
+          "차일드 포즈"
+        ],
+        "setup": [
+          "엄지발가락을 붙이고 무릎은 벌려 꿇어앉아요.",
+          "뒤꿈치 쪽으로 엉덩이를 내려앉아요."
+        ],
+        "execution": [
+          "손을 앞으로 걸어 나가며 가슴을 바닥 쪽으로 내려요.",
+          "등으로 천천히 숨을 쉬어요."
+        ],
+        "mistakes": [
+          "골반을 억지로 내리기.",
+          "숨 참기."
+        ],
+        "cues": [
+          "등으로 숨쉬기"
+        ]
       }
     }
   },
@@ -430,6 +1257,159 @@
         "cues": [
           "Uzun lunge, büyük uzanış"
         ]
+      },
+      "es": {
+        "name": "World's Greatest Stretch",
+        "aliases": [
+          "El mejor estiramiento del mundo",
+          "Estiramiento en zancada con rotación"
+        ],
+        "setup": [
+          "Da un paso a una zancada larga con la rodilla de atrás recta.",
+          "Apoya ambas manos en el suelo por dentro del pie delantero."
+        ],
+        "execution": [
+          "Baja el codo interior hacia el empeine delantero.",
+          "Gira y lleva ese brazo hacia el techo.",
+          "Devuelve la mano, estira la pierna delantera para estirar el isquiotibial y luego cambia de lado."
+        ],
+        "mistakes": [
+          "Pasar por las posiciones con prisa.",
+          "Dejar que se doble la rodilla de atrás."
+        ],
+        "cues": [
+          "Zancada larga, gran alcance"
+        ]
+      },
+      "de": {
+        "name": "World's Greatest Stretch",
+        "aliases": [],
+        "setup": [
+          "Geh in einen langen Ausfallschritt, das hintere Knie gestreckt.",
+          "Stell beide Hände innen neben dem vorderen Fuß auf den Boden."
+        ],
+        "execution": [
+          "Senk den inneren Ellbogen Richtung vorderen Fußrist.",
+          "Dreh dich auf und streck diesen Arm zur Decke.",
+          "Bring die Hand zurück, streck das vordere Bein, um den Beinbeuger zu dehnen, dann die Seite wechseln."
+        ],
+        "mistakes": [
+          "Durch die Positionen hetzen.",
+          "Das hintere Knie beugen."
+        ],
+        "cues": [
+          "Langer Schritt, weit greifen"
+        ]
+      },
+      "fr": {
+        "name": "World's Greatest Stretch",
+        "aliases": [
+          "Meilleur étirement du monde",
+          "Fente avec rotation"
+        ],
+        "setup": [
+          "Fais une grande fente, genou arrière tendu.",
+          "Pose les deux mains au sol à l'intérieur du pied avant."
+        ],
+        "execution": [
+          "Descends le coude intérieur vers le cou-de-pied avant.",
+          "Fais une rotation et tends ce bras vers le plafond.",
+          "Repose la main, tends la jambe avant pour étirer l'ischio, puis change de côté."
+        ],
+        "mistakes": [
+          "Enchaîner les positions trop vite.",
+          "Laisser plier le genou arrière."
+        ],
+        "cues": [
+          "Grande fente, grande ouverture"
+        ]
+      },
+      "pt": {
+        "name": "World's Greatest Stretch",
+        "aliases": [
+          "Melhor alongamento do mundo",
+          "Alongamento completo em afundo"
+        ],
+        "setup": [
+          "Dê um passo longo em afundo com o joelho de trás esticado.",
+          "Apoie as duas mãos no chão por dentro do pé da frente."
+        ],
+        "execution": [
+          "Desça o cotovelo de dentro em direção ao peito do pé da frente.",
+          "Gire e leve esse braço em direção ao teto.",
+          "Volte a mão, estique a perna da frente para alongar o posterior e troque de lado."
+        ],
+        "mistakes": [
+          "Passar rápido pelas posições.",
+          "Deixar o joelho de trás dobrar."
+        ],
+        "cues": [
+          "Afundo longo, alcance amplo"
+        ]
+      },
+      "it": {
+        "name": "World's Greatest Stretch",
+        "aliases": [],
+        "setup": [
+          "Fai un affondo lungo con il ginocchio dietro teso.",
+          "Appoggia entrambe le mani a terra all'interno del piede avanti."
+        ],
+        "execution": [
+          "Porta il gomito interno verso il collo del piede avanti.",
+          "Ruota e allunga quel braccio verso il soffitto.",
+          "Riporta la mano a terra, distendi la gamba avanti per allungare il femorale, poi cambia lato."
+        ],
+        "mistakes": [
+          "Passare troppo in fretta da una posizione all'altra.",
+          "Lasciar piegare il ginocchio dietro."
+        ],
+        "cues": [
+          "Affondo lungo, allungati"
+        ]
+      },
+      "ja": {
+        "name": "World's Greatest Stretch",
+        "aliases": [
+          "ワールドグレイテストストレッチ"
+        ],
+        "setup": [
+          "後ろの膝を伸ばして大きくランジします。",
+          "前足の内側に両手を床につきます。"
+        ],
+        "execution": [
+          "内側の肘を前足の土踏まずに向けて下ろします。",
+          "上体をひねり、その腕を天井へ伸ばします。",
+          "手を戻し、前脚を伸ばしてハムストリングスを伸ばしてから、反対側も行います。"
+        ],
+        "mistakes": [
+          "各姿勢を急いで通過する。",
+          "後ろの膝が曲がる。"
+        ],
+        "cues": [
+          "大きくランジ、大きく伸ばす"
+        ]
+      },
+      "ko": {
+        "name": "World's Greatest Stretch",
+        "aliases": [
+          "월드 그레이티스트 스트레칭"
+        ],
+        "setup": [
+          "뒷무릎을 편 채 크게 런지 자세를 잡아요.",
+          "양손을 앞발 안쪽 바닥에 짚어요."
+        ],
+        "execution": [
+          "안쪽 팔꿈치를 앞발 안쪽 쪽으로 내려요.",
+          "몸을 돌려 그 팔을 천장으로 뻗어요.",
+          "손을 다시 짚고 앞다리를 펴서 햄스트링을 늘린 뒤 반대쪽으로 바꿔요."
+        ],
+        "mistakes": [
+          "자세를 서둘러 넘기기.",
+          "뒷무릎이 굽기."
+        ],
+        "cues": [
+          "긴 런지, 크게 뻗기"
+        ]
       }
     }
   },
@@ -499,6 +1479,172 @@
         ],
         "cues": [
           "Dik otur, kalçadan eğil"
+        ]
+      },
+      "es": {
+        "name": "Butterfly Stretch",
+        "aliases": [
+          "Seated Groin Stretch",
+          "Estiramiento de mariposa",
+          "Mariposa",
+          "Estiramiento de aductores"
+        ],
+        "setup": [
+          "Siéntate con las plantas de los pies juntas y las rodillas abiertas.",
+          "Sujeta los pies con las manos."
+        ],
+        "execution": [
+          "Siéntate erguido e inclínate suavemente desde la cadera.",
+          "Mantén y respira."
+        ],
+        "mistakes": [
+          "Redondear la espalda.",
+          "Empujar fuerte las rodillas hacia abajo."
+        ],
+        "cues": [
+          "Erguido, inclina desde la cadera"
+        ]
+      },
+      "de": {
+        "name": "Butterfly Stretch",
+        "aliases": [
+          "Seated Groin Stretch",
+          "Schmetterling",
+          "Adduktoren-Dehnung"
+        ],
+        "setup": [
+          "Setz dich hin, die Fußsohlen aneinander, die Knie fallen nach außen.",
+          "Halte die Füße mit den Händen."
+        ],
+        "execution": [
+          "Sitz aufrecht und lehn dich sanft aus der Hüfte nach vorn.",
+          "Halten und atmen."
+        ],
+        "mistakes": [
+          "Den Rücken runden.",
+          "Die Knie fest nach unten drücken."
+        ],
+        "cues": [
+          "Aufrecht, aus der Hüfte"
+        ]
+      },
+      "fr": {
+        "name": "Butterfly Stretch",
+        "aliases": [
+          "Seated Groin Stretch",
+          "Étirement papillon",
+          "Papillon",
+          "Étirement des adducteurs assis"
+        ],
+        "setup": [
+          "Assieds-toi plante des pieds l'une contre l'autre, genoux vers l'extérieur.",
+          "Tiens tes pieds avec les mains."
+        ],
+        "execution": [
+          "Redresse-toi et penche-toi doucement vers l'avant depuis les hanches.",
+          "Tiens et respire."
+        ],
+        "mistakes": [
+          "Arrondir le dos.",
+          "Pousser fort sur les genoux."
+        ],
+        "cues": [
+          "Dos droit, bascule des hanches"
+        ]
+      },
+      "pt": {
+        "name": "Butterfly Stretch",
+        "aliases": [
+          "Seated Groin Stretch",
+          "Alongamento borboleta",
+          "Borboleta",
+          "Alongamento de adutores sentado"
+        ],
+        "setup": [
+          "Sente com as solas dos pés juntas e os joelhos caindo para fora.",
+          "Segure os pés com as mãos."
+        ],
+        "execution": [
+          "Sente com a postura alta e incline à frente a partir do quadril, com suavidade.",
+          "Segure e respire."
+        ],
+        "mistakes": [
+          "Curvar as costas.",
+          "Empurrar os joelhos para baixo com força."
+        ],
+        "cues": [
+          "Postura alta, incline do quadril"
+        ]
+      },
+      "it": {
+        "name": "Butterfly Stretch",
+        "aliases": [
+          "Seated Groin Stretch",
+          "Farfalla",
+          "Allungamento a farfalla",
+          "Allungamento adduttori"
+        ],
+        "setup": [
+          "Siediti con le piante dei piedi unite e le ginocchia aperte verso l'esterno.",
+          "Tieni i piedi con le mani."
+        ],
+        "execution": [
+          "Siediti dritto e inclinati delicatamente in avanti dalle anche.",
+          "Mantieni e respira."
+        ],
+        "mistakes": [
+          "Incurvare la schiena.",
+          "Spingere forte le ginocchia verso il basso."
+        ],
+        "cues": [
+          "Schiena dritta, inclinati dalle anche"
+        ]
+      },
+      "ja": {
+        "name": "Butterfly Stretch",
+        "aliases": [
+          "Seated Groin Stretch",
+          "バタフライストレッチ",
+          "開脚ストレッチ",
+          "あぐらストレッチ"
+        ],
+        "setup": [
+          "足裏同士を合わせ、膝を外に開いて座ります。",
+          "両手で足を持ちます。"
+        ],
+        "execution": [
+          "背筋を伸ばして座り、股関節からゆっくり前に倒れます。",
+          "呼吸しながら保持します。"
+        ],
+        "mistakes": [
+          "背中を丸める。",
+          "膝を強く押し下げる。"
+        ],
+        "cues": [
+          "背筋を伸ばし、股関節から倒す"
+        ]
+      },
+      "ko": {
+        "name": "Butterfly Stretch",
+        "aliases": [
+          "Seated Groin Stretch",
+          "나비 자세",
+          "버터플라이 스트레칭"
+        ],
+        "setup": [
+          "발바닥을 맞붙이고 무릎은 바깥으로 벌어지게 앉아요.",
+          "손으로 발을 잡아요."
+        ],
+        "execution": [
+          "곧게 앉은 채 고관절에서부터 살짝 앞으로 숙여요.",
+          "숨 쉬며 버텨요."
+        ],
+        "mistakes": [
+          "등 말기.",
+          "무릎을 세게 누르기."
+        ],
+        "cues": [
+          "곧게 앉아, 고관절부터 숙이기"
         ]
       }
     }
@@ -572,6 +1718,166 @@
         "cues": [
           "Nazikçe ters yöne dön"
         ]
+      },
+      "es": {
+        "name": "Doorway Chest Stretch",
+        "aliases": [
+          "Doorway Pec Stretch",
+          "Estiramiento de pecho en el marco",
+          "Estiramiento de pectoral en puerta"
+        ],
+        "setup": [
+          "Ponte en el marco de una puerta y apoya el antebrazo en él con el codo a la altura del hombro.",
+          "Da un paso adelante con el pie del mismo lado."
+        ],
+        "execution": [
+          "Gira el pecho suavemente hacia el otro lado hasta notar un estiramiento en el pecho.",
+          "Mantén y luego cambia de lado."
+        ],
+        "mistakes": [
+          "Forzar hasta sentir dolor en la parte delantera del hombro.",
+          "Subir los hombros."
+        ],
+        "cues": [
+          "Giro suave"
+        ]
+      },
+      "de": {
+        "name": "Doorway Chest Stretch",
+        "aliases": [
+          "Doorway Pec Stretch",
+          "Brustdehnung im Türrahmen"
+        ],
+        "setup": [
+          "Stell dich in einen Türrahmen und leg den Unterarm an den Rahmen, der Ellbogen auf Schulterhöhe.",
+          "Mach mit dem Fuß derselben Seite einen Schritt nach vorn."
+        ],
+        "execution": [
+          "Dreh die Brust sanft weg, bis du eine Dehnung in der Brust spürst.",
+          "Halten, dann die Seite wechseln."
+        ],
+        "mistakes": [
+          "Bis in den Schmerz vorne an der Schulter drücken.",
+          "Die Schultern hochziehen."
+        ],
+        "cues": [
+          "Sanft wegdrehen"
+        ]
+      },
+      "fr": {
+        "name": "Doorway Chest Stretch",
+        "aliases": [
+          "Doorway Pec Stretch",
+          "Étirement des pectoraux à la porte",
+          "Étirement pecs encadrement"
+        ],
+        "setup": [
+          "Place-toi dans l'encadrement d'une porte, avant-bras contre le montant, coude à hauteur d'épaule.",
+          "Avance le pied du même côté."
+        ],
+        "execution": [
+          "Tourne doucement la poitrine à l'opposé jusqu'à sentir l'étirement des pectoraux.",
+          "Tiens, puis change de côté."
+        ],
+        "mistakes": [
+          "Forcer jusqu'à la douleur à l'avant de l'épaule.",
+          "Hausser les épaules."
+        ],
+        "cues": [
+          "Rotation douce"
+        ]
+      },
+      "pt": {
+        "name": "Doorway Chest Stretch",
+        "aliases": [
+          "Doorway Pec Stretch",
+          "Alongamento de peito na porta",
+          "Alongamento de peitoral"
+        ],
+        "setup": [
+          "Fique em um vão de porta e apoie o antebraço no batente com o cotovelo na altura do ombro.",
+          "Dê um passo à frente com o pé do mesmo lado."
+        ],
+        "execution": [
+          "Gire o peito suavemente para o outro lado até sentir alongar o peito.",
+          "Segure e troque de lado."
+        ],
+        "mistakes": [
+          "Forçar até doer a frente do ombro.",
+          "Subir os ombros."
+        ],
+        "cues": [
+          "Gire suave"
+        ]
+      },
+      "it": {
+        "name": "Doorway Chest Stretch",
+        "aliases": [
+          "Doorway Pec Stretch",
+          "Allungamento pettorali alla porta",
+          "Stretching pettorali"
+        ],
+        "setup": [
+          "Mettiti sotto una porta e appoggia l'avambraccio allo stipite con il gomito all'altezza della spalla.",
+          "Fai un passo avanti con il piede dello stesso lato."
+        ],
+        "execution": [
+          "Ruota delicatamente il petto dalla parte opposta finché senti un allungamento nel petto.",
+          "Mantieni, poi cambia lato."
+        ],
+        "mistakes": [
+          "Spingere fino al dolore nella parte anteriore della spalla.",
+          "Alzare le spalle."
+        ],
+        "cues": [
+          "Ruota piano"
+        ]
+      },
+      "ja": {
+        "name": "Doorway Chest Stretch",
+        "aliases": [
+          "Doorway Pec Stretch",
+          "胸のストレッチ",
+          "ドアストレッチ"
+        ],
+        "setup": [
+          "戸口に立ち、肘を肩の高さにして前腕を枠に当てます。",
+          "同じ側の足を一歩前に踏み出します。"
+        ],
+        "execution": [
+          "胸にストレッチを感じるまで、胸をゆっくり反対側に向けます。",
+          "保持してから反対側も行います。"
+        ],
+        "mistakes": [
+          "肩の前側が痛むほど押し込む。",
+          "肩をすくめる。"
+        ],
+        "cues": [
+          "ゆっくり反対へ向ける"
+        ]
+      },
+      "ko": {
+        "name": "Doorway Chest Stretch",
+        "aliases": [
+          "Doorway Pec Stretch",
+          "문틀 가슴 스트레칭",
+          "가슴 스트레칭"
+        ],
+        "setup": [
+          "문틀에 서서 팔꿈치를 어깨 높이에 두고 팔뚝을 문틀에 대요.",
+          "같은 쪽 발을 앞으로 내딛어요."
+        ],
+        "execution": [
+          "가슴이 늘어나는 느낌이 들 때까지 가슴을 반대쪽으로 살짝 돌려요.",
+          "버틴 뒤 반대쪽으로 바꿔요."
+        ],
+        "mistakes": [
+          "어깨 앞쪽에 통증이 있는데도 밀어붙이기.",
+          "어깨 으쓱하기."
+        ],
+        "cues": [
+          "살짝 돌리기"
+        ]
       }
     }
   },
@@ -638,6 +1944,155 @@
         ],
         "cues": [
           "Gövde dik, kalça sıkı"
+        ]
+      },
+      "es": {
+        "name": "Couch Stretch",
+        "aliases": [
+          "Estiramiento del sofá",
+          "Estiramiento de cuádriceps en pared"
+        ],
+        "setup": [
+          "Arrodíllate de espaldas a una pared o un sofá y apoya una espinilla contra ella.",
+          "Lleva el otro pie adelante en media rodilla."
+        ],
+        "execution": [
+          "Sube el torso hasta quedar erguido y aprieta el glúteo de atrás.",
+          "Mantén y luego cambia de lado."
+        ],
+        "mistakes": [
+          "Arquear la zona lumbar.",
+          "Forzar una posición en la que no puedes respirar."
+        ],
+        "cues": [
+          "Torso alto, glúteo activo"
+        ]
+      },
+      "de": {
+        "name": "Couch Stretch",
+        "aliases": [
+          "Sofa-Dehnung",
+          "Quadrizeps-Dehnung an der Wand"
+        ],
+        "setup": [
+          "Knie dich mit dem Rücken zu einer Wand oder einem Sofa hin und schieb ein Schienbein daran hoch.",
+          "Stell den anderen Fuß nach vorn in den Halbkniestand."
+        ],
+        "execution": [
+          "Richte den Oberkörper auf und spann den hinteren Po an.",
+          "Halten, dann die Seite wechseln."
+        ],
+        "mistakes": [
+          "Ins Hohlkreuz gehen.",
+          "In eine Position gehen, in der du nicht mehr atmen kannst."
+        ],
+        "cues": [
+          "Aufrecht, Po an"
+        ]
+      },
+      "fr": {
+        "name": "Couch Stretch",
+        "aliases": [
+          "Étirement du canapé",
+          "Étirement quadriceps psoas au mur"
+        ],
+        "setup": [
+          "À genoux dos à un mur ou un canapé, remonte un tibia contre celui-ci.",
+          "Amène l'autre pied devant toi en demi-génuflexion."
+        ],
+        "execution": [
+          "Redresse le buste et serre le fessier arrière.",
+          "Tiens, puis change de côté."
+        ],
+        "mistakes": [
+          "Cambrer le bas du dos.",
+          "Forcer une position où tu ne peux plus respirer."
+        ],
+        "cues": [
+          "Buste droit, fessier serré"
+        ]
+      },
+      "pt": {
+        "name": "Couch Stretch",
+        "aliases": [
+          "Alongamento no sofá",
+          "Alongamento de quadríceps na parede"
+        ],
+        "setup": [
+          "Ajoelhe de costas para uma parede ou sofá e apoie uma canela nela.",
+          "Traga o outro pé à frente em meio ajoelhado."
+        ],
+        "execution": [
+          "Suba o tronco na vertical e contraia o glúteo de trás.",
+          "Segure e troque de lado."
+        ],
+        "mistakes": [
+          "Arquear a lombar.",
+          "Forçar uma posição em que você não consegue respirar."
+        ],
+        "cues": [
+          "Tronco alto, glúteo ativo"
+        ]
+      },
+      "it": {
+        "name": "Couch Stretch",
+        "aliases": [],
+        "setup": [
+          "Inginocchiati di spalle a un muro o a un divano e fai salire uno stinco contro di esso.",
+          "Porta l'altro piede avanti, con un ginocchio a terra."
+        ],
+        "execution": [
+          "Solleva il busto in verticale e contrai il gluteo della gamba dietro.",
+          "Mantieni, poi cambia lato."
+        ],
+        "mistakes": [
+          "Inarcare la zona lombare.",
+          "Forzare una posizione in cui non riesci a respirare."
+        ],
+        "cues": [
+          "Busto alto, gluteo attivo"
+        ]
+      },
+      "ja": {
+        "name": "Couch Stretch",
+        "aliases": [
+          "カウチストレッチ"
+        ],
+        "setup": [
+          "壁かソファに背を向けて膝立ちになり、片方のすねを壁に沿わせます。",
+          "もう一方の足を前に出して片膝立ちになります。"
+        ],
+        "execution": [
+          "上体をまっすぐ起こし、後ろ脚の臀筋を締めます。",
+          "保持してから反対側も行います。"
+        ],
+        "mistakes": [
+          "腰を反らす。",
+          "呼吸ができないほど無理な姿勢をとる。"
+        ],
+        "cues": [
+          "上体は高く、臀筋を締める"
+        ]
+      },
+      "ko": {
+        "name": "Couch Stretch",
+        "aliases": [
+          "카우치 스트레칭"
+        ],
+        "setup": [
+          "벽이나 소파를 등지고 무릎을 꿇고 한쪽 정강이를 그 위로 붙여 올려요.",
+          "다른 발을 앞으로 가져와 한쪽 무릎 꿇은 자세를 만들어요."
+        ],
+        "execution": [
+          "상체를 곧게 세우고 뒤쪽 둔근을 조여요.",
+          "버틴 뒤 반대쪽으로 바꿔요."
+        ],
+        "mistakes": [
+          "허리 꺾기.",
+          "숨을 못 쉴 정도로 무리하기."
+        ],
+        "cues": [
+          "상체 세우고, 둔근 조이기"
         ]
       }
     }
@@ -708,6 +2163,167 @@
         ],
         "cues": [
           "Topuk yerde"
+        ]
+      },
+      "es": {
+        "name": "Wall Calf Stretch",
+        "aliases": [
+          "Standing Calf Stretch",
+          "Estiramiento de gemelos en pared",
+          "Estiramiento de pantorrilla"
+        ],
+        "setup": [
+          "Apoya las manos en una pared y lleva un pie atrás.",
+          "Mantén la pierna de atrás recta y el talón en el suelo."
+        ],
+        "execution": [
+          "Lleva la cadera hacia la pared hasta notar un estiramiento en la pantorrilla.",
+          "Mantén y luego cambia de lado."
+        ],
+        "mistakes": [
+          "Levantar el talón de atrás.",
+          "Girar el pie de atrás hacia fuera."
+        ],
+        "cues": [
+          "Talón abajo"
+        ]
+      },
+      "de": {
+        "name": "Wall Calf Stretch",
+        "aliases": [
+          "Standing Calf Stretch",
+          "Wadendehnung an der Wand"
+        ],
+        "setup": [
+          "Leg die Hände an eine Wand und stell einen Fuß nach hinten.",
+          "Halte das hintere Bein gestreckt, die Ferse am Boden."
+        ],
+        "execution": [
+          "Schieb die Hüfte Richtung Wand, bis du eine Dehnung in der Wade spürst.",
+          "Halten, dann die Seite wechseln."
+        ],
+        "mistakes": [
+          "Die hintere Ferse anheben.",
+          "Den hinteren Fuß nach außen drehen."
+        ],
+        "cues": [
+          "Ferse unten"
+        ]
+      },
+      "fr": {
+        "name": "Wall Calf Stretch",
+        "aliases": [
+          "Standing Calf Stretch",
+          "Étirement des mollets au mur",
+          "Étirement mollet debout"
+        ],
+        "setup": [
+          "Pose les mains sur un mur et recule un pied.",
+          "Garde la jambe arrière tendue et le talon au sol."
+        ],
+        "execution": [
+          "Avance les hanches vers le mur jusqu'à sentir l'étirement du mollet.",
+          "Tiens, puis change de côté."
+        ],
+        "mistakes": [
+          "Décoller le talon arrière.",
+          "Tourner le pied arrière vers l'extérieur."
+        ],
+        "cues": [
+          "Talon au sol"
+        ]
+      },
+      "pt": {
+        "name": "Wall Calf Stretch",
+        "aliases": [
+          "Standing Calf Stretch",
+          "Alongamento de panturrilha na parede",
+          "Alongamento de panturrilha"
+        ],
+        "setup": [
+          "Apoie as mãos em uma parede e leve um pé para trás.",
+          "Mantenha a perna de trás esticada e o calcanhar no chão."
+        ],
+        "execution": [
+          "Leve o quadril em direção à parede até sentir alongar a panturrilha.",
+          "Segure e troque de lado."
+        ],
+        "mistakes": [
+          "Tirar o calcanhar de trás do chão.",
+          "Virar o pé de trás para fora."
+        ],
+        "cues": [
+          "Calcanhar no chão"
+        ]
+      },
+      "it": {
+        "name": "Wall Calf Stretch",
+        "aliases": [
+          "Standing Calf Stretch",
+          "Allungamento polpacci al muro",
+          "Stretching polpacci"
+        ],
+        "setup": [
+          "Appoggia le mani a un muro e porta un piede indietro.",
+          "Tieni la gamba dietro tesa e il tallone a terra."
+        ],
+        "execution": [
+          "Porta le anche verso il muro finché senti un allungamento nel polpaccio.",
+          "Mantieni, poi cambia lato."
+        ],
+        "mistakes": [
+          "Sollevare il tallone dietro.",
+          "Ruotare in fuori il piede dietro."
+        ],
+        "cues": [
+          "Tallone giù"
+        ]
+      },
+      "ja": {
+        "name": "Wall Calf Stretch",
+        "aliases": [
+          "Standing Calf Stretch",
+          "ふくらはぎのストレッチ",
+          "カーフストレッチ",
+          "アキレス腱伸ばし"
+        ],
+        "setup": [
+          "壁に手をつき、片足を後ろに引きます。",
+          "後ろ脚をまっすぐにし、かかとを床につけておきます。"
+        ],
+        "execution": [
+          "ふくらはぎにストレッチを感じるまで、腰を壁の方へ寄せます。",
+          "保持してから反対側も行います。"
+        ],
+        "mistakes": [
+          "後ろのかかとが浮く。",
+          "後ろ足のつま先が外を向く。"
+        ],
+        "cues": [
+          "かかとは床に"
+        ]
+      },
+      "ko": {
+        "name": "Wall Calf Stretch",
+        "aliases": [
+          "Standing Calf Stretch",
+          "벽 종아리 스트레칭",
+          "종아리 스트레칭"
+        ],
+        "setup": [
+          "손을 벽에 대고 한 발을 뒤로 빼요.",
+          "뒷다리는 곧게, 뒤꿈치는 바닥에 둬요."
+        ],
+        "execution": [
+          "종아리가 늘어나는 느낌이 들 때까지 골반을 벽 쪽으로 기울여요.",
+          "버틴 뒤 반대쪽으로 바꿔요."
+        ],
+        "mistakes": [
+          "뒤 뒤꿈치 들기.",
+          "뒷발을 바깥으로 돌리기."
+        ],
+        "cues": [
+          "뒤꿈치는 바닥에"
         ]
       }
     }
@@ -782,6 +2398,167 @@
         "cues": [
           "Dik otur, yavaş çevir"
         ]
+      },
+      "es": {
+        "name": "90/90 Hip Switch",
+        "aliases": [
+          "90-90 Hip Stretch",
+          "Cambio de cadera 90/90",
+          "Estiramiento 90/90"
+        ],
+        "setup": [
+          "Siéntate con ambas rodillas dobladas a 90 grados, una pierna delante y otra al lado.",
+          "Siéntate erguido con las manos detrás si lo necesitas."
+        ],
+        "execution": [
+          "Gira ambas rodillas al otro lado sin levantar los pies.",
+          "Siéntate erguido en cada posición antes de volver."
+        ],
+        "mistakes": [
+          "Redondear la espalda.",
+          "Balancear las rodillas rápido."
+        ],
+        "cues": [
+          "Erguido, gira lento"
+        ]
+      },
+      "de": {
+        "name": "90/90 Hip Switch",
+        "aliases": [
+          "90-90 Hip Stretch",
+          "90/90 Hüftwechsel"
+        ],
+        "setup": [
+          "Setz dich hin, beide Knie 90 Grad gebeugt, ein Bein vor dir, eins zur Seite.",
+          "Sitz aufrecht, bei Bedarf die Hände hinter dir aufgestützt."
+        ],
+        "execution": [
+          "Dreh beide Knie zur anderen Seite, ohne die Füße anzuheben.",
+          "Sitz in jeder Position aufrecht, bevor du zurückwechselst."
+        ],
+        "mistakes": [
+          "Den Rücken runden.",
+          "Die Knie schnell rüberschwingen."
+        ],
+        "cues": [
+          "Aufrecht, langsam drehen"
+        ]
+      },
+      "fr": {
+        "name": "90/90 Hip Switch",
+        "aliases": [
+          "90-90 Hip Stretch",
+          "Étirement 90/90",
+          "Rotation de hanches 90/90"
+        ],
+        "setup": [
+          "Assieds-toi les deux genoux pliés à 90 degrés, une jambe devant toi et une sur le côté.",
+          "Tiens-toi droit, mains derrière toi si besoin."
+        ],
+        "execution": [
+          "Bascule les deux genoux de l'autre côté sans décoller les pieds.",
+          "Redresse-toi dans chaque position avant de revenir."
+        ],
+        "mistakes": [
+          "Arrondir le dos.",
+          "Balancer les genoux vite."
+        ],
+        "cues": [
+          "Dos droit, rotation lente"
+        ]
+      },
+      "pt": {
+        "name": "90/90 Hip Switch",
+        "aliases": [
+          "90-90 Hip Stretch",
+          "Rotação de quadril 90/90",
+          "Alongamento 90/90"
+        ],
+        "setup": [
+          "Sente com os dois joelhos dobrados a 90 graus, uma perna à sua frente e outra ao lado.",
+          "Sente com a postura alta, com as mãos atrás se precisar."
+        ],
+        "execution": [
+          "Gire os dois joelhos para o outro lado sem tirar os pés do chão.",
+          "Sente com a postura alta em cada posição antes de voltar."
+        ],
+        "mistakes": [
+          "Curvar as costas.",
+          "Jogar os joelhos rápido."
+        ],
+        "cues": [
+          "Postura alta, gire devagar"
+        ]
+      },
+      "it": {
+        "name": "90/90 Hip Switch",
+        "aliases": [
+          "90-90 Hip Stretch",
+          "90/90"
+        ],
+        "setup": [
+          "Siediti con entrambe le ginocchia piegate a 90 gradi, una gamba davanti e una di lato.",
+          "Stai con la schiena dritta, con le mani dietro se serve."
+        ],
+        "execution": [
+          "Ruota entrambe le ginocchia dall'altro lato senza sollevare i piedi.",
+          "Raddrizza la schiena in ogni posizione prima di tornare indietro."
+        ],
+        "mistakes": [
+          "Incurvare la schiena.",
+          "Far oscillare le ginocchia velocemente."
+        ],
+        "cues": [
+          "Schiena dritta, ruota lento"
+        ]
+      },
+      "ja": {
+        "name": "90/90 Hip Switch",
+        "aliases": [
+          "90-90 Hip Stretch",
+          "90",
+          "90ストレッチ",
+          "90-90ヒップスイッチ"
+        ],
+        "setup": [
+          "両膝を90度に曲げ、片脚を前、もう片脚を横にして座ります。",
+          "必要なら手を後ろについて背筋を伸ばして座ります。"
+        ],
+        "execution": [
+          "足を浮かせずに、両膝を反対側へ倒します。",
+          "戻す前に、それぞれの姿勢で背筋を伸ばして座ります。"
+        ],
+        "mistakes": [
+          "背中を丸める。",
+          "膝を素早く振る。"
+        ],
+        "cues": [
+          "背筋を伸ばし、ゆっくり回す"
+        ]
+      },
+      "ko": {
+        "name": "90/90 Hip Switch",
+        "aliases": [
+          "90-90 Hip Stretch",
+          "90",
+          "90 스트레칭",
+          "90 90 고관절 스트레칭"
+        ],
+        "setup": [
+          "양 무릎을 90도로 굽혀 한 다리는 앞에, 다른 다리는 옆에 두고 앉아요.",
+          "필요하면 손을 뒤에 짚고 곧게 앉아요."
+        ],
+        "execution": [
+          "발을 들지 않고 양 무릎을 반대쪽으로 돌려요.",
+          "각 자세에서 곧게 앉은 뒤 다시 바꿔요."
+        ],
+        "mistakes": [
+          "등 말기.",
+          "무릎을 빠르게 휘두르기."
+        ],
+        "cues": [
+          "곧게 앉아, 천천히 돌리기"
+        ]
       }
     }
   },
@@ -855,6 +2632,166 @@
         "cues": [
           "Dizler yerde, göğüs dönsün"
         ]
+      },
+      "es": {
+        "name": "Thoracic Open Book",
+        "aliases": [
+          "Open Book Stretch",
+          "Libro abierto",
+          "Rotación torácica de lado"
+        ],
+        "setup": [
+          "Túmbate de lado con las rodillas dobladas a 90 grados y los brazos estirados delante.",
+          "Mantén las rodillas juntas en el suelo."
+        ],
+        "execution": [
+          "Abre el brazo de arriba cruzando el cuerpo y gira el pecho hacia el techo.",
+          "Vuelve despacio y repite, luego cambia de lado."
+        ],
+        "mistakes": [
+          "Dejar que se levanten las rodillas.",
+          "Forzar el brazo hasta el suelo."
+        ],
+        "cues": [
+          "Rodillas abajo, gira el pecho"
+        ]
+      },
+      "de": {
+        "name": "Thoracic Open Book",
+        "aliases": [
+          "Open Book Stretch",
+          "Offenes Buch",
+          "BWS-Rotation"
+        ],
+        "setup": [
+          "Leg dich auf die Seite, die Knie 90 Grad gebeugt, die Arme gerade vor dir.",
+          "Halte die Knie zusammen am Boden."
+        ],
+        "execution": [
+          "Öffne den oberen Arm über den Körper und dreh die Brust zur Decke.",
+          "Langsam zurück und wiederholen, dann die Seite wechseln."
+        ],
+        "mistakes": [
+          "Die Knie abheben lassen.",
+          "Den Arm zum Boden zwingen."
+        ],
+        "cues": [
+          "Knie unten, Brust dreht"
+        ]
+      },
+      "fr": {
+        "name": "Thoracic Open Book",
+        "aliases": [
+          "Open Book Stretch",
+          "Livre ouvert",
+          "Rotation thoracique allongé"
+        ],
+        "setup": [
+          "Allonge-toi sur le côté, genoux pliés à 90 degrés et bras tendus devant toi.",
+          "Garde les genoux joints au sol."
+        ],
+        "execution": [
+          "Ouvre le bras du dessus en tournant la poitrine vers le plafond.",
+          "Reviens lentement et répète, puis change de côté."
+        ],
+        "mistakes": [
+          "Laisser les genoux se soulever.",
+          "Forcer le bras jusqu'au sol."
+        ],
+        "cues": [
+          "Genoux au sol, poitrine tourne"
+        ]
+      },
+      "pt": {
+        "name": "Thoracic Open Book",
+        "aliases": [
+          "Open Book Stretch",
+          "Rotação torácica deitado"
+        ],
+        "setup": [
+          "Deite de lado com os joelhos dobrados a 90 graus e os braços esticados à frente.",
+          "Mantenha os joelhos juntos no chão."
+        ],
+        "execution": [
+          "Abra o braço de cima por cima do corpo, girando o peito em direção ao teto.",
+          "Volte devagar e repita, depois troque de lado."
+        ],
+        "mistakes": [
+          "Deixar os joelhos subirem.",
+          "Forçar o braço até o chão."
+        ],
+        "cues": [
+          "Joelhos no chão, peito gira"
+        ]
+      },
+      "it": {
+        "name": "Thoracic Open Book",
+        "aliases": [
+          "Open Book Stretch",
+          "Libro aperto",
+          "Rotazioni toraciche"
+        ],
+        "setup": [
+          "Sdraiati su un fianco con le ginocchia piegate a 90 gradi e le braccia tese davanti.",
+          "Tieni le ginocchia unite a terra."
+        ],
+        "execution": [
+          "Apri il braccio sopra attraverso il corpo, ruotando il petto verso il soffitto.",
+          "Torna lentamente e ripeti, poi cambia lato."
+        ],
+        "mistakes": [
+          "Lasciar sollevare le ginocchia.",
+          "Forzare il braccio fino a terra."
+        ],
+        "cues": [
+          "Ginocchia giù, il petto ruota"
+        ]
+      },
+      "ja": {
+        "name": "Thoracic Open Book",
+        "aliases": [
+          "Open Book Stretch",
+          "オープンブック",
+          "胸椎回旋ストレッチ"
+        ],
+        "setup": [
+          "膝を90度に曲げ、腕を前にまっすぐ伸ばして横向きに寝ます。",
+          "両膝をそろえて床につけておきます。"
+        ],
+        "execution": [
+          "上側の腕を体の反対側へ開き、胸を天井に向けて回します。",
+          "ゆっくり戻して繰り返し、反対側も行います。"
+        ],
+        "mistakes": [
+          "膝が浮く。",
+          "腕を無理に床につける。"
+        ],
+        "cues": [
+          "膝は床に、胸を回す"
+        ]
+      },
+      "ko": {
+        "name": "Thoracic Open Book",
+        "aliases": [
+          "Open Book Stretch",
+          "오픈 북 스트레칭",
+          "흉추 회전 스트레칭"
+        ],
+        "setup": [
+          "무릎을 90도로 굽히고 팔을 앞으로 곧게 뻗어 옆으로 누워요.",
+          "무릎은 붙여서 바닥에 둬요."
+        ],
+        "execution": [
+          "위쪽 팔을 몸 반대편으로 열며 가슴을 천장 쪽으로 돌려요.",
+          "천천히 돌아와 반복한 뒤 반대쪽으로 바꿔요."
+        ],
+        "mistakes": [
+          "무릎이 뜨기.",
+          "팔을 억지로 바닥에 붙이기."
+        ],
+        "cues": [
+          "무릎은 바닥, 가슴은 돌리기"
+        ]
       }
     }
   },
@@ -925,6 +2862,165 @@
         "cues": [
           "Nazik çekiş"
         ]
+      },
+      "es": {
+        "name": "Wrist Flexor Stretch",
+        "aliases": [
+          "Forearm Flexor Stretch",
+          "Estiramiento de flexores de muñeca",
+          "Estiramiento de antebrazo"
+        ],
+        "setup": [
+          "Estira un brazo al frente con la palma hacia arriba.",
+          "Con la otra mano, tira suavemente de los dedos hacia abajo y hacia atrás."
+        ],
+        "execution": [
+          "Mantén hasta notar un estiramiento en la cara interna del antebrazo.",
+          "Cambia de brazo."
+        ],
+        "mistakes": [
+          "Doblar el codo.",
+          "Tirar demasiado fuerte."
+        ],
+        "cues": [
+          "Tirón suave"
+        ]
+      },
+      "de": {
+        "name": "Wrist Flexor Stretch",
+        "aliases": [
+          "Forearm Flexor Stretch",
+          "Unterarmbeuger-Dehnung"
+        ],
+        "setup": [
+          "Streck einen Arm vor dir aus, die Handfläche nach oben.",
+          "Zieh mit der anderen Hand die Finger sanft nach unten und hinten."
+        ],
+        "execution": [
+          "Halte, bis du eine Dehnung an der Innenseite des Unterarms spürst.",
+          "Arm wechseln."
+        ],
+        "mistakes": [
+          "Den Ellbogen beugen.",
+          "Zu fest ziehen."
+        ],
+        "cues": [
+          "Sanft ziehen"
+        ]
+      },
+      "fr": {
+        "name": "Wrist Flexor Stretch",
+        "aliases": [
+          "Forearm Flexor Stretch",
+          "Étirement des fléchisseurs du poignet",
+          "Étirement avant-bras paume vers le haut"
+        ],
+        "setup": [
+          "Tends un bras devant toi, paume vers le haut.",
+          "Avec l'autre main, tire doucement les doigts vers le bas et vers toi."
+        ],
+        "execution": [
+          "Tiens jusqu'à sentir l'étirement à l'intérieur de l'avant-bras.",
+          "Change de bras."
+        ],
+        "mistakes": [
+          "Plier le coude.",
+          "Tirer trop fort."
+        ],
+        "cues": [
+          "Tire doucement"
+        ]
+      },
+      "pt": {
+        "name": "Wrist Flexor Stretch",
+        "aliases": [
+          "Forearm Flexor Stretch",
+          "Alongamento de flexores do punho",
+          "Alongamento de antebraço"
+        ],
+        "setup": [
+          "Estique um braço à frente com a palma para cima.",
+          "Use a outra mão para puxar os dedos suavemente para baixo e para trás."
+        ],
+        "execution": [
+          "Segure até sentir alongar a parte de dentro do antebraço.",
+          "Troque de braço."
+        ],
+        "mistakes": [
+          "Dobrar o cotovelo.",
+          "Puxar com força demais."
+        ],
+        "cues": [
+          "Puxe suave"
+        ]
+      },
+      "it": {
+        "name": "Wrist Flexor Stretch",
+        "aliases": [
+          "Forearm Flexor Stretch",
+          "Allungamento flessori del polso"
+        ],
+        "setup": [
+          "Tieni un braccio teso davanti con il palmo in su.",
+          "Con l'altra mano tira delicatamente le dita verso il basso e indietro."
+        ],
+        "execution": [
+          "Mantieni finché senti un allungamento nell'interno dell'avambraccio.",
+          "Cambia braccio."
+        ],
+        "mistakes": [
+          "Piegare il gomito.",
+          "Tirare troppo forte."
+        ],
+        "cues": [
+          "Tira piano"
+        ]
+      },
+      "ja": {
+        "name": "Wrist Flexor Stretch",
+        "aliases": [
+          "Forearm Flexor Stretch",
+          "前腕ストレッチ",
+          "手首のストレッチ"
+        ],
+        "setup": [
+          "手のひらを上に向けて片腕を前にまっすぐ伸ばします。",
+          "もう一方の手で指を下・手前にやさしく引きます。"
+        ],
+        "execution": [
+          "前腕の内側にストレッチを感じるまで保持します。",
+          "腕を替えます。"
+        ],
+        "mistakes": [
+          "肘を曲げる。",
+          "強く引きすぎる。"
+        ],
+        "cues": [
+          "やさしく引く"
+        ]
+      },
+      "ko": {
+        "name": "Wrist Flexor Stretch",
+        "aliases": [
+          "Forearm Flexor Stretch",
+          "손목 굴곡근 스트레칭",
+          "전완 스트레칭"
+        ],
+        "setup": [
+          "한 팔을 앞으로 곧게 뻗고 손바닥을 위로 향해요.",
+          "다른 손으로 손가락을 아래와 뒤로 살짝 당겨요."
+        ],
+        "execution": [
+          "팔뚝 안쪽이 늘어나는 느낌이 들 때까지 버텨요.",
+          "팔을 바꿔요."
+        ],
+        "mistakes": [
+          "팔꿈치 굽히기.",
+          "너무 세게 당기기."
+        ],
+        "cues": [
+          "살짝 당기기"
+        ]
       }
     }
   },
@@ -994,6 +3090,163 @@
         ],
         "cues": [
           "Nazik bastırış"
+        ]
+      },
+      "es": {
+        "name": "Wrist Extensor Stretch",
+        "aliases": [
+          "Forearm Extensor Stretch",
+          "Estiramiento de extensores de muñeca"
+        ],
+        "setup": [
+          "Estira un brazo al frente con la palma hacia abajo.",
+          "Con la otra mano, presiona suavemente el dorso de la mano hacia abajo."
+        ],
+        "execution": [
+          "Mantén hasta notar un estiramiento en la parte de arriba del antebrazo.",
+          "Cambia de brazo."
+        ],
+        "mistakes": [
+          "Doblar el codo.",
+          "Presionar demasiado fuerte."
+        ],
+        "cues": [
+          "Presión suave"
+        ]
+      },
+      "de": {
+        "name": "Wrist Extensor Stretch",
+        "aliases": [
+          "Forearm Extensor Stretch",
+          "Unterarmstrecker-Dehnung"
+        ],
+        "setup": [
+          "Streck einen Arm vor dir aus, die Handfläche nach unten.",
+          "Drück mit der anderen Hand den Handrücken sanft nach unten."
+        ],
+        "execution": [
+          "Halte, bis du eine Dehnung oben am Unterarm spürst.",
+          "Arm wechseln."
+        ],
+        "mistakes": [
+          "Den Ellbogen beugen.",
+          "Zu fest drücken."
+        ],
+        "cues": [
+          "Sanft drücken"
+        ]
+      },
+      "fr": {
+        "name": "Wrist Extensor Stretch",
+        "aliases": [
+          "Forearm Extensor Stretch",
+          "Étirement des extenseurs du poignet",
+          "Étirement avant-bras paume vers le bas"
+        ],
+        "setup": [
+          "Tends un bras devant toi, paume vers le bas.",
+          "Avec l'autre main, appuie doucement sur le dos de la main vers le bas."
+        ],
+        "execution": [
+          "Tiens jusqu'à sentir l'étirement sur le dessus de l'avant-bras.",
+          "Change de bras."
+        ],
+        "mistakes": [
+          "Plier le coude.",
+          "Appuyer trop fort."
+        ],
+        "cues": [
+          "Appuie doucement"
+        ]
+      },
+      "pt": {
+        "name": "Wrist Extensor Stretch",
+        "aliases": [
+          "Forearm Extensor Stretch",
+          "Alongamento de extensores do punho"
+        ],
+        "setup": [
+          "Estique um braço à frente com a palma para baixo.",
+          "Use a outra mão para empurrar suavemente o dorso da mão para baixo."
+        ],
+        "execution": [
+          "Segure até sentir alongar a parte de cima do antebraço.",
+          "Troque de braço."
+        ],
+        "mistakes": [
+          "Dobrar o cotovelo.",
+          "Empurrar com força demais."
+        ],
+        "cues": [
+          "Empurre suave"
+        ]
+      },
+      "it": {
+        "name": "Wrist Extensor Stretch",
+        "aliases": [
+          "Forearm Extensor Stretch",
+          "Allungamento estensori del polso"
+        ],
+        "setup": [
+          "Tieni un braccio teso davanti con il palmo in giù.",
+          "Con l'altra mano spingi delicatamente il dorso della mano verso il basso."
+        ],
+        "execution": [
+          "Mantieni finché senti un allungamento sopra l'avambraccio.",
+          "Cambia braccio."
+        ],
+        "mistakes": [
+          "Piegare il gomito.",
+          "Spingere troppo forte."
+        ],
+        "cues": [
+          "Spingi piano"
+        ]
+      },
+      "ja": {
+        "name": "Wrist Extensor Stretch",
+        "aliases": [
+          "Forearm Extensor Stretch",
+          "前腕伸筋ストレッチ",
+          "手首のストレッチ"
+        ],
+        "setup": [
+          "手のひらを下に向けて片腕を前にまっすぐ伸ばします。",
+          "もう一方の手で手の甲をやさしく押し下げます。"
+        ],
+        "execution": [
+          "前腕の外側にストレッチを感じるまで保持します。",
+          "腕を替えます。"
+        ],
+        "mistakes": [
+          "肘を曲げる。",
+          "強く押しすぎる。"
+        ],
+        "cues": [
+          "やさしく押す"
+        ]
+      },
+      "ko": {
+        "name": "Wrist Extensor Stretch",
+        "aliases": [
+          "Forearm Extensor Stretch",
+          "손목 신전근 스트레칭",
+          "전완 스트레칭"
+        ],
+        "setup": [
+          "한 팔을 앞으로 곧게 뻗고 손바닥을 아래로 향해요.",
+          "다른 손으로 손등을 살짝 눌러 내려요."
+        ],
+        "execution": [
+          "팔뚝 위쪽이 늘어나는 느낌이 들 때까지 버텨요.",
+          "팔을 바꿔요."
+        ],
+        "mistakes": [
+          "팔꿈치 굽히기.",
+          "너무 세게 누르기."
+        ],
+        "cues": [
+          "살짝 누르기"
         ]
       }
     }
@@ -1066,6 +3319,160 @@
         ],
         "cues": [
           "Küçükten büyüğe"
+        ]
+      },
+      "es": {
+        "name": "Arm Circles",
+        "aliases": [
+          "Círculos de brazos",
+          "Rotaciones de brazos"
+        ],
+        "setup": [
+          "Ponte erguido con los brazos estirados a los lados a la altura de los hombros.",
+          "Mantén los hombros lejos de las orejas."
+        ],
+        "execution": [
+          "Haz círculos pequeños hacia delante y ve haciéndolos más grandes.",
+          "Cambia de sentido a mitad."
+        ],
+        "mistakes": [
+          "Subir los hombros.",
+          "Balancear los brazos sin control."
+        ],
+        "cues": [
+          "De pequeño a grande"
+        ]
+      },
+      "de": {
+        "name": "Arm Circles",
+        "aliases": [
+          "Armkreisen",
+          "Armkreise"
+        ],
+        "setup": [
+          "Steh aufrecht, die Arme seitlich auf Schulterhöhe ausgestreckt.",
+          "Halte die Schultern weg von den Ohren."
+        ],
+        "execution": [
+          "Mach kleine Kreise nach vorn und werde allmählich größer.",
+          "Wechsle nach der Hälfte die Richtung."
+        ],
+        "mistakes": [
+          "Die Schultern hochziehen.",
+          "Wild schwingen."
+        ],
+        "cues": [
+          "Klein nach groß"
+        ]
+      },
+      "fr": {
+        "name": "Arm Circles",
+        "aliases": [
+          "Cercles de bras",
+          "Moulinets des bras"
+        ],
+        "setup": [
+          "Tiens-toi droit, bras écartés à hauteur d'épaules.",
+          "Garde les épaules loin des oreilles."
+        ],
+        "execution": [
+          "Fais de petits cercles vers l'avant, de plus en plus grands.",
+          "Change de sens à mi-parcours."
+        ],
+        "mistakes": [
+          "Hausser les épaules.",
+          "Balancer les bras n'importe comment."
+        ],
+        "cues": [
+          "Du petit au grand"
+        ]
+      },
+      "pt": {
+        "name": "Arm Circles",
+        "aliases": [
+          "Círculos com os braços",
+          "Rotação de braços"
+        ],
+        "setup": [
+          "Fique em pé com os braços abertos para os lados na altura dos ombros.",
+          "Mantenha os ombros longe das orelhas."
+        ],
+        "execution": [
+          "Faça pequenos círculos para a frente, aumentando aos poucos.",
+          "Inverta a direção na metade."
+        ],
+        "mistakes": [
+          "Subir os ombros.",
+          "Balançar sem controle."
+        ],
+        "cues": [
+          "Do pequeno ao grande"
+        ]
+      },
+      "it": {
+        "name": "Arm Circles",
+        "aliases": [
+          "Circonduzioni delle braccia",
+          "Cerchi con le braccia"
+        ],
+        "setup": [
+          "Stai dritto con le braccia aperte ai lati all'altezza delle spalle.",
+          "Tieni le spalle lontane dalle orecchie."
+        ],
+        "execution": [
+          "Fai piccoli cerchi in avanti, allargandoli gradualmente.",
+          "A metà inverti la direzione."
+        ],
+        "mistakes": [
+          "Alzare le spalle.",
+          "Far oscillare le braccia senza controllo."
+        ],
+        "cues": [
+          "Da piccoli a grandi"
+        ]
+      },
+      "ja": {
+        "name": "Arm Circles",
+        "aliases": [
+          "腕回し",
+          "アームサークル"
+        ],
+        "setup": [
+          "腕を肩の高さで横に広げ、まっすぐ立ちます。",
+          "肩を耳から遠ざけておきます。"
+        ],
+        "execution": [
+          "前方へ小さな円を描き、少しずつ大きくします。",
+          "途中で回す方向を逆にします。"
+        ],
+        "mistakes": [
+          "肩をすくめる。",
+          "腕を大きく振り回す。"
+        ],
+        "cues": [
+          "小さく始めて大きく"
+        ]
+      },
+      "ko": {
+        "name": "Arm Circles",
+        "aliases": [
+          "팔 돌리기",
+          "암 서클"
+        ],
+        "setup": [
+          "팔을 어깨 높이로 옆으로 벌리고 곧게 서요.",
+          "어깨가 귀에서 멀어지게 해요."
+        ],
+        "execution": [
+          "앞으로 작은 원을 그리다가 점점 크게 그려요.",
+          "중간에 방향을 바꿔요."
+        ],
+        "mistakes": [
+          "어깨 으쓱하기.",
+          "마구 휘두르기."
+        ],
+        "cues": [
+          "작게에서 크게"
         ]
       }
     }
@@ -1142,6 +3549,174 @@
         "cues": [
           "Geniş tutuş, kollar düz"
         ]
+      },
+      "es": {
+        "name": "Band Shoulder Pass-Through",
+        "aliases": [
+          "Shoulder Dislocate",
+          "Band Pass-Through",
+          "Dislocaciones de hombro con banda",
+          "Pases de hombro con banda"
+        ],
+        "setup": [
+          "Sujeta una banda ligera con agarre ancho delante de los muslos.",
+          "Ponte erguido con las costillas abajo."
+        ],
+        "execution": [
+          "Sube los brazos rectos por encima de la cabeza y llévalos atrás en arco.",
+          "Vuelve a llevarlos al frente."
+        ],
+        "mistakes": [
+          "Agarrar demasiado estrecho.",
+          "Arquear la zona lumbar."
+        ],
+        "cues": [
+          "Agarre ancho, brazos rectos"
+        ]
+      },
+      "de": {
+        "name": "Band Shoulder Pass-Through",
+        "aliases": [
+          "Shoulder Dislocate",
+          "Band Pass-Through",
+          "Schulterkreisen mit Band"
+        ],
+        "setup": [
+          "Halte ein leichtes Band breit vor deinen Oberschenkeln.",
+          "Steh aufrecht, die Rippen unten."
+        ],
+        "execution": [
+          "Führ die gestreckten Arme im Bogen über den Kopf nach hinten.",
+          "Bring sie wieder nach vorn."
+        ],
+        "mistakes": [
+          "Zu eng greifen.",
+          "Ins Hohlkreuz gehen."
+        ],
+        "cues": [
+          "Breit greifen, Arme gestreckt"
+        ]
+      },
+      "fr": {
+        "name": "Band Shoulder Pass-Through",
+        "aliases": [
+          "Shoulder Dislocate",
+          "Band Pass-Through",
+          "Passage d'épaules à l'élastique",
+          "Dislocations d'épaules"
+        ],
+        "setup": [
+          "Tiens un élastique léger en prise large devant les cuisses.",
+          "Tiens-toi droit, côtes basses."
+        ],
+        "execution": [
+          "Monte les bras tendus au-dessus de la tête puis derrière toi en arc de cercle.",
+          "Ramène-les devant."
+        ],
+        "mistakes": [
+          "Prise trop serrée.",
+          "Cambrer le bas du dos."
+        ],
+        "cues": [
+          "Prise large, bras tendus"
+        ]
+      },
+      "pt": {
+        "name": "Band Shoulder Pass-Through",
+        "aliases": [
+          "Shoulder Dislocate",
+          "Band Pass-Through",
+          "Deslocamento de ombro com elástico",
+          "Passagem de ombro com bastão"
+        ],
+        "setup": [
+          "Segure um elástico leve com pegada aberta na frente das coxas.",
+          "Fique em pé com as costelas para baixo."
+        ],
+        "execution": [
+          "Suba os braços esticados acima da cabeça e para trás em arco.",
+          "Traga-os de volta à frente."
+        ],
+        "mistakes": [
+          "Pegar fechado demais.",
+          "Arquear a lombar."
+        ],
+        "cues": [
+          "Pegada aberta, braços retos"
+        ]
+      },
+      "it": {
+        "name": "Band Shoulder Pass-Through",
+        "aliases": [
+          "Shoulder Dislocate",
+          "Band Pass-Through",
+          "Dislocazioni con elastico",
+          "Dislocazioni spalle"
+        ],
+        "setup": [
+          "Tieni un elastico leggero con presa larga davanti alle cosce.",
+          "Stai dritto con le costole basse."
+        ],
+        "execution": [
+          "Porta le braccia tese sopra la testa e dietro di te descrivendo un arco.",
+          "Riportale davanti."
+        ],
+        "mistakes": [
+          "Presa troppo stretta.",
+          "Inarcare la zona lombare."
+        ],
+        "cues": [
+          "Presa larga, braccia tese"
+        ]
+      },
+      "ja": {
+        "name": "Band Shoulder Pass-Through",
+        "aliases": [
+          "Shoulder Dislocate",
+          "Band Pass-Through",
+          "ショルダーディスロケート",
+          "チューブ肩回し"
+        ],
+        "setup": [
+          "軽いチューブを太ももの前で広く持ちます。",
+          "肋骨を下げてまっすぐ立ちます。"
+        ],
+        "execution": [
+          "腕を伸ばしたまま、弧を描いて頭上から背中側へ回します。",
+          "前に戻します。"
+        ],
+        "mistakes": [
+          "手幅が狭すぎる。",
+          "腰を反らす。"
+        ],
+        "cues": [
+          "手幅は広く、腕は伸ばす"
+        ]
+      },
+      "ko": {
+        "name": "Band Shoulder Pass-Through",
+        "aliases": [
+          "Shoulder Dislocate",
+          "Band Pass-Through",
+          "밴드 숄더 패스 스루",
+          "숄더 디스로케이트",
+          "어깨 돌리기"
+        ],
+        "setup": [
+          "가벼운 밴드를 넓게 잡아 허벅지 앞에 둬요.",
+          "갈비뼈를 내리고 곧게 서요."
+        ],
+        "execution": [
+          "팔을 편 채 머리 위를 지나 뒤로 원을 그리며 넘겨요.",
+          "다시 앞으로 가져와요."
+        ],
+        "mistakes": [
+          "너무 좁게 잡기.",
+          "허리 꺾기."
+        ],
+        "cues": [
+          "넓게 잡고, 팔은 곧게"
+        ]
       }
     }
   },
@@ -1208,6 +3783,161 @@
         ],
         "cues": [
           "Yavaşça geriye salla"
+        ]
+      },
+      "es": {
+        "name": "Frog Stretch",
+        "aliases": [
+          "Estiramiento de rana",
+          "Postura de la rana"
+        ],
+        "setup": [
+          "Ponte en cuadrupedia y separa mucho las rodillas.",
+          "Mantén los tobillos alineados con las rodillas."
+        ],
+        "execution": [
+          "Lleva la cadera atrás despacio hasta notar un estiramiento en la cara interna de los muslos.",
+          "Mantén y respira."
+        ],
+        "mistakes": [
+          "Forzar demasiado la apertura de rodillas.",
+          "Arquear la espalda."
+        ],
+        "cues": [
+          "Atrás, despacio"
+        ]
+      },
+      "de": {
+        "name": "Frog Stretch",
+        "aliases": [
+          "Frosch-Dehnung",
+          "Frosch"
+        ],
+        "setup": [
+          "Geh in den Vierfüßlerstand und schieb die Knie weit auseinander.",
+          "Halte die Fußgelenke auf einer Linie mit den Knien."
+        ],
+        "execution": [
+          "Schieb die Hüfte langsam nach hinten, bis du eine Dehnung an den Innenschenkeln spürst.",
+          "Halten und atmen."
+        ],
+        "mistakes": [
+          "Die Knie zu weit auseinanderzwingen.",
+          "Ins Hohlkreuz gehen."
+        ],
+        "cues": [
+          "Langsam nach hinten"
+        ]
+      },
+      "fr": {
+        "name": "Frog Stretch",
+        "aliases": [
+          "Étirement de la grenouille",
+          "Grenouille",
+          "Étirement des adducteurs"
+        ],
+        "setup": [
+          "À quatre pattes, écarte largement les genoux.",
+          "Garde les chevilles alignées avec les genoux."
+        ],
+        "execution": [
+          "Recule lentement les hanches jusqu'à sentir l'étirement à l'intérieur des cuisses.",
+          "Tiens et respire."
+        ],
+        "mistakes": [
+          "Écarter les genoux de force.",
+          "Cambrer le dos."
+        ],
+        "cues": [
+          "Recule lentement"
+        ]
+      },
+      "pt": {
+        "name": "Frog Stretch",
+        "aliases": [
+          "Alongamento do sapo",
+          "Sapo"
+        ],
+        "setup": [
+          "Fique de quatro e afaste bem os joelhos.",
+          "Mantenha os tornozelos alinhados com os joelhos."
+        ],
+        "execution": [
+          "Leve o quadril para trás devagar até sentir alongar a parte interna das coxas.",
+          "Segure e respire."
+        ],
+        "mistakes": [
+          "Forçar os joelhos abertos demais.",
+          "Arquear as costas."
+        ],
+        "cues": [
+          "Para trás devagar"
+        ]
+      },
+      "it": {
+        "name": "Frog Stretch",
+        "aliases": [
+          "Rana",
+          "Posizione della rana"
+        ],
+        "setup": [
+          "Mettiti in quadrupedia e allarga molto le ginocchia.",
+          "Tieni le caviglie in linea con le ginocchia."
+        ],
+        "execution": [
+          "Porta lentamente le anche indietro finché senti un allungamento nell'interno coscia.",
+          "Mantieni e respira."
+        ],
+        "mistakes": [
+          "Allargare troppo le ginocchia.",
+          "Inarcare la schiena."
+        ],
+        "cues": [
+          "Indietro piano"
+        ]
+      },
+      "ja": {
+        "name": "Frog Stretch",
+        "aliases": [
+          "カエルのポーズ",
+          "フロッグストレッチ"
+        ],
+        "setup": [
+          "四つ這いになり、膝を大きく左右に開きます。",
+          "足首は膝と一直線にしておきます。"
+        ],
+        "execution": [
+          "内ももにストレッチを感じるまで、腰をゆっくり後ろへ引きます。",
+          "呼吸しながら保持します。"
+        ],
+        "mistakes": [
+          "膝を無理に広げすぎる。",
+          "背中を反らす。"
+        ],
+        "cues": [
+          "ゆっくり後ろへ"
+        ]
+      },
+      "ko": {
+        "name": "Frog Stretch",
+        "aliases": [
+          "개구리 스트레칭",
+          "프로그 스트레칭"
+        ],
+        "setup": [
+          "네발 자세에서 무릎을 넓게 벌려요.",
+          "발목은 무릎과 일직선에 둬요."
+        ],
+        "execution": [
+          "허벅지 안쪽이 늘어나는 느낌이 들 때까지 골반을 천천히 뒤로 보내요.",
+          "숨 쉬며 버텨요."
+        ],
+        "mistakes": [
+          "무릎을 너무 넓게 벌리기.",
+          "허리 꺾기."
+        ],
+        "cues": [
+          "천천히 뒤로"
         ]
       }
     }
@@ -1278,6 +4008,160 @@
         "cues": [
           "Omuz aşağıda"
         ]
+      },
+      "es": {
+        "name": "Cross-Body Shoulder Stretch",
+        "aliases": [
+          "Estiramiento de hombro cruzado",
+          "Estiramiento de deltoides posterior"
+        ],
+        "setup": [
+          "Cruza un brazo recto por delante del pecho.",
+          "Sujétalo por encima del codo con la otra mano."
+        ],
+        "execution": [
+          "Acerca el brazo suavemente al pecho.",
+          "Mantén y luego cambia."
+        ],
+        "mistakes": [
+          "Subir los hombros.",
+          "Girar el torso."
+        ],
+        "cues": [
+          "Hombro abajo"
+        ]
+      },
+      "de": {
+        "name": "Cross-Body Shoulder Stretch",
+        "aliases": [
+          "Schulterdehnung quer",
+          "Hintere Schulter dehnen"
+        ],
+        "setup": [
+          "Führ einen gestreckten Arm quer vor die Brust.",
+          "Halte ihn mit der anderen Hand oberhalb des Ellbogens."
+        ],
+        "execution": [
+          "Zieh den Arm sanft näher an die Brust.",
+          "Halten, dann wechseln."
+        ],
+        "mistakes": [
+          "Die Schulter hochziehen.",
+          "Den Oberkörper verdrehen."
+        ],
+        "cues": [
+          "Schulter unten"
+        ]
+      },
+      "fr": {
+        "name": "Cross-Body Shoulder Stretch",
+        "aliases": [
+          "Étirement de l'épaule bras croisé",
+          "Étirement deltoïde postérieur"
+        ],
+        "setup": [
+          "Passe un bras tendu devant ta poitrine.",
+          "Tiens-le au-dessus du coude avec l'autre main."
+        ],
+        "execution": [
+          "Tire doucement le bras vers ta poitrine.",
+          "Tiens, puis change."
+        ],
+        "mistakes": [
+          "Hausser les épaules.",
+          "Tourner le buste."
+        ],
+        "cues": [
+          "Épaule basse"
+        ]
+      },
+      "pt": {
+        "name": "Cross-Body Shoulder Stretch",
+        "aliases": [
+          "Alongamento de ombro cruzado",
+          "Alongamento de deltoide"
+        ],
+        "setup": [
+          "Leve um braço esticado por cima do peito.",
+          "Segure-o acima do cotovelo com a outra mão."
+        ],
+        "execution": [
+          "Puxe o braço suavemente para mais perto do peito.",
+          "Segure e troque."
+        ],
+        "mistakes": [
+          "Subir os ombros.",
+          "Girar o tronco."
+        ],
+        "cues": [
+          "Ombro para baixo"
+        ]
+      },
+      "it": {
+        "name": "Cross-Body Shoulder Stretch",
+        "aliases": [
+          "Allungamento deltoide posteriore",
+          "Allungamento spalla"
+        ],
+        "setup": [
+          "Porta un braccio teso davanti al petto.",
+          "Tienilo sopra il gomito con l'altra mano."
+        ],
+        "execution": [
+          "Tira delicatamente il braccio verso il petto.",
+          "Mantieni, poi cambia."
+        ],
+        "mistakes": [
+          "Alzare le spalle.",
+          "Ruotare il busto."
+        ],
+        "cues": [
+          "Spalla bassa"
+        ]
+      },
+      "ja": {
+        "name": "Cross-Body Shoulder Stretch",
+        "aliases": [
+          "肩のストレッチ",
+          "クロスボディストレッチ"
+        ],
+        "setup": [
+          "伸ばした片腕を胸の前に横切らせます。",
+          "もう一方の手で肘の少し上を持ちます。"
+        ],
+        "execution": [
+          "腕をやさしく胸に引き寄せます。",
+          "保持してから腕を替えます。"
+        ],
+        "mistakes": [
+          "肩をすくめる。",
+          "上体をひねる。"
+        ],
+        "cues": [
+          "肩は下げる"
+        ]
+      },
+      "ko": {
+        "name": "Cross-Body Shoulder Stretch",
+        "aliases": [
+          "어깨 스트레칭",
+          "크로스 바디 스트레칭"
+        ],
+        "setup": [
+          "한 팔을 곧게 펴서 가슴 앞으로 가로질러요.",
+          "다른 손으로 팔꿈치 위를 잡아요."
+        ],
+        "execution": [
+          "팔을 가슴 쪽으로 살짝 당겨요.",
+          "버틴 뒤 바꿔요."
+        ],
+        "mistakes": [
+          "어깨 으쓱하기.",
+          "상체 비틀기."
+        ],
+        "cues": [
+          "어깨는 내리기"
+        ]
       }
     }
   },
@@ -1346,6 +4230,158 @@
         ],
         "cues": [
           "Nazik çekiş"
+        ]
+      },
+      "es": {
+        "name": "Overhead Triceps Stretch",
+        "aliases": [
+          "Estiramiento de tríceps",
+          "Estiramiento de tríceps por encima de la cabeza"
+        ],
+        "setup": [
+          "Sube un brazo por encima de la cabeza y dobla el codo para que la mano caiga detrás de la cabeza.",
+          "Sujeta el codo con la otra mano."
+        ],
+        "execution": [
+          "Lleva suavemente el codo hacia la parte de atrás de la cabeza.",
+          "Mantén y luego cambia."
+        ],
+        "mistakes": [
+          "Arquear la espalda.",
+          "Tirar fuerte del codo."
+        ],
+        "cues": [
+          "Tirón suave"
+        ]
+      },
+      "de": {
+        "name": "Overhead Triceps Stretch",
+        "aliases": [
+          "Trizepsdehnung über Kopf"
+        ],
+        "setup": [
+          "Heb einen Arm über den Kopf und beug den Ellbogen, sodass die Hand hinter den Kopf fällt.",
+          "Halte den Ellbogen mit der anderen Hand."
+        ],
+        "execution": [
+          "Zieh den Ellbogen sanft Richtung Hinterkopf.",
+          "Halten, dann wechseln."
+        ],
+        "mistakes": [
+          "Ins Hohlkreuz gehen.",
+          "Fest am Ellbogen ziehen."
+        ],
+        "cues": [
+          "Sanft ziehen"
+        ]
+      },
+      "fr": {
+        "name": "Overhead Triceps Stretch",
+        "aliases": [
+          "Étirement des triceps",
+          "Étirement triceps au-dessus de la tête"
+        ],
+        "setup": [
+          "Lève un bras au-dessus de la tête et plie le coude pour que la main descende derrière la tête.",
+          "Tiens le coude avec l'autre main."
+        ],
+        "execution": [
+          "Tire doucement le coude vers l'arrière de la tête.",
+          "Tiens, puis change."
+        ],
+        "mistakes": [
+          "Cambrer le dos.",
+          "Tirer fort sur le coude."
+        ],
+        "cues": [
+          "Tire doucement"
+        ]
+      },
+      "pt": {
+        "name": "Overhead Triceps Stretch",
+        "aliases": [
+          "Alongamento de tríceps",
+          "Alongamento de tríceps acima da cabeça"
+        ],
+        "setup": [
+          "Suba um braço acima da cabeça e dobre o cotovelo para a mão cair atrás da cabeça.",
+          "Segure o cotovelo com a outra mão."
+        ],
+        "execution": [
+          "Puxe o cotovelo suavemente em direção à parte de trás da cabeça.",
+          "Segure e troque."
+        ],
+        "mistakes": [
+          "Arquear as costas.",
+          "Puxar o cotovelo com força."
+        ],
+        "cues": [
+          "Puxe suave"
+        ]
+      },
+      "it": {
+        "name": "Overhead Triceps Stretch",
+        "aliases": [
+          "Allungamento tricipiti"
+        ],
+        "setup": [
+          "Alza un braccio sopra la testa e piega il gomito in modo che la mano scenda dietro la testa.",
+          "Tieni il gomito con l'altra mano."
+        ],
+        "execution": [
+          "Tira delicatamente il gomito verso la nuca.",
+          "Mantieni, poi cambia."
+        ],
+        "mistakes": [
+          "Inarcare la schiena.",
+          "Tirare forte il gomito."
+        ],
+        "cues": [
+          "Tira piano"
+        ]
+      },
+      "ja": {
+        "name": "Overhead Triceps Stretch",
+        "aliases": [
+          "二の腕のストレッチ",
+          "上腕三頭筋ストレッチ"
+        ],
+        "setup": [
+          "片腕を頭上に上げて肘を曲げ、手を頭の後ろに下ろします。",
+          "もう一方の手で肘を持ちます。"
+        ],
+        "execution": [
+          "肘をやさしく頭の後ろの方へ引きます。",
+          "保持してから腕を替えます。"
+        ],
+        "mistakes": [
+          "背中を反らす。",
+          "肘を強く引く。"
+        ],
+        "cues": [
+          "やさしく引く"
+        ]
+      },
+      "ko": {
+        "name": "Overhead Triceps Stretch",
+        "aliases": [
+          "삼두 스트레칭",
+          "오버헤드 삼두 스트레칭"
+        ],
+        "setup": [
+          "한 팔을 머리 위로 들고 팔꿈치를 굽혀 손을 머리 뒤로 내려요.",
+          "다른 손으로 팔꿈치를 잡아요."
+        ],
+        "execution": [
+          "팔꿈치를 머리 뒤쪽으로 살짝 당겨요.",
+          "버틴 뒤 바꿔요."
+        ],
+        "mistakes": [
+          "허리 꺾기.",
+          "팔꿈치를 세게 당기기."
+        ],
+        "cues": [
+          "살짝 당기기"
         ]
       }
     }
@@ -1423,6 +4459,160 @@
         "cues": [
           "Yavaş yuvarlan"
         ]
+      },
+      "es": {
+        "name": "Jefferson Curl",
+        "aliases": [
+          "Curl Jefferson",
+          "Flexión de columna con peso"
+        ],
+        "setup": [
+          "Súbete a un cajón sujetando una mancuerna muy ligera.",
+          "Mantén las piernas rectas."
+        ],
+        "execution": [
+          "Mete la barbilla y baja enrollándote despacio, vértebra a vértebra, dejando que el peso pase por debajo de tus puntas.",
+          "Sube desenrollándote despacio."
+        ],
+        "mistakes": [
+          "Usar mucha carga.",
+          "Ir con prisa."
+        ],
+        "safety": "Empieza sin peso o con uno muy ligero, evítalo si tienes dolor de espalda o una lesión de disco y nunca lo lleves al fallo.",
+        "cues": [
+          "Enróllate lento"
+        ]
+      },
+      "de": {
+        "name": "Jefferson Curl",
+        "aliases": [
+          "Jefferson Curls"
+        ],
+        "setup": [
+          "Stell dich mit einer sehr leichten Kurzhantel auf eine Box.",
+          "Halte die Beine gestreckt."
+        ],
+        "execution": [
+          "Zieh das Kinn zur Brust und roll dich langsam Wirbel für Wirbel ab, das Gewicht sinkt bis unter die Zehen.",
+          "Roll dich langsam wieder auf."
+        ],
+        "mistakes": [
+          "Zu viel Gewicht nehmen.",
+          "Hetzen."
+        ],
+        "safety": "Starte ohne oder mit sehr wenig Gewicht, lass die Übung bei Rückenschmerzen oder Bandscheibenproblemen weg und geh nie bis zum Muskelversagen.",
+        "cues": [
+          "Langsam abrollen"
+        ]
+      },
+      "fr": {
+        "name": "Jefferson Curl",
+        "aliases": [
+          "Enroulement Jefferson",
+          "Enroulement vertébral avec haltère"
+        ],
+        "setup": [
+          "Monte sur une box avec un haltère très léger.",
+          "Garde les jambes tendues."
+        ],
+        "execution": [
+          "Rentre le menton et enroule-toi lentement vertèbre par vertèbre, en laissant la charge descendre sous tes orteils.",
+          "Déroule-toi lentement."
+        ],
+        "mistakes": [
+          "Prendre une charge lourde.",
+          "Aller trop vite."
+        ],
+        "safety": "Commence sans charge ou très léger, évite-le si tu as mal au dos ou une hernie discale, et ne va jamais à l'échec.",
+        "cues": [
+          "Enroule lentement"
+        ]
+      },
+      "pt": {
+        "name": "Jefferson Curl",
+        "aliases": [
+          "Flexão de coluna com peso"
+        ],
+        "setup": [
+          "Fique em cima de uma caixa segurando um halter bem leve.",
+          "Mantenha as pernas esticadas."
+        ],
+        "execution": [
+          "Recolha o queixo e desça enrolando devagar, uma vértebra de cada vez, deixando o peso passar da ponta dos pés.",
+          "Suba desenrolando devagar."
+        ],
+        "mistakes": [
+          "Usar carga alta.",
+          "Ter pressa."
+        ],
+        "safety": "Comece sem peso ou com um bem leve, não faça se tiver dor nas costas ou lesão de disco e nunca vá até a falha.",
+        "cues": [
+          "Enrole devagar"
+        ]
+      },
+      "it": {
+        "name": "Jefferson Curl",
+        "aliases": [],
+        "setup": [
+          "Sali su un box tenendo un manubrio molto leggero.",
+          "Tieni le gambe tese."
+        ],
+        "execution": [
+          "Porta il mento al petto e scendi lentamente una vertebra alla volta, lasciando scendere il peso oltre le punte dei piedi.",
+          "Risali lentamente."
+        ],
+        "mistakes": [
+          "Usare un carico pesante.",
+          "Andare di fretta."
+        ],
+        "safety": "Inizia senza peso o con uno molto leggero, evitalo se hai mal di schiena o un problema a un disco e non arrivare mai al cedimento.",
+        "cues": [
+          "Srotola lento"
+        ]
+      },
+      "ja": {
+        "name": "Jefferson Curl",
+        "aliases": [
+          "ジェファーソンカール"
+        ],
+        "setup": [
+          "ごく軽いダンベルを持ってボックスの上に立ちます。",
+          "脚はまっすぐ伸ばしておきます。"
+        ],
+        "execution": [
+          "あごを引き、背骨を一つずつゆっくり丸めて下り、重りをつま先より下まで下ろします。",
+          "ゆっくり丸めながら戻ります。"
+        ],
+        "mistakes": [
+          "重い負荷を使う。",
+          "急いで行う。"
+        ],
+        "cues": [
+          "ゆっくり丸める"
+        ],
+        "safety": "重りなしかごく軽い重量から始めてください。腰痛や椎間板の損傷がある場合は行わず、限界まで追い込まないでください。"
+      },
+      "ko": {
+        "name": "Jefferson Curl",
+        "aliases": [
+          "제퍼슨 컬"
+        ],
+        "setup": [
+          "아주 가벼운 덤벨을 들고 박스 위에 서요.",
+          "다리를 곧게 펴요."
+        ],
+        "execution": [
+          "턱을 당기고 척추를 한 마디씩 천천히 말아 내려가며 무게가 발끝 아래로 내려가게 해요.",
+          "천천히 말아 올라와요."
+        ],
+        "mistakes": [
+          "무거운 무게 쓰기.",
+          "서두르기."
+        ],
+        "cues": [
+          "천천히 말기"
+        ],
+        "safety": "무게 없이 또는 아주 가벼운 무게로 시작하고, 허리 통증이나 디스크 부상이 있으면 건너뛰며, 절대 실패 지점까지 하지 마세요."
       }
     }
   },
@@ -1497,6 +4687,168 @@
         "cues": [
           "Topuklar yerde, göğüs dik"
         ]
+      },
+      "es": {
+        "name": "Deep Squat Hold",
+        "aliases": [
+          "Squat Hold",
+          "Sentadilla profunda isométrica",
+          "Mantener sentadilla profunda"
+        ],
+        "setup": [
+          "Ponte con los pies a la anchura de los hombros y las puntas un poco hacia fuera.",
+          "Sujétate a un apoyo si lo necesitas."
+        ],
+        "execution": [
+          "Baja a la sentadilla más profunda que puedas con los talones en el suelo.",
+          "Empuja las rodillas hacia fuera con los codos y mantén."
+        ],
+        "mistakes": [
+          "Levantar los talones.",
+          "Dejar caer la espalda."
+        ],
+        "cues": [
+          "Talones abajo, pecho arriba"
+        ]
+      },
+      "de": {
+        "name": "Deep Squat Hold",
+        "aliases": [
+          "Squat Hold",
+          "Tiefe Hocke",
+          "Tiefe Kniebeuge halten"
+        ],
+        "setup": [
+          "Stell dich schulterbreit hin, die Zehen leicht nach außen.",
+          "Halt dich bei Bedarf an einer Stütze fest."
+        ],
+        "execution": [
+          "Geh so tief wie möglich in die Hocke, die Fersen bleiben unten.",
+          "Drück die Knie mit den Ellbogen nach außen und halte."
+        ],
+        "mistakes": [
+          "Die Fersen heben sich.",
+          "Den Rücken einsacken lassen."
+        ],
+        "cues": [
+          "Fersen unten, Brust raus"
+        ]
+      },
+      "fr": {
+        "name": "Deep Squat Hold",
+        "aliases": [
+          "Squat Hold",
+          "Squat profond tenu",
+          "Maintien en squat profond"
+        ],
+        "setup": [
+          "Pieds à largeur d'épaules, pointes légèrement vers l'extérieur.",
+          "Tiens-toi à un appui si besoin."
+        ],
+        "execution": [
+          "Descends dans le squat le plus profond possible, talons au sol.",
+          "Écarte les genoux avec les coudes et tiens."
+        ],
+        "mistakes": [
+          "Talons qui décollent.",
+          "Dos qui s'effondre."
+        ],
+        "cues": [
+          "Talons au sol, poitrine haute"
+        ]
+      },
+      "pt": {
+        "name": "Deep Squat Hold",
+        "aliases": [
+          "Squat Hold",
+          "Agachamento profundo isométrico",
+          "Cócoras",
+          "Isometria no agachamento"
+        ],
+        "setup": [
+          "Fique com os pés na largura dos ombros e as pontas um pouco para fora.",
+          "Segure em um apoio se precisar."
+        ],
+        "execution": [
+          "Desça no agachamento mais profundo que conseguir com os calcanhares no chão.",
+          "Empurre os joelhos para fora com os cotovelos e segure."
+        ],
+        "mistakes": [
+          "Calcanhares saindo do chão.",
+          "Deixar as costas desabarem."
+        ],
+        "cues": [
+          "Calcanhares no chão, peito aberto"
+        ]
+      },
+      "it": {
+        "name": "Deep Squat Hold",
+        "aliases": [
+          "Squat Hold",
+          "Squat profondo statico",
+          "Accosciata profonda"
+        ],
+        "setup": [
+          "Stai con i piedi alla larghezza delle spalle e le punte leggermente in fuori.",
+          "Tieniti a un appoggio se serve."
+        ],
+        "execution": [
+          "Scendi nello squat più profondo che riesci con i talloni a terra.",
+          "Spingi le ginocchia in fuori con i gomiti e mantieni."
+        ],
+        "mistakes": [
+          "Talloni che si sollevano.",
+          "Lasciar crollare la schiena."
+        ],
+        "cues": [
+          "Talloni giù, petto su"
+        ]
+      },
+      "ja": {
+        "name": "Deep Squat Hold",
+        "aliases": [
+          "Squat Hold",
+          "ディープスクワットホールド",
+          "スクワットホールド"
+        ],
+        "setup": [
+          "足を肩幅に開き、つま先を少し外に向けて立ちます。",
+          "必要なら支えにつかまります。"
+        ],
+        "execution": [
+          "かかとを床につけたまま、できるだけ深くしゃがみます。",
+          "肘で膝を外に押し、保持します。"
+        ],
+        "mistakes": [
+          "かかとが浮く。",
+          "背中が崩れる。"
+        ],
+        "cues": [
+          "かかとは床に、胸を張る"
+        ]
+      },
+      "ko": {
+        "name": "Deep Squat Hold",
+        "aliases": [
+          "Squat Hold",
+          "딥 스쿼트 홀드",
+          "스쿼트 버티기"
+        ],
+        "setup": [
+          "발은 어깨너비로 벌리고 발끝은 살짝 바깥으로 향해요.",
+          "필요하면 지지대를 잡아요."
+        ],
+        "execution": [
+          "뒤꿈치를 바닥에 붙인 채 최대한 깊게 앉아요.",
+          "팔꿈치로 무릎을 바깥으로 밀며 버텨요."
+        ],
+        "mistakes": [
+          "뒤꿈치가 뜨기.",
+          "등이 무너지기."
+        ],
+        "cues": [
+          "뒤꿈치는 바닥, 가슴은 위로"
+        ]
       }
     }
   },
@@ -1566,6 +4918,167 @@
         ],
         "cues": [
           "Topuk yerde"
+        ]
+      },
+      "es": {
+        "name": "Knee-to-Wall Ankle Mobilization",
+        "aliases": [
+          "Ankle Dorsiflexion Drill",
+          "Movilidad de tobillo rodilla a la pared",
+          "Dorsiflexión de tobillo"
+        ],
+        "setup": [
+          "Ponte en media rodilla frente a una pared con el pie delantero a unos centímetros.",
+          "Mantén el talón en el suelo."
+        ],
+        "execution": [
+          "Lleva la rodilla delantera hacia la pared por encima de los dedos.",
+          "Vuelve y repite."
+        ],
+        "mistakes": [
+          "Levantar el talón.",
+          "Dejar que la rodilla se vaya hacia dentro."
+        ],
+        "cues": [
+          "Talón abajo"
+        ]
+      },
+      "de": {
+        "name": "Knee-to-Wall Ankle Mobilization",
+        "aliases": [
+          "Ankle Dorsiflexion Drill",
+          "Sprunggelenk-Mobilisation",
+          "Knie zur Wand"
+        ],
+        "setup": [
+          "Geh vor einer Wand in den Halbkniestand, der vordere Fuß ein paar Zentimeter entfernt.",
+          "Halte die Ferse unten."
+        ],
+        "execution": [
+          "Schieb das vordere Knie über die Zehen Richtung Wand.",
+          "Zurück und wiederholen."
+        ],
+        "mistakes": [
+          "Die Ferse anheben.",
+          "Das Knie nach innen fallen lassen."
+        ],
+        "cues": [
+          "Ferse unten"
+        ]
+      },
+      "fr": {
+        "name": "Knee-to-Wall Ankle Mobilization",
+        "aliases": [
+          "Ankle Dorsiflexion Drill",
+          "Mobilité de cheville genou au mur",
+          "Dorsiflexion de cheville"
+        ],
+        "setup": [
+          "Mets-toi en demi-génuflexion face à un mur, pied avant à quelques centimètres.",
+          "Garde le talon au sol."
+        ],
+        "execution": [
+          "Pousse le genou avant vers le mur au-dessus des orteils.",
+          "Reviens et répète."
+        ],
+        "mistakes": [
+          "Décoller le talon.",
+          "Laisser le genou rentrer."
+        ],
+        "cues": [
+          "Talon au sol"
+        ]
+      },
+      "pt": {
+        "name": "Knee-to-Wall Ankle Mobilization",
+        "aliases": [
+          "Ankle Dorsiflexion Drill",
+          "Mobilidade de tornozelo na parede",
+          "Dorsiflexão de tornozelo"
+        ],
+        "setup": [
+          "Fique em meio ajoelhado de frente para uma parede, com o pé da frente a poucos centímetros dela.",
+          "Mantenha o calcanhar no chão."
+        ],
+        "execution": [
+          "Leve o joelho da frente em direção à parede, por cima dos dedos.",
+          "Volte e repita."
+        ],
+        "mistakes": [
+          "Tirar o calcanhar do chão.",
+          "Deixar o joelho ir para dentro."
+        ],
+        "cues": [
+          "Calcanhar no chão"
+        ]
+      },
+      "it": {
+        "name": "Knee-to-Wall Ankle Mobilization",
+        "aliases": [
+          "Ankle Dorsiflexion Drill",
+          "Mobilità caviglia al muro",
+          "Dorsiflessione caviglia"
+        ],
+        "setup": [
+          "Mettiti con un ginocchio a terra di fronte a un muro, con il piede avanti a pochi centimetri.",
+          "Tieni il tallone a terra."
+        ],
+        "execution": [
+          "Porta il ginocchio avanti verso il muro sopra le punte.",
+          "Torna e ripeti."
+        ],
+        "mistakes": [
+          "Sollevare il tallone.",
+          "Lasciar cedere il ginocchio verso l'interno."
+        ],
+        "cues": [
+          "Tallone giù"
+        ]
+      },
+      "ja": {
+        "name": "Knee-to-Wall Ankle Mobilization",
+        "aliases": [
+          "Ankle Dorsiflexion Drill",
+          "足首のモビリティ",
+          "ニートゥウォール"
+        ],
+        "setup": [
+          "壁の方を向いて片膝立ちになり、前足を壁から数cm離して置きます。",
+          "かかとは床につけておきます。"
+        ],
+        "execution": [
+          "前の膝をつま先の上を通して壁に向けて押し出します。",
+          "戻して繰り返します。"
+        ],
+        "mistakes": [
+          "かかとが浮く。",
+          "膝が内側に入る。"
+        ],
+        "cues": [
+          "かかとは床に"
+        ]
+      },
+      "ko": {
+        "name": "Knee-to-Wall Ankle Mobilization",
+        "aliases": [
+          "Ankle Dorsiflexion Drill",
+          "발목 가동성 운동",
+          "니 투 월"
+        ],
+        "setup": [
+          "벽을 마주 보고 한쪽 무릎을 꿇고, 앞발은 벽에서 몇 cm 떨어뜨려요.",
+          "뒤꿈치는 바닥에 둬요."
+        ],
+        "execution": [
+          "앞무릎을 발끝 위로 벽 쪽으로 밀어요.",
+          "돌아와서 반복해요."
+        ],
+        "mistakes": [
+          "뒤꿈치 들기.",
+          "무릎이 안으로 모이기."
+        ],
+        "cues": [
+          "뒤꿈치는 바닥에"
         ]
       }
     }
@@ -1637,6 +5150,168 @@
         "cues": [
           "Omurga boyunca uza"
         ]
+      },
+      "es": {
+        "name": "Cobra Stretch",
+        "aliases": [
+          "Cobra Pose",
+          "Postura de la cobra",
+          "Estiramiento de cobra"
+        ],
+        "setup": [
+          "Túmbate boca abajo con las manos bajo los hombros.",
+          "Mantén la cadera en el suelo."
+        ],
+        "execution": [
+          "Empuja suavemente el pecho hacia arriba mientras la cadera sigue abajo.",
+          "Mantén y respira."
+        ],
+        "mistakes": [
+          "Subir los hombros.",
+          "Forzar hasta sentir dolor lumbar."
+        ],
+        "cues": [
+          "Alarga la columna"
+        ]
+      },
+      "de": {
+        "name": "Cobra Stretch",
+        "aliases": [
+          "Cobra Pose",
+          "Kobra",
+          "Kobra-Dehnung"
+        ],
+        "setup": [
+          "Leg dich auf den Bauch, die Hände unter den Schultern.",
+          "Halte die Hüfte am Boden."
+        ],
+        "execution": [
+          "Drück die Brust sanft hoch, die Hüfte bleibt unten.",
+          "Halten und atmen."
+        ],
+        "mistakes": [
+          "Die Schultern hochziehen.",
+          "In Schmerzen im unteren Rücken gehen."
+        ],
+        "cues": [
+          "Lang durch die Wirbelsäule"
+        ]
+      },
+      "fr": {
+        "name": "Cobra Stretch",
+        "aliases": [
+          "Cobra Pose",
+          "Posture du cobra",
+          "Cobra"
+        ],
+        "setup": [
+          "Allonge-toi sur le ventre, mains sous les épaules.",
+          "Garde les hanches au sol."
+        ],
+        "execution": [
+          "Pousse doucement la poitrine vers le haut, hanches au sol.",
+          "Tiens et respire."
+        ],
+        "mistakes": [
+          "Hausser les épaules.",
+          "Forcer malgré une douleur lombaire."
+        ],
+        "cues": [
+          "Colonne allongée"
+        ]
+      },
+      "pt": {
+        "name": "Cobra Stretch",
+        "aliases": [
+          "Cobra Pose",
+          "Cobra",
+          "Postura da cobra",
+          "Alongamento de abdômen"
+        ],
+        "setup": [
+          "Deite de bruços com as mãos embaixo dos ombros.",
+          "Mantenha o quadril no chão."
+        ],
+        "execution": [
+          "Empurre o peito para cima com suavidade enquanto o quadril fica no chão.",
+          "Segure e respire."
+        ],
+        "mistakes": [
+          "Subir os ombros.",
+          "Forçar até doer a lombar."
+        ],
+        "cues": [
+          "Alongue a coluna"
+        ]
+      },
+      "it": {
+        "name": "Cobra Stretch",
+        "aliases": [
+          "Cobra Pose",
+          "Cobra",
+          "Posizione del cobra"
+        ],
+        "setup": [
+          "Sdraiati a pancia in giù con le mani sotto le spalle.",
+          "Tieni le anche a terra."
+        ],
+        "execution": [
+          "Spingi delicatamente il petto verso l'alto mentre le anche restano giù.",
+          "Mantieni e respira."
+        ],
+        "mistakes": [
+          "Alzare le spalle.",
+          "Forzare fino al dolore lombare."
+        ],
+        "cues": [
+          "Allunga la colonna"
+        ]
+      },
+      "ja": {
+        "name": "Cobra Stretch",
+        "aliases": [
+          "Cobra Pose",
+          "コブラのポーズ",
+          "コブラストレッチ"
+        ],
+        "setup": [
+          "手を肩の下についてうつ伏せになります。",
+          "腰は床につけておきます。"
+        ],
+        "execution": [
+          "腰を床につけたまま、胸をゆっくり押し上げます。",
+          "呼吸しながら保持します。"
+        ],
+        "mistakes": [
+          "肩をすくめる。",
+          "腰が痛むほど無理に反る。"
+        ],
+        "cues": [
+          "背骨を長く伸ばす"
+        ]
+      },
+      "ko": {
+        "name": "Cobra Stretch",
+        "aliases": [
+          "Cobra Pose",
+          "코브라 자세",
+          "코브라 스트레칭"
+        ],
+        "setup": [
+          "손을 어깨 아래에 두고 엎드려요.",
+          "골반은 바닥에 붙여요."
+        ],
+        "execution": [
+          "골반은 바닥에 둔 채 가슴을 살짝 밀어 올려요.",
+          "숨 쉬며 버텨요."
+        ],
+        "mistakes": [
+          "어깨 으쓱하기.",
+          "허리 통증이 있는데도 무리하기."
+        ],
+        "cues": [
+          "척추를 길게"
+        ]
       }
     }
   },
@@ -1705,6 +5380,159 @@
         ],
         "cues": [
           "Bacak düz"
+        ]
+      },
+      "es": {
+        "name": "Supine Hamstring Band Stretch",
+        "aliases": [
+          "Estiramiento de isquios con banda",
+          "Estiramiento de isquiotibiales tumbado"
+        ],
+        "setup": [
+          "Túmbate boca arriba con una banda alrededor de un pie.",
+          "Mantén la otra pierna estirada en el suelo."
+        ],
+        "execution": [
+          "Sube la pierna con la banda recta hasta notar el estiramiento.",
+          "Mantén y luego cambia."
+        ],
+        "mistakes": [
+          "Doblar la rodilla.",
+          "Levantar la cadera."
+        ],
+        "cues": [
+          "Pierna recta"
+        ]
+      },
+      "de": {
+        "name": "Supine Hamstring Band Stretch",
+        "aliases": [
+          "Beinbeuger-Dehnung mit Band",
+          "Oberschenkelrückseite dehnen liegend"
+        ],
+        "setup": [
+          "Leg dich auf den Rücken, ein Band um einen Fuß.",
+          "Lass das andere Bein flach liegen."
+        ],
+        "execution": [
+          "Heb das Bein mit dem Band gestreckt an, bis du eine Dehnung spürst.",
+          "Halten, dann wechseln."
+        ],
+        "mistakes": [
+          "Das Knie beugen.",
+          "Die Hüfte anheben."
+        ],
+        "cues": [
+          "Bein gestreckt"
+        ]
+      },
+      "fr": {
+        "name": "Supine Hamstring Band Stretch",
+        "aliases": [
+          "Étirement des ischios allongé à l'élastique",
+          "Étirement ischio sangle"
+        ],
+        "setup": [
+          "Allonge-toi sur le dos, un élastique autour d'un pied.",
+          "Garde l'autre jambe à plat."
+        ],
+        "execution": [
+          "Monte la jambe tendue jusqu'à sentir l'étirement.",
+          "Tiens, puis change."
+        ],
+        "mistakes": [
+          "Plier le genou.",
+          "Décoller les hanches."
+        ],
+        "cues": [
+          "Jambe tendue"
+        ]
+      },
+      "pt": {
+        "name": "Supine Hamstring Band Stretch",
+        "aliases": [
+          "Alongamento de posterior com elástico",
+          "Alongamento de posterior deitado"
+        ],
+        "setup": [
+          "Deite de costas com um elástico em volta de um pé.",
+          "Mantenha a outra perna estendida no chão."
+        ],
+        "execution": [
+          "Suba a perna com o elástico, esticada, até sentir alongar.",
+          "Segure e troque."
+        ],
+        "mistakes": [
+          "Dobrar o joelho.",
+          "Tirar o quadril do chão."
+        ],
+        "cues": [
+          "Perna reta"
+        ]
+      },
+      "it": {
+        "name": "Supine Hamstring Band Stretch",
+        "aliases": [
+          "Allungamento femorali con elastico"
+        ],
+        "setup": [
+          "Sdraiati sulla schiena con un elastico intorno a un piede.",
+          "Tieni l'altra gamba distesa a terra."
+        ],
+        "execution": [
+          "Solleva la gamba con l'elastico, tesa, finché senti un allungamento.",
+          "Mantieni, poi cambia."
+        ],
+        "mistakes": [
+          "Piegare il ginocchio.",
+          "Sollevare le anche."
+        ],
+        "cues": [
+          "Gamba tesa"
+        ]
+      },
+      "ja": {
+        "name": "Supine Hamstring Band Stretch",
+        "aliases": [
+          "チューブハムストリングストレッチ",
+          "仰向けハムストリングストレッチ"
+        ],
+        "setup": [
+          "片足にチューブをかけて仰向けになります。",
+          "もう一方の脚は床に伸ばしておきます。"
+        ],
+        "execution": [
+          "ストレッチを感じるまで、チューブをかけた脚をまっすぐ上げます。",
+          "保持してから反対側も行います。"
+        ],
+        "mistakes": [
+          "膝を曲げる。",
+          "腰が浮く。"
+        ],
+        "cues": [
+          "脚はまっすぐ"
+        ]
+      },
+      "ko": {
+        "name": "Supine Hamstring Band Stretch",
+        "aliases": [
+          "누워서 햄스트링 스트레칭",
+          "밴드 햄스트링 스트레칭"
+        ],
+        "setup": [
+          "누워서 한쪽 발에 밴드를 걸어요.",
+          "다른 다리는 바닥에 평평하게 둬요."
+        ],
+        "execution": [
+          "늘어나는 느낌이 들 때까지 밴드를 건 다리를 곧게 들어요.",
+          "버틴 뒤 바꿔요."
+        ],
+        "mistakes": [
+          "무릎 굽히기.",
+          "골반 들기."
+        ],
+        "cues": [
+          "다리는 곧게"
         ]
       }
     }
@@ -1779,6 +5607,167 @@
         "cues": [
           "Omuzlar yerde"
         ]
+      },
+      "es": {
+        "name": "Lying Spinal Twist",
+        "aliases": [
+          "Supine Twist",
+          "Torsión espinal tumbado",
+          "Rotación lumbar tumbado"
+        ],
+        "setup": [
+          "Túmbate boca arriba y lleva una rodilla hacia el pecho.",
+          "Abre los brazos a los lados."
+        ],
+        "execution": [
+          "Deja caer la rodilla doblada cruzando el cuerpo.",
+          "Mantén y luego cambia."
+        ],
+        "mistakes": [
+          "Levantar el hombro.",
+          "Forzar la rodilla hacia abajo."
+        ],
+        "cues": [
+          "Hombros abajo"
+        ]
+      },
+      "de": {
+        "name": "Lying Spinal Twist",
+        "aliases": [
+          "Supine Twist",
+          "Liegende Drehdehnung",
+          "Rotation liegend"
+        ],
+        "setup": [
+          "Leg dich auf den Rücken und zieh ein Knie zur Brust.",
+          "Streck die Arme weit zur Seite."
+        ],
+        "execution": [
+          "Lass das gebeugte Knie quer über den Körper fallen.",
+          "Halten, dann wechseln."
+        ],
+        "mistakes": [
+          "Die Schulter abheben.",
+          "Das Knie nach unten zwingen."
+        ],
+        "cues": [
+          "Schultern unten"
+        ]
+      },
+      "fr": {
+        "name": "Lying Spinal Twist",
+        "aliases": [
+          "Supine Twist",
+          "Torsion allongée",
+          "Torsion vertébrale au sol"
+        ],
+        "setup": [
+          "Allonge-toi sur le dos et ramène un genou vers la poitrine.",
+          "Écarte largement les bras."
+        ],
+        "execution": [
+          "Laisse tomber le genou plié de l'autre côté du corps.",
+          "Tiens, puis change."
+        ],
+        "mistakes": [
+          "Décoller l'épaule.",
+          "Forcer le genou vers le sol."
+        ],
+        "cues": [
+          "Épaules au sol"
+        ]
+      },
+      "pt": {
+        "name": "Lying Spinal Twist",
+        "aliases": [
+          "Supine Twist",
+          "Torção de coluna deitado",
+          "Rotação de coluna deitado"
+        ],
+        "setup": [
+          "Deite de costas e puxe um joelho em direção ao peito.",
+          "Abra bem os braços."
+        ],
+        "execution": [
+          "Deixe o joelho dobrado cair por cima do corpo.",
+          "Segure e troque."
+        ],
+        "mistakes": [
+          "Tirar o ombro do chão.",
+          "Forçar o joelho para baixo."
+        ],
+        "cues": [
+          "Ombros no chão"
+        ]
+      },
+      "it": {
+        "name": "Lying Spinal Twist",
+        "aliases": [
+          "Supine Twist",
+          "Torsione da sdraiato",
+          "Torsione della colonna"
+        ],
+        "setup": [
+          "Sdraiati sulla schiena e porta un ginocchio verso il petto.",
+          "Apri le braccia larghe."
+        ],
+        "execution": [
+          "Lascia cadere il ginocchio piegato dall'altra parte del corpo.",
+          "Mantieni, poi cambia."
+        ],
+        "mistakes": [
+          "Sollevare la spalla.",
+          "Forzare il ginocchio verso il basso."
+        ],
+        "cues": [
+          "Spalle giù"
+        ]
+      },
+      "ja": {
+        "name": "Lying Spinal Twist",
+        "aliases": [
+          "Supine Twist",
+          "仰向けツイスト",
+          "ツイストストレッチ"
+        ],
+        "setup": [
+          "仰向けになり、片膝を胸に引き寄せます。",
+          "腕を大きく横に広げます。"
+        ],
+        "execution": [
+          "曲げた膝を体の反対側へ倒します。",
+          "保持してから反対側も行います。"
+        ],
+        "mistakes": [
+          "肩が浮く。",
+          "膝を無理に押し下げる。"
+        ],
+        "cues": [
+          "肩は床に"
+        ]
+      },
+      "ko": {
+        "name": "Lying Spinal Twist",
+        "aliases": [
+          "Supine Twist",
+          "누워서 척추 비틀기",
+          "누워서 트위스트"
+        ],
+        "setup": [
+          "누워서 한쪽 무릎을 가슴 쪽으로 당겨요.",
+          "팔은 양옆으로 넓게 뻗어요."
+        ],
+        "execution": [
+          "굽힌 무릎을 몸 반대편으로 넘겨요.",
+          "버틴 뒤 바꿔요."
+        ],
+        "mistakes": [
+          "어깨 들기.",
+          "무릎을 억지로 누르기."
+        ],
+        "cues": [
+          "어깨는 바닥에"
+        ]
       }
     }
   },
@@ -1851,6 +5840,165 @@
         ],
         "cues": [
           "Bacaklar olabildiğince düz"
+        ]
+      },
+      "es": {
+        "name": "Inchworm",
+        "aliases": [
+          "Hand Walkout",
+          "Gusano",
+          "Caminata de manos"
+        ],
+        "setup": [
+          "Ponte erguido con los pies a la anchura de la cadera.",
+          "Llega al suelo doblando las rodillas solo lo necesario."
+        ],
+        "execution": [
+          "Camina con las manos hacia delante hasta una plancha alta.",
+          "Vuelve caminando con las manos y ponte de pie."
+        ],
+        "mistakes": [
+          "Dejar caer la cadera en la plancha.",
+          "Ir con prisa."
+        ],
+        "cues": [
+          "Piernas lo más rectas posible"
+        ]
+      },
+      "de": {
+        "name": "Inchworm",
+        "aliases": [
+          "Hand Walkout",
+          "Raupe",
+          "Raupengang"
+        ],
+        "setup": [
+          "Steh aufrecht, die Füße hüftbreit.",
+          "Greif zum Boden und beug die Knie nur so weit wie nötig."
+        ],
+        "execution": [
+          "Lauf mit den Händen nach vorn in einen hohen Stütz.",
+          "Lauf zurück und richte dich auf."
+        ],
+        "mistakes": [
+          "Die Hüfte im Stütz durchhängen lassen.",
+          "Hetzen."
+        ],
+        "cues": [
+          "Beine so gerade wie möglich"
+        ]
+      },
+      "fr": {
+        "name": "Inchworm",
+        "aliases": [
+          "Hand Walkout",
+          "Chenille",
+          "Marche des mains"
+        ],
+        "setup": [
+          "Tiens-toi droit, pieds à largeur de hanches.",
+          "Descends les mains au sol en pliant les genoux juste ce qu'il faut."
+        ],
+        "execution": [
+          "Avance les mains jusqu'en planche bras tendus.",
+          "Ramène-les et redresse-toi."
+        ],
+        "mistakes": [
+          "Hanches qui s'affaissent en planche.",
+          "Aller trop vite."
+        ],
+        "cues": [
+          "Jambes aussi tendues que possible"
+        ]
+      },
+      "pt": {
+        "name": "Inchworm",
+        "aliases": [
+          "Hand Walkout",
+          "Lagarta",
+          "Minhoca",
+          "Caminhada com as mãos"
+        ],
+        "setup": [
+          "Fique em pé com os pés na largura do quadril.",
+          "Leve as mãos ao chão dobrando os joelhos só o necessário."
+        ],
+        "execution": [
+          "Caminhe com as mãos à frente até uma prancha alta.",
+          "Volte caminhando com as mãos e fique em pé."
+        ],
+        "mistakes": [
+          "Quadril caindo na prancha.",
+          "Ter pressa."
+        ],
+        "cues": [
+          "Pernas o mais retas possível"
+        ]
+      },
+      "it": {
+        "name": "Inchworm",
+        "aliases": [
+          "Hand Walkout"
+        ],
+        "setup": [
+          "Stai dritto con i piedi alla larghezza delle anche.",
+          "Arriva con le mani a terra piegando le ginocchia solo quanto serve."
+        ],
+        "execution": [
+          "Cammina con le mani in avanti fino a un plank a braccia tese.",
+          "Torna indietro con le mani e rialzati."
+        ],
+        "mistakes": [
+          "Anche che cedono nel plank.",
+          "Andare di fretta."
+        ],
+        "cues": [
+          "Gambe più tese che puoi"
+        ]
+      },
+      "ja": {
+        "name": "Inchworm",
+        "aliases": [
+          "Hand Walkout",
+          "インチワーム",
+          "シャクトリムシ"
+        ],
+        "setup": [
+          "足を腰幅に開いてまっすぐ立ちます。",
+          "必要な分だけ膝を曲げて、床に手を伸ばします。"
+        ],
+        "execution": [
+          "手を前に歩かせ、腕を伸ばしたプランクの姿勢になります。",
+          "手を戻して立ち上がります。"
+        ],
+        "mistakes": [
+          "プランクで腰が落ちる。",
+          "急いで行う。"
+        ],
+        "cues": [
+          "脚はできるだけまっすぐ"
+        ]
+      },
+      "ko": {
+        "name": "Inchworm",
+        "aliases": [
+          "Hand Walkout",
+          "인치웜"
+        ],
+        "setup": [
+          "발을 골반 너비로 벌리고 곧게 서요.",
+          "필요한 만큼만 무릎을 굽혀 손을 바닥에 대요."
+        ],
+        "execution": [
+          "손으로 앞으로 걸어 나가 하이 플랭크 자세를 만들어요.",
+          "다시 걸어 돌아와 일어서요."
+        ],
+        "mistakes": [
+          "플랭크에서 골반이 처지기.",
+          "서두르기."
+        ],
+        "cues": [
+          "다리는 최대한 곧게"
         ]
       }
     }

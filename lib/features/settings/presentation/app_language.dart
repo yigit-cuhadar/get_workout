@@ -40,4 +40,11 @@ String languageOwnName(AppLanguage language, Locale devicePicked) =>
       ),
       AppLanguage.english => 'English',
       AppLanguage.turkish => 'Türkçe',
+      AppLanguage.spanish => 'Español',
+      AppLanguage.german => 'Deutsch',
+      AppLanguage.french => 'Français',
+      AppLanguage.portuguese => 'Português',
+      AppLanguage.italian => 'Italiano',
+      AppLanguage.japanese => '日本語',
+      AppLanguage.korean => '한국어',
     };

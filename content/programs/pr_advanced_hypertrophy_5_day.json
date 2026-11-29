@@ -52,6 +52,34 @@
     "tr": {
       "name": "İleri Seviye Hipertrofi 5 Gün",
       "summary": "Göğüs ve sırt iki kez, bacaklar bir ön bacak günü ve bir arka bacak-kalça günüyle iki kez, ayrıca omuz ve kola ayrılmış bir antrenman. Deneyimli sporcular için superset'lerle yüksek haftalık hacim."
+    },
+    "es": {
+      "name": "Hipertrofia avanzada 5 días",
+      "summary": "Pecho y espalda dos veces, piernas dos veces con un día de cuádriceps y otro de isquiotibiales y glúteos, más una sesión dedicada a hombros y brazos. Mucho volumen semanal con superseries para quienes ya tienen experiencia."
+    },
+    "de": {
+      "name": "Profi-Hypertrophie 5 Tage",
+      "summary": "Brust und Rücken zweimal, Beine zweimal mit einem Quadrizeps-Tag und einem Beinbeuger-und-Po-Tag, dazu eine eigene Einheit für Schultern und Arme. Hohes Wochenvolumen mit Supersets für erfahrene Athleten."
+    },
+    "fr": {
+      "name": "Hypertrophie avancée 5 jours",
+      "summary": "Pectoraux et dos deux fois, jambes deux fois avec un jour quadriceps et un jour ischio-jambiers et fessiers, plus une séance dédiée aux épaules et aux bras. Gros volume hebdo avec des supersets, pour pratiquants expérimentés."
+    },
+    "pt": {
+      "name": "Hipertrofia avançada 5 dias",
+      "summary": "Peito e costas duas vezes, pernas duas vezes com um dia de quadríceps e um de posteriores e glúteos, além de uma sessão só para ombros e braços. Volume semanal alto com supersets, para quem já tem experiência."
+    },
+    "it": {
+      "name": "Ipertrofia avanzata 5 giorni",
+      "summary": "Petto e schiena due volte, gambe due volte con un giorno per i quadricipiti e uno per femorali e glutei, più un allenamento dedicato a spalle e braccia. Volume settimanale alto con superset, per chi si allena da tempo."
+    },
+    "ja": {
+      "name": "上級者向け筋肥大 週5日",
+      "summary": "胸と背中を週2回、脚は大腿四頭筋の日とハムストリングス・臀筋の日で週2回、さらに肩と腕の専用セッションを行います。経験者向けの、スーパーセットを使った高ボリュームのプログラムです。"
+    },
+    "ko": {
+      "name": "고급 근비대 주 5일",
+      "summary": "가슴과 등은 두 번, 하체는 대퇴사두 날과 햄스트링·둔근 날로 두 번, 여기에 어깨와 팔 전용 세션이 더해져요. 경험 많은 리프터를 위한 superset 중심의 높은 주간 볼륨이에요."
     }
   },
   "days": [

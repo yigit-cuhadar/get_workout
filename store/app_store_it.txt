@@ -1,0 +1,46 @@
+App Store listing, Italian (it). Not yet approved; enter it once 1.0.0's review ends,
+with Italy added to the countries and Italian screenshots. "Programma" means a
+training program throughout; "scheda" (what Italian gyms call a program) is used
+in the subtitle for search. The text says "420+" and "422" exercises; 419 are live.
+
+NAME
+GetWorkout: Palestra e Fitness
+
+SUBTITLE
+Schede di allenamento e diario
+
+KEYWORDS
+pesi,muscoli,esercizi,bodybuilding,manubri,bilanciere,forza,gym,workout,cardio,addominali,massimale
+
+PROMOTIONAL TEXT
+Il tracker di allenamento per la palestra: 420+ esercizi, 29 programmi pronti o il tuo piano, e un diario che a ogni set ti mostra i valori dell'ultima volta.
+
+SUBSCRIPTION DESCRIPTION
+Generatore di programmi + 29 programmi pronti
+
+DESCRIPTION
+Trova l'esercizio giusto, segui un programma adatto alla tua settimana e registra ogni set.
+
+420+ ESERCIZI
+422 esercizi con attrezzatura, livello, preparazione, esecuzione passo passo, errori comuni e suggerimenti. Cerca, filtra, salva i preferiti, aggiungi i tuoi esercizi o trova un esercizio toccando un muscolo su un modello 3D del corpo simile a te.
+
+29 PROGRAMMI O IL TUO PIANO
+Rispondi a nove domande veloci e ottieni un programma da iniziare oggi. Scegli tra 29 programmi già pronti per palestra, casa, manubri, kettlebell, elastici e corpo libero, lascia che il generatore di programmi ne crei uno per te, o costruisci il tuo con superset e circuit.
+
+REGISTRAZIONE DEGLI ALLENAMENTI
+A ogni set vedi cosa hai sollevato l'ultima volta. Pulsanti più e meno per peso e ripetizioni, lo sforzo con un tocco e il timer di recupero sulla schermata di blocco.
+
+PROGRESSI
+Record personali, 1RM stimato, set settimanali per muscolo, peso corporeo, misure e foto dei progressi sovrapposte alla precedente. Passi e cardio arrivano da Apple Salute.
+
+GRATIS
+Registrazione, storico, tutti i grafici, la libreria di esercizi, 6 programmi già pronti, monitoraggio del corpo, foto dei progressi, cardio, passi e calcolatori.
+
+PREMIUM
+- Generatore di programmi
+- Altri 23 programmi già pronti
+
+GetWorkout Premium è un abbonamento a rinnovo automatico, con un piano mensile e uno annuale; il piano annuale inizia con una prova gratuita di 7 giorni. Il pagamento viene addebitato sul tuo ID Apple quando confermi l'acquisto o alla fine della prova. L'abbonamento si rinnova automaticamente a meno che non venga annullato almeno 24 ore prima della fine del periodo in corso, e il rinnovo viene addebitato sul tuo account nelle 24 ore precedenti la fine del periodo. Per non ricevere addebiti, annulla la prova almeno 24 ore prima che finisca. Puoi gestire o annullare l'abbonamento in qualsiasi momento in ID Apple › Abbonamenti. Qualsiasi parte inutilizzata della prova gratuita va persa quando ti abboni.
+
+Informativa sulla privacy: https://getworkout-prod.web.app/privacy
+Termini di utilizzo: https://getworkout-prod.web.app/terms

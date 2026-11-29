@@ -170,6 +170,8 @@ void main() {
       for (final (language, code) in [
         (AppLanguage.english, 'en'),
         (AppLanguage.turkish, 'tr'),
+        (AppLanguage.portuguese, 'pt'),
+        (AppLanguage.japanese, 'ja'),
       ]) {
         final settings = defaults.copyWith(language: language);
         await repository.saveSettings('u1', settings);
@@ -197,7 +199,7 @@ void main() {
     });
 
     test('missing, unknown or malformed reads as automatic', () async {
-      for (final raw in [null, 'de', 'automatic', 'TR', 1]) {
+      for (final raw in [null, 'zh', 'automatic', 'TR', 'pt_BR', 1]) {
         await user().set({
           'settings': {'language': raw},
         });

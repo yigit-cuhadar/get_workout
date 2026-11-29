@@ -48,6 +48,34 @@
     "tr": {
       "name": "Upper/Lower Kuvvet 4 Gün",
       "summary": "Üst ve alt vücut için birer ağır gün; bench press, omuz press, squat ve deadlift uzun dinlenmelerle 3-6 tekrarlık setlerde yapılır. Ardından her biri için ilgili hareketlerle 5-10 tekrarlık setlerden oluşan bir hacim günü gelir."
+    },
+    "es": {
+      "name": "Upper/Lower de fuerza 4 días",
+      "summary": "Un día pesado para el tren superior y otro para el inferior con press de banca, press militar, sentadilla y peso muerto en series de 3-6 con descansos largos. Después, un día de volumen para cada uno con ejercicios relacionados en series de 5-10."
+    },
+    "de": {
+      "name": "Upper/Lower Kraft 4 Tage",
+      "summary": "Ein schwerer Tag für Ober- und Unterkörper bringt Bankdrücken, Schulterdrücken, Kniebeuge und Kreuzheben in Sätzen à 3-6 mit langen Pausen. Danach folgt für beide ein Volumentag mit verwandten Übungen in Sätzen à 5-10."
+    },
+    "fr": {
+      "name": "Upper/Lower force 4 jours",
+      "summary": "Un jour lourd pour le haut et un pour le bas du corps : développé couché, développé militaire, squat et soulevé de terre en séries de 3 à 6 avec de longs repos. Un jour volume pour chacun suit avec des mouvements proches en séries de 5 à 10."
+    },
+    "pt": {
+      "name": "Upper/Lower de força 4 dias",
+      "summary": "Um dia pesado para superiores e outro para inferiores coloca supino, desenvolvimento em pé, agachamento e levantamento terra em sets de 3-6 com descansos longos. Depois, um dia de volume para cada um segue com exercícios relacionados em sets de 5-10."
+    },
+    "it": {
+      "name": "Upper/Lower forza 4 giorni",
+      "summary": "Un giorno pesante per la parte superiore e uno per la parte inferiore mette panca piana, military press, squat e stacco in set da 3-6 con recuperi lunghi. Segue per ciascuna un giorno di volume con esercizi correlati in set da 5-10."
+    },
+    "ja": {
+      "name": "Upper/Lower筋力 週4日",
+      "summary": "上半身と下半身それぞれの高重量の日に、ベンチプレス、オーバーヘッドプレス、スクワット、デッドリフトを3〜6回のセットで、長めの休憩を取りながら行います。続いてそれぞれのボリュームの日に、関連種目を5〜10回のセットで行います。"
+    },
+    "ko": {
+      "name": "Upper/Lower 근력 주 4일",
+      "summary": "상체와 하체의 고중량 날에는 벤치프레스, 오버헤드 프레스, 스쿼트, 데드리프트를 3-6회 세트로 긴 휴식과 함께 해요. 이어지는 볼륨 날에는 관련 운동을 5-10회 세트로 해요."
     }
   },
   "days": [

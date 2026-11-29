@@ -90,6 +90,206 @@
           "Kalça patlar, kollar halat gibi",
           "Plank gibi dik dur"
         ]
+      },
+      "es": {
+        "name": "Kettlebell Swing",
+        "aliases": [
+          "Russian Kettlebell Swing",
+          "Two-Hand Swing",
+          "KB Swing",
+          "Swing con kettlebell",
+          "Balanceo con pesa rusa",
+          "Swing ruso"
+        ],
+        "setup": [
+          "Ponte con los pies algo más abiertos que la cadera y la kettlebell unos 30 cm por delante.",
+          "Inclínate desde la cadera y agarra el asa con ambas manos, con la espalda recta."
+        ],
+        "execution": [
+          "Lleva la pesa atrás entre las piernas como si pasaras un balón hacia atrás.",
+          "Lanza la cadera hacia delante para ponerte erguido y deja que la pesa flote hasta la altura del pecho.",
+          "Déjala caer y vuelve a hacer la bisagra cuando pase por la cadera."
+        ],
+        "mistakes": [
+          "Hacer el swing como una sentadilla en lugar de bisagra.",
+          "Subir la pesa con los brazos.",
+          "Echarse atrás arriba."
+        ],
+        "cues": [
+          "Cadera explosiva, brazos como cuerdas",
+          "Erguido como una plancha"
+        ]
+      },
+      "de": {
+        "name": "Kettlebell Swing",
+        "aliases": [
+          "Russian Kettlebell Swing",
+          "Two-Hand Swing",
+          "KB Swing",
+          "Kettlebell Schwung"
+        ],
+        "setup": [
+          "Stell dich etwas breiter als hüftbreit hin, die Kettlebell etwa 30 cm vor dir.",
+          "Beug dich aus der Hüfte und greif den Griff mit beiden Händen, der Rücken gerade."
+        ],
+        "execution": [
+          "Schwing die Kettlebell nach hinten, als würdest du einen Ball zwischen den Beinen nach hinten passen.",
+          "Schnell die Hüfte nach vorn, richte dich auf und lass die Kettlebell bis auf Brusthöhe schweben.",
+          "Lass sie zurückfallen und beug dich wieder aus der Hüfte, wenn sie an der Hüfte vorbeikommt."
+        ],
+        "mistakes": [
+          "Aus dem Swing eine Kniebeuge machen, statt aus der Hüfte zu beugen.",
+          "Die Kettlebell mit den Armen heben.",
+          "Sich oben nach hinten lehnen."
+        ],
+        "cues": [
+          "Hüfte schnellt, Arme sind Seile",
+          "Oben stehen wie ein Brett"
+        ]
+      },
+      "fr": {
+        "name": "Kettlebell Swing",
+        "aliases": [
+          "Russian Kettlebell Swing",
+          "Two-Hand Swing",
+          "KB Swing",
+          "Swing kettlebell",
+          "Swing russe",
+          "Balancé kettlebell"
+        ],
+        "setup": [
+          "Pieds un peu plus larges que les hanches, kettlebell à environ 30 cm devant toi.",
+          "Bascule depuis les hanches et saisis la poignée à deux mains, dos à plat."
+        ],
+        "execution": [
+          "Envoie le kettlebell en arrière entre tes jambes, comme une passe au rugby.",
+          "Claque les hanches vers l'avant pour te redresser, en laissant le kettlebell flotter jusqu'à hauteur de poitrine.",
+          "Laisse-le redescendre et bascule à nouveau quand il passe tes hanches."
+        ],
+        "mistakes": [
+          "S'accroupir au lieu de basculer depuis les hanches.",
+          "Monter le kettlebell avec les bras.",
+          "Se pencher en arrière en haut."
+        ],
+        "cues": [
+          "Hanches qui claquent, bras comme des cordes",
+          "Droit comme une planche"
+        ]
+      },
+      "pt": {
+        "name": "Kettlebell Swing",
+        "aliases": [
+          "Russian Kettlebell Swing",
+          "Two-Hand Swing",
+          "KB Swing",
+          "Swing com kettlebell",
+          "Swing russo",
+          "Balanço com kettlebell"
+        ],
+        "setup": [
+          "Fique com os pés um pouco mais abertos que o quadril e o kettlebell uns 30 cm à sua frente.",
+          "Incline o quadril e segure a alça com as duas mãos, costas retas."
+        ],
+        "execution": [
+          "Leve o kettlebell para trás como se passasse uma bola entre as pernas.",
+          "Projete o quadril à frente com força para ficar em pé, deixando o kettlebell flutuar até a altura do peito.",
+          "Deixe-o cair de volta e incline de novo quando ele passar pelo quadril."
+        ],
+        "mistakes": [
+          "Agachar no swing em vez de inclinar o quadril.",
+          "Subir o kettlebell com os braços.",
+          "Inclinar para trás em cima."
+        ],
+        "cues": [
+          "Quadril explode, braços soltos",
+          "Em pé como prancha"
+        ]
+      },
+      "it": {
+        "name": "Kettlebell Swing",
+        "aliases": [
+          "Russian Kettlebell Swing",
+          "Two-Hand Swing",
+          "KB Swing",
+          "Swing con kettlebell",
+          "Swing",
+          "Swing russo"
+        ],
+        "setup": [
+          "Stai con i piedi poco più larghi delle anche e il kettlebell a circa 30 cm davanti a te.",
+          "Piegati dalle anche e afferra la maniglia con entrambe le mani, schiena piatta."
+        ],
+        "execution": [
+          "Porta il kettlebell indietro tra le gambe, come se passassi una palla all'indietro.",
+          "Spingi di scatto le anche in avanti per tornare dritto, lasciando salire il kettlebell all'altezza del petto.",
+          "Lascialo ricadere e piegati di nuovo dalle anche quando passa davanti al bacino."
+        ],
+        "mistakes": [
+          "Fare lo swing accosciandosi invece di piegarsi dalle anche.",
+          "Sollevare il kettlebell con le braccia.",
+          "Inclinarsi indietro in alto."
+        ],
+        "cues": [
+          "Scatta con le anche, braccia come corde",
+          "Dritto come un plank"
+        ]
+      },
+      "ja": {
+        "name": "Kettlebell Swing",
+        "aliases": [
+          "Russian Kettlebell Swing",
+          "Two-Hand Swing",
+          "KB Swing",
+          "ケトルベルスイング",
+          "ロシアンスイング"
+        ],
+        "setup": [
+          "足を腰幅より少し広く開き、ケトルベルを約30 cm前に置いて立ちます。",
+          "背中をまっすぐにして前傾し、両手でハンドルを握ります。"
+        ],
+        "execution": [
+          "脚の間からボールを後ろにパスするように、ケトルベルを後ろに振ります。",
+          "腰を一気に前に突き出してまっすぐ立ち、ケトルベルを胸の高さまで浮かせます。",
+          "落ちてくるケトルベルが腰を通過したら、再び前傾します。"
+        ],
+        "mistakes": [
+          "ヒンジではなくスクワットのように振る。",
+          "腕でケトルベルを持ち上げる。",
+          "トップで後ろに反る。"
+        ],
+        "cues": [
+          "腰を弾く、腕はロープ",
+          "プランクのようにまっすぐ立つ"
+        ]
+      },
+      "ko": {
+        "name": "Kettlebell Swing",
+        "aliases": [
+          "Russian Kettlebell Swing",
+          "Two-Hand Swing",
+          "KB Swing",
+          "케틀벨 스윙",
+          "러시안 스윙",
+          "투핸드 스윙"
+        ],
+        "setup": [
+          "발을 골반보다 살짝 넓게 벌리고 케틀벨을 약 30 cm 앞에 둬요.",
+          "등을 곧게 편 채 힌지해서 양손으로 손잡이를 잡아요."
+        ],
+        "execution": [
+          "다리 사이로 공을 뒤로 건네듯 케틀벨을 뒤로 당겨요.",
+          "골반을 앞으로 튕기며 곧게 서고, 케틀벨이 가슴 높이까지 떠오르게 해요.",
+          "다시 떨어지게 두고, 골반을 지날 때 다시 힌지해요."
+        ],
+        "mistakes": [
+          "힌지 대신 스쿼트로 스윙하기.",
+          "팔로 케틀벨 들기.",
+          "맨 위에서 뒤로 젖히기."
+        ],
+        "cues": [
+          "골반은 튕기고, 팔은 밧줄처럼",
+          "판자처럼 곧게 서기"
+        ]
       }
     }
   },
@@ -178,6 +378,191 @@
           "Dik ve sıkı",
           "Sapları sık"
         ]
+      },
+      "es": {
+        "name": "Farmer's Carry",
+        "aliases": [
+          "Farmer's Walk",
+          "Farmer Carry",
+          "Dumbbell Farmer's Walk",
+          "Paseo del granjero",
+          "Caminata del granjero",
+          "Farmer walk"
+        ],
+        "setup": [
+          "Ponte de pie entre dos mancuernas pesadas.",
+          "Levántalas como en un peso muerto con la espalda recta y ponte erguido."
+        ],
+        "execution": [
+          "Camina con pasos cortos y rápidos, con los hombros abajo y atrás.",
+          "Al final, deja las pesas en el suelo con la espalda recta."
+        ],
+        "mistakes": [
+          "Dejar que los hombros se redondeen hacia delante.",
+          "Inclinarse hacia un lado."
+        ],
+        "cues": [
+          "Erguido y firme",
+          "Aprieta los agarres"
+        ]
+      },
+      "de": {
+        "name": "Farmer's Carry",
+        "aliases": [
+          "Farmer's Walk",
+          "Farmer Carry",
+          "Dumbbell Farmer's Walk",
+          "Farmers Walk mit Kurzhanteln",
+          "Bauerngang"
+        ],
+        "setup": [
+          "Stell dich zwischen zwei schwere Kurzhanteln.",
+          "Heb sie mit geradem Rücken an und richte dich auf."
+        ],
+        "execution": [
+          "Geh mit kurzen, schnellen Schritten, die Schultern unten und hinten.",
+          "Stell die Gewichte am Ende mit geradem Rücken ab."
+        ],
+        "mistakes": [
+          "Die Schultern nach vorn fallen lassen.",
+          "Sich zur Seite lehnen."
+        ],
+        "cues": [
+          "Aufrecht und fest",
+          "Griffe zerquetschen"
+        ]
+      },
+      "fr": {
+        "name": "Farmer's Carry",
+        "aliases": [
+          "Farmer's Walk",
+          "Farmer Carry",
+          "Dumbbell Farmer's Walk",
+          "Marche du fermier",
+          "Farmer walk haltères"
+        ],
+        "setup": [
+          "Place-toi entre deux haltères lourds.",
+          "Soulève-les dos à plat et redresse-toi."
+        ],
+        "execution": [
+          "Marche à petits pas rapides, épaules basses et en arrière.",
+          "Pose les charges dos à plat à la fin."
+        ],
+        "mistakes": [
+          "Laisser les épaules s'enrouler vers l'avant.",
+          "Pencher d'un côté."
+        ],
+        "cues": [
+          "Droit et gainé",
+          "Écrase les poignées"
+        ]
+      },
+      "pt": {
+        "name": "Farmer's Carry",
+        "aliases": [
+          "Farmer's Walk",
+          "Farmer Carry",
+          "Dumbbell Farmer's Walk",
+          "Caminhada do fazendeiro",
+          "Farmer walk",
+          "Carregada do fazendeiro"
+        ],
+        "setup": [
+          "Fique entre dois halteres pesados.",
+          "Levante-os com as costas retas e fique em pé com a postura alta."
+        ],
+        "execution": [
+          "Caminhe com passos curtos e rápidos mantendo os ombros para baixo e para trás.",
+          "No final, coloque os pesos no chão com as costas retas."
+        ],
+        "mistakes": [
+          "Deixar os ombros caírem para a frente.",
+          "Inclinar para um lado."
+        ],
+        "cues": [
+          "Alto e firme",
+          "Esmague as alças"
+        ]
+      },
+      "it": {
+        "name": "Farmer's Carry",
+        "aliases": [
+          "Farmer's Walk",
+          "Farmer Carry",
+          "Dumbbell Farmer's Walk",
+          "Farmer walk",
+          "Camminata con manubri"
+        ],
+        "setup": [
+          "Mettiti tra due manubri pesanti.",
+          "Sollevali come in uno stacco con la schiena piatta e stai dritto."
+        ],
+        "execution": [
+          "Cammina a passi corti e rapidi tenendo le spalle basse e indietro.",
+          "Alla fine appoggia i pesi a terra con la schiena piatta."
+        ],
+        "mistakes": [
+          "Lasciar chiudere le spalle in avanti.",
+          "Inclinarsi da un lato."
+        ],
+        "cues": [
+          "Dritto e compatto",
+          "Stritola le maniglie"
+        ]
+      },
+      "ja": {
+        "name": "Farmer's Carry",
+        "aliases": [
+          "Farmer's Walk",
+          "Farmer Carry",
+          "Dumbbell Farmer's Walk",
+          "ファーマーズウォーク",
+          "ファーマーズキャリー"
+        ],
+        "setup": [
+          "2つの重いダンベルの間に立ちます。",
+          "背中をまっすぐにしてデッドリフトの要領で持ち上げ、まっすぐ立ちます。"
+        ],
+        "execution": [
+          "肩を下げて後ろに引いたまま、小さく素早い歩幅で歩きます。",
+          "最後は背中をまっすぐにして重りを下ろします。"
+        ],
+        "mistakes": [
+          "肩が前に丸まる。",
+          "片側に傾く。"
+        ],
+        "cues": [
+          "背筋を伸ばして固める",
+          "ハンドルを握りつぶす"
+        ]
+      },
+      "ko": {
+        "name": "Farmer's Carry",
+        "aliases": [
+          "Farmer's Walk",
+          "Farmer Carry",
+          "Dumbbell Farmer's Walk",
+          "파머스 워크",
+          "파머스 캐리",
+          "덤벨 파머스 워크"
+        ],
+        "setup": [
+          "무거운 덤벨 두 개 사이에 서요.",
+          "등을 곧게 편 채 데드리프트로 들어 올리고 곧게 서요."
+        ],
+        "execution": [
+          "어깨를 내리고 뒤로 당긴 채 짧고 빠른 걸음으로 걸어요.",
+          "끝나면 등을 곧게 편 채 무게를 내려놓아요."
+        ],
+        "mistakes": [
+          "어깨가 앞으로 말리기.",
+          "한쪽으로 기울이기."
+        ],
+        "cues": [
+          "곧고 단단하게",
+          "손잡이 꽉 쥐기"
+        ]
       }
     }
   },
@@ -253,6 +638,163 @@
         ],
         "cues": [
           "Akıcı ama özenli"
+        ]
+      },
+      "es": {
+        "name": "Burpee",
+        "aliases": [
+          "Burpees",
+          "Burpi"
+        ],
+        "setup": [
+          "Ponte de pie con los pies a la anchura de la cadera.",
+          "Deja algo de espacio libre a tu alrededor."
+        ],
+        "execution": [
+          "Agáchate y apoya las manos en el suelo.",
+          "Salta con los pies atrás hasta una plancha y haz una flexión.",
+          "Salta con los pies hacia dentro y salta arriba con los brazos por encima de la cabeza."
+        ],
+        "mistakes": [
+          "Dejar caer la cadera en la plancha.",
+          "Caer con las piernas rígidas."
+        ],
+        "cues": [
+          "Fluido, no descuidado"
+        ]
+      },
+      "de": {
+        "name": "Burpee",
+        "aliases": [
+          "Burpees"
+        ],
+        "setup": [
+          "Stell dich hüftbreit hin.",
+          "Mach dir etwas Platz um dich herum."
+        ],
+        "execution": [
+          "Geh in die Hocke und stell die Hände auf den Boden.",
+          "Spring mit den Füßen nach hinten in den Stütz und mach einen Liegestütz.",
+          "Spring mit den Füßen wieder heran und spring mit den Armen über dem Kopf hoch."
+        ],
+        "mistakes": [
+          "Die Hüfte im Stütz durchhängen lassen.",
+          "Mit steifen Beinen landen."
+        ],
+        "cues": [
+          "Flüssig, nicht schlampig"
+        ]
+      },
+      "fr": {
+        "name": "Burpee",
+        "aliases": [
+          "Burpees"
+        ],
+        "setup": [
+          "Pieds à largeur de hanches.",
+          "Dégage un peu d'espace autour de toi."
+        ],
+        "execution": [
+          "Accroupis-toi et pose les mains au sol.",
+          "Saute les pieds en arrière en planche et fais une pompe.",
+          "Ramène les pieds en sautant et saute en l'air, bras au-dessus de la tête."
+        ],
+        "mistakes": [
+          "Laisser les hanches s'affaisser en planche.",
+          "Atterrir jambes raides."
+        ],
+        "cues": [
+          "Fluide, pas bâclé"
+        ]
+      },
+      "pt": {
+        "name": "Burpee",
+        "aliases": [
+          "Burpees"
+        ],
+        "setup": [
+          "Fique em pé com os pés na largura do quadril.",
+          "Libere um espaço ao seu redor."
+        ],
+        "execution": [
+          "Agache e coloque as mãos no chão.",
+          "Salte com os pés para trás até a prancha e faça uma flexão.",
+          "Traga os pés de volta com um salto e pule com os braços acima da cabeça."
+        ],
+        "mistakes": [
+          "Deixar o quadril cair na prancha.",
+          "Aterrissar com as pernas duras."
+        ],
+        "cues": [
+          "Fluido, sem desleixo"
+        ]
+      },
+      "it": {
+        "name": "Burpee",
+        "aliases": [
+          "Burpees"
+        ],
+        "setup": [
+          "Stai con i piedi alla larghezza delle anche.",
+          "Fai un po' di spazio intorno a te."
+        ],
+        "execution": [
+          "Accosciati e appoggia le mani a terra.",
+          "Salta indietro con i piedi in plank e fai un piegamento.",
+          "Riporta i piedi avanti con un salto e salta in alto con le braccia sopra la testa."
+        ],
+        "mistakes": [
+          "Lasciar cedere le anche nel plank.",
+          "Atterrare a gambe rigide."
+        ],
+        "cues": [
+          "Fluido, non sciatto"
+        ]
+      },
+      "ja": {
+        "name": "Burpee",
+        "aliases": [
+          "バーピー",
+          "バーピージャンプ"
+        ],
+        "setup": [
+          "足を腰幅に開いて立ちます。",
+          "周りにスペースを確保します。"
+        ],
+        "execution": [
+          "しゃがんで手を床につきます。",
+          "足を後ろに跳ばしてプランクになり、腕立て伏せを1回行います。",
+          "足を手元に跳び戻し、腕を頭上に上げてジャンプします。"
+        ],
+        "mistakes": [
+          "プランクで腰が落ちる。",
+          "脚を伸ばしたまま硬く着地する。"
+        ],
+        "cues": [
+          "なめらかに、雑にならない"
+        ]
+      },
+      "ko": {
+        "name": "Burpee",
+        "aliases": [
+          "버피",
+          "버피 테스트"
+        ],
+        "setup": [
+          "발을 골반 너비로 벌리고 서요.",
+          "주변 공간을 비워 둬요."
+        ],
+        "execution": [
+          "쪼그려 앉아 손을 바닥에 짚어요.",
+          "발을 뒤로 뛰어 플랭크 자세를 만들고 푸시업을 해요.",
+          "발을 다시 앞으로 뛰어 당기고 팔을 머리 위로 뻗으며 점프해요."
+        ],
+        "mistakes": [
+          "플랭크에서 골반이 처지기.",
+          "다리를 뻣뻣하게 편 채 착지하기."
+        ],
+        "cues": [
+          "부드럽게, 대충 말고"
         ]
       }
     }
@@ -334,6 +876,179 @@
           "Yumuşak iniş",
           "Adımla in"
         ]
+      },
+      "es": {
+        "name": "Box Jump",
+        "aliases": [
+          "Salto al cajón",
+          "Salto al cajón pliométrico"
+        ],
+        "setup": [
+          "Ponte a unos 30 cm delante de un cajón firme.",
+          "Coloca los pies a la anchura de la cadera."
+        ],
+        "execution": [
+          "Lleva los brazos atrás y luego impúlsalos arriba al saltar al cajón.",
+          "Aterriza suave con ambos pies planos y las rodillas dobladas.",
+          "Ponte erguido y baja caminando."
+        ],
+        "mistakes": [
+          "Bajar del cajón saltando en cada repetición.",
+          "Elegir un cajón tan alto que caigas en una sentadilla profunda."
+        ],
+        "safety": "Baja caminando en lugar de saltar para proteger los tendones de Aquiles.",
+        "cues": [
+          "Aterrizaje suave",
+          "Baja caminando"
+        ]
+      },
+      "de": {
+        "name": "Box Jump",
+        "aliases": [
+          "Box Jumps",
+          "Kastensprung"
+        ],
+        "setup": [
+          "Stell dich etwa 30 cm vor eine stabile Box.",
+          "Stell die Füße hüftbreit."
+        ],
+        "execution": [
+          "Schwing die Arme nach hinten und reiß sie beim Sprung auf die Box nach oben.",
+          "Lande weich mit beiden Füßen flach und gebeugten Knien.",
+          "Richte dich auf, dann steig herunter."
+        ],
+        "mistakes": [
+          "Bei jeder Wiederholung von der Box herunterspringen.",
+          "Eine so hohe Box wählen, dass du in einer tiefen Hocke landest."
+        ],
+        "safety": "Steig herunter, statt zu springen, um deine Achillessehnen zu schonen.",
+        "cues": [
+          "Weich landen",
+          "Heruntersteigen"
+        ]
+      },
+      "fr": {
+        "name": "Box Jump",
+        "aliases": [
+          "Saut sur box",
+          "Saut sur caisson"
+        ],
+        "setup": [
+          "Place-toi à environ 30 cm devant une box solide.",
+          "Pieds à largeur de hanches."
+        ],
+        "execution": [
+          "Balance les bras en arrière, puis lance-les vers le haut en sautant sur la box.",
+          "Réceptionne-toi en douceur, pieds à plat et genoux pliés.",
+          "Redresse-toi, puis descends en marchant."
+        ],
+        "mistakes": [
+          "Sauter de la box à chaque répétition.",
+          "Choisir une box si haute que tu atterris en squat profond."
+        ],
+        "safety": "Descends en marchant plutôt qu'en sautant pour protéger tes tendons d'Achille.",
+        "cues": [
+          "Réception douce",
+          "Descends en marchant"
+        ]
+      },
+      "pt": {
+        "name": "Box Jump",
+        "aliases": [
+          "Salto na caixa",
+          "Salto no caixote"
+        ],
+        "setup": [
+          "Fique uns 30 cm à frente de uma caixa firme.",
+          "Deixe os pés na largura do quadril."
+        ],
+        "execution": [
+          "Leve os braços para trás e jogue-os para cima ao saltar na caixa.",
+          "Aterrisse suave com os dois pés apoiados e os joelhos dobrados.",
+          "Fique em pé e desça caminhando."
+        ],
+        "mistakes": [
+          "Saltar para baixo da caixa a cada rep.",
+          "Escolher uma caixa tão alta que você aterrissa num agachamento profundo."
+        ],
+        "safety": "Desça caminhando em vez de saltar para proteger os tendões de Aquiles.",
+        "cues": [
+          "Aterrissagem suave",
+          "Desça caminhando"
+        ]
+      },
+      "it": {
+        "name": "Box Jump",
+        "aliases": [
+          "Salti sul box",
+          "Salto sul box"
+        ],
+        "setup": [
+          "Mettiti a circa 30 cm davanti a un box stabile.",
+          "Tieni i piedi alla larghezza delle anche."
+        ],
+        "execution": [
+          "Porta le braccia indietro, poi slanciale verso l'alto mentre salti sul box.",
+          "Atterra morbido con entrambi i piedi a terra e le ginocchia piegate.",
+          "Raddrizzati, poi scendi con un passo."
+        ],
+        "mistakes": [
+          "Saltare giù dal box a ogni ripetizione.",
+          "Scegliere un box così alto da atterrare in uno squat profondo."
+        ],
+        "safety": "Scendi con un passo invece di saltare giù, per proteggere i tendini d'Achille.",
+        "cues": [
+          "Atterraggio morbido",
+          "Scendi con un passo"
+        ]
+      },
+      "ja": {
+        "name": "Box Jump",
+        "aliases": [
+          "ボックスジャンプ"
+        ],
+        "setup": [
+          "頑丈なボックスの約30 cm手前に立ちます。",
+          "足を腰幅に開きます。"
+        ],
+        "execution": [
+          "腕を後ろに振り、ジャンプと同時に振り上げてボックスに跳び乗ります。",
+          "両足裏をつけ、膝を曲げて柔らかく着地します。",
+          "まっすぐ立ってから、歩いて降ります。"
+        ],
+        "mistakes": [
+          "毎回ボックスから跳び降りる。",
+          "深くしゃがんで着地するほど高いボックスを選ぶ。"
+        ],
+        "cues": [
+          "柔らかく着地",
+          "歩いて降りる"
+        ],
+        "safety": "アキレス腱を守るため、跳び降りずに歩いて降りてください。"
+      },
+      "ko": {
+        "name": "Box Jump",
+        "aliases": [
+          "박스 점프"
+        ],
+        "setup": [
+          "튼튼한 박스 앞 약 30 cm에 서요.",
+          "발을 골반 너비로 벌려요."
+        ],
+        "execution": [
+          "팔을 뒤로 흔든 뒤 위로 힘차게 올리며 박스 위로 점프해요.",
+          "무릎을 굽히고 양발 전체로 부드럽게 착지해요.",
+          "곧게 선 뒤 걸어 내려와요."
+        ],
+        "mistakes": [
+          "매번 박스에서 뛰어내리기.",
+          "깊은 스쿼트로 착지할 만큼 높은 박스 고르기."
+        ],
+        "cues": [
+          "부드럽게 착지",
+          "걸어 내려오기"
+        ],
+        "safety": "아킬레스건을 보호하려면 뛰어내리지 말고 걸어 내려오세요."
       }
     }
   },
@@ -423,6 +1138,196 @@
           "Sıçra, sonra karşıla",
           "Dirsekler hızlı"
         ]
+      },
+      "es": {
+        "name": "Power Clean",
+        "aliases": [
+          "Barbell Power Clean",
+          "Cargada de potencia",
+          "Cargada",
+          "Power clean con barra"
+        ],
+        "setup": [
+          "Ponte con la barra sobre la mitad del pie y agárrala justo por fuera de las piernas.",
+          "Coloca la espalda recta con los hombros un poco por delante de la barra."
+        ],
+        "execution": [
+          "Levanta la barra del suelo con suavidad hasta por encima de las rodillas.",
+          "Extiende cadera y rodillas de forma explosiva y encoge los hombros para subir la barra.",
+          "Métete debajo y recíbela en los hombros en un cuarto de sentadilla con los codos altos."
+        ],
+        "mistakes": [
+          "Tirar pronto con los brazos.",
+          "Recibir con los codos bajos.",
+          "Dejar que la barra se aleje del cuerpo."
+        ],
+        "safety": "Aprende el levantamiento con la barra vacía y, si puedes, con un entrenador antes de añadir carga.",
+        "cues": [
+          "Salta y recibe",
+          "Codos rápidos"
+        ]
+      },
+      "de": {
+        "name": "Power Clean",
+        "aliases": [
+          "Barbell Power Clean",
+          "Umsetzen",
+          "Power Clean mit Langhantel"
+        ],
+        "setup": [
+          "Stell dich so hin, dass die Stange über der Fußmitte liegt, und greif sie knapp außerhalb der Beine.",
+          "Mach den Rücken gerade, die Schultern leicht vor der Stange."
+        ],
+        "execution": [
+          "Heb die Stange gleichmäßig vom Boden bis über die Knie.",
+          "Streck Hüfte und Knie explosiv und zieh die Stange mit den Schultern hoch.",
+          "Zieh dich darunter und fang sie in einer Viertelkniebeuge mit hohen Ellbogen auf den Schultern."
+        ],
+        "mistakes": [
+          "Zu früh mit den Armen ziehen.",
+          "Mit tiefen Ellbogen fangen.",
+          "Die Stange vom Körper wegschwingen lassen."
+        ],
+        "safety": "Lern die Übung mit leerer Stange und am besten mit einem Coach, bevor du Gewicht auflegst.",
+        "cues": [
+          "Springen, dann fangen",
+          "Schnelle Ellbogen"
+        ]
+      },
+      "fr": {
+        "name": "Power Clean",
+        "aliases": [
+          "Barbell Power Clean",
+          "Épaulé",
+          "Épaulé en puissance"
+        ],
+        "setup": [
+          "Place la barre au-dessus du milieu des pieds et saisis-la juste à l'extérieur des jambes.",
+          "Mets le dos à plat, épaules légèrement devant la barre."
+        ],
+        "execution": [
+          "Décolle la barre du sol en douceur jusqu'au-dessus des genoux.",
+          "Tends hanches et genoux de façon explosive et hausse les épaules pour monter la barre.",
+          "Passe dessous et réceptionne-la sur les épaules en quart de squat, coudes hauts."
+        ],
+        "mistakes": [
+          "Tirer trop tôt avec les bras.",
+          "Réceptionner avec les coudes bas.",
+          "Laisser la barre s'éloigner du corps."
+        ],
+        "safety": "Apprends le mouvement avec une barre vide et, idéalement, un coach avant d'ajouter de la charge.",
+        "cues": [
+          "Saute, puis réceptionne",
+          "Coudes rapides"
+        ]
+      },
+      "pt": {
+        "name": "Power Clean",
+        "aliases": [
+          "Barbell Power Clean",
+          "Arremesso de potência",
+          "Clean com barra"
+        ],
+        "setup": [
+          "Fique com a barra sobre o meio dos pés e segure logo por fora das pernas.",
+          "Deixe as costas retas com os ombros um pouco à frente da barra."
+        ],
+        "execution": [
+          "Tire a barra do chão de forma suave até acima dos joelhos.",
+          "Estenda quadril e joelhos de forma explosiva e encolha os ombros puxando a barra.",
+          "Entre embaixo dela e receba-a nos ombros em um quarto de agachamento, cotovelos altos."
+        ],
+        "mistakes": [
+          "Puxar cedo com os braços.",
+          "Receber com os cotovelos baixos.",
+          "Deixar a barra se afastar do corpo."
+        ],
+        "safety": "Aprenda o movimento com a barra vazia e, se possível, com um treinador antes de colocar carga.",
+        "cues": [
+          "Salta e recebe",
+          "Cotovelos rápidos"
+        ]
+      },
+      "it": {
+        "name": "Power Clean",
+        "aliases": [
+          "Barbell Power Clean",
+          "Girata al petto",
+          "Girata",
+          "Power clean con bilanciere"
+        ],
+        "setup": [
+          "Mettiti con il bilanciere sopra il centro del piede e afferralo appena fuori dalle gambe.",
+          "Distendi la schiena con le spalle leggermente davanti al bilanciere."
+        ],
+        "execution": [
+          "Stacca il bilanciere da terra in modo fluido fino sopra le ginocchia.",
+          "Distendi in modo esplosivo anche e ginocchia e tira su il bilanciere con un'alzata di spalle.",
+          "Tirati sotto e ricevilo sulle spalle in un quarto di squat con i gomiti alti."
+        ],
+        "mistakes": [
+          "Tirare troppo presto con le braccia.",
+          "Ricevere con i gomiti bassi.",
+          "Lasciare che il bilanciere si allontani dal corpo."
+        ],
+        "safety": "Impara il movimento con il bilanciere scarico e, se possibile, con un coach prima di aggiungere carico.",
+        "cues": [
+          "Salta, poi ricevi",
+          "Gomiti veloci"
+        ]
+      },
+      "ja": {
+        "name": "Power Clean",
+        "aliases": [
+          "Barbell Power Clean",
+          "パワークリーン"
+        ],
+        "setup": [
+          "バーが足の中央の真上に来るように立ち、脚のすぐ外側で握ります。",
+          "背中をまっすぐにして、肩をバーより少し前に出します。"
+        ],
+        "execution": [
+          "バーを床からなめらかに膝の上まで引き上げます。",
+          "股関節と膝を爆発的に伸ばし、バーをすくめ上げます。",
+          "バーの下に潜り込み、肘を高くしてクォータースクワットで肩に受け止めます。"
+        ],
+        "mistakes": [
+          "早いタイミングで腕で引く。",
+          "肘が低いまま受け止める。",
+          "バーが体から離れて振れる。"
+        ],
+        "cues": [
+          "跳んで、受け止める",
+          "肘を素早く"
+        ],
+        "safety": "重量を加える前に、空のバーで、できればコーチの指導のもとで動作を習得してください。"
+      },
+      "ko": {
+        "name": "Power Clean",
+        "aliases": [
+          "Barbell Power Clean",
+          "파워 클린",
+          "바벨 파워 클린"
+        ],
+        "setup": [
+          "바가 발 중앙 위에 오도록 서고 다리 바로 바깥쪽에서 바를 잡아요.",
+          "등을 곧게 펴고 어깨는 바보다 살짝 앞에 둬요."
+        ],
+        "execution": [
+          "바를 바닥에서 부드럽게 무릎 위까지 들어요.",
+          "골반과 무릎을 폭발적으로 펴며 바를 으쓱해 올려요.",
+          "바 아래로 몸을 당겨 넣고 팔꿈치를 높게 한 채 쿼터 스쿼트 자세로 어깨에 받아요."
+        ],
+        "mistakes": [
+          "팔로 일찍 당기기.",
+          "팔꿈치가 낮은 채 받기.",
+          "바가 몸에서 멀어지며 흔들리기."
+        ],
+        "cues": [
+          "점프하고, 받기",
+          "팔꿈치는 빠르게"
+        ],
+        "safety": "무게를 더하기 전에 빈 바로, 가능하면 코치와 함께 동작을 익히세요."
       }
     }
   },
@@ -504,6 +1409,182 @@
         "cues": [
           "Sessiz in"
         ]
+      },
+      "es": {
+        "name": "Jump Squat",
+        "aliases": [
+          "Squat Jump",
+          "Sentadilla con salto",
+          "Sentadilla saltando"
+        ],
+        "setup": [
+          "Ponte con los pies a la anchura de los hombros.",
+          "Prepara los brazos para balancearlos."
+        ],
+        "execution": [
+          "Baja a un cuarto o media sentadilla.",
+          "Salta lo más alto que puedas.",
+          "Aterriza suave y pasa a la siguiente repetición."
+        ],
+        "mistakes": [
+          "Aterrizar con las piernas rectas y rígidas.",
+          "Rodillas hacia dentro al aterrizar."
+        ],
+        "safety": "Aterriza suave con las rodillas dobladas y alineadas con las puntas.",
+        "cues": [
+          "Aterriza en silencio"
+        ]
+      },
+      "de": {
+        "name": "Jump Squat",
+        "aliases": [
+          "Squat Jump",
+          "Sprungkniebeuge",
+          "Hocksprung"
+        ],
+        "setup": [
+          "Stell dich etwa schulterbreit hin.",
+          "Halte die Arme bereit zum Schwingen."
+        ],
+        "execution": [
+          "Geh in eine Viertel- bis halbe Kniebeuge.",
+          "Spring so hoch wie möglich.",
+          "Lande weich und geh direkt in die nächste Wiederholung."
+        ],
+        "mistakes": [
+          "Mit gestreckten, steifen Beinen landen.",
+          "Bei der Landung die Knie nach innen fallen lassen."
+        ],
+        "safety": "Lande weich mit gebeugten Knien, die über den Zehen bleiben.",
+        "cues": [
+          "Leise landen"
+        ]
+      },
+      "fr": {
+        "name": "Jump Squat",
+        "aliases": [
+          "Squat Jump",
+          "Squat sauté",
+          "Squat jump"
+        ],
+        "setup": [
+          "Pieds à peu près à largeur d'épaules.",
+          "Bras prêts à se balancer."
+        ],
+        "execution": [
+          "Descends à environ un quart ou un demi-squat.",
+          "Saute le plus haut possible.",
+          "Réceptionne-toi en douceur et enchaîne la répétition suivante."
+        ],
+        "mistakes": [
+          "Atterrir jambes tendues et raides.",
+          "Genoux qui rentrent à la réception."
+        ],
+        "safety": "Réceptionne-toi en douceur, genoux pliés et dans l'axe des orteils.",
+        "cues": [
+          "Atterris sans bruit"
+        ]
+      },
+      "pt": {
+        "name": "Jump Squat",
+        "aliases": [
+          "Squat Jump",
+          "Agachamento com salto",
+          "Agachamento pliométrico",
+          "Salto agachado"
+        ],
+        "setup": [
+          "Fique com os pés mais ou menos na largura dos ombros.",
+          "Deixe os braços prontos para balançar."
+        ],
+        "execution": [
+          "Agache até mais ou menos um quarto ou metade da profundidade.",
+          "Salte o mais alto que puder.",
+          "Aterrisse suave e emende a próxima rep."
+        ],
+        "mistakes": [
+          "Aterrissar com as pernas esticadas e duras.",
+          "Joelhos para dentro na aterrissagem."
+        ],
+        "safety": "Aterrisse suave com os joelhos dobrados e alinhados com a ponta dos pés.",
+        "cues": [
+          "Aterrisse em silêncio"
+        ]
+      },
+      "it": {
+        "name": "Jump Squat",
+        "aliases": [
+          "Squat Jump",
+          "Squat con salto",
+          "Squat saltato"
+        ],
+        "setup": [
+          "Stai con i piedi circa alla larghezza delle spalle.",
+          "Tieni le braccia pronte a slanciarsi."
+        ],
+        "execution": [
+          "Scendi in squat fino a circa un quarto o metà profondità.",
+          "Salta il più in alto possibile.",
+          "Atterra morbido e passa alla ripetizione successiva."
+        ],
+        "mistakes": [
+          "Atterrare a gambe tese e rigide.",
+          "Ginocchia che cedono all'atterraggio."
+        ],
+        "safety": "Atterra morbido con le ginocchia piegate e allineate sopra le punte.",
+        "cues": [
+          "Atterra in silenzio"
+        ]
+      },
+      "ja": {
+        "name": "Jump Squat",
+        "aliases": [
+          "Squat Jump",
+          "ジャンプスクワット",
+          "スクワットジャンプ"
+        ],
+        "setup": [
+          "足をほぼ肩幅に開いて立ちます。",
+          "腕を振れるように構えます。"
+        ],
+        "execution": [
+          "4分の1から半分程度の深さまでしゃがみます。",
+          "できるだけ高く跳びます。",
+          "柔らかく着地し、次の反復に入ります。"
+        ],
+        "mistakes": [
+          "脚をまっすぐ硬くしたまま着地する。",
+          "着地で膝が内側に入る。"
+        ],
+        "cues": [
+          "静かに着地"
+        ],
+        "safety": "膝を曲げ、つま先と同じ方向に向けて柔らかく着地してください。"
+      },
+      "ko": {
+        "name": "Jump Squat",
+        "aliases": [
+          "Squat Jump",
+          "점프 스쿼트",
+          "스쿼트 점프"
+        ],
+        "setup": [
+          "발을 어깨너비 정도로 벌리고 서요.",
+          "팔을 흔들 준비를 해요."
+        ],
+        "execution": [
+          "쿼터나 하프 깊이 정도로 앉아요.",
+          "최대한 높이 점프해요.",
+          "부드럽게 착지하고 다음 반복으로 이어가요."
+        ],
+        "mistakes": [
+          "다리를 곧고 뻣뻣하게 편 채 착지하기.",
+          "착지할 때 무릎이 안으로 모이기."
+        ],
+        "cues": [
+          "조용히 착지"
+        ],
+        "safety": "무릎을 굽히고 무릎이 발끝 방향을 향하게 부드럽게 착지하세요."
       }
     }
   },
@@ -591,6 +1672,181 @@
         "cues": [
           "Press'i bacaklar sürsün"
         ]
+      },
+      "es": {
+        "name": "Dumbbell Thruster",
+        "aliases": [
+          "Thruster",
+          "Squat to Press",
+          "Thruster con mancuernas",
+          "Sentadilla con press"
+        ],
+        "setup": [
+          "Sujeta las mancuernas a la altura de los hombros.",
+          "Ponte con los pies a la anchura de los hombros."
+        ],
+        "execution": [
+          "Baja en sentadilla con las mancuernas en los hombros.",
+          "Sube con fuerza y usa ese impulso para empujarlas por encima de la cabeza en un solo movimiento.",
+          "Bájalas a los hombros al volver a la sentadilla."
+        ],
+        "mistakes": [
+          "Empujar antes de que terminen las piernas.",
+          "Dejar caer el pecho en la sentadilla."
+        ],
+        "cues": [
+          "Las piernas impulsan el press"
+        ]
+      },
+      "de": {
+        "name": "Dumbbell Thruster",
+        "aliases": [
+          "Thruster",
+          "Squat to Press",
+          "Thruster mit Kurzhanteln"
+        ],
+        "setup": [
+          "Halte die Kurzhanteln auf Schulterhöhe.",
+          "Stell dich schulterbreit hin."
+        ],
+        "execution": [
+          "Geh mit den Kurzhanteln an den Schultern in die Hocke.",
+          "Drück dich hoch und nutz den Schwung, um sie in einer Bewegung über den Kopf zu drücken.",
+          "Senk sie zu den Schultern, während du wieder in die Hocke gehst."
+        ],
+        "mistakes": [
+          "Drücken, bevor die Beine fertig sind.",
+          "Die Brust in der Hocke sinken lassen."
+        ],
+        "cues": [
+          "Beine treiben das Drücken"
+        ]
+      },
+      "fr": {
+        "name": "Dumbbell Thruster",
+        "aliases": [
+          "Thruster",
+          "Squat to Press",
+          "Thruster haltères",
+          "Squat développé"
+        ],
+        "setup": [
+          "Tiens les haltères aux épaules.",
+          "Pieds à largeur d'épaules."
+        ],
+        "execution": [
+          "Descends en squat, haltères aux épaules.",
+          "Remonte et utilise cet élan pour pousser les haltères au-dessus de la tête d'un seul mouvement.",
+          "Ramène-les aux épaules en redescendant en squat."
+        ],
+        "mistakes": [
+          "Pousser avant que les jambes aient fini.",
+          "Poitrine qui tombe dans le squat."
+        ],
+        "cues": [
+          "Les jambes lancent la poussée"
+        ]
+      },
+      "pt": {
+        "name": "Dumbbell Thruster",
+        "aliases": [
+          "Thruster",
+          "Squat to Press",
+          "Thruster com halteres",
+          "Agachamento com desenvolvimento"
+        ],
+        "setup": [
+          "Segure os halteres na altura dos ombros.",
+          "Fique com os pés na largura dos ombros."
+        ],
+        "execution": [
+          "Agache com os halteres nos ombros.",
+          "Suba com força e use esse impulso para empurrá-los acima da cabeça num só movimento.",
+          "Desça-os aos ombros enquanto agacha de novo."
+        ],
+        "mistakes": [
+          "Empurrar antes de as pernas terminarem.",
+          "Peito caindo no agachamento."
+        ],
+        "cues": [
+          "Pernas empurram o peso"
+        ]
+      },
+      "it": {
+        "name": "Dumbbell Thruster",
+        "aliases": [
+          "Thruster",
+          "Squat to Press",
+          "Thruster con manubri",
+          "Squat e spinta"
+        ],
+        "setup": [
+          "Tieni i manubri alle spalle.",
+          "Stai con i piedi alla larghezza delle spalle."
+        ],
+        "execution": [
+          "Scendi in squat con i manubri alle spalle.",
+          "Spingi su e sfrutta lo slancio per portarli sopra la testa in un unico movimento.",
+          "Riportali alle spalle mentre torni in squat."
+        ],
+        "mistakes": [
+          "Spingere con le braccia prima che le gambe abbiano finito.",
+          "Petto che cade nello squat."
+        ],
+        "cues": [
+          "Le gambe guidano la spinta"
+        ]
+      },
+      "ja": {
+        "name": "Dumbbell Thruster",
+        "aliases": [
+          "Thruster",
+          "Squat to Press",
+          "スラスター",
+          "ダンベルスラスター"
+        ],
+        "setup": [
+          "ダンベルを肩の位置で持ちます。",
+          "足を肩幅に開いて立ちます。"
+        ],
+        "execution": [
+          "ダンベルを肩に構えたままスクワットします。",
+          "立ち上がる勢いを使って、一連の動作で頭上に押し上げます。",
+          "再びしゃがみながらダンベルを肩まで下ろします。"
+        ],
+        "mistakes": [
+          "脚が伸びきる前にプレスする。",
+          "スクワットで胸が落ちる。"
+        ],
+        "cues": [
+          "脚の力でプレス"
+        ]
+      },
+      "ko": {
+        "name": "Dumbbell Thruster",
+        "aliases": [
+          "Thruster",
+          "Squat to Press",
+          "덤벨 쓰러스터",
+          "쓰러스터",
+          "스쿼트 투 프레스"
+        ],
+        "setup": [
+          "덤벨을 어깨에 들어요.",
+          "발을 어깨너비로 벌리고 서요."
+        ],
+        "execution": [
+          "덤벨을 어깨에 둔 채 앉아요.",
+          "밀어 올라오며 그 힘으로 한 동작에 덤벨을 머리 위로 밀어 올려요.",
+          "다시 앉으면서 덤벨을 어깨로 내려요."
+        ],
+        "mistakes": [
+          "다리가 다 밀기 전에 팔로 밀기.",
+          "스쿼트에서 가슴이 떨어지기."
+        ],
+        "cues": [
+          "다리 힘으로 밀어 올리기"
+        ]
       }
     }
   },
@@ -669,6 +1925,174 @@
         ],
         "cues": [
           "Yeri delercesine çarp"
+        ]
+      },
+      "es": {
+        "name": "Medicine Ball Slam",
+        "aliases": [
+          "Ball Slam",
+          "Slam Ball",
+          "Lanzamiento de balón al suelo",
+          "Slam con balón medicinal"
+        ],
+        "setup": [
+          "Sujeta un slam ball por encima de la cabeza.",
+          "Ponte con los pies a la anchura de los hombros."
+        ],
+        "execution": [
+          "Lanza el balón contra el suelo con toda la fuerza, tirando con los brazos y doblándote por la cadera.",
+          "Recógelo y repite."
+        ],
+        "mistakes": [
+          "Usar un balón que rebota hacia tu cara.",
+          "Redondear la espalda al recogerlo."
+        ],
+        "cues": [
+          "Atraviesa el suelo"
+        ]
+      },
+      "de": {
+        "name": "Medicine Ball Slam",
+        "aliases": [
+          "Ball Slam",
+          "Slam Ball",
+          "Medizinball werfen"
+        ],
+        "setup": [
+          "Halte einen Slam Ball über dem Kopf.",
+          "Stell dich schulterbreit hin."
+        ],
+        "execution": [
+          "Schmetter den Ball so fest wie möglich auf den Boden, indem du mit den Armen ziehst und dich aus der Hüfte beugst.",
+          "Heb ihn auf und wiederhole."
+        ],
+        "mistakes": [
+          "Einen Ball nehmen, der dir ins Gesicht zurückspringt.",
+          "Den Rücken beim Aufheben runden."
+        ],
+        "cues": [
+          "Durch den Boden schmettern"
+        ]
+      },
+      "fr": {
+        "name": "Medicine Ball Slam",
+        "aliases": [
+          "Ball Slam",
+          "Slam Ball",
+          "Lancer de medicine ball au sol",
+          "Slam ball au sol"
+        ],
+        "setup": [
+          "Tiens un slam ball au-dessus de la tête.",
+          "Pieds à largeur d'épaules."
+        ],
+        "execution": [
+          "Écrase le ballon au sol le plus fort possible en tirant avec les bras et en pliant les hanches.",
+          "Ramasse-le et recommence."
+        ],
+        "mistakes": [
+          "Utiliser un ballon qui rebondit dans ton visage.",
+          "Arrondir le dos pour le ramasser."
+        ],
+        "cues": [
+          "Frappe à travers le sol"
+        ]
+      },
+      "pt": {
+        "name": "Medicine Ball Slam",
+        "aliases": [
+          "Ball Slam",
+          "Slam Ball",
+          "Arremesso de medicine ball no chão",
+          "Bola no chão"
+        ],
+        "setup": [
+          "Segure uma slam ball acima da cabeça.",
+          "Fique com os pés na largura dos ombros."
+        ],
+        "execution": [
+          "Arremesse a bola no chão com toda a força, puxando com os braços e dobrando o quadril.",
+          "Pegue-a e repita."
+        ],
+        "mistakes": [
+          "Usar uma bola que quica de volta no rosto.",
+          "Curvar as costas para pegá-la."
+        ],
+        "cues": [
+          "Atravesse o chão"
+        ]
+      },
+      "it": {
+        "name": "Medicine Ball Slam",
+        "aliases": [
+          "Ball Slam",
+          "Slam Ball",
+          "Lanci della palla medica a terra"
+        ],
+        "setup": [
+          "Tieni una slam ball sopra la testa.",
+          "Stai con i piedi alla larghezza delle spalle."
+        ],
+        "execution": [
+          "Scaglia la palla a terra più forte che puoi tirando con le braccia e piegandoti dalle anche.",
+          "Raccoglila e ripeti."
+        ],
+        "mistakes": [
+          "Usare una palla che rimbalza in faccia.",
+          "Incurvare la schiena per raccoglierla."
+        ],
+        "cues": [
+          "Sfonda il pavimento"
+        ]
+      },
+      "ja": {
+        "name": "Medicine Ball Slam",
+        "aliases": [
+          "Ball Slam",
+          "Slam Ball",
+          "メディシンボールスラム",
+          "ボールスラム",
+          "スラムボール"
+        ],
+        "setup": [
+          "スラムボールを頭上に持ちます。",
+          "足を肩幅に開いて立ちます。"
+        ],
+        "execution": [
+          "腕で引き下ろし股関節から曲げて、ボールを全力で床に叩きつけます。",
+          "拾い上げて繰り返します。"
+        ],
+        "mistakes": [
+          "顔に跳ね返ってくるボールを使う。",
+          "背中を丸めて拾う。"
+        ],
+        "cues": [
+          "床を突き抜けるように叩きつける"
+        ]
+      },
+      "ko": {
+        "name": "Medicine Ball Slam",
+        "aliases": [
+          "Ball Slam",
+          "Slam Ball",
+          "메디신볼 슬램",
+          "볼 슬램",
+          "슬램볼"
+        ],
+        "setup": [
+          "슬램볼을 머리 위로 들어요.",
+          "발을 어깨너비로 벌리고 서요."
+        ],
+        "execution": [
+          "팔로 당기고 고관절을 접으며 공을 바닥에 최대한 세게 내리쳐요.",
+          "공을 주워 반복해요."
+        ],
+        "mistakes": [
+          "얼굴로 튀어 오르는 공 쓰기.",
+          "공을 주울 때 등 말기."
+        ],
+        "cues": [
+          "바닥을 뚫듯이 내리치기"
         ]
       }
     }
@@ -753,6 +2177,172 @@
         "cues": [
           "Sıçra ve karşıla"
         ]
+      },
+      "es": {
+        "name": "Hang Power Clean",
+        "aliases": [
+          "Hang Clean",
+          "Cargada colgante",
+          "Cargada desde colgado"
+        ],
+        "setup": [
+          "Ponte erguido con la barra a la altura de los muslos y agarre justo por fuera de ellos.",
+          "Inclínate un poco desde la cadera para que la barra quede justo por encima de las rodillas."
+        ],
+        "execution": [
+          "Salta de forma explosiva y encoge los hombros para subir la barra.",
+          "Métete debajo y recíbela en los hombros con los codos altos."
+        ],
+        "mistakes": [
+          "Tirar pronto con los brazos.",
+          "Lanzar la barra hacia delante."
+        ],
+        "safety": "Aprende el levantamiento con la barra vacía antes de añadir carga.",
+        "cues": [
+          "Salta y recibe"
+        ]
+      },
+      "de": {
+        "name": "Hang Power Clean",
+        "aliases": [
+          "Hang Clean",
+          "Umsetzen aus dem Hang"
+        ],
+        "setup": [
+          "Steh aufrecht und halte die Stange knapp außerhalb der Oberschenkel.",
+          "Beug dich leicht aus der Hüfte, sodass die Stange knapp über den Knien ist."
+        ],
+        "execution": [
+          "Spring explosiv und zieh die Stange mit den Schultern hoch.",
+          "Zieh dich darunter und fang sie mit hohen Ellbogen auf den Schultern."
+        ],
+        "mistakes": [
+          "Zu früh mit den Armen ziehen.",
+          "Die Stange nach vorn schwingen."
+        ],
+        "safety": "Lern die Übung mit leerer Stange, bevor du Gewicht auflegst.",
+        "cues": [
+          "Springen und fangen"
+        ]
+      },
+      "fr": {
+        "name": "Hang Power Clean",
+        "aliases": [
+          "Hang Clean",
+          "Épaulé depuis la suspension",
+          "Épaulé suspendu"
+        ],
+        "setup": [
+          "Tiens-toi droit, barre aux cuisses, prise juste à l'extérieur.",
+          "Bascule légèrement pour que la barre soit juste au-dessus des genoux."
+        ],
+        "execution": [
+          "Saute de façon explosive et hausse les épaules pour monter la barre.",
+          "Passe dessous et réceptionne-la sur les épaules, coudes hauts."
+        ],
+        "mistakes": [
+          "Tirer trop tôt avec les bras.",
+          "Projeter la barre vers l'avant."
+        ],
+        "safety": "Apprends le mouvement avec une barre vide avant d'ajouter de la charge.",
+        "cues": [
+          "Saute et réceptionne"
+        ]
+      },
+      "pt": {
+        "name": "Hang Power Clean",
+        "aliases": [
+          "Hang Clean",
+          "Clean suspenso"
+        ],
+        "setup": [
+          "Fique em pé segurando a barra nas coxas, com a pegada logo por fora delas.",
+          "Incline um pouco o quadril para a barra ficar logo acima dos joelhos."
+        ],
+        "execution": [
+          "Salte de forma explosiva e encolha os ombros puxando a barra para cima.",
+          "Entre embaixo e receba-a nos ombros com os cotovelos altos."
+        ],
+        "mistakes": [
+          "Puxar cedo com os braços.",
+          "Jogar a barra para a frente."
+        ],
+        "safety": "Aprenda o movimento com a barra vazia antes de colocar carga.",
+        "cues": [
+          "Salta e recebe"
+        ]
+      },
+      "it": {
+        "name": "Hang Power Clean",
+        "aliases": [
+          "Hang Clean",
+          "Girata dall'hang",
+          "Girata dalle ginocchia"
+        ],
+        "setup": [
+          "Stai dritto con il bilanciere alle cosce e la presa appena fuori di esse.",
+          "Piegati leggermente dalle anche in modo che il bilanciere sia appena sopra le ginocchia."
+        ],
+        "execution": [
+          "Salta in modo esplosivo e tira su il bilanciere con un'alzata di spalle.",
+          "Tirati sotto e ricevilo sulle spalle con i gomiti alti."
+        ],
+        "mistakes": [
+          "Tirare troppo presto con le braccia.",
+          "Far oscillare il bilanciere in avanti."
+        ],
+        "safety": "Impara il movimento con il bilanciere scarico prima di aggiungere carico.",
+        "cues": [
+          "Salta e ricevi"
+        ]
+      },
+      "ja": {
+        "name": "Hang Power Clean",
+        "aliases": [
+          "Hang Clean",
+          "ハングパワークリーン",
+          "ハングクリーン"
+        ],
+        "setup": [
+          "太もものすぐ外側で握り、バーを太ももの位置に持ってまっすぐ立ちます。",
+          "バーが膝のすぐ上に来るまで少し前傾します。"
+        ],
+        "execution": [
+          "爆発的に跳び、バーをすくめ上げます。",
+          "バーの下に潜り込み、肘を高くして肩で受け止めます。"
+        ],
+        "mistakes": [
+          "早いタイミングで腕で引く。",
+          "バーを前に振る。"
+        ],
+        "cues": [
+          "跳んで受け止める"
+        ],
+        "safety": "重量を加える前に、空のバーで動作を習得してください。"
+      },
+      "ko": {
+        "name": "Hang Power Clean",
+        "aliases": [
+          "Hang Clean",
+          "행 파워 클린",
+          "행 클린"
+        ],
+        "setup": [
+          "허벅지 바로 바깥쪽을 잡아 바를 허벅지 앞에 들고 곧게 서요.",
+          "바가 무릎 바로 위에 오도록 살짝 힌지해요."
+        ],
+        "execution": [
+          "폭발적으로 점프하며 바를 으쓱해 올려요.",
+          "바 아래로 몸을 당겨 넣고 팔꿈치를 높게 한 채 어깨에 받아요."
+        ],
+        "mistakes": [
+          "팔로 일찍 당기기.",
+          "바를 앞으로 휘두르기."
+        ],
+        "cues": [
+          "점프하고 받기"
+        ],
+        "safety": "무게를 더하기 전에 빈 바로 동작을 익히세요."
       }
     }
   },
@@ -836,6 +2426,174 @@
         "cues": [
           "İt, sonra altına gir"
         ]
+      },
+      "es": {
+        "name": "Clean and Jerk",
+        "aliases": [
+          "Dos tiempos",
+          "Cargada y envión"
+        ],
+        "setup": [
+          "Colócate como para una cargada.",
+          "Agarra la barra justo por fuera de las piernas."
+        ],
+        "execution": [
+          "Carga la barra hasta los hombros.",
+          "Flexiona e impulsa con las piernas, luego métete bajo la barra en tijera con los brazos bloqueados arriba.",
+          "Junta los pies y baja la barra."
+        ],
+        "mistakes": [
+          "Empujar la barra con los brazos en lugar de meterse debajo.",
+          "Tijera demasiado corta."
+        ],
+        "safety": "Aprende el levantamiento con un entrenador; con carga, ambas fases se tuercen rápido.",
+        "cues": [
+          "Impulsa y métete debajo"
+        ]
+      },
+      "de": {
+        "name": "Clean and Jerk",
+        "aliases": [
+          "Stoßen",
+          "Umsetzen und Stoßen"
+        ],
+        "setup": [
+          "Stell dich wie beim Umsetzen auf.",
+          "Greif die Stange knapp außerhalb der Beine."
+        ],
+        "execution": [
+          "Setz die Stange auf die Schultern um.",
+          "Geh kurz in die Knie, drück mit den Beinen und schieb dich in Ausfallschrittstellung unter die Stange, die Arme über dem Kopf gestreckt.",
+          "Bring die Füße zusammen, dann senk die Stange ab."
+        ],
+        "mistakes": [
+          "Die Stange hochdrücken, statt darunter zu gehen.",
+          "Zu kurze Schrittstellung."
+        ],
+        "safety": "Lern die Übung mit einem Coach; beide Phasen gehen unter Last schnell schief.",
+        "cues": [
+          "Drücken, dann drunter"
+        ]
+      },
+      "fr": {
+        "name": "Clean and Jerk",
+        "aliases": [
+          "Épaulé-jeté",
+          "Épaulé jeté"
+        ],
+        "setup": [
+          "Mets-toi en place comme pour un épaulé.",
+          "Saisis la barre juste à l'extérieur des jambes."
+        ],
+        "execution": [
+          "Épaule la barre jusqu'aux épaules.",
+          "Fléchis et pousse avec les jambes, puis passe sous la barre en fente, bras verrouillés au-dessus de la tête.",
+          "Ramène les pieds, puis redescends la barre."
+        ],
+        "mistakes": [
+          "Pousser la barre avec les bras au lieu de passer dessous.",
+          "Fente trop courte."
+        ],
+        "safety": "Apprends le mouvement avec un coach : les deux phases dérapent vite sous charge.",
+        "cues": [
+          "Pousse, puis passe dessous"
+        ]
+      },
+      "pt": {
+        "name": "Clean and Jerk",
+        "aliases": [
+          "Arremesso",
+          "Arremesso olímpico"
+        ],
+        "setup": [
+          "Posicione-se como para um clean.",
+          "Segure a barra logo por fora das pernas."
+        ],
+        "execution": [
+          "Faça o clean da barra até os ombros.",
+          "Flexione e impulsione com as pernas, depois entre embaixo da barra em base afastada com os braços travados acima da cabeça.",
+          "Junte os pés e depois desça a barra."
+        ],
+        "mistakes": [
+          "Empurrar a barra com os braços em vez de entrar embaixo dela.",
+          "Base afastada curta."
+        ],
+        "safety": "Aprenda o movimento com um treinador; as duas fases dão errado rápido com carga.",
+        "cues": [
+          "Impulsiona e entra embaixo"
+        ]
+      },
+      "it": {
+        "name": "Clean and Jerk",
+        "aliases": [
+          "Slancio",
+          "Girata e slancio"
+        ],
+        "setup": [
+          "Preparati come per una girata.",
+          "Afferra il bilanciere appena fuori dalle gambe."
+        ],
+        "execution": [
+          "Porta il bilanciere alle spalle con una girata.",
+          "Piega e spingi con le gambe, poi mettiti sotto il bilanciere in sforbiciata con le braccia bloccate sopra la testa.",
+          "Riunisci i piedi, poi abbassa il bilanciere."
+        ],
+        "mistakes": [
+          "Spingere il bilanciere con le braccia invece di andarci sotto.",
+          "Sforbiciata troppo corta."
+        ],
+        "safety": "Impara il movimento con un coach; sotto carico entrambe le fasi si sbagliano facilmente.",
+        "cues": [
+          "Spingi, poi vai sotto"
+        ]
+      },
+      "ja": {
+        "name": "Clean and Jerk",
+        "aliases": [
+          "クリーン&ジャーク",
+          "ジャーク"
+        ],
+        "setup": [
+          "クリーンと同じように構えます。",
+          "脚のすぐ外側でバーを握ります。"
+        ],
+        "execution": [
+          "バーを肩までクリーンします。",
+          "軽く沈んで脚で押し上げ、バーの下に潜り込んでスプリットスタンスで腕を頭上に伸ばしきります。",
+          "足をそろえてからバーを下ろします。"
+        ],
+        "mistakes": [
+          "バーの下に潜らず腕で押し上げる。",
+          "スプリットスタンスの歩幅が狭い。"
+        ],
+        "cues": [
+          "押し上げて、潜り込む"
+        ],
+        "safety": "コーチの指導のもとで習得してください。どちらの局面も、重量がかかるとすぐに崩れます。"
+      },
+      "ko": {
+        "name": "Clean and Jerk",
+        "aliases": [
+          "클린 앤 저크",
+          "용상"
+        ],
+        "setup": [
+          "클린할 때처럼 준비해요.",
+          "다리 바로 바깥쪽에서 바를 잡아요."
+        ],
+        "execution": [
+          "바를 어깨까지 클린해요.",
+          "다리로 살짝 내려앉았다 밀어 올린 뒤, 바 아래로 몸을 밀어 넣어 팔을 머리 위로 잠근 채 스플릿 자세를 잡아요.",
+          "발을 모은 뒤 바를 내려요."
+        ],
+        "mistakes": [
+          "바 아래로 들어가지 않고 팔로 밀어 올리기.",
+          "스플릿 보폭이 짧기."
+        ],
+        "cues": [
+          "밀어 올리고, 아래로 들어가기"
+        ],
+        "safety": "코치와 함께 동작을 익히세요. 무게가 실리면 두 동작 모두 금방 흐트러져요."
       }
     }
   },
@@ -922,6 +2680,185 @@
         "cues": [
           "Kol kilitli, gözler kettlebell'da"
         ]
+      },
+      "es": {
+        "name": "Turkish Get-Up",
+        "aliases": [
+          "Get-Up",
+          "TGU",
+          "Levantamiento turco",
+          "Get-up turco"
+        ],
+        "setup": [
+          "Túmbate boca arriba con una kettlebell estirada hacia arriba en una mano y la rodilla del mismo lado doblada.",
+          "Mantén la vista en la pesa."
+        ],
+        "execution": [
+          "Gira sobre el codo contrario y luego sobre la mano.",
+          "Sube la cadera y pasa la pierna recta por debajo hasta quedar de rodillas.",
+          "Ponte de pie y luego deshaz cada paso para volver a tumbarte."
+        ],
+        "mistakes": [
+          "Apartar la vista de la pesa.",
+          "Dejar que el brazo se doble."
+        ],
+        "safety": "Practica los pasos sin peso primero.",
+        "cues": [
+          "Brazo bloqueado, vista en la pesa"
+        ]
+      },
+      "de": {
+        "name": "Turkish Get-Up",
+        "aliases": [
+          "Get-Up",
+          "TGU",
+          "Türkisches Aufstehen"
+        ],
+        "setup": [
+          "Leg dich auf den Rücken, eine Kettlebell in einer Hand gerade nach oben gestreckt, das Knie derselben Seite gebeugt.",
+          "Behalte die Kettlebell im Blick."
+        ],
+        "execution": [
+          "Roll dich auf den gegenüberliegenden Ellbogen, dann auf die Hand.",
+          "Heb die Hüfte und schwing das gestreckte Bein unter dich in den Kniestand.",
+          "Steh auf, dann geh jeden Schritt rückwärts, bis du wieder liegst."
+        ],
+        "mistakes": [
+          "Die Kettlebell aus den Augen verlieren.",
+          "Den Arm beugen."
+        ],
+        "safety": "Übe die Schritte zuerst ohne Gewicht.",
+        "cues": [
+          "Arm gestreckt, Blick zur Kettlebell"
+        ]
+      },
+      "fr": {
+        "name": "Turkish Get-Up",
+        "aliases": [
+          "Get-Up",
+          "TGU",
+          "Relevé turc",
+          "Turkish get up kettlebell"
+        ],
+        "setup": [
+          "Allonge-toi sur le dos, un kettlebell tendu vers le haut dans une main, genou du même côté plié.",
+          "Garde les yeux sur le kettlebell."
+        ],
+        "execution": [
+          "Roule sur le coude opposé, puis sur la main.",
+          "Monte les hanches et ramène la jambe tendue sous toi pour te mettre à genou.",
+          "Lève-toi, puis refais chaque étape à l'envers pour te rallonger."
+        ],
+        "mistakes": [
+          "Quitter le kettlebell des yeux.",
+          "Laisser le bras plier."
+        ],
+        "safety": "Entraîne-toi d'abord aux étapes sans charge.",
+        "cues": [
+          "Bras verrouillé, yeux sur le kettlebell"
+        ]
+      },
+      "pt": {
+        "name": "Turkish Get-Up",
+        "aliases": [
+          "Get-Up",
+          "TGU",
+          "Levantamento turco"
+        ],
+        "setup": [
+          "Deite de costas segurando um kettlebell reto para cima com uma mão, o joelho do mesmo lado dobrado.",
+          "Mantenha os olhos no kettlebell."
+        ],
+        "execution": [
+          "Role para o cotovelo oposto e depois para a mão.",
+          "Suba o quadril e passe a perna esticada por baixo até ficar ajoelhado.",
+          "Fique em pé e depois faça cada passo ao contrário para deitar de novo."
+        ],
+        "mistakes": [
+          "Tirar os olhos do kettlebell.",
+          "Deixar o braço dobrar."
+        ],
+        "safety": "Pratique os passos sem peso primeiro.",
+        "cues": [
+          "Braço travado, olhos no peso"
+        ]
+      },
+      "it": {
+        "name": "Turkish Get-Up",
+        "aliases": [
+          "Get-Up",
+          "TGU",
+          "Alzata turca"
+        ],
+        "setup": [
+          "Sdraiati sulla schiena con un kettlebell tenuto dritto in alto in una mano, il ginocchio dello stesso lato piegato.",
+          "Tieni lo sguardo sul kettlebell."
+        ],
+        "execution": [
+          "Ruota sul gomito opposto, poi sulla mano.",
+          "Solleva le anche e porta la gamba tesa sotto di te fino a inginocchiarti.",
+          "Alzati in piedi, poi ripercorri ogni passaggio al contrario per tornare sdraiato."
+        ],
+        "mistakes": [
+          "Distogliere lo sguardo dal kettlebell.",
+          "Lasciar piegare il braccio."
+        ],
+        "safety": "Prova prima i passaggi senza peso.",
+        "cues": [
+          "Braccio bloccato, occhi sul kettlebell"
+        ]
+      },
+      "ja": {
+        "name": "Turkish Get-Up",
+        "aliases": [
+          "Get-Up",
+          "TGU",
+          "ターキッシュゲットアップ",
+          "ゲットアップ"
+        ],
+        "setup": [
+          "片手でケトルベルをまっすぐ上に持ち、同じ側の膝を曲げて仰向けになります。",
+          "視線はケトルベルから離しません。"
+        ],
+        "execution": [
+          "反対側の肘、次に手をついて体を起こします。",
+          "腰を持ち上げ、伸ばした脚を体の下に引き込んで膝立ちになります。",
+          "立ち上がり、各ステップを逆にたどって仰向けに戻ります。"
+        ],
+        "mistakes": [
+          "ケトルベルから目を離す。",
+          "腕が曲がる。"
+        ],
+        "cues": [
+          "腕は伸ばしきる、目はケトルベルに"
+        ],
+        "safety": "まず重りなしで手順を練習してください。"
+      },
+      "ko": {
+        "name": "Turkish Get-Up",
+        "aliases": [
+          "Get-Up",
+          "TGU",
+          "터키시 겟업",
+          "겟업"
+        ],
+        "setup": [
+          "누워서 케틀벨을 한 손으로 곧게 들고 같은 쪽 무릎을 굽혀요.",
+          "시선은 케틀벨에 둬요."
+        ],
+        "execution": [
+          "반대쪽 팔꿈치로, 그다음 손으로 몸을 일으켜요.",
+          "골반을 들고 편 다리를 몸 아래로 쓸어 넣어 무릎 꿇은 자세를 만들어요.",
+          "일어선 뒤 각 단계를 거꾸로 해서 다시 누워요."
+        ],
+        "mistakes": [
+          "케틀벨에서 시선 떼기.",
+          "팔이 굽기."
+        ],
+        "cues": [
+          "팔은 잠그고, 시선은 케틀벨에"
+        ],
+        "safety": "먼저 무게 없이 단계를 연습하세요."
       }
     }
   },
@@ -1000,6 +2937,170 @@
         "cues": [
           "Tepede elini içinden geçir"
         ]
+      },
+      "es": {
+        "name": "Kettlebell Snatch",
+        "aliases": [
+          "Arrancada con kettlebell",
+          "Snatch con pesa rusa"
+        ],
+        "setup": [
+          "Ponte de pie con una kettlebell entre los pies.",
+          "Inclínate desde la cadera y agárrala con una mano."
+        ],
+        "execution": [
+          "Lleva la pesa atrás y lanza la cadera hacia delante.",
+          "Guía la pesa cerca del cuerpo y mete la mano para que caiga suave sobre el antebrazo arriba.",
+          "Bájala en un solo arco."
+        ],
+        "mistakes": [
+          "Dejar que la pesa voltee y golpee la muñeca.",
+          "Subirla empujando."
+        ],
+        "safety": "Aprende primero el swing y la cargada y empieza ligero; una pesa que voltea sobre la mano puede dañar la muñeca.",
+        "cues": [
+          "Atraviesa arriba con el puño"
+        ]
+      },
+      "de": {
+        "name": "Kettlebell Snatch",
+        "aliases": [
+          "Reißen mit Kettlebell"
+        ],
+        "setup": [
+          "Stell dich mit einer Kettlebell zwischen den Füßen hin.",
+          "Beug dich aus der Hüfte und greif sie mit einer Hand."
+        ],
+        "execution": [
+          "Schwing die Kettlebell nach hinten, dann schnell die Hüfte nach vorn.",
+          "Führ die Kettlebell nah am Körper nach oben und stoß die Hand durch, damit sie über dem Kopf weich auf dem Unterarm landet.",
+          "Senk sie in einem Bogen wieder ab."
+        ],
+        "mistakes": [
+          "Die Kettlebell überschlagen und aufs Handgelenk knallen lassen.",
+          "Sie hochdrücken."
+        ],
+        "safety": "Lern zuerst Swing und Clean und starte leicht; eine Kettlebell, die über die Hand kippt, kann das Handgelenk verletzen.",
+        "cues": [
+          "Oben durchstoßen"
+        ]
+      },
+      "fr": {
+        "name": "Kettlebell Snatch",
+        "aliases": [
+          "Arraché kettlebell",
+          "Snatch kettlebell"
+        ],
+        "setup": [
+          "Place un kettlebell entre tes pieds.",
+          "Bascule depuis les hanches et saisis-le d'une main."
+        ],
+        "execution": [
+          "Envoie le kettlebell en arrière, puis claque les hanches vers l'avant.",
+          "Guide-le près du corps et passe la main à travers pour qu'il se pose en douceur sur ton avant-bras au-dessus de la tête.",
+          "Redescends-le en un seul arc."
+        ],
+        "mistakes": [
+          "Laisser le kettlebell basculer et taper le poignet.",
+          "Le pousser vers le haut avec le bras."
+        ],
+        "safety": "Apprends d'abord le swing et l'épaulé, et commence léger : un kettlebell qui bascule par-dessus la main peut blesser le poignet.",
+        "cues": [
+          "Passe la main à travers en haut"
+        ]
+      },
+      "pt": {
+        "name": "Kettlebell Snatch",
+        "aliases": [
+          "Snatch com kettlebell",
+          "Arranco com kettlebell"
+        ],
+        "setup": [
+          "Fique com um kettlebell entre os pés.",
+          "Incline o quadril e segure-o com uma mão."
+        ],
+        "execution": [
+          "Leve o kettlebell para trás e projete o quadril à frente com força.",
+          "Guie-o para cima perto do corpo e passe a mão por dentro para ele cair suave no antebraço acima da cabeça.",
+          "Desça-o de volta num só arco."
+        ],
+        "mistakes": [
+          "Deixar o kettlebell virar e bater no punho.",
+          "Empurrá-lo para cima com o braço."
+        ],
+        "safety": "Aprenda primeiro o swing e o clean e comece leve; um kettlebell que vira por cima da mão pode machucar o punho.",
+        "cues": [
+          "Soque para cima no topo"
+        ]
+      },
+      "it": {
+        "name": "Kettlebell Snatch",
+        "aliases": [
+          "Strappo con kettlebell"
+        ],
+        "setup": [
+          "Stai con un kettlebell tra i piedi.",
+          "Piegati dalle anche e afferralo con una mano."
+        ],
+        "execution": [
+          "Porta il kettlebell indietro, poi spingi di scatto le anche in avanti.",
+          "Guida il kettlebell vicino al corpo e infila la mano in modo che si appoggi morbido sull'avambraccio sopra la testa.",
+          "Riabbassalo con un unico arco."
+        ],
+        "mistakes": [
+          "Lasciare che il kettlebell si ribalti e colpisca il polso.",
+          "Spingerlo su con il braccio."
+        ],
+        "safety": "Impara prima lo swing e il clean e inizia leggero; un kettlebell che si ribalta sulla mano può far male al polso.",
+        "cues": [
+          "Infila la mano in alto"
+        ]
+      },
+      "ja": {
+        "name": "Kettlebell Snatch",
+        "aliases": [
+          "ケトルベルスナッチ"
+        ],
+        "setup": [
+          "ケトルベルを両足の間に置いて立ちます。",
+          "前傾して片手で握ります。"
+        ],
+        "execution": [
+          "ケトルベルを後ろに振り、腰を一気に前に突き出します。",
+          "体の近くを通して引き上げ、手を突き抜くようにして頭上で前腕に柔らかく乗せます。",
+          "一つの弧を描いて下ろします。"
+        ],
+        "mistakes": [
+          "ケトルベルがひっくり返って手首にぶつかる。",
+          "腕で押し上げる。"
+        ],
+        "cues": [
+          "トップで手を突き抜く"
+        ],
+        "safety": "先にスイングとクリーンを習得し、軽い重量から始めてください。手の上でひっくり返ったケトルベルは手首を痛めることがあります。"
+      },
+      "ko": {
+        "name": "Kettlebell Snatch",
+        "aliases": [
+          "케틀벨 스내치"
+        ],
+        "setup": [
+          "케틀벨을 양발 사이에 두고 서요.",
+          "힌지해서 한 손으로 잡아요."
+        ],
+        "execution": [
+          "케틀벨을 뒤로 당긴 뒤 골반을 앞으로 튕겨요.",
+          "케틀벨을 몸 가까이 이끌어 올리고 손을 위로 뻗어 넣어, 머리 위에서 팔뚝에 부드럽게 얹히게 해요.",
+          "한 번의 호를 그리며 다시 내려요."
+        ],
+        "mistakes": [
+          "케틀벨이 뒤집혀 손목을 치게 두기.",
+          "팔로 밀어 올리기."
+        ],
+        "cues": [
+          "위에서 손을 뻗어 넣기"
+        ],
+        "safety": "스윙과 클린부터 익히고 가볍게 시작하세요. 케틀벨이 손 위로 뒤집히면 손목을 다칠 수 있어요."
       }
     }
   },
@@ -1076,6 +3177,168 @@
         ],
         "cues": [
           "Alçak ve iterek"
+        ]
+      },
+      "es": {
+        "name": "Sled Push",
+        "aliases": [
+          "Prowler Push",
+          "Empuje de trineo",
+          "Trineo"
+        ],
+        "setup": [
+          "Carga el trineo y agarra los mangos altos o bajos.",
+          "Inclínate con los brazos rectos y el cuerpo a unos 45 grados."
+        ],
+        "execution": [
+          "Empuja el trineo con pasos cortos y fuertes.",
+          "Mantén la espalda recta y empuja con la parte delantera de los pies."
+        ],
+        "mistakes": [
+          "Ponerse erguido.",
+          "Dar pasos largos y lentos."
+        ],
+        "cues": [
+          "Bajo y empujando"
+        ]
+      },
+      "de": {
+        "name": "Sled Push",
+        "aliases": [
+          "Prowler Push",
+          "Schlitten schieben"
+        ],
+        "setup": [
+          "Belade den Schlitten und greif die hohen oder tiefen Griffe.",
+          "Lehn dich mit gestreckten Armen hinein, der Körper etwa in 45 Grad."
+        ],
+        "execution": [
+          "Schieb den Schlitten mit kräftigen, kurzen Schritten nach vorn.",
+          "Halte den Rücken gerade und drück über die Fußballen."
+        ],
+        "mistakes": [
+          "Aufrecht stehen.",
+          "Lange, langsame Schritte machen."
+        ],
+        "cues": [
+          "Tief und kraftvoll"
+        ]
+      },
+      "fr": {
+        "name": "Sled Push",
+        "aliases": [
+          "Prowler Push",
+          "Poussée de traîneau",
+          "Prowler"
+        ],
+        "setup": [
+          "Charge le traîneau et saisis les poignées hautes ou basses.",
+          "Penche-toi, bras tendus et corps à environ 45 degrés."
+        ],
+        "execution": [
+          "Pousse le traîneau avec des pas courts et puissants.",
+          "Garde le dos plat et pousse sur l'avant des pieds."
+        ],
+        "mistakes": [
+          "Se tenir droit.",
+          "Faire de grands pas lents."
+        ],
+        "cues": [
+          "Bas et puissant"
+        ]
+      },
+      "pt": {
+        "name": "Sled Push",
+        "aliases": [
+          "Prowler Push",
+          "Empurrar trenó",
+          "Trenó",
+          "Prowler"
+        ],
+        "setup": [
+          "Coloque peso no trenó e segure nas alças altas ou baixas.",
+          "Incline o corpo com os braços esticados, a uns 45 graus."
+        ],
+        "execution": [
+          "Empurre o trenó para a frente com passos curtos e fortes.",
+          "Mantenha as costas retas e empurre com a ponta dos pés."
+        ],
+        "mistakes": [
+          "Ficar ereto.",
+          "Dar passos longos e lentos."
+        ],
+        "cues": [
+          "Baixo e empurrando"
+        ]
+      },
+      "it": {
+        "name": "Sled Push",
+        "aliases": [
+          "Prowler Push",
+          "Spinta della slitta",
+          "Slitta"
+        ],
+        "setup": [
+          "Carica la slitta e afferra le maniglie alte o basse.",
+          "Inclinati in avanti con le braccia tese e il corpo a circa 45 gradi."
+        ],
+        "execution": [
+          "Spingi la slitta in avanti con passi corti e potenti.",
+          "Tieni la schiena piatta e spingi con l'avampiede."
+        ],
+        "mistakes": [
+          "Stare dritti.",
+          "Fare passi lunghi e lenti."
+        ],
+        "cues": [
+          "Basso e in spinta"
+        ]
+      },
+      "ja": {
+        "name": "Sled Push",
+        "aliases": [
+          "Prowler Push",
+          "スレッドプッシュ",
+          "プラウラープッシュ"
+        ],
+        "setup": [
+          "スレッドに重りを載せ、高いか低いハンドルを握ります。",
+          "腕を伸ばし、体を約45度に傾けて寄りかかります。"
+        ],
+        "execution": [
+          "力強く短い歩幅でスレッドを前に押し進めます。",
+          "背中をまっすぐ保ち、母趾球で押します。"
+        ],
+        "mistakes": [
+          "上体が起きる。",
+          "歩幅が大きくゆっくりになる。"
+        ],
+        "cues": [
+          "低く押し進める"
+        ]
+      },
+      "ko": {
+        "name": "Sled Push",
+        "aliases": [
+          "Prowler Push",
+          "썰매 밀기",
+          "슬레드 푸시",
+          "프라울러 푸시"
+        ],
+        "setup": [
+          "썰매에 무게를 싣고 높은 손잡이나 낮은 손잡이를 잡아요.",
+          "팔을 편 채 몸을 약 45도로 기울여요."
+        ],
+        "execution": [
+          "강하고 짧은 걸음으로 썰매를 앞으로 밀어요.",
+          "등을 곧게 펴고 발볼로 밀어요."
+        ],
+        "mistakes": [
+          "곧게 서기.",
+          "길고 느린 걸음."
+        ],
+        "cues": [
+          "낮게, 힘차게 밀기"
         ]
       }
     }
@@ -1156,6 +3419,170 @@
         "cues": [
           "Topu bacaklar atsın"
         ]
+      },
+      "es": {
+        "name": "Wall Ball",
+        "aliases": [
+          "Wall Ball Shot",
+          "Lanzamiento a la pared",
+          "Wall ball con balón medicinal"
+        ],
+        "setup": [
+          "Ponte frente a una pared a un brazo de distancia.",
+          "Sujeta un balón medicinal a la altura del pecho."
+        ],
+        "execution": [
+          "Baja en sentadilla.",
+          "Sube con fuerza y lanza el balón a un objetivo alto en la pared.",
+          "Atrápalo y pasa directo a la siguiente sentadilla."
+        ],
+        "mistakes": [
+          "Lanzar solo con los brazos.",
+          "Sentadillas poco profundas."
+        ],
+        "cues": [
+          "Las piernas lanzan el balón"
+        ]
+      },
+      "de": {
+        "name": "Wall Ball",
+        "aliases": [
+          "Wall Ball Shot",
+          "Wall Balls"
+        ],
+        "setup": [
+          "Stell dich etwa eine Armlänge vor eine Wand.",
+          "Halte einen Medizinball vor der Brust."
+        ],
+        "execution": [
+          "Geh in die Hocke.",
+          "Drück dich hoch und wirf den Ball auf ein hohes Ziel an der Wand.",
+          "Fang ihn und geh direkt in die nächste Hocke."
+        ],
+        "mistakes": [
+          "Nur mit den Armen werfen.",
+          "Zu flache Kniebeugen."
+        ],
+        "cues": [
+          "Die Beine werfen den Ball"
+        ]
+      },
+      "fr": {
+        "name": "Wall Ball",
+        "aliases": [
+          "Wall Ball Shot",
+          "Lancer de médecine-ball au mur",
+          "Wall ball"
+        ],
+        "setup": [
+          "Place-toi face à un mur, à environ une longueur de bras.",
+          "Tiens un medicine ball contre ta poitrine."
+        ],
+        "execution": [
+          "Descends en squat.",
+          "Remonte et lance le ballon vers une cible haute sur le mur.",
+          "Rattrape-le et enchaîne directement le squat suivant."
+        ],
+        "mistakes": [
+          "Lancer seulement avec les bras.",
+          "Squats trop hauts."
+        ],
+        "cues": [
+          "Les jambes lancent le ballon"
+        ]
+      },
+      "pt": {
+        "name": "Wall Ball",
+        "aliases": [
+          "Wall Ball Shot",
+          "Arremesso na parede"
+        ],
+        "setup": [
+          "Fique de frente para uma parede, a um braço de distância.",
+          "Segure uma medicine ball no peito."
+        ],
+        "execution": [
+          "Agache.",
+          "Suba com força e arremesse a bola em um alvo alto na parede.",
+          "Pegue-a e emende o próximo agachamento."
+        ],
+        "mistakes": [
+          "Arremessar só com os braços.",
+          "Agachamentos rasos."
+        ],
+        "cues": [
+          "As pernas lançam a bola"
+        ]
+      },
+      "it": {
+        "name": "Wall Ball",
+        "aliases": [
+          "Wall Ball Shot",
+          "Wall balls"
+        ],
+        "setup": [
+          "Mettiti di fronte a un muro a circa un braccio di distanza.",
+          "Tieni una palla medica al petto."
+        ],
+        "execution": [
+          "Scendi in squat.",
+          "Spingi su e lancia la palla verso un bersaglio in alto sul muro.",
+          "Riprendila e passa subito allo squat successivo."
+        ],
+        "mistakes": [
+          "Lanciare solo con le braccia.",
+          "Squat poco profondi."
+        ],
+        "cues": [
+          "Le gambe lanciano la palla"
+        ]
+      },
+      "ja": {
+        "name": "Wall Ball",
+        "aliases": [
+          "Wall Ball Shot",
+          "ウォールボール"
+        ],
+        "setup": [
+          "壁から腕の長さほど離れて、壁の方を向いて立ちます。",
+          "メディシンボールを胸の前で持ちます。"
+        ],
+        "execution": [
+          "しゃがみます。",
+          "立ち上がる勢いで、壁の高い位置の目標にボールを投げます。",
+          "キャッチしてそのまま次のスクワットに入ります。"
+        ],
+        "mistakes": [
+          "腕だけで投げる。",
+          "スクワットが浅い。"
+        ],
+        "cues": [
+          "脚で投げる"
+        ]
+      },
+      "ko": {
+        "name": "Wall Ball",
+        "aliases": [
+          "Wall Ball Shot",
+          "월볼",
+          "월볼 샷"
+        ],
+        "setup": [
+          "벽에서 팔 길이 정도 떨어져 벽을 마주 보고 서요.",
+          "메디신볼을 가슴 앞에 들어요."
+        ],
+        "execution": [
+          "앉아요.",
+          "밀어 올라오며 벽 높은 곳의 목표로 공을 던져요.",
+          "공을 받고 바로 다음 스쿼트로 이어가요."
+        ],
+        "mistakes": [
+          "팔로만 던지기.",
+          "얕은 스쿼트."
+        ],
+        "cues": [
+          "다리로 공 던지기"
+        ]
       }
     }
   },
@@ -1230,6 +3657,173 @@
         ],
         "cues": [
           "Alçak duruş, büyük dalgalar"
+        ]
+      },
+      "es": {
+        "name": "Battle Rope Waves",
+        "aliases": [
+          "Battle Ropes",
+          "Alternating Rope Waves",
+          "Cuerdas de batalla",
+          "Ondas con cuerda"
+        ],
+        "setup": [
+          "Sujeta un extremo de la cuerda en cada mano.",
+          "Ponte en media sentadilla con el pecho arriba."
+        ],
+        "execution": [
+          "Mueve los brazos arriba y abajo alternando para enviar ondas por la cuerda.",
+          "Mantén las ondas durante el tiempo indicado."
+        ],
+        "mistakes": [
+          "Ponerse totalmente erguido.",
+          "Usar solo las manos."
+        ],
+        "cues": [
+          "Postura baja, ondas grandes"
+        ]
+      },
+      "de": {
+        "name": "Battle Rope Waves",
+        "aliases": [
+          "Battle Ropes",
+          "Alternating Rope Waves",
+          "Seilwellen"
+        ],
+        "setup": [
+          "Halte in jeder Hand ein Ende des Seils.",
+          "Geh in eine halbe Kniebeuge, die Brust oben."
+        ],
+        "execution": [
+          "Schlag die Arme abwechselnd auf und ab, um Wellen durch das Seil zu schicken.",
+          "Halte die Wellen für die vorgegebene Zeit am Laufen."
+        ],
+        "mistakes": [
+          "Aufrecht stehen.",
+          "Nur die Hände benutzen."
+        ],
+        "cues": [
+          "Tief stehen, große Wellen"
+        ]
+      },
+      "fr": {
+        "name": "Battle Rope Waves",
+        "aliases": [
+          "Battle Ropes",
+          "Alternating Rope Waves",
+          "Cordes ondulatoires",
+          "Battle rope vagues"
+        ],
+        "setup": [
+          "Tiens une extrémité de la corde dans chaque main.",
+          "Place-toi en demi-squat, poitrine haute."
+        ],
+        "execution": [
+          "Monte et descends les bras en alternance pour envoyer des vagues dans la corde.",
+          "Entretiens les vagues pendant le temps prévu."
+        ],
+        "mistakes": [
+          "Se tenir droit.",
+          "N'utiliser que les mains."
+        ],
+        "cues": [
+          "Position basse, grandes vagues"
+        ]
+      },
+      "pt": {
+        "name": "Battle Rope Waves",
+        "aliases": [
+          "Battle Ropes",
+          "Alternating Rope Waves",
+          "Corda naval",
+          "Ondas na corda naval",
+          "Battle rope"
+        ],
+        "setup": [
+          "Segure uma ponta da corda em cada mão.",
+          "Fique em meio agachamento com o peito aberto."
+        ],
+        "execution": [
+          "Mexa os braços para cima e para baixo, alternando, para mandar ondas pela corda.",
+          "Mantenha as ondas pelo tempo definido."
+        ],
+        "mistakes": [
+          "Ficar ereto.",
+          "Usar só as mãos."
+        ],
+        "cues": [
+          "Base baixa, ondas grandes"
+        ]
+      },
+      "it": {
+        "name": "Battle Rope Waves",
+        "aliases": [
+          "Battle Ropes",
+          "Alternating Rope Waves",
+          "Corde navali",
+          "Battle rope"
+        ],
+        "setup": [
+          "Tieni un'estremità della corda in ogni mano.",
+          "Mettiti in mezzo squat con il petto alto."
+        ],
+        "execution": [
+          "Muovi le braccia su e giù in modo alternato per mandare onde lungo la corda.",
+          "Continua le onde per il tempo previsto."
+        ],
+        "mistakes": [
+          "Stare dritti.",
+          "Usare solo le mani."
+        ],
+        "cues": [
+          "Posizione bassa, onde ampie"
+        ]
+      },
+      "ja": {
+        "name": "Battle Rope Waves",
+        "aliases": [
+          "Battle Ropes",
+          "Alternating Rope Waves",
+          "バトルロープ"
+        ],
+        "setup": [
+          "ロープの両端を片手ずつ持ちます。",
+          "胸を張ってハーフスクワットの姿勢をとります。"
+        ],
+        "execution": [
+          "腕を交互に上下に振り、ロープに波を送ります。",
+          "決めた時間、波を途切れさせずに続けます。"
+        ],
+        "mistakes": [
+          "まっすぐ立ってしまう。",
+          "手だけを使う。"
+        ],
+        "cues": [
+          "低い姿勢、大きな波"
+        ]
+      },
+      "ko": {
+        "name": "Battle Rope Waves",
+        "aliases": [
+          "Battle Ropes",
+          "Alternating Rope Waves",
+          "배틀 로프",
+          "배틀 로프 웨이브"
+        ],
+        "setup": [
+          "로프 끝을 양손에 하나씩 잡아요.",
+          "가슴을 들고 하프 스쿼트 자세로 서요."
+        ],
+        "execution": [
+          "팔을 번갈아 위아래로 쳐서 로프에 물결을 보내요.",
+          "정해진 시간 동안 물결을 이어가요."
+        ],
+        "mistakes": [
+          "곧게 서기.",
+          "손만 쓰기."
+        ],
+        "cues": [
+          "낮은 자세, 큰 물결"
         ]
       }
     }
@@ -1311,6 +3905,167 @@
         "cues": [
           "Dik dur, omuzlar aynı hizada"
         ]
+      },
+      "es": {
+        "name": "Suitcase Carry",
+        "aliases": [
+          "One-Arm Farmer's Walk",
+          "Paseo de maleta",
+          "Caminata con una mano"
+        ],
+        "setup": [
+          "Levanta una mancuerna o kettlebell pesada con una mano.",
+          "Ponte erguido con los hombros nivelados."
+        ],
+        "execution": [
+          "Camina sin inclinarte hacia el peso ni alejarte de él.",
+          "Cambia de mano en la siguiente serie."
+        ],
+        "mistakes": [
+          "Inclinarse hacia un lado.",
+          "Dejar caer el hombro."
+        ],
+        "cues": [
+          "Erguido, hombros nivelados"
+        ]
+      },
+      "de": {
+        "name": "Suitcase Carry",
+        "aliases": [
+          "One-Arm Farmer's Walk",
+          "Kofferträger",
+          "Einarmiger Farmers Walk"
+        ],
+        "setup": [
+          "Heb eine schwere Kurzhantel oder Kettlebell mit einer Hand auf.",
+          "Steh aufrecht, die Schultern auf gleicher Höhe."
+        ],
+        "execution": [
+          "Geh, ohne dich zum Gewicht hin oder davon weg zu lehnen.",
+          "Wechsle beim nächsten Satz die Hand."
+        ],
+        "mistakes": [
+          "Sich zur Seite lehnen.",
+          "Die Schulter hängen lassen."
+        ],
+        "cues": [
+          "Aufrecht, Schultern gerade"
+        ]
+      },
+      "fr": {
+        "name": "Suitcase Carry",
+        "aliases": [
+          "One-Arm Farmer's Walk",
+          "Marche valise",
+          "Farmer walk unilatéral"
+        ],
+        "setup": [
+          "Prends un haltère ou un kettlebell lourd dans une main.",
+          "Tiens-toi droit, épaules à niveau."
+        ],
+        "execution": [
+          "Marche sans pencher vers la charge ni à l'opposé.",
+          "Change de main à la série suivante."
+        ],
+        "mistakes": [
+          "Pencher d'un côté.",
+          "Laisser tomber l'épaule."
+        ],
+        "cues": [
+          "Reste droit, épaules à niveau"
+        ]
+      },
+      "pt": {
+        "name": "Suitcase Carry",
+        "aliases": [
+          "One-Arm Farmer's Walk",
+          "Caminhada com mala",
+          "Farmer walk unilateral",
+          "Carregada unilateral"
+        ],
+        "setup": [
+          "Pegue um halter ou kettlebell pesado em uma mão.",
+          "Fique em pé com os ombros nivelados."
+        ],
+        "execution": [
+          "Caminhe sem inclinar para perto ou para longe do peso.",
+          "Troque de mão no próximo set."
+        ],
+        "mistakes": [
+          "Inclinar para um lado.",
+          "Deixar o ombro cair."
+        ],
+        "cues": [
+          "Postura alta, ombros nivelados"
+        ]
+      },
+      "it": {
+        "name": "Suitcase Carry",
+        "aliases": [
+          "One-Arm Farmer's Walk",
+          "Farmer walk a un braccio"
+        ],
+        "setup": [
+          "Prendi un manubrio o un kettlebell pesante in una mano.",
+          "Stai dritto con le spalle allineate."
+        ],
+        "execution": [
+          "Cammina senza inclinarti verso il peso o dalla parte opposta.",
+          "Cambia mano al set successivo."
+        ],
+        "mistakes": [
+          "Inclinarsi da un lato.",
+          "Lasciar scendere la spalla."
+        ],
+        "cues": [
+          "Dritto, spalle allineate"
+        ]
+      },
+      "ja": {
+        "name": "Suitcase Carry",
+        "aliases": [
+          "One-Arm Farmer's Walk",
+          "スーツケースキャリー",
+          "片手ファーマーズウォーク"
+        ],
+        "setup": [
+          "重いダンベルかケトルベルを片手で持ち上げます。",
+          "肩を水平にしてまっすぐ立ちます。"
+        ],
+        "execution": [
+          "重りの方にも反対側にも傾かずに歩きます。",
+          "次のセットでは手を替えます。"
+        ],
+        "mistakes": [
+          "片側に傾く。",
+          "肩が下がる。"
+        ],
+        "cues": [
+          "まっすぐ立ち、肩は水平"
+        ]
+      },
+      "ko": {
+        "name": "Suitcase Carry",
+        "aliases": [
+          "One-Arm Farmer's Walk",
+          "수트케이스 캐리",
+          "원암 파머스 워크"
+        ],
+        "setup": [
+          "한 손에 무거운 덤벨이나 케틀벨을 들어요.",
+          "어깨를 수평으로 맞추고 곧게 서요."
+        ],
+        "execution": [
+          "무게 쪽이나 반대쪽으로 기울지 않고 걸어요.",
+          "다음 세트에서는 손을 바꿔요."
+        ],
+        "mistakes": [
+          "한쪽으로 기울이기.",
+          "어깨가 처지기."
+        ],
+        "cues": [
+          "곧게 서고, 어깨는 수평"
+        ]
       }
     }
   },
@@ -1390,6 +4145,173 @@
         "cues": [
           "Savur ve sabitle"
         ]
+      },
+      "es": {
+        "name": "Broad Jump",
+        "aliases": [
+          "Standing Long Jump",
+          "Salto de longitud",
+          "Salto horizontal"
+        ],
+        "setup": [
+          "Ponte de pie con los pies a la anchura de la cadera.",
+          "Lleva los brazos atrás mientras cargas la cadera."
+        ],
+        "execution": [
+          "Salta hacia delante lo más lejos que puedas, balanceando los brazos adelante.",
+          "Aterriza suave con las rodillas dobladas y mantén la caída."
+        ],
+        "mistakes": [
+          "Aterrizar con las piernas rectas.",
+          "Caer hacia delante."
+        ],
+        "safety": "Aterriza suave con las rodillas dobladas y aumenta la distancia poco a poco.",
+        "cues": [
+          "Balancea y clava"
+        ]
+      },
+      "de": {
+        "name": "Broad Jump",
+        "aliases": [
+          "Standing Long Jump",
+          "Standweitsprung",
+          "Weitsprung"
+        ],
+        "setup": [
+          "Stell dich hüftbreit hin.",
+          "Schwing die Arme nach hinten, während du in die Hüfte gehst."
+        ],
+        "execution": [
+          "Spring so weit wie möglich nach vorn und schwing die Arme mit.",
+          "Lande weich mit gebeugten Knien und halte die Landung."
+        ],
+        "mistakes": [
+          "Mit gestreckten Beinen landen.",
+          "Nach vorn fallen."
+        ],
+        "safety": "Lande weich mit gebeugten Knien und steigere die Weite schrittweise.",
+        "cues": [
+          "Schwingen und stehen bleiben"
+        ]
+      },
+      "fr": {
+        "name": "Broad Jump",
+        "aliases": [
+          "Standing Long Jump",
+          "Saut en longueur sans élan",
+          "Saut horizontal"
+        ],
+        "setup": [
+          "Pieds à largeur de hanches.",
+          "Balance les bras en arrière en chargeant les hanches."
+        ],
+        "execution": [
+          "Saute le plus loin possible vers l'avant en lançant les bras.",
+          "Réceptionne-toi en douceur, genoux pliés, et tiens la réception."
+        ],
+        "mistakes": [
+          "Atterrir jambes tendues.",
+          "Tomber vers l'avant."
+        ],
+        "safety": "Réceptionne-toi en douceur, genoux pliés, et augmente la distance progressivement.",
+        "cues": [
+          "Balance et plante"
+        ]
+      },
+      "pt": {
+        "name": "Broad Jump",
+        "aliases": [
+          "Standing Long Jump",
+          "Salto horizontal",
+          "Salto em distância parado"
+        ],
+        "setup": [
+          "Fique em pé com os pés na largura do quadril.",
+          "Leve os braços para trás enquanto carrega o quadril."
+        ],
+        "execution": [
+          "Salte para a frente o mais longe que puder, jogando os braços à frente.",
+          "Aterrisse suave com os joelhos dobrados e segure a aterrissagem."
+        ],
+        "mistakes": [
+          "Aterrissar com as pernas esticadas.",
+          "Cair para a frente."
+        ],
+        "safety": "Aterrisse suave com os joelhos dobrados e aumente a distância aos poucos.",
+        "cues": [
+          "Balance e crave"
+        ]
+      },
+      "it": {
+        "name": "Broad Jump",
+        "aliases": [
+          "Standing Long Jump",
+          "Salto in lungo da fermo"
+        ],
+        "setup": [
+          "Stai con i piedi alla larghezza delle anche.",
+          "Porta le braccia indietro mentre carichi le anche."
+        ],
+        "execution": [
+          "Salta in avanti il più lontano possibile, slanciando le braccia in avanti.",
+          "Atterra morbido con le ginocchia piegate e tieni la posizione."
+        ],
+        "mistakes": [
+          "Atterrare a gambe tese.",
+          "Cadere in avanti."
+        ],
+        "safety": "Atterra morbido con le ginocchia piegate e aumenta la distanza gradualmente.",
+        "cues": [
+          "Slancia e fermati"
+        ]
+      },
+      "ja": {
+        "name": "Broad Jump",
+        "aliases": [
+          "Standing Long Jump",
+          "立ち幅跳び",
+          "ブロードジャンプ"
+        ],
+        "setup": [
+          "足を腰幅に開いて立ちます。",
+          "腰を引いて溜めながら腕を後ろに振ります。"
+        ],
+        "execution": [
+          "腕を前に振り、できるだけ遠くへ前に跳びます。",
+          "膝を曲げて柔らかく着地し、そのまま静止します。"
+        ],
+        "mistakes": [
+          "脚を伸ばしたまま着地する。",
+          "前に倒れる。"
+        ],
+        "cues": [
+          "振って、ぴたりと止まる"
+        ],
+        "safety": "膝を曲げて柔らかく着地し、距離は少しずつ伸ばしてください。"
+      },
+      "ko": {
+        "name": "Broad Jump",
+        "aliases": [
+          "Standing Long Jump",
+          "제자리멀리뛰기",
+          "브로드 점프"
+        ],
+        "setup": [
+          "발을 골반 너비로 벌리고 서요.",
+          "골반에 힘을 모으며 팔을 뒤로 흔들어요."
+        ],
+        "execution": [
+          "팔을 앞으로 흔들며 최대한 멀리 앞으로 점프해요.",
+          "무릎을 굽혀 부드럽게 착지하고 자세를 유지해요."
+        ],
+        "mistakes": [
+          "다리를 편 채 착지하기.",
+          "앞으로 넘어지기."
+        ],
+        "cues": [
+          "흔들고, 딱 멈추기"
+        ],
+        "safety": "무릎을 굽혀 부드럽게 착지하고 거리는 점차 늘리세요."
       }
     }
   },
@@ -1466,6 +4388,166 @@
         "cues": [
           "Dizler yukarı, yumuşak iniş"
         ]
+      },
+      "es": {
+        "name": "Tuck Jump",
+        "aliases": [
+          "Salto con rodillas al pecho",
+          "Salto agrupado"
+        ],
+        "setup": [
+          "Ponte de pie con los pies a la anchura de la cadera.",
+          "Dobla un poco las rodillas."
+        ],
+        "execution": [
+          "Salta alto y lleva las rodillas hacia el pecho.",
+          "Aterriza suave y repite."
+        ],
+        "mistakes": [
+          "Aterrizar rígido.",
+          "Redondear la espalda para llegar a las rodillas."
+        ],
+        "safety": "Aterriza suave sobre la parte delantera de los pies con las rodillas dobladas; evítalo si tienes dolor de rodilla o de Aquiles.",
+        "cues": [
+          "Rodillas arriba, aterrizaje suave"
+        ]
+      },
+      "de": {
+        "name": "Tuck Jump",
+        "aliases": [
+          "Hocksprung",
+          "Knieheber-Sprung"
+        ],
+        "setup": [
+          "Stell dich hüftbreit hin.",
+          "Beug die Knie leicht."
+        ],
+        "execution": [
+          "Spring hoch und zieh die Knie zur Brust.",
+          "Lande weich und wiederhole."
+        ],
+        "mistakes": [
+          "Steif landen.",
+          "Den Rücken runden, um die Knie zu erreichen."
+        ],
+        "safety": "Lande weich auf den Fußballen mit gebeugten Knien; lass die Übung bei Knie- oder Achillesschmerzen weg.",
+        "cues": [
+          "Knie hoch, weich landen"
+        ]
+      },
+      "fr": {
+        "name": "Tuck Jump",
+        "aliases": [
+          "Saut genoux poitrine",
+          "Saut groupé"
+        ],
+        "setup": [
+          "Pieds à largeur de hanches.",
+          "Fléchis légèrement les genoux."
+        ],
+        "execution": [
+          "Saute haut et ramène les genoux vers la poitrine.",
+          "Réceptionne-toi en douceur et recommence."
+        ],
+        "mistakes": [
+          "Atterrir raide.",
+          "Arrondir le dos pour aller chercher les genoux."
+        ],
+        "safety": "Réceptionne-toi en douceur sur l'avant des pieds, genoux pliés ; évite-le si tu as mal aux genoux ou au tendon d'Achille.",
+        "cues": [
+          "Genoux hauts, réception douce"
+        ]
+      },
+      "pt": {
+        "name": "Tuck Jump",
+        "aliases": [
+          "Salto grupado",
+          "Salto com joelhos ao peito"
+        ],
+        "setup": [
+          "Fique em pé com os pés na largura do quadril.",
+          "Dobre um pouco os joelhos."
+        ],
+        "execution": [
+          "Salte alto e puxe os joelhos em direção ao peito.",
+          "Aterrisse suave e repita."
+        ],
+        "mistakes": [
+          "Aterrissar duro.",
+          "Curvar as costas para alcançar os joelhos."
+        ],
+        "safety": "Aterrisse suave na ponta dos pés com os joelhos dobrados; pule este exercício se tiver dor no joelho ou no tendão de Aquiles.",
+        "cues": [
+          "Joelhos em cima, aterrisse suave"
+        ]
+      },
+      "it": {
+        "name": "Tuck Jump",
+        "aliases": [
+          "Salti a ginocchia al petto"
+        ],
+        "setup": [
+          "Stai con i piedi alla larghezza delle anche.",
+          "Piega leggermente le ginocchia."
+        ],
+        "execution": [
+          "Salta in alto e porta le ginocchia verso il petto.",
+          "Atterra morbido e ripeti."
+        ],
+        "mistakes": [
+          "Atterrare rigido.",
+          "Incurvare la schiena per raggiungere le ginocchia."
+        ],
+        "safety": "Atterra morbido sull'avampiede con le ginocchia piegate; evitalo se hai dolore alle ginocchia o al tendine d'Achille.",
+        "cues": [
+          "Ginocchia su, atterraggio morbido"
+        ]
+      },
+      "ja": {
+        "name": "Tuck Jump",
+        "aliases": [
+          "タックジャンプ",
+          "抱え込みジャンプ"
+        ],
+        "setup": [
+          "足を腰幅に開いて立ちます。",
+          "膝を軽く曲げます。"
+        ],
+        "execution": [
+          "高く跳び、膝を胸に引きつけます。",
+          "柔らかく着地して繰り返します。"
+        ],
+        "mistakes": [
+          "硬く着地する。",
+          "膝に届かせようと背中を丸める。"
+        ],
+        "cues": [
+          "膝を上げ、柔らかく着地"
+        ],
+        "safety": "膝を曲げて母趾球で柔らかく着地してください。膝やアキレス腱に痛みがある場合は行わないでください。"
+      },
+      "ko": {
+        "name": "Tuck Jump",
+        "aliases": [
+          "턱 점프",
+          "무릎 당겨 점프"
+        ],
+        "setup": [
+          "발을 골반 너비로 벌리고 서요.",
+          "무릎을 살짝 굽혀요."
+        ],
+        "execution": [
+          "높이 점프하며 무릎을 가슴 쪽으로 당겨요.",
+          "부드럽게 착지하고 반복해요."
+        ],
+        "mistakes": [
+          "뻣뻣하게 착지하기.",
+          "무릎에 닿으려고 등 말기."
+        ],
+        "cues": [
+          "무릎 올리고, 부드럽게 착지"
+        ],
+        "safety": "무릎을 굽혀 발볼로 부드럽게 착지하고, 무릎이나 아킬레스건에 통증이 있으면 건너뛰세요."
       }
     }
   },
@@ -1540,6 +4622,157 @@
         "cues": [
           "Kalça düz"
         ]
+      },
+      "es": {
+        "name": "Renegade Row",
+        "aliases": [
+          "Remo renegado",
+          "Remo en plancha"
+        ],
+        "setup": [
+          "Ponte en plancha alta con una mancuerna en cada mano.",
+          "Separa los pies más que la cadera."
+        ],
+        "execution": [
+          "Rema una mancuerna hacia la cadera sin que la cadera gire.",
+          "Déjala en el suelo y rema con el otro lado."
+        ],
+        "mistakes": [
+          "Girar la cadera.",
+          "Pies demasiado juntos."
+        ],
+        "cues": [
+          "Cadera cuadrada"
+        ]
+      },
+      "de": {
+        "name": "Renegade Row",
+        "aliases": [
+          "Renegade Rows",
+          "Rudern im Stütz"
+        ],
+        "setup": [
+          "Geh in den hohen Stütz, in jeder Hand eine Kurzhantel.",
+          "Stell die Füße breiter als hüftbreit."
+        ],
+        "execution": [
+          "Zieh eine Kurzhantel zur Hüfte, ohne die Hüfte zu verdrehen.",
+          "Setz sie ab und rudere mit der anderen Seite."
+        ],
+        "mistakes": [
+          "Die Hüfte verdrehen.",
+          "Die Füße zu eng."
+        ],
+        "cues": [
+          "Hüfte gerade"
+        ]
+      },
+      "fr": {
+        "name": "Renegade Row",
+        "aliases": [
+          "Rowing renegade",
+          "Rowing en planche"
+        ],
+        "setup": [
+          "Mets-toi en planche bras tendus, un haltère dans chaque main.",
+          "Pieds plus larges que les hanches."
+        ],
+        "execution": [
+          "Tire un haltère vers ta hanche sans laisser tourner les hanches.",
+          "Repose-le et tire de l'autre côté."
+        ],
+        "mistakes": [
+          "Tourner les hanches.",
+          "Pieds trop serrés."
+        ],
+        "cues": [
+          "Hanches de face"
+        ]
+      },
+      "pt": {
+        "name": "Renegade Row",
+        "aliases": [
+          "Remada renegada",
+          "Remada em prancha"
+        ],
+        "setup": [
+          "Fique em prancha alta segurando um halter em cada mão.",
+          "Abra os pés mais que o quadril."
+        ],
+        "execution": [
+          "Puxe um halter até o quadril sem deixar o quadril girar.",
+          "Apoie-o e faça a remada do outro lado."
+        ],
+        "mistakes": [
+          "Girar o quadril.",
+          "Pés juntos demais."
+        ],
+        "cues": [
+          "Quadril alinhado"
+        ]
+      },
+      "it": {
+        "name": "Renegade Row",
+        "aliases": [
+          "Rematore in plank"
+        ],
+        "setup": [
+          "Mettiti in plank a braccia tese con un manubrio per mano.",
+          "Tieni i piedi più larghi delle anche."
+        ],
+        "execution": [
+          "Porta un manubrio all'anca senza far ruotare le anche.",
+          "Appoggialo e rema con l'altro lato."
+        ],
+        "mistakes": [
+          "Ruotare le anche.",
+          "Piedi troppo vicini."
+        ],
+        "cues": [
+          "Anche dritte"
+        ]
+      },
+      "ja": {
+        "name": "Renegade Row",
+        "aliases": [
+          "レネゲードロウ"
+        ],
+        "setup": [
+          "両手にダンベルを持ち、腕を伸ばしたプランクの姿勢になります。",
+          "足を腰幅より広く開きます。"
+        ],
+        "execution": [
+          "腰をひねらずに、片方のダンベルを腰まで引きます。",
+          "下ろして反対側も引きます。"
+        ],
+        "mistakes": [
+          "腰が回る。",
+          "足の間隔が狭すぎる。"
+        ],
+        "cues": [
+          "腰は水平"
+        ]
+      },
+      "ko": {
+        "name": "Renegade Row",
+        "aliases": [
+          "레니게이드 로우"
+        ],
+        "setup": [
+          "양손에 덤벨을 들고 하이 플랭크 자세를 잡아요.",
+          "발은 골반보다 넓게 벌려요."
+        ],
+        "execution": [
+          "골반이 비틀리지 않게 덤벨 하나를 골반 쪽으로 당겨요.",
+          "내려놓고 반대쪽을 당겨요."
+        ],
+        "mistakes": [
+          "골반 돌리기.",
+          "발을 너무 붙이기."
+        ],
+        "cues": [
+          "골반은 정면"
+        ]
       }
     }
   },
@@ -1610,6 +4843,156 @@
         ],
         "cues": [
           "Dizler havada"
+        ]
+      },
+      "es": {
+        "name": "Bear Crawl",
+        "aliases": [
+          "Paso de oso",
+          "Gateo de oso"
+        ],
+        "setup": [
+          "Empieza en cuadrupedia con las rodillas justo despegadas del suelo.",
+          "Mantén la espalda recta."
+        ],
+        "execution": [
+          "Gatea hacia delante moviendo a la vez la mano y el pie contrarios.",
+          "Mantén las rodillas bajas y la cadera nivelada."
+        ],
+        "mistakes": [
+          "Cadera alta.",
+          "Ir con prisa."
+        ],
+        "cues": [
+          "Rodillas flotando"
+        ]
+      },
+      "de": {
+        "name": "Bear Crawl",
+        "aliases": [
+          "Bärengang",
+          "Bear Crawls"
+        ],
+        "setup": [
+          "Starte im Vierfüßlerstand, die Knie knapp über dem Boden.",
+          "Halte den Rücken gerade."
+        ],
+        "execution": [
+          "Krabbel nach vorn, indem du gegenüberliegende Hand und Fuß gleichzeitig bewegst.",
+          "Halte die Knie tief und die Hüfte waagerecht."
+        ],
+        "mistakes": [
+          "Hüfte zu hoch.",
+          "Hetzen."
+        ],
+        "cues": [
+          "Knie schweben"
+        ]
+      },
+      "fr": {
+        "name": "Bear Crawl",
+        "aliases": [
+          "Marche de l'ours",
+          "Quadrupédie"
+        ],
+        "setup": [
+          "À quatre pattes, genoux juste décollés du sol.",
+          "Garde le dos plat."
+        ],
+        "execution": [
+          "Avance en bougeant ensemble la main et le pied opposés.",
+          "Garde les genoux bas et les hanches à niveau."
+        ],
+        "mistakes": [
+          "Hanches hautes.",
+          "Aller trop vite."
+        ],
+        "cues": [
+          "Genoux en suspension"
+        ]
+      },
+      "pt": {
+        "name": "Bear Crawl",
+        "aliases": [
+          "Caminhada do urso",
+          "Engatinhar do urso"
+        ],
+        "setup": [
+          "Comece de quatro com os joelhos um pouco acima do chão.",
+          "Mantenha as costas retas."
+        ],
+        "execution": [
+          "Avance mexendo a mão e o pé opostos ao mesmo tempo.",
+          "Mantenha os joelhos baixos e o quadril nivelado."
+        ],
+        "mistakes": [
+          "Quadril alto.",
+          "Ter pressa."
+        ],
+        "cues": [
+          "Joelhos flutuando"
+        ]
+      },
+      "it": {
+        "name": "Bear Crawl",
+        "aliases": [],
+        "setup": [
+          "Parti in quadrupedia con le ginocchia appena sollevate da terra.",
+          "Tieni la schiena piatta."
+        ],
+        "execution": [
+          "Avanza a carponi muovendo insieme mano e piede opposti.",
+          "Tieni le ginocchia basse e le anche allineate."
+        ],
+        "mistakes": [
+          "Anche alte.",
+          "Andare di fretta."
+        ],
+        "cues": [
+          "Ginocchia sospese"
+        ]
+      },
+      "ja": {
+        "name": "Bear Crawl",
+        "aliases": [
+          "ベアクロール",
+          "クマ歩き"
+        ],
+        "setup": [
+          "膝を床から少し浮かせて四つ這いになります。",
+          "背中をまっすぐ保ちます。"
+        ],
+        "execution": [
+          "対角の手と足を同時に動かして前に這います。",
+          "膝を低く、腰を水平に保ちます。"
+        ],
+        "mistakes": [
+          "腰が高い。",
+          "急いで行う。"
+        ],
+        "cues": [
+          "膝は浮かせたまま"
+        ]
+      },
+      "ko": {
+        "name": "Bear Crawl",
+        "aliases": [
+          "베어 크롤"
+        ],
+        "setup": [
+          "네발 자세에서 무릎을 바닥에서 살짝 띄워요.",
+          "등을 평평하게 유지해요."
+        ],
+        "execution": [
+          "반대쪽 손과 발을 함께 움직이며 앞으로 기어가요.",
+          "무릎은 낮게, 골반은 수평으로 유지해요."
+        ],
+        "mistakes": [
+          "골반이 높기.",
+          "서두르기."
+        ],
+        "cues": [
+          "무릎은 살짝 띄우기"
         ]
       }
     }
@@ -1693,6 +5076,173 @@
         "cues": [
           "Sıçra ve fırlat"
         ]
+      },
+      "es": {
+        "name": "Dumbbell Snatch",
+        "aliases": [
+          "Single-Arm Dumbbell Snatch",
+          "Arrancada con mancuerna",
+          "Snatch con mancuerna"
+        ],
+        "setup": [
+          "Ponte de pie con una mancuerna entre los pies.",
+          "Agáchate y agárrala con una mano."
+        ],
+        "execution": [
+          "Impúlsate de forma explosiva con piernas y cadera.",
+          "Sube la mancuerna cerca del cuerpo y llévala arriba de un golpe.",
+          "Bájala de nuevo al suelo."
+        ],
+        "mistakes": [
+          "Subirla despacio empujando.",
+          "Redondear la espalda."
+        ],
+        "cues": [
+          "Salta y golpea arriba"
+        ]
+      },
+      "de": {
+        "name": "Dumbbell Snatch",
+        "aliases": [
+          "Single-Arm Dumbbell Snatch",
+          "Reißen mit Kurzhantel"
+        ],
+        "setup": [
+          "Stell dich mit einer Kurzhantel zwischen den Füßen hin.",
+          "Geh in die Hocke und greif sie mit einer Hand."
+        ],
+        "execution": [
+          "Drück dich explosiv mit Beinen und Hüfte hoch.",
+          "Zieh die Kurzhantel nah am Körper hoch und stoß sie über den Kopf.",
+          "Senk sie wieder zum Boden."
+        ],
+        "mistakes": [
+          "Sie langsam hochdrücken.",
+          "Den Rücken runden."
+        ],
+        "cues": [
+          "Springen und stoßen"
+        ]
+      },
+      "fr": {
+        "name": "Dumbbell Snatch",
+        "aliases": [
+          "Single-Arm Dumbbell Snatch",
+          "Arraché haltère",
+          "Arraché unilatéral haltère"
+        ],
+        "setup": [
+          "Place un haltère entre tes pieds.",
+          "Accroupis-toi et saisis-le d'une main."
+        ],
+        "execution": [
+          "Pousse de façon explosive avec les jambes et les hanches.",
+          "Monte l'haltère près du corps et envoie-le au-dessus de la tête.",
+          "Redescends-le au sol."
+        ],
+        "mistakes": [
+          "Le pousser lentement.",
+          "Arrondir le dos."
+        ],
+        "cues": [
+          "Saute et envoie"
+        ]
+      },
+      "pt": {
+        "name": "Dumbbell Snatch",
+        "aliases": [
+          "Single-Arm Dumbbell Snatch",
+          "Snatch com halter",
+          "Arranco com halter",
+          "Arranco unilateral"
+        ],
+        "setup": [
+          "Fique com um halter entre os pés.",
+          "Agache e segure-o com uma mão."
+        ],
+        "execution": [
+          "Suba de forma explosiva com pernas e quadril.",
+          "Puxe o halter para cima perto do corpo e soque-o acima da cabeça.",
+          "Desça-o de volta ao chão."
+        ],
+        "mistakes": [
+          "Empurrá-lo para cima devagar.",
+          "Curvar as costas."
+        ],
+        "cues": [
+          "Salta e soca"
+        ]
+      },
+      "it": {
+        "name": "Dumbbell Snatch",
+        "aliases": [
+          "Single-Arm Dumbbell Snatch",
+          "Strappo con manubrio"
+        ],
+        "setup": [
+          "Stai con un manubrio tra i piedi.",
+          "Accosciati e afferralo con una mano."
+        ],
+        "execution": [
+          "Spingi su in modo esplosivo con gambe e anche.",
+          "Tira il manubrio su vicino al corpo e portalo sopra la testa con un colpo deciso.",
+          "Riabbassalo a terra."
+        ],
+        "mistakes": [
+          "Spingerlo su lentamente.",
+          "Incurvare la schiena."
+        ],
+        "cues": [
+          "Salta e spingi su"
+        ]
+      },
+      "ja": {
+        "name": "Dumbbell Snatch",
+        "aliases": [
+          "Single-Arm Dumbbell Snatch",
+          "ダンベルスナッチ",
+          "ワンアームダンベルスナッチ"
+        ],
+        "setup": [
+          "ダンベルを両足の間に置いて立ちます。",
+          "しゃがんで片手で握ります。"
+        ],
+        "execution": [
+          "脚と股関節で爆発的に立ち上がります。",
+          "ダンベルを体の近くで引き上げ、頭上へ突き上げます。",
+          "床まで下ろします。"
+        ],
+        "mistakes": [
+          "ゆっくり押し上げる。",
+          "背中を丸める。"
+        ],
+        "cues": [
+          "跳んで突き上げる"
+        ]
+      },
+      "ko": {
+        "name": "Dumbbell Snatch",
+        "aliases": [
+          "Single-Arm Dumbbell Snatch",
+          "덤벨 스내치",
+          "원암 덤벨 스내치"
+        ],
+        "setup": [
+          "덤벨을 양발 사이에 두고 서요.",
+          "앉아서 한 손으로 잡아요."
+        ],
+        "execution": [
+          "다리와 골반으로 폭발적으로 밀어 올려요.",
+          "덤벨을 몸 가까이 당겨 올리고 머리 위로 뻗어 올려요.",
+          "다시 바닥으로 내려요."
+        ],
+        "mistakes": [
+          "천천히 밀어 올리기.",
+          "등 말기."
+        ],
+        "cues": [
+          "점프하고 뻗기"
+        ]
       }
     }
   },
@@ -1774,6 +5324,183 @@
         "cues": [
           "Değiştir ve yumuşak in"
         ]
+      },
+      "es": {
+        "name": "Split Jump",
+        "aliases": [
+          "Jumping Lunge",
+          "Lunge Jump",
+          "Zancada con salto",
+          "Zancadas saltando"
+        ],
+        "setup": [
+          "Ponte en posición de zancada.",
+          "Mantén el torso vertical."
+        ],
+        "execution": [
+          "Salta y cambia de pierna en el aire.",
+          "Aterriza suave en zancada con el otro lado."
+        ],
+        "mistakes": [
+          "Aterrizar fuerte.",
+          "La rodilla delantera se va hacia dentro."
+        ],
+        "safety": "Aterriza suave sin que la rodilla de atrás toque el suelo; empieza con pocas repeticiones por lado.",
+        "cues": [
+          "Cambia y aterriza suave"
+        ]
+      },
+      "de": {
+        "name": "Split Jump",
+        "aliases": [
+          "Jumping Lunge",
+          "Lunge Jump",
+          "Ausfallschrittsprünge"
+        ],
+        "setup": [
+          "Stell dich in einen Ausfallschritt.",
+          "Halte den Oberkörper aufrecht."
+        ],
+        "execution": [
+          "Spring hoch und wechsle in der Luft die Beine.",
+          "Lande weich im Ausfallschritt auf der anderen Seite."
+        ],
+        "mistakes": [
+          "Hart landen.",
+          "Das vordere Knie fällt nach innen."
+        ],
+        "safety": "Lande weich und halte das hintere Knie vom Boden weg; starte mit wenigen Wiederholungen pro Seite.",
+        "cues": [
+          "Wechseln und weich landen"
+        ]
+      },
+      "fr": {
+        "name": "Split Jump",
+        "aliases": [
+          "Jumping Lunge",
+          "Lunge Jump",
+          "Fentes sautées",
+          "Fente sautée"
+        ],
+        "setup": [
+          "Mets-toi en position de fente.",
+          "Garde le buste droit."
+        ],
+        "execution": [
+          "Saute et change de jambe en l'air.",
+          "Réceptionne-toi en douceur en fente de l'autre côté."
+        ],
+        "mistakes": [
+          "Atterrir lourdement.",
+          "Genou avant qui rentre."
+        ],
+        "safety": "Réceptionne-toi en douceur, genou arrière décollé du sol ; commence par quelques répétitions de chaque côté.",
+        "cues": [
+          "Change et atterris doux"
+        ]
+      },
+      "pt": {
+        "name": "Split Jump",
+        "aliases": [
+          "Jumping Lunge",
+          "Lunge Jump",
+          "Afundo com salto",
+          "Avanço com salto",
+          "Afundo pliométrico"
+        ],
+        "setup": [
+          "Fique em posição de afundo.",
+          "Mantenha o tronco ereto."
+        ],
+        "execution": [
+          "Salte e troque as pernas no ar.",
+          "Aterrisse suave em afundo do outro lado."
+        ],
+        "mistakes": [
+          "Aterrissar forte.",
+          "Joelho da frente indo para dentro."
+        ],
+        "safety": "Aterrisse suave e mantenha o joelho de trás fora do chão; comece com poucas reps por lado.",
+        "cues": [
+          "Troca e aterrissa suave"
+        ]
+      },
+      "it": {
+        "name": "Split Jump",
+        "aliases": [
+          "Jumping Lunge",
+          "Lunge Jump",
+          "Affondi saltati",
+          "Affondi con salto"
+        ],
+        "setup": [
+          "Mettiti in posizione di affondo.",
+          "Tieni il busto dritto."
+        ],
+        "execution": [
+          "Salta e cambia gamba in aria.",
+          "Atterra morbido in affondo dall'altro lato."
+        ],
+        "mistakes": [
+          "Atterrare pesante.",
+          "Ginocchio avanti che cede."
+        ],
+        "safety": "Atterra morbido e tieni il ginocchio dietro sollevato da terra; inizia con poche ripetizioni per lato.",
+        "cues": [
+          "Cambia e atterra morbido"
+        ]
+      },
+      "ja": {
+        "name": "Split Jump",
+        "aliases": [
+          "Jumping Lunge",
+          "Lunge Jump",
+          "ジャンピングランジ",
+          "スプリットジャンプ",
+          "ランジジャンプ"
+        ],
+        "setup": [
+          "ランジの姿勢で立ちます。",
+          "上体はまっすぐ起こしておきます。"
+        ],
+        "execution": [
+          "跳び上がり、空中で脚を入れ替えます。",
+          "反対側のランジの姿勢で柔らかく着地します。"
+        ],
+        "mistakes": [
+          "強く着地する。",
+          "前脚の膝が内側に入る。"
+        ],
+        "cues": [
+          "入れ替えて柔らかく着地"
+        ],
+        "safety": "柔らかく着地し、後ろの膝を床につけないでください。片側数回から始めましょう。"
+      },
+      "ko": {
+        "name": "Split Jump",
+        "aliases": [
+          "Jumping Lunge",
+          "Lunge Jump",
+          "점프 런지",
+          "스플릿 점프",
+          "런지 점프"
+        ],
+        "setup": [
+          "런지 자세로 서요.",
+          "상체를 곧게 세워요."
+        ],
+        "execution": [
+          "점프해서 공중에서 다리를 바꿔요.",
+          "반대쪽 런지 자세로 부드럽게 착지해요."
+        ],
+        "mistakes": [
+          "세게 착지하기.",
+          "앞무릎이 안으로 모이기."
+        ],
+        "cues": [
+          "바꾸고, 부드럽게 착지"
+        ],
+        "safety": "부드럽게 착지하고 뒷무릎이 바닥에 닿지 않게 하세요. 한쪽에 몇 회씩으로 시작하세요."
       }
     }
   },
@@ -1857,6 +5584,180 @@
         "cues": [
           "Her inişte sabit kal"
         ]
+      },
+      "es": {
+        "name": "Lateral Bound",
+        "aliases": [
+          "Skater Jump",
+          "Skater Hop",
+          "Salto lateral",
+          "Salto de patinador"
+        ],
+        "setup": [
+          "Ponte sobre una pierna.",
+          "Baja a un cuarto de sentadilla."
+        ],
+        "execution": [
+          "Salta de lado sobre la otra pierna.",
+          "Aterriza suave y mantén un momento antes de saltar de vuelta."
+        ],
+        "mistakes": [
+          "Aterrizar con la rodilla hacia dentro.",
+          "No estabilizar la caída."
+        ],
+        "safety": "Empieza con saltos cortos que puedas estabilizar antes de buscar distancia.",
+        "cues": [
+          "Clava cada caída"
+        ]
+      },
+      "de": {
+        "name": "Lateral Bound",
+        "aliases": [
+          "Skater Jump",
+          "Skater Hop",
+          "Seitsprünge"
+        ],
+        "setup": [
+          "Steh auf einem Bein.",
+          "Geh in eine Viertelkniebeuge."
+        ],
+        "execution": [
+          "Spring seitlich auf das andere Bein.",
+          "Lande weich und halte kurz, bevor du zurückspringst."
+        ],
+        "mistakes": [
+          "Bei der Landung fällt das Knie nach innen.",
+          "Die Landung nicht halten."
+        ],
+        "safety": "Starte mit kurzen Sprüngen, die du sicher halten kannst, bevor du auf Weite gehst.",
+        "cues": [
+          "Jede Landung halten"
+        ]
+      },
+      "fr": {
+        "name": "Lateral Bound",
+        "aliases": [
+          "Skater Jump",
+          "Skater Hop",
+          "Sauts latéraux",
+          "Sauts de patineur"
+        ],
+        "setup": [
+          "Tiens-toi sur une jambe.",
+          "Descends en quart de squat."
+        ],
+        "execution": [
+          "Saute sur le côté sur l'autre jambe.",
+          "Réceptionne-toi en douceur et tiens un instant avant de repartir."
+        ],
+        "mistakes": [
+          "Atterrir genou qui rentre.",
+          "Ne pas stabiliser la réception."
+        ],
+        "safety": "Commence par des sauts courts que tu stabilises avant de chercher la distance.",
+        "cues": [
+          "Stabilise chaque réception"
+        ]
+      },
+      "pt": {
+        "name": "Lateral Bound",
+        "aliases": [
+          "Skater Jump",
+          "Skater Hop",
+          "Salto lateral",
+          "Salto do patinador",
+          "Patinador"
+        ],
+        "setup": [
+          "Fique em uma perna só.",
+          "Dobre até um quarto de agachamento."
+        ],
+        "execution": [
+          "Salte de lado para a outra perna.",
+          "Aterrisse suave e segure um pouco antes de saltar de volta."
+        ],
+        "mistakes": [
+          "Aterrissar com o joelho indo para dentro.",
+          "Não segurar a aterrissagem."
+        ],
+        "safety": "Comece com saltos curtos que você consegue segurar antes de buscar distância.",
+        "cues": [
+          "Crave cada aterrissagem"
+        ]
+      },
+      "it": {
+        "name": "Lateral Bound",
+        "aliases": [
+          "Skater Jump",
+          "Skater Hop",
+          "Balzi laterali"
+        ],
+        "setup": [
+          "Stai su una gamba.",
+          "Scendi in un quarto di squat."
+        ],
+        "execution": [
+          "Salta di lato sull'altra gamba.",
+          "Atterra morbido e mantieni un attimo prima di saltare indietro."
+        ],
+        "mistakes": [
+          "Atterrare con il ginocchio che cede.",
+          "Non stabilizzare l'atterraggio."
+        ],
+        "safety": "Inizia con balzi corti che riesci a stabilizzare prima di cercare distanza.",
+        "cues": [
+          "Stabilizza ogni atterraggio"
+        ]
+      },
+      "ja": {
+        "name": "Lateral Bound",
+        "aliases": [
+          "Skater Jump",
+          "Skater Hop",
+          "スケータージャンプ",
+          "ラテラルバウンド"
+        ],
+        "setup": [
+          "片脚で立ちます。",
+          "クォータースクワットの深さまで膝を曲げます。"
+        ],
+        "execution": [
+          "反対の脚に向かって横に跳びます。",
+          "柔らかく着地し、少し静止してから跳び戻ります。"
+        ],
+        "mistakes": [
+          "着地で膝が内側に入る。",
+          "着地でぴたりと止まれない。"
+        ],
+        "cues": [
+          "毎回ぴたりと着地"
+        ],
+        "safety": "距離を伸ばす前に、止まれる程度の短い跳躍から始めてください。"
+      },
+      "ko": {
+        "name": "Lateral Bound",
+        "aliases": [
+          "Skater Jump",
+          "Skater Hop",
+          "래터럴 바운드",
+          "스케이터 점프"
+        ],
+        "setup": [
+          "한 발로 서요.",
+          "쿼터 스쿼트 자세로 굽혀요."
+        ],
+        "execution": [
+          "옆으로 점프해 반대쪽 다리로 착지해요.",
+          "부드럽게 착지하고 잠깐 멈춘 뒤 다시 점프해 돌아와요."
+        ],
+        "mistakes": [
+          "착지할 때 무릎이 안으로 모이기.",
+          "착지 후 멈추지 못하기."
+        ],
+        "cues": [
+          "매번 딱 멈추기"
+        ],
+        "safety": "거리를 늘리기 전에 멈출 수 있는 짧은 점프부터 시작하세요."
       }
     }
   },
@@ -1941,6 +5842,165 @@
         "cues": [
           "Kollar kulakların yanında"
         ]
+      },
+      "es": {
+        "name": "Dumbbell Overhead Carry",
+        "aliases": [
+          "Overhead Walk",
+          "Caminata con mancuernas arriba",
+          "Paseo overhead"
+        ],
+        "setup": [
+          "Empuja una mancuerna hacia arriba en cada mano.",
+          "Bloquea los brazos por encima de la cabeza."
+        ],
+        "execution": [
+          "Camina despacio con los brazos bloqueados y las costillas abajo.",
+          "Al final, baja las pesas con cuidado."
+        ],
+        "mistakes": [
+          "Arquear la zona lumbar.",
+          "Dejar que los brazos se vayan hacia delante."
+        ],
+        "cues": [
+          "Brazos junto a las orejas"
+        ]
+      },
+      "de": {
+        "name": "Dumbbell Overhead Carry",
+        "aliases": [
+          "Overhead Walk",
+          "Überkopf-Tragen"
+        ],
+        "setup": [
+          "Drück in jeder Hand eine Kurzhantel hoch.",
+          "Streck die Arme über dem Kopf durch."
+        ],
+        "execution": [
+          "Geh langsam, die Arme gestreckt, die Rippen unten.",
+          "Senk die Gewichte am Ende vorsichtig ab."
+        ],
+        "mistakes": [
+          "Ins Hohlkreuz gehen.",
+          "Die Arme nach vorn wandern lassen."
+        ],
+        "cues": [
+          "Arme neben den Ohren"
+        ]
+      },
+      "fr": {
+        "name": "Dumbbell Overhead Carry",
+        "aliases": [
+          "Overhead Walk",
+          "Marche bras tendus haltères",
+          "Porté au-dessus de la tête"
+        ],
+        "setup": [
+          "Pousse un haltère dans chaque main au-dessus de la tête.",
+          "Verrouille les bras."
+        ],
+        "execution": [
+          "Marche lentement, bras verrouillés et côtes basses.",
+          "Redescends les charges avec précaution à la fin."
+        ],
+        "mistakes": [
+          "Cambrer le bas du dos.",
+          "Laisser les bras partir vers l'avant."
+        ],
+        "cues": [
+          "Bras près des oreilles"
+        ]
+      },
+      "pt": {
+        "name": "Dumbbell Overhead Carry",
+        "aliases": [
+          "Overhead Walk",
+          "Caminhada com halteres acima da cabeça",
+          "Carregada acima da cabeça"
+        ],
+        "setup": [
+          "Empurre um halter em cada mão para cima.",
+          "Trave os braços acima da cabeça."
+        ],
+        "execution": [
+          "Caminhe devagar com os braços travados e as costelas para baixo.",
+          "No final, desça os pesos com cuidado."
+        ],
+        "mistakes": [
+          "Arquear a lombar.",
+          "Deixar os braços irem para a frente."
+        ],
+        "cues": [
+          "Braços nas orelhas"
+        ]
+      },
+      "it": {
+        "name": "Dumbbell Overhead Carry",
+        "aliases": [
+          "Overhead Walk",
+          "Camminata con manubri sopra la testa"
+        ],
+        "setup": [
+          "Porta su un manubrio per mano.",
+          "Blocca le braccia sopra la testa."
+        ],
+        "execution": [
+          "Cammina lentamente con le braccia bloccate e le costole basse.",
+          "Alla fine abbassa i pesi con attenzione."
+        ],
+        "mistakes": [
+          "Inarcare la zona lombare.",
+          "Lasciare che le braccia vadano in avanti."
+        ],
+        "cues": [
+          "Braccia vicino alle orecchie"
+        ]
+      },
+      "ja": {
+        "name": "Dumbbell Overhead Carry",
+        "aliases": [
+          "Overhead Walk",
+          "オーバーヘッドキャリー",
+          "ダンベルオーバーヘッドウォーク"
+        ],
+        "setup": [
+          "両手にダンベルを持って押し上げます。",
+          "頭上で腕を伸ばしきります。"
+        ],
+        "execution": [
+          "腕を伸ばしきり、肋骨を下げたままゆっくり歩きます。",
+          "最後は慎重に重りを下ろします。"
+        ],
+        "mistakes": [
+          "腰を反らす。",
+          "腕が前に流れる。"
+        ],
+        "cues": [
+          "腕は耳の横に"
+        ]
+      },
+      "ko": {
+        "name": "Dumbbell Overhead Carry",
+        "aliases": [
+          "Overhead Walk",
+          "덤벨 오버헤드 캐리",
+          "오버헤드 워크"
+        ],
+        "setup": [
+          "양손에 덤벨을 하나씩 밀어 올려요.",
+          "팔을 머리 위로 잠가요."
+        ],
+        "execution": [
+          "팔을 잠그고 갈비뼈를 내린 채 천천히 걸어요.",
+          "끝나면 무게를 조심해서 내려요."
+        ],
+        "mistakes": [
+          "허리 꺾기.",
+          "팔이 앞으로 쏠리기."
+        ],
+        "cues": [
+          "팔은 귀 옆에"
+        ]
       }
     }
   },
@@ -2018,6 +6078,163 @@
         "cues": [
           "Sabit adımlar"
         ]
+      },
+      "es": {
+        "name": "Trap Bar Carry",
+        "aliases": [
+          "Trap Bar Farmer's Walk",
+          "Paseo con barra hexagonal"
+        ],
+        "setup": [
+          "Ponte dentro de la barra hexagonal.",
+          "Levántala como en un peso muerto y ponte erguido."
+        ],
+        "execution": [
+          "Camina con pasos cortos.",
+          "Déjala en el suelo con la espalda recta."
+        ],
+        "mistakes": [
+          "Redondear los hombros.",
+          "Dejar que la barra se balancee."
+        ],
+        "cues": [
+          "Pasos firmes"
+        ]
+      },
+      "de": {
+        "name": "Trap Bar Carry",
+        "aliases": [
+          "Trap Bar Farmer's Walk",
+          "Farmers Walk mit Trap Bar"
+        ],
+        "setup": [
+          "Stell dich in die Trap Bar.",
+          "Heb sie an und richte dich auf."
+        ],
+        "execution": [
+          "Geh mit kurzen Schritten.",
+          "Stell sie mit geradem Rücken ab."
+        ],
+        "mistakes": [
+          "Die Schultern runden.",
+          "Die Stange schwingen lassen."
+        ],
+        "cues": [
+          "Gleichmäßige Schritte"
+        ]
+      },
+      "fr": {
+        "name": "Trap Bar Carry",
+        "aliases": [
+          "Trap Bar Farmer's Walk",
+          "Marche du fermier trap bar"
+        ],
+        "setup": [
+          "Place-toi dans la trap bar.",
+          "Soulève-la et redresse-toi."
+        ],
+        "execution": [
+          "Marche à petits pas.",
+          "Pose-la dos à plat."
+        ],
+        "mistakes": [
+          "Enrouler les épaules.",
+          "Laisser la barre se balancer."
+        ],
+        "cues": [
+          "Pas réguliers"
+        ]
+      },
+      "pt": {
+        "name": "Trap Bar Carry",
+        "aliases": [
+          "Trap Bar Farmer's Walk",
+          "Caminhada com barra hexagonal",
+          "Farmer walk com barra hexagonal"
+        ],
+        "setup": [
+          "Fique dentro da barra hexagonal.",
+          "Levante-a e fique em pé com a postura alta."
+        ],
+        "execution": [
+          "Caminhe com passos curtos.",
+          "Coloque-a no chão com as costas retas."
+        ],
+        "mistakes": [
+          "Curvar os ombros.",
+          "Deixar a barra balançar."
+        ],
+        "cues": [
+          "Passos firmes"
+        ]
+      },
+      "it": {
+        "name": "Trap Bar Carry",
+        "aliases": [
+          "Trap Bar Farmer's Walk",
+          "Farmer walk con trap bar"
+        ],
+        "setup": [
+          "Mettiti dentro la trap bar.",
+          "Sollevala come in uno stacco e stai dritto."
+        ],
+        "execution": [
+          "Cammina a passi corti.",
+          "Appoggiala a terra con la schiena piatta."
+        ],
+        "mistakes": [
+          "Chiudere le spalle in avanti.",
+          "Lasciar oscillare la barra."
+        ],
+        "cues": [
+          "Passi regolari"
+        ]
+      },
+      "ja": {
+        "name": "Trap Bar Carry",
+        "aliases": [
+          "Trap Bar Farmer's Walk",
+          "トラップバーキャリー",
+          "トラップバーファーマーズウォーク"
+        ],
+        "setup": [
+          "トラップバーの中に立ちます。",
+          "デッドリフトの要領で持ち上げ、まっすぐ立ちます。"
+        ],
+        "execution": [
+          "小さな歩幅で歩きます。",
+          "背中をまっすぐにして下ろします。"
+        ],
+        "mistakes": [
+          "肩が丸まる。",
+          "バーが揺れる。"
+        ],
+        "cues": [
+          "安定した歩み"
+        ]
+      },
+      "ko": {
+        "name": "Trap Bar Carry",
+        "aliases": [
+          "Trap Bar Farmer's Walk",
+          "트랩바 캐리",
+          "트랩바 파머스 워크"
+        ],
+        "setup": [
+          "트랩바 안에 서요.",
+          "데드리프트로 들어 올리고 곧게 서요."
+        ],
+        "execution": [
+          "짧은 걸음으로 걸어요.",
+          "등을 곧게 편 채 내려놓아요."
+        ],
+        "mistakes": [
+          "어깨 말기.",
+          "바가 흔들리게 두기."
+        ],
+        "cues": [
+          "안정적인 걸음"
+        ]
       }
     }
   },
@@ -2087,6 +6304,159 @@
         ],
         "cues": [
           "Sert it"
+        ]
+      },
+      "es": {
+        "name": "Medicine Ball Chest Pass",
+        "aliases": [
+          "Pase de pecho con balón medicinal",
+          "Lanzamiento de pecho"
+        ],
+        "setup": [
+          "Ponte frente a una pared firme a unos dos metros.",
+          "Sujeta un balón medicinal a la altura del pecho."
+        ],
+        "execution": [
+          "Lanza el balón contra la pared de forma explosiva estirando los brazos.",
+          "Atrápalo en el rebote y repite."
+        ],
+        "mistakes": [
+          "Lanzar solo con las manos.",
+          "Ponerse demasiado cerca."
+        ],
+        "cues": [
+          "Empuja fuerte"
+        ]
+      },
+      "de": {
+        "name": "Medicine Ball Chest Pass",
+        "aliases": [
+          "Medizinball Brustpass"
+        ],
+        "setup": [
+          "Stell dich etwa zwei Meter vor eine stabile Wand.",
+          "Halte einen Medizinball vor der Brust."
+        ],
+        "execution": [
+          "Wirf den Ball explosiv gegen die Wand, indem du die Arme streckst.",
+          "Fang ihn beim Abprall und wiederhole."
+        ],
+        "mistakes": [
+          "Nur mit den Händen werfen.",
+          "Zu nah stehen."
+        ],
+        "cues": [
+          "Kräftig wegdrücken"
+        ]
+      },
+      "fr": {
+        "name": "Medicine Ball Chest Pass",
+        "aliases": [
+          "Passe poitrine medicine ball",
+          "Lancer poitrine au mur"
+        ],
+        "setup": [
+          "Place-toi face à un mur solide, à environ deux mètres.",
+          "Tiens un medicine ball contre ta poitrine."
+        ],
+        "execution": [
+          "Lance le ballon contre le mur de façon explosive en tendant les bras.",
+          "Rattrape-le au rebond et recommence."
+        ],
+        "mistakes": [
+          "Lancer seulement avec les mains.",
+          "Être trop près."
+        ],
+        "cues": [
+          "Pousse fort"
+        ]
+      },
+      "pt": {
+        "name": "Medicine Ball Chest Pass",
+        "aliases": [
+          "Passe de peito com medicine ball",
+          "Arremesso de peito na parede"
+        ],
+        "setup": [
+          "Fique de frente para uma parede firme, a uns dois metros.",
+          "Segure uma medicine ball no peito."
+        ],
+        "execution": [
+          "Arremesse a bola de forma explosiva na parede esticando os braços.",
+          "Pegue-a no rebote e repita."
+        ],
+        "mistakes": [
+          "Arremessar só com as mãos.",
+          "Ficar perto demais."
+        ],
+        "cues": [
+          "Empurre com força"
+        ]
+      },
+      "it": {
+        "name": "Medicine Ball Chest Pass",
+        "aliases": [
+          "Lancio della palla medica al petto",
+          "Passaggio al petto con palla medica"
+        ],
+        "setup": [
+          "Mettiti di fronte a un muro solido a circa due metri.",
+          "Tieni una palla medica al petto."
+        ],
+        "execution": [
+          "Lancia la palla in modo esplosivo contro il muro distendendo le braccia.",
+          "Riprendila al rimbalzo e ripeti."
+        ],
+        "mistakes": [
+          "Lanciare solo con le mani.",
+          "Stare troppo vicino."
+        ],
+        "cues": [
+          "Spingi forte"
+        ]
+      },
+      "ja": {
+        "name": "Medicine Ball Chest Pass",
+        "aliases": [
+          "メディシンボールチェストパス",
+          "チェストパス"
+        ],
+        "setup": [
+          "頑丈な壁から約2 m離れて、壁の方を向いて立ちます。",
+          "メディシンボールを胸の前で持ちます。"
+        ],
+        "execution": [
+          "腕を伸ばして、ボールを壁に向かって爆発的に投げます。",
+          "跳ね返りをキャッチして繰り返します。"
+        ],
+        "mistakes": [
+          "手だけで投げる。",
+          "壁に近すぎる。"
+        ],
+        "cues": [
+          "強く押し出す"
+        ]
+      },
+      "ko": {
+        "name": "Medicine Ball Chest Pass",
+        "aliases": [
+          "메디신볼 체스트 패스",
+          "메디신볼 던지기"
+        ],
+        "setup": [
+          "단단한 벽에서 약 2미터 떨어져 마주 보고 서요.",
+          "메디신볼을 가슴 앞에 들어요."
+        ],
+        "execution": [
+          "팔을 펴며 공을 벽에 폭발적으로 던져요.",
+          "튀어나온 공을 받고 반복해요."
+        ],
+        "mistakes": [
+          "손으로만 던지기.",
+          "너무 가까이 서기."
+        ],
+        "cues": [
+          "세게 밀어 던지기"
         ]
       }
     }
@@ -2166,6 +6536,172 @@
         ],
         "cues": [
           "Kalça öncülük etsin"
+        ]
+      },
+      "es": {
+        "name": "Medicine Ball Rotational Throw",
+        "aliases": [
+          "Rotational Med Ball Throw",
+          "Side Toss",
+          "Lanzamiento rotacional con balón medicinal",
+          "Lanzamiento lateral"
+        ],
+        "setup": [
+          "Ponte de lado junto a una pared firme con un balón medicinal a la altura de la cadera.",
+          "Dobla un poco las rodillas."
+        ],
+        "execution": [
+          "Gira cadera y pecho para lanzar el balón contra la pared.",
+          "Atrápalo y repite, luego cambia de lado."
+        ],
+        "mistakes": [
+          "Lanzar solo con los brazos.",
+          "Torcer la zona lumbar."
+        ],
+        "cues": [
+          "Guía la cadera"
+        ]
+      },
+      "de": {
+        "name": "Medicine Ball Rotational Throw",
+        "aliases": [
+          "Rotational Med Ball Throw",
+          "Side Toss",
+          "Medizinball Rotationswurf"
+        ],
+        "setup": [
+          "Stell dich seitlich zu einer stabilen Wand, den Medizinball an der Hüfte.",
+          "Beug die Knie leicht."
+        ],
+        "execution": [
+          "Dreh Hüfte und Brust, um den Ball gegen die Wand zu werfen.",
+          "Fang ihn und wiederhole, dann wechsle die Seite."
+        ],
+        "mistakes": [
+          "Nur mit den Armen werfen.",
+          "Den unteren Rücken verdrehen."
+        ],
+        "cues": [
+          "Hüfte führt"
+        ]
+      },
+      "fr": {
+        "name": "Medicine Ball Rotational Throw",
+        "aliases": [
+          "Rotational Med Ball Throw",
+          "Side Toss",
+          "Lancer rotatif medicine ball",
+          "Lancer latéral au mur"
+        ],
+        "setup": [
+          "Place-toi de profil face à un mur solide, medicine ball à la hanche.",
+          "Fléchis légèrement les genoux."
+        ],
+        "execution": [
+          "Tourne les hanches et la poitrine pour lancer le ballon contre le mur.",
+          "Rattrape-le et recommence, puis change de côté."
+        ],
+        "mistakes": [
+          "Lancer seulement avec les bras.",
+          "Tordre le bas du dos."
+        ],
+        "cues": [
+          "Les hanches mènent"
+        ]
+      },
+      "pt": {
+        "name": "Medicine Ball Rotational Throw",
+        "aliases": [
+          "Rotational Med Ball Throw",
+          "Side Toss",
+          "Arremesso rotacional com medicine ball",
+          "Arremesso lateral na parede"
+        ],
+        "setup": [
+          "Fique de lado para uma parede firme com uma medicine ball no quadril.",
+          "Dobre um pouco os joelhos."
+        ],
+        "execution": [
+          "Gire quadril e peito para arremessar a bola na parede.",
+          "Pegue-a e repita, depois troque de lado."
+        ],
+        "mistakes": [
+          "Arremessar só com os braços.",
+          "Torcer a lombar."
+        ],
+        "cues": [
+          "O quadril comanda"
+        ]
+      },
+      "it": {
+        "name": "Medicine Ball Rotational Throw",
+        "aliases": [
+          "Rotational Med Ball Throw",
+          "Side Toss",
+          "Lancio rotazionale con palla medica"
+        ],
+        "setup": [
+          "Mettiti di fianco a un muro solido con una palla medica all'anca.",
+          "Piega leggermente le ginocchia."
+        ],
+        "execution": [
+          "Ruota anche e petto per lanciare la palla contro il muro.",
+          "Riprendila e ripeti, poi cambia lato."
+        ],
+        "mistakes": [
+          "Lanciare solo con le braccia.",
+          "Torcere la zona lombare."
+        ],
+        "cues": [
+          "Guidano le anche"
+        ]
+      },
+      "ja": {
+        "name": "Medicine Ball Rotational Throw",
+        "aliases": [
+          "Rotational Med Ball Throw",
+          "Side Toss",
+          "メディシンボールローテーショナルスロー",
+          "サイドスロー"
+        ],
+        "setup": [
+          "メディシンボールを腰の横に持ち、頑丈な壁に対して横向きに立ちます。",
+          "膝を軽く曲げます。"
+        ],
+        "execution": [
+          "腰と胸を回してボールを壁に投げつけます。",
+          "キャッチして繰り返し、反対側も行います。"
+        ],
+        "mistakes": [
+          "腕だけで投げる。",
+          "腰椎でひねる。"
+        ],
+        "cues": [
+          "腰から先に回す"
+        ]
+      },
+      "ko": {
+        "name": "Medicine Ball Rotational Throw",
+        "aliases": [
+          "Rotational Med Ball Throw",
+          "Side Toss",
+          "메디신볼 로테이셔널 스로",
+          "메디신볼 사이드 토스"
+        ],
+        "setup": [
+          "메디신볼을 골반 옆에 들고 단단한 벽 옆으로 서요.",
+          "무릎을 살짝 굽혀요."
+        ],
+        "execution": [
+          "골반과 가슴을 돌려 공을 벽에 던져요.",
+          "공을 받아 반복하고, 반대쪽으로 바꿔요."
+        ],
+        "mistakes": [
+          "팔로만 던지기.",
+          "허리 비틀기."
+        ],
+        "cues": [
+          "골반이 먼저"
         ]
       }
     }
@@ -2252,6 +6788,181 @@
         "cues": [
           "Sıçra, sonra altına gir"
         ]
+      },
+      "es": {
+        "name": "Power Snatch",
+        "aliases": [
+          "Barbell Power Snatch",
+          "Arrancada de potencia",
+          "Arrancada"
+        ],
+        "setup": [
+          "Ponte con la barra sobre la mitad del pie y agárrala con agarre ancho.",
+          "Coloca la espalda recta."
+        ],
+        "execution": [
+          "Levanta la barra hasta por encima de las rodillas.",
+          "Salta de forma explosiva y métete debajo, recibiendo la barra arriba con los brazos bloqueados en un cuarto de sentadilla.",
+          "Ponte de pie."
+        ],
+        "mistakes": [
+          "Tirar pronto con los brazos.",
+          "Recibir con los brazos doblados."
+        ],
+        "safety": "Aprende el levantamiento con un entrenador y una barra ligera.",
+        "cues": [
+          "Salta y métete debajo"
+        ]
+      },
+      "de": {
+        "name": "Power Snatch",
+        "aliases": [
+          "Barbell Power Snatch",
+          "Reißen",
+          "Standreißen"
+        ],
+        "setup": [
+          "Stell dich so hin, dass die Stange über der Fußmitte liegt, und greif sie breit.",
+          "Mach den Rücken gerade."
+        ],
+        "execution": [
+          "Heb die Stange bis über die Knie.",
+          "Spring explosiv, zieh dich darunter und fang die Stange in einer Viertelkniebeuge mit gestreckten Armen über dem Kopf.",
+          "Richte dich auf."
+        ],
+        "mistakes": [
+          "Zu früh mit den Armen ziehen.",
+          "Mit gebeugten Armen fangen."
+        ],
+        "safety": "Lern die Übung mit einem Coach und einer leichten Stange.",
+        "cues": [
+          "Springen, dann drunterstoßen"
+        ]
+      },
+      "fr": {
+        "name": "Power Snatch",
+        "aliases": [
+          "Barbell Power Snatch",
+          "Arraché en puissance",
+          "Arraché"
+        ],
+        "setup": [
+          "Place la barre au-dessus du milieu des pieds et saisis-la en prise large.",
+          "Mets le dos à plat."
+        ],
+        "execution": [
+          "Monte la barre au-dessus des genoux.",
+          "Saute de façon explosive et passe dessous, en réceptionnant la barre au-dessus de la tête, bras verrouillés, en quart de squat.",
+          "Redresse-toi."
+        ],
+        "mistakes": [
+          "Tirer trop tôt avec les bras.",
+          "Réceptionner bras pliés."
+        ],
+        "safety": "Apprends le mouvement avec un coach et une barre légère.",
+        "cues": [
+          "Saute, puis passe dessous"
+        ]
+      },
+      "pt": {
+        "name": "Power Snatch",
+        "aliases": [
+          "Barbell Power Snatch",
+          "Arranco de potência",
+          "Arranco com barra"
+        ],
+        "setup": [
+          "Fique com a barra sobre o meio dos pés e segure com pegada aberta.",
+          "Deixe as costas retas."
+        ],
+        "execution": [
+          "Suba a barra até acima dos joelhos.",
+          "Salte de forma explosiva e entre embaixo, recebendo a barra acima da cabeça com os braços travados em um quarto de agachamento.",
+          "Fique em pé."
+        ],
+        "mistakes": [
+          "Puxar cedo com os braços.",
+          "Receber com os braços dobrados."
+        ],
+        "safety": "Aprenda o movimento com um treinador e uma barra leve.",
+        "cues": [
+          "Salta e entra embaixo"
+        ]
+      },
+      "it": {
+        "name": "Power Snatch",
+        "aliases": [
+          "Barbell Power Snatch",
+          "Strappo",
+          "Power snatch con bilanciere"
+        ],
+        "setup": [
+          "Mettiti con il bilanciere sopra il centro del piede e afferralo con presa larga.",
+          "Distendi la schiena."
+        ],
+        "execution": [
+          "Solleva il bilanciere fin sopra le ginocchia.",
+          "Salta in modo esplosivo e tirati sotto, ricevendo il bilanciere sopra la testa con le braccia bloccate in un quarto di squat.",
+          "Alzati."
+        ],
+        "mistakes": [
+          "Tirare troppo presto con le braccia.",
+          "Ricevere con le braccia piegate."
+        ],
+        "safety": "Impara il movimento con un coach e un bilanciere leggero.",
+        "cues": [
+          "Salta, poi vai sotto"
+        ]
+      },
+      "ja": {
+        "name": "Power Snatch",
+        "aliases": [
+          "Barbell Power Snatch",
+          "パワースナッチ",
+          "スナッチ"
+        ],
+        "setup": [
+          "バーが足の中央の真上に来るように立ち、広い手幅で握ります。",
+          "背中をまっすぐにします。"
+        ],
+        "execution": [
+          "バーを膝の上まで持ち上げます。",
+          "爆発的に跳んでバーの下に潜り込み、クォータースクワットで腕を伸ばしきって頭上で受け止めます。",
+          "立ち上がります。"
+        ],
+        "mistakes": [
+          "早いタイミングで腕で引く。",
+          "腕が曲がったまま受け止める。"
+        ],
+        "cues": [
+          "跳んでから、下に突き抜く"
+        ],
+        "safety": "コーチの指導のもと、軽いバーで動作を習得してください。"
+      },
+      "ko": {
+        "name": "Power Snatch",
+        "aliases": [
+          "Barbell Power Snatch",
+          "파워 스내치",
+          "바벨 파워 스내치"
+        ],
+        "setup": [
+          "바가 발 중앙 위에 오도록 서서 바를 넓게 잡아요.",
+          "등을 곧게 펴요."
+        ],
+        "execution": [
+          "바를 무릎 위까지 들어요.",
+          "폭발적으로 점프하며 바 아래로 몸을 당겨 넣고, 쿼터 스쿼트 자세에서 팔을 잠근 채 머리 위로 받아요.",
+          "일어서요."
+        ],
+        "mistakes": [
+          "팔로 일찍 당기기.",
+          "팔이 굽은 채로 받기."
+        ],
+        "cues": [
+          "점프하고, 아래로 뻗어 들어가기"
+        ],
+        "safety": "코치와 함께 가벼운 바로 동작을 익히세요."
       }
     }
   },
@@ -2328,6 +7039,163 @@
         "cues": [
           "Ceketin fermuarını çek"
         ]
+      },
+      "es": {
+        "name": "Kettlebell Clean",
+        "aliases": [
+          "Cargada con kettlebell",
+          "Clean con pesa rusa"
+        ],
+        "setup": [
+          "Ponte de pie con una kettlebell entre los pies.",
+          "Inclínate desde la cadera y agárrala con una mano."
+        ],
+        "execution": [
+          "Lleva la pesa atrás y lanza la cadera hacia delante.",
+          "Mantén el codo cerca y deja que la pesa caiga suave en la posición de rack sobre el antebrazo.",
+          "Bájala de nuevo."
+        ],
+        "mistakes": [
+          "Dejar que la pesa golpee el antebrazo.",
+          "Subirla como un curl."
+        ],
+        "cues": [
+          "Sube la cremallera"
+        ]
+      },
+      "de": {
+        "name": "Kettlebell Clean",
+        "aliases": [
+          "Umsetzen mit Kettlebell"
+        ],
+        "setup": [
+          "Stell dich mit einer Kettlebell zwischen den Füßen hin.",
+          "Beug dich aus der Hüfte und greif sie mit einer Hand."
+        ],
+        "execution": [
+          "Schwing die Kettlebell nach hinten und schnell die Hüfte nach vorn.",
+          "Halte den Ellbogen nah und lass die Kettlebell weich in der Rack-Position auf dem Unterarm landen.",
+          "Senk sie wieder ab."
+        ],
+        "mistakes": [
+          "Die Kettlebell auf den Unterarm knallen lassen.",
+          "Sie hochcurlen."
+        ],
+        "cues": [
+          "Reißverschluss hochziehen"
+        ]
+      },
+      "fr": {
+        "name": "Kettlebell Clean",
+        "aliases": [
+          "Épaulé kettlebell",
+          "Clean kettlebell"
+        ],
+        "setup": [
+          "Place un kettlebell entre tes pieds.",
+          "Bascule depuis les hanches et saisis-le d'une main."
+        ],
+        "execution": [
+          "Envoie le kettlebell en arrière et claque les hanches vers l'avant.",
+          "Garde le coude près du corps et laisse le kettlebell se poser en douceur en position rack sur ton avant-bras.",
+          "Redescends-le."
+        ],
+        "mistakes": [
+          "Laisser le kettlebell taper l'avant-bras.",
+          "Le monter en curl."
+        ],
+        "cues": [
+          "Remonte la fermeture éclair"
+        ]
+      },
+      "pt": {
+        "name": "Kettlebell Clean",
+        "aliases": [
+          "Clean com kettlebell"
+        ],
+        "setup": [
+          "Fique com um kettlebell entre os pés.",
+          "Incline o quadril e segure-o com uma mão."
+        ],
+        "execution": [
+          "Leve o kettlebell para trás e projete o quadril à frente com força.",
+          "Mantenha o cotovelo perto e deixe o kettlebell cair suave na posição de rack, no antebraço.",
+          "Desça-o de volta."
+        ],
+        "mistakes": [
+          "Deixar o kettlebell bater no antebraço.",
+          "Subi-lo como numa rosca."
+        ],
+        "cues": [
+          "Feche o zíper"
+        ]
+      },
+      "it": {
+        "name": "Kettlebell Clean",
+        "aliases": [
+          "Girata con kettlebell",
+          "Clean con kettlebell"
+        ],
+        "setup": [
+          "Stai con un kettlebell tra i piedi.",
+          "Piegati dalle anche e afferralo con una mano."
+        ],
+        "execution": [
+          "Porta il kettlebell indietro e spingi di scatto le anche in avanti.",
+          "Tieni il gomito vicino e lascia che il kettlebell si appoggi morbido in posizione rack sull'avambraccio.",
+          "Riabbassalo."
+        ],
+        "mistakes": [
+          "Lasciare che il kettlebell sbatta sull'avambraccio.",
+          "Sollevarlo con un curl."
+        ],
+        "cues": [
+          "Come chiudere la zip"
+        ]
+      },
+      "ja": {
+        "name": "Kettlebell Clean",
+        "aliases": [
+          "ケトルベルクリーン"
+        ],
+        "setup": [
+          "ケトルベルを両足の間に置いて立ちます。",
+          "前傾して片手で握ります。"
+        ],
+        "execution": [
+          "ケトルベルを後ろに振り、腰を一気に前に突き出します。",
+          "肘を体に近づけたまま、ケトルベルを前腕のラックポジションに柔らかく収めます。",
+          "下ろします。"
+        ],
+        "mistakes": [
+          "ケトルベルが前腕にぶつかる。",
+          "カールのように持ち上げる。"
+        ],
+        "cues": [
+          "ジャケットのファスナーを上げるように"
+        ]
+      },
+      "ko": {
+        "name": "Kettlebell Clean",
+        "aliases": [
+          "케틀벨 클린"
+        ],
+        "setup": [
+          "케틀벨을 양발 사이에 두고 서요.",
+          "힌지해서 한 손으로 잡아요."
+        ],
+        "execution": [
+          "케틀벨을 뒤로 당기고 골반을 앞으로 튕겨요.",
+          "팔꿈치를 몸에 붙이고 케틀벨이 팔뚝 위 랙 자세에 부드럽게 얹히게 해요.",
+          "다시 내려요."
+        ],
+        "mistakes": [
+          "케틀벨이 팔뚝을 세게 치게 두기.",
+          "컬하듯 들어 올리기."
+        ],
+        "cues": [
+          "지퍼 올리듯이"
+        ]
       }
     }
   },
@@ -2402,6 +7270,163 @@
         ],
         "cues": [
           "Dirsekler içte"
+        ]
+      },
+      "es": {
+        "name": "Kettlebell Front Rack Carry",
+        "aliases": [
+          "Rack Walk",
+          "Paseo en rack con kettlebells"
+        ],
+        "setup": [
+          "Sube dos kettlebells a la posición de rack.",
+          "Ponte erguido con los codos pegados."
+        ],
+        "execution": [
+          "Camina con pasos cortos.",
+          "Mantén las costillas abajo."
+        ],
+        "mistakes": [
+          "Inclinarse atrás.",
+          "Abrir los codos."
+        ],
+        "cues": [
+          "Codos pegados"
+        ]
+      },
+      "de": {
+        "name": "Kettlebell Front Rack Carry",
+        "aliases": [
+          "Rack Walk",
+          "Rack-Tragen mit Kettlebells"
+        ],
+        "setup": [
+          "Bring zwei Kettlebells per Clean in die Rack-Position.",
+          "Steh aufrecht, die Ellbogen eng."
+        ],
+        "execution": [
+          "Geh mit kurzen Schritten.",
+          "Halte die Rippen unten."
+        ],
+        "mistakes": [
+          "Sich nach hinten lehnen.",
+          "Die Ellbogen nach außen gehen lassen."
+        ],
+        "cues": [
+          "Ellbogen eng"
+        ]
+      },
+      "fr": {
+        "name": "Kettlebell Front Rack Carry",
+        "aliases": [
+          "Rack Walk",
+          "Marche en position rack",
+          "Porté kettlebells en rack"
+        ],
+        "setup": [
+          "Monte deux kettlebells en position rack.",
+          "Tiens-toi droit, coudes serrés."
+        ],
+        "execution": [
+          "Marche à petits pas.",
+          "Garde les côtes basses."
+        ],
+        "mistakes": [
+          "Se pencher en arrière.",
+          "Laisser les coudes s'écarter."
+        ],
+        "cues": [
+          "Coudes serrés"
+        ]
+      },
+      "pt": {
+        "name": "Kettlebell Front Rack Carry",
+        "aliases": [
+          "Rack Walk",
+          "Caminhada com kettlebell em rack",
+          "Carregada frontal com kettlebell"
+        ],
+        "setup": [
+          "Leve dois kettlebells à posição de rack.",
+          "Fique em pé com os cotovelos fechados."
+        ],
+        "execution": [
+          "Caminhe com passos curtos.",
+          "Mantenha as costelas para baixo."
+        ],
+        "mistakes": [
+          "Inclinar para trás.",
+          "Deixar os cotovelos abrirem."
+        ],
+        "cues": [
+          "Cotovelos fechados"
+        ]
+      },
+      "it": {
+        "name": "Kettlebell Front Rack Carry",
+        "aliases": [
+          "Rack Walk"
+        ],
+        "setup": [
+          "Porta due kettlebell in posizione rack con una girata.",
+          "Stai dritto con i gomiti stretti."
+        ],
+        "execution": [
+          "Cammina a passi corti.",
+          "Tieni le costole basse."
+        ],
+        "mistakes": [
+          "Inclinarsi indietro.",
+          "Lasciar aprire i gomiti."
+        ],
+        "cues": [
+          "Gomiti stretti"
+        ]
+      },
+      "ja": {
+        "name": "Kettlebell Front Rack Carry",
+        "aliases": [
+          "Rack Walk",
+          "フロントラックキャリー",
+          "ケトルベルラックキャリー"
+        ],
+        "setup": [
+          "2つのケトルベルをクリーンしてラックポジションにします。",
+          "肘を体に寄せてまっすぐ立ちます。"
+        ],
+        "execution": [
+          "小さな歩幅で歩きます。",
+          "肋骨を下げておきます。"
+        ],
+        "mistakes": [
+          "後ろに反る。",
+          "肘が外に開く。"
+        ],
+        "cues": [
+          "肘は体に寄せる"
+        ]
+      },
+      "ko": {
+        "name": "Kettlebell Front Rack Carry",
+        "aliases": [
+          "Rack Walk",
+          "케틀벨 프론트 랙 캐리",
+          "랙 워크"
+        ],
+        "setup": [
+          "케틀벨 두 개를 클린해서 랙 자세로 들어요.",
+          "팔꿈치를 붙이고 곧게 서요."
+        ],
+        "execution": [
+          "짧은 걸음으로 걸어요.",
+          "갈비뼈를 내려요."
+        ],
+        "mistakes": [
+          "뒤로 기대기.",
+          "팔꿈치가 벌어지기."
+        ],
+        "cues": [
+          "팔꿈치는 붙이기"
         ]
       }
     }
@@ -2484,6 +7509,162 @@
         "cues": [
           "Kol kilitli"
         ]
+      },
+      "es": {
+        "name": "Kettlebell Waiter's Walk",
+        "aliases": [
+          "Waiter's Walk",
+          "Paseo del camarero"
+        ],
+        "setup": [
+          "Empuja una kettlebell por encima de la cabeza con un brazo.",
+          "Bloquea el brazo con la pesa sobre el hombro."
+        ],
+        "execution": [
+          "Camina despacio con el brazo bloqueado.",
+          "Cambia de brazo."
+        ],
+        "mistakes": [
+          "Inclinarse hacia el otro lado.",
+          "Doblar el brazo."
+        ],
+        "cues": [
+          "Brazo bloqueado"
+        ]
+      },
+      "de": {
+        "name": "Kettlebell Waiter's Walk",
+        "aliases": [
+          "Waiter's Walk"
+        ],
+        "setup": [
+          "Drück eine Kettlebell mit einem Arm über den Kopf.",
+          "Streck den Arm durch, die Kettlebell über der Schulter."
+        ],
+        "execution": [
+          "Geh langsam, der Arm bleibt gestreckt.",
+          "Wechsle den Arm."
+        ],
+        "mistakes": [
+          "Sich wegneigen.",
+          "Den Arm beugen."
+        ],
+        "cues": [
+          "Arm gestreckt"
+        ]
+      },
+      "fr": {
+        "name": "Kettlebell Waiter's Walk",
+        "aliases": [
+          "Waiter's Walk",
+          "Marche du serveur",
+          "Marche du serveur kettlebell"
+        ],
+        "setup": [
+          "Pousse un kettlebell au-dessus de la tête d'un bras.",
+          "Verrouille le bras, kettlebell au-dessus de l'épaule."
+        ],
+        "execution": [
+          "Marche lentement, bras verrouillé.",
+          "Change de bras."
+        ],
+        "mistakes": [
+          "Pencher à l'opposé.",
+          "Plier le bras."
+        ],
+        "cues": [
+          "Bras verrouillé"
+        ]
+      },
+      "pt": {
+        "name": "Kettlebell Waiter's Walk",
+        "aliases": [
+          "Waiter's Walk",
+          "Caminhada do garçom",
+          "Caminhada com kettlebell acima da cabeça"
+        ],
+        "setup": [
+          "Empurre um kettlebell acima da cabeça com um braço.",
+          "Trave o braço com o kettlebell sobre o ombro."
+        ],
+        "execution": [
+          "Caminhe devagar com o braço travado.",
+          "Troque de braço."
+        ],
+        "mistakes": [
+          "Inclinar para longe.",
+          "Dobrar o braço."
+        ],
+        "cues": [
+          "Braço travado"
+        ]
+      },
+      "it": {
+        "name": "Kettlebell Waiter's Walk",
+        "aliases": [
+          "Waiter's Walk"
+        ],
+        "setup": [
+          "Porta un kettlebell sopra la testa con un braccio.",
+          "Blocca il braccio con il kettlebell sopra la spalla."
+        ],
+        "execution": [
+          "Cammina lentamente con il braccio bloccato.",
+          "Cambia braccio."
+        ],
+        "mistakes": [
+          "Inclinarsi dalla parte opposta.",
+          "Piegare il braccio."
+        ],
+        "cues": [
+          "Braccio bloccato"
+        ]
+      },
+      "ja": {
+        "name": "Kettlebell Waiter's Walk",
+        "aliases": [
+          "Waiter's Walk",
+          "ウェイターズウォーク",
+          "ウェイターキャリー"
+        ],
+        "setup": [
+          "片腕でケトルベルを頭上に押し上げます。",
+          "ケトルベルを肩の真上にして腕を伸ばしきります。"
+        ],
+        "execution": [
+          "腕を伸ばしきったまま、ゆっくり歩きます。",
+          "腕を替えます。"
+        ],
+        "mistakes": [
+          "重りと反対側に傾く。",
+          "腕を曲げる。"
+        ],
+        "cues": [
+          "腕は伸ばしきる"
+        ]
+      },
+      "ko": {
+        "name": "Kettlebell Waiter's Walk",
+        "aliases": [
+          "Waiter's Walk",
+          "웨이터 워크",
+          "케틀벨 웨이터 워크"
+        ],
+        "setup": [
+          "케틀벨을 한 팔로 머리 위로 밀어 올려요.",
+          "케틀벨이 어깨 위에 오도록 팔을 잠가요."
+        ],
+        "execution": [
+          "팔을 잠근 채 천천히 걸어요.",
+          "팔을 바꿔요."
+        ],
+        "mistakes": [
+          "반대쪽으로 기울이기.",
+          "팔 굽히기."
+        ],
+        "cues": [
+          "팔은 잠그기"
+        ]
       }
     }
   },
@@ -2557,6 +7738,164 @@
         ],
         "cues": [
           "Kısa adımlar"
+        ]
+      },
+      "es": {
+        "name": "Backward Sled Drag",
+        "aliases": [
+          "Reverse Sled Drag",
+          "Arrastre de trineo hacia atrás"
+        ],
+        "setup": [
+          "Engancha correas o una cuerda al trineo.",
+          "Ponte de frente e inclínate un poco atrás con los brazos rectos."
+        ],
+        "execution": [
+          "Camina hacia atrás con pasos cortos, empujando con la parte delantera de los pies.",
+          "Mantén la correa tensa."
+        ],
+        "mistakes": [
+          "Inclinarse demasiado atrás.",
+          "Pasos largos."
+        ],
+        "cues": [
+          "Pasos cortos"
+        ]
+      },
+      "de": {
+        "name": "Backward Sled Drag",
+        "aliases": [
+          "Reverse Sled Drag",
+          "Schlitten rückwärts ziehen"
+        ],
+        "setup": [
+          "Befestige Gurte oder ein Seil am Schlitten.",
+          "Stell dich mit dem Gesicht zum Schlitten und lehn dich mit gestreckten Armen leicht zurück."
+        ],
+        "execution": [
+          "Geh mit kurzen Schritten rückwärts und drück über die Fußballen.",
+          "Halte den Gurt gespannt."
+        ],
+        "mistakes": [
+          "Sich zu weit zurücklehnen.",
+          "Lange Schritte."
+        ],
+        "cues": [
+          "Kurze Schritte"
+        ]
+      },
+      "fr": {
+        "name": "Backward Sled Drag",
+        "aliases": [
+          "Reverse Sled Drag",
+          "Traîneau tiré à reculons",
+          "Tirage de traîneau en arrière"
+        ],
+        "setup": [
+          "Attache des sangles ou une corde au traîneau.",
+          "Face à lui, penche-toi légèrement en arrière, bras tendus."
+        ],
+        "execution": [
+          "Recule à petits pas en poussant sur l'avant des pieds.",
+          "Garde la sangle tendue."
+        ],
+        "mistakes": [
+          "Se pencher trop en arrière.",
+          "Grands pas."
+        ],
+        "cues": [
+          "Petits pas"
+        ]
+      },
+      "pt": {
+        "name": "Backward Sled Drag",
+        "aliases": [
+          "Reverse Sled Drag",
+          "Puxar trenó de costas",
+          "Arrasto de trenó para trás"
+        ],
+        "setup": [
+          "Prenda fitas ou uma corda no trenó.",
+          "Fique de frente para ele e incline um pouco para trás com os braços esticados."
+        ],
+        "execution": [
+          "Caminhe de costas com passos curtos, empurrando com a ponta dos pés.",
+          "Mantenha a fita tensa."
+        ],
+        "mistakes": [
+          "Inclinar demais para trás.",
+          "Passos longos."
+        ],
+        "cues": [
+          "Passos curtos"
+        ]
+      },
+      "it": {
+        "name": "Backward Sled Drag",
+        "aliases": [
+          "Reverse Sled Drag",
+          "Traino della slitta all'indietro"
+        ],
+        "setup": [
+          "Aggancia cinghie o una corda alla slitta.",
+          "Mettiti di fronte e inclinati leggermente indietro con le braccia tese."
+        ],
+        "execution": [
+          "Cammina all'indietro a passi corti, spingendo con l'avampiede.",
+          "Tieni la cinghia in tensione."
+        ],
+        "mistakes": [
+          "Inclinarsi troppo indietro.",
+          "Passi lunghi."
+        ],
+        "cues": [
+          "Passi corti"
+        ]
+      },
+      "ja": {
+        "name": "Backward Sled Drag",
+        "aliases": [
+          "Reverse Sled Drag",
+          "バックワードスレッドドラッグ",
+          "スレッド後ろ歩き"
+        ],
+        "setup": [
+          "スレッドにストラップかロープを取り付けます。",
+          "スレッドの方を向き、腕を伸ばして少し後ろに傾きます。"
+        ],
+        "execution": [
+          "母趾球で押しながら、小さな歩幅で後ろ向きに歩きます。",
+          "ストラップを張ったままにします。"
+        ],
+        "mistakes": [
+          "後ろに傾きすぎる。",
+          "歩幅が大きい。"
+        ],
+        "cues": [
+          "小さな歩幅"
+        ]
+      },
+      "ko": {
+        "name": "Backward Sled Drag",
+        "aliases": [
+          "Reverse Sled Drag",
+          "백워드 썰매 끌기",
+          "뒤로 썰매 끌기"
+        ],
+        "setup": [
+          "썰매에 스트랩이나 로프를 연결해요.",
+          "썰매를 마주 보고 팔을 편 채 살짝 뒤로 기대요."
+        ],
+        "execution": [
+          "발볼로 밀며 짧은 걸음으로 뒤로 걸어요.",
+          "스트랩에 장력을 유지해요."
+        ],
+        "mistakes": [
+          "너무 뒤로 기대기.",
+          "긴 걸음."
+        ],
+        "cues": [
+          "짧은 걸음"
         ]
       }
     }
@@ -2635,6 +7974,172 @@
         "cues": [
           "Yaslan ve it"
         ]
+      },
+      "es": {
+        "name": "Forward Sled Drag",
+        "aliases": [
+          "Sled Pull",
+          "Harness Drag",
+          "Arrastre de trineo",
+          "Arrastre con arnés"
+        ],
+        "setup": [
+          "Engancha el trineo a un arnés o sujeta las correas sobre los hombros.",
+          "Inclínate hacia delante."
+        ],
+        "execution": [
+          "Camina hacia delante con pasos fuertes.",
+          "Mantén un ritmo constante."
+        ],
+        "mistakes": [
+          "Postura erguida.",
+          "Arrastrar los pies."
+        ],
+        "cues": [
+          "Inclínate y empuja"
+        ]
+      },
+      "de": {
+        "name": "Forward Sled Drag",
+        "aliases": [
+          "Sled Pull",
+          "Harness Drag",
+          "Schlitten ziehen"
+        ],
+        "setup": [
+          "Befestige den Schlitten an einem Geschirr oder halte die Gurte über den Schultern.",
+          "Lehn dich nach vorn."
+        ],
+        "execution": [
+          "Geh mit kräftigen Schritten nach vorn.",
+          "Halte ein gleichmäßiges Tempo."
+        ],
+        "mistakes": [
+          "Aufrechte Haltung.",
+          "Schlurfen."
+        ],
+        "cues": [
+          "Vorlehnen und schieben"
+        ]
+      },
+      "fr": {
+        "name": "Forward Sled Drag",
+        "aliases": [
+          "Sled Pull",
+          "Harness Drag",
+          "Traîneau tiré vers l'avant",
+          "Traîneau avec harnais"
+        ],
+        "setup": [
+          "Attache le traîneau à un harnais ou tiens des sangles par-dessus les épaules.",
+          "Penche-toi vers l'avant."
+        ],
+        "execution": [
+          "Avance avec des pas puissants.",
+          "Garde un rythme régulier."
+        ],
+        "mistakes": [
+          "Posture trop droite.",
+          "Traîner les pieds."
+        ],
+        "cues": [
+          "Penche-toi et pousse"
+        ]
+      },
+      "pt": {
+        "name": "Forward Sled Drag",
+        "aliases": [
+          "Sled Pull",
+          "Harness Drag",
+          "Puxar trenó",
+          "Arrasto de trenó com colete"
+        ],
+        "setup": [
+          "Prenda o trenó a um colete ou segure as fitas por cima dos ombros.",
+          "Incline para a frente."
+        ],
+        "execution": [
+          "Caminhe para a frente com passos fortes.",
+          "Mantenha um ritmo constante."
+        ],
+        "mistakes": [
+          "Postura ereta.",
+          "Arrastar os pés."
+        ],
+        "cues": [
+          "Incline e empurre"
+        ]
+      },
+      "it": {
+        "name": "Forward Sled Drag",
+        "aliases": [
+          "Sled Pull",
+          "Harness Drag",
+          "Traino della slitta"
+        ],
+        "setup": [
+          "Aggancia la slitta a un'imbracatura o tieni le cinghie sopra le spalle.",
+          "Inclinati in avanti."
+        ],
+        "execution": [
+          "Cammina in avanti con passi potenti.",
+          "Mantieni un ritmo costante."
+        ],
+        "mistakes": [
+          "Postura troppo dritta.",
+          "Strascicare i piedi."
+        ],
+        "cues": [
+          "Inclinati e spingi"
+        ]
+      },
+      "ja": {
+        "name": "Forward Sled Drag",
+        "aliases": [
+          "Sled Pull",
+          "Harness Drag",
+          "スレッドドラッグ",
+          "スレッドプル"
+        ],
+        "setup": [
+          "スレッドをハーネスにつなぐか、ストラップを肩にかけて持ちます。",
+          "前傾します。"
+        ],
+        "execution": [
+          "力強い歩幅で前に歩きます。",
+          "一定のペースを保ちます。"
+        ],
+        "mistakes": [
+          "上体が起きている。",
+          "すり足になる。"
+        ],
+        "cues": [
+          "前傾して押し進む"
+        ]
+      },
+      "ko": {
+        "name": "Forward Sled Drag",
+        "aliases": [
+          "Sled Pull",
+          "Harness Drag",
+          "썰매 끌기",
+          "슬레드 드래그"
+        ],
+        "setup": [
+          "썰매를 하네스에 연결하거나 스트랩을 어깨 위로 잡아요.",
+          "앞으로 기울여요."
+        ],
+        "execution": [
+          "힘찬 걸음으로 앞으로 걸어요.",
+          "일정한 속도를 유지해요."
+        ],
+        "mistakes": [
+          "곧게 선 자세.",
+          "발을 질질 끌기."
+        ],
+        "cues": [
+          "기울이고, 힘차게 밀기"
+        ]
       }
     }
   },
@@ -2709,6 +8214,164 @@
         ],
         "cues": [
           "Uzun çekişler"
+        ]
+      },
+      "es": {
+        "name": "Sled Rope Pull",
+        "aliases": [
+          "Hand-Over-Hand Sled Pull",
+          "Tirón de trineo con cuerda"
+        ],
+        "setup": [
+          "Engancha una cuerda al trineo y aléjalo.",
+          "Ponte en media sentadilla de frente al trineo."
+        ],
+        "execution": [
+          "Tira de la cuerda mano sobre mano para acercar el trineo.",
+          "Mantén la espalda recta."
+        ],
+        "mistakes": [
+          "Redondear la espalda.",
+          "Tirones cortos."
+        ],
+        "cues": [
+          "Tirones largos"
+        ]
+      },
+      "de": {
+        "name": "Sled Rope Pull",
+        "aliases": [
+          "Hand-Over-Hand Sled Pull",
+          "Schlitten am Seil ziehen"
+        ],
+        "setup": [
+          "Befestige ein Seil am Schlitten und roll es aus.",
+          "Geh mit dem Gesicht zum Schlitten in eine halbe Kniebeuge."
+        ],
+        "execution": [
+          "Zieh das Seil Hand über Hand, um den Schlitten zu dir zu holen.",
+          "Halte den Rücken gerade."
+        ],
+        "mistakes": [
+          "Den Rücken runden.",
+          "Kurze Züge."
+        ],
+        "cues": [
+          "Lange Züge"
+        ]
+      },
+      "fr": {
+        "name": "Sled Rope Pull",
+        "aliases": [
+          "Hand-Over-Hand Sled Pull",
+          "Tirage de traîneau à la corde",
+          "Traîneau main sur main"
+        ],
+        "setup": [
+          "Attache une corde au traîneau et éloigne-toi en la déroulant.",
+          "Place-toi en demi-squat face au traîneau."
+        ],
+        "execution": [
+          "Tire la corde main après main pour ramener le traîneau vers toi.",
+          "Garde le dos plat."
+        ],
+        "mistakes": [
+          "Arrondir le dos.",
+          "Tractions trop courtes."
+        ],
+        "cues": [
+          "Longues tractions"
+        ]
+      },
+      "pt": {
+        "name": "Sled Rope Pull",
+        "aliases": [
+          "Hand-Over-Hand Sled Pull",
+          "Puxar trenó na corda",
+          "Puxada de trenó mão sobre mão"
+        ],
+        "setup": [
+          "Prenda uma corda no trenó e afaste-se com ela.",
+          "Fique em meio agachamento de frente para o trenó."
+        ],
+        "execution": [
+          "Puxe a corda, uma mão depois da outra, para trazer o trenó até você.",
+          "Mantenha as costas retas."
+        ],
+        "mistakes": [
+          "Curvar as costas.",
+          "Puxadas curtas."
+        ],
+        "cues": [
+          "Puxadas longas"
+        ]
+      },
+      "it": {
+        "name": "Sled Rope Pull",
+        "aliases": [
+          "Hand-Over-Hand Sled Pull",
+          "Tirata della slitta con corda"
+        ],
+        "setup": [
+          "Aggancia una corda alla slitta e allontanati srotolandola.",
+          "Mettiti in mezzo squat di fronte alla slitta."
+        ],
+        "execution": [
+          "Tira la corda una mano dopo l'altra per portare a te la slitta.",
+          "Tieni la schiena piatta."
+        ],
+        "mistakes": [
+          "Incurvare la schiena.",
+          "Tirate corte."
+        ],
+        "cues": [
+          "Tirate lunghe"
+        ]
+      },
+      "ja": {
+        "name": "Sled Rope Pull",
+        "aliases": [
+          "Hand-Over-Hand Sled Pull",
+          "スレッドローププル",
+          "ロープスレッドプル"
+        ],
+        "setup": [
+          "スレッドにロープを取り付け、ロープを伸ばして離れます。",
+          "スレッドの方を向いてハーフスクワットの姿勢をとります。"
+        ],
+        "execution": [
+          "手を交互に送ってロープをたぐり、スレッドを引き寄せます。",
+          "背中をまっすぐ保ちます。"
+        ],
+        "mistakes": [
+          "背中を丸める。",
+          "引きが短い。"
+        ],
+        "cues": [
+          "長く引く"
+        ]
+      },
+      "ko": {
+        "name": "Sled Rope Pull",
+        "aliases": [
+          "Hand-Over-Hand Sled Pull",
+          "썰매 로프 당기기",
+          "슬레드 로프 풀"
+        ],
+        "setup": [
+          "썰매에 로프를 연결하고 풀면서 걸어 나가요.",
+          "썰매를 마주 보고 하프 스쿼트 자세로 서요."
+        ],
+        "execution": [
+          "손을 번갈아 로프를 당겨 썰매를 끌어와요.",
+          "등을 곧게 유지해요."
+        ],
+        "mistakes": [
+          "등 말기.",
+          "짧게 당기기."
+        ],
+        "cues": [
+          "길게 당기기"
         ]
       }
     }
@@ -2795,6 +8458,172 @@
         "cues": [
           "Kalça düz"
         ]
+      },
+      "es": {
+        "name": "Single-Arm Kettlebell Swing",
+        "aliases": [
+          "One-Arm KB Swing",
+          "Swing a una mano",
+          "Swing unilateral con kettlebell"
+        ],
+        "setup": [
+          "Colócate como para un swing a dos manos.",
+          "Agarra el asa con una mano."
+        ],
+        "execution": [
+          "Lleva la pesa atrás y lanza la cadera.",
+          "Deja que la pesa flote hasta la altura del pecho.",
+          "Resiste el giro."
+        ],
+        "mistakes": [
+          "Girar el torso.",
+          "Subir con el brazo."
+        ],
+        "cues": [
+          "Cadera cuadrada"
+        ]
+      },
+      "de": {
+        "name": "Single-Arm Kettlebell Swing",
+        "aliases": [
+          "One-Arm KB Swing",
+          "Einarmiger Kettlebell Swing"
+        ],
+        "setup": [
+          "Stell dich wie beim beidhändigen Swing auf.",
+          "Greif den Griff mit einer Hand."
+        ],
+        "execution": [
+          "Schwing nach hinten und schnell die Hüfte nach vorn.",
+          "Lass die Kettlebell bis auf Brusthöhe schweben.",
+          "Halte gegen die Drehung."
+        ],
+        "mistakes": [
+          "Den Oberkörper verdrehen.",
+          "Mit dem Arm heben."
+        ],
+        "cues": [
+          "Hüfte gerade"
+        ]
+      },
+      "fr": {
+        "name": "Single-Arm Kettlebell Swing",
+        "aliases": [
+          "One-Arm KB Swing",
+          "Swing kettlebell à une main",
+          "Swing unilatéral"
+        ],
+        "setup": [
+          "Mets-toi en place comme pour un swing à deux mains.",
+          "Saisis la poignée d'une main."
+        ],
+        "execution": [
+          "Envoie en arrière et claque les hanches.",
+          "Laisse le kettlebell flotter jusqu'à hauteur de poitrine.",
+          "Résiste à la rotation."
+        ],
+        "mistakes": [
+          "Tourner le buste.",
+          "Monter avec le bras."
+        ],
+        "cues": [
+          "Hanches de face"
+        ]
+      },
+      "pt": {
+        "name": "Single-Arm Kettlebell Swing",
+        "aliases": [
+          "One-Arm KB Swing",
+          "Swing unilateral com kettlebell",
+          "Swing com uma mão"
+        ],
+        "setup": [
+          "Posicione-se como para o swing com as duas mãos.",
+          "Segure a alça com uma mão."
+        ],
+        "execution": [
+          "Leve o kettlebell para trás e projete o quadril.",
+          "Deixe-o flutuar até a altura do peito.",
+          "Resista à rotação."
+        ],
+        "mistakes": [
+          "Girar o tronco.",
+          "Subir com o braço."
+        ],
+        "cues": [
+          "Quadril alinhado"
+        ]
+      },
+      "it": {
+        "name": "Single-Arm Kettlebell Swing",
+        "aliases": [
+          "One-Arm KB Swing",
+          "Swing a un braccio"
+        ],
+        "setup": [
+          "Preparati come per uno swing a due mani.",
+          "Afferra la maniglia con una mano."
+        ],
+        "execution": [
+          "Porta indietro e spingi di scatto le anche.",
+          "Lascia salire il kettlebell all'altezza del petto.",
+          "Opponiti alla rotazione."
+        ],
+        "mistakes": [
+          "Ruotare il busto.",
+          "Sollevare con il braccio."
+        ],
+        "cues": [
+          "Anche dritte"
+        ]
+      },
+      "ja": {
+        "name": "Single-Arm Kettlebell Swing",
+        "aliases": [
+          "One-Arm KB Swing",
+          "ワンハンドケトルベルスイング",
+          "片手スイング"
+        ],
+        "setup": [
+          "両手スイングと同じように構えます。",
+          "片手でハンドルを握ります。"
+        ],
+        "execution": [
+          "後ろに振り、腰を一気に前に突き出します。",
+          "ケトルベルを胸の高さまで浮かせます。",
+          "体のひねりに抵抗します。"
+        ],
+        "mistakes": [
+          "上体が回る。",
+          "腕で持ち上げる。"
+        ],
+        "cues": [
+          "腰は水平"
+        ]
+      },
+      "ko": {
+        "name": "Single-Arm Kettlebell Swing",
+        "aliases": [
+          "One-Arm KB Swing",
+          "원암 케틀벨 스윙",
+          "한 팔 케틀벨 스윙"
+        ],
+        "setup": [
+          "투핸드 스윙처럼 준비해요.",
+          "한 손으로 손잡이를 잡아요."
+        ],
+        "execution": [
+          "뒤로 당기고 골반을 튕겨요.",
+          "케틀벨이 가슴 높이까지 떠오르게 해요.",
+          "몸이 비틀리지 않게 버텨요."
+        ],
+        "mistakes": [
+          "상체 돌리기.",
+          "팔로 들기."
+        ],
+        "cues": [
+          "골반은 정면"
+        ]
       }
     }
   },
@@ -2868,6 +8697,161 @@
         "cues": [
           "Göğüs dik"
         ]
+      },
+      "es": {
+        "name": "Zercher Carry",
+        "aliases": [
+          "Paseo Zercher",
+          "Caminata Zercher"
+        ],
+        "setup": [
+          "Coloca la barra en el rack a la altura de la cintura.",
+          "Sujétala en el pliegue de los codos."
+        ],
+        "execution": [
+          "Ponte de pie y camina con pasos cortos.",
+          "Mantén el pecho arriba."
+        ],
+        "mistakes": [
+          "Redondear la espalda.",
+          "Dejar que la barra se deslice."
+        ],
+        "safety": "Deja la barra en cuanto la parte alta de la espalda empiece a redondearse.",
+        "cues": [
+          "Pecho arriba"
+        ]
+      },
+      "de": {
+        "name": "Zercher Carry",
+        "aliases": [
+          "Zercher-Tragen"
+        ],
+        "setup": [
+          "Leg die Stange im Rack auf Hüfthöhe ab.",
+          "Halte sie in den Ellenbeugen."
+        ],
+        "execution": [
+          "Richte dich auf und geh mit kurzen Schritten.",
+          "Halte die Brust oben."
+        ],
+        "mistakes": [
+          "Den Rücken runden.",
+          "Die Stange rutschen lassen."
+        ],
+        "safety": "Leg die Stange ab, sobald dein oberer Rücken rund wird.",
+        "cues": [
+          "Brust raus"
+        ]
+      },
+      "fr": {
+        "name": "Zercher Carry",
+        "aliases": [
+          "Porté Zercher",
+          "Marche Zercher"
+        ],
+        "setup": [
+          "Place la barre dans un rack à hauteur de taille.",
+          "Tiens-la dans le creux des coudes."
+        ],
+        "execution": [
+          "Redresse-toi et marche à petits pas.",
+          "Garde la poitrine haute."
+        ],
+        "mistakes": [
+          "Arrondir le dos.",
+          "Laisser glisser la barre."
+        ],
+        "safety": "Pose la barre dès que le haut de ton dos commence à s'arrondir.",
+        "cues": [
+          "Poitrine haute"
+        ]
+      },
+      "pt": {
+        "name": "Zercher Carry",
+        "aliases": [
+          "Caminhada Zercher",
+          "Carregada Zercher"
+        ],
+        "setup": [
+          "Coloque a barra no rack na altura da cintura.",
+          "Segure-a na dobra dos cotovelos."
+        ],
+        "execution": [
+          "Fique em pé e caminhe com passos curtos.",
+          "Mantenha o peito aberto."
+        ],
+        "mistakes": [
+          "Curvar as costas.",
+          "Deixar a barra escorregar."
+        ],
+        "safety": "Coloque a barra no chão assim que a parte de cima das costas começar a curvar.",
+        "cues": [
+          "Peito aberto"
+        ]
+      },
+      "it": {
+        "name": "Zercher Carry",
+        "aliases": [],
+        "setup": [
+          "Sistema il bilanciere nel rack all'altezza della vita.",
+          "Tienilo nell'incavo dei gomiti."
+        ],
+        "execution": [
+          "Alzati e cammina a passi corti.",
+          "Tieni il petto alto."
+        ],
+        "mistakes": [
+          "Incurvare la schiena.",
+          "Lasciar scivolare il bilanciere."
+        ],
+        "safety": "Appoggia il bilanciere appena la parte alta della schiena inizia a incurvarsi.",
+        "cues": [
+          "Petto su"
+        ]
+      },
+      "ja": {
+        "name": "Zercher Carry",
+        "aliases": [
+          "ゼルチャーキャリー"
+        ],
+        "setup": [
+          "ラックにバーを腰の高さでセットします。",
+          "肘の内側でバーを抱えます。"
+        ],
+        "execution": [
+          "立ち上がり、小さな歩幅で歩きます。",
+          "胸を張っておきます。"
+        ],
+        "mistakes": [
+          "背中を丸める。",
+          "バーがずれる。"
+        ],
+        "cues": [
+          "胸を張る"
+        ],
+        "safety": "背中の上部が丸まり始めたら、すぐにバーを下ろしてください。"
+      },
+      "ko": {
+        "name": "Zercher Carry",
+        "aliases": [
+          "저처 캐리"
+        ],
+        "setup": [
+          "랙에 바를 허리 높이로 걸어요.",
+          "팔꿈치 안쪽에 바를 얹어 들어요."
+        ],
+        "execution": [
+          "일어서서 짧은 걸음으로 걸어요.",
+          "가슴을 들어요."
+        ],
+        "mistakes": [
+          "등 말기.",
+          "바가 미끄러지게 두기."
+        ],
+        "cues": [
+          "가슴 들기"
+        ],
+        "safety": "등 위쪽이 말리기 시작하면 바로 바를 내려놓으세요."
       }
     }
   },
@@ -2937,6 +8921,154 @@
         ],
         "cues": [
           "Parmak uçlarıyla sık"
+        ]
+      },
+      "es": {
+        "name": "Plate Pinch Carry",
+        "aliases": [
+          "Paseo con discos en pinza",
+          "Pinza de discos"
+        ],
+        "setup": [
+          "Pinza dos discos juntos en cada mano.",
+          "Ponte erguido."
+        ],
+        "execution": [
+          "Camina con los discos en pinza.",
+          "Déjalos antes de que se resbalen."
+        ],
+        "mistakes": [
+          "Usar la palma.",
+          "Arrastrar los pies."
+        ],
+        "cues": [
+          "Aprieta con las yemas"
+        ]
+      },
+      "de": {
+        "name": "Plate Pinch Carry",
+        "aliases": [
+          "Scheiben-Pinch-Tragen"
+        ],
+        "setup": [
+          "Klemm in jeder Hand zwei Scheiben zwischen den Fingern zusammen.",
+          "Steh aufrecht."
+        ],
+        "execution": [
+          "Geh, die Scheiben fest zusammengeklemmt.",
+          "Stell sie ab, bevor sie rutschen."
+        ],
+        "mistakes": [
+          "Die Handfläche benutzen.",
+          "Schlurfen."
+        ],
+        "cues": [
+          "Fingerspitzen zudrücken"
+        ]
+      },
+      "fr": {
+        "name": "Plate Pinch Carry",
+        "aliases": [
+          "Marche disques pincés",
+          "Porté de disques en pince"
+        ],
+        "setup": [
+          "Pince deux disques ensemble dans chaque main.",
+          "Tiens-toi droit."
+        ],
+        "execution": [
+          "Marche en gardant les disques pincés.",
+          "Pose-les avant qu'ils glissent."
+        ],
+        "mistakes": [
+          "Utiliser la paume.",
+          "Traîner les pieds."
+        ],
+        "cues": [
+          "Serre du bout des doigts"
+        ]
+      },
+      "pt": {
+        "name": "Plate Pinch Carry",
+        "aliases": [
+          "Caminhada com pinça de anilhas"
+        ],
+        "setup": [
+          "Prenda duas anilhas juntas em pinça em cada mão.",
+          "Fique em pé com a postura alta."
+        ],
+        "execution": [
+          "Caminhe com as anilhas presas na pinça.",
+          "Coloque-as no chão antes que escorreguem."
+        ],
+        "mistakes": [
+          "Usar a palma da mão.",
+          "Arrastar os pés."
+        ],
+        "cues": [
+          "Aperte com os dedos"
+        ]
+      },
+      "it": {
+        "name": "Plate Pinch Carry",
+        "aliases": [],
+        "setup": [
+          "Stringi due dischi insieme in ogni mano con una presa a pinza.",
+          "Stai dritto."
+        ],
+        "execution": [
+          "Cammina tenendo i dischi stretti.",
+          "Appoggiali prima che scivolino."
+        ],
+        "mistakes": [
+          "Usare il palmo.",
+          "Strascicare i piedi."
+        ],
+        "cues": [
+          "Stringi con le dita"
+        ]
+      },
+      "ja": {
+        "name": "Plate Pinch Carry",
+        "aliases": [
+          "プレートピンチキャリー"
+        ],
+        "setup": [
+          "両手それぞれで2枚のプレートをつまんで持ちます。",
+          "まっすぐ立ちます。"
+        ],
+        "execution": [
+          "プレートをつまんだまま歩きます。",
+          "滑り落ちる前に下ろします。"
+        ],
+        "mistakes": [
+          "手のひらを使う。",
+          "すり足になる。"
+        ],
+        "cues": [
+          "指先で握る"
+        ]
+      },
+      "ko": {
+        "name": "Plate Pinch Carry",
+        "aliases": [
+          "원판 핀치 캐리",
+          "플레이트 핀치 워크"
+        ],
+        "setup": [
+          "양손에 원판 두 장씩 겹쳐 집어요.",
+          "곧게 서요."
+        ],
+        "execution": [
+          "원판을 집은 채 걸어요.",
+          "미끄러지기 전에 내려놓아요."
+        ],
+        "mistakes": [
+          "손바닥 쓰기.",
+          "발을 질질 끌기."
+        ],
+        "cues": [
+          "손끝으로 꽉 쥐기"
         ]
       }
     }
@@ -3018,6 +9150,170 @@
         "cues": [
           "Hafif ve hızlı"
         ]
+      },
+      "es": {
+        "name": "Trap Bar Jump",
+        "aliases": [
+          "Hex Bar Jump",
+          "Salto con barra hexagonal"
+        ],
+        "setup": [
+          "Ponte dentro de la barra hexagonal con una carga ligera.",
+          "Pies a la anchura de la cadera."
+        ],
+        "execution": [
+          "Flexiona y salta de forma explosiva.",
+          "Aterriza suave y vuelve a colocarte."
+        ],
+        "mistakes": [
+          "Demasiada carga.",
+          "Aterrizar rígido."
+        ],
+        "safety": "No uses más de una cuarta parte de tu peso muerto con barra hexagonal y aterriza con las rodillas blandas; termina la serie cuando los saltos se vuelvan lentos.",
+        "cues": [
+          "Ligero y rápido"
+        ]
+      },
+      "de": {
+        "name": "Trap Bar Jump",
+        "aliases": [
+          "Hex Bar Jump",
+          "Sprünge mit Trap Bar"
+        ],
+        "setup": [
+          "Stell dich mit leichtem Gewicht in die Trap Bar.",
+          "Die Füße hüftbreit."
+        ],
+        "execution": [
+          "Geh kurz in die Knie und spring explosiv.",
+          "Lande weich und setz neu an."
+        ],
+        "mistakes": [
+          "Zu viel Gewicht.",
+          "Steif landen."
+        ],
+        "safety": "Nimm höchstens etwa ein Viertel deines Trap-Bar-Kreuzhebens und lande mit weichen Knien; beende den Satz, wenn die Sprünge langsamer werden.",
+        "cues": [
+          "Leicht und schnell"
+        ]
+      },
+      "fr": {
+        "name": "Trap Bar Jump",
+        "aliases": [
+          "Hex Bar Jump",
+          "Saut à la trap bar",
+          "Saut barre hexagonale"
+        ],
+        "setup": [
+          "Place-toi dans la trap bar avec une charge légère.",
+          "Pieds à largeur de hanches."
+        ],
+        "execution": [
+          "Fléchis et saute de façon explosive.",
+          "Réceptionne-toi en douceur et replace-toi."
+        ],
+        "mistakes": [
+          "Trop de charge.",
+          "Atterrir raide."
+        ],
+        "safety": "Ne prends pas plus d'environ un quart de ton soulevé de terre à la trap bar et réceptionne-toi genoux souples ; arrête la série quand les sauts ralentissent.",
+        "cues": [
+          "Léger et rapide"
+        ]
+      },
+      "pt": {
+        "name": "Trap Bar Jump",
+        "aliases": [
+          "Hex Bar Jump",
+          "Salto com barra hexagonal"
+        ],
+        "setup": [
+          "Fique dentro da barra hexagonal segurando uma carga leve.",
+          "Pés na largura do quadril."
+        ],
+        "execution": [
+          "Flexione e salte de forma explosiva.",
+          "Aterrisse suave e reajuste."
+        ],
+        "mistakes": [
+          "Carga demais.",
+          "Aterrissar duro."
+        ],
+        "safety": "Use no máximo cerca de um quarto do seu levantamento terra com barra hexagonal e aterrisse com os joelhos soltos; pare o set quando os saltos ficarem lentos.",
+        "cues": [
+          "Leve e rápido"
+        ]
+      },
+      "it": {
+        "name": "Trap Bar Jump",
+        "aliases": [
+          "Hex Bar Jump",
+          "Salti con trap bar"
+        ],
+        "setup": [
+          "Mettiti dentro la trap bar con un carico leggero.",
+          "Piedi alla larghezza delle anche."
+        ],
+        "execution": [
+          "Piegati leggermente e salta in modo esplosivo.",
+          "Atterra morbido e riposizionati."
+        ],
+        "mistakes": [
+          "Troppo carico.",
+          "Atterrare rigido."
+        ],
+        "safety": "Non usare più di circa un quarto del tuo stacco con trap bar e atterra con le ginocchia morbide; ferma il set quando i salti rallentano.",
+        "cues": [
+          "Leggero e veloce"
+        ]
+      },
+      "ja": {
+        "name": "Trap Bar Jump",
+        "aliases": [
+          "Hex Bar Jump",
+          "トラップバージャンプ",
+          "ヘックスバージャンプ"
+        ],
+        "setup": [
+          "軽い重量を載せたトラップバーを持って中に立ちます。",
+          "足は腰幅にします。"
+        ],
+        "execution": [
+          "軽く沈んでから爆発的に跳びます。",
+          "柔らかく着地して構え直します。"
+        ],
+        "mistakes": [
+          "重量が重すぎる。",
+          "硬く着地する。"
+        ],
+        "cues": [
+          "軽く、速く"
+        ],
+        "safety": "トラップバーデッドリフトの約4分の1以下の重量を使い、膝を柔らかく使って着地してください。跳躍が遅くなったらセットを終えましょう。"
+      },
+      "ko": {
+        "name": "Trap Bar Jump",
+        "aliases": [
+          "Hex Bar Jump",
+          "트랩바 점프",
+          "헥스바 점프"
+        ],
+        "setup": [
+          "가벼운 무게를 실은 트랩바 안에 서서 들어요.",
+          "발은 골반 너비로 둬요."
+        ],
+        "execution": [
+          "살짝 내려앉았다 폭발적으로 점프해요.",
+          "부드럽게 착지하고 자세를 다시 잡아요."
+        ],
+        "mistakes": [
+          "너무 무거운 무게.",
+          "뻣뻣하게 착지하기."
+        ],
+        "cues": [
+          "가볍고 빠르게"
+        ],
+        "safety": "트랩바 데드리프트 무게의 약 4분의 1 이하로만 쓰고 무릎을 부드럽게 굽혀 착지하세요. 점프가 느려지면 세트를 멈추세요."
       }
     }
   },
@@ -3094,6 +9390,167 @@
         ],
         "cues": [
           "Hafif ve yaylı"
+        ]
+      },
+      "es": {
+        "name": "Jumping Jack",
+        "aliases": [
+          "Star Jump",
+          "Saltos de tijera",
+          "Jumping jacks",
+          "Saltos de estrella"
+        ],
+        "setup": [
+          "Ponte erguido con los pies juntos.",
+          "Deja los brazos colgando a los lados."
+        ],
+        "execution": [
+          "Salta abriendo los pies mientras subes los brazos por encima de la cabeza.",
+          "Salta de vuelta al inicio mientras bajas los brazos y mantén un ritmo constante."
+        ],
+        "mistakes": [
+          "Aterrizar con los pies planos.",
+          "Dejar que las rodillas se vayan hacia dentro al aterrizar."
+        ],
+        "cues": [
+          "Ligero y elástico"
+        ]
+      },
+      "de": {
+        "name": "Jumping Jack",
+        "aliases": [
+          "Star Jump",
+          "Hampelmann"
+        ],
+        "setup": [
+          "Steh aufrecht, die Füße zusammen.",
+          "Lass die Arme seitlich hängen."
+        ],
+        "execution": [
+          "Spring mit den Füßen weit auseinander und schwing die Arme über den Kopf.",
+          "Spring zurück in die Startposition, während die Arme sinken, und halte einen gleichmäßigen Rhythmus."
+        ],
+        "mistakes": [
+          "Auf flachen Füßen landen.",
+          "Bei der Landung die Knie nach innen fallen lassen."
+        ],
+        "cues": [
+          "Leicht und federnd"
+        ]
+      },
+      "fr": {
+        "name": "Jumping Jack",
+        "aliases": [
+          "Star Jump",
+          "Jumping jacks",
+          "Sauts en étoile"
+        ],
+        "setup": [
+          "Tiens-toi droit, pieds joints.",
+          "Laisse pendre les bras le long du corps."
+        ],
+        "execution": [
+          "Écarte les pieds en sautant pendant que tu montes les bras au-dessus de la tête.",
+          "Reviens en sautant au départ en baissant les bras, et garde un rythme régulier."
+        ],
+        "mistakes": [
+          "Atterrir pieds à plat.",
+          "Laisser les genoux rentrer à la réception."
+        ],
+        "cues": [
+          "Léger et élastique"
+        ]
+      },
+      "pt": {
+        "name": "Jumping Jack",
+        "aliases": [
+          "Star Jump",
+          "Polichinelo",
+          "Polichinelos"
+        ],
+        "setup": [
+          "Fique em pé com os pés juntos.",
+          "Deixe os braços soltos ao lado do corpo."
+        ],
+        "execution": [
+          "Salte abrindo bem os pés enquanto leva os braços acima da cabeça.",
+          "Salte de volta ao início enquanto os braços descem e mantenha um ritmo constante."
+        ],
+        "mistakes": [
+          "Aterrissar com os pés chapados.",
+          "Deixar os joelhos irem para dentro na aterrissagem."
+        ],
+        "cues": [
+          "Leve e elástico"
+        ]
+      },
+      "it": {
+        "name": "Jumping Jack",
+        "aliases": [
+          "Star Jump",
+          "Jumping jacks"
+        ],
+        "setup": [
+          "Stai dritto con i piedi uniti.",
+          "Lascia le braccia lungo i fianchi."
+        ],
+        "execution": [
+          "Salta allargando i piedi mentre porti le braccia sopra la testa.",
+          "Torna con un salto alla posizione iniziale mentre abbassi le braccia, mantenendo un ritmo costante."
+        ],
+        "mistakes": [
+          "Atterrare a piedi piatti.",
+          "Lasciar cedere le ginocchia all'atterraggio."
+        ],
+        "cues": [
+          "Leggero ed elastico"
+        ]
+      },
+      "ja": {
+        "name": "Jumping Jack",
+        "aliases": [
+          "Star Jump",
+          "ジャンピングジャック",
+          "挙手跳躍"
+        ],
+        "setup": [
+          "足をそろえてまっすぐ立ちます。",
+          "腕は体の横に垂らします。"
+        ],
+        "execution": [
+          "腕を頭上に振り上げながら、足を大きく開いて跳びます。",
+          "腕を下ろしながら開始位置に跳び戻り、一定のリズムを保ちます。"
+        ],
+        "mistakes": [
+          "足裏全体でベタッと着地する。",
+          "着地で膝が内側に入る。"
+        ],
+        "cues": [
+          "軽く弾むように"
+        ]
+      },
+      "ko": {
+        "name": "Jumping Jack",
+        "aliases": [
+          "Star Jump",
+          "팔벌려뛰기",
+          "점핑잭",
+          "점핑 잭"
+        ],
+        "setup": [
+          "발을 모으고 곧게 서요.",
+          "팔을 몸 옆에 늘어뜨려요."
+        ],
+        "execution": [
+          "팔을 머리 위로 흔들며 발을 넓게 벌려 점프해요.",
+          "팔을 내리며 시작 자세로 점프해 돌아오고, 일정한 리듬을 유지해요."
+        ],
+        "mistakes": [
+          "발바닥 전체로 착지하기.",
+          "착지할 때 무릎이 안으로 모이기."
+        ],
+        "cues": [
+          "가볍고 탄력 있게"
         ]
       }
     }
@@ -3176,6 +9633,186 @@
         "cues": [
           "Dizler kalçaya",
           "Hızlı ayaklar"
+        ]
+      },
+      "es": {
+        "name": "High Knees",
+        "aliases": [
+          "Running in Place",
+          "High Knee Run",
+          "Rodillas arriba",
+          "Skipping",
+          "Carrera en el sitio"
+        ],
+        "setup": [
+          "Ponte erguido con los pies a la anchura de la cadera.",
+          "Dobla los codos a unos 90 grados."
+        ],
+        "execution": [
+          "Corre en el sitio subiendo una rodilla cada vez hasta la altura de la cadera.",
+          "Mantente sobre la parte delantera de los pies y mueve los brazos al ritmo de las piernas."
+        ],
+        "mistakes": [
+          "Inclinarse atrás.",
+          "Las rodillas no suben."
+        ],
+        "cues": [
+          "Rodillas a la cadera",
+          "Pies rápidos"
+        ]
+      },
+      "de": {
+        "name": "High Knees",
+        "aliases": [
+          "Running in Place",
+          "High Knee Run",
+          "Kniehebelauf",
+          "Skipping"
+        ],
+        "setup": [
+          "Steh aufrecht, die Füße hüftbreit.",
+          "Beug die Ellbogen auf etwa 90 Grad."
+        ],
+        "execution": [
+          "Lauf auf der Stelle und zieh abwechselnd ein Knie auf Hüfthöhe.",
+          "Bleib auf den Fußballen und schwing die Arme im Takt der Beine mit."
+        ],
+        "mistakes": [
+          "Sich nach hinten lehnen.",
+          "Die Knie bleiben tief."
+        ],
+        "cues": [
+          "Knie zur Hüfte",
+          "Schnelle Füße"
+        ]
+      },
+      "fr": {
+        "name": "High Knees",
+        "aliases": [
+          "Running in Place",
+          "High Knee Run",
+          "Montées de genoux",
+          "Course sur place"
+        ],
+        "setup": [
+          "Tiens-toi droit, pieds à largeur de hanches.",
+          "Plie les coudes à environ 90 degrés."
+        ],
+        "execution": [
+          "Cours sur place en montant un genou à la fois à hauteur de hanche.",
+          "Reste sur l'avant des pieds et balance les bras avec les jambes."
+        ],
+        "mistakes": [
+          "Se pencher en arrière.",
+          "Genoux qui restent bas."
+        ],
+        "cues": [
+          "Genoux aux hanches",
+          "Pieds rapides"
+        ]
+      },
+      "pt": {
+        "name": "High Knees",
+        "aliases": [
+          "Running in Place",
+          "High Knee Run",
+          "Skipping alto",
+          "Corrida estacionária",
+          "Joelhos altos",
+          "Skipping"
+        ],
+        "setup": [
+          "Fique em pé com os pés na largura do quadril.",
+          "Dobre os cotovelos a uns 90 graus."
+        ],
+        "execution": [
+          "Corra no lugar, levando um joelho de cada vez até a altura do quadril.",
+          "Fique na ponta dos pés e mexa os braços junto com as pernas."
+        ],
+        "mistakes": [
+          "Inclinar para trás.",
+          "Joelhos ficando baixos."
+        ],
+        "cues": [
+          "Joelhos ao quadril",
+          "Pés rápidos"
+        ]
+      },
+      "it": {
+        "name": "High Knees",
+        "aliases": [
+          "Running in Place",
+          "High Knee Run",
+          "Skip alto",
+          "Corsa sul posto",
+          "Skip"
+        ],
+        "setup": [
+          "Stai dritto con i piedi alla larghezza delle anche.",
+          "Piega i gomiti a circa 90 gradi."
+        ],
+        "execution": [
+          "Corri sul posto, portando un ginocchio alla volta all'altezza dell'anca.",
+          "Resta sull'avampiede e muovi le braccia insieme alle gambe."
+        ],
+        "mistakes": [
+          "Inclinarsi indietro.",
+          "Ginocchia che restano basse."
+        ],
+        "cues": [
+          "Ginocchia all'anca",
+          "Piedi veloci"
+        ]
+      },
+      "ja": {
+        "name": "High Knees",
+        "aliases": [
+          "Running in Place",
+          "High Knee Run",
+          "もも上げ",
+          "ハイニー"
+        ],
+        "setup": [
+          "足を腰幅に開いてまっすぐ立ちます。",
+          "肘を約90度に曲げます。"
+        ],
+        "execution": [
+          "その場で走り、片膝ずつ腰の高さまで引き上げます。",
+          "母趾球で立ち続け、脚に合わせて腕を振ります。"
+        ],
+        "mistakes": [
+          "後ろに反る。",
+          "膝が低いまま。"
+        ],
+        "cues": [
+          "膝を腰の高さへ",
+          "足は素早く"
+        ]
+      },
+      "ko": {
+        "name": "High Knees",
+        "aliases": [
+          "Running in Place",
+          "High Knee Run",
+          "하이 니즈",
+          "제자리 뛰기",
+          "무릎 높이 들기"
+        ],
+        "setup": [
+          "발을 골반 너비로 벌리고 곧게 서요.",
+          "팔꿈치를 약 90도로 굽혀요."
+        ],
+        "execution": [
+          "제자리에서 달리며 무릎을 하나씩 골반 높이까지 끌어올려요.",
+          "발볼로 서서 다리와 함께 팔을 힘차게 흔들어요."
+        ],
+        "mistakes": [
+          "뒤로 기울이기.",
+          "무릎이 낮게 머물기."
+        ],
+        "cues": [
+          "무릎을 골반까지",
+          "빠른 발"
         ]
       }
     }

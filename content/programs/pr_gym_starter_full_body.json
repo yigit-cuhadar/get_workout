@@ -42,6 +42,34 @@
     "tr": {
       "name": "Salona Başlangıç: Full Body 3 Gün",
       "summary": "Haftada makine, kablo ve dambıl ile tüm temel hareket kalıplarını kapsayan üç full body antrenman. Salonu tanımak ve alışkanlık kazanmak için istikrarlı bir ilk program."
+    },
+    "es": {
+      "name": "Inicio en el gimnasio: Full Body 3 días",
+      "summary": "Tres sesiones de cuerpo completo por semana con máquinas, poleas y mancuernas que cubren todos los patrones de movimiento principales. Un primer programa estable para conocer el gimnasio y crear el hábito."
+    },
+    "de": {
+      "name": "Gym-Einstieg: Full Body 3 Tage",
+      "summary": "Drei Ganzkörper-Einheiten pro Woche an Maschinen, Kabelzug und Kurzhanteln, die alle wichtigen Bewegungsmuster abdecken. Ein solider erster Plan, um dich im Gym zurechtzufinden und die Gewohnheit aufzubauen."
+    },
+    "fr": {
+      "name": "Débuter en salle : Full Body 3 jours",
+      "summary": "Trois séances full body par semaine sur machines, poulies et haltères, couvrant tous les grands schémas de mouvement. Un premier programme régulier pour apprivoiser la salle et prendre l'habitude."
+    },
+    "pt": {
+      "name": "Começando na academia: Full Body 3 dias",
+      "summary": "Três sessões de corpo inteiro por semana em máquinas, polias e halteres, cobrindo todos os principais padrões de movimento. Um primeiro programa estável para conhecer a academia e criar o hábito."
+    },
+    "it": {
+      "name": "Primi passi in palestra: Full Body 3 giorni",
+      "summary": "Tre allenamenti full body a settimana con macchine, cavi e manubri, che coprono tutti i principali schemi di movimento. Un primo programma solido per conoscere la sala pesi e creare l'abitudine."
+    },
+    "ja": {
+      "name": "ジム入門：Full Body 週3日",
+      "summary": "マシン、ケーブル、ダンベルを使った全身セッションを週3回行い、主要な動作パターンをすべてカバーします。ジムに慣れて習慣を作るための、着実な最初のプログラムです。"
+    },
+    "ko": {
+      "name": "헬스장 입문: Full Body 주 3일",
+      "summary": "머신, 케이블, 덤벨로 주요 동작 패턴을 모두 다루는 전신 세션을 주 3회 해요. 헬스장에 익숙해지고 습관을 만드는 안정적인 첫 프로그램이에요."
     }
   },
   "days": [

@@ -1,0 +1,45 @@
+App Store listing, German (de). Draft; enter it once 1.0.0's review ends, with
+German screenshots. "Program" is "Trainingsplan" (in the app "Plan"). The text
+says "420+" and "422" exercises; 419 are live.
+
+NAME
+GetWorkout: Gym & Fitness
+
+SUBTITLE
+Trainingsplan & Workout-Log
+
+KEYWORDS
+krafttraining,muskelaufbau,übungen,bodybuilding,fitnessstudio,trainingstagebuch,hanteln,kraft,sport
+
+PROMOTIONAL TEXT
+Workout-Tracker fürs Gym: 420+ Übungen, 29 fertige Trainingspläne oder dein eigener Plan und ein Log, das bei jedem Satz deine Werte vom letzten Mal zeigt.
+
+SUBSCRIPTION DESCRIPTION
+Plangenerator + 29 fertige Trainingspläne
+
+DESCRIPTION
+Finde die richtige Übung, folge einem Trainingsplan, der zu deiner Woche passt, und logge jeden Satz.
+
+420+ ÜBUNGEN
+422 Übungen mit Equipment, Level, Aufbau, Schritt-für-Schritt-Ausführung, häufigen Fehlern und Tipps. Suche, filtere, speichere Favoriten, füge eigene Übungen hinzu oder finde Übungen, indem du auf einen Muskel am 3D-Körpermodell tippst, das dir ähnelt.
+
+29 TRAININGSPLÄNE ODER DEIN EIGENER
+Beantworte neun kurze Fragen und erhalte einen Trainingsplan, mit dem du heute startest. Wähle einen von 29 fertigen Trainingsplänen für Gym, Zuhause, Kurzhanteln, Kettlebell, Bänder und Körpergewicht, lass dir vom Plangenerator einen passenden erstellen oder bau deinen eigenen Trainingsplan mit Supersets und Circuits.
+
+WORKOUT-LOG
+Bei jedem Satz siehst du, was du letztes Mal bewegt hast. Plus-Minus-Tasten für Gewicht und Wdh., Anstrengung mit einem Tippen und der Pausentimer auf dem Sperrbildschirm.
+
+FORTSCHRITT
+Persönliche Rekorde, geschätzter 1RM, Wochensätze pro Muskel, Körpergewicht, Maße und Fortschrittsfotos, die über dein letztes Foto gelegt werden. Schritte und Cardio kommen aus Apple Health.
+
+GRATIS
+Logging, Verlauf, alle Diagramme, die Übungsbibliothek, 6 fertige Trainingspläne, Körper-Tracking, Fortschrittsfotos, Cardio, Schritte und Rechner.
+
+PREMIUM
+- Plangenerator
+- 23 weitere fertige Trainingspläne
+
+GetWorkout Premium ist ein sich automatisch verlängerndes Abo mit Monats- und Jahresabo; das Jahresabo beginnt mit einer 7-tägigen Gratis-Testphase. Die Zahlung wird deiner Apple-ID belastet, wenn du den Kauf bestätigst oder die Testphase endet. Das Abo verlängert sich automatisch, sofern es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt wird, und die Verlängerung wird deinem Konto innerhalb von 24 Stunden vor Ende des Zeitraums belastet. Kündige die Testphase mindestens 24 Stunden vor ihrem Ende, damit dir nichts berechnet wird. Verwalte oder kündige dein Abo jederzeit unter Apple-ID › Abonnements. Mit dem Abschluss eines Abos verfällt ein ungenutzter Teil der Gratis-Testphase.
+
+Datenschutzerklärung: https://getworkout-prod.web.app/privacy
+Nutzungsbedingungen: https://getworkout-prod.web.app/terms

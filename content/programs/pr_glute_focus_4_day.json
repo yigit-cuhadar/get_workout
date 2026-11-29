@@ -46,6 +46,34 @@
     "tr": {
       "name": "Kalça Odaklı 4 Gün",
       "summary": "Hip thrust, hinge ve tek bacak hareketleri üzerine kurulu iki alt vücut günü, ayrıca iki hafif üst vücut günü. Kalça hacmi bilerek standart bir programın epey üstünde; üst vücut da ilerlemeye yetecek kadar çalışır."
+    },
+    "es": {
+      "name": "Enfoque en glúteos 4 días",
+      "summary": "Dos días de tren inferior basados en hip thrusts, bisagras de cadera y trabajo a una pierna, más dos días más ligeros de tren superior. El volumen de glúteos está a propósito muy por encima de un programa estándar, y el tren superior recibe lo suficiente para seguir progresando."
+    },
+    "de": {
+      "name": "Po-Fokus 4 Tage",
+      "summary": "Zwei Unterkörpertage rund um Hip Thrusts, Hinges und einbeinige Übungen, dazu zwei leichtere Oberkörpertage. Das Po-Volumen liegt bewusst deutlich über einem normalen Plan, der Oberkörper bekommt genug, um weiter Fortschritte zu machen."
+    },
+    "fr": {
+      "name": "Focus fessiers 4 jours",
+      "summary": "Deux jours bas du corps autour des hip thrusts, des hinges et du travail unilatéral, plus deux jours haut du corps plus légers. Le volume fessiers est volontairement bien au-dessus d'un programme standard, et le haut du corps en reçoit assez pour continuer à progresser."
+    },
+    "pt": {
+      "name": "Foco em glúteos 4 dias",
+      "summary": "Dois dias de membros inferiores construídos em torno de elevação pélvica, exercícios de hinge e trabalho unilateral, além de dois dias mais leves de membros superiores. O volume de glúteos fica bem acima de um programa padrão de propósito, enquanto a parte de cima recebe o suficiente para continuar evoluindo."
+    },
+    "it": {
+      "name": "Focus glutei 4 giorni",
+      "summary": "Due giorni per la parte inferiore costruiti su hip thrust, hinge ed esercizi su una gamba, più due giorni più leggeri per la parte superiore. Il volume per i glutei è volutamente ben sopra un programma standard, mentre la parte superiore riceve abbastanza lavoro per continuare a progredire."
+    },
+    "ja": {
+      "name": "お尻集中 週4日",
+      "summary": "ヒップスラスト、ヒンジ系種目、片脚種目を軸にした下半身の日が2回と、軽めの上半身の日が2回です。臀筋のボリュームはあえて標準的なプログラムより大きく設定し、上半身も伸び続けるのに十分な量を確保しています。"
+    },
+    "ko": {
+      "name": "둔근 집중 주 4일",
+      "summary": "힙 쓰러스트, 힌지, 한 발 운동 중심의 하체 날 이틀에, 가벼운 상체 날 이틀이 더해져요. 둔근 볼륨은 일부러 일반 프로그램보다 훨씬 높게 잡았고, 상체도 계속 성장할 만큼은 운동해요."
     }
   },
   "days": [

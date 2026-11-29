@@ -39,6 +39,34 @@
     "tr": {
       "name": "Vücut Ağırlığı İlerleme 3 Gün",
       "summary": "Temellerle ileri seviye kalistenik arasındaki basamak: barfiks barı ve paralel barlarda tam barfiks, dips, tek bacak squat ve daha zor şınav varyasyonları. Vücut ağırlığıyla yüklemenin az yolu olduğundan yan omuz ve ön kol daha az doğrudan çalışır."
+    },
+    "es": {
+      "name": "Progresiones con peso corporal 3 días",
+      "summary": "El paso entre lo básico y la calistenia avanzada: dominadas completas, fondos, sentadillas a una pierna y variantes de flexiones más duras en barra de dominadas y paralelas. Los deltoides laterales y los bíceps reciben menos trabajo directo, porque con peso corporal hay pocas formas de cargarlos."
+    },
+    "de": {
+      "name": "Körpergewicht-Progressionen 3 Tage",
+      "summary": "Der Schritt zwischen den Basics und fortgeschrittener Calisthenics: volle Klimmzüge, Dips, einbeinige Kniebeugen und schwerere Liegestütz-Varianten an Klimmzugstange und Dipbarren. Seitliche Schultern und Bizeps bekommen weniger direkte Arbeit, da Körpergewichtstraining wenige Möglichkeiten bietet, sie zu belasten."
+    },
+    "fr": {
+      "name": "Progressions au poids du corps 3 jours",
+      "summary": "L'étape entre les bases et la callisthénie avancée : tractions complètes, dips, squats sur une jambe et variantes de pompes plus dures, sur barre de traction et barres à dips. Deltoïdes latéraux et biceps reçoivent moins de travail direct, car le poids du corps offre peu de moyens de les charger."
+    },
+    "pt": {
+      "name": "Progressões com peso corporal 3 dias",
+      "summary": "O passo entre o básico e a calistenia avançada: barras fixas completas, paralelas, agachamentos unilaterais e variações mais difíceis de flexão na barra fixa e nas paralelas. Deltoides laterais e bíceps recebem menos trabalho direto, já que o treino com peso corporal tem poucas formas de carregá-los."
+    },
+    "it": {
+      "name": "Progressioni a corpo libero 3 giorni",
+      "summary": "Il passo tra le basi e il calisthenics avanzato: trazioni complete, dip, squat su una gamba e varianti più difficili di piegamenti su sbarra e parallele. Deltoidi laterali e bicipiti ricevono meno lavoro diretto, perché a corpo libero ci sono pochi modi per caricarli."
+    },
+    "ja": {
+      "name": "自重トレーニングのステップアップ 週3日",
+      "summary": "基本と上級カリステニクスの間をつなぐステップです。懸垂バーとディップバーで、フルの懸垂、ディップス、片脚スクワット、より難しい腕立て伏せのバリエーションを行います。自重トレーニングでは負荷をかける手段が少ないため、三角筋中部と上腕二頭筋への直接的な刺激は少なめです。"
+    },
+    "ko": {
+      "name": "맨몸 운동 단계 올리기 주 3일",
+      "summary": "기초와 고급 맨몸 운동 사이의 단계예요: 철봉과 딥스 바에서 완전한 풀업, 딥스, 한 발 스쿼트, 더 어려운 푸시업 변형을 해요. 맨몸 운동으로는 부하를 줄 방법이 적어서 측면 삼각근과 이두는 직접 자극이 적어요."
     }
   },
   "days": [

@@ -1,0 +1,4 @@
+/* Spanish texts of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Acortar descanso";
+"Extend rest" = "Alargar descanso";
+"Skip rest" = "Saltar descanso";

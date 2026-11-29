@@ -1,0 +1,4 @@
+/* Italian texts of the rest buttons' intent titles; the visible labels come from Dart. */
+"Shorten rest" = "Accorcia il recupero";
+"Extend rest" = "Allunga il recupero";
+"Skip rest" = "Salta il recupero";

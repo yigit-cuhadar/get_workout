@@ -40,6 +40,34 @@
     "tr": {
       "name": "30 Dakikalık Full Body 3 Gün",
       "summary": "Yaklaşık yarım saate sığan üç full body antrenman. Her biri iki superset'te bir alt vücut ve bir üst vücut hareketini eşleştirir, sonra omuz, kol ya da karın için kısa bir circuit ile biter."
+    },
+    "es": {
+      "name": "Full Body de 30 minutos, 3 días",
+      "summary": "Tres sesiones de cuerpo completo que caben en una media hora. Cada una combina un ejercicio de tren inferior y otro de tren superior en dos superseries y termina con un circuito corto de hombros, brazos o core."
+    },
+    "de": {
+      "name": "30-Minuten Full Body 3 Tage",
+      "summary": "Drei Ganzkörper-Einheiten in etwa einer halben Stunde. Jede kombiniert eine Unterkörper- und eine Oberkörperübung in zwei Supersets und endet mit einem kurzen Circuit für Schultern, Arme oder Core."
+    },
+    "fr": {
+      "name": "Full Body 30 minutes 3 jours",
+      "summary": "Trois séances full body d'environ une demi-heure. Chacune associe un exercice du bas et un du haut du corps en deux supersets, puis se termine par un court circuit pour les épaules, les bras ou les abdos."
+    },
+    "pt": {
+      "name": "Full Body de 30 minutos 3 dias",
+      "summary": "Três sessões de corpo inteiro que cabem em cerca de meia hora. Cada uma junta um exercício de membros inferiores e um de superiores em dois supersets e termina com um circuito curto para ombros, braços ou core."
+    },
+    "it": {
+      "name": "Full Body in 30 minuti, 3 giorni",
+      "summary": "Tre allenamenti full body che stanno in circa mezz'ora. Ognuno abbina un esercizio per la parte inferiore e uno per la parte superiore in due superset, poi si chiude con un breve circuito per spalle, braccia o core."
+    },
+    "ja": {
+      "name": "30分Full Body 週3日",
+      "summary": "約30分で終わる全身セッションを3回。下半身と上半身の種目を組み合わせたスーパーセットを2つ行い、最後に肩・腕・体幹の短いサーキットで締めくくります。"
+    },
+    "ko": {
+      "name": "30분 Full Body 주 3일",
+      "summary": "약 30분 안에 끝나는 전신 세션 세 개예요. 하체 운동과 상체 운동을 짝지어 superset 두 개로 하고, 어깨, 팔 또는 코어를 위한 짧은 circuit으로 마무리해요."
     }
   },
   "days": [

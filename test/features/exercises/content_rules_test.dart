@@ -237,8 +237,8 @@ void main() {
       ),
     ),
     'another language': (
-      (j) => j['l10n'] = {...j['l10n']! as Map<String, Object?>, 'de': {}},
-      const ContentProblem('l10n', 'l10n has unexpected language "de"'),
+      (j) => j['l10n'] = {...j['l10n']! as Map<String, Object?>, 'zh': {}},
+      const ContentProblem('l10n', 'l10n has unexpected language "zh"'),
     ),
     'no English text': (
       (j) => j['l10n'] = <String, Object?>{},

@@ -1,0 +1,4 @@
+/* Korean texts of the rest buttons' intent titles; the visible labels come from Dart. */
+"Shorten rest" = "휴식 줄이기";
+"Extend rest" = "휴식 늘리기";
+"Skip rest" = "휴식 건너뛰기";

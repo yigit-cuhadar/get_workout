@@ -197,8 +197,8 @@ void main() {
       const ContentProblem('days', 'days must be a list of 1-7'),
     ),
     'only English text': (
-      (p) => (p['l10n']! as Map)['de'] = text(p),
-      const ContentProblem('l10n', 'l10n has unexpected language "de"'),
+      (p) => (p['l10n']! as Map)['zh'] = text(p),
+      const ContentProblem('l10n', 'l10n has unexpected language "zh"'),
     ),
     'unknown text field': (
       (p) => text(p)['tagline'] = 'Go.',

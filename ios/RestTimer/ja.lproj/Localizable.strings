@@ -1,0 +1,4 @@
+/* Japanese texts of the rest buttons' intent titles; the visible labels come from Dart. */
+"Shorten rest" = "レストを短縮";
+"Extend rest" = "レストを延長";
+"Skip rest" = "レストをスキップ";

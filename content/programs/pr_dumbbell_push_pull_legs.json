@@ -38,6 +38,34 @@
     "tr": {
       "name": "Dambıl Push Pull Legs 3 Gün",
       "summary": "Sadece dambıl ve sehpayla bir itiş, bir çekiş ve bir bacak günü. Her kas haftada bir odaklı antrenman alır; önce bileşik hareketler, sonra izolasyon çalışması gelir."
+    },
+    "es": {
+      "name": "Push Pull Legs con mancuernas 3 días",
+      "summary": "Un día de empuje, uno de tracción y uno de piernas usando solo mancuernas y un banco. Cada músculo tiene una sesión específica por semana, con ejercicios compuestos primero y trabajo de aislamiento después."
+    },
+    "de": {
+      "name": "Kurzhantel Push Pull Legs 3 Tage",
+      "summary": "Ein Push-, ein Pull- und ein Beintag nur mit Kurzhanteln und einer Bank. Jeder Muskel bekommt eine gezielte Einheit pro Woche, zuerst Grundübungen, danach Isolationsübungen."
+    },
+    "fr": {
+      "name": "Push Pull Legs haltères 3 jours",
+      "summary": "Un jour push, un jour pull et un jour jambes avec seulement des haltères et un banc. Chaque muscle a une séance ciblée par semaine, polyarticulaires d'abord, isolation ensuite."
+    },
+    "pt": {
+      "name": "Push Pull Legs com halteres 3 dias",
+      "summary": "Um dia de push, um de pull e um de pernas usando só halteres e um banco. Cada músculo tem uma sessão focada por semana, com exercícios compostos primeiro e isoladores depois."
+    },
+    "it": {
+      "name": "Push Pull Legs con manubri 3 giorni",
+      "summary": "Un giorno di spinta, uno di tirata e uno di gambe usando solo manubri e una panca. Ogni muscolo ha un allenamento mirato a settimana, prima i multiarticolari e poi gli esercizi di isolamento."
+    },
+    "ja": {
+      "name": "ダンベルPush Pull Legs 週3日",
+      "summary": "ダンベルとベンチだけで、プッシュの日、プルの日、脚の日を行います。各筋肉を週1回集中して鍛え、コンパウンド種目を先に、アイソレーション種目を後に行います。"
+    },
+    "ko": {
+      "name": "덤벨 Push Pull Legs 주 3일",
+      "summary": "덤벨과 벤치만으로 하는 push, pull, 하체 날이에요. 모든 근육을 매주 한 번씩 집중해서 운동하고, 복합 운동을 먼저 한 뒤 고립 운동을 해요."
     }
   },
   "days": [

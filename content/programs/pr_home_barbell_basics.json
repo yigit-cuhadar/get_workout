@@ -40,6 +40,34 @@
     "tr": {
       "name": "Evde Halter Temelleri 3 Gün",
       "summary": "Haftada üç full body antrenmanda squat, press, hinge ve çekiş; ağırlık küçük adımlarla artar. Squat rack'li bir halter ve plakalar, bir sehpa, bir çift dambıl ve bir barfiks barı gerekir."
+    },
+    "es": {
+      "name": "Básicos con barra en casa 3 días",
+      "summary": "Sentadilla, press, bisagra y tracción en tres sesiones de cuerpo completo por semana, subiendo el peso poco a poco. Necesitas una barra con discos y un rack de sentadillas, un banco, un par de mancuernas y una barra de dominadas."
+    },
+    "de": {
+      "name": "Langhantel-Basics für zu Hause 3 Tage",
+      "summary": "Kniebeuge, Drücken, Hinge und Ziehen in drei Ganzkörper-Einheiten pro Woche, die das Gewicht in kleinen Schritten steigern. Du brauchst eine Langhantel mit Scheiben und ein Squat Rack, eine Bank, ein Paar Kurzhanteln und eine Klimmzugstange."
+    },
+    "fr": {
+      "name": "Bases à la barre maison 3 jours",
+      "summary": "Squat, développé, hinge et tirage en trois séances full body par semaine, en ajoutant du poids par petits paliers. Il te faut une barre et des disques avec un rack à squat, un banc, une paire d'haltères et une barre de traction."
+    },
+    "pt": {
+      "name": "Básico com barra em casa 3 dias",
+      "summary": "Agachamento, desenvolvimento, hinge e puxada em três sessões de corpo inteiro por semana que aumentam o peso aos poucos. Você precisa de uma barra e anilhas com um rack de agachamento, um banco, um par de halteres e uma barra fixa."
+    },
+    "it": {
+      "name": "Basi con bilanciere a casa 3 giorni",
+      "summary": "Squat, distensione, hinge e tirata in tre allenamenti full body a settimana che aggiungono peso a piccoli passi. Ti servono un bilanciere con dischi e un rack per squat, una panca, un paio di manubri e una sbarra per trazioni."
+    },
+    "ja": {
+      "name": "自宅バーベルの基本 週3日",
+      "summary": "スクワット、プレス、ヒンジ、プルを週3回の全身セッションで行い、少しずつ重量を増やします。バーベルとプレート、スクワットラック、ベンチ、ダンベル1組、懸垂バーが必要です。"
+    },
+    "ko": {
+      "name": "홈 바벨 기초 주 3일",
+      "summary": "스쿼트, 프레스, 힌지, 당기기를 주 3회 전신 세션으로 하면서 무게를 조금씩 늘려요. 바벨과 원판, 스쿼트 랙, 벤치, 덤벨 한 쌍, 철봉이 필요해요."
     }
   },
   "days": [

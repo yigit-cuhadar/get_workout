@@ -192,7 +192,7 @@ void main() {
       () async {
         await seedImported();
         await card().update({
-          'l10n.de': {'name': 'Kurzhantel-Basis'},
+          'l10n.zh': {'name': '哑铃基础'},
           'l10n.en.subtitle': 'kept',
         });
         final loaded = await load();
@@ -217,7 +217,7 @@ void main() {
         expect(stored['daysPerWeek'], 1);
         expect(stored, isNot(contains('lengthWeeks')));
         expect(stored['l10n'], {
-          'de': {'name': 'Kurzhantel-Basis'},
+          'zh': {'name': '哑铃基础'},
           'en': {
             'name': 'Dumbbell Start',
             'summary': 'A press and a curl. Once a week.',

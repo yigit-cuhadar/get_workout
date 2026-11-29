@@ -56,6 +56,34 @@
     "tr": {
       "name": "İleri Seviye Hipertrofi 6 Gün",
       "summary": "Haftada iki kez dönen antagonist bir split: sırtla göğüs, bacak, sonra kolla omuz. İkinci göğüs günü açış hareketlerine dayanır; böylece itiş kasları hiçbir zaman art arda iki gün ağır yüklenmez."
+    },
+    "es": {
+      "name": "Hipertrofia avanzada 6 días",
+      "summary": "Un split de antagonistas dos veces por semana: pecho con espalda, piernas y luego hombros con brazos. El segundo día de pecho se centra en aperturas, para que los músculos de empuje nunca carguen pesado dos días seguidos."
+    },
+    "de": {
+      "name": "Profi-Hypertrophie 6 Tage",
+      "summary": "Ein Antagonisten-Split, zweimal pro Woche: Brust mit Rücken, Beine, dann Schultern mit Armen. Der zweite Brusttag setzt auf Flys, damit die Druckmuskeln nie zwei Tage hintereinander schwer belastet werden."
+    },
+    "fr": {
+      "name": "Hypertrophie avancée 6 jours",
+      "summary": "Un split antagoniste répété deux fois par semaine : pectoraux avec dos, jambes, puis épaules avec bras. Le deuxième jour pectoraux mise sur les écartés, pour que les muscles de poussée ne soient jamais chargés lourdement deux jours de suite."
+    },
+    "pt": {
+      "name": "Hipertrofia avançada 6 dias",
+      "summary": "Uma divisão de antagonistas feita duas vezes por semana: peito com costas, pernas e depois ombros com braços. O segundo dia de peito se apoia em crucifixos, para que os músculos de empurrar nunca sejam muito exigidos dois dias seguidos."
+    },
+    "it": {
+      "name": "Ipertrofia avanzata 6 giorni",
+      "summary": "Uno split per antagonisti ripetuto due volte a settimana: petto con schiena, gambe, poi spalle con braccia. Il secondo giorno di petto punta sulle croci, così i muscoli di spinta non vengono mai caricati pesantemente due giorni di fila."
+    },
+    "ja": {
+      "name": "上級者向け筋肥大 週6日",
+      "summary": "胸と背中、脚、肩と腕の拮抗筋分割を週2回まわします。2回目の胸の日はフライ中心なので、押す筋肉に2日続けて高重量がかかることはありません。"
+    },
+    "ko": {
+      "name": "고급 근비대 주 6일",
+      "summary": "주 2회 돌리는 길항근 분할이에요: 가슴과 등, 하체, 그리고 어깨와 팔. 두 번째 가슴 날은 플라이 위주라서 미는 근육에 이틀 연속 무거운 부하가 걸리지 않아요."
     }
   },
   "days": [

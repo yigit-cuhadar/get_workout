@@ -38,6 +38,34 @@
     "tr": {
       "name": "Vücut Ağırlığı Temelleri 3 Gün",
       "summary": "Kendi vücut ağırlığın ve bir barfiks barıyla squat, lunge, şınav ve çekiş hareketlerini öğren. Evde ya da parkta yapabileceğin haftada üç kısa antrenman."
+    },
+    "es": {
+      "name": "Básicos con peso corporal 3 días",
+      "summary": "Aprende sentadillas, zancadas, flexiones y ejercicios de tracción con tu peso corporal y una barra de dominadas. Tres sesiones cortas por semana que puedes hacer en casa o en un parque."
+    },
+    "de": {
+      "name": "Körpergewicht-Basics 3 Tage",
+      "summary": "Lerne Kniebeugen, Ausfallschritte, Liegestütze und Zugübungen mit deinem eigenen Körpergewicht und einer Klimmzugstange. Drei kurze Einheiten pro Woche, die du zu Hause oder im Park machen kannst."
+    },
+    "fr": {
+      "name": "Bases au poids du corps 3 jours",
+      "summary": "Apprends les squats, les fentes, les pompes et le tirage avec ton poids du corps et une barre de traction. Trois courtes séances par semaine, à faire chez toi ou au parc."
+    },
+    "pt": {
+      "name": "Básico com peso corporal 3 dias",
+      "summary": "Aprenda agachamentos, avanços, flexões e puxadas com seu peso corporal e uma barra fixa. Três sessões curtas por semana que você pode fazer em casa ou no parque."
+    },
+    "it": {
+      "name": "Basi a corpo libero 3 giorni",
+      "summary": "Impara squat, affondi, piegamenti e trazioni con il tuo peso corporeo e una sbarra per trazioni. Tre brevi allenamenti a settimana da fare a casa o al parco."
+    },
+    "ja": {
+      "name": "自重トレーニングの基本 週3日",
+      "summary": "自重と懸垂バーで、スクワット、ランジ、腕立て伏せ、引く動作を身につけます。自宅や公園でできる短いセッションを週3回行います。"
+    },
+    "ko": {
+      "name": "맨몸 운동 기초 주 3일",
+      "summary": "맨몸과 철봉으로 스쿼트, 런지, 푸시업, 당기기 동작을 배워요. 집이나 공원에서 할 수 있는 짧은 세션을 주 3회 해요."
     }
   },
   "days": [

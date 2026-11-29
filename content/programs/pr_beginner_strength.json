@@ -42,6 +42,34 @@
     "tr": {
       "name": "Başlangıç Kuvvet 3 Gün",
       "summary": "Düşük tekrarlı setlerden oluşan üç full body antrenmanla temel halter hareketlerini öğren ve geliştir. Her antrenmanda squat, press ya da çekişe biraz ağırlık eklenir, gerisi basit kalır."
+    },
+    "es": {
+      "name": "Fuerza para principiantes 3 días",
+      "summary": "Aprende y progresa en los grandes levantamientos con barra con tres sesiones de cuerpo completo de series de pocas repeticiones. En cada sesión subes un poco el peso de la sentadilla, el press o el jalón, y el resto se mantiene sencillo."
+    },
+    "de": {
+      "name": "Kraft für Anfänger 3 Tage",
+      "summary": "Lerne die großen Langhantelübungen und steigere sie in drei Ganzkörper-Einheiten mit Sätzen im niedrigen Wiederholungsbereich. Jede Einheit legt etwas Gewicht auf Kniebeuge, Drücken oder Ziehen, der Rest bleibt einfach."
+    },
+    "fr": {
+      "name": "Force débutant 3 jours",
+      "summary": "Apprends et fais progresser les grands mouvements à la barre en trois séances full body de séries à faibles répétitions. Chaque séance ajoute un peu de poids au squat, au développé ou au tirage, le reste reste simple."
+    },
+    "pt": {
+      "name": "Força para iniciantes 3 dias",
+      "summary": "Aprenda e evolua nos grandes levantamentos com barra em três sessões de corpo inteiro com sets de poucas reps. Cada sessão adiciona um pouco de peso ao agachamento, ao desenvolvimento ou à puxada, enquanto o resto continua simples."
+    },
+    "it": {
+      "name": "Forza per principianti 3 giorni",
+      "summary": "Impara e fai progredire i grandi esercizi con il bilanciere con tre allenamenti full body di set a basse ripetizioni. Ogni allenamento aggiunge un po' di peso a squat, distensione o tirata, mentre il resto rimane semplice."
+    },
+    "ja": {
+      "name": "初心者向け筋力 週3日",
+      "summary": "低回数のセットで行う全身セッションを週3回、バーベルの主要種目を習得しながら伸ばしていきます。毎回スクワット、プレス、プルのいずれかの重量を少しずつ増やし、それ以外はシンプルに保ちます。"
+    },
+    "ko": {
+      "name": "초급 근력 주 3일",
+      "summary": "저반복 세트로 구성된 전신 세션 세 번으로 큰 바벨 리프트를 배우고 늘려 가요. 매 세션 스쿼트, 프레스 또는 풀 운동에 무게를 조금씩 더하고, 나머지는 단순하게 유지해요."
     }
   },
   "days": [
