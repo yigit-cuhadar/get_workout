@@ -85,7 +85,29 @@ class _MuscleModelState extends State<MuscleModel> {
   /// The muscle under the finger while sliding.
   Muscle? _scrubbed;
 
-  static const double _segmentsWidth = 120;
+  static const double _minSegmentsWidth = 120;
+
+  /// The Front / Back control's width: [_minSegmentsWidth], or wider when a
+  /// language's labels need it. Each segment pads its label by [Gap.sm] a
+  /// side; ForgeSegmentedControl's track adds 3 a side and 2 between.
+  double _segmentsWidth(BuildContext context, List<String> labels) {
+    final style = Theme.of(context).textTheme.bodySmall!
+        .copyWith(fontWeight: FontWeight.w600);
+    var widest = 0.0;
+    for (final label in labels) {
+      final painter = TextPainter(
+        text: TextSpan(text: label, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout();
+      widest = math.max(widest, painter.width);
+      painter.dispose();
+    }
+    return math
+        .max(_minSegmentsWidth, 2 * (widest + 2 * Gap.sm) + 8)
+        .ceilToDouble();
+  }
 
   @override
   void dispose() {
@@ -121,7 +143,7 @@ class _MuscleModelState extends State<MuscleModel> {
     final onRetry = widget.onRetry;
     final opens = widget.onOpen != null;
     final segments = SizedBox(
-      width: _segmentsWidth,
+      width: _segmentsWidth(context, [l10n.libraryFront, l10n.libraryBack]),
       child: ListenableBuilder(
         listenable: _camera,
         builder: (context, _) => ForgeSegmentedControl<bool>(
