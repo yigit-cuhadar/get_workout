@@ -2905,6 +2905,8 @@ files, not here.
     a notice that asks on a device never asked, else opens the settings. The
     platforms read a device never asked as refused, so the app keeps a marker
     file (`notifications_asked`, app support) written by every request.
+    The flow, the permission state and the marker are forge_notifications';
+    the app passes in the text.
 - **Announcements**: FCM topics `announcements_<locale>` (`announcements_en`
   in v1), followed once the device allows notifications, for the device's
   language, leaving the other languages' topics. Notification messages: the

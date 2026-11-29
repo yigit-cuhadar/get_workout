@@ -5,21 +5,10 @@ import 'reminder_plan.dart';
 /// A notification to have pending, with its text.
 typedef ReminderNotice = ({int id, DateTime at, String title, String body});
 
-/// The device's local notifications as reminders use them.
+/// The device's local notifications as reminders use them; whether the
+/// device lets the app notify is forge_notifications'
+/// `NotificationAccessRepository`.
 abstract interface class NotificationRepository {
-  /// Whether the device lets the app notify.
-  Future<Result<bool>> allowed();
-
-  /// Asks the device to let the app notify; whether it may.
-  Future<Result<bool>> request();
-
-  /// Whether this device was asked to let the app notify, by the reminders
-  /// or the rest notification; until then [allowed] reads false too.
-  Future<Result<bool>> askedHere();
-
-  /// Opens the system settings of the app's notifications.
-  Future<Result<void>> openSettings();
-
   /// Follows a device time zone change.
   Future<Result<void>> refreshTimeZone();
 

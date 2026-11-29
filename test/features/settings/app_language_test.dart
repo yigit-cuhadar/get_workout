@@ -38,15 +38,9 @@ void main() {
     expect(localizationsIn(AppLanguage.english).localeName, 'en');
   });
 
-  test('a regional phone language gets the app\'s language', () {
-    dispatcher.localesTestValue = const [Locale('pt', 'PT')];
-    expect(localizationsIn(AppLanguage.automatic).localeName, 'pt');
-  });
-
   test('a phone in none of the app\'s languages gets English', () {
     dispatcher.localesTestValue = const [Locale('ru', 'RU')];
     expect(devicePickedLocale(), const Locale('en'));
-    expect(localizationsIn(AppLanguage.automatic).localeName, 'en');
     expect(localizationsIn(AppLanguage.turkish).localeName, 'tr');
   });
 

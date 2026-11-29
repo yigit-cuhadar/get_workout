@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:forge_notifications/forge_notifications.dart'
+    show NotificationAccessState;
 import 'package:get_workout/features/account/domain/account_usecases.dart';
 import 'package:get_workout/features/account/domain/sync_repository.dart';
 import 'package:get_workout/features/account/presentation/sync_status_cubit.dart';
@@ -134,7 +136,7 @@ import '../features/body/body_fakes.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
-class _NotificationsStandIn extends MockCubit<NotificationsState>
+class _NotificationsStandIn extends MockCubit<NotificationAccessState>
     implements NotificationsCubit {}
 
 class _FakeActiveProgram extends Fake implements ActiveProgram {}
@@ -571,7 +573,7 @@ void main() {
         .thenAnswer((_) async {});
     notifications = _NotificationsStandIn();
     when(() => notifications.state)
-        .thenReturn(const NotificationsState(allowed: true));
+        .thenReturn(const NotificationAccessState(allowed: true));
     sl.registerFactory<HealthAccessCubit>(() {
       health = _HealthAccessStandIn();
       when(() => health.state).thenReturn(healthAccess);
@@ -1832,7 +1834,7 @@ void main() {
       storedProfile = choicesAnswered;
       await startAsGuest(tester);
       when(() => notifications.state)
-          .thenReturn(const NotificationsState(allowed: false));
+          .thenReturn(const NotificationAccessState(allowed: false));
       when(() => notifications.allow()).thenAnswer((_) async => false);
       await tester.tap(find.text('Get started'));
       await tester.pumpAndSettle();

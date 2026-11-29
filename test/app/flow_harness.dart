@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:forge_notifications/forge_notifications.dart'
+    show NotificationAccessState;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -96,7 +98,7 @@ class MockPrograms extends Mock implements ProgramRepository {}
 
 class _Catalogue extends Mock implements CatalogueRepository {}
 
-class _NotificationsStandIn extends MockCubit<NotificationsState>
+class _NotificationsStandIn extends MockCubit<NotificationAccessState>
     implements NotificationsCubit {}
 
 class HealthStandIn extends MockCubit<StepsAccess?>
@@ -370,7 +372,7 @@ class FlowApp {
         .thenAnswer((_) async {});
     notifications = _NotificationsStandIn();
     when(() => notifications.state)
-        .thenReturn(NotificationsState(allowed: notificationsAllowed));
+        .thenReturn(NotificationAccessState(allowed: notificationsAllowed));
     sl.registerFactory<HealthAccessCubit>(() {
       health = HealthStandIn();
       when(() => health.state).thenReturn(healthAccess);

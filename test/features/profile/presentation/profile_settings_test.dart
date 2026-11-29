@@ -1,4 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:forge_notifications/forge_notifications.dart'
+    show NotificationAccessState;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,7 +24,7 @@ import '../../../component_harness.dart';
 class _SettingsCubit extends MockCubit<SettingsState>
     implements SettingsCubit {}
 
-class _NotificationsCubit extends MockCubit<NotificationsState>
+class _NotificationsCubit extends MockCubit<NotificationAccessState>
     implements NotificationsCubit {}
 
 class _RestTimerCubit extends MockCubit<RestTimerState>
@@ -64,7 +66,7 @@ void main() {
   }) {
     when(() => settings.state).thenReturn(SettingsState(shown, loaded: true));
     when(() => notifications.state)
-        .thenReturn(NotificationsState(allowed: allowed, asked: asked));
+        .thenReturn(NotificationAccessState(allowed: allowed, asked: asked));
     return pumpComponent(
       tester,
       MultiBlocProvider(

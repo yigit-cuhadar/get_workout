@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_notifications/forge_notifications.dart';
 
-import '../../notifications/data/notifications_asked_marker.dart';
 import '../../settings/domain/user_settings.dart';
 import '../domain/rest_notifications.dart';
 

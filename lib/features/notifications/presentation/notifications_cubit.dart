@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
+import 'package:forge_notifications/forge_notifications.dart';
 
 import '../../../core/user_stream_follower.dart';
 import '../../body/domain/body_usecases.dart';
@@ -17,20 +17,6 @@ import '../../settings/domain/user_settings.dart';
 import '../domain/notification_repository.dart';
 import '../domain/notifications_usecases.dart';
 import '../domain/reminder_plan.dart';
-
-class NotificationsState extends Equatable {
-  const NotificationsState({this.allowed, this.asked});
-
-  /// Whether the device lets the app notify; null until known.
-  final bool? allowed;
-
-  /// Whether this device was asked; a device never asked reads as not
-  /// allowed. Null until known.
-  final bool? asked;
-
-  @override
-  List<Object?> get props => [allowed, asked];
-}
 
 typedef NotificationText = ({String title, String body});
 
@@ -51,7 +37,10 @@ typedef NotificationText = ({String title, String body});
 /// measurement days load, all reminders while the user's settings
 /// load, so an app start never drops them. A change of user drops the
 /// previous user's at once.
-class NotificationsCubit extends Cubit<NotificationsState> {
+///
+/// Its state is whether the device lets the app notify
+/// ([NotificationAccessCubit]).
+class NotificationsCubit extends NotificationAccessCubit {
   NotificationsCubit({
     required WatchAuthUser watchAuthUser,
     required WatchSettings watchSettings,
@@ -61,10 +50,10 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     required this._planWorkout,
     required this._planMeasurement,
     required this._sync,
-    required this._getAccess,
-    required this._requestAccess,
-    required this._getAsked,
-    required this._openSettings,
+    required super.getAccess,
+    required super.requestAccess,
+    required super.getAsked,
+    required super.openSettings,
     required this._refreshTimeZone,
     required this._followAnnouncements,
     required this._workoutText,
@@ -72,8 +61,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     required this._language,
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now,
-       _programs = programs.state,
-       super(const NotificationsState()) {
+       _programs = programs.state {
     _programSubscription = programs.stream.listen((state) {
       _programs = state;
       _resync();
@@ -104,16 +92,12 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       _premium = premium;
       if (state.allowed == true) unawaited(_follow());
     });
-    unawaited(_checkAccess());
+    unawaited(check());
   }
 
   final PlanWorkoutReminders _planWorkout;
   final PlanMeasurementReminders _planMeasurement;
   final SyncReminders _sync;
-  final GetNotificationAccess _getAccess;
-  final RequestNotificationAccess _requestAccess;
-  final GetNotificationsAsked _getAsked;
-  final OpenNotificationSettings _openSettings;
   final RefreshTimeZone _refreshTimeZone;
   final FollowAnnouncements _followAnnouncements;
   final NotificationText Function(
@@ -167,43 +151,22 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       Log.e('notifications', 'time zone not refreshed: ${failure.message}');
     }
     _resync();
-    await _checkAccess();
+    await check();
   }
 
-  /// Asks the device to let the app notify, unless it already does; whether
-  /// it does.
+  @override
   Future<bool> allow() async {
     if (state.allowed == true) return true;
-    final result = await _requestAccess(const NoParams());
-    if (result.failureOrNull case final failure?) {
-      Log.e('notifications', 'permission not asked: ${failure.message}');
-    }
-    final allowed = result.valueOrNull ?? false;
-    if (!isClosed) emit(NotificationsState(allowed: allowed, asked: true));
+    final allowed = await super.allow();
     // Following needs the network; the answer must not wait for it.
     if (allowed) unawaited(_follow());
     return allowed;
   }
 
-  Future<void> openSettings() async {
-    final result = await _openSettings(const NoParams());
-    if (result.failureOrNull case final failure?) {
-      Log.e('notifications', 'settings not opened: ${failure.message}');
-    }
-  }
-
-  Future<void> _checkAccess() async {
-    final result = await _getAccess(const NoParams());
-    if (result.failureOrNull case final failure?) {
-      Log.e('notifications', 'permission unknown: ${failure.message}');
-    }
-    final allowed = result.valueOrNull;
-    final asked = allowed == true
-        ? true
-        : (await _getAsked(const NoParams())).valueOrNull;
-    if (isClosed) return;
-    emit(NotificationsState(allowed: allowed, asked: asked));
-    if (allowed == true) await _follow();
+  @override
+  Future<void> check() async {
+    await super.check();
+    if (!isClosed && state.allowed == true) await _follow();
   }
 
   /// One follow at a time, so a Premium change never interleaves its topic
