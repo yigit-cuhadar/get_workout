@@ -26,6 +26,9 @@ void main() {
   late DeviceAccountData data;
   late BodyPhotoWorld photos;
 
+  /// What the workout in progress was told, in order.
+  late List<String> workouts;
+
   Future<Directory> support() async => Directory('${directory.path}/support');
 
   setUp(() {
@@ -34,10 +37,13 @@ void main() {
     notifications = MockNotifications();
     firestore = MockFirestore();
     photos = BodyPhotoWorld();
+    workouts = [];
     data = DeviceAccountData(
       store,
       Future.value(notifications),
       support,
+      releaseWorkouts: (uid) async => workouts.add('release $uid'),
+      resumeWorkouts: () async => workouts.add('resume'),
       stopPhotoBackup: StopBodyPhotoBackup(photos.sync),
       resumePhotoBackup: ResumeBodyPhotoBackup(photos.sync),
       forgetPhotos: ForgetBodyPhotos(photos.sync),
@@ -71,7 +77,8 @@ void main() {
     expect(photos.queue.saved, {theirs: BackupState.upload});
   });
 
-  test('holding writes stops the photo backup until released', () async {
+  test('holding writes stops the workout and the photo backup until '
+      'released', () async {
     const mine = 'users/u1/photos/e1/front-1.jpg';
     photos.store.files[mine] = 'local/mine';
     photos.sync.start(Stream.value((id: 'u1', guest: false)));
@@ -80,6 +87,7 @@ void main() {
     await pumpEventQueue();
 
     await data.holdWrites('u1');
+    expect(workouts, ['release u1']);
     expect(photos.queue.saved, isEmpty);
     photos.backup.online = true;
     await photos.sync.upload([mine]);
@@ -87,6 +95,7 @@ void main() {
     expect(photos.backup.remote, isEmpty);
 
     await data.releaseWrites('u1');
+    expect(workouts, ['release u1', 'resume']);
     await photos.sync.upload([mine]);
     await pumpEventQueue();
     expect(photos.backup.remote.keys, [mine]);

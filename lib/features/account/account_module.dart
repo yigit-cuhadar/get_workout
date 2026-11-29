@@ -1,30 +1,23 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:cloud_functions/cloud_functions.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_notifications/forge_notifications.dart';
 import 'package:get_it/get_it.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../app/functions_region.dart';
+import '../analytics/domain/analytics.dart';
 import '../workout/presentation/active_workout_cubit.dart';
-import 'data/callable_account_repository.dart';
 import 'data/device_account_data.dart';
-import 'data/firestore_consent_repository.dart';
-import 'data/firestore_sync_repository.dart';
-import 'domain/account_repository.dart';
-import 'domain/account_usecases.dart';
-import 'domain/consent_repository.dart';
-import 'domain/sync_repository.dart';
-import 'presentation/consent_cubit.dart';
-import 'presentation/delete_account_cubit.dart';
-import 'presentation/sync_status_cubit.dart';
 
-/// Registers analytics consent, the sync status and account deletion. Needs `AuthModule`,
-/// `NotificationsModule`, `WorkoutModule` and `BodyModule` (whose kept
-/// workouts and photos deletion removes), and the [telemetry] that
-/// `forge_firebase`'s `initFirebase` returned.
-class AccountModule implements FeatureModule {
-  const AccountModule({required this.telemetry});
+/// Registers `forge_account` over `settings.analyticsConsent` of
+/// `users/{uid}` and the callable `deleteAccount` (SPEC's Cloud Functions),
+/// with what this device keeps of a user. Needs `AuthModule`,
+/// `NotificationsModule`, `WorkoutModule`, `BodyModule` (whose kept
+/// workouts and photos deletion removes) and `AnalyticsModule`, and the
+/// [telemetry] that `forge_firebase`'s `initFirebase` returned.
+class AppAccountModule implements FeatureModule {
+  const AppAccountModule({required this.telemetry});
 
   final Telemetry telemetry;
 
@@ -38,63 +31,28 @@ class AccountModule implements FeatureModule {
 
   @override
   void register(GetIt sl) {
+    // The settings feature writes the rest of `settings` with merges, so
+    // neither overwrites the other.
+    AccountModule(
+      telemetry: telemetry,
+      consentCollection: 'users',
+      consentField: 'settings.analyticsConsent',
+      deleteFunction: 'deleteAccount',
+      functionsRegion: functionsRegion,
+    ).register(sl);
     sl
-      ..registerSingleton<Telemetry>(telemetry)
-      ..registerLazySingleton<ConsentRepository>(
-        () => FirestoreConsentRepository(FirebaseFirestore.instance),
-      )
-      ..registerLazySingleton<AccountRepository>(
-        () => CallableAccountRepository(
-          FirebaseFunctions.instanceFor(
-            region: CallableAccountRepository.region,
-          ),
-          FirebaseAuth.instance,
-          FirebaseFirestore.instance,
-        ),
-      )
       ..registerLazySingleton<LocalAccountData>(
         () => DeviceAccountData(
           sl(),
           sl.getAsync<Notifications>(),
           getApplicationSupportDirectory,
+          releaseWorkouts: sl<ActiveWorkoutCubit>().releaseUser,
+          resumeWorkouts: sl<ActiveWorkoutCubit>().resumeUser,
           stopPhotoBackup: sl(),
           resumePhotoBackup: sl(),
           forgetPhotos: sl(),
         ),
       )
-      ..registerLazySingleton<SyncRepository>(
-        () => FirestoreSyncRepository(FirebaseFirestore.instance),
-      )
-      ..registerFactory(() => WatchBackedUp(sl()))
-      ..registerFactory(() => SyncStatusCubit(watchBackedUp: sl()))
-      ..registerFactory(() => WatchAnalyticsConsent(sl()))
-      ..registerFactory(() => SaveAnalyticsConsent(sl()))
-      ..registerFactory(() => FollowAnalyticsUser(sl()))
-      ..registerFactory(() => ApplyAnalyticsConsent(sl()))
-      ..registerLazySingleton(DeletionUnderway.new)
-      ..registerFactory(() => DeleteUserAccount(sl(), sl(), sl(), sl()))
-      ..registerLazySingleton(
-        () => ConsentCubit(
-          watchAuthUser: sl(),
-          getCurrentUser: sl(),
-          deletionUnderway: sl<DeletionUnderway>(),
-          watchConsent: sl(),
-          saveConsent: sl(),
-          followUser: sl(),
-          applyConsent: sl(),
-        ),
-      )
-      ..registerFactory(
-        () => DeleteAccountCubit(
-          getCurrentUser: sl(),
-          deleteAccount: sl(),
-          reauthenticate: sl(),
-          reauthenticateWithProvider: sl(),
-          reauthenticateWithAppleCode: sl(),
-          underway: sl(),
-          releaseWorkouts: sl<ActiveWorkoutCubit>().releaseUser,
-          resumeWorkouts: sl<ActiveWorkoutCubit>().resumeUser,
-        ),
-      );
+      ..registerLazySingleton<AccountEvents>(() => sl<Analytics>());
   }
 }

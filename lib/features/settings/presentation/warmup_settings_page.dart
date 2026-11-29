@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/widgets/settings_group.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workout/domain/warmups.dart';
 import '../../workout/presentation/widgets/set_bubble.dart';

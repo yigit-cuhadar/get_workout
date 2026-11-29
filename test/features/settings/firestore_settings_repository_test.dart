@@ -675,6 +675,14 @@ void main() {
     });
   });
 
+  test('save keeps the analytics consent forge_account writes', () async {
+    await user().set({
+      'settings': {'analyticsConsent': false},
+    });
+    await repository.saveSettings('u1', defaults);
+    expect((await user().get()).data()!['settings']['analyticsConsent'], false);
+  });
+
   test('the stream emits every change', () async {
     final light = defaults.copyWith(themePreference: ThemePreference.light);
     final emitted = repository.watchSettings('u1');

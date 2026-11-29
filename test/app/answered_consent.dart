@@ -1,6 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_workout/features/account/presentation/consent_cubit.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _AnsweredConsentCubit extends MockCubit<ConsentState>

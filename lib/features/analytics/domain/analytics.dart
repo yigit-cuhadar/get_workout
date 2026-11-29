@@ -1,3 +1,4 @@
+import 'package:forge_account/forge_account.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_purchases/forge_purchases.dart';
@@ -73,7 +74,7 @@ enum NotificationKind {
 /// The app's analytics: every event, user property and screen of SPEC's
 /// event plan, with its name and parameters, in one place. Never fails;
 /// drops everything while collection is off ([Telemetry]).
-class Analytics {
+class Analytics implements AccountEvents {
   const Analytics(this._telemetry);
   final Telemetry _telemetry;
 
@@ -121,6 +122,7 @@ class Analytics {
 
   Future<void> signOut() => _log('sign_out');
 
+  @override
   Future<void> accountDelete() => _log('account_delete');
 
   // Programs.
