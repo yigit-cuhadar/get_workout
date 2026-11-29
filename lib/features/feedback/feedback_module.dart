@@ -1,17 +1,15 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:device_info_plus/device_info_plus.dart';
+import 'dart:async';
+
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_review/forge_review.dart';
+import 'package:forge_support/forge_support.dart';
 import 'package:get_it/get_it.dart';
 
-import '../../core/device_details.dart';
-import 'data/firestore_feedback_repository.dart';
-import 'domain/feedback.dart';
-import 'domain/feedback_repository.dart';
-import 'domain/feedback_usecases.dart';
-import 'presentation/feedback_cubit.dart';
+import '../analytics/domain/analytics.dart';
 
-/// Registers the feedback form. Needs `AuthModule` for the current user.
+/// Registers forge_support's feedback form, with messages in
+/// `users/{uid}/feedback`. Needs `AuthModule` for the current user and the
+/// app's `DeviceDetailsSource` (`bootstrap`).
 class FeedbackModule implements FeatureModule {
   const FeedbackModule();
 
@@ -25,23 +23,11 @@ class FeedbackModule implements FeatureModule {
     cooldown: Duration(days: 30),
   );
 
+  static String _feedback(String uid) => 'users/$uid/feedback';
+
+  static void _sent() => unawaited(sl<Analytics>().feedbackSend());
+
   @override
-  void register(GetIt sl) {
-    sl
-      ..registerLazySingleton<FeedbackRepository>(
-        () => FirestoreFeedbackRepository(
-          FirebaseFirestore.instance,
-          PlatformDeviceDetails(DeviceInfoPlugin()),
-        ),
-      )
-      ..registerFactory(() => SendFeedback(sl()))
-      ..registerFactoryParam<FeedbackCubit, FeedbackSource, void>(
-        (source, _) => FeedbackCubit(
-          sendFeedback: sl(),
-          getCurrentUser: sl(),
-          source: source,
-          analytics: sl(),
-        ),
-      );
-  }
+  void register(GetIt sl) =>
+      const FeedbackFormModule(feedback: _feedback, onSent: _sent).register(sl);
 }

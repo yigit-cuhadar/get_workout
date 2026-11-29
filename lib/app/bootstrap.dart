@@ -5,7 +5,9 @@ import 'package:flutter/widgets.dart';
 import 'package:forge_app_gate/forge_app_gate.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
+import 'package:forge_device/forge_device.dart';
 import 'package:forge_firebase/forge_firebase.dart';
+import 'package:forge_messaging/forge_messaging.dart';
 import 'package:forge_remote_config/forge_remote_config.dart';
 import 'package:forge_review/forge_review.dart';
 
@@ -15,7 +17,6 @@ import '../features/analytics/analytics_module.dart';
 import '../features/calculators/calculators_module.dart';
 import '../features/calendar/calendar_module.dart';
 import '../features/cardio/cardio_module.dart';
-import '../features/devices/devices_module.dart';
 import '../features/exercises/exercises_module.dart';
 import '../features/feedback/feedback_module.dart';
 import '../features/generator/generator_module.dart';
@@ -90,8 +91,9 @@ Future<void> bootstrap(AppEnv env, FirebaseOptions options) async {
     healthModule(platform: defaultTargetPlatform, release: kReleaseMode),
     const StepsModule(),
     const BodyModule(),
+    const DeviceModule(),
     const FeedbackModule(),
-    const DevicesModule(),
+    DevicesModule(devices: (uid) => 'users/$uid/devices'),
     const ReviewModule(rules: FeedbackModule.reviewRules),
     SubscriptionModule(
       backend: purchasesBackend(

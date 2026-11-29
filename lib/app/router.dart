@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_auth/forge_auth.dart';
+import 'package:forge_support/forge_support.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/pages.dart';
@@ -39,8 +40,7 @@ import '../features/notifications/data/notification_payloads.dart';
 import '../features/generator/presentation/generator_page.dart';
 import '../features/generator/presentation/generator_preview_page.dart';
 import '../features/generator/presentation/generator_profile_question_page.dart';
-import '../features/feedback/domain/feedback.dart';
-import '../features/feedback/presentation/feedback_page.dart';
+import '../features/feedback/presentation/feedback_strings.dart';
 import '../features/profile/domain/user_profile.dart';
 import '../features/profile/presentation/onboarding_page.dart';
 import '../features/profile/presentation/onboarding_permissions_page.dart';
@@ -534,7 +534,7 @@ GoRouter buildRouter(
         routes: [
           ..._pickerRoutes(limit: WorkoutLimits.maxExercises, root: root),
           _workoutExercise(Routes.workoutExercise, ExerciseViewSource.workout),
-          _feedback(FeedbackSource.rating),
+          _feedback('rating'),
         ],
       ),
       _route(
@@ -648,7 +648,7 @@ GoRouter buildRouter(
                   _page('body_indices', 'bmi-ffmi', const BodyIndicesPage()),
                 ],
               ),
-              _feedback(FeedbackSource.rating),
+              _feedback('rating'),
             ],
           ),
           _tab(
@@ -1024,7 +1024,7 @@ GoRouter buildRouter(
                 pageBuilder: (_, state) =>
                     _pushed(state, const BarPlatesPage()),
               ),
-              _feedback(FeedbackSource.profile),
+              _feedback('profile'),
               _route(
                 'warmup_settings',
                 path: 'warmups',
@@ -1145,10 +1145,19 @@ GoRoute _workoutExercise(
   ),
 );
 
-GoRoute _feedback(FeedbackSource source) => _route(
+/// The feedback form, opened from [source], stored with the message:
+/// `profile` (Profile › Help & feedback) or `rating` ("Write to us" after
+/// answering "Not really" to the review prompt).
+GoRoute _feedback(String source) => _route(
   'feedback',
   path: 'feedback',
-  pageBuilder: (_, state) => _pushed(state, FeedbackPage(source: source)),
+  pageBuilder: (context, state) => _pushed(
+    state,
+    FeedbackPage(
+      source: source,
+      strings: localizedFeedbackStrings(AppLocalizations.of(context)),
+    ),
+  ),
 );
 
 /// Every pushed page; see [AppPage]. go_router's own page for a `builder`
