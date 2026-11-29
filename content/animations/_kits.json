@@ -1958,5 +1958,18 @@
       {"cyl": [{"foot": "L", "at": [0.21, 0.2, -0.02]}, {"foot": "R", "at": [-0.21, 0.2, -0.02]}], "r": 0.012, "colour": "steel"},
       {"cyl": [{"foot": "L", "at": [0.08, 0.172, -0.01]}, {"foot": "R", "at": [-0.08, 0.172, -0.01]}], "r": 0.02, "colour": "pad"}
     ]
+  },
+  "suspension_trainer_feet": {
+    "status": "draft",
+    "values": {"ay": -0.65, "az": 2.4, "top": 2.9, "sy": -0.043, "sz": 0.055},
+    "pieces": [
+      {"box": [0, "$ay", "$top"], "size": [0.8, 0.08, 0.08]},
+      {"cyl": [[0, "$ay", "$az"], [0, "$ay", "$top"]], "r": 0.012, "colour": "plate"},
+      {"ball": [0, "$ay", "$az"], "r": 0.022, "colour": "steel"},
+      {"cyl": [[0, "$ay", "$az"], {"foot": "L", "at": [0, "$sy", "$sz"]}], "r": 0.012, "colour": "plate"},
+      {"cyl": [{"foot": "L", "at": [0, 0.025, 0.035]}, {"foot": "L", "at": [0, 0.025, 0.075]}], "r": 0.068, "colour": "pad"},
+      {"cyl": [[0, "$ay", "$az"], {"foot": "R", "at": [0, "$sy", "$sz"]}], "r": 0.012, "colour": "plate"},
+      {"cyl": [{"foot": "R", "at": [0, 0.025, 0.035]}, {"foot": "R", "at": [0, 0.025, 0.075]}], "r": 0.068, "colour": "pad"}
+    ]
   }
 }
