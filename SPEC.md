@@ -21,8 +21,8 @@ Updated 2026-11-29. Keep this block and Open true with every change.
   2. The App Review result, then what waits on it (Open › Waits outside).
   3. Google Play, once the owner has created the app there (Open › Waits
      outside › Google Play).
-  4. Once the seven new languages are merged (2026-11-29): their content on
-     prod and the generator texts (Open › An agent can do now).
+  4. The generator texts of the seven new languages (Open › An agent can do
+     now); their content is on dev and prod (2026-11-29, #316).
 - **Waits on the owner**: Apple trader status for the EU countries; two
   playback details to draw and ask; checks on a real device (Open); in Play Console,
   creating the app, inviting the service account and uploading the first
@@ -221,9 +221,6 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **New languages on prod**: once the languages PR is merged, import the
-  content to prod (`tool/import_content.dart --project getworkout-prod`;
-  dev got it on 2026-11-29).
 - **Generator texts in the new languages**: `content/generator/rules.json`
   has es, de, fr, pt, it, ja and ko for the splits and body-part days, but
   the import leaves published rules to the panel, so neither project has
