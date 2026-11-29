@@ -11,7 +11,7 @@ Updated 2026-11-29. Keep this block and Open true with every change.
   main, the exercise page redesign included (#303, #309, #311). iOS 1.0.0
   (build 7) was submitted to App Review on 2026-11-24; its result is not
   known here. TestFlight builds 8-15 followed (2026-11-25 to 2026-11-27).
-  345 of 419 live exercises have an approved animation. Android builds and
+  357 of 419 live exercises have an approved animation. Android builds and
   runs (2026-11-29, emulator against dev), release bundles are signed with
   the upload key, and the Play service account exists; the Play Console
   account is in verification.
@@ -202,7 +202,7 @@ animations, whose "Where it stands" entry is kept current)
 - [x] Solver on the phone — the pose solver and the gear builder in Dart, in a Forge package (`forge_motion`)
 - [x] Recipes in Firestore — the import writes approved recipes to `exercises/{id}/animation/main`, rules, the app reads and caches them
 - [x] Animations in the app — Exercise detail's first card with the movement and muscles tabs and the mistake chips, the workout's play button and its sheet, both body models — plays on the simulator
-- [ ] All exercises — batches by family, most popular first, each exercise with its correct form and its mistakes, each batch passing the checks and the Reviewer — every live exercise has an approved recipe (2026-11-29: 345 of 419 live exercises approved)
+- [ ] All exercises — batches by family, most popular first, each exercise with its correct form and its mistakes, each batch passing the checks and the Reviewer — every live exercise has an approved recipe (2026-11-29: 357 of 419 live exercises approved)
 
 After release (owner's list, 2026-11-19; not before the first release):
 - Health improvements.
@@ -230,18 +230,20 @@ behaviour and traps are under Feature notes.
   them; publish them as a new rules version on dev and prod (the panel's
   split editor or a one-off publish), merging into the live rules by split
   id. Until then those names fall back to English.
-- **Next animation batch** (Features, Group 15): 74 live exercises have no
-  recipe. Many left need a kit not built yet (rack, plates, sled, more
-  machines). Read Feature notes ›
+- **Next animation batch** (Features, Group 15): 62 live exercises have no
+  recipe, most of them with bands or the suspension trainer. Read Feature notes ›
   Exercise animations: Where it stands, then A batch, step by step (it starts with `python3 tool/animation/batch.py`). Sample every clip frame by frame for body
   parts inside gear: the owner caught feet passing through a box.
-- **Animations, jump rope**: `ex_jump_rope` is held: a rope swinging round
-  the body needs a gear piece that turns, which kits cannot draw yet (a
-  `forge_motion` and `recipe.py` change, released in a build before the
-  recipe goes to prod).
-- **Animations, `ex_pull_up` fix** (2026-11-29): the bar passes up to 1.6 cm
-  into the head and neck mid-rep on both bodies; set it to `fix` and
-  correct it in the next batch.
+- **Animations that need `forge_motion`** (2026-11-29, the owner: held
+  until one change brings them together; each new piece goes into
+  `recipe.py`, `pose.py`, `validate.py` and `forge_motion` together, and
+  its recipes reach prod only after an app build with it is out):
+  `ex_jump_rope` (a gear piece that turns round the body),
+  `ex_kettlebell_snatch` (a kit value set per pose: the bell hangs from the
+  hand, then rests on the forearm), `ex_banded_glute_bridge` (a kit point
+  on the knee or thigh), `ex_sled_push` (a loop that travels forward), and
+  the battle rope's "using only the hands" mistake, `shown: false` until
+  movers can measure from a pose other than the first key.
 - **Exercise page parts** (2026-11-26, 2026-11-27): studio component cards and Widgetbook
   use cases are owed for the stage (its Widgetbook use cases exist), the playing-mistake strip, the page's tab bar (Material's TabBar in Forge's theme, no Forge component yet), the
   motion view, the playback buttons, the workout card's play button and the
@@ -1560,14 +1562,11 @@ files, not here.
 - **Where it stands** (keep this entry current): built end to end and on
   main; animations play in exercise detail and on the open workout card
   for every approved recipe, solved on the phone by `forge_motion`.
-  Recipes approved: 345 of 419 live exercises (the last 19 on
-  2026-11-29: bands, machines, rings and suspension), and all 67 kits;
-  dev and prod hold all of them since 2026-11-29. Not started: about 74
-  exercises (more machines, rack, plates, sled and small groups), the
-  jump rope (Open), and those skipped for gear
-  without a kit (a rack, plates) or, like the
-  kettlebell snatch and clean, by their session. What is open is under
-  Open.
+  Recipes approved: 357 of 419 live exercises (the last 12 on
+  2026-11-29, with fixes to `ex_pull_up` and `ex_back_extension`), and all
+  78 kits; dev and prod hold all of them since 2026-11-29. Not started:
+  about 62 exercises (mostly bands and suspension), four held for a
+  `forge_motion` change (Open). What is open is under Open.
 - **Tools** (`tool/animation/`; prerequisites under Operations; each
   script's header says what it does, and
   `recipe.py`'s is the reference of the recipe and kit format):
