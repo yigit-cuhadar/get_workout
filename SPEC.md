@@ -56,7 +56,8 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   language (`l10n.<code>`), a missing language falling back to English. The seven
   were put on dev and prod on 2026-11-29: content by the import, the
   generator texts as rules version 5 on both (published by `import`, since
-  the import leaves published rules to the panel). The
+  the import leaves published rules to the panel). The same day `sendAnnouncement`
+  and the admin panel were deployed to both projects with every language. The
   app follows the phone's language (one it lacks gives English) and
   Profile › Appearance › Language overrides it. The Turkish rules below hold
   for every language: exercise names, training terms, split terms and day
