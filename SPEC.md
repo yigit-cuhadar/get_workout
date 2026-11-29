@@ -141,10 +141,10 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   the admin panel, must match). The shared functions are the forge's
   `forge_functions` package (every one but the generator's; 2026-11-29),
   configured with the app's values in `src/config.ts`; the generator's are
-  one file per function. All are exported from `src/index.ts`; logic takes its Admin SDK access as a parameter so
-  `npm test` (lint, build, `node --test`) runs without an emulator; CI runs
-  it. Deploying is the Architect's step, never an agent's (the command is
-  under Operations).
+  one file per function. All are exported from `src/index.ts`; logic takes
+  its Admin SDK access as a parameter so `npm test` (lint, build,
+  `node --test`) runs without an emulator; CI runs it. Deploying is the
+  Architect's step, never an agent's (the command is under Operations).
 - **Dependencies** (2026-11-22): everything current, upgraded from an
   analysis; versions are in `pubspec.yaml` and `functions/package.json`.
   Held back: TypeScript at 6.0 (typescript-eslint does not support 7 yet);
