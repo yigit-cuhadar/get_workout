@@ -6,13 +6,12 @@ import 'package:forge_ui/forge_ui.dart';
 import '../../../core/widgets/featured_card.dart';
 import '../../../l10n/app_localizations.dart';
 import 'premium.dart';
-import 'premium_trial_cubit.dart';
 import 'subscription_summary.dart';
 import 'subscription_text.dart';
 
 /// The Profile tab's Premium card. For a free user a [PlanCard]: Premium's
 /// name with the store's trial as a tag, its benefits checked and Get
-/// Premium (the paywall); needs a [PremiumTrialCubit] above. Otherwise a
+/// Premium (the paywall); needs a [TrialCubit] above. Otherwise a
 /// [FeaturedCard] prompt: the user's state as the title over what Premium
 /// is, with the store's manage page for a subscriber. No action while the
 /// status is unknown or for Premium with no expiry.
@@ -53,7 +52,7 @@ class _FreeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final trial = context.watch<PremiumTrialCubit>().state;
+    final trial = context.watch<TrialCubit>().state;
     return PlanCard(
       title: l10n.premiumTitle,
       tag: trial == null

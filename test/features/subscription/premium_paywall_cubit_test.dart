@@ -39,7 +39,7 @@ void main() {
       getOffering: GetPaywallOffering(store),
       purchasePlan: PurchasePlan(store),
       restorePurchases: RestorePurchases(store),
-      getLayout: GetPaywallLayout(config),
+      getLayout: GetPaywallLayout(config, key: paywallLayoutKey),
       isPremium: () => premium,
       moment: moment,
     );
@@ -109,7 +109,7 @@ void main() {
       restorePurchases: RestorePurchases(
         FakePurchasesRepository(plans: fakePlans),
       ),
-      getLayout: GetPaywallLayout(config),
+      getLayout: GetPaywallLayout(config, key: paywallLayoutKey),
       isPremium: () => false,
     );
     await cubit.load();

@@ -105,8 +105,8 @@ extension PremiumGate on BuildContext {
   Future<void> paywallMoment(PaywallMoment moment) async {
     final settings = read<SettingsCubit>();
     final due = paywallMomentDue(
-      moment,
-      premium: switch (premiumStatusOf(read<EntitlementCubit>().state)) {
+      moment.tip,
+      entitled: switch (premiumStatusOf(read<EntitlementCubit>().state)) {
         PremiumStatus.unknown => null,
         PremiumStatus.free => false,
         PremiumStatus.premium => true,

@@ -25,7 +25,7 @@ void main() {
   Future<void> launch(WidgetTester tester, {bool hard = true}) async {
     await app.startAs(tester, guest);
     app.store.metadata = {dismissibleKey: !hard};
-    gate = HardPaywallGate(
+    gate = hardPaywallGate(
       router: app.router,
       entitlement: app.entitlement,
       offeringHard: GetOfferingHard(GetPaywallOffering(app.store)),

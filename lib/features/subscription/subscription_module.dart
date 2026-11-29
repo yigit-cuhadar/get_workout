@@ -14,7 +14,6 @@ import 'domain/subscription_usecases.dart';
 import 'presentation/fake_store_controls.dart';
 import 'presentation/premium.dart';
 import 'presentation/premium_paywall_cubit.dart';
-import 'presentation/premium_trial_cubit.dart';
 import 'presentation/purchaser_session.dart';
 
 /// The RevenueCat entitlement every Premium product is attached to.
@@ -121,13 +120,14 @@ class SubscriptionModule implements FeatureModule {
       ..registerFactory(
         () => GetPaywallLayout(
           sl(),
-          kDebugMode ? sl<PaywallLayoutOverride>() : null,
+          key: paywallLayoutKey,
+          override: kDebugMode ? sl<PaywallLayoutOverride>() : null,
         ),
       )
       ..registerFactory(() => GetPaywallOffering(sl()))
-      ..registerFactory(() => GetPremiumTrial(sl()))
-      ..registerFactory(() => GetOfferingHard(sl()))
-      ..registerFactory(() => PremiumTrialCubit(sl()))
+      ..registerFactory(() => GetTrial(sl<GetPaywallOffering>()))
+      ..registerFactory(() => GetOfferingHard(sl<GetPaywallOffering>()))
+      ..registerFactory(() => TrialCubit(sl()))
       ..registerFactoryParam<PremiumPaywallCubit, PaywallMoment?, void>(
         (moment, _) => PremiumPaywallCubit(
           getOffering: sl<GetPaywallOffering>(),

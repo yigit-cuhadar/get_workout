@@ -1,4 +1,5 @@
 import 'package:forge_core/forge_core.dart';
+import 'package:forge_purchases/forge_purchases.dart';
 
 import '../../../features/subscription/domain/paywall_layout.dart';
 
