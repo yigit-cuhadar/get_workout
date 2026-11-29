@@ -7,7 +7,8 @@ import 'settings_cubit.dart';
 
 /// The locale `MaterialApp` is given for [language]; null when automatic,
 /// so it picks from the phone's languages itself.
-Locale? appLocale(AppLanguage language) => chosenLocale(language.code);
+Locale? appLocale(AppLanguage language) =>
+    chosenLocale(language.code, AppLocalizations.supportedLocales);
 
 /// The app's language when automatic: the phone's first language the app
 /// has, else English (the first supported), the way `MaterialApp` picks it.

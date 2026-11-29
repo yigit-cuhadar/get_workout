@@ -7,20 +7,21 @@ import '../../settings/domain/user_settings.dart';
 import '../domain/rest_notifications.dart';
 
 /// [RestNotifications] over the app's local notifications, waiting until
-/// they are initialised. That the user was asked on this device is an
-/// empty file in [_directory].
+/// they are initialised. The device's permission is [_access]'s, which
+/// notes every request; that the user was asked about the rest
+/// notification on this device is an empty file in [_directory].
 class DeviceRestNotifications implements RestNotifications {
   const DeviceRestNotifications(
     this._notifications,
     this._directory,
-    this._asked, {
+    this._access, {
     required this.channelName,
     required this.channelDescription,
   });
 
   final Future<Notifications> _notifications;
   final Future<Directory> Function() _directory;
-  final NotificationsAskedMarker _asked;
+  final NotificationAccessRepository _access;
 
   /// What the system's notification settings call the channel of [alert].
   final String Function(RestAlert alert) channelName;
@@ -49,20 +50,12 @@ class DeviceRestNotifications implements RestNotifications {
   static const id = 1;
 
   @override
-  Future<Result<bool>> allowed() async =>
-      (await (await _notifications).status()).map(
-        (permission) => permission == NotificationPermission.granted,
-      );
+  Future<Result<bool>> allowed() => _access.allowed();
 
   @override
   Future<Result<bool>> request() async {
+    final granted = await _access.request();
     final notifications = await _notifications;
-    final granted = (await notifications.request()).map(
-      (permission) => permission == NotificationPermission.granted,
-    );
-    if (granted.isOk && (await _asked.set()).failureOrNull != null) {
-      Log.e('rest', 'notifications not remembered as asked');
-    }
     if (granted.valueOrNull == true &&
         (await notifications.canScheduleExact()).valueOrNull == false) {
       // Refused or failed, the notification falls back to an inexact alarm.
