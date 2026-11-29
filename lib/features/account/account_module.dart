@@ -21,6 +21,15 @@ class AppAccountModule implements FeatureModule {
 
   final Telemetry telemetry;
 
+  /// Where each user's analytics consent is stored: the settings feature
+  /// writes the rest of `settings` with merges, so neither overwrites the
+  /// other.
+  static const consentCollection = 'users';
+  static const consentField = 'settings.analyticsConsent';
+
+  /// The callable that deletes an account (`functions/src/index.ts`).
+  static const deleteFunction = 'deleteAccount';
+
   /// Call right after `initFirebase`, before anything uses
   /// Firestore: removes the offline copy a deleted account left.
   static Future<void> clearDeletedAccountCache() =>
@@ -31,13 +40,11 @@ class AppAccountModule implements FeatureModule {
 
   @override
   void register(GetIt sl) {
-    // The settings feature writes the rest of `settings` with merges, so
-    // neither overwrites the other.
     AccountModule(
       telemetry: telemetry,
-      consentCollection: 'users',
-      consentField: 'settings.analyticsConsent',
-      deleteFunction: 'deleteAccount',
+      consentCollection: consentCollection,
+      consentField: consentField,
+      deleteFunction: deleteFunction,
       functionsRegion: functionsRegion,
     ).register(sl);
     sl
