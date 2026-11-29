@@ -1,19 +1,24 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forge_purchases/forge_purchases.dart';
+import 'package:forge_purchases/paywall.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/subscription/domain/paywall_moment.dart';
 
 void main() {
   test('onboarding once per user; a workout every time', () {
-    bool due(PaywallMoment moment) => paywallMomentDue(
-      moment.tip,
-      entitled: false,
-      seen: {Tip.onboardingPaywall},
-    );
+    const seen = {Tip.onboardingPaywall};
 
-    expect(due(PaywallMoment.onboarding), isFalse);
+    expect(PaywallMoment.onboarding.shownIn(seen), isTrue);
+    expect(PaywallMoment.onboarding.shownIn(const {}), isFalse);
     expect(PaywallMoment.workoutDone.tip, isNull);
-    expect(due(PaywallMoment.workoutDone), isTrue);
+    expect(PaywallMoment.workoutDone.shownIn(seen), isFalse);
+    expect(PaywallMoment.workoutDone.shownIn(null), isNull);
+    expect(
+      paywallMomentDue(
+        entitled: false,
+        shown: PaywallMoment.onboarding.shownIn(seen),
+      ),
+      isFalse,
+    );
   });
 
   test('a workout offers it on the 1st, 4th, 7th and so on', () {

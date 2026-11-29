@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_purchases/forge_purchases.dart';
+import 'package:forge_remote_config/forge_remote_config.dart';
 import 'package:get_it/get_it.dart';
 
 import '../analytics/domain/analytics.dart';
@@ -35,6 +36,10 @@ PurchasesBackend purchasesBackend({
   }
   return release ? const UnavailableBackend() : const FakeBackend(fakePlans);
 }
+
+/// Reads the paywall layout's code from [config], for [GetPaywallLayout].
+String Function() readPaywallLayout(RemoteConfigRepository config) =>
+    () => config.getString(paywallLayoutKey);
 
 /// The fake store's plans, as SPEC's monetization decision describes them,
 /// each with the App Store's win-back offer of a free month.
@@ -119,8 +124,7 @@ class SubscriptionModule implements FeatureModule {
       )
       ..registerFactory(
         () => GetPaywallLayout(
-          sl(),
-          key: paywallLayoutKey,
+          readPaywallLayout(sl()),
           override: kDebugMode ? sl<PaywallLayoutOverride>() : null,
         ),
       )

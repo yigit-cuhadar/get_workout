@@ -105,13 +105,14 @@ extension PremiumGate on BuildContext {
   Future<void> paywallMoment(PaywallMoment moment) async {
     final settings = read<SettingsCubit>();
     final due = paywallMomentDue(
-      moment.tip,
       entitled: switch (premiumStatusOf(read<EntitlementCubit>().state)) {
         PremiumStatus.unknown => null,
         PremiumStatus.free => false,
         PremiumStatus.premium => true,
       },
-      seen: settings.state.loaded ? settings.state.settings.seenTips : null,
+      shown: moment.shownIn(
+        settings.state.loaded ? settings.state.settings.seenTips : null,
+      ),
     );
     if (!due) return;
     if (moment.tip case final tip?) unawaited(settings.tipSeen(tip));

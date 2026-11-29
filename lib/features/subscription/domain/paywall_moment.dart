@@ -1,4 +1,4 @@
-import 'package:forge_purchases/forge_purchases.dart';
+import 'package:forge_purchases/paywall.dart';
 
 import '../../settings/domain/user_settings.dart';
 
@@ -19,8 +19,13 @@ enum PaywallMoment {
   const PaywallMoment(this.tip);
 
   /// Marks a moment shown once per user in `settings.seenTips`; null for
-  /// one that is not once ([paywallMomentDue]).
+  /// one that is not once.
   final Tip? tip;
+
+  /// Whether this moment was shown to the user whose `settings.seenTips`
+  /// is [seen], for [paywallMomentDue]: never for one that is not once;
+  /// null while the settings are unknown.
+  bool? shownIn(Set<Tip>? seen) => seen?.contains(tip);
 
   /// Whether the store setup can make this moment's paywall not
   /// dismissible ([offeringDismissible]); every other paywall always is.

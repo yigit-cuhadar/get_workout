@@ -51,7 +51,6 @@ import 'package:get_workout/features/settings/domain/settings_usecases.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:get_workout/features/subscription/domain/paywall_moment.dart';
-import 'package:get_workout/features/subscription/domain/paywall_layout.dart';
 import 'package:get_workout/features/subscription/domain/subscription_usecases.dart';
 import 'package:get_workout/features/subscription/presentation/premium_paywall_cubit.dart';
 import 'package:get_workout/features/subscription/subscription_module.dart';
@@ -747,8 +746,11 @@ class TrainingWorld {
           purchasePlan: PurchasePlan(store),
           restorePurchases: RestorePurchases(store),
           getLayout: GetPaywallLayout(
-            FakeRemoteConfigRepository(SubscriptionModule.remoteConfigDefaults),
-            key: paywallLayoutKey,
+            readPaywallLayout(
+              FakeRemoteConfigRepository(
+                SubscriptionModule.remoteConfigDefaults,
+              ),
+            ),
           ),
           isPremium: () => premium,
           moment: moment,
