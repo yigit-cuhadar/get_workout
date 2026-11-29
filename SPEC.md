@@ -5,7 +5,7 @@ To resume, read Now and Open, then only the sections they point to.
 
 ## Now
 
-Updated 2026-11-29. Keep this block and Open true with every change.
+Updated 2026-11-30. Keep this block and Open true with every change.
 
 - **State**: feature groups 1-14 and the animation code of Group 15 are on
   main, the exercise page redesign included (#303, #309, #311). iOS 1.0.0
@@ -14,7 +14,10 @@ Updated 2026-11-29. Keep this block and Open true with every change.
   382 of 419 live exercises have an approved animation. Android builds and
   runs (2026-11-29, emulator against dev), release bundles are signed with
   the upload key, and the Play service account exists; the Play Console
-  account is in verification.
+  account is in verification. Generic code moved to Forge v0.66.0
+  (forge_admin, forge_support, forge_device, forge_account, forge_functions
+  and changes to five other packages); `functions/` uses forge_functions'
+  release asset. Nothing is deployed from it yet.
 - **Next**:
   1. The next animation batch (Feature notes › Exercise animations: Where it
      stands, then A batch, step by step).
@@ -225,15 +228,6 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Forge moves land** (2026-11-29): the integration branch
-  `integration/forge-moves` uses the new and changed forge packages
-  (forge_admin, forge_support, forge_device, forge_account, forge_functions;
-  devices in forge_messaging, paywall mechanics and layout in
-  forge_purchases, the notification permission flow in forge_notifications,
-  locale resolution and SettingsGroup in forge_ui) through local overrides.
-  It lands after the forge PR is merged and tagged: every forge `ref` (app
-  and `widgetbook/`) moves to the tag, `functions/package.json` to the tag's
-  `forge_functions` release asset (`npm install`), then the app PR.
 - **Next after the moves** (the owner's picks, 2026-11-29): the remaining
   generic app code to Forge (`lib/core` helpers such as
   UserStreamFollower, unsaved changes, AppPage, the text and number

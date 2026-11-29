@@ -13,7 +13,7 @@
   "dependencies": {
     "firebase-admin": "^14.5.1",
     "firebase-functions": "^7.4.0",
-    "forge_functions": "file:../../../.worktrees/forge-functions/packages/forge_functions"
+    "forge_functions": "https://github.com/yigit-cuhadar/MobileAppForge/releases/download/v0.66.0/forge_functions-0.66.0.tgz"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

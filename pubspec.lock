@@ -353,7 +353,7 @@ packages:
     source: hosted
     version: "0.8.0"
   device_info_plus:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: device_info_plus
       sha256: ade1c36f8355d6284c98e4a47992ea263887ed3d1acb281e37635dd45f04c4aa
@@ -716,12 +716,30 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  forge_account:
+    dependency: "direct main"
+    description:
+      path: "packages/forge_account"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
+    source: git
+    version: "0.1.0"
+  forge_admin:
+    dependency: "direct main"
+    description:
+      path: "packages/forge_admin"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
+    source: git
+    version: "0.1.0"
   forge_app_gate:
     dependency: "direct main"
     description:
       path: "packages/forge_app_gate"
-      ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
-      resolved-ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
       url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
     source: git
     version: "0.1.0"
@@ -729,8 +747,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/forge_auth"
-      ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
-      resolved-ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
       url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
     source: git
     version: "0.1.0"
@@ -738,8 +756,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/forge_camera"
-      ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
-      resolved-ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
       url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
     source: git
     version: "0.1.0"
@@ -747,8 +765,17 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/forge_core"
-      ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
-      resolved-ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
+    source: git
+    version: "0.1.0"
+  forge_device:
+    dependency: "direct main"
+    description:
+      path: "packages/forge_device"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
       url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
     source: git
     version: "0.1.0"
@@ -756,8 +783,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/forge_firebase"
-      ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
-      resolved-ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
       url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
     source: git
     version: "0.1.0"
@@ -765,8 +792,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/forge_health"
-      ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
-      resolved-ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
       url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
     source: git
     version: "0.1.0"
@@ -774,8 +801,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/forge_live_activity"
-      ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
-      resolved-ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
       url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
     source: git
     version: "0.1.0"
@@ -783,8 +810,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/forge_messaging"
-      ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
-      resolved-ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
       url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
     source: git
     version: "0.1.0"
@@ -792,8 +819,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/forge_model_viewer"
-      ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
-      resolved-ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
       url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
     source: git
     version: "0.2.0"
@@ -801,8 +828,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/forge_motion"
-      ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
-      resolved-ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
       url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
     source: git
     version: "0.1.1"
@@ -810,8 +837,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/forge_notifications"
-      ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
-      resolved-ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
       url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
     source: git
     version: "0.1.0"
@@ -819,8 +846,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/forge_purchases"
-      ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
-      resolved-ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
       url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
     source: git
     version: "0.1.0"
@@ -828,8 +855,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/forge_remote_config"
-      ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
-      resolved-ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
       url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
     source: git
     version: "0.1.0"
@@ -837,8 +864,17 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/forge_review"
-      ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
-      resolved-ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
+    source: git
+    version: "0.1.0"
+  forge_support:
+    dependency: "direct main"
+    description:
+      path: "packages/forge_support"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
       url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
     source: git
     version: "0.1.0"
@@ -846,8 +882,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/forge_ui"
-      ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
-      resolved-ref: "7a5822f8f9c261916e9352195f28f562d20c5bd4"
+      ref: d1bfafc74da344b60f40548affe53d3f52f00709
+      resolved-ref: d1bfafc74da344b60f40548affe53d3f52f00709
       url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
     source: git
     version: "0.2.0"
@@ -1196,7 +1232,7 @@ packages:
     source: hosted
     version: "2.2.0"
   package_info_plus:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: package_info_plus
       sha256: "73ef2cd5c11a7548f9b7f6fc2a4f6113de2e64aa2a70de63feede95548822908"
