@@ -1442,6 +1442,28 @@
       {"cyl": [{"foot": "$side", "at": ["$cx", -0.084, -0.064]}, {"foot": "$side", "at": ["$cx", -0.11, -0.064]}], "r": 0.064, "colour": "pad"}
     ]
   },
+  "band_post_grips": {
+    "status": "draft",
+    "values": {"h": 1.2, "half": 0.09, "jy": -0.06, "jz": 0},
+    "pieces": [
+      {"box": [0, 0, "$h"], "size": [0.112, 0.092, 0.03], "colour": "pad"},
+      {"cyl": [[0, 0.046, "$h"], {"grips": [0, "$jy", "$jz"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"between": [{"grips": [0, 0, 0]}, {"grips": ["$half", 0, 0]}], "t": -1}, {"grips": ["$half", 0, 0]}], "r": 0.012, "colour": "pad"},
+      {"cyl": [{"grips": ["$half", 0, 0]}, {"grips": [0, "$jy", "$jz"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"between": [{"grips": [0, 0, 0]}, {"grips": ["$half", 0, 0]}], "t": -1}, {"grips": [0, "$jy", "$jz"]}], "r": 0.009, "colour": "pad"}
+    ]
+  },
+  "band_foot_grips": {
+    "status": "draft",
+    "values": {"side": "R", "half": 0.09, "jy": 0, "jz": -0.05, "fy": -0.06, "fz": -0.098, "ty": 0.1},
+    "pieces": [
+      {"cyl": [{"foot": "$side", "at": [0, "$fy", "$fz"]}, {"foot": "$side", "at": [0, "$ty", "$fz"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"foot": "$side", "at": [0, "$ty", "$fz"]}, {"grips": [0, "$jy", "$jz"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"between": [{"grips": [0, 0, 0]}, {"grips": ["$half", 0, 0]}], "t": -1}, {"grips": ["$half", 0, 0]}], "r": 0.012, "colour": "pad"},
+      {"cyl": [{"grips": ["$half", 0, 0]}, {"grips": [0, "$jy", "$jz"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"between": [{"grips": [0, 0, 0]}, {"grips": ["$half", 0, 0]}], "t": -1}, {"grips": [0, "$jy", "$jz"]}], "r": 0.009, "colour": "pad"}
+    ]
+  },
   "post_handle": {
     "status": "approved",
     "values": {"h": 1.1},
