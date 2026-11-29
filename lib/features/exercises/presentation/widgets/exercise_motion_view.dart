@@ -87,9 +87,10 @@ class _ExerciseMotionViewState extends State<ExerciseMotionView> {
         'pad': p.lineStrong,
         'plate': p.inkMuted,
         'floor': p.surfaceSunken,
+        'floor_mark': Color.lerp(p.surfaceSunken, p.lineStrong, 0.25)!,
         'shadow': Color.lerp(p.surfaceSunken, p.lineStrong, 0.6)!,
       },
-      groundParts: const {'floor', 'shadow'},
+      groundParts: const {'floor', 'floor_mark', 'shadow'},
       markerColor: p.danger,
     );
     return SizedBox(
