@@ -182,6 +182,14 @@ void main() {
       'travel': [0],
     });
     expect(errors(), ['ex_a.json: travel must be [x, y] metres']);
+
+    for (final short in [
+      [0, 0],
+      [0.1, -0.2],
+    ]) {
+      write('ex_a.json', {...recipe(keys: ending), 'travel': short});
+      expect(errors(), ['ex_a.json: travel must be at least 0.25 m a loop']);
+    }
   });
 
   test('a mistake\'s own gear names existing kits', () {
@@ -203,8 +211,8 @@ void main() {
     );
 
     expect(errors(), [
-      'ex_a.json: approved, but kit bench is not',
-      'ex_a.json: mistake line 0 gear names no kit rings',
+      'ex_a.json: mistake line 0: approved, but kit bench is not',
+      'ex_a.json: mistake line 0: gear names no kit rings',
     ]);
   });
 

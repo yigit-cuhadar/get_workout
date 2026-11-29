@@ -9,15 +9,15 @@
            the cycle)
   gear     [{"kit": name, "at"?: [x, y, z], "turn"?: degrees, ...values}]
   travel?  [x, y] metres the body moves over the floor per loop (forward is
-           -y). Every foot not given in a bone, standing or lifted, is then
-           given in the floor's frame, which moves back under the body at an
-           even speed: at t of a loop of T seconds, a floor point q is drawn
-           at q - travel * t / T. So a standing foot stays put on the floor,
-           and the last key puts every foot travel further on than the
-           first. The floor shows `floor_mark` lines across the travel,
+           -y), at least LEAST_TRAVEL long. Every foot not given in a bone,
+           standing or lifted, is then given in the floor's frame, which
+           moves back under the body at an even speed: at t of a loop of T
+           seconds, a floor point q is drawn at q - travel * t / T. So a
+           standing foot stays put on the floor, and the last key puts
+           every foot travel further on than the first. The floor shows `floor_mark` lines across the travel,
            about FLOOR_MARKS apart, moving with it and cut to the disc
-           (`floor_marks`); the disc, the shadow and the gear stay in the
-           body's frame.
+           (`floor_marks`); the disc and the shadow stay in the body's
+           frame, and so do fixed gear points.
   mistakes [{"line": index into the catalogue's mistakes, "status", "ring":
            [bones], "poses": {name: changed fields, or a new pose}, "keys"?,
            "gear"?: in place of the recipe's for this clip}], or
@@ -72,6 +72,7 @@ CATALOGUE = os.path.join(HERE, "..", "..", "content", "exercises")
 STATUSES = ("draft", "review", "approved", "fix")
 PLACING = ("kit", "at", "turn")
 FLOOR_MARKS = 0.5  # metres between the floor's marks, about
+LEAST_TRAVEL = 0.25  # metres per loop: less, and the marks cannot wrap evenly
 
 
 def load(exercise):
@@ -144,6 +145,11 @@ def filled(value, values):
     return values[value[1:]] if isinstance(value, str) and value.startswith("$") else value
 
 
+def use_values(kit, use):
+    """A use's values before any pose sets them: the kit's, then the use's."""
+    return kit.get("values", {}) | {k: v for k, v in use.items() if k not in PLACING}
+
+
 def uses_of(recipe, mistake=None):
     """The gear of the correct form, or of mistake number `mistake`."""
     own = recipe["mistakes"][mistake].get("gear") if mistake is not None else None
@@ -178,7 +184,7 @@ def gear_of(recipe, mistake=None, kit_set=None):
     poses, keys = poses_of(recipe, mistake), keys_of(recipe, mistake)
     for use in uses_of(recipe, mistake):
         kit = kit_set[use["kit"]]
-        values = kit.get("values", {}) | {k: v for k, v in use.items() if k not in PLACING}
+        values = use_values(kit, use)
         turn, at = rot_z(use.get("turn", 0)), np.array(use.get("at", (0, 0, 0)), float)
         placed.append((kit, values, turn, at))
     anchors = {}

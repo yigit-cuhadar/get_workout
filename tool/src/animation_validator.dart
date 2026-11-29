@@ -4,12 +4,16 @@
 // tool/animation/validate.py.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:get_workout/features/exercises/domain/content_rules.dart';
 
 const kitsFile = '_kits.json';
 const recipeStatuses = {'draft', 'review', 'approved', 'fix'};
 const kitStatuses = {'draft', 'approved'};
+
+/// Metres a travelling recipe moves a loop at least, as in recipe.py.
+const leastTravel = 0.25;
 
 /// A recipe file, `content/animations/<id>.json`.
 class RecipeEntry {
@@ -122,12 +126,18 @@ List<String> _recipeProblems(
   final poseNames = poses is Map ? poses.keys.toSet() : const <Object?>{};
   if (poseNames.isEmpty) problems.add('poses must be a non-empty object');
   final travel = data['travel'];
-  if (travel != null &&
-      (travel is! List || travel.length != 2 || travel.any((v) => v is! num))) {
-    problems.add('travel must be [x, y] metres');
+  switch (travel) {
+    case null:
+      break;
+    case [final num x, final num y]:
+      if (math.sqrt(x * x + y * y) < leastTravel) {
+        problems.add('travel must be at least $leastTravel m a loop');
+      }
+    default:
+      problems.add('travel must be [x, y] metres');
   }
   final gear = data['gear'];
-  problems.addAll(_gearProblems(gear, kits, recipe.isApproved, 'gear'));
+  problems.addAll(_gearProblems(gear, kits, recipe.isApproved));
   problems.addAll(
     _keyProblems(
       data['keys'],
@@ -166,9 +176,10 @@ List<String> _recipeProblems(
     final own = mistake['poses'];
     final ownGear = mistake['gear'];
     if (ownGear != null) {
-      problems.addAll(
-        _gearProblems(ownGear, kits, recipe.isApproved, '$where gear'),
-      );
+      problems.addAll([
+        for (final problem in _gearProblems(ownGear, kits, recipe.isApproved))
+          '$where: $problem',
+      ]);
     }
     problems.addAll(
       _keyProblems(
@@ -194,21 +205,20 @@ int _mistakeCount(ExerciseEntry exercise) {
   ].reduce((a, b) => a < b ? a : b);
 }
 
-/// A list of kit uses ([where]), each naming a kit of [kits], only approved
-/// ones in an approved recipe.
+/// A list of kit uses, each naming a kit of [kits], only approved ones in an
+/// approved recipe.
 List<String> _gearProblems(
   Object? gear,
   Map<String, Object?> kits,
   bool approved,
-  String where,
 ) {
-  if (gear is! List) return ['$where must be a list'];
+  if (gear is! List) return ['gear must be a list'];
   final problems = <String>[];
   for (final use in gear) {
     final name = use is Map ? use['kit'] : null;
     final kit = kits[name];
     if (kit == null) {
-      problems.add('$where names no kit $name');
+      problems.add('gear names no kit $name');
     } else if (approved && kit is Map && kit['status'] != 'approved') {
       problems.add('approved, but kit $name is not');
     }

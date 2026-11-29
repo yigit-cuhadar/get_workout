@@ -54,10 +54,7 @@
    "clavicle": [
     0,
     0
-   ],
-   "values": {
-    "spin": 0
-   }
+   ]
   },
   "high": {
    "extends": "low",

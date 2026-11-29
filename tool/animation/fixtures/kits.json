@@ -349,5 +349,48 @@
     "colour": "plate"
    }
   ]
+ },
+ "foot_tracker": {
+  "status": "approved",
+  "movers": {
+   "track": {
+    "follows": {
+     "foot": "L",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "along": [
+     1,
+     0,
+     0
+    ],
+    "from": "right_ahead_2"
+   }
+  },
+  "pieces": [
+   {
+    "box": {
+     "at": [
+      0.6,
+      0,
+      0.15
+     ],
+     "with": "track"
+    },
+    "size": [
+     0.1,
+     0.1,
+     0.3
+    ]
+   }
+  ]
  }
 }

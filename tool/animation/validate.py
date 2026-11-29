@@ -61,18 +61,32 @@ def check(name):
         for k, v in kits.get(use["kit"], {}).get("values", {}).items()
         if isinstance(v, (int, float))
     }
-    travel = spec.get("travel")
-    if travel is not None and (len(travel) != 2 or not all(isinstance(v, (int, float)) for v in travel)):
-        bad(f"travel {travel} is not [x, y] metres")
-    for pose_name, pose in recipe.poses_of(spec).items():
-        if set(pose) - POSE_KEYS:
-            bad(f"pose {pose_name!r} has unknown fields {sorted(set(pose) - POSE_KEYS)}")
-        for value, number in pose.get("values", {}).items():
-            if value not in declared or not isinstance(number, (int, float)):
-                bad(f"pose {pose_name!r} sets {value!r}, which no kit of the recipe declares as a number")
-        for hand in ("hand", "hand_L", "hand_R"):
-            if len(pose.get(hand, {}).get("thumb", (0, 0))) != 2:
-                return bad(f"pose {pose_name!r}: a thumb is [roll, swing]")
+    travel, broken = spec.get("travel"), False
+    if travel is not None:
+        if len(travel) != 2 or not all(isinstance(v, (int, float)) for v in travel):
+            bad(f"travel {travel} is not [x, y] metres")
+            broken = True
+        elif np.hypot(*travel) < recipe.LEAST_TRAVEL:
+            bad(f"travel {travel} is shorter than {recipe.LEAST_TRAVEL} m a loop")
+            broken = True
+    # The correct form's poses, then each shown mistake's that differ.
+    checked = {}
+    for i, m in [(None, None)] + [(i, m) for i, m in enumerate(spec["mistakes"]) if m.get("shown", True)]:
+        for pose_name, pose in recipe.poses_of(spec, i).items():
+            label = f"pose {pose_name!r}" if i is None else f"mistake {m['line']} pose {pose_name!r}"
+            if pose_name in checked and checked[pose_name] == pose:
+                continue
+            checked.setdefault(pose_name, pose)
+            if set(pose) - POSE_KEYS:
+                bad(f"{label} has unknown fields {sorted(set(pose) - POSE_KEYS)}")
+            for value, number in pose.get("values", {}).items():
+                if value not in declared or not isinstance(number, (int, float)):
+                    bad(f"{label} sets {value!r}, which no kit of the recipe declares as a number")
+            for hand in ("hand", "hand_L", "hand_R"):
+                thumb = pose.get(hand, {}).get("thumb", (0, 0))
+                if len(thumb) != 2 or not all(isinstance(v, (int, float)) for v in thumb):
+                    bad(f"{label}: a thumb is [roll, swing] in degrees")
+                    broken = True
 
     lines = catalogue[name]["l10n"]["en"].get("mistakes", []) if not fixture else [m["line"] for m in spec["mistakes"]]
     seen = [m["line"] for m in spec["mistakes"]]
@@ -87,6 +101,8 @@ def check(name):
         elif not mistake.get("why"):
             bad(f"mistake {mistake['line']} is not shown and does not say why")
 
+    if broken:
+        return
     clips = [(None, "correct form", recipe.clip(spec), [])]
     clips += [
         (i, f"mistake {m['line']}", recipe.clip(spec, i), m["ring"])
@@ -97,9 +113,15 @@ def check(name):
         times = [t for t, _ in keys]
         if times[0] != 0 or times != sorted(times):
             bad(f"{label}: keys must start at 0 and run forward")
-        cycles = {k: v for use in recipe.uses_of(spec, mistake) for k, v in kits.get(use["kit"], {}).get("cycle", {}).items()}
-        if not ends_where_it_starts(keys, travel, cycles):
+        uses = [(kits[use["kit"]], use) for use in recipe.uses_of(spec, mistake) if use["kit"] in kits]
+        if not ends_where_it_starts(keys, travel, uses):
             bad(f"{label}: keys must end on the first pose" + (", every foot travel further on" if travel else ""))
+        # A mover measures from a pose of the clip that a key uses.
+        named = {pose for _, pose in recipe.keys_of(spec, mistake)}
+        froms = {mover["from"] for kit, _ in uses for mover in kit.get("movers", {}).values() if "from" in mover}
+        if froms - named:
+            bad(f"{label}: a mover measures from {sorted(froms - named)}, which no key of the clip uses")
+            continue
         gear = recipe.gear_of(spec, mistake, kits)
 
         def at_key(t, pose):
@@ -111,13 +133,18 @@ def check(name):
                 bad(f"{label}: no joints {sorted(set(ring) - set(rig.bones))}")
             start = normalized(keys[0][1])
             first = (*rig.solve(start), start["values"])
-            for t, pose in keys:
+            for k, (t, pose) in enumerate(keys):
                 pose = at_key(t, pose)
                 solved = (*rig.solve(pose), pose["values"])
                 for limb, miss in rig.missed.items():
                     if miss > REACH:
                         bad(f"{label} at {t}s on the {body} body: {limb} ends {miss * 100:.1f} cm short of its target")
-                for kind, m, _ in gear(rig, solved, first):
+                for piece, (kind, m, _) in enumerate(gear(rig, solved, first)):
+                    # The phone carries each piece on from where the first key
+                    # puts it, so it must have a size there.
+                    size = abs(np.linalg.det(m[:3, :3]))
+                    if k == 0 and not size > 1e-12:
+                        bad(f"{label} on the {body} body: gear piece {piece} ({kind}) has no size at the first key")
                     r = 1 if kind == "cyl" else 0.5
                     low = min((m[:3, :3] @ (x, y, z) + m[:3, 3])[2] for x in (-r, r) for y in (-r, r) for z in (-0.5, 0.5))
                     if kind == "box" and low < FLOOR:
@@ -134,25 +161,29 @@ def check(name):
                     bad(f"{label}: foot {side} steps to or from a foot given in a bone")
 
 
-def ends_where_it_starts(keys, travel, cycles):
+def ends_where_it_starts(keys, travel, uses):
     """The last key is the first pose, or, with travel or a kit's cycle, one
-    that is the same in the body's frame and modulo the cycles."""
+    that is the same in the body's frame, with every use's values the same
+    or, for a value its kit cycles, whole cycles on. `uses` are the clip's
+    (kit, use)."""
     first, last = keys[0][1], keys[-1][1]
     if first is last:
-        return not travel or not any(travel)
-    if not travel and not cycles:
+        return not travel
+    if not travel and not any(kit.get("cycle") for kit, _ in uses):
         return False
     a, b = normalized(first), normalized(last)
     if travel:
         b = on_floor(b, np.asarray(travel, float))
-    values_a, values_b = a.pop("values"), b.pop("values")
-    if set(values_a) != set(values_b):
-        return False
-    for name, va in values_a.items():
-        period = cycles.get(name)
-        turned = (values_b[name] - va) % period if period else values_b[name] - va
-        if not (np.isclose(turned, 0) or (period and np.isclose(turned, period))):
-            return False
+    given_a, given_b = a.pop("values"), b.pop("values")
+    for kit, use in uses:
+        base = recipe.use_values(kit, use)
+        for name, value in base.items():
+            va, vb = given_a.get(name, value), given_b.get(name, value)
+            if va == vb:
+                continue
+            period = kit.get("cycle", {}).get(name)
+            if not period or not np.isclose(((vb - va) / period + 0.5) % 1, 0.5):
+                return False
 
     def same(x, y):
         if isinstance(x, dict):

@@ -13,8 +13,10 @@ of travel `ahead`}, and per sample `floor_marks`: [distance ahead of the
 disc's centre, half length] of every mark cut to that disc, the same marks
 in the same order at every sample (recipe.floor_marks).
 
-The synthetic recipes of the formats' newer fields are in fixtures/, with
-their kits; forge_motion's fixtures hold the older ones.
+The synthetic recipes of the format's newer fields are in fixtures/, with
+their kits. forge_motion's test fixtures hold the older ones and copies of
+these: the copies are kept by hand, so a change here is copied there and
+its golden.json written again.
 """
 
 import json
