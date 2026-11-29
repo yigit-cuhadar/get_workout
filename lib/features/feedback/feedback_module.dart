@@ -7,9 +7,9 @@ import 'package:get_it/get_it.dart';
 
 import '../analytics/domain/analytics.dart';
 
-/// Registers forge_support's feedback form, with messages in
-/// `users/{uid}/feedback`. Needs `AuthModule` for the current user and the
-/// app's `DeviceDetailsSource` (`bootstrap`).
+/// Registers forge_support's feedback form, with messages in [path].
+/// Needs `AuthModule` for the current user and forge_device's
+/// `DeviceModule`.
 class FeedbackModule implements FeatureModule {
   const FeedbackModule();
 
@@ -23,11 +23,19 @@ class FeedbackModule implements FeatureModule {
     cooldown: Duration(days: 30),
   );
 
-  static String _feedback(String uid) => 'users/$uid/feedback';
+  /// The id of each user's feedback collection, which the admin panel's
+  /// support inbox reads as a collection group. It must match
+  /// `firestore.rules` (`match /feedback/{id}` and the collection-group
+  /// match), `firestore.indexes.json` and `THREAD_PATH` in
+  /// `functions/src/send_support_reply.ts`.
+  static const collection = 'feedback';
+
+  /// User [uid]'s feedback collection.
+  static String path(String uid) => 'users/$uid/$collection';
 
   static void _sent() => unawaited(sl<Analytics>().feedbackSend());
 
   @override
   void register(GetIt sl) =>
-      const FeedbackFormModule(feedback: _feedback, onSent: _sent).register(sl);
+      const FeedbackFormModule(feedback: path, onSent: _sent).register(sl);
 }

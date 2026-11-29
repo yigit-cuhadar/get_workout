@@ -93,7 +93,7 @@ Future<void> bootstrap(AppEnv env, FirebaseOptions options) async {
     const BodyModule(),
     const DeviceModule(),
     const FeedbackModule(),
-    DevicesModule(devices: (uid) => 'users/$uid/devices'),
+    const DevicesModule(devices: NotificationsModule.devices),
     const ReviewModule(rules: FeedbackModule.reviewRules),
     SubscriptionModule(
       backend: purchasesBackend(
