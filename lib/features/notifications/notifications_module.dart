@@ -10,7 +10,6 @@ import '../settings/domain/user_settings.dart';
 import '../settings/presentation/app_language.dart';
 import 'data/device_notification_repository.dart';
 import 'data/notification_payloads.dart';
-import 'data/notifications_asked_marker.dart';
 import 'domain/notification_repository.dart';
 import 'domain/notifications_usecases.dart';
 import 'domain/reminder_plan.dart';
@@ -66,10 +65,13 @@ class NotificationsModule implements FeatureModule {
         return notifications;
       })
       ..registerLazySingleton<NotificationRepository>(
-        () => DeviceNotificationRepository(sl.getAsync<Notifications>(), sl()),
+        () => DeviceNotificationRepository(sl.getAsync<Notifications>()),
       )
       ..registerLazySingleton(
         () => const NotificationsAskedMarker(getApplicationSupportDirectory),
+      )
+      ..registerLazySingleton<NotificationAccessRepository>(
+        () => DeviceNotificationAccess(sl.getAsync<Notifications>(), sl()),
       )
       ..registerFactory(() => GetNotificationAccess(sl()))
       ..registerFactory(() => RequestNotificationAccess(sl()))

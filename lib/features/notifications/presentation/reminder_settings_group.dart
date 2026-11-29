@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:forge_notifications/forge_notifications.dart';
 import 'package:forge_ui/forge_ui.dart';
 
 import '../../../core/widgets/choice_sheet.dart';
@@ -11,7 +12,7 @@ import '../../settings/domain/user_settings.dart';
 import '../../settings/presentation/first_weekday.dart';
 import '../../settings/presentation/settings_cubit.dart';
 import '../domain/reminder_settings_changes.dart';
-import 'notification_permission.dart';
+import 'notification_permission_strings.dart';
 import 'notifications_cubit.dart';
 
 /// The Reminders group of the settings, led by a notice while the device
@@ -46,6 +47,8 @@ class ReminderSettingsGroup extends StatelessWidget {
       }
       return turnOnNotifying(
         context,
+        access: context.read<NotificationsCubit>(),
+        strings: localizedNotificationPermissionStrings(l10n),
         reason: l10n.remindersPermissionReason,
         store: () async => update(change),
       );

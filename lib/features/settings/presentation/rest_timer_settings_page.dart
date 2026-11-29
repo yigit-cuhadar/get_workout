@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:forge_notifications/forge_notifications.dart';
 import 'package:forge_ui/forge_ui.dart';
 
 import '../../../core/widgets/choice_sheet.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../notifications/presentation/notification_permission.dart';
+import '../../notifications/presentation/notification_permission_strings.dart';
+import '../../notifications/presentation/notifications_cubit.dart';
 import '../../programs/presentation/program_text.dart';
 import '../../workout/presentation/rest_timer_cubit.dart';
 import '../domain/user_settings.dart';
@@ -13,7 +15,7 @@ import 'settings_section.dart';
 
 /// The rest timer's settings, from Profile's Workout group: the switch,
 /// then, while it is on, the default rest, the notification and the
-/// sound. Needs [SettingsCubit], [RestTimerCubit] and `NotificationsCubit`
+/// sound. Needs [SettingsCubit], [RestTimerCubit] and [NotificationsCubit]
 /// above it.
 class RestTimerSettingsPage extends StatelessWidget {
   const RestTimerSettingsPage({super.key});
@@ -86,9 +88,12 @@ class RestTimerSettingsPage extends StatelessWidget {
 Future<void> _setNotify(BuildContext context, bool on) {
   final rest = context.read<RestTimerCubit>();
   if (!on) return rest.setNotify(false);
+  final l10n = AppLocalizations.of(context);
   return turnOnNotifying(
     context,
-    reason: AppLocalizations.of(context).restNotifyPermissionReason,
+    access: context.read<NotificationsCubit>(),
+    strings: localizedNotificationPermissionStrings(l10n),
+    reason: l10n.restNotifyPermissionReason,
     store: () => rest.setNotify(true),
   );
 }

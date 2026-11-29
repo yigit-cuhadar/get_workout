@@ -4,6 +4,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
+import 'package:forge_notifications/forge_notifications.dart';
 import 'package:get_workout/features/body/domain/body_entry.dart';
 import 'package:get_workout/features/body/domain/body_repository.dart';
 import 'package:get_workout/features/body/domain/body_usecases.dart';
@@ -32,7 +33,7 @@ class MockProgramListCubit extends MockCubit<ProgramListState>
     implements ProgramListCubit {}
 
 class MockNotificationRepository extends Mock
-    implements NotificationRepository {}
+    implements NotificationRepository, NotificationAccessRepository {}
 
 class MockFollowAnnouncements extends Mock implements FollowAnnouncements {}
 
@@ -610,7 +611,10 @@ void main() {
       final cubit = build();
       await pumpEventQueue();
 
-      expect(cubit.state, const NotificationsState(allowed: true, asked: true));
+      expect(
+        cubit.state,
+        const NotificationAccessState(allowed: true, asked: true),
+      );
       verify(() => announcements(_en)).called(1);
 
       await cubit.resumed();
@@ -624,13 +628,16 @@ void main() {
       await pumpEventQueue();
       expect(
         cubit.state,
-        const NotificationsState(allowed: false, asked: true),
+        const NotificationAccessState(allowed: false, asked: true),
       );
       verifyNever(() => announcements(any()));
 
       expect(await cubit.allow(), isTrue);
 
-      expect(cubit.state, const NotificationsState(allowed: true, asked: true));
+      expect(
+        cubit.state,
+        const NotificationAccessState(allowed: true, asked: true),
+      );
       await pumpEventQueue();
       verify(() => announcements(_en)).called(1);
       await cubit.close();
@@ -660,7 +667,7 @@ void main() {
       expect(await cubit.allow(), isFalse);
       expect(
         cubit.state,
-        const NotificationsState(allowed: false, asked: true),
+        const NotificationAccessState(allowed: false, asked: true),
       );
       await cubit.close();
     });
@@ -672,14 +679,14 @@ void main() {
       await pumpEventQueue();
       expect(
         cubit.state,
-        const NotificationsState(allowed: false, asked: false),
+        const NotificationAccessState(allowed: false, asked: false),
       );
 
       requestGrants = false;
       expect(await cubit.allow(), isFalse);
       expect(
         cubit.state,
-        const NotificationsState(allowed: false, asked: true),
+        const NotificationAccessState(allowed: false, asked: true),
       );
       await cubit.close();
     });
