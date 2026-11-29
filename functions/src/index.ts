@@ -1,34 +1,70 @@
 import { initializeApp } from "firebase-admin/app";
 import { setGlobalOptions } from "firebase-functions/v2";
+import {
+  adminDeleteUserFunction,
+  adminFindUserFunction,
+  adminGetUserFunction,
+  adminGrantPremiumFunction,
+  adminListUsersFunction,
+  adminRevokePremiumFunction,
+  adminSetAdminFunction,
+  appSettingsGetFunction,
+  appSettingsHistoryFunction,
+  appSettingsPublishFunction,
+  cancelAnnouncementFunction,
+  dashboardNightlyFunction,
+  dashboardRangeFunction,
+  dashboardRefreshFunction,
+  deleteAccountFunction,
+  guestCleanupFunction,
+  revenueCatWebhookFunction,
+  sendAnnouncementFunction,
+  sendScheduledAnnouncementFunction,
+  sendSupportReplyFunction,
+} from "forge_functions";
 
-import { REGION } from "./config";
+import {
+  REGION,
+  adminUsersConfig,
+  announcementsConfig,
+  appSettingsConfig,
+  dashboardConfig,
+  deleteAccountConfig,
+  guestCleanupConfig,
+  revenueCatWebhookConfig,
+  supportReplyConfig,
+} from "./config";
 
 initializeApp();
 setGlobalOptions({ region: REGION });
 
-// One export per function, each in a file of its own.
-export { appSettingsGet } from "./app_settings/app_settings_get";
-export { appSettingsHistory } from "./app_settings/app_settings_history";
-export { appSettingsPublish } from "./app_settings/app_settings_publish";
-export { cancelAnnouncement } from "./cancel_announcement";
-export { dashboardNightly } from "./dashboard/dashboard_nightly";
-export { dashboardRange } from "./dashboard/dashboard_range";
-export { dashboardRefresh } from "./dashboard/dashboard_refresh";
-export { deleteAccount } from "./delete_account";
+// One export per function. The shared ones are the forge's, configured in
+// `config.ts`; the generator's are the app's own, each in a file.
+export const appSettingsGet = appSettingsGetFunction(appSettingsConfig);
+export const appSettingsHistory = appSettingsHistoryFunction(appSettingsConfig);
+export const appSettingsPublish = appSettingsPublishFunction(appSettingsConfig);
+export const cancelAnnouncement = cancelAnnouncementFunction(announcementsConfig);
+export const dashboardNightly = dashboardNightlyFunction(dashboardConfig);
+export const dashboardRange = dashboardRangeFunction(dashboardConfig);
+export const dashboardRefresh = dashboardRefreshFunction(dashboardConfig);
+export const deleteAccount = deleteAccountFunction(deleteAccountConfig);
 export { generateProgram } from "./generator/generate_program";
 export { generatorRulesCheck } from "./generator/generator_rules_check";
 export { generatorRulesGet } from "./generator/generator_rules_get";
 export { generatorRulesHistory } from "./generator/generator_rules_history";
 export { generatorRulesPublish } from "./generator/generator_rules_publish";
-export { guestCleanupNightly } from "./guest_cleanup";
-export { revenueCatWebhook } from "./revenuecat_webhook";
-export { sendAnnouncement } from "./send_announcement";
-export { sendScheduledAnnouncement } from "./send_scheduled_announcement";
-export { sendSupportReply } from "./send_support_reply";
-export { adminDeleteUser } from "./users/admin_delete_user";
-export { adminFindUser } from "./users/admin_find_user";
-export { adminGetUser } from "./users/admin_get_user";
-export { adminGrantPremium } from "./users/admin_grant_premium";
-export { adminListUsers } from "./users/admin_list_users";
-export { adminRevokePremium } from "./users/admin_revoke_premium";
-export { adminSetAdmin } from "./users/admin_set_admin";
+export const guestCleanupNightly = guestCleanupFunction(guestCleanupConfig);
+export const revenueCatWebhook = revenueCatWebhookFunction(
+  revenueCatWebhookConfig,
+);
+export const sendAnnouncement = sendAnnouncementFunction(announcementsConfig);
+export const sendScheduledAnnouncement =
+  sendScheduledAnnouncementFunction(announcementsConfig);
+export const sendSupportReply = sendSupportReplyFunction(supportReplyConfig);
+export const adminDeleteUser = adminDeleteUserFunction(adminUsersConfig);
+export const adminFindUser = adminFindUserFunction(adminUsersConfig);
+export const adminGetUser = adminGetUserFunction(adminUsersConfig);
+export const adminGrantPremium = adminGrantPremiumFunction(adminUsersConfig);
+export const adminListUsers = adminListUsersFunction(adminUsersConfig);
+export const adminRevokePremium = adminRevokePremiumFunction(adminUsersConfig);
+export const adminSetAdmin = adminSetAdminFunction(adminUsersConfig);

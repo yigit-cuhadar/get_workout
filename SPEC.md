@@ -138,8 +138,10 @@ App-wide decisions only. How each feature behaves is under Feature notes.
 - **Cloud Functions** (`functions/`): TypeScript, 2nd gen, all in
   `europe-west1` (`src/config.ts`; the app's one Dart constant
   `functionsRegion` in `lib/app/functions_region.dart`, used by the app and
-  the admin panel, must match). One file per function, exported from
-  `src/index.ts`; logic takes its Admin SDK access as a parameter so
+  the admin panel, must match). The shared functions are the forge's
+  `forge_functions` package (every one but the generator's; 2026-11-29),
+  configured with the app's values in `src/config.ts`; the generator's are
+  one file per function. All are exported from `src/index.ts`; logic takes its Admin SDK access as a parameter so
   `npm test` (lint, build, `node --test`) runs without an emulator; CI runs
   it. Deploying is the Architect's step, never an agent's (the command is
   under Operations).
@@ -641,28 +643,30 @@ only, JPEG, max 5 MB.
 
 ### Cloud Functions
 
-All exported from `functions/src/index.ts`. Inputs, outputs and refusal
-codes (a machine-readable `details.reason`, which the app and the panel
-map on) are in each function's file; below is what the code cannot say.
+All exported from `functions/src/index.ts`, configured in
+`functions/src/config.ts`. Inputs, outputs and refusal codes (a
+machine-readable `details.reason`, which the app and the panel map on) are
+in each function's file, the shared ones in the forge's
+`packages/forge_functions/src`; below is what the code cannot say.
 Every admin function needs the `admin` custom claim, set by
 `tool/set_admin.sh` (Operations › Google access token).
 
-- `guestCleanupNightly` (scheduled, `guest_cleanup.ts`; 2026-11-24):
+- `guestCleanupNightly` (scheduled; 2026-11-24):
   deletes every guest (no linked provider) the app has not used for 90
   days and that has no `entitlements/{uid}`, exactly as `deleteAccount`
   does. This also removes the guests left behind by signing in to an
   existing account.
-- `revenueCatWebhook` (HTTPS, `revenuecat_webhook.ts`, secret
+- `revenueCatWebhook` (HTTPS, secret
   `REVENUECAT_WEBHOOK_AUTHORIZATION`): writes `entitlements/{uid}`;
   Feature notes › Subscription and paywall.
-- `deleteAccount` (callable, `delete_account.ts`): for the signed-in
+- `deleteAccount` (callable): for the signed-in
   caller deletes `users/{uid}` recursively, `entitlements/{uid}`, Storage
   `users/{uid}/`, then the auth user last, so a partial failure can be
   retried; every step succeeds when nothing is left. A non-guest must
   have signed in within the last 5 minutes. With a fresh Apple
   authorization code it first revokes the user's Apple tokens, with a
   client secret signed with the `APPLE_SIGN_IN_KEY` secret (the .p8 of key
-  W3KP8AP8K2; team, key and client id are constants in `apple.ts`); if
+  W3KP8AP8K2; team, key and client id are in `config.ts`); if
   Apple refuses, nothing is deleted. Once the auth user is gone it deletes
   `entitlements/{uid}` once more, so a webhook event racing the deletion
   leaves nothing; later events skip the uid. RevenueCat keeps its customer
@@ -682,7 +686,7 @@ Every admin function needs the `admin` custom claim, set by
   task delivered twice sends nothing, and a failed send is recorded, never
   retried. A test goes only to the caller's own devices' push tokens
   (`users/{uid}/devices`) and is not recorded.
-- `sendSupportReply` (admin callable, `send_support_reply.ts`, secret
+- `sendSupportReply` (admin callable, secret
   `SUPPORT_GMAIL_APP_PASSWORD`, the Gmail app password of
   getworkout.support@gmail.com): emails the reply through Gmail SMTP from
   that address to the thread's `email`, keeps it under the thread's
@@ -691,7 +695,8 @@ Every admin function needs the `admin` custom claim, set by
   failure that certainly happened before the mail was handed over records
   it `failed`; timeouts and dropped connections leave it `sending`, never
   sent again.
-- The panel's Users pages (admin callables in `functions/src/users/`,
+- The panel's Users pages (admin callables; the workout fields are the app's,
+  `functions/src/users/extras.ts`;
   secret `REVENUECAT_API_KEY`, a v2 key; a 403 from RevenueCat is a key
   without the permission): `adminListUsers`, `adminFindUser`,
   `adminGetUser`, `adminGrantPremium`, `adminRevokePremium`,
@@ -718,8 +723,8 @@ Every admin function needs the `admin` custom claim, set by
   version; it writes `generator/rules`, its write-once version copy and
   `generator/options` in one transaction.
 - `appSettingsGet`, `appSettingsPublish`, `appSettingsHistory` (admin
-  callables, `functions/src/app_settings`): the app's Remote Config
-  template, only the keys of the app's defaults (`KEYS` in `settings.ts`).
+  callables): the app's Remote Config template, only the keys of the
+  app's defaults (`appSettingsConfig.keys` in `config.ts`).
   A publish writes only the changed keys' default values and keeps
   conditional values, other parameters, groups and conditions; it is
   refused as stale when the template changed since it was loaded, and as
@@ -728,7 +733,8 @@ Every admin function needs the `admin` custom claim, set by
   restores version N]`) is how the history knows who published: the Admin
   SDK's own user is the service account.
 - `dashboardNightly` (scheduled), `dashboardRange`, `dashboardRefresh`
-  (admin callables, `functions/src/dashboard`): the admin Dashboard's
+  (admin callables; the workout metrics are the app's,
+  `functions/src/dashboard/metrics.ts`): the admin Dashboard's
   numbers; Feature notes › Analytics.
 
 ## Design
@@ -860,7 +866,8 @@ files, not here.
   real purchase reaches it seconds to minutes later. Features treat a
   server refusal of premium content as locked, whatever the client says.
   On dev, `tool/set_premium.sh` writes the entitlement for demos.
-- **RevenueCat webhook** (`functions/src/revenuecat_webhook.ts`; what each
+- **RevenueCat webhook** (the forge's
+  `packages/forge_functions/src/revenuecat_webhook.ts`; what each
   event type writes and the `{reason}` every response carries, visible in
   RevenueCat's delivery log, are in that file and its tests, which use the
   docs' sample events). Contract:
@@ -3042,7 +3049,8 @@ admin panel's Dashboard, not in a separate dashboard tool.
   `firebase_crashlytics` and `firebase_sessions` on dev and prod (2026-11-21).
   Open: `analytics_<property>` (daily `events_` tables) gets a 14-month
   default table expiration once its first export lands.
-- **Dashboard functions** (`functions/src/dashboard`): the Dashboard reads
+- **Dashboard functions** (`forge_functions`; the workout metrics in
+  `functions/src/dashboard/metrics.ts`): the Dashboard reads
   BigQuery and RevenueCat's metrics through admin-only functions, never from
   the browser. Each project has its own panel: the prod panel shows prod data,
   the dev panel dev data. `dashboardNightly` (09:00 Europe/Istanbul) and the
