@@ -55,14 +55,12 @@ void main() {
       File('firestore.indexes.json').readAsStringSync(),
       contains('"collectionGroup": "${FeedbackModule.collection}"'),
     );
-    final threadPath = RegExp(r'const THREAD_PATH = /(.*)/;')
-        .firstMatch(
-          File('functions/src/send_support_reply.ts').readAsStringSync(),
-        )!
-        .group(1)!;
     expect(
-      RegExp(threadPath).hasMatch('${FeedbackModule.path('u1')}/abc'),
-      isTrue,
+      File('functions/src/config.ts').readAsStringSync(),
+      contains(
+        'threads: { parent: "users", collection: '
+        '"${FeedbackModule.collection}" }',
+      ),
     );
   });
 
@@ -74,7 +72,7 @@ void main() {
   test('the reply function is the one the functions export', () {
     expect(
       File('functions/src/index.ts').readAsStringSync(),
-      contains('export { ${SupportAdminModule.replyFunction} }'),
+      contains('export const ${SupportAdminModule.replyFunction} ='),
     );
   });
 }
