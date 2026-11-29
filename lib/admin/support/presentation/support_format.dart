@@ -1,8 +1,13 @@
 import 'package:forge_core/forge_core.dart';
+import 'package:forge_support/forge_support.dart';
 import 'package:intl/intl.dart';
 
 import '../../shell/admin_text.dart';
-import '../domain/support_thread.dart';
+
+/// The subject and sender every reply goes out with
+/// (`functions/src/send_support_reply.ts`).
+const replySubject = 'Re: Your message to GetWorkout';
+const supportAddress = 'getworkout.support@gmail.com';
 
 String threadStatusLabel(ThreadStatus status) => switch (status) {
   ThreadStatus.unreplied => 'New',

@@ -8,10 +8,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_app_gate/forge_app_gate.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
+import 'package:forge_messaging/forge_messaging.dart';
 import 'package:forge_notifications/forge_notifications.dart';
 import 'package:forge_purchases/forge_purchases.dart';
 
-import '../features/devices/presentation/device_session.dart';
 import '../features/body/body_module.dart';
 import '../features/account/presentation/consent_cubit.dart';
 import '../features/account/presentation/delete_account_cubit.dart';

@@ -110,8 +110,16 @@ dependencies:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
       ref: 7a5822f8f9c261916e9352195f28f562d20c5bd4
       path: packages/forge_messaging
-  device_info_plus: ^13.3.0
-  package_info_plus: ^10.2.2
+  forge_support:
+    git:
+      url: https://github.com/yigit-cuhadar/MobileAppForge.git
+      ref: 7a5822f8f9c261916e9352195f28f562d20c5bd4
+      path: packages/forge_support
+  forge_device:
+    git:
+      url: https://github.com/yigit-cuhadar/MobileAppForge.git
+      ref: 7a5822f8f9c261916e9352195f28f562d20c5bd4
+      path: packages/forge_device
   cloud_firestore: ^7.1.0
   firebase_auth: ^7.0.1
   firebase_core: ^5.1.0

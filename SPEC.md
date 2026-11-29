@@ -2839,7 +2839,9 @@ files, not here.
   like every write: offline it goes out later. The form checks what the rules
   check; a write the rules refuse after that is only logged. No email or push
   notification of new messages (owner's choice); they arrive in the admin
-  panel's Support inbox.
+  panel's Support inbox. The form, its use cases and the inbox's
+  domain, data and cubits are forge_support's; the app passes the path, the
+  sources, the strings and the analytics event, and keeps the inbox page.
 - **Review prompt** (forge_review; 2026-11-20): two kinds of moment. Every
   workout summary counts once on the device (by workout id); every app open
   (Today shown at launch, and each resume) counts the local calendar day once.
@@ -3095,7 +3097,8 @@ admin panel's Dashboard, not in a separate dashboard tool.
   the token from that user's record of this install, so test announcements
   stop reaching a device its admin left (2026-11-24). Best effort: it gives up
   after 3 seconds (offline) and the sign-out goes on; the next user's record
-  then carries the token.
+  then carries the token. Recording is forge_messaging's `DevicesModule`
+  (the app passes the devices path), the details forge_device's.
 - **Support inbox** (`/support`; 2026-11-21): the threads (Open and Closed,
   the latest 100 of each, live) beside the picked thread; it replaces the
   Feedback page. A thread is New, Replied (set by sending a reply) or Closed.
