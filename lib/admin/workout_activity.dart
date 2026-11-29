@@ -30,7 +30,16 @@ class WorkoutActivity implements UserActivity {
       'This deletes $who and all of their data: workouts, programs, body '
       'entries, progress photos and messages.';
 
-  static DateTime? _date(Object? millis) => millis is num
-      ? DateTime.fromMillisecondsSinceEpoch(millis.toInt(), isUtc: true)
-      : null;
+  /// The server's "never" (9999-12-31) and anything later.
+  static final _never = DateTime.utc(9999);
+
+  /// Milliseconds as a date; none from [_never] on.
+  static DateTime? _date(Object? millis) {
+    if (millis is! num) return null;
+    final date = DateTime.fromMillisecondsSinceEpoch(
+      millis.toInt(),
+      isUtc: true,
+    );
+    return date.isBefore(_never) ? date : null;
+  }
 }
