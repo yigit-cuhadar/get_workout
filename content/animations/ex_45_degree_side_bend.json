@@ -1,0 +1,234 @@
+{
+  "status": "approved",
+  "view": [
+    0,
+    5
+  ],
+  "poses": {
+    "top": {
+      "pelvis": [
+        0.015,
+        0.04,
+        0.9539
+      ],
+      "pelvis_rot": [
+        0,
+        0,
+        45
+      ],
+      "lumbar": 0,
+      "chest": 0,
+      "neck": 0,
+      "foot": {
+        "pos": [
+          -0.5895,
+          -0.09,
+          0.3499
+        ],
+        "yaw": 0,
+        "pitch": -7,
+        "roll": 40
+      },
+      "foot_R": {
+        "pos": [
+          -0.5895,
+          0.17,
+          0.3499
+        ],
+        "yaw": 0,
+        "pitch": 7,
+        "roll": -40
+      },
+      "hand": {
+        "pos": [
+          -0.05,
+          -0.23,
+          0.06
+        ],
+        "fingers": [
+          -1,
+          0,
+          0.2
+        ],
+        "palm": [
+          0,
+          1,
+          0
+        ],
+        "curl": 20,
+        "rel": "chest"
+      },
+      "hand_R": {
+        "pos": [
+          0.05,
+          -0.23,
+          0.02
+        ],
+        "fingers": [
+          1,
+          0,
+          0.2
+        ],
+        "palm": [
+          0,
+          1,
+          0
+        ],
+        "curl": 20,
+        "rel": "chest"
+      },
+      "elbow": [
+        0.5,
+        -1,
+        -0.5
+      ],
+      "elbow_R": [
+        -0.5,
+        -1,
+        -0.5
+      ],
+      "clavicle": [
+        0,
+        0
+      ]
+    },
+    "bottom": {
+      "extends": "top",
+      "lumbar": [
+        0,
+        0,
+        20
+      ],
+      "chest": [
+        0,
+        0,
+        18
+      ],
+      "neck": [
+        0,
+        0,
+        8
+      ]
+    }
+  },
+  "keys": [
+    [
+      0,
+      "top"
+    ],
+    [
+      1.8,
+      "bottom"
+    ],
+    [
+      2.1,
+      "bottom"
+    ],
+    [
+      3.3,
+      "top"
+    ],
+    [
+      3.7,
+      "top"
+    ]
+  ],
+  "gear": [
+    {
+      "kit": "side_bend_45_bench",
+      "turn": 90
+    }
+  ],
+  "mistakes": [
+    {
+      "line": 0,
+      "status": "approved",
+      "ring": [
+        "lumbar",
+        "chest"
+      ],
+      "poses": {
+        "bottom": {
+          "lumbar": [
+            0,
+            12,
+            20
+          ],
+          "chest": [
+            0,
+            18,
+            18
+          ],
+          "neck": [
+            0,
+            6,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "line": 1,
+      "status": "approved",
+      "ring": [
+        "lumbar",
+        "chest"
+      ],
+      "poses": {
+        "rebound": {
+          "extends": "bottom",
+          "lumbar": [
+            0,
+            0,
+            14
+          ],
+          "chest": [
+            0,
+            0,
+            12
+          ],
+          "neck": [
+            0,
+            0,
+            5
+          ]
+        },
+        "deep": {
+          "extends": "bottom",
+          "lumbar": [
+            0,
+            0,
+            22
+          ],
+          "chest": [
+            0,
+            0,
+            20
+          ]
+        }
+      },
+      "keys": [
+        [
+          0,
+          "top"
+        ],
+        [
+          0.6,
+          "deep"
+        ],
+        [
+          0.72,
+          "rebound"
+        ],
+        [
+          1.4,
+          "top"
+        ],
+        [
+          1.9,
+          "top"
+        ]
+      ]
+    }
+  ]
+}
