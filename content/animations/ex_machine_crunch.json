@@ -237,6 +237,17 @@
             0,
             0
           ]
+        },
+        "rebound": {
+          "extends": "start",
+          "lumbar": 18.2,
+          "chest": 15.4,
+          "neck": 8.4,
+          "pelvis_rot": [
+            2.8,
+            0,
+            0
+          ]
         }
       },
       "keys": [
@@ -249,11 +260,15 @@
           "over"
         ],
         [
-          0.95,
+          0.7,
+          "rebound"
+        ],
+        [
+          1.15,
           "start"
         ],
         [
-          1.25,
+          1.45,
           "start"
         ]
       ]
