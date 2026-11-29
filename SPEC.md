@@ -21,8 +21,6 @@ Updated 2026-11-29. Keep this block and Open true with every change.
   2. The App Review result, then what waits on it (Open › Waits outside).
   3. Google Play, once the owner has created the app there (Open › Waits
      outside › Google Play).
-  4. The generator texts of the seven new languages (Open › An agent can do
-     now); their content is on dev and prod (2026-11-29, #316).
 - **Waits on the owner**: Apple trader status for the EU countries; two
   playback details to draw and ask; checks on a real device (Open); in Play Console,
   creating the app, inviting the service account and uploading the first
@@ -55,7 +53,10 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   2026-11-29 (the owner's pick of the largest paying markets; they are
   machine-translated and reviewed by no native speaker). Every UI string goes
   through `gen_l10n` ARB files; exercise and program text is stored per
-  language (`l10n.<code>`), a missing language falling back to English. The
+  language (`l10n.<code>`), a missing language falling back to English. The seven
+  were put on dev and prod on 2026-11-29: content by the import, the
+  generator texts as rules version 5 on both (published by `import`, since
+  the import leaves published rules to the panel). The
   app follows the phone's language (one it lacks gives English) and
   Profile › Appearance › Language overrides it. The Turkish rules below hold
   for every language: exercise names, training terms, split terms and day
@@ -221,12 +222,6 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Generator texts in the new languages**: `content/generator/rules.json`
-  has es, de, fr, pt, it, ja and ko for the splits and body-part days, but
-  the import leaves published rules to the panel, so neither project has
-  them; publish them as a new rules version on dev and prod (the panel's
-  split editor or a one-off publish), merging into the live rules by split
-  id. Until then those names fall back to English.
 - **Next animation batch** (Features, Group 15): 37 live exercises have no
   recipe; 8 of them wait for `forge_motion` (below), and the other 29 are
   the second of the two batches the owner split the last 58 into
