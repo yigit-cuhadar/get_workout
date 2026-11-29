@@ -7,7 +7,7 @@ enum SettingGroup { paywall, updates }
 
 enum SettingKind { choice, toggle, text, version }
 
-/// The longest maintenance message, as `functions/src/app_settings`
+/// The longest maintenance message, as forge_functions' `app_settings`
 /// allows it.
 const maxSettingText = 300;
 

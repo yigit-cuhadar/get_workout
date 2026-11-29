@@ -60,8 +60,7 @@ void main() {
   test('the delete function is the one the functions export', () {
     final index = File('functions/src/index.ts').readAsStringSync();
     expect(
-      RegExp('export \\{[^}]*\\b${AppAccountModule.deleteFunction}\\b[^}]*\\}')
-          .hasMatch(index),
+      index.contains('export const ${AppAccountModule.deleteFunction} ='),
       isTrue,
     );
   });

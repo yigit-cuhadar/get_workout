@@ -26,7 +26,7 @@ abstract interface class NotificationRepository {
 typedef AnnouncementAudience = ({String language, bool? premium});
 
 /// The announcements' FCM topics (forge_messaging's `LanguageTopics`,
-/// `functions/src/send_announcement.ts`):
+/// forge_functions' `send_announcement.ts`):
 /// `announcements_<language>` for everyone, and `announcements_<language>_free`
 /// or `_premium` for the user's Premium state.
 abstract final class AnnouncementTopics {

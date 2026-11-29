@@ -3,7 +3,7 @@ import 'package:forge_core/forge_core.dart';
 import 'app_settings.dart';
 
 /// The app's Remote Config, through the admin-only callables of
-/// `functions/src/app_settings`. Every call fails with [PermissionFailure]
+/// forge_functions' `app_settings`. Every call fails with [PermissionFailure]
 /// without the admin claim, [AppSettingsUnavailableFailure] when the
 /// functions cannot be called and [NetworkFailure] offline.
 abstract interface class AppSettingsRepository {

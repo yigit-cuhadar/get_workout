@@ -27,7 +27,7 @@ class FeedbackModule implements FeatureModule {
   /// support inbox reads as a collection group. It must match
   /// `firestore.rules` (`match /feedback/{id}` and the collection-group
   /// match), `firestore.indexes.json` and `THREAD_PATH` in
-  /// `functions/src/send_support_reply.ts`.
+  /// `threads` in `functions/src/config.ts`.
   static const collection = 'feedback';
 
   /// User [uid]'s feedback collection.

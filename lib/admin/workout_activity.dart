@@ -1,7 +1,7 @@
 import 'package:forge_admin/forge_admin.dart';
 
 /// A user's activity as GetWorkout's `adminListUsers` and `adminGetUser`
-/// (`functions/src/users/`) pass it: workouts and the active program.
+/// (`functions/src/users/extras.ts`) pass it: workouts and the active program.
 class WorkoutActivity implements UserActivity {
   const WorkoutActivity();
 

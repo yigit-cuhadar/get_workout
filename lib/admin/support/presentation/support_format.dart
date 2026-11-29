@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 import '../../shell/admin_text.dart';
 
 /// The subject and sender every reply goes out with
-/// (`functions/src/send_support_reply.ts`).
+/// (forge_functions' `send_support_reply.ts`).
 const replySubject = 'Re: Your message to GetWorkout';
 const supportAddress = 'getworkout.support@gmail.com';
 

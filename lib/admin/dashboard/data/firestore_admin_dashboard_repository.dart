@@ -8,7 +8,7 @@ import '../domain/dashboard.dart';
 import 'dashboard_maps.dart';
 
 /// Reads `dashboard`, which only admins may read, and calls the admin-only
-/// `dashboardRange` and `dashboardRefresh` (`functions/src/dashboard`).
+/// `dashboardRange` and `dashboardRefresh` (forge_functions' `dashboard`).
 class FirestoreAdminDashboardRepository implements AdminDashboardRepository {
   const FirestoreAdminDashboardRepository(this._firestore, this._functions);
 
