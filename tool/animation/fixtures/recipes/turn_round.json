@@ -1,0 +1,113 @@
+{
+ "status": "approved",
+ "view": [
+  35,
+  8
+ ],
+ "poses": {
+  "low": {
+   "pelvis": [
+    0,
+    0,
+    0.97
+   ],
+   "pelvis_rot": [
+    3,
+    0,
+    0
+   ],
+   "lumbar": 0,
+   "chest": 0,
+   "neck": 0,
+   "foot": {
+    "at": [
+     0.12,
+     0.04
+    ],
+    "floor": 0,
+    "yaw": 15
+   },
+   "hand": {
+    "pos": [
+     0.2,
+     -0.3,
+     -0.25
+    ],
+    "fingers": [
+     0,
+     -1,
+     0
+    ],
+    "palm": [
+     0,
+     0,
+     -1
+    ],
+    "curl": 75,
+    "rel": "chest"
+   },
+   "elbow": [
+    1,
+    0.2,
+    -0.3
+   ],
+   "clavicle": [
+    0,
+    0
+   ]
+  },
+  "high": {
+   "extends": "low",
+   "hand": {
+    "pos": [
+     0.2,
+     -0.38,
+     0.05
+    ]
+   },
+   "values": {
+    "spin": 180
+   }
+  },
+  "round": {
+   "extends": "low",
+   "values": {
+    "spin": 360
+   }
+  }
+ },
+ "keys": [
+  [
+   0,
+   "low"
+  ],
+  [
+   1.0,
+   "high"
+  ],
+  [
+   2.0,
+   "round"
+  ]
+ ],
+ "gear": [
+  {
+   "kit": "spinner"
+  }
+ ],
+ "mistakes": [
+  {
+   "line": 0,
+   "status": "approved",
+   "ring": [
+    "wrist_L"
+   ],
+   "gear": [
+    {
+     "kit": "spinner",
+     "reach": -0.4
+    }
+   ]
+  }
+ ]
+}

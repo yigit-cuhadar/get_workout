@@ -15,6 +15,7 @@ mode, folder, name, out = sys.argv[1:5]
 FPS = 15
 BACKGROUND = "#F1F3F6"
 DISC, DISC_EDGE, SHADOW = "#E3E7EE", "#DCE0E7", (16, 18, 19, 70)
+FLOOR_MARK = "#D6DBE3"  # the disc, slightly darker
 
 
 def grid(step):
@@ -29,6 +30,8 @@ def grid(step):
             floor = json.load(f)
         x, y, w, h = floor["disc"]
         ImageDraw.Draw(cell).ellipse((x - w, y - h, x + w, y + h), fill=DISC, outline=DISC_EDGE)
+        for mark in floor.get("marks", []):
+            ImageDraw.Draw(cell).polygon([tuple(p) for p in mark], fill=FLOOR_MARK)
         x, y, w, h = floor["shadow"]
         shadow = Image.new("RGBA", render.size, (0, 0, 0, 0))
         ImageDraw.Draw(shadow).ellipse((x - w, y - h, x + w, y + h), fill=SHADOW)

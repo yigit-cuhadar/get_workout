@@ -154,6 +154,68 @@ void main() {
     ]);
   });
 
+  test('a recipe that travels or turns a value round may end elsewhere', () {
+    final ending = [
+      [0, 'top'],
+      [1, 'bottom'],
+    ];
+    write('_kits.json', {
+      ...kits,
+      'roller': {
+        'status': 'approved',
+        'values': {'turn': 0},
+        'cycle': {'turn': 360},
+        'pieces': <Object?>[],
+      },
+    });
+    write('ex_a.json', {
+      ...recipe(keys: ending),
+      'travel': [0, -0.6],
+    });
+    expect(errors(), isEmpty);
+
+    write('ex_a.json', recipe(keys: ending, gear: ['roller']));
+    expect(errors(), isEmpty);
+
+    write('ex_a.json', {
+      ...recipe(keys: ending),
+      'travel': [0],
+    });
+    expect(errors(), ['ex_a.json: travel must be [x, y] metres']);
+
+    for (final short in [
+      [0, 0],
+      [0.1, -0.2],
+    ]) {
+      write('ex_a.json', {...recipe(keys: ending), 'travel': short});
+      expect(errors(), ['ex_a.json: travel must be at least 0.25 m a loop']);
+    }
+  });
+
+  test('a mistake\'s own gear names existing kits', () {
+    write('_kits.json', kits);
+    write(
+      'ex_a.json',
+      recipe(
+        mistakes: [
+          {
+            'line': 0,
+            'status': 'approved',
+            'gear': [
+              {'kit': 'bench'},
+              {'kit': 'rings'},
+            ],
+          },
+        ],
+      ),
+    );
+
+    expect(errors(), [
+      'ex_a.json: mistake line 0: approved, but kit bench is not',
+      'ex_a.json: mistake line 0: gear names no kit rings',
+    ]);
+  });
+
   test('mistake lines are unique and within the exercise\'s mistakes', () {
     write('_kits.json', kits);
     write(

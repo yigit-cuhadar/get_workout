@@ -1,6 +1,7 @@
 """Renders an exercise's key poses or its whole loop from its recipe: the
 correct form as `<id>_…`, each mistake as `<id>-m<line>_…`, from the recipe's
-view and from the side.
+view and from the side. A fixture's recipe (a path to its .json) is drawn
+with its own kits and no muscles.
 
 Run inside Blender:
   Blender -b --python render.py -- <rig.npz> <exercise id> <out dir> [keys|loop]
@@ -18,7 +19,7 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import recipe  # noqa: E402
-from pose import SIDES, Rig, keyed, pose_at  # noqa: E402
+from pose import SIDES, Rig, keyed, on_floor, pose_at  # noqa: E402
 
 rig_path, name, out_dir, mode = (sys.argv[sys.argv.index("--") + 1 :] + ["keys"])[:4]
 FPS = 15
@@ -43,20 +44,41 @@ def linear(code):
 
 
 rig = Rig(rig_path)
-spec, entry = recipe.load(name), recipe.catalogue()[name]
-gear_at = recipe.gear_of(spec["gear"])
+spec, kit_set = recipe.load(name), recipe.kits_for(name)
+if name.endswith(".json"):
+    name, entry = os.path.basename(name)[:-5], {"mainMuscles": [], "secondaryMuscles": []}
+else:
+    entry = recipe.catalogue()[name]
+travel = spec.get("travel")
 views = [tuple(spec["view"]), (90, 4)]
 if mode == "hands":
     # The left hand from close by: along the bar, from the front, from above.
     views = [(90, 0), (0, 5), (0, 80)]
 focus = None
 
-# (label, keys, joints to ring) for the correct form and every shown mistake.
-clips = [(name, recipe.clip(spec), [])]
+# (label, keys, joints to ring, gear) for the correct form and every shown
+# mistake.
+clips = [(name, None, [])]
 for i, mistake in enumerate(spec["mistakes"]):
     if mistake.get("shown", True):
-        clips.append((f"{name}-m{mistake['line']}", recipe.clip(spec, i), mistake["ring"]))
-clips = [(label, keyed(rig, keys), ring) for label, keys, ring in clips]
+        clips.append((f"{name}-m{mistake['line']}", i, mistake["ring"]))
+clips = [
+    (label, keyed(rig, recipe.clip(spec, i)), ring, recipe.gear_of(spec, i, kit_set)) for label, i, ring in clips
+]
+
+
+def frame_at(keys, time):
+    """The solved pose at `time` with its values."""
+    pose = pose_at(keys, time, travel)
+    return (*rig.solve(pose), pose["values"])
+
+
+def at_key(keys, k):
+    """Key number `k` solved as a key, with the floor moved under it."""
+    time, pose = keys[k]
+    if travel:
+        pose = on_floor(pose, np.asarray(travel, float) * time / keys[-1][0])
+    return (*rig.solve(pose), pose["values"])
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -130,9 +152,9 @@ bpy.data.objects.remove(bpy.context.object)
 rings = []
 
 
-def placed(solved, first):
+def placed(solved, first, gear_at):
     """The body's vertices and the gear's pieces for one frame."""
-    return rig.skin(*solved), gear_at(rig, solved, first)
+    return rig.skin(*solved[:2]), gear_at(rig, solved, first)
 
 
 def extent(frames):
@@ -150,8 +172,20 @@ def extent(frames):
 
 
 # One framing for the whole exercise, from the key poses of every clip.
+def first_key(keys):
+    return (*rig.solve(keys[0][1]), keys[0][1]["values"])
+
+
+def shown_keys(keys):
+    """The index of each pose's first key, in order."""
+    first = {}
+    for k, (_, pose) in enumerate(keys):
+        first.setdefault(id(pose), k)
+    return list(first.values())
+
+
 corners = extent(
-    [placed(rig.solve(pose), rig.solve(keys[0][1])) for _, keys, _ in clips for pose in {id(p): p for _, p in keys}.values()]
+    [placed(at_key(keys, k), first_key(keys), gear_at) for _, keys, _, gear_at in clips for k in shown_keys(keys)]
 )
 centre = (corners.min(axis=0) + corners.max(axis=0)) / 2
 
@@ -168,33 +202,48 @@ def aim(azimuth, elevation):
     return direction, turn
 
 
-def floor(view, body):
+def floor(view, body, clock):
     """The floor disc and the body's shadow on it as ellipses in the picture:
-    [x, y, half width, half height] each. sheet.py paints them under the render."""
+    [x, y, half width, half height] each, and with travel the floor's marks
+    at `clock` (time, duration) as polygons [[x, y], ...]. sheet.py paints
+    them under the render."""
     az, el = math.radians(view[0]), math.radians(view[1])
     direction = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
     turn = (-direction).to_track_quat("-Z", "Y")
     right, up = np.array(turn @ Vector((1, 0, 0))), np.array(turn @ Vector((0, 1, 0)))
     per_unit = SIZE[0] / camera_data.ortho_scale
 
-    def ellipse(at, radius):
+    def picture(at):
         offset = np.array([at[0], at[1], 0]) - centre
-        x, y = SIZE[0] / 2 + offset @ right * per_unit, SIZE[1] / 2 - offset @ up * per_unit
-        return [x, y, radius * per_unit, radius * per_unit * abs(math.sin(el))]
+        return [SIZE[0] / 2 + offset @ right * per_unit, SIZE[1] / 2 - offset @ up * per_unit]
+
+    def ellipse(at, radius):
+        return [*picture(at), radius * per_unit, radius * per_unit * abs(math.sin(el))]
 
     span = np.ptp(corners[:, :2], axis=0)
     under = (body[:, :2].min(axis=0) + body[:, :2].max(axis=0)) / 2
     reach = np.ptp(body[:, :2], axis=0).max() / 2
-    return {"disc": ellipse(centre, span.max() * 0.48), "shadow": ellipse(under, reach * 0.8)}
+    radius = span.max() * 0.48
+    out = {"disc": ellipse(centre, radius), "shadow": ellipse(under, reach * 0.8)}
+    if travel:
+        # Marks across the travel, 1.2 cm wide, each cut to the disc's chord.
+        ahead = np.asarray(travel, float) / np.linalg.norm(travel)
+        across, marks = np.array([-ahead[1], ahead[0]]), []
+        for distance, half in recipe.floor_marks(spec, *clock, radius):
+            if half > 0:
+                quad = [(-0.006, 1), (0.006, 1), (0.006, -1), (-0.006, -1)]
+                marks.append([picture(centre[:2] + ahead * (distance + d) + across * e * half) for d, e in quad])
+        out["marks"] = marks
+    return out
 
 
 gear = []
 
 
-def show(solved, first, ring, label):
+def show(solved, first, gear_at, ring, label, clock):
     global focus
-    body, pieces = placed(solved, first)
-    focus = rig.grip(*solved, "L")
+    body, pieces = placed(solved, first, gear_at)
+    focus = rig.grip(*solved[:2], "L")
     body_mesh.vertices.foreach_set("co", body[welded_first].ravel())
     body_mesh.update()
     for i, (kind, matrix, color) in enumerate(pieces):
@@ -216,7 +265,7 @@ def show(solved, first, ring, label):
         bpy.ops.render.render(write_still=True)
         with open(os.path.join(out_dir, f"{label}_v{v}.json"), "w") as f:
             off = [-9999, -9999, 1, 1]
-            json.dump({"disc": off, "shadow": off} if mode == "hands" else floor(view, body), f)
+            json.dump({"disc": off, "shadow": off} if mode == "hands" else floor(view, body, clock), f)
 
 
 def report(solved):
@@ -230,13 +279,15 @@ def report(solved):
     return "  ".join(parts) + f"  missed {max(rig.missed.values()) * 100:.1f} cm"
 
 
-for label, keys, ring in clips:
-    first = rig.solve(keys[0][1])
+for label, keys, ring, gear_at in clips:
+    first, duration = first_key(keys), keys[-1][0]
     if mode != "loop":
-        for i, pose in enumerate({id(p): p for _, p in keys}.values()):
-            solved = rig.solve(pose)
-            print(f"KEY {label} {i}: {report(solved)}")
-            show(solved, first, ring, f"{label}_k{i}")
+        for i, k in enumerate(shown_keys(keys)):
+            solved = at_key(keys, k)
+            print(f"KEY {label} {i}: {report(solved[:2])}")
+            clock = (keys[k][0], duration)
+            show(solved, first, gear_at, ring, f"{label}_k{i}", clock)
     else:
-        for f in range(round(keys[-1][0] * FPS)):
-            show(rig.solve(pose_at(keys, f / FPS)), first, ring, f"{label}_f{f:03d}")
+        for f in range(round(duration * FPS)):
+            clock = (f / FPS, duration)
+            show(frame_at(keys, f / FPS), first, gear_at, ring, f"{label}_f{f:03d}", clock)

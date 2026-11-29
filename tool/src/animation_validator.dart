@@ -4,12 +4,16 @@
 // tool/animation/validate.py.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:get_workout/features/exercises/domain/content_rules.dart';
 
 const kitsFile = '_kits.json';
 const recipeStatuses = {'draft', 'review', 'approved', 'fix'};
 const kitStatuses = {'draft', 'approved'};
+
+/// Metres a travelling recipe moves a loop at least, as in recipe.py.
+const leastTravel = 0.25;
 
 /// A recipe file, `content/animations/<id>.json`.
 class RecipeEntry {
@@ -121,24 +125,27 @@ List<String> _recipeProblems(
   final poses = data['poses'];
   final poseNames = poses is Map ? poses.keys.toSet() : const <Object?>{};
   if (poseNames.isEmpty) problems.add('poses must be a non-empty object');
-  problems.addAll(_keyProblems(data['keys'], poseNames, 'keys'));
-
-  final gear = data['gear'];
-  if (gear is! List) {
-    problems.add('gear must be a list');
-  } else {
-    for (final use in gear) {
-      final name = use is Map ? use['kit'] : null;
-      final kit = kits[name];
-      if (kit == null) {
-        problems.add('gear names no kit $name');
-      } else if (recipe.isApproved &&
-          kit is Map &&
-          kit['status'] != 'approved') {
-        problems.add('approved, but kit $name is not');
+  final travel = data['travel'];
+  switch (travel) {
+    case null:
+      break;
+    case [final num x, final num y]:
+      if (math.sqrt(x * x + y * y) < leastTravel) {
+        problems.add('travel must be at least $leastTravel m a loop');
       }
-    }
+    default:
+      problems.add('travel must be [x, y] metres');
   }
+  final gear = data['gear'];
+  problems.addAll(_gearProblems(gear, kits, recipe.isApproved));
+  problems.addAll(
+    _keyProblems(
+      data['keys'],
+      poseNames,
+      'keys',
+      moves: travel != null || _cycles(gear, kits),
+    ),
+  );
 
   final lines = _mistakeCount(exercise);
   final seen = <Object?>{};
@@ -167,11 +174,20 @@ List<String> _recipeProblems(
       );
     }
     final own = mistake['poses'];
+    final ownGear = mistake['gear'];
+    if (ownGear != null) {
+      problems.addAll([
+        for (final problem in _gearProblems(ownGear, kits, recipe.isApproved))
+          '$where: $problem',
+      ]);
+    }
     problems.addAll(
-      _keyProblems(mistake['keys'] ?? data['keys'], {
-        ...poseNames,
-        if (own is Map) ...own.keys,
-      }, '$where keys'),
+      _keyProblems(
+        mistake['keys'] ?? data['keys'],
+        {...poseNames, if (own is Map) ...own.keys},
+        '$where keys',
+        moves: travel != null || _cycles(ownGear ?? gear, kits),
+      ),
     );
   }
   return problems;
@@ -189,9 +205,48 @@ int _mistakeCount(ExerciseEntry exercise) {
   ].reduce((a, b) => a < b ? a : b);
 }
 
+/// A list of kit uses, each naming a kit of [kits], only approved ones in an
+/// approved recipe.
+List<String> _gearProblems(
+  Object? gear,
+  Map<String, Object?> kits,
+  bool approved,
+) {
+  if (gear is! List) return ['gear must be a list'];
+  final problems = <String>[];
+  for (final use in gear) {
+    final name = use is Map ? use['kit'] : null;
+    final kit = kits[name];
+    if (kit == null) {
+      problems.add('gear names no kit $name');
+    } else if (approved && kit is Map && kit['status'] != 'approved') {
+      problems.add('approved, but kit $name is not');
+    }
+  }
+  return problems;
+}
+
+/// Whether a kit of [gear] turns a value round in cycles.
+bool _cycles(Object? gear, Map<String, Object?> kits) =>
+    gear is List &&
+    gear.any((use) {
+      final kit = kits[use is Map ? use['kit'] : null];
+      return kit is Map &&
+          kit['cycle'] is Map &&
+          (kit['cycle'] as Map).isNotEmpty;
+    });
+
 /// `keys` are `[seconds, pose]` pairs naming [poses], from 0, ending on the
-/// first pose so the loop does not jump.
-List<String> _keyProblems(Object? keys, Set<Object?> poses, String where) {
+/// first pose so the loop does not jump. When the body [moves] over the
+/// floor or a kit's value turns round, the last pose may be another one
+/// that equals the first in the body's frame and modulo the cycles, which
+/// tool/animation/validate.py checks.
+List<String> _keyProblems(
+  Object? keys,
+  Set<Object?> poses,
+  String where, {
+  required bool moves,
+}) {
   if (keys is! List || keys.isEmpty) return ['$where must be a non-empty list'];
   final problems = <String>[];
   for (final key in keys) {
@@ -205,6 +260,7 @@ List<String> _keyProblems(Object? keys, Set<Object?> poses, String where) {
   final first = keys.first as List, last = keys.last as List;
   return [
     if (first[0] != 0) '$where must start at 0',
-    if (last[1] != first[1]) '$where must end on the first pose, ${first[1]}',
+    if (!moves && last[1] != first[1])
+      '$where must end on the first pose, ${first[1]}',
   ];
 }

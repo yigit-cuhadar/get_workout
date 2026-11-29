@@ -11,8 +11,9 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   main, the exercise page redesign included (#303, #309, #311). iOS 1.0.0
   (build 7) was submitted to App Review on 2026-11-24; its result is not
   known here. TestFlight builds 8-15 followed (2026-11-25 to 2026-11-27).
-  403 of 419 live exercises have an approved animation; the other 16
-  wait for a `forge_motion` change. Android builds and
+  403 of 419 live exercises have an approved animation; the format the
+  other 16 need is built in the tools and in `forge_motion` (Forge
+  v0.67.0, pinned 2026-11-30), and their recipes are still to write. Android builds and
   runs (2026-11-29, emulator against dev), release bundles are signed with
   the upload key, and the Play service account exists; the Play Console
   account is in verification. Generic code moved to Forge v0.66.0
@@ -20,8 +21,8 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   and changes to five other packages); `functions/` uses forge_functions'
   release asset. Nothing is deployed from it yet.
 - **Next**:
-  1. The `forge_motion` change that the last 16 animations wait for
-     (Open › Animations that need `forge_motion`).
+  1. The last 16 animations: write the recipes (Open › Animations that
+     need `forge_motion`).
   2. The App Review result, then what waits on it (Open › Waits outside).
   3. Google Play, once the owner has created the app there (Open › Waits
      outside › Google Play).
@@ -244,26 +245,22 @@ behaviour and traps are under Feature notes.
   the recipe anchors it past the feet (2026-11-29). Correct the line in
   every language.
 - **Animations that need `forge_motion`** (2026-11-29, the owner: held
-  until one change brings them together; each new piece goes into
-  `recipe.py`, `pose.py`, `validate.py` and `forge_motion` together, and
-  its recipes reach prod only after an app build with it is out):
-  `ex_jump_rope` (a gear piece that turns round the body),
-  `ex_kettlebell_snatch` and `ex_kettlebell_clean` (a kit value set per
-  pose: the bell hangs from the hand, then rests on the forearm; the same
-  for `ex_ring_muscle_up`, whose ring lies along the strap in the hang and
-  beside the forearm in the dip), `ex_plate_pinch_hold` and
-  `ex_plate_pinch_carry` (a thumb that opposes the fingers: the hand's only
-  finger value is `curl`), `ex_wrist_roller` (a turning roller the rope
-  winds onto), `ex_banded_glute_bridge` (a kit point
-  on the knee or thigh; also `ex_banded_clamshell`,
-  `ex_seated_band_abduction` and `ex_spanish_squat`, whose band follows the
-  knees), `ex_sled_push`, `ex_forward_sled_drag`, `ex_backward_sled_drag` and
-  `ex_sled_rope_pull` (a loop that travels; the rope pull also passes the
-  rope hand over hand), `ex_weighted_plank`
-  (gear that follows a body bone, so the plate sits on either body's back,
-  and gear placed per mistake, for the plate on the lower back), and
-  the battle rope's "using only the hands" mistake, `shown: false` until
-  movers can measure from a pose other than the first key.
+  until one change brings them together). The format they need is built
+  in `tool/animation` and in `forge_motion` (2026-11-30: Feature notes ›
+  Exercise animations › Format additions), released in Forge v0.67.0
+  and pinned, with the floor marks drawn. What remains: write the 16
+  recipes, which reach prod only after an app build with
+  the new `forge_motion` is out: `ex_jump_rope` (an arc that turns round
+  the body), `ex_kettlebell_snatch` and `ex_kettlebell_clean` (the bell
+  turns onto the forearm by a value set per pose; the same for
+  `ex_ring_muscle_up`'s ring), `ex_plate_pinch_hold` and
+  `ex_plate_pinch_carry` (the thumb), `ex_wrist_roller` (a turning
+  roller), `ex_banded_glute_bridge`, `ex_banded_clamshell`,
+  `ex_seated_band_abduction` and `ex_spanish_squat` (bone points on the
+  thighs), `ex_sled_push`, `ex_forward_sled_drag`, `ex_backward_sled_drag`
+  and `ex_sled_rope_pull` (travel), `ex_weighted_plank` (a bone point on
+  the back, and gear per mistake), and the battle rope's "using only the
+  hands" mistake (a mover `from` a pose), `shown: false` until then.
 - **Exercise page parts** (2026-11-26, 2026-11-27): studio component cards and Widgetbook
   use cases are owed for the stage (its Widgetbook use cases exist), the playing-mistake strip, the page's tab bar (Material's TabBar in Forge's theme, no Forge component yet), the
   motion view, the playback buttons, the workout card's play button and the
@@ -1595,8 +1592,9 @@ files, not here.
   Recipes approved: 403 of 419 live exercises (the last 21 on
   2026-11-29: suspension, rings, plates, machines and bands, with fixes to
   `ex_cable_woodchop` and `ex_cable_hip_adduction`), and all 89 kits; dev
-  and prod hold all of them since 2026-11-29. The other 16 are held for a
-  `forge_motion` change (Open). What is open is under Open.
+  and prod hold all of them since 2026-11-29. The other 16 wait for the
+  format additions to be released and their recipes written (Open). What
+  is open is under Open.
 - **Tools** (`tool/animation/`; prerequisites under Operations; each
   script's header says what it does, and
   `recipe.py`'s is the reference of the recipe and kit format):
@@ -1644,6 +1642,20 @@ files, not here.
   rendered on its own and checked before any exercise uses it; a change to a kit changes every exercise using it, so those are
   rendered again. Under every exercise lies a light floor disc with the
   body's soft shadow, in the preview and in the app.
+- **Format additions** (2026-11-30, `forge_motion` follows; fixtures in
+  `tool/animation/fixtures/`, rendered by `preview.sh` from their path):
+  a gear point may sit on any bone (`{"bone", "at"}`, as on a foot), or
+  turn about a line between two points by degrees (`{"turn", "about",
+  "by"}`: a kettlebell flipping onto the forearm, a jump rope's arc). A
+  pose may set kit values (`values`), which blend from key to key like the
+  pose; a kit may `cycle` a value, so a loop ends a whole turn on. A
+  mistake may bring its own `gear`; a mover may measure `from` a named
+  pose. A recipe with `travel` moves over the floor: its feet are given on
+  the floor, which slides back under the body at an even speed, and
+  `floor_mark` lines across the travel (|travel| / n apart, n the nearest
+  whole number to |travel| / 0.5 m, cut to the disc) move with it; the
+  disc, the shadow and fixed gear points stay with the body. A travel is
+  at least 0.25 m a loop.
 - **Status** (in the recipe file): `draft` (being written), `review`
   (rendered, waiting for the Reviewer), `approved`, `fix` with the
   owner's `note`. A mistake carries its own status. Only `approved`
@@ -1713,10 +1725,13 @@ files, not here.
 - **Hands** (2026-11-26): the grip point is 6.4 cm from the wrist along
   the fingers and 3.6 cm into the palm, where two finger joints curled 75
   degrees each close round a 28 mm bar; the thumb turns about its base by
-  1.2 times the curl. A bar grip uses `curl` 75. A hand that holds the bar
-  elsewhere says so with `hold` ([along the fingers, into the palm]): the
-  front squat's rack rests the bar on the fingers (`hold` [0.10, 0.028],
-  `curl` 30). The same numbers live in `forge_motion`; the two change
+  1.2 times the curl, or as the hand's `thumb` [roll, swing] says
+  (2026-11-30): roll about the fingers' direction toward the palm, swing
+  about the palm's normal toward the little finger; a pinch on a plate's
+  rim is `curl` about 10, `thumb` about [100, 30]. A bar grip uses `curl`
+  75. A hand that holds the bar elsewhere says so with `hold` ([along the
+  fingers, into the palm]): the front squat's rack rests the bar on the
+  fingers (`hold` [0.10, 0.028], `curl` 30). The same numbers live in `forge_motion`; the two change
   together. An EZ bar does not turn with the hands, so its bends lie
   across the palm only at the bottom.
 - **What the body models taught**: at rest the palms face forward, not the

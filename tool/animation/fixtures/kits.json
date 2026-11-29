@@ -1,0 +1,396 @@
+{
+ "bell": {
+  "status": "approved",
+  "values": {
+   "side": "L",
+   "flip": 0
+  },
+  "pieces": [
+   {
+    "cyl": [
+     {
+      "hand": "$side",
+      "at": [
+       0,
+       0,
+       -0.055
+      ]
+     },
+     {
+      "hand": "$side",
+      "at": [
+       0,
+       0,
+       0.055
+      ]
+     }
+    ],
+    "r": 0.012,
+    "colour": "steel"
+   },
+   {
+    "cyl": [
+     {
+      "hand": "$side",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "turn": {
+       "hand": "$side",
+       "at": [
+        0.07,
+        0,
+        0
+       ]
+      },
+      "about": [
+       {
+        "hand": "$side",
+        "at": [
+         0,
+         0,
+         0.055
+        ]
+       },
+       {
+        "hand": "$side",
+        "at": [
+         0,
+         0,
+         -0.055
+        ]
+       }
+      ],
+      "by": "$flip"
+     }
+    ],
+    "r": 0.012,
+    "colour": "steel"
+   },
+   {
+    "ball": {
+     "turn": {
+      "hand": "$side",
+      "at": [
+       0.12,
+       0,
+       0
+      ]
+     },
+     "about": [
+      {
+       "hand": "$side",
+       "at": [
+        0,
+        0,
+        0.055
+       ]
+      },
+      {
+       "hand": "$side",
+       "at": [
+        0,
+        0,
+        -0.055
+       ]
+      }
+     ],
+     "by": "$flip"
+    },
+    "r": 0.065,
+    "colour": "plate"
+   }
+  ]
+ },
+ "spinner": {
+  "status": "approved",
+  "values": {
+   "spin": 0,
+   "reach": -0.25
+  },
+  "cycle": {
+   "spin": 360
+  },
+  "movers": {
+   "lift": {
+    "follows": {
+     "grips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "along": [
+     0,
+     0,
+     1
+    ],
+    "from": "high"
+   }
+  },
+  "pieces": [
+   {
+    "cyl": [
+     {
+      "grips": [
+       -0.3,
+       0,
+       0
+      ]
+     },
+     {
+      "grips": [
+       0.3,
+       0,
+       0
+      ]
+     }
+    ],
+    "r": 0.015,
+    "colour": "steel"
+   },
+   {
+    "ball": {
+     "turn": {
+      "grips": [
+       0,
+       0,
+       "$reach"
+      ]
+     },
+     "about": [
+      {
+       "grips": [
+        -0.3,
+        0,
+        0
+       ]
+      },
+      {
+       "grips": [
+        0.3,
+        0,
+        0
+       ]
+      }
+     ],
+     "by": "$spin"
+    },
+    "r": 0.05,
+    "colour": "plate"
+   },
+   {
+    "box": {
+     "at": [
+      0,
+      0.6,
+      0.9
+     ],
+     "with": "lift"
+    },
+    "size": [
+     0.2,
+     0.1,
+     0.3
+    ]
+   }
+  ]
+ },
+ "thigh_band": {
+  "status": "approved",
+  "pieces": [
+   {
+    "cyl": [
+     {
+      "bone": "thigh_L",
+      "at": [
+       -0.005,
+       0,
+       -0.33
+      ]
+     },
+     {
+      "bone": "thigh_L",
+      "at": [
+       -0.005,
+       0,
+       -0.35
+      ]
+     }
+    ],
+    "r": 0.082,
+    "colour": "pad"
+   },
+   {
+    "cyl": [
+     {
+      "bone": "thigh_R",
+      "at": [
+       0.005,
+       0,
+       -0.33
+      ]
+     },
+     {
+      "bone": "thigh_R",
+      "at": [
+       0.005,
+       0,
+       -0.35
+      ]
+     }
+    ],
+    "r": 0.082,
+    "colour": "pad"
+   },
+   {
+    "cyl": [
+     {
+      "bone": "thigh_L",
+      "at": [
+       -0.075,
+       -0.03,
+       -0.34
+      ]
+     },
+     {
+      "bone": "thigh_R",
+      "at": [
+       0.075,
+       -0.03,
+       -0.34
+      ]
+     }
+    ],
+    "r": 0.009,
+    "colour": "pad"
+   },
+   {
+    "cyl": [
+     {
+      "bone": "thigh_L",
+      "at": [
+       -0.075,
+       0.03,
+       -0.34
+      ]
+     },
+     {
+      "bone": "thigh_R",
+      "at": [
+       0.075,
+       0.03,
+       -0.34
+      ]
+     }
+    ],
+    "r": 0.009,
+    "colour": "pad"
+   }
+  ]
+ },
+ "pinched_plate": {
+  "status": "approved",
+  "values": {
+   "side": "L"
+  },
+  "pieces": [
+   {
+    "cyl": [
+     {
+      "hand": "$side",
+      "at": [
+       0.05,
+       -0.018,
+       0
+      ]
+     },
+     {
+      "hand": "$side",
+      "at": [
+       0.05,
+       0.0,
+       0
+      ]
+     }
+    ],
+    "r": 0.12,
+    "colour": "steel"
+   },
+   {
+    "cyl": [
+     {
+      "hand": "$side",
+      "at": [
+       0.05,
+       -0.019,
+       0
+      ]
+     },
+     {
+      "hand": "$side",
+      "at": [
+       0.05,
+       0.001,
+       0
+      ]
+     }
+    ],
+    "r": 0.02,
+    "colour": "plate"
+   }
+  ]
+ },
+ "foot_tracker": {
+  "status": "approved",
+  "movers": {
+   "track": {
+    "follows": {
+     "foot": "L",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "along": [
+     1,
+     0,
+     0
+    ],
+    "from": "right_ahead_2"
+   }
+  },
+  "pieces": [
+   {
+    "box": {
+     "at": [
+      0.6,
+      0,
+      0.15
+     ],
+     "with": "track"
+    },
+    "size": [
+     0.1,
+     0.1,
+     0.3
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "status": "approved",
+ "view": [
+  60,
+  8
+ ],
+ "poses": {
+  "hold": {
+   "pelvis": [
+    0,
+    0,
+    0.97
+   ],
+   "pelvis_rot": [
+    3,
+    0,
+    0
+   ],
+   "lumbar": 0,
+   "chest": 0,
+   "neck": 0,
+   "foot": {
+    "at": [
+     0.12,
+     0.04
+    ],
+    "floor": 0,
+    "yaw": 15
+   },
+   "hand": {
+    "pos": [
+     0.3,
+     0.02,
+     -0.42
+    ],
+    "fingers": [
+     0,
+     0,
+     -1
+    ],
+    "palm": [
+     -1,
+     0,
+     0
+    ],
+    "curl": 10,
+    "hold": [
+     0.1,
+     0.03
+    ],
+    "rel": "chest"
+   },
+   "elbow": [
+    0.3,
+    1,
+    -0.3
+   ],
+   "clavicle": [
+    0,
+    0
+   ]
+  },
+  "shrug": {
+   "extends": "hold",
+   "clavicle": [
+    12,
+    0
+   ],
+   "hand": {
+    "pos": [
+     0.3,
+     0.02,
+     -0.37
+    ],
+    "thumb": [
+     100,
+     30
+    ]
+   }
+  }
+ },
+ "keys": [
+  [
+   0,
+   "hold"
+  ],
+  [
+   1.0,
+   "shrug"
+  ],
+  [
+   1.4,
+   "shrug"
+  ],
+  [
+   2.4,
+   "hold"
+  ],
+  [
+   2.8,
+   "hold"
+  ]
+ ],
+ "gear": [
+  {
+   "kit": "pinched_plate"
+  },
+  {
+   "kit": "pinched_plate",
+   "side": "R"
+  }
+ ],
+ "mistakes": []
+}
