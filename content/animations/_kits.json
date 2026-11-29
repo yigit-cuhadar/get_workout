@@ -1382,5 +1382,72 @@
       {"cyl": [[0, -0.86, 1.46], [0, -0.86, 0.55]], "r": 0.006, "colour": "steel"},
       {"cyl": [[0, -0.86, 0.55], [0, -0.6, 0.635]], "r": 0.006, "colour": "steel"}
     ]
+  },
+  "band_ankles": {
+    "status": "draft",
+    "pieces": [
+      {"cyl": [{"foot": "L", "at": [0, 0.004, 0.035]}, {"foot": "L", "at": [0, 0.004, 0.06]}], "r": 0.072, "colour": "pad"},
+      {"cyl": [{"foot": "R", "at": [0, 0.004, 0.035]}, {"foot": "R", "at": [0, 0.004, 0.06]}], "r": 0.072, "colour": "pad"},
+      {"cyl": [{"foot": "L", "at": [-0.06, -0.018, 0.0475]}, {"foot": "R", "at": [0.06, -0.018, 0.0475]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"foot": "L", "at": [-0.06, 0.026, 0.0475]}, {"foot": "R", "at": [0.06, 0.026, 0.0475]}], "r": 0.009, "colour": "pad"}
+    ]
+  },
+  "band_hands": {
+    "status": "draft",
+    "pieces": [
+      {"cyl": [{"hand": "L", "at": [0, 0, -0.05]}, {"hand": "L", "at": [0, 0, 0.05]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"hand": "R", "at": [0, 0, -0.05]}, {"hand": "R", "at": [0, 0, 0.05]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"hand": "L", "at": [0, 0, 0]}, {"hand": "R", "at": [0, 0, 0]}], "r": 0.009, "colour": "pad"}
+    ]
+  },
+  "band_feet_hands": {
+    "status": "draft",
+    "values": {"fy": -0.06, "fz": -0.1, "xl": 0.05, "xr": -0.05, "ty": -0.24, "ea": -0.03, "eo": 0.03, "el": 0, "er": 0},
+    "pieces": [
+      {"cyl": [{"foot": "L", "at": [0, "$fy", "$fz"]}, {"foot": "R", "at": [0, "$fy", "$fz"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"foot": "L", "at": [0, "$fy", "$fz"]}, {"foot": "L", "at": ["$xl", "$ty", "$fz"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"foot": "R", "at": [0, "$fy", "$fz"]}, {"foot": "R", "at": ["$xr", "$ty", "$fz"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"foot": "L", "at": ["$xl", "$ty", "$fz"]}, {"hand": "L", "at": ["$ea", "$eo", "$el"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"hand": "L", "at": ["$ea", "$eo", "$el"]}, {"hand": "L", "at": [0, 0, 0]}], "r": 0.009, "colour": "pad"},
+      {"ball": {"hand": "L", "at": ["$ea", "$eo", "$el"]}, "r": 0.009, "colour": "pad"},
+      {"cyl": [{"foot": "R", "at": ["$xr", "$ty", "$fz"]}, {"hand": "R", "at": ["$ea", "$eo", "$er"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"hand": "R", "at": ["$ea", "$eo", "$er"]}, {"hand": "R", "at": [0, 0, 0]}], "r": 0.009, "colour": "pad"},
+      {"ball": {"hand": "R", "at": ["$ea", "$eo", "$er"]}, "r": 0.009, "colour": "pad"},
+      {"cyl": [{"hand": "L", "at": [0, 0, -0.05]}, {"hand": "L", "at": [0, 0, 0.05]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"hand": "R", "at": [0, 0, -0.05]}, {"hand": "R", "at": [0, 0, 0.05]}], "r": 0.009, "colour": "pad"}
+    ]
+  },
+  "band_post": {
+    "status": "draft",
+    "pieces": [
+      {"box": [0, 0, 0.02], "size": [0.4, 0.4, 0.04]},
+      {"box": [0, 0, 0.84], "size": [0.1, 0.08, 1.6]}
+    ]
+  },
+  "band_post_hand": {
+    "status": "draft",
+    "values": {"h": 1.0, "side": "L", "e": 0.045},
+    "pieces": [
+      {"box": [0, 0, "$h"], "size": [0.112, 0.092, 0.03], "colour": "pad"},
+      {"cyl": [[0, 0.046, "$h"], {"hand": "$side", "at": [0, 0, "$e"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"hand": "$side", "at": [0, 0, -0.05]}, {"hand": "$side", "at": [0, 0, 0.05]}], "r": 0.009, "colour": "pad"}
+    ]
+  },
+  "band_post_foot": {
+    "status": "draft",
+    "values": {"h": 0.15, "side": "L", "cx": 0.02, "fx": 0.02, "fy": -0.097, "fz": -0.003},
+    "pieces": [
+      {"box": [0, 0, "$h"], "size": [0.112, 0.092, 0.03], "colour": "pad"},
+      {"cyl": [[0, 0.046, "$h"], {"foot": "$side", "at": ["$fx", "$fy", "$fz"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"foot": "$side", "at": ["$cx", -0.084, -0.064]}, {"foot": "$side", "at": ["$cx", -0.11, -0.064]}], "r": 0.064, "colour": "pad"}
+    ]
+  },
+  "post_handle": {
+    "status": "draft",
+    "values": {"h": 1.1},
+    "pieces": [
+      {"box": [0, 0.055, "$h"], "size": [0.04, 0.03, 0.04]},
+      {"cyl": [[-0.24, 0.07, "$h"], [0.24, 0.07, "$h"]], "r": 0.014, "colour": "steel"}
+    ]
   }
 }
