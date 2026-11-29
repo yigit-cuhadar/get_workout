@@ -1,0 +1,22 @@
+{
+  "status": "approved",
+  "view": [150, 5],
+  "poses": {
+    "hang": {"pelvis": [0, 0, 1.158], "pelvis_rot": [0, 0, 0], "neck": 0, "foot": {"pos": [0.1, 0.4, -0.47], "yaw": 10, "pitch": 160, "rel": "pelvis"}, "knee": [0, -1, 0], "hand": {"pos": [0.32, 0, 2.25], "fingers": [0, 0, 1], "palm": [0, -1, 0], "curl": 75}, "elbow": [1, -0.3, -1], "clavicle": [30, 0]},
+    "top": {"extends": "hang", "pelvis": [0, 0, 1.72], "pelvis_rot": [0, 0, 0], "neck": -8, "clavicle": [-5, -12]}
+  },
+  "keys": [[0, "hang"], [1.2, "top"], [1.5, "top"], [3.0, "hang"], [3.4, "hang"]],
+  "gear": [{"kit": "assisted_pull_up_machine"}],
+  "mistakes": [
+    {
+      "line": 0,
+      "status": "approved",
+      "ring": ["shoulder_L", "shoulder_R", "elbow_L", "elbow_R"],
+      "poses": {
+        "bounce": {"extends": "hang", "pelvis": [0, 0, 1.32], "clavicle": [16, -4]}
+      },
+      "keys": [[0, "top"], [0.7, "hang"], [0.95, "bounce"], [1.5, "top"], [1.8, "top"]]
+    },
+    {"line": 1, "shown": false, "why": "How much help the machine gives is the weight chosen on the stack; the rep looks the same either way."}
+  ]
+}

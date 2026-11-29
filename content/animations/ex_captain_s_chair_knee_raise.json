@@ -1,0 +1,31 @@
+{
+  "status": "approved",
+  "view": [60, 8],
+  "poses": {
+    "hang": {"pelvis": [0, 0, 1.17], "pelvis_rot": [0, 0, 0], "lumbar": 0, "chest": 0, "neck": 0, "foot": {"pos": [0.09, -0.1, -0.86], "yaw": 5, "pitch": 35, "rel": "pelvis"}, "knee": [0, -1, 0], "hand": {"pos": [0.24, -0.27, 1.32], "fingers": [0, -1, 0], "palm": [1, 0, 0], "curl": 75}, "elbow": [0.3, 0.3, -1], "clavicle": [-4, 0]},
+    "top": {"extends": "hang", "pelvis": [0, -0.077, 1.182], "pelvis_rot": [-24, 0, 0], "lumbar": 14, "chest": 10, "foot": {"pos": [0.09, -0.232, -0.398], "yaw": 5, "pitch": 10, "rel": "pelvis"}, "knee": [0.0, -0.76, 0.716]}
+  },
+  "keys": [[0, "hang"], [1.3, "top"], [1.6, "top"], [3.4, "hang"], [3.7, "hang"]],
+  "gear": [{"kit": "captains_chair"}],
+  "mistakes": [
+    {
+      "line": 0,
+      "status": "approved",
+      "ring": ["hip_L", "hip_R", "knee_L", "knee_R"],
+      "poses": {
+        "back": {"extends": "hang", "foot": {"pos": [0.09, 0.2, -0.84], "pitch": 40}, "knee": [0, -1, -0.1]},
+        "top": {"pelvis": [0, -0.112, 1.197], "pelvis_rot": [-34, 0, 0], "lumbar": 18, "chest": 14, "foot": {"pos": [0.09, -0.36, -0.3], "pitch": 15}, "knee": [0, -0.6, 0.8]}
+      },
+      "keys": [[0, "hang"], [0.5, "back"], [1.1, "top"], [1.25, "top"], [1.8, "hang"], [2.2, "back"], [2.7, "hang"], [3.0, "hang"]]
+    },
+    {
+      "line": 1,
+      "status": "approved",
+      "ring": ["clavicle_L", "clavicle_R"],
+      "poses": {
+        "hang": {"pelvis": [0, 0, 1.08], "clavicle": [26, 0], "neck": 6, "foot": {"pos": [0.09, -0.16, -0.8]}, "knee": [0, -1, 0.15]},
+        "top": {"pelvis": [0, -0.077, 1.092], "clavicle": [26, 0], "neck": 6}
+      }
+    }
+  ]
+}
