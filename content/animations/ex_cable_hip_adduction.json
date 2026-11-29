@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "review",
   "view": [
     25,
     8
@@ -56,26 +56,27 @@
       ],
       "hand": {
         "pos": [
-          0.2,
-          -0.02,
-          0.98
+          0.29,
+          -0.05,
+          -0.441
         ],
         "fingers": [
-          -0.365,
-          -0.689,
-          -0.627
+          0.17,
+          -0.331,
+          -0.928
         ],
         "palm": [
-          -0.816,
-          0.561,
-          -0.141
+          -0.982,
+          0.019,
+          -0.186
         ],
-        "curl": 25
+        "curl": 25,
+        "rel": "chest"
       },
       "elbow": [
-        0.6,
+        0.2,
         1,
-        0
+        -0.3
       ],
       "foot_R": {
         "pos": [
@@ -156,7 +157,7 @@
   "mistakes": [
     {
       "line": 0,
-      "status": "approved",
+      "status": "review",
       "ring": [
         "lumbar",
         "chest"
@@ -193,13 +194,32 @@
               -0.032,
               1.129
             ]
+          },
+          "hand": {
+            "pos": [
+              0.534,
+              -0.05,
+              -0.345
+            ],
+            "fingers": [
+              0.56,
+              -0.331,
+              -0.76
+            ],
+            "palm": [
+              -0.801,
+              0.019,
+              -0.598
+            ],
+            "curl": 25,
+            "rel": "chest"
           }
         }
       }
     },
     {
       "line": 1,
-      "status": "approved",
+      "status": "review",
       "ring": [
         "thigh_R",
         "pelvis"
