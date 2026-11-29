@@ -40,7 +40,7 @@ Future<void> bootstrap(AppEnv env, FirebaseOptions options) async {
     env: env,
     collectUnanswered: true,
   );
-  await AccountModule.clearDeletedAccountCache();
+  await AppAccountModule.clearDeletedAccountCache();
   const RemoteConfigModule(
     defaults: {
       ...SubscriptionModule.remoteConfigDefaults,
@@ -80,7 +80,7 @@ Future<void> bootstrap(AppEnv env, FirebaseOptions options) async {
     ),
     const GeneratorModule(),
     const WorkoutModule(),
-    AccountModule(telemetry: telemetry),
+    AppAccountModule(telemetry: telemetry),
     const AnalyticsModule(),
     const VolumeModule(),
     const StrengthModule(),

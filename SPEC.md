@@ -1084,7 +1084,7 @@ files, not here.
   which signs out without asking again. A guest gets the guest card
   (create an account, or sign in to an existing one), the subscription row
   and "Delete my data".
-- **Analytics consent** (`lib/features/account`):
+- **Analytics consent** (`forge_account`, wired in `lib/features/account`):
   `settings.analyticsConsent` of each user, guests included (linking keeps
   it, signing in to an existing account takes that account's answer). Per
   user, never per device, and opt-out: false is off; true and null (never

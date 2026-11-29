@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,11 +12,6 @@ import 'package:forge_remote_config/forge_remote_config.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/router.dart';
 import 'package:get_workout/app/theme.dart';
-import 'package:get_workout/features/account/domain/account_repository.dart';
-import 'package:get_workout/features/account/domain/account_usecases.dart';
-import 'package:get_workout/features/account/domain/sync_repository.dart';
-import 'package:get_workout/features/account/presentation/delete_account_cubit.dart';
-import 'package:get_workout/features/account/presentation/sync_status_cubit.dart';
 import 'package:get_workout/features/body/domain/body_repository.dart';
 import 'package:get_workout/features/body/domain/body_usecases.dart';
 import 'package:get_workout/features/calculators/calculators_module.dart';
@@ -262,8 +258,6 @@ class FlowApp {
         reauthenticateWithProvider: ReauthenticateWithProvider(repository),
         reauthenticateWithAppleCode: ReauthenticateWithAppleCode(repository),
         underway: deletionUnderway,
-        releaseWorkouts: (_) async {},
-        resumeWorkouts: () async {},
       ),
     );
     sl.registerSingleton(fakeAnalytics());

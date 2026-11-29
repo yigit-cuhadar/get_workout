@@ -6,11 +6,10 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
-import '../../../core/widgets/settings_group.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../account/presentation/account_auth_page.dart';
 import '../../account/presentation/auth_strings.dart';
-import '../../account/presentation/privacy_section.dart';
+import '../../account/presentation/help_privacy_section.dart';
 import '../../notifications/presentation/reminder_settings_group.dart';
 import '../../settings/presentation/settings_cubit.dart';
 import '../../settings/presentation/settings_section.dart';
@@ -84,7 +83,7 @@ class ProfilePage extends StatelessWidget {
                   const ReminderSettingsGroup(),
                   const ConnectedAppsGroup(),
                   const AppearanceGroup(),
-                  const PrivacySection(),
+                  const HelpPrivacySection(),
                   ...devTools,
                 ],
               ),

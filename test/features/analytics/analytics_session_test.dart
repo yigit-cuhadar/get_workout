@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_purchases/forge_purchases.dart';
-import 'package:get_workout/features/account/domain/account_usecases.dart';
 import 'package:get_workout/features/analytics/presentation/analytics_session.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';

@@ -1,9 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
-import 'package:get_workout/features/account/domain/account_usecases.dart';
-import 'package:get_workout/features/account/domain/sync_repository.dart';
-import 'package:get_workout/features/account/presentation/sync_status_cubit.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:get_workout/features/body/presentation/weight_form_cubit.dart';
 import 'package:get_workout/features/body/presentation/weight_sheet.dart';
 import 'package:get_workout/features/progress/domain/progress_usecases.dart';
@@ -44,9 +42,6 @@ import 'package:get_workout/features/exercises/presentation/library_cubit.dart';
 import 'package:get_workout/features/exercises/presentation/library_page.dart';
 import 'package:get_workout/features/exercises/presentation/widgets/body_view.dart';
 import 'package:get_workout/features/account/presentation/account_page.dart';
-import 'package:get_workout/features/account/domain/consent_repository.dart';
-import 'package:get_workout/features/account/presentation/consent_cubit.dart';
-import 'package:get_workout/features/account/presentation/delete_account_cubit.dart';
 import 'package:get_workout/features/body/domain/body_repository.dart';
 import 'package:get_workout/features/body/domain/body_usecases.dart';
 import 'package:get_workout/features/body/presentation/body_entry_page.dart';

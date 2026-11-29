@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:go_router/go_router.dart';
 
@@ -11,12 +12,12 @@ import '../core/unsaved_changes.dart';
 import '../features/account/presentation/account_page.dart';
 import '../features/analytics/domain/analytics.dart';
 import '../features/account/presentation/account_auth_page.dart';
+import '../features/account/presentation/account_strings.dart';
 import '../features/account/presentation/auth_strings.dart';
 import '../features/body/presentation/body_entry_page.dart';
 import '../features/body/presentation/body_page.dart';
 import '../features/body/presentation/measurement_day_page.dart';
 import '../features/body/presentation/measurement_summary_page.dart';
-import '../features/account/presentation/delete_account_page.dart';
 import '../features/calendar/presentation/calendar_page.dart';
 import '../features/cardio/presentation/cardio_form_page.dart';
 import '../features/cardio/presentation/cardio_session_page.dart';
@@ -1013,8 +1014,14 @@ GoRouter buildRouter(
                   _route(
                     'account_delete',
                     path: 'delete',
-                    pageBuilder: (_, state) =>
-                        _pushed(state, const DeleteAccountPage()),
+                    pageBuilder: (context, state) => _pushed(
+                      state,
+                      DeleteAccountPage(
+                        strings: localizedDeleteAccountStrings(
+                          AppLocalizations.of(context),
+                        ),
+                      ),
+                    ),
                   ),
                 ],
               ),

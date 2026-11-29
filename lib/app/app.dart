@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:forge_app_gate/forge_app_gate.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
@@ -13,8 +14,6 @@ import 'package:forge_purchases/forge_purchases.dart';
 
 import '../features/devices/presentation/device_session.dart';
 import '../features/body/body_module.dart';
-import '../features/account/presentation/consent_cubit.dart';
-import '../features/account/presentation/delete_account_cubit.dart';
 import '../features/analytics/domain/analytics.dart';
 import '../features/analytics/presentation/analytics_session.dart';
 import '../features/exercises/presentation/body_model_cubit.dart';
