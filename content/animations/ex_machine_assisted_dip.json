@@ -1,0 +1,222 @@
+{
+  "status": "approved",
+  "view": [
+    140,
+    8
+  ],
+  "poses": {
+    "top": {
+      "pelvis": [
+        0,
+        0.02,
+        1.415
+      ],
+      "pelvis_rot": [
+        4,
+        0,
+        0
+      ],
+      "lumbar": 0,
+      "chest": 0,
+      "neck": 0,
+      "foot": {
+        "pos": [
+          0.1,
+          0.42,
+          0.945
+        ],
+        "yaw": 10,
+        "pitch": 160
+      },
+      "knee": [
+        0,
+        -1,
+        0
+      ],
+      "hand": {
+        "pos": [
+          0.25,
+          0,
+          1.25
+        ],
+        "fingers": [
+          0.12,
+          -0.1,
+          -1
+        ],
+        "palm": [
+          -1,
+          0,
+          0
+        ],
+        "curl": 75
+      },
+      "elbow": [
+        0.2,
+        1,
+        0
+      ],
+      "clavicle": [
+        -2,
+        0
+      ]
+    },
+    "bottom": {
+      "extends": "top",
+      "pelvis": [
+        0,
+        -0.1,
+        1.12
+      ],
+      "pelvis_rot": [
+        10,
+        0,
+        0
+      ],
+      "foot": {
+        "pos": [
+          0.1,
+          0.42,
+          0.659
+        ]
+      },
+      "clavicle": [
+        2,
+        6
+      ],
+      "hand": {
+        "fingers": [
+          0.1,
+          -0.25,
+          -1
+        ]
+      }
+    }
+  },
+  "keys": [
+    [
+      0,
+      "top"
+    ],
+    [
+      1.4,
+      "bottom"
+    ],
+    [
+      1.6,
+      "bottom"
+    ],
+    [
+      2.5,
+      "top"
+    ],
+    [
+      3.0,
+      "top"
+    ]
+  ],
+  "gear": [
+    {
+      "kit": "assisted_dip_machine"
+    }
+  ],
+  "mistakes": [
+    {
+      "line": 0,
+      "status": "approved",
+      "ring": [
+        "shoulder_L",
+        "shoulder_R",
+        "elbow_L",
+        "elbow_R"
+      ],
+      "poses": {
+        "rebound": {
+          "extends": "bottom",
+          "pelvis": [
+            0,
+            -0.06,
+            1.22
+          ],
+          "pelvis_rot": [
+            8,
+            0,
+            0
+          ],
+          "foot": {
+            "pos": [
+              0.1,
+              0.42,
+              0.753
+            ]
+          },
+          "hand": {
+            "fingers": [
+              0.11,
+              -0.17,
+              -1
+            ]
+          },
+          "clavicle": [
+            0,
+            3
+          ]
+        }
+      },
+      "keys": [
+        [
+          0,
+          "top"
+        ],
+        [
+          0.6,
+          "bottom"
+        ],
+        [
+          0.8,
+          "rebound"
+        ],
+        [
+          1.4,
+          "top"
+        ],
+        [
+          1.8,
+          "top"
+        ]
+      ]
+    },
+    {
+      "line": 1,
+      "status": "approved",
+      "ring": [
+        "hip_L",
+        "hip_R",
+        "chest"
+      ],
+      "poses": {
+        "bottom": {
+          "pelvis": [
+            0,
+            0.04,
+            1.15
+          ],
+          "pelvis_rot": [
+            32,
+            0,
+            0
+          ],
+          "chest": 4,
+          "neck": -4,
+          "foot": {
+            "pos": [
+              0.1,
+              0.42,
+              0.687
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
