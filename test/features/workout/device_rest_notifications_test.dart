@@ -33,7 +33,10 @@ void main() {
     rest = DeviceRestNotifications(
       Future.value(notifications),
       () async => directory,
-      NotificationsAskedMarker(() async => directory),
+      DeviceNotificationAccess(
+        Future.value(notifications),
+        NotificationsAskedMarker(() async => directory),
+      ),
       channelName: (alert) => 'Rest over · ${alert.name}',
       channelDescription: 'When a rest ends',
     );
@@ -134,7 +137,10 @@ void main() {
     final again = DeviceRestNotifications(
       Future.value(notifications),
       () async => directory,
-      NotificationsAskedMarker(() async => directory),
+      DeviceNotificationAccess(
+        Future.value(notifications),
+        NotificationsAskedMarker(() async => directory),
+      ),
       channelName: (alert) => 'Rest over · ${alert.name}',
       channelDescription: 'When a rest ends',
     );
