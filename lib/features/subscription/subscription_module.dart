@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_purchases/forge_purchases.dart';
+import 'package:forge_remote_config/forge_remote_config.dart';
 import 'package:get_it/get_it.dart';
 
 import '../analytics/domain/analytics.dart';
@@ -14,7 +15,6 @@ import 'domain/subscription_usecases.dart';
 import 'presentation/fake_store_controls.dart';
 import 'presentation/premium.dart';
 import 'presentation/premium_paywall_cubit.dart';
-import 'presentation/premium_trial_cubit.dart';
 import 'presentation/purchaser_session.dart';
 
 /// The RevenueCat entitlement every Premium product is attached to.
@@ -36,6 +36,10 @@ PurchasesBackend purchasesBackend({
   }
   return release ? const UnavailableBackend() : const FakeBackend(fakePlans);
 }
+
+/// Reads the paywall layout's code from [config], for [GetPaywallLayout].
+String Function() readPaywallLayout(RemoteConfigRepository config) =>
+    () => config.getString(paywallLayoutKey);
 
 /// The fake store's plans, as SPEC's monetization decision describes them,
 /// each with the App Store's win-back offer of a free month.
@@ -120,14 +124,14 @@ class SubscriptionModule implements FeatureModule {
       )
       ..registerFactory(
         () => GetPaywallLayout(
-          sl(),
-          kDebugMode ? sl<PaywallLayoutOverride>() : null,
+          readPaywallLayout(sl()),
+          override: kDebugMode ? sl<PaywallLayoutOverride>() : null,
         ),
       )
       ..registerFactory(() => GetPaywallOffering(sl()))
-      ..registerFactory(() => GetPremiumTrial(sl()))
-      ..registerFactory(() => GetOfferingHard(sl()))
-      ..registerFactory(() => PremiumTrialCubit(sl()))
+      ..registerFactory(() => GetTrial(sl<GetPaywallOffering>()))
+      ..registerFactory(() => GetOfferingHard(sl<GetPaywallOffering>()))
+      ..registerFactory(() => TrialCubit(sl()))
       ..registerFactoryParam<PremiumPaywallCubit, PaywallMoment?, void>(
         (moment, _) => PremiumPaywallCubit(
           getOffering: sl<GetPaywallOffering>(),

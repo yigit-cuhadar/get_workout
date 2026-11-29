@@ -100,7 +100,6 @@ import 'package:get_workout/features/subscription/domain/subscription_usecases.d
 import 'package:get_workout/features/subscription/domain/paywall_moment.dart';
 import 'package:get_workout/features/subscription/presentation/paywall_page.dart';
 import 'package:get_workout/features/subscription/presentation/premium_paywall_cubit.dart';
-import 'package:get_workout/features/subscription/presentation/premium_trial_cubit.dart';
 import 'package:get_workout/features/subscription/subscription_module.dart';
 import 'package:get_workout/features/strength/presentation/exercise_strength_cubit.dart';
 import 'package:get_workout/features/strength/presentation/exercise_strength_page.dart';
@@ -588,14 +587,12 @@ void main() {
         getOffering: GetPaywallOffering(store),
         purchasePlan: PurchasePlan(store),
         restorePurchases: RestorePurchases(store),
-        getLayout: GetPaywallLayout(remoteConfig),
+        getLayout: GetPaywallLayout(readPaywallLayout(remoteConfig)),
         isPremium: () => entitlement.isActive,
         moment: moment,
       ),
     );
-    sl.registerFactory(
-      () => PremiumTrialCubit(GetPremiumTrial(GetPaywallOffering(store))),
-    );
+    sl.registerFactory(() => TrialCubit(GetTrial(GetPaywallOffering(store))));
     sl.registerSingleton(fakeAnalytics());
   }
 

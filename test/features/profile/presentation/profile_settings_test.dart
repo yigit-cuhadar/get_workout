@@ -15,7 +15,6 @@ import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:get_workout/features/settings/presentation/rest_timer_settings_page.dart';
 import 'package:get_workout/features/settings/presentation/settings_section.dart';
 import 'package:get_workout/features/subscription/presentation/premium_card.dart';
-import 'package:get_workout/features/subscription/presentation/premium_trial_cubit.dart';
 import 'package:get_workout/features/workout/presentation/rest_timer_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -30,8 +29,7 @@ class _NotificationsCubit extends MockCubit<NotificationAccessState>
 class _RestTimerCubit extends MockCubit<RestTimerState>
     implements RestTimerCubit {}
 
-class _TrialCubit extends MockCubit<OfferPeriod?>
-    implements PremiumTrialCubit {}
+class _TrialCubit extends MockCubit<OfferPeriod?> implements TrialCubit {}
 
 class _EntitlementCubit extends MockCubit<EntitlementState>
     implements EntitlementCubit {}
@@ -323,7 +321,7 @@ void main() {
         MultiBlocProvider(
           providers: [
             BlocProvider<EntitlementCubit>.value(value: entitlement),
-            BlocProvider<PremiumTrialCubit>.value(value: trials),
+            BlocProvider<TrialCubit>.value(value: trials),
           ],
           child: const PremiumCard(),
         ),

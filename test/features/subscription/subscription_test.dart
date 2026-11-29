@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_purchases/forge_purchases.dart';
-import 'package:get_workout/features/subscription/domain/paywall_layout.dart';
 import 'package:get_workout/features/subscription/presentation/premium.dart';
 import 'package:get_workout/features/subscription/presentation/subscription_summary.dart';
 import 'package:get_workout/features/subscription/presentation/subscription_text.dart';

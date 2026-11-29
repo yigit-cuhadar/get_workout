@@ -88,7 +88,7 @@ class _AppState extends State<App> {
     final notifications = sl<NotificationsCubit>();
     final appGate = sl<AppGateCubit>();
     final deletionUnderway = sl<DeletionUnderway>();
-    _hardPaywall = HardPaywallGate(
+    _hardPaywall = hardPaywallGate(
       router: _router,
       entitlement: sl(),
       offeringHard: sl(),

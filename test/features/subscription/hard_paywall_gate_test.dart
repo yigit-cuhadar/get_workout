@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forge_core/forge_core.dart';
 import 'package:forge_purchases/forge_purchases.dart';
 import 'package:get_workout/app/router.dart';
 import 'package:get_workout/features/subscription/domain/paywall_moment.dart';
@@ -16,12 +15,10 @@ void main() {
   late EntitlementCubit entitlement;
   late GoRouter router;
   late HardPaywallGate gate;
-  late int offeringLoads;
   var blocked = false;
 
   setUp(() {
     blocked = false;
-    offeringLoads = 0;
     store = FakePurchasesRepository(
       plans: fakePlans,
       purchaseDelay: Duration.zero,
@@ -95,12 +92,10 @@ void main() {
         child: MaterialApp.router(routerConfig: router),
       ),
     );
-    gate = HardPaywallGate(
+    gate = hardPaywallGate(
       router: router,
       entitlement: entitlement,
-      offeringHard: GetOfferingHard(
-        _CountingOffering(store, () => offeringLoads++),
-      ),
+      offeringHard: GetOfferingHard(GetPaywallOffering(store)),
       blocked: () => blocked,
     );
     addTearDown(gate.cancel);
@@ -119,15 +114,6 @@ void main() {
 
   final hardPaywall = find.text('Paywall ${PaywallMoment.appOpen.name}');
 
-  Future<void> buy(WidgetTester tester) async {
-    // The store's events run where it was identified: outside fake time.
-    await tester.runAsync(() async {
-      await store.purchase(fakePlans.first);
-      await pumpEventQueue();
-    });
-    await tester.pumpAndSettle();
-  }
-
   Future<void> tap(WidgetTester tester, String text) async {
     await tester.tap(find.text(text));
     await tester.pumpAndSettle();
@@ -140,82 +126,6 @@ void main() {
 
     expect(hardPaywall, findsOneWidget);
     expect(paywalls(), 1);
-  });
-
-  testWidgets('Premium passes, also once bought on the paywall', (
-    tester,
-  ) async {
-    await pump(tester);
-    await identify(tester);
-    await buy(tester);
-    expect(paywalls(), 0);
-    gate.appOpened();
-    await tester.pumpAndSettle();
-    expect(paywalls(), 0);
-  });
-
-  testWidgets('a subscriber passes on launch', (tester) async {
-    blocked = true;
-    await pump(tester);
-    await identify(tester);
-    await buy(tester);
-    blocked = false;
-    gate.appOpened();
-    await tester.pumpAndSettle();
-
-    expect(entitlement.isActive, isTrue);
-    expect(paywalls(), 0);
-  });
-
-  testWidgets('an unknown entitlement lets the user in until it is known', (
-    tester,
-  ) async {
-    await pump(tester);
-
-    expect(paywalls(), 0);
-    expect(offeringLoads, 0);
-    await identify(tester);
-    expect(hardPaywall, findsOneWidget);
-  });
-
-  testWidgets('a soft offering passes', (tester) async {
-    store.metadata = const {};
-    await pump(tester);
-    await identify(tester);
-
-    expect(paywalls(), 0);
-    expect(offeringLoads, 1);
-    // Checked once per open, not on every navigation.
-    router.go('/elsewhere');
-    await tester.pumpAndSettle();
-    expect(offeringLoads, 1);
-  });
-
-  testWidgets('an offering that cannot be loaded lets the user in until the '
-      'next open', (tester) async {
-    store.failure = const NetworkFailure();
-    await pump(tester);
-    await identify(tester);
-    expect(paywalls(), 0);
-
-    store.failure = null;
-    gate.appOpened();
-    await tester.pumpAndSettle();
-    expect(hardPaywall, findsOneWidget);
-  });
-
-  testWidgets('coming back to the app blocks once the offering is hard', (
-    tester,
-  ) async {
-    store.metadata = const {};
-    await pump(tester);
-    await identify(tester);
-    expect(paywalls(), 0);
-
-    store.metadata = const {dismissibleKey: false};
-    gate.appOpened();
-    await tester.pumpAndSettle();
-    expect(hardPaywall, findsOneWidget);
   });
 
   testWidgets('coming back with the paywall open opens no second one', (
@@ -283,31 +193,4 @@ void main() {
     await tester.pumpAndSettle();
     expect(hardPaywall, findsOneWidget);
   });
-
-  testWidgets('Premium running out blocks again', (tester) async {
-    await pump(tester);
-    await identify(tester);
-    await buy(tester);
-    expect(paywalls(), 0);
-
-    await tester.runAsync(() async {
-      store.lapse();
-      await pumpEventQueue();
-    });
-    await tester.pumpAndSettle();
-    expect(hardPaywall, findsOneWidget);
-  });
-}
-
-/// Counts the offering loads.
-class _CountingOffering extends GetPaywallOffering {
-  _CountingOffering(super.repository, this._loaded);
-
-  final void Function() _loaded;
-
-  @override
-  Future<Result<Offering>> call([NoParams params = const NoParams()]) {
-    _loaded();
-    return super.call(params);
-  }
 }

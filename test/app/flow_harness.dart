@@ -55,7 +55,6 @@ import 'package:get_workout/features/steps/presentation/health_access_cubit.dart
 import 'package:get_workout/features/subscription/domain/paywall_moment.dart';
 import 'package:get_workout/features/subscription/domain/subscription_usecases.dart';
 import 'package:get_workout/features/subscription/presentation/premium_paywall_cubit.dart';
-import 'package:get_workout/features/subscription/presentation/premium_trial_cubit.dart';
 import 'package:get_workout/features/subscription/subscription_module.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -387,14 +386,12 @@ class FlowApp {
         getOffering: GetPaywallOffering(store),
         purchasePlan: PurchasePlan(store),
         restorePurchases: RestorePurchases(store),
-        getLayout: GetPaywallLayout(remoteConfig),
+        getLayout: GetPaywallLayout(readPaywallLayout(remoteConfig)),
         isPremium: () => entitlement.isActive,
         moment: moment,
       ),
     );
-    sl.registerFactory(
-      () => PremiumTrialCubit(GetPremiumTrial(GetPaywallOffering(store))),
-    );
+    sl.registerFactory(() => TrialCubit(GetTrial(GetPaywallOffering(store))));
   }
 
   /// The user has no programs of their own; the catalogue holds

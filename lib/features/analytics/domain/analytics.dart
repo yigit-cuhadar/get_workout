@@ -5,7 +5,6 @@ import 'package:forge_purchases/forge_purchases.dart';
 import '../../cardio/domain/cardio_type.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../programs/domain/program.dart';
-import '../../subscription/domain/paywall_layout.dart';
 import '../../subscription/domain/paywall_moment.dart';
 import '../../workout/domain/exercise_stats.dart';
 
