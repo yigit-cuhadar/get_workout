@@ -1826,5 +1826,14 @@
       "R19": {"follows": {"hand": "R", "at": [0, 0, 0]}, "axis": [0, -0.3939, 0.07], "along": [0, 0, 1]},
       "R20": {"follows": {"hand": "R", "at": [0, 0, 0]}, "axis": [0, -0.1213, 0.0785], "along": [0, 0, 1]}
     }
+  },
+  "band_post_ankle_loop": {
+    "status": "draft",
+    "values": {"h": 0.1, "side": "L", "ax": 0, "ay": 0.07, "az": 0.0475},
+    "pieces": [
+      {"box": [0, 0, "$h"], "size": [0.112, 0.092, 0.03], "colour": "pad"},
+      {"cyl": [[0, 0.046, "$h"], {"foot": "$side", "at": ["$ax", "$ay", "$az"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"foot": "$side", "at": [0, 0.004, 0.035]}, {"foot": "$side", "at": [0, 0.004, 0.06]}], "r": 0.072, "colour": "pad"}
+    ]
   }
 }
