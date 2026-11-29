@@ -1,0 +1,129 @@
+{
+  "status": "approved",
+  "view": [
+    30,
+    10
+  ],
+  "poses": {
+    "start": {
+      "pelvis": [
+        0,
+        0,
+        0.617
+      ],
+      "pelvis_rot": [
+        0,
+        0,
+        0
+      ],
+      "lumbar": 0,
+      "chest": 0,
+      "neck": 0,
+      "foot": {
+        "at": [
+          0.17,
+          -0.48
+        ],
+        "floor": 0,
+        "yaw": 10
+      },
+      "clavicle": [
+        0,
+        0
+      ],
+      "hand": {
+        "pos": [
+          0.17,
+          -0.3478,
+          -0.1943
+        ],
+        "rel": "neck",
+        "fingers": [
+          -0.701,
+          -0.713,
+          0.0
+        ],
+        "palm": [
+          -0.713,
+          0.701,
+          0.0
+        ],
+        "curl": 75
+      },
+      "elbow": [
+        1,
+        0.2,
+        -0.8
+      ]
+    },
+    "turn": {
+      "extends": "start",
+      "lumbar": [
+        0,
+        15,
+        0
+      ],
+      "chest": [
+        0,
+        25,
+        0
+      ]
+    }
+  },
+  "keys": [
+    [
+      0,
+      "start"
+    ],
+    [
+      1.2,
+      "turn"
+    ],
+    [
+      1.5,
+      "turn"
+    ],
+    [
+      3.3,
+      "start"
+    ],
+    [
+      3.7,
+      "start"
+    ]
+  ],
+  "gear": [
+    {
+      "kit": "rotary_torso_machine"
+    }
+  ],
+  "mistakes": [
+    {
+      "line": 0,
+      "shown": false,
+      "why": "Speed is tempo, not a pose: the clip already turns at a controlled pace and returns slowly."
+    },
+    {
+      "line": 1,
+      "status": "approved",
+      "ring": [
+        "lumbar",
+        "pelvis"
+      ],
+      "poses": {
+        "turn": {
+          "lumbar": [
+            0,
+            28,
+            0
+          ],
+          "chest": [
+            0,
+            32,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}
