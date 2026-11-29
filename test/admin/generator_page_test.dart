@@ -6,9 +6,8 @@ import 'package:get_workout/admin/generator/domain/generator_rules.dart';
 import 'package:get_workout/admin/generator/presentation/generator_page.dart';
 import 'package:get_workout/admin/generator/presentation/generator_rules_cubit.dart';
 import 'package:get_workout/admin/generator/presentation/generator_sizes.dart';
-import 'package:get_workout/admin/shell/publishing.dart';
-import 'package:get_workout/admin/shell/unload_guard.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:forge_admin/forge_admin.dart';
 
 import 'generator_fixtures.dart';
 

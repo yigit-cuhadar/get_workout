@@ -3,12 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:intl/intl.dart';
+import 'package:forge_admin/forge_admin.dart';
 
 import '../../shell/admin_text.dart';
-import '../../shell/page_header.dart';
-import '../../shell/problem_card.dart';
-import '../../shell/publishing.dart';
-import '../../shell/unload_guard.dart';
 import '../domain/generator_rules.dart';
 import '../domain/rules_changes.dart';
 import 'dosing_tab.dart';

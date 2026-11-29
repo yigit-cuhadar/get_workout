@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:get_workout/admin/access/domain/access_usecases.dart';
 import 'package:get_workout/admin/generator/domain/simulation.dart';
 import 'package:get_workout/admin/generator/domain/generator_rules.dart';
 import 'package:get_workout/admin/generator/domain/generator_rules_repository.dart';
@@ -12,6 +11,7 @@ import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/generator/domain/generated_program.dart';
 import 'package:get_workout/features/programs/domain/program.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:forge_admin/forge_admin.dart';
 
 /// The seed rules (`content/generator/rules.json`), complete and valid.
 GeneratorRules seedRules() => GeneratorRules(

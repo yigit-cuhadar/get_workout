@@ -65,6 +65,11 @@ dependencies:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
       ref: 7a5822f8f9c261916e9352195f28f562d20c5bd4
       path: packages/forge_auth
+  forge_admin:
+    git:
+      url: https://github.com/yigit-cuhadar/MobileAppForge.git
+      ref: 7a5822f8f9c261916e9352195f28f562d20c5bd4
+      path: packages/forge_admin
   forge_purchases:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git

@@ -11,12 +11,12 @@ import 'package:get_workout/admin/generator/presentation/dosing_tab.dart';
 import 'package:get_workout/admin/generator/presentation/generator_page.dart';
 import 'package:get_workout/admin/generator/presentation/generator_rules_cubit.dart';
 import 'package:get_workout/admin/generator/presentation/generator_simulator_cubit.dart';
-import 'package:get_workout/admin/shell/unload_guard.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/generator/domain/generator_answers.dart';
 import 'package:get_workout/features/generator/domain/generator_repository.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:forge_admin/forge_admin.dart';
 
 import 'fixtures.dart';
 import 'generator_fixtures.dart';
