@@ -51,6 +51,34 @@
     "tr": {
       "name": "Yağ Yakımı Circuit 4 Gün",
       "summary": "Kısa dinlenmeli superset ve circuit'lerden oluşan dört salon antrenmanı; alt vücut, üst vücut ve full body günleri sırayla gelir. Kuvvet ve kas için çalışmayı sürdürürken nabzını yüksek tutmak üzere kurgulandı."
+    },
+    "es": {
+      "name": "Circuitos para definir 4 días",
+      "summary": "Cuatro sesiones de gimnasio con superseries y circuitos y descansos cortos, alternando días de tren inferior, tren superior y cuerpo completo. Pensado para mantener el pulso alto mientras sigues entrenando fuerza y músculo."
+    },
+    "de": {
+      "name": "Definitions-Circuits 4 Tage",
+      "summary": "Vier Gym-Einheiten mit Supersets und Circuits mit kurzen Pausen, im Wechsel Unterkörper-, Oberkörper- und Ganzkörpertage. Hält deinen Puls oben, während du weiter für Kraft und Muskeln trainierst."
+    },
+    "fr": {
+      "name": "Circuits sèche 4 jours",
+      "summary": "Quatre séances en salle de supersets et de circuits avec peu de repos, en alternant jours bas du corps, haut du corps et full body. Conçu pour garder le cardio élevé tout en continuant à travailler la force et le muscle."
+    },
+    "pt": {
+      "name": "Circuitos para secar 4 dias",
+      "summary": "Quatro sessões na academia com supersets e circuitos com descansos curtos, alternando dias de membros inferiores, superiores e corpo inteiro. Feito para manter seus batimentos altos enquanto você continua treinando força e músculo."
+    },
+    "it": {
+      "name": "Circuiti per definire 4 giorni",
+      "summary": "Quattro allenamenti in palestra di superset e circuiti con brevi recuperi, alternando giorni per la parte inferiore, per la parte superiore e full body. Pensato per tenere alta la frequenza cardiaca mentre continui ad allenarti per forza e massa muscolare."
+    },
+    "ja": {
+      "name": "引き締めサーキット 週4日",
+      "summary": "休憩の短いスーパーセットとサーキットで構成したジムセッションを週4回、下半身・上半身・全身の日を交互に行います。筋力と筋肉のためのトレーニングを続けながら、心拍数を高く保つ設計です。"
+    },
+    "ko": {
+      "name": "체지방 감량 Circuit 주 4일",
+      "summary": "짧은 휴식의 superset과 circuit으로 이뤄진 헬스장 세션 네 번으로, 하체, 상체, 전신 날을 번갈아 해요. 근력과 근육을 위한 운동을 이어 가면서 심박수를 높게 유지하도록 짰어요."
     }
   },
   "days": [

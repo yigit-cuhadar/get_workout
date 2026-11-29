@@ -27,6 +27,13 @@
 	<array>
 		<string>en</string>
 		<string>tr</string>
+		<string>es</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>pt</string>
+		<string>it</string>
+		<string>ja</string>
+		<string>ko</string>
 	</array>
 	<key>FirebaseMessagingAutoInitEnabled</key>
 	<false/>

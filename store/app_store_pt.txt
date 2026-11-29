@@ -1,0 +1,47 @@
+App Store listing, Portuguese (pt, Brazil). Not yet approved; enter it once 1.0.0's
+review ends, with Brazil and Portugal added to the countries and Portuguese
+screenshots. "Programa" means a training program throughout, as in the app; the
+subtitle says "fichas" because that is the word Brazilians search for.
+The text says "420+" and "422" exercises; 419 are live.
+
+NAME
+GetWorkout: Treino e Academia
+
+SUBTITLE
+Musculação, fichas e progresso
+
+KEYWORDS
+exercícios,hipertrofia,gym,halteres,força,workout,fitness,cardio,plano,rotina,registro,personal
+
+PROMOTIONAL TEXT
+Para treinar na academia: 420+ exercícios, 29 programas prontos ou seu próprio plano, e um registro que mostra em cada set o que você fez da última vez.
+
+SUBSCRIPTION DESCRIPTION
+Gerador de programas + 29 programas prontos
+
+DESCRIPTION
+Encontre o exercício certo, siga um programa de treino que cabe na sua semana e registre cada set.
+
+420+ EXERCÍCIOS
+422 exercícios com equipamento, nível, preparação, execução passo a passo, erros comuns e dicas. Pesquise, filtre, salve seus favoritos, adicione seus próprios exercícios ou encontre exercícios tocando em um músculo em um modelo 3D do corpo que se parece com você.
+
+29 PROGRAMAS OU SEU PRÓPRIO PLANO
+Responda nove perguntas rápidas e receba um programa para começar hoje. Escolha um dos 29 programas prontos para academia, casa, halteres, kettlebell, elásticos e peso corporal, deixe o gerador de programas montar um para você ou crie o seu, com supersets e circuits.
+
+REGISTRO DE TREINO
+Em cada set, você vê o que levantou da última vez. Botões de mais e menos para peso e reps, esforço com um toque e timer de descanso na tela de bloqueio.
+
+PROGRESSO
+Recordes pessoais, 1RM estimado, sets semanais por músculo, peso corporal, medidas e fotos de progresso sobrepostas à foto anterior. Passos e cardio vêm do app Saúde.
+
+GRÁTIS
+Registro, histórico, todos os gráficos, biblioteca de exercícios, 6 programas prontos, acompanhamento corporal, fotos de progresso, cardio, passos e calculadoras.
+
+PREMIUM
+- Gerador de programas
+- Mais 23 programas prontos
+
+O GetWorkout Premium é uma assinatura com renovação automática, com planos Mensal e Anual; o plano Anual começa com um teste grátis de 7 dias. O pagamento é cobrado no seu Apple ID quando você confirma a compra ou quando o teste termina. A assinatura é renovada automaticamente, a menos que seja cancelada pelo menos 24 horas antes do fim do período atual, e a renovação é cobrada na sua conta nas 24 horas antes do fim do período. Para não ser cobrado, cancele o teste pelo menos 24 horas antes do fim. Gerencie ou cancele sua assinatura quando quiser em Apple ID › Assinaturas. Ao assinar, a parte não usada do teste grátis é perdida.
+
+Política de Privacidade: https://getworkout-prod.web.app/privacy
+Termos de Uso: https://getworkout-prod.web.app/terms

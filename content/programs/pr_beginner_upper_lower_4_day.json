@@ -45,6 +45,34 @@
     "tr": {
       "name": "Başlangıç Upper/Lower 4 Gün",
       "summary": "Haftada makine, kablo ve dambıl ile iki üst vücut ve iki alt vücut antrenmanı; her kas basit hareketlerle iki kez çalışır. Dört gün antrenman yapabilen ve full body plandan fazlasını isteyen yeni başlayanlar için."
+    },
+    "es": {
+      "name": "Upper/Lower para principiantes 4 días",
+      "summary": "Dos sesiones de tren superior y dos de tren inferior por semana con máquinas, poleas y mancuernas, para trabajar cada músculo dos veces con ejercicios sencillos. Para principiantes que pueden entrenar cuatro días y quieren algo más que un plan de cuerpo completo."
+    },
+    "de": {
+      "name": "Upper/Lower für Anfänger 4 Tage",
+      "summary": "Zwei Oberkörper- und zwei Unterkörper-Einheiten pro Woche an Maschinen, Kabelzug und Kurzhanteln, sodass jeder Muskel mit einfachen Übungen zweimal trainiert wird. Für Anfänger, die vier Tage trainieren können und mehr als einen Ganzkörperplan wollen."
+    },
+    "fr": {
+      "name": "Upper/Lower débutant 4 jours",
+      "summary": "Deux séances haut du corps et deux séances bas du corps par semaine sur machines, poulies et haltères : chaque muscle travaille deux fois avec des exercices simples. Pour les débutants qui peuvent s'entraîner quatre jours et veulent plus qu'un plan full body."
+    },
+    "pt": {
+      "name": "Upper/Lower para iniciantes 4 dias",
+      "summary": "Duas sessões de membros superiores e duas de inferiores por semana em máquinas, polias e halteres, para que cada músculo seja treinado duas vezes com exercícios simples. Para iniciantes que podem treinar quatro dias e querem mais que um plano de corpo inteiro."
+    },
+    "it": {
+      "name": "Upper/Lower per principianti 4 giorni",
+      "summary": "Due allenamenti per la parte superiore e due per la parte inferiore a settimana con macchine, cavi e manubri, così ogni muscolo viene allenato due volte con esercizi semplici. Per principianti che possono allenarsi quattro giorni e vogliono più di un piano full body."
+    },
+    "ja": {
+      "name": "初心者向けUpper/Lower 週4日",
+      "summary": "マシン、ケーブル、ダンベルを使い、上半身と下半身のセッションを週2回ずつ行うので、シンプルな種目ですべての筋肉を週2回鍛えられます。週4日トレーニングでき、全身プランより一歩進みたい初心者向けです。"
+    },
+    "ko": {
+      "name": "초급 Upper/Lower 주 4일",
+      "summary": "머신, 케이블, 덤벨로 하는 상체 세션 두 번과 하체 세션 두 번이 매주 있어서, 간단한 운동으로 모든 근육을 두 번씩 운동해요. 주 4일 운동할 수 있고 전신 플랜보다 더 많은 걸 원하는 초보자에게 맞아요."
     }
   },
   "days": [

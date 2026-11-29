@@ -91,6 +91,225 @@
           "Bar yakın kalsın",
           "Göğüs dik, kalça ileri"
         ]
+      },
+      "es": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift",
+          "Peso muerto",
+          "Peso muerto convencional",
+          "Peso muerto con barra"
+        ],
+        "setup": [
+          "Ponte de pie con la barra sobre la mitad de los pies, separados a la anchura de la cadera.",
+          "Inclínate desde la cadera y agarra la barra justo por fuera de las piernas.",
+          "Dobla las rodillas hasta que las espinillas toquen la barra, luego levanta el pecho y endereza la espalda."
+        ],
+        "execution": [
+          "Contrae fuerte el core y empuja el suelo, con la barra pegada a las piernas.",
+          "Ponte erguido llevando la cadera hacia delante cuando la barra pase las rodillas.",
+          "Baja la barra llevando primero la cadera atrás y luego doblando las rodillas."
+        ],
+        "mistakes": [
+          "Redondear la zona lumbar.",
+          "Dejar que la barra se aleje de las piernas.",
+          "Echarse muy atrás arriba."
+        ],
+        "safety": "Mantén la espalda recta; baja el peso en cuanto la espalda empiece a redondearse.",
+        "cues": [
+          "Empuja el suelo",
+          "Barra pegada",
+          "Pecho arriba, cadera adelante"
+        ]
+      },
+      "de": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift",
+          "Kreuzheben",
+          "Kreuzheben mit Langhantel"
+        ],
+        "setup": [
+          "Stell dich so hin, dass die Stange über deiner Fußmitte liegt, die Füße etwa hüftbreit.",
+          "Beug dich aus der Hüfte nach unten und greif die Stange knapp außerhalb der Beine.",
+          "Beug die Knie, bis die Schienbeine die Stange berühren, dann Brust raus und Rücken gerade."
+        ],
+        "execution": [
+          "Spann den Rumpf fest an und drück den Boden weg, die Stange bleibt an den Beinen.",
+          "Sobald die Stange an den Knien vorbei ist, schieb die Hüfte nach vorn und richte dich auf.",
+          "Senk die Stange ab, indem du zuerst die Hüfte nach hinten schiebst und dann die Knie beugst."
+        ],
+        "mistakes": [
+          "Den unteren Rücken runden.",
+          "Die Stange von den Beinen wegwandern lassen.",
+          "Sich oben stark nach hinten lehnen."
+        ],
+        "safety": "Halte den Rücken gerade; reduzier das Gewicht, sobald dein Rücken rund wird.",
+        "cues": [
+          "Boden wegdrücken",
+          "Stange bleibt nah",
+          "Brust raus, Hüfte vor"
+        ]
+      },
+      "fr": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift",
+          "Soulevé de terre",
+          "Soulevé de terre conventionnel",
+          "SDT"
+        ],
+        "setup": [
+          "Place-toi avec la barre au-dessus du milieu des pieds, pieds à largeur de hanches.",
+          "Bascule depuis les hanches et saisis la barre juste à l'extérieur des jambes.",
+          "Plie les genoux jusqu'à ce que les tibias touchent la barre, puis relève la poitrine et mets le dos à plat."
+        ],
+        "execution": [
+          "Gaine-toi fort et pousse le sol, la barre collée aux jambes.",
+          "Redresse-toi en poussant les hanches vers l'avant une fois la barre passée sous les genoux.",
+          "Redescends la barre en reculant d'abord les hanches, puis en pliant les genoux."
+        ],
+        "mistakes": [
+          "Arrondir le bas du dos.",
+          "Laisser la barre s'éloigner des jambes.",
+          "Se pencher fort en arrière en haut."
+        ],
+        "safety": "Garde le dos plat ; baisse la charge dès que ton dos commence à s'arrondir.",
+        "cues": [
+          "Pousse le sol",
+          "Barre collée",
+          "Poitrine haute, hanches devant"
+        ]
+      },
+      "pt": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift",
+          "Levantamento terra",
+          "Terra",
+          "Levantamento terra convencional",
+          "Terra com barra"
+        ],
+        "setup": [
+          "Fique com a barra sobre o meio dos pés, pés mais ou menos na largura do quadril.",
+          "Incline o quadril e segure a barra logo por fora das pernas.",
+          "Dobre os joelhos até as canelas tocarem a barra, depois suba o peito e deixe as costas retas."
+        ],
+        "execution": [
+          "Firme bem o core e empurre o chão, mantendo a barra encostada nas pernas.",
+          "Fique em pé projetando o quadril à frente quando a barra passar dos joelhos.",
+          "Desça a barra levando o quadril para trás primeiro e depois dobrando os joelhos."
+        ],
+        "mistakes": [
+          "Curvar a lombar.",
+          "Deixar a barra se afastar das pernas.",
+          "Inclinar muito para trás em cima."
+        ],
+        "safety": "Mantenha as costas retas; reduza o peso assim que as costas começarem a curvar.",
+        "cues": [
+          "Empurre o chão",
+          "Barra perto",
+          "Peito aberto, quadril à frente"
+        ]
+      },
+      "it": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift",
+          "Stacco da terra",
+          "Stacco",
+          "Stacco classico",
+          "Stacco con bilanciere"
+        ],
+        "setup": [
+          "Mettiti con il bilanciere sopra il centro dei piedi, piedi circa alla larghezza delle anche.",
+          "Piegati in avanti dalle anche e afferra il bilanciere appena fuori dalle gambe.",
+          "Piega le ginocchia finché gli stinchi toccano il bilanciere, poi solleva il petto e distendi la schiena."
+        ],
+        "execution": [
+          "Contrai forte il core e spingi via il pavimento, tenendo il bilanciere a contatto con le gambe.",
+          "Raddrizzati spingendo le anche in avanti quando il bilanciere supera le ginocchia.",
+          "Abbassa il bilanciere portando prima indietro le anche, poi piegando le ginocchia."
+        ],
+        "mistakes": [
+          "Incurvare la zona lombare.",
+          "Lasciare che il bilanciere si allontani dalle gambe.",
+          "Inclinarsi molto all'indietro in alto."
+        ],
+        "safety": "Tieni la schiena piatta; riduci il peso appena la schiena inizia a incurvarsi.",
+        "cues": [
+          "Spingi via il pavimento",
+          "Bilanciere vicino",
+          "Petto su, anche avanti"
+        ]
+      },
+      "ja": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift",
+          "デッドリフト",
+          "バーベルデッドリフト",
+          "コンベンショナルデッドリフト"
+        ],
+        "setup": [
+          "バーが足の中央の真上に来るように、足を腰幅ほどに開いて立ちます。",
+          "前傾して脚のすぐ外側でバーを握ります。",
+          "すねがバーに触れるまで膝を曲げ、胸を上げて背中をまっすぐにします。"
+        ],
+        "execution": [
+          "腹圧をしっかり高め、バーを脚に沿わせたまま床を押します。",
+          "バーが膝を越えたら腰を前に突き出してまっすぐ立ちます。",
+          "まず腰を後ろに引き、次に膝を曲げてバーを下ろします。"
+        ],
+        "mistakes": [
+          "腰が丸まる。",
+          "バーが脚から離れる。",
+          "トップで大きく後ろに反る。"
+        ],
+        "cues": [
+          "床を押す",
+          "バーは体の近くに",
+          "胸を張り、腰を突き出す"
+        ],
+        "safety": "背中をまっすぐ保ってください。背中が丸まり始めたらすぐに重量を下げましょう。"
+      },
+      "ko": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift",
+          "바벨 데드리프트",
+          "데드리프트",
+          "컨벤셔널 데드리프트",
+          "데드"
+        ],
+        "setup": [
+          "바가 발 중앙 위에 오도록 서고, 발은 골반 너비 정도로 벌려요.",
+          "힌지로 내려가 다리 바로 바깥쪽에서 바를 잡아요.",
+          "정강이가 바에 닿을 때까지 무릎을 굽힌 뒤 가슴을 들고 등을 펴요."
+        ],
+        "execution": [
+          "복압을 강하게 잡고 바를 다리에 붙인 채 바닥을 밀어내요.",
+          "바가 무릎을 지나면 골반을 앞으로 밀어 곧게 서요.",
+          "골반을 먼저 뒤로 빼고 무릎을 굽혀 바를 내려요."
+        ],
+        "mistakes": [
+          "허리가 말리기.",
+          "바가 다리에서 멀어지기.",
+          "맨 위에서 뒤로 크게 젖히기."
+        ],
+        "cues": [
+          "바닥 밀어내기",
+          "바는 몸에 붙이기",
+          "가슴 들고, 골반 밀기"
+        ],
+        "safety": "등을 곧게 유지하고, 등이 말리기 시작하면 바로 무게를 줄이세요."
       }
     }
   },
@@ -179,6 +398,195 @@
           "Kalça geri",
           "Bar bacaklara yakın"
         ]
+      },
+      "es": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL",
+          "Peso muerto rumano",
+          "Peso muerto rumano con barra"
+        ],
+        "setup": [
+          "Ponte erguido con la barra a la altura de los muslos y agarre prono.",
+          "Flexiona ligeramente las rodillas."
+        ],
+        "execution": [
+          "Lleva la cadera atrás y desliza la barra por los muslos con la espalda recta.",
+          "Para cuando notes un fuerte estiramiento en los isquiotibiales, normalmente a media espinilla.",
+          "Lleva la cadera hacia delante para ponerte erguido."
+        ],
+        "mistakes": [
+          "Doblar más las rodillas y convertirlo en una sentadilla.",
+          "Redondear la espalda para bajar más."
+        ],
+        "safety": "Mantén la espalda recta; baja el peso en cuanto la espalda empiece a redondearse.",
+        "cues": [
+          "Cadera atrás",
+          "Barra cerca de las piernas"
+        ]
+      },
+      "de": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL",
+          "Rumänisches Kreuzheben"
+        ],
+        "setup": [
+          "Steh aufrecht und halte die Stange im Obergriff vor den Oberschenkeln.",
+          "Beug die Knie leicht."
+        ],
+        "execution": [
+          "Schieb die Hüfte nach hinten und führ die Stange an den Oberschenkeln nach unten, der Rücken bleibt gerade.",
+          "Stopp, wenn du eine starke Dehnung im Beinbeuger spürst, meist etwa auf Höhe der Schienbeinmitte.",
+          "Schieb die Hüfte nach vorn und richte dich auf."
+        ],
+        "mistakes": [
+          "Die Knie mehr beugen und eine Kniebeuge daraus machen.",
+          "Den Rücken runden, um tiefer zu kommen."
+        ],
+        "safety": "Halte den Rücken gerade; reduzier das Gewicht, sobald dein Rücken rund wird.",
+        "cues": [
+          "Hüfte nach hinten",
+          "Stange nah an den Beinen"
+        ]
+      },
+      "fr": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL",
+          "Soulevé de terre roumain",
+          "SDT roumain"
+        ],
+        "setup": [
+          "Tiens-toi droit, la barre au niveau des cuisses en prise pronation.",
+          "Fléchis légèrement les genoux."
+        ],
+        "execution": [
+          "Recule les hanches et fais glisser la barre le long des cuisses, dos à plat.",
+          "Arrête-toi quand tu sens un fort étirement des ischios, en général vers mi-tibia.",
+          "Pousse les hanches vers l'avant pour te redresser."
+        ],
+        "mistakes": [
+          "Plier davantage les genoux et en faire un squat.",
+          "Arrondir le dos pour descendre plus bas."
+        ],
+        "safety": "Garde le dos plat ; baisse la charge dès que ton dos commence à s'arrondir.",
+        "cues": [
+          "Hanches en arrière",
+          "Barre près des jambes"
+        ]
+      },
+      "pt": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL",
+          "Stiff romeno",
+          "Levantamento terra romeno",
+          "Terra romeno"
+        ],
+        "setup": [
+          "Fique em pé segurando a barra nas coxas com pegada pronada.",
+          "Dobre levemente os joelhos."
+        ],
+        "execution": [
+          "Leve o quadril para trás e deslize a barra pelas coxas enquanto as costas ficam retas.",
+          "Pare quando sentir um alongamento forte nos posteriores de coxa, geralmente no meio da canela.",
+          "Projete o quadril à frente para ficar em pé."
+        ],
+        "mistakes": [
+          "Dobrar mais os joelhos e virar um agachamento.",
+          "Curvar as costas para descer mais."
+        ],
+        "safety": "Mantenha as costas retas; reduza o peso assim que as costas começarem a curvar.",
+        "cues": [
+          "Quadril para trás",
+          "Barra perto das pernas"
+        ]
+      },
+      "it": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL",
+          "Stacco rumeno",
+          "Stacco rumeno con bilanciere"
+        ],
+        "setup": [
+          "Stai dritto con il bilanciere all'altezza delle cosce, presa prona.",
+          "Sblocca leggermente le ginocchia."
+        ],
+        "execution": [
+          "Porta indietro le anche e fai scendere il bilanciere lungo le cosce con la schiena piatta.",
+          "Fermati quando senti un forte allungamento nei femorali, di solito a metà stinco.",
+          "Spingi le anche in avanti per tornare dritto."
+        ],
+        "mistakes": [
+          "Piegare di più le ginocchia trasformandolo in uno squat.",
+          "Incurvare la schiena per scendere di più."
+        ],
+        "safety": "Tieni la schiena piatta; riduci il peso appena la schiena inizia a incurvarsi.",
+        "cues": [
+          "Anche indietro",
+          "Bilanciere vicino alle gambe"
+        ]
+      },
+      "ja": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL",
+          "ルーマニアンデッドリフト"
+        ],
+        "setup": [
+          "順手でバーを太ももの位置に持ち、まっすぐ立ちます。",
+          "膝を軽く緩めます。"
+        ],
+        "execution": [
+          "背中をまっすぐ保ったまま、腰を後ろに引いてバーを太ももに沿って下ろします。",
+          "ハムストリングスに強いストレッチを感じたら止めます。通常はすねの中ほどです。",
+          "腰を前に突き出してまっすぐ立ちます。"
+        ],
+        "mistakes": [
+          "膝を曲げすぎてスクワットになる。",
+          "より低く下ろそうと背中を丸める。"
+        ],
+        "cues": [
+          "腰を後ろへ",
+          "バーは脚の近くに"
+        ],
+        "safety": "背中をまっすぐ保ってください。背中が丸まり始めたらすぐに重量を下げましょう。"
+      },
+      "ko": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL",
+          "루마니안 데드리프트",
+          "루데",
+          "바벨 루마니안 데드리프트"
+        ],
+        "setup": [
+          "오버핸드 그립으로 바를 허벅지 앞에 들고 곧게 서요.",
+          "무릎을 살짝 풀어요."
+        ],
+        "execution": [
+          "등을 곧게 유지한 채 골반을 뒤로 빼며 바를 허벅지를 따라 내려요.",
+          "햄스트링이 강하게 늘어나는 느낌이 들면 멈춰요. 보통 정강이 중간쯤이에요.",
+          "골반을 앞으로 밀어 곧게 서요."
+        ],
+        "mistakes": [
+          "무릎을 더 굽혀 스쿼트처럼 되기.",
+          "더 내려가려고 등 말기."
+        ],
+        "cues": [
+          "골반 뒤로",
+          "바는 다리에 붙이기"
+        ],
+        "safety": "등을 곧게 유지하고, 등이 말리기 시작하면 바로 무게를 줄이세요."
       }
     }
   },
@@ -257,6 +665,186 @@
           "Kalça aşağıda",
           "Yavaş iniş"
         ]
+      },
+      "es": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "Curl femoral tumbado",
+          "Curl de isquios tumbado",
+          "Femoral acostado"
+        ],
+        "setup": [
+          "Túmbate boca abajo en la máquina con las rodillas justo pasado el borde del acolchado.",
+          "Coloca el rodillo justo por encima de los talones."
+        ],
+        "execution": [
+          "Lleva los talones hacia los glúteos.",
+          "Baja despacio hasta que las piernas estén casi rectas."
+        ],
+        "mistakes": [
+          "Levantar la cadera del acolchado.",
+          "Soltar el peso rápido."
+        ],
+        "cues": [
+          "Cadera abajo",
+          "Baja lento"
+        ]
+      },
+      "de": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "Beinbeuger liegend",
+          "Beincurl liegend"
+        ],
+        "setup": [
+          "Leg dich bäuchlings auf die Maschine, die Knie knapp über der Polsterkante.",
+          "Stell das Polster knapp oberhalb der Fersen ein."
+        ],
+        "execution": [
+          "Zieh die Fersen Richtung Po.",
+          "Langsam absenken, bis die Beine fast gestreckt sind."
+        ],
+        "mistakes": [
+          "Die Hüfte vom Polster heben.",
+          "Das Gewicht schnell fallen lassen."
+        ],
+        "cues": [
+          "Hüfte unten",
+          "Langsam ablassen"
+        ]
+      },
+      "fr": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "Leg curl allongé",
+          "Leg curl couché",
+          "Curl ischio allongé"
+        ],
+        "setup": [
+          "Allonge-toi sur le ventre sur la machine, genoux juste après le bord du coussin.",
+          "Règle le boudin juste au-dessus des talons."
+        ],
+        "execution": [
+          "Ramène les talons vers les fessiers.",
+          "Redescends lentement jusqu'à ce que les jambes soient presque tendues."
+        ],
+        "mistakes": [
+          "Décoller les hanches du coussin.",
+          "Laisser retomber la charge vite."
+        ],
+        "cues": [
+          "Hanches au sol",
+          "Descente lente"
+        ]
+      },
+      "pt": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "Mesa flexora",
+          "Flexora deitada",
+          "Flexão de pernas deitado"
+        ],
+        "setup": [
+          "Deite de bruços na máquina com os joelhos logo depois da borda do apoio.",
+          "Ajuste o rolo logo acima dos calcanhares."
+        ],
+        "execution": [
+          "Leve os calcanhares em direção aos glúteos.",
+          "Desça devagar até as pernas ficarem quase esticadas."
+        ],
+        "mistakes": [
+          "Tirar o quadril do apoio.",
+          "Deixar o peso cair rápido."
+        ],
+        "cues": [
+          "Quadril no apoio",
+          "Descida lenta"
+        ]
+      },
+      "it": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "Leg curl sdraiato",
+          "Leg curl prono",
+          "Leg curl"
+        ],
+        "setup": [
+          "Sdraiati a pancia in giù sulla macchina con le ginocchia appena oltre il bordo del cuscino.",
+          "Regola il rullo appena sopra i talloni."
+        ],
+        "execution": [
+          "Porta i talloni verso i glutei.",
+          "Scendi lentamente finché le gambe sono quasi tese."
+        ],
+        "mistakes": [
+          "Staccare le anche dal cuscino.",
+          "Lasciar cadere il peso velocemente."
+        ],
+        "cues": [
+          "Anche giù",
+          "Discesa lenta"
+        ]
+      },
+      "ja": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "レッグカール",
+          "ライイングレッグカール"
+        ],
+        "setup": [
+          "膝がパッドの端から少し出るようにマシンにうつ伏せになります。",
+          "パッドをかかとのすぐ上に合わせます。"
+        ],
+        "execution": [
+          "かかとをお尻に向かって巻き上げます。",
+          "脚がほぼ伸びるまでゆっくり下ろします。"
+        ],
+        "mistakes": [
+          "腰がパッドから浮く。",
+          "重りを素早く落とす。"
+        ],
+        "cues": [
+          "腰は下に",
+          "ゆっくり下ろす"
+        ]
+      },
+      "ko": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "라잉 레그 컬",
+          "레그 컬",
+          "햄스트링 컬"
+        ],
+        "setup": [
+          "무릎이 패드 끝을 살짝 벗어나게 머신에 엎드려요.",
+          "패드를 뒤꿈치 바로 위에 맞춰요."
+        ],
+        "execution": [
+          "뒤꿈치를 엉덩이 쪽으로 당겨요.",
+          "다리가 거의 펴질 때까지 천천히 내려요."
+        ],
+        "mistakes": [
+          "골반이 패드에서 뜨기.",
+          "무게를 빠르게 떨어뜨리기."
+        ],
+        "cues": [
+          "골반은 아래로",
+          "천천히 내리기"
+        ]
       }
     }
   },
@@ -329,6 +917,167 @@
         ],
         "cues": [
           "Sık, sonra yavaş"
+        ]
+      },
+      "es": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "Curl femoral sentado",
+          "Femoral sentado"
+        ],
+        "setup": [
+          "Siéntate con las rodillas alineadas con el eje de la máquina.",
+          "Baja y fija el rodillo de muslos sobre las piernas."
+        ],
+        "execution": [
+          "Lleva los talones bajo el asiento.",
+          "Vuelve despacio."
+        ],
+        "mistakes": [
+          "Volver con prisa.",
+          "Inclinarse hacia delante."
+        ],
+        "cues": [
+          "Aprieta y luego lento"
+        ]
+      },
+      "de": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "Beinbeuger sitzend",
+          "Beincurl sitzend"
+        ],
+        "setup": [
+          "Setz dich so hin, dass deine Knie auf einer Linie mit dem Drehpunkt der Maschine sind.",
+          "Fixier das Oberschenkelpolster fest über den Beinen."
+        ],
+        "execution": [
+          "Zieh die Fersen unter den Sitz.",
+          "Langsam zurück."
+        ],
+        "mistakes": [
+          "Zu schnell zurückgehen.",
+          "Sich nach vorn lehnen."
+        ],
+        "cues": [
+          "Anspannen, dann langsam"
+        ]
+      },
+      "fr": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "Leg curl assis",
+          "Curl ischio assis"
+        ],
+        "setup": [
+          "Assieds-toi, genoux alignés avec l'axe de la machine.",
+          "Bloque le coussin des cuisses sur tes jambes."
+        ],
+        "execution": [
+          "Ramène les talons sous le siège.",
+          "Reviens lentement."
+        ],
+        "mistakes": [
+          "Revenir trop vite.",
+          "Se pencher en avant."
+        ],
+        "cues": [
+          "Serre, puis lentement"
+        ]
+      },
+      "pt": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "Cadeira flexora",
+          "Flexora sentada"
+        ],
+        "setup": [
+          "Sente com os joelhos alinhados com o eixo da máquina.",
+          "Trave o apoio das coxas sobre as pernas."
+        ],
+        "execution": [
+          "Leve os calcanhares para baixo do assento.",
+          "Volte devagar."
+        ],
+        "mistakes": [
+          "Voltar rápido demais.",
+          "Inclinar para a frente."
+        ],
+        "cues": [
+          "Aperta e volta devagar"
+        ]
+      },
+      "it": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "Leg curl seduto"
+        ],
+        "setup": [
+          "Siediti con le ginocchia allineate al perno della macchina.",
+          "Blocca il cuscino sopra le cosce."
+        ],
+        "execution": [
+          "Porta i talloni sotto il sedile.",
+          "Torna lentamente."
+        ],
+        "mistakes": [
+          "Tornare troppo in fretta.",
+          "Sporgersi in avanti."
+        ],
+        "cues": [
+          "Stringi, poi lento"
+        ]
+      },
+      "ja": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "シーテッドレッグカール",
+          "レッグカール"
+        ],
+        "setup": [
+          "膝をマシンの回転軸に合わせて座ります。",
+          "太もものパッドを脚の上に下ろして固定します。"
+        ],
+        "execution": [
+          "かかとをシートの下へ巻き込みます。",
+          "ゆっくり戻します。"
+        ],
+        "mistakes": [
+          "戻しを急ぐ。",
+          "前傾する。"
+        ],
+        "cues": [
+          "絞って、ゆっくり戻す"
+        ]
+      },
+      "ko": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "시티드 레그 컬",
+          "앉아서 레그 컬",
+          "레그 컬"
+        ],
+        "setup": [
+          "무릎을 머신 회전축에 맞춰 앉아요.",
+          "허벅지 패드를 다리 위로 내려 고정해요."
+        ],
+        "execution": [
+          "뒤꿈치를 시트 아래로 당겨요.",
+          "천천히 돌아와요."
+        ],
+        "mistakes": [
+          "돌아올 때 서두르기.",
+          "앞으로 숙이기."
+        ],
+        "cues": [
+          "쥐어짜고, 천천히"
         ]
       }
     }
@@ -413,6 +1162,164 @@
         ],
         "cues": [
           "Kalça geri, sırt düz"
+        ]
+      },
+      "es": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL",
+          "Peso muerto rumano con mancuernas"
+        ],
+        "setup": [
+          "Ponte erguido con una mancuerna en cada mano delante de los muslos.",
+          "Flexiona ligeramente las rodillas."
+        ],
+        "execution": [
+          "Lleva la cadera atrás y baja las mancuernas por las piernas con la espalda recta.",
+          "Lleva la cadera hacia delante para ponerte de pie."
+        ],
+        "mistakes": [
+          "Redondear la espalda.",
+          "Agacharse en lugar de bisagra de cadera."
+        ],
+        "cues": [
+          "Cadera atrás, espalda recta"
+        ]
+      },
+      "de": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL",
+          "Rumänisches Kreuzheben mit Kurzhanteln"
+        ],
+        "setup": [
+          "Steh aufrecht, in jeder Hand eine Kurzhantel vor den Oberschenkeln.",
+          "Beug die Knie leicht."
+        ],
+        "execution": [
+          "Schieb die Hüfte nach hinten und führ die Kurzhanteln mit geradem Rücken an den Beinen nach unten.",
+          "Schieb die Hüfte nach vorn und richte dich auf."
+        ],
+        "mistakes": [
+          "Den Rücken runden.",
+          "In die Hocke gehen statt aus der Hüfte zu beugen."
+        ],
+        "cues": [
+          "Hüfte zurück, Rücken gerade"
+        ]
+      },
+      "fr": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL",
+          "Soulevé de terre roumain haltères",
+          "RDL haltères"
+        ],
+        "setup": [
+          "Tiens-toi droit, un haltère dans chaque main devant les cuisses.",
+          "Fléchis légèrement les genoux."
+        ],
+        "execution": [
+          "Recule les hanches et descends les haltères le long des jambes, dos à plat.",
+          "Pousse les hanches vers l'avant pour te redresser."
+        ],
+        "mistakes": [
+          "Arrondir le dos.",
+          "S'accroupir au lieu de basculer depuis les hanches."
+        ],
+        "cues": [
+          "Hanches en arrière, dos plat"
+        ]
+      },
+      "pt": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL",
+          "Stiff com halteres",
+          "Terra romeno com halteres"
+        ],
+        "setup": [
+          "Fique em pé segurando um halter em cada mão na frente das coxas.",
+          "Dobre levemente os joelhos."
+        ],
+        "execution": [
+          "Leve o quadril para trás e desça os halteres ao longo das pernas com as costas retas.",
+          "Projete o quadril à frente para ficar em pé."
+        ],
+        "mistakes": [
+          "Curvar as costas.",
+          "Agachar em vez de inclinar o quadril."
+        ],
+        "cues": [
+          "Quadril atrás, costas retas"
+        ]
+      },
+      "it": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL",
+          "Stacco rumeno con manubri"
+        ],
+        "setup": [
+          "Stai dritto con un manubrio per mano davanti alle cosce.",
+          "Sblocca leggermente le ginocchia."
+        ],
+        "execution": [
+          "Porta indietro le anche e fai scendere i manubri lungo le gambe con la schiena piatta.",
+          "Spingi le anche in avanti per tornare in piedi."
+        ],
+        "mistakes": [
+          "Incurvare la schiena.",
+          "Accosciarsi invece di piegarsi dalle anche."
+        ],
+        "cues": [
+          "Anche indietro, schiena piatta"
+        ]
+      },
+      "ja": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL",
+          "ダンベルルーマニアンデッドリフト",
+          "ダンベルRDL"
+        ],
+        "setup": [
+          "両手にダンベルを持って太ももの前に構え、まっすぐ立ちます。",
+          "膝を軽く緩めます。"
+        ],
+        "execution": [
+          "背中をまっすぐにしたまま腰を後ろに引き、ダンベルを脚に沿って下ろします。",
+          "腰を前に突き出して立ちます。"
+        ],
+        "mistakes": [
+          "背中を丸める。",
+          "ヒンジではなくしゃがみ込む。"
+        ],
+        "cues": [
+          "腰を後ろへ、背中はまっすぐ"
+        ]
+      },
+      "ko": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL",
+          "덤벨 루마니안 데드리프트",
+          "덤벨 루데"
+        ],
+        "setup": [
+          "양손에 덤벨을 들고 허벅지 앞에 두고 곧게 서요.",
+          "무릎을 살짝 풀어요."
+        ],
+        "execution": [
+          "등을 곧게 유지한 채 골반을 뒤로 빼며 덤벨을 다리를 따라 내려요.",
+          "골반을 앞으로 밀어 일어나요."
+        ],
+        "mistakes": [
+          "등 말기.",
+          "힌지 대신 스쿼트처럼 앉기."
+        ],
+        "cues": [
+          "골반 뒤로, 등은 곧게"
         ]
       }
     }
@@ -499,6 +1406,180 @@
         "cues": [
           "Yeri it"
         ]
+      },
+      "es": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift",
+          "Peso muerto con barra hexagonal",
+          "Peso muerto trap bar"
+        ],
+        "setup": [
+          "Ponte en el centro de la barra hexagonal con los pies a la anchura de la cadera.",
+          "Inclínate desde la cadera y dobla las rodillas para agarrar los mangos.",
+          "Endereza la espalda y levanta el pecho."
+        ],
+        "execution": [
+          "Empuja el suelo para ponerte erguido.",
+          "Baja la barra llevando la cadera atrás y doblando las rodillas."
+        ],
+        "mistakes": [
+          "Redondear la espalda.",
+          "Dejar que la cadera suba primero."
+        ],
+        "safety": "Mantén la espalda recta; baja el peso en cuanto la espalda empiece a redondearse.",
+        "cues": [
+          "Empuja el suelo"
+        ]
+      },
+      "de": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift",
+          "Kreuzheben mit Trap Bar"
+        ],
+        "setup": [
+          "Stell dich in die Mitte der Trap Bar, die Füße hüftbreit.",
+          "Beug Hüfte und Knie und greif die Griffe.",
+          "Rücken gerade, Brust raus."
+        ],
+        "execution": [
+          "Drück dich durch den Boden nach oben in den aufrechten Stand.",
+          "Senk die Stange ab, indem du die Hüfte nach hinten schiebst und die Knie beugst."
+        ],
+        "mistakes": [
+          "Den Rücken runden.",
+          "Die Hüfte zuerst hochschießen lassen."
+        ],
+        "safety": "Halte den Rücken gerade; reduzier das Gewicht, sobald dein Rücken rund wird.",
+        "cues": [
+          "Boden wegdrücken"
+        ]
+      },
+      "fr": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift",
+          "Soulevé de terre trap bar",
+          "Soulevé de terre barre hexagonale"
+        ],
+        "setup": [
+          "Place-toi au centre de la trap bar, pieds à largeur de hanches.",
+          "Bascule depuis les hanches et plie les genoux pour saisir les poignées.",
+          "Mets le dos à plat et relève la poitrine."
+        ],
+        "execution": [
+          "Pousse dans le sol pour te redresser complètement.",
+          "Redescends la barre en reculant les hanches et en pliant les genoux."
+        ],
+        "mistakes": [
+          "Arrondir le dos.",
+          "Laisser les hanches monter en premier."
+        ],
+        "safety": "Garde le dos plat ; baisse la charge dès que ton dos commence à s'arrondir.",
+        "cues": [
+          "Pousse le sol"
+        ]
+      },
+      "pt": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift",
+          "Terra com barra hexagonal",
+          "Levantamento terra hexagonal"
+        ],
+        "setup": [
+          "Fique no centro da barra hexagonal com os pés na largura do quadril.",
+          "Incline o quadril e dobre os joelhos para segurar as alças.",
+          "Deixe as costas retas e suba o peito."
+        ],
+        "execution": [
+          "Empurre o chão para ficar em pé com a postura alta.",
+          "Desça a barra levando o quadril para trás e dobrando os joelhos."
+        ],
+        "mistakes": [
+          "Curvar as costas.",
+          "Deixar o quadril subir primeiro."
+        ],
+        "safety": "Mantenha as costas retas; reduza o peso assim que as costas começarem a curvar.",
+        "cues": [
+          "Empurre o chão"
+        ]
+      },
+      "it": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift",
+          "Stacco con trap bar",
+          "Stacco con hex bar"
+        ],
+        "setup": [
+          "Mettiti al centro della trap bar con i piedi alla larghezza delle anche.",
+          "Piegati dalle anche e piega le ginocchia per afferrare le maniglie.",
+          "Distendi la schiena e solleva il petto."
+        ],
+        "execution": [
+          "Spingi nel pavimento per tornare dritto.",
+          "Abbassa la barra portando indietro le anche e piegando le ginocchia."
+        ],
+        "mistakes": [
+          "Incurvare la schiena.",
+          "Far salire prima le anche."
+        ],
+        "safety": "Tieni la schiena piatta; riduci il peso appena la schiena inizia a incurvarsi.",
+        "cues": [
+          "Spingi via il pavimento"
+        ]
+      },
+      "ja": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift",
+          "トラップバーデッドリフト",
+          "ヘックスバーデッドリフト"
+        ],
+        "setup": [
+          "足を腰幅に開いてトラップバーの中央に立ちます。",
+          "前傾して膝を曲げ、ハンドルを握ります。",
+          "背中をまっすぐにして胸を上げます。"
+        ],
+        "execution": [
+          "床を押してまっすぐ立ち上がります。",
+          "腰を後ろに引き、膝を曲げてバーを下ろします。"
+        ],
+        "mistakes": [
+          "背中を丸める。",
+          "腰が先に上がる。"
+        ],
+        "cues": [
+          "床を押す"
+        ],
+        "safety": "背中をまっすぐ保ってください。背中が丸まり始めたらすぐに重量を下げましょう。"
+      },
+      "ko": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift",
+          "트랩바 데드리프트",
+          "헥스바 데드리프트"
+        ],
+        "setup": [
+          "트랩바 가운데에 서고 발은 골반 너비로 벌려요.",
+          "힌지하며 무릎을 굽혀 손잡이를 잡아요.",
+          "등을 펴고 가슴을 들어요."
+        ],
+        "execution": [
+          "바닥을 밀며 곧게 일어서요.",
+          "골반을 뒤로 빼고 무릎을 굽혀 바를 내려요."
+        ],
+        "mistakes": [
+          "등 말기.",
+          "골반이 먼저 튀어 오르기."
+        ],
+        "cues": [
+          "바닥 밀어내기"
+        ],
+        "safety": "등을 곧게 유지하고, 등이 말리기 시작하면 바로 무게를 줄이세요."
       }
     }
   },
@@ -583,6 +1664,178 @@
         "cues": [
           "Yeri iki yana aç"
         ]
+      },
+      "es": {
+        "name": "Sumo Deadlift",
+        "aliases": [
+          "Peso muerto sumo"
+        ],
+        "setup": [
+          "Ponte con los pies abiertos y las puntas hacia fuera, las espinillas cerca de la barra.",
+          "Agarra la barra por dentro de las piernas con los brazos rectos.",
+          "Empuja las rodillas hacia fuera y levanta el pecho."
+        ],
+        "execution": [
+          "Separa el suelo con los pies y ponte de pie con la barra cerca.",
+          "Bloquea arriba apretando los glúteos.",
+          "Baja con control."
+        ],
+        "mistakes": [
+          "Rodillas que se van hacia dentro.",
+          "La cadera sube antes de que se mueva la barra."
+        ],
+        "safety": "Mantén la espalda recta; baja el peso en cuanto la espalda empiece a redondearse.",
+        "cues": [
+          "Abre el suelo"
+        ]
+      },
+      "de": {
+        "name": "Sumo Deadlift",
+        "aliases": [
+          "Sumo-Kreuzheben"
+        ],
+        "setup": [
+          "Stell dich breit hin, die Zehen nach außen, die Schienbeine nah an der Stange.",
+          "Greif die Stange innerhalb der Beine, die Arme gestreckt nach unten.",
+          "Drück die Knie nach außen und heb die Brust."
+        ],
+        "execution": [
+          "Drück den Boden auseinander und richte dich auf, die Stange bleibt nah.",
+          "Spann oben den Po an, um die Bewegung abzuschließen.",
+          "Kontrolliert absenken."
+        ],
+        "mistakes": [
+          "Die Knie fallen nach innen.",
+          "Die Hüfte steigt, bevor sich die Stange bewegt."
+        ],
+        "safety": "Halte den Rücken gerade; reduzier das Gewicht, sobald dein Rücken rund wird.",
+        "cues": [
+          "Boden auseinanderdrücken"
+        ]
+      },
+      "fr": {
+        "name": "Sumo Deadlift",
+        "aliases": [
+          "Soulevé de terre sumo",
+          "SDT sumo"
+        ],
+        "setup": [
+          "Écarte largement les pieds, pointes vers l'extérieur, tibias près de la barre.",
+          "Saisis la barre entre les jambes, bras tendus vers le bas.",
+          "Pousse les genoux vers l'extérieur et relève la poitrine."
+        ],
+        "execution": [
+          "Écarte le sol avec les pieds et redresse-toi, barre près du corps.",
+          "Verrouille en serrant les fessiers.",
+          "Redescends sous contrôle."
+        ],
+        "mistakes": [
+          "Genoux qui rentrent.",
+          "Hanches qui montent avant que la barre bouge."
+        ],
+        "safety": "Garde le dos plat ; baisse la charge dès que ton dos commence à s'arrondir.",
+        "cues": [
+          "Écarte le sol"
+        ]
+      },
+      "pt": {
+        "name": "Sumo Deadlift",
+        "aliases": [
+          "Levantamento terra sumô",
+          "Terra sumô"
+        ],
+        "setup": [
+          "Fique com os pés afastados e as pontas para fora, canelas perto da barra.",
+          "Segure a barra por dentro das pernas com os braços esticados para baixo.",
+          "Empurre os joelhos para fora e suba o peito."
+        ],
+        "execution": [
+          "Afaste o chão com os pés e fique em pé, mantendo a barra perto.",
+          "Termine contraindo os glúteos.",
+          "Desça com controle."
+        ],
+        "mistakes": [
+          "Joelhos indo para dentro.",
+          "Quadril subindo antes de a barra sair do lugar."
+        ],
+        "safety": "Mantenha as costas retas; reduza o peso assim que as costas começarem a curvar.",
+        "cues": [
+          "Afaste o chão"
+        ]
+      },
+      "it": {
+        "name": "Sumo Deadlift",
+        "aliases": [
+          "Stacco sumo"
+        ],
+        "setup": [
+          "Mettiti a gambe larghe con le punte in fuori e gli stinchi vicini al bilanciere.",
+          "Afferra il bilanciere all'interno delle gambe con le braccia tese verso il basso.",
+          "Spingi le ginocchia in fuori e solleva il petto."
+        ],
+        "execution": [
+          "Spingi il pavimento verso l'esterno e alzati tenendo il bilanciere vicino.",
+          "Chiudi il movimento contraendo i glutei.",
+          "Scendi con controllo."
+        ],
+        "mistakes": [
+          "Ginocchia che cedono verso l'interno.",
+          "Anche che salgono prima del bilanciere."
+        ],
+        "safety": "Tieni la schiena piatta; riduci il peso appena la schiena inizia a incurvarsi.",
+        "cues": [
+          "Apri il pavimento"
+        ]
+      },
+      "ja": {
+        "name": "Sumo Deadlift",
+        "aliases": [
+          "スモウデッドリフト",
+          "相撲デッドリフト"
+        ],
+        "setup": [
+          "足を広く開いてつま先を外に向け、すねをバーに近づけて立ちます。",
+          "腕をまっすぐ下ろし、脚の内側でバーを握ります。",
+          "膝を外に押し出し、胸を上げます。"
+        ],
+        "execution": [
+          "床を左右に押し広げるようにして、バーを体の近くに保ったまま立ち上がります。",
+          "臀筋を締めて立ちきります。",
+          "コントロールしながら下ろします。"
+        ],
+        "mistakes": [
+          "膝が内側に入る。",
+          "バーが動く前に腰が上がる。"
+        ],
+        "cues": [
+          "床を押し広げる"
+        ],
+        "safety": "背中をまっすぐ保ってください。背中が丸まり始めたらすぐに重量を下げましょう。"
+      },
+      "ko": {
+        "name": "Sumo Deadlift",
+        "aliases": [
+          "스모 데드리프트",
+          "스모 데드"
+        ],
+        "setup": [
+          "발을 넓게 벌리고 발끝을 바깥으로 향해 정강이를 바에 가깝게 해요.",
+          "팔을 곧게 내려 다리 안쪽에서 바를 잡아요.",
+          "무릎을 바깥으로 밀고 가슴을 들어요."
+        ],
+        "execution": [
+          "바닥을 양옆으로 벌리듯 밀며 바를 몸에 붙인 채 일어서요.",
+          "둔근을 조이며 끝까지 펴요.",
+          "통제하며 내려요."
+        ],
+        "mistakes": [
+          "무릎이 안으로 모이기.",
+          "바가 움직이기 전에 골반이 먼저 올라가기."
+        ],
+        "cues": [
+          "바닥 벌리기"
+        ],
+        "safety": "등을 곧게 유지하고, 등이 말리기 시작하면 바로 무게를 줄이세요."
       }
     }
   },
@@ -663,6 +1916,173 @@
         "cues": [
           "Kalça geri, sırt düz"
         ]
+      },
+      "es": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning",
+          "Buenos días",
+          "Buenos días con barra"
+        ],
+        "setup": [
+          "Apoya una barra en la parte alta de la espalda como en una sentadilla.",
+          "Ponte con los pies a la anchura de la cadera y las rodillas ligeramente flexionadas."
+        ],
+        "execution": [
+          "Lleva la cadera atrás y baja el torso hasta casi paralelo con la espalda recta.",
+          "Lleva la cadera hacia delante para ponerte de pie."
+        ],
+        "mistakes": [
+          "Redondear la espalda.",
+          "Usar mucho peso antes de dominar el patrón."
+        ],
+        "safety": "Empieza ligero; carga la zona lumbar con una palanca larga.",
+        "cues": [
+          "Cadera atrás, espalda recta"
+        ]
+      },
+      "de": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning",
+          "Good Morning mit Langhantel"
+        ],
+        "setup": [
+          "Leg eine Langhantel wie bei der Kniebeuge auf den oberen Rücken.",
+          "Stell dich hüftbreit hin, die Knie leicht gebeugt."
+        ],
+        "execution": [
+          "Schieb die Hüfte nach hinten und senk den Oberkörper mit geradem Rücken Richtung Waagerechte.",
+          "Schieb die Hüfte nach vorn und richte dich auf."
+        ],
+        "mistakes": [
+          "Den Rücken runden.",
+          "Schwer trainieren, bevor die Bewegung sitzt."
+        ],
+        "safety": "Starte leicht; die Übung belastet den unteren Rücken über einen langen Hebel.",
+        "cues": [
+          "Hüfte zurück, Rücken gerade"
+        ]
+      },
+      "fr": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning",
+          "Good morning à la barre",
+          "Flexion du buste barre"
+        ],
+        "setup": [
+          "Pose une barre sur le haut du dos comme pour un squat.",
+          "Pieds à largeur de hanches, genoux légèrement fléchis."
+        ],
+        "execution": [
+          "Recule les hanches et descends le buste vers l'horizontale, dos à plat.",
+          "Pousse les hanches vers l'avant pour te redresser."
+        ],
+        "mistakes": [
+          "Arrondir le dos.",
+          "Charger lourd avant de maîtriser le mouvement."
+        ],
+        "safety": "Commence léger : le bas du dos travaille avec un long bras de levier.",
+        "cues": [
+          "Hanches en arrière, dos plat"
+        ]
+      },
+      "pt": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning",
+          "Bom dia",
+          "Good morning com barra",
+          "Bom dia com barra"
+        ],
+        "setup": [
+          "Apoie uma barra na parte de cima das costas, como no agachamento.",
+          "Fique com os pés na largura do quadril e os joelhos levemente soltos."
+        ],
+        "execution": [
+          "Leve o quadril para trás e desça o tronco em direção à paralela com as costas retas.",
+          "Projete o quadril à frente para ficar em pé."
+        ],
+        "mistakes": [
+          "Curvar as costas.",
+          "Usar peso alto antes de dominar o movimento."
+        ],
+        "safety": "Comece leve; este exercício carrega a lombar com uma alavanca longa.",
+        "cues": [
+          "Quadril atrás, costas retas"
+        ]
+      },
+      "it": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning",
+          "Good morning con bilanciere"
+        ],
+        "setup": [
+          "Appoggia un bilanciere sulla parte alta della schiena come per uno squat.",
+          "Stai con i piedi alla larghezza delle anche e le ginocchia morbide."
+        ],
+        "execution": [
+          "Porta indietro le anche e abbassa il busto fin quasi al parallelo con la schiena piatta.",
+          "Spingi le anche in avanti per tornare dritto."
+        ],
+        "mistakes": [
+          "Incurvare la schiena.",
+          "Usare carichi pesanti prima di aver consolidato il movimento."
+        ],
+        "safety": "Inizia leggero; questo esercizio carica la zona lombare con una leva lunga.",
+        "cues": [
+          "Anche indietro, schiena piatta"
+        ]
+      },
+      "ja": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning",
+          "グッドモーニング",
+          "バーベルグッドモーニング"
+        ],
+        "setup": [
+          "スクワットと同じようにバーベルを背中の上部に乗せます。",
+          "足を腰幅に開き、膝を緩めて立ちます。"
+        ],
+        "execution": [
+          "背中をまっすぐにしたまま腰を後ろに引き、上体を床と平行近くまで倒します。",
+          "腰を前に突き出して立ちます。"
+        ],
+        "mistakes": [
+          "背中を丸める。",
+          "動作が固まる前に重い重量を使う。"
+        ],
+        "cues": [
+          "腰を後ろへ、背中はまっすぐ"
+        ],
+        "safety": "軽い重量から始めてください。この種目は長いレバーで腰に負荷がかかります。"
+      },
+      "ko": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning",
+          "굿모닝",
+          "바벨 굿모닝"
+        ],
+        "setup": [
+          "스쿼트할 때처럼 바벨을 등 위쪽에 올려요.",
+          "발은 골반 너비로 벌리고 무릎을 살짝 풀어요."
+        ],
+        "execution": [
+          "등을 곧게 유지한 채 골반을 뒤로 빼며 상체를 바닥과 평행에 가깝게 숙여요.",
+          "골반을 앞으로 밀어 일어서요."
+        ],
+        "mistakes": [
+          "등 말기.",
+          "동작이 익숙해지기 전에 무거운 무게 쓰기."
+        ],
+        "cues": [
+          "골반 뒤로, 등은 곧게"
+        ],
+        "safety": "가볍게 시작하세요. 이 운동은 긴 지렛대로 허리에 부하를 줘요."
       }
     }
   },
@@ -748,6 +2168,183 @@
         "cues": [
           "Kalça ileri"
         ]
+      },
+      "es": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift",
+          "Peso muerto parcial",
+          "Peso muerto desde rack"
+        ],
+        "setup": [
+          "Coloca la barra en los soportes del rack o en bloques justo por debajo de las rodillas.",
+          "Agárrala como en un peso muerto y endereza la espalda."
+        ],
+        "execution": [
+          "Ponte de pie llevando la cadera hacia delante.",
+          "Baja a los soportes con control."
+        ],
+        "mistakes": [
+          "Echarse atrás arriba.",
+          "Redondear la espalda."
+        ],
+        "safety": "Mantén la espalda recta; baja el peso en cuanto la espalda empiece a redondearse.",
+        "cues": [
+          "Cadera adelante"
+        ]
+      },
+      "de": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift",
+          "Teil-Kreuzheben"
+        ],
+        "setup": [
+          "Leg die Stange knapp unter Kniehöhe auf die Ablagen im Rack oder auf Blöcke.",
+          "Greif sie wie beim Kreuzheben und mach den Rücken gerade."
+        ],
+        "execution": [
+          "Richte dich auf, indem du die Hüfte nach vorn schiebst.",
+          "Kontrolliert zurück auf die Ablagen."
+        ],
+        "mistakes": [
+          "Sich oben nach hinten lehnen.",
+          "Den Rücken runden."
+        ],
+        "safety": "Halte den Rücken gerade; reduzier das Gewicht, sobald dein Rücken rund wird.",
+        "cues": [
+          "Hüfte vor"
+        ]
+      },
+      "fr": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift",
+          "Soulevé de terre partiel",
+          "Tirage au rack"
+        ],
+        "setup": [
+          "Pose la barre sur les sécurités du rack ou sur des blocs, juste sous les genoux.",
+          "Saisis-la comme pour un soulevé de terre et mets le dos à plat."
+        ],
+        "execution": [
+          "Redresse-toi en poussant les hanches vers l'avant.",
+          "Redescends sur les sécurités sous contrôle."
+        ],
+        "mistakes": [
+          "Se pencher en arrière en haut.",
+          "Arrondir le dos."
+        ],
+        "safety": "Garde le dos plat ; baisse la charge dès que ton dos commence à s'arrondir.",
+        "cues": [
+          "Hanches devant"
+        ]
+      },
+      "pt": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift",
+          "Terra parcial",
+          "Terra no rack"
+        ],
+        "setup": [
+          "Apoie a barra nos pinos do rack ou em blocos logo abaixo dos joelhos.",
+          "Segure como no levantamento terra e deixe as costas retas."
+        ],
+        "execution": [
+          "Fique em pé projetando o quadril à frente.",
+          "Desça de volta aos pinos com controle."
+        ],
+        "mistakes": [
+          "Inclinar para trás em cima.",
+          "Curvar as costas."
+        ],
+        "safety": "Mantenha as costas retas; reduza o peso assim que as costas começarem a curvar.",
+        "cues": [
+          "Quadril à frente"
+        ]
+      },
+      "it": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift",
+          "Stacco dai blocchi",
+          "Stacco parziale",
+          "Stacco dal rack"
+        ],
+        "setup": [
+          "Appoggia il bilanciere sui supporti del rack o sui blocchi, appena sotto le ginocchia.",
+          "Afferralo come per uno stacco e distendi la schiena."
+        ],
+        "execution": [
+          "Alzati spingendo le anche in avanti.",
+          "Torna sui supporti con controllo."
+        ],
+        "mistakes": [
+          "Inclinarsi all'indietro in alto.",
+          "Incurvare la schiena."
+        ],
+        "safety": "Tieni la schiena piatta; riduci il peso appena la schiena inizia a incurvarsi.",
+        "cues": [
+          "Anche avanti"
+        ]
+      },
+      "ja": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift",
+          "ラックプル",
+          "ハーフデッドリフト",
+          "ブロックプル"
+        ],
+        "setup": [
+          "膝のすぐ下の高さで、ラックのピンかブロックにバーを置きます。",
+          "デッドリフトと同じように握り、背中をまっすぐにします。"
+        ],
+        "execution": [
+          "腰を前に突き出して立ち上がります。",
+          "コントロールしながらピンまで下ろします。"
+        ],
+        "mistakes": [
+          "トップで後ろに反る。",
+          "背中を丸める。"
+        ],
+        "cues": [
+          "腰を突き出す"
+        ],
+        "safety": "背中をまっすぐ保ってください。背中が丸まり始めたらすぐに重量を下げましょう。"
+      },
+      "ko": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift",
+          "랙 풀",
+          "블록 풀",
+          "부분 데드리프트"
+        ],
+        "setup": [
+          "랙 핀이나 블록 위, 무릎 바로 아래 높이에 바를 둬요.",
+          "데드리프트처럼 바를 잡고 등을 펴요."
+        ],
+        "execution": [
+          "골반을 앞으로 밀며 일어서요.",
+          "통제하며 핀까지 내려요."
+        ],
+        "mistakes": [
+          "맨 위에서 뒤로 젖히기.",
+          "등 말기."
+        ],
+        "cues": [
+          "골반 밀기"
+        ],
+        "safety": "등을 곧게 유지하고, 등이 말리기 시작하면 바로 무게를 줄이세요."
       }
     }
   },
@@ -831,6 +2428,188 @@
         "cues": [
           "Düz çizgi, yavaş düşüş"
         ]
+      },
+      "es": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering",
+          "Curl nórdico",
+          "Nórdicos",
+          "Curl femoral nórdico"
+        ],
+        "setup": [
+          "Arrodíllate en el acolchado de un GHD o banco nórdico con los talones fijos bajo los rodillos.",
+          "Si no tienes banco, arrodíllate en una esterilla y pide a un compañero que te sujete los tobillos, o engancha los talones bajo algo fijo.",
+          "Mantén una línea recta de las rodillas a la cabeza."
+        ],
+        "execution": [
+          "Baja el cuerpo hacia delante lo más despacio que puedas.",
+          "Frena con las manos y empuja para volver al inicio."
+        ],
+        "mistakes": [
+          "Doblarse por la cadera.",
+          "Caer rápido en la primera parte del movimiento."
+        ],
+        "safety": "Empieza con pocas bajadas lentas; al principio este ejercicio provoca agujetas fuertes.",
+        "cues": [
+          "Línea recta, caída lenta"
+        ]
+      },
+      "de": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering",
+          "Nordic Curls"
+        ],
+        "setup": [
+          "Knie dich auf das Polster einer GHD- oder Nordic-Bank, die Fersen unter den Fußpolstern fixiert.",
+          "Ohne Bank kniest du auf einer Matte, und ein Partner hält deine Fußgelenke, oder du hakst die Fersen unter einem festen Gegenstand ein.",
+          "Halte eine gerade Linie von den Knien bis zum Kopf."
+        ],
+        "execution": [
+          "Senk deinen Körper so langsam wie möglich nach vorn ab.",
+          "Fang dich mit den Händen ab und drück dich zurück in die Startposition."
+        ],
+        "mistakes": [
+          "In der Hüfte abknicken.",
+          "Im ersten Teil der Bewegung schnell fallen."
+        ],
+        "safety": "Starte mit wenigen langsamen Absenkungen; die Übung verursacht anfangs starken Muskelkater.",
+        "cues": [
+          "Gerade Linie, langsam fallen"
+        ]
+      },
+      "fr": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering",
+          "Nordic ischio",
+          "Leg curl nordique"
+        ],
+        "setup": [
+          "Mets-toi à genoux sur le coussin d'un GHD ou d'un banc nordic, talons bloqués sous les boudins.",
+          "Sans banc, mets-toi à genoux sur un tapis, chevilles tenues par un partenaire ou talons calés sous un objet fixe.",
+          "Garde une ligne droite des genoux à la tête."
+        ],
+        "execution": [
+          "Descends le corps vers l'avant le plus lentement possible.",
+          "Rattrape-toi avec les mains et repousse-toi jusqu'au départ."
+        ],
+        "mistakes": [
+          "Plier les hanches.",
+          "Tomber vite au début du mouvement."
+        ],
+        "safety": "Commence par quelques descentes lentes : cet exercice donne de grosses courbatures au début.",
+        "cues": [
+          "Ligne droite, chute lente"
+        ]
+      },
+      "pt": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering",
+          "Flexão nórdica",
+          "Nórdico"
+        ],
+        "setup": [
+          "Ajoelhe no apoio de um GHD ou banco nórdico com os calcanhares presos sob os apoios dos pés.",
+          "Se não tiver banco, ajoelhe em um colchonete e peça para alguém segurar seus tornozelos ou prenda os calcanhares sob algo fixo.",
+          "Mantenha uma linha reta dos joelhos à cabeça."
+        ],
+        "execution": [
+          "Desça o corpo para a frente o mais devagar que puder.",
+          "Apare-se com as mãos e empurre de volta ao início."
+        ],
+        "mistakes": [
+          "Dobrar o quadril.",
+          "Cair rápido na primeira parte do movimento."
+        ],
+        "safety": "Comece com poucas descidas lentas; este exercício causa muita dor muscular no início.",
+        "cues": [
+          "Linha reta, queda lenta"
+        ]
+      },
+      "it": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering",
+          "Nordic"
+        ],
+        "setup": [
+          "Inginocchiati sul cuscino di una GHD o di una panca per nordic con i talloni bloccati sotto i rulli.",
+          "Se non hai una panca, inginocchiati su un tappetino e fatti tenere le caviglie da un compagno o aggancia i talloni sotto un oggetto fisso.",
+          "Mantieni una linea retta dalle ginocchia alla testa."
+        ],
+        "execution": [
+          "Scendi in avanti con il corpo il più lentamente possibile.",
+          "Fermati con le mani e spingiti indietro per tornare all'inizio."
+        ],
+        "mistakes": [
+          "Piegarsi dalle anche.",
+          "Cadere veloce nella prima parte del movimento."
+        ],
+        "safety": "Inizia con poche discese lente; all'inizio questo esercizio provoca forti indolenzimenti.",
+        "cues": [
+          "Linea retta, discesa lenta"
+        ]
+      },
+      "ja": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering",
+          "ノルディックハムストリングカール",
+          "ノルディックカール",
+          "ノルディックハム"
+        ],
+        "setup": [
+          "GHDかノルディックベンチのパッドに膝をつき、かかとをフットパッドの下に固定します。",
+          "ベンチがなければマットに膝をつき、パートナーに足首を押さえてもらうか、固定された物にかかとを引っかけます。",
+          "膝から頭まで一直線を保ちます。"
+        ],
+        "execution": [
+          "できるだけゆっくり体を前に倒します。",
+          "手で受け止め、押し返して開始位置に戻ります。"
+        ],
+        "mistakes": [
+          "腰で体が折れる。",
+          "動作の前半で素早く落ちる。"
+        ],
+        "cues": [
+          "一直線、ゆっくり倒れる"
+        ],
+        "safety": "ゆっくりした下降を数回から始めてください。この種目は最初、強い筋肉痛を起こします。"
+      },
+      "ko": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering",
+          "노르딕 햄스트링 컬",
+          "노르딕 컬"
+        ],
+        "setup": [
+          "GHD나 노르딕 벤치 패드에 무릎을 꿇고 뒤꿈치를 발 패드 아래에 고정해요.",
+          "벤치가 없다면 매트에 무릎을 꿇고 파트너가 발목을 잡아 주거나 고정된 물체 아래에 뒤꿈치를 걸어요.",
+          "무릎부터 머리까지 일직선을 유지해요."
+        ],
+        "execution": [
+          "최대한 천천히 몸을 앞으로 내려요.",
+          "손으로 바닥을 짚고 밀어서 시작 자세로 돌아와요."
+        ],
+        "mistakes": [
+          "골반이 접히기.",
+          "동작 초반에 빠르게 떨어지기."
+        ],
+        "cues": [
+          "일직선, 천천히 내려가기"
+        ],
+        "safety": "천천히 내리는 몇 회로 시작하세요. 처음에는 근육통이 심하게 와요."
       }
     }
   },
@@ -908,6 +2687,174 @@
         ],
         "cues": [
           "Kalça düz"
+        ]
+      },
+      "es": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge",
+          "Peso muerto rumano a una pierna",
+          "Peso muerto a una pierna"
+        ],
+        "setup": [
+          "Ponte sobre una pierna con la rodilla ligeramente flexionada.",
+          "Estira los brazos hacia delante para el equilibrio."
+        ],
+        "execution": [
+          "Inclínate hacia delante desde la cadera mientras la pierna libre se estira hacia atrás.",
+          "Para cuando el cuerpo esté casi paralelo y vuelve a ponerte de pie."
+        ],
+        "mistakes": [
+          "Abrir la cadera hacia el techo.",
+          "Redondear la espalda."
+        ],
+        "cues": [
+          "Cadera cuadrada"
+        ]
+      },
+      "de": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge",
+          "Einbeiniges Kreuzheben"
+        ],
+        "setup": [
+          "Steh auf einem Bein, das Knie leicht gebeugt.",
+          "Streck die Arme zur Balance nach vorn."
+        ],
+        "execution": [
+          "Kipp nach vorn, während das freie Bein nach hinten gestreckt wird.",
+          "Stopp, wenn dein Körper fast waagerecht ist, dann zurück in den Stand."
+        ],
+        "mistakes": [
+          "Die Hüfte zur Decke aufdrehen.",
+          "Den Rücken runden."
+        ],
+        "cues": [
+          "Hüfte gerade"
+        ]
+      },
+      "fr": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge",
+          "Soulevé de terre roumain sur une jambe",
+          "RDL unilatéral"
+        ],
+        "setup": [
+          "Tiens-toi sur une jambe, genou légèrement fléchi.",
+          "Tends les bras devant toi pour l'équilibre."
+        ],
+        "execution": [
+          "Bascule vers l'avant pendant que la jambe libre s'allonge derrière toi.",
+          "Arrête-toi quand ton corps est presque à l'horizontale, puis redresse-toi."
+        ],
+        "mistakes": [
+          "Ouvrir les hanches vers le plafond.",
+          "Arrondir le dos."
+        ],
+        "cues": [
+          "Hanches de face"
+        ]
+      },
+      "pt": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge",
+          "Stiff unilateral",
+          "Terra romeno unilateral",
+          "Stiff unilateral sem peso"
+        ],
+        "setup": [
+          "Fique em uma perna só com o joelho levemente solto.",
+          "Leve os braços à frente para se equilibrar."
+        ],
+        "execution": [
+          "Incline o tronco à frente enquanto a perna livre se estende para trás.",
+          "Pare quando o corpo estiver quase paralelo e volte a ficar em pé."
+        ],
+        "mistakes": [
+          "Abrir o quadril em direção ao teto.",
+          "Curvar as costas."
+        ],
+        "cues": [
+          "Quadril alinhado"
+        ]
+      },
+      "it": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge",
+          "Stacco rumeno su una gamba"
+        ],
+        "setup": [
+          "Stai su una gamba con il ginocchio morbido.",
+          "Allunga le braccia in avanti per l'equilibrio."
+        ],
+        "execution": [
+          "Piegati in avanti dalle anche mentre la gamba libera si allunga dietro di te.",
+          "Fermati quando il corpo è quasi parallelo al pavimento, poi torna in piedi."
+        ],
+        "mistakes": [
+          "Aprire le anche verso il soffitto.",
+          "Incurvare la schiena."
+        ],
+        "cues": [
+          "Anche dritte"
+        ]
+      },
+      "ja": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge",
+          "シングルレッグRDL",
+          "片脚ルーマニアンデッドリフト"
+        ],
+        "setup": [
+          "膝を軽く緩めて片脚で立ちます。",
+          "バランスを取るため腕を前に伸ばします。"
+        ],
+        "execution": [
+          "浮かせた脚を後ろに伸ばしながら前傾します。",
+          "体が床とほぼ平行になったら止め、立った姿勢に戻ります。"
+        ],
+        "mistakes": [
+          "骨盤が天井の方へ開く。",
+          "背中を丸める。"
+        ],
+        "cues": [
+          "腰は水平"
+        ]
+      },
+      "ko": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge",
+          "맨몸 싱글 레그 루마니안 데드리프트",
+          "싱글 레그 루데",
+          "한 발 루마니안 데드리프트"
+        ],
+        "setup": [
+          "무릎을 살짝 풀고 한 발로 서요.",
+          "균형을 위해 팔을 앞으로 뻗어요."
+        ],
+        "execution": [
+          "들린 다리를 뒤로 뻗으며 앞으로 힌지해요.",
+          "몸이 바닥과 거의 평행해지면 멈추고 다시 일어서요."
+        ],
+        "mistakes": [
+          "골반이 천장 쪽으로 열리기.",
+          "등 말기."
+        ],
+        "cues": [
+          "골반은 정면으로"
         ]
       }
     }
@@ -992,6 +2939,164 @@
         "cues": [
           "Kalça düz, uzun uzan"
         ]
+      },
+      "es": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL",
+          "Peso muerto rumano a una pierna con mancuerna"
+        ],
+        "setup": [
+          "Sujeta una mancuerna en la mano contraria a la pierna de apoyo.",
+          "Ponte sobre una pierna con la rodilla ligeramente flexionada."
+        ],
+        "execution": [
+          "Inclínate hacia delante desde la cadera bajando la mancuerna junto a la pierna de apoyo.",
+          "Vuelve a ponerte de pie."
+        ],
+        "mistakes": [
+          "Girar la cadera y abrirla.",
+          "Redondear la espalda."
+        ],
+        "cues": [
+          "Cadera cuadrada, alárgate"
+        ]
+      },
+      "de": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL",
+          "Einbeiniges Kreuzheben mit Kurzhantel"
+        ],
+        "setup": [
+          "Halte eine Kurzhantel in der Hand gegenüber dem Standbein.",
+          "Steh auf einem Bein, das Knie leicht gebeugt."
+        ],
+        "execution": [
+          "Kipp nach vorn und führ die Kurzhantel am Standbein entlang nach unten.",
+          "Zurück in den Stand."
+        ],
+        "mistakes": [
+          "Die Hüfte aufdrehen.",
+          "Den Rücken runden."
+        ],
+        "cues": [
+          "Hüfte gerade, lang strecken"
+        ]
+      },
+      "fr": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL",
+          "RDL unilatéral haltère",
+          "Soulevé de terre roumain une jambe haltère"
+        ],
+        "setup": [
+          "Tiens un haltère dans la main opposée à la jambe d'appui.",
+          "Tiens-toi sur une jambe, genou légèrement fléchi."
+        ],
+        "execution": [
+          "Bascule vers l'avant en descendant l'haltère le long de la jambe d'appui.",
+          "Redresse-toi."
+        ],
+        "mistakes": [
+          "Ouvrir les hanches en rotation.",
+          "Arrondir le dos."
+        ],
+        "cues": [
+          "Hanches de face, allonge-toi"
+        ]
+      },
+      "pt": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL",
+          "Stiff unilateral com halter",
+          "Terra romeno unilateral com halter"
+        ],
+        "setup": [
+          "Segure um halter na mão oposta à perna de apoio.",
+          "Fique em uma perna só com o joelho levemente solto."
+        ],
+        "execution": [
+          "Incline à frente, descendo o halter ao longo da perna de apoio.",
+          "Volte a ficar em pé."
+        ],
+        "mistakes": [
+          "Girar o quadril abrindo.",
+          "Curvar as costas."
+        ],
+        "cues": [
+          "Quadril alinhado, alongue"
+        ]
+      },
+      "it": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL",
+          "Stacco rumeno su una gamba con manubrio"
+        ],
+        "setup": [
+          "Tieni un manubrio nella mano opposta alla gamba d'appoggio.",
+          "Stai su una gamba con il ginocchio morbido."
+        ],
+        "execution": [
+          "Piegati in avanti dalle anche, facendo scendere il manubrio lungo la gamba d'appoggio.",
+          "Torna in piedi."
+        ],
+        "mistakes": [
+          "Ruotare le anche aprendole.",
+          "Incurvare la schiena."
+        ],
+        "cues": [
+          "Anche dritte, allungati"
+        ]
+      },
+      "ja": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL",
+          "ダンベルシングルレッグRDL",
+          "片脚ダンベルRDL"
+        ],
+        "setup": [
+          "軸脚と反対の手にダンベルを持ちます。",
+          "膝を軽く緩めて片脚で立ちます。"
+        ],
+        "execution": [
+          "前傾し、ダンベルを軸脚に沿って下ろします。",
+          "立った姿勢に戻ります。"
+        ],
+        "mistakes": [
+          "骨盤が開くように回る。",
+          "背中を丸める。"
+        ],
+        "cues": [
+          "腰は水平、長く伸ばす"
+        ]
+      },
+      "ko": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL",
+          "덤벨 싱글 레그 루마니안 데드리프트",
+          "덤벨 싱글 레그 루데"
+        ],
+        "setup": [
+          "디딘 다리 반대쪽 손에 덤벨을 들어요.",
+          "무릎을 살짝 풀고 한 발로 서요."
+        ],
+        "execution": [
+          "앞으로 힌지하며 덤벨을 디딘 다리를 따라 내려요.",
+          "다시 일어서요."
+        ],
+        "mistakes": [
+          "골반이 돌아가며 열리기.",
+          "등 말기."
+        ],
+        "cues": [
+          "골반은 정면, 길게 뻗기"
+        ]
       }
     }
   },
@@ -1063,6 +3168,164 @@
         ],
         "cues": [
           "Kalça yüksekte kalsın"
+        ]
+      },
+      "es": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl",
+          "Curl femoral con fitball",
+          "Curl de isquios en pelota"
+        ],
+        "setup": [
+          "Túmbate boca arriba con los talones sobre un fitball.",
+          "Eleva la cadera en puente."
+        ],
+        "execution": [
+          "Acerca la pelota doblando las rodillas, con la cadera arriba.",
+          "Aléjala rodando despacio."
+        ],
+        "mistakes": [
+          "Dejar caer la cadera.",
+          "Ir con prisa."
+        ],
+        "cues": [
+          "Cadera bien alta"
+        ]
+      },
+      "de": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl",
+          "Beincurl mit Gymnastikball"
+        ],
+        "setup": [
+          "Leg dich auf den Rücken, die Fersen auf einem Gymnastikball.",
+          "Heb die Hüfte in eine Brücke."
+        ],
+        "execution": [
+          "Roll den Ball durch Beugen der Knie zu dir heran, die Hüfte bleibt oben.",
+          "Roll ihn langsam wieder weg."
+        ],
+        "mistakes": [
+          "Die Hüfte absinken lassen.",
+          "Hetzen."
+        ],
+        "cues": [
+          "Hüfte bleibt oben"
+        ]
+      },
+      "fr": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl",
+          "Leg curl swiss ball",
+          "Curl ischio ballon"
+        ],
+        "setup": [
+          "Allonge-toi sur le dos, talons sur un swiss ball.",
+          "Monte les hanches en pont."
+        ],
+        "execution": [
+          "Ramène le ballon vers toi en pliant les genoux, hanches hautes.",
+          "Fais-le rouler lentement vers l'avant."
+        ],
+        "mistakes": [
+          "Laisser tomber les hanches.",
+          "Aller trop vite."
+        ],
+        "cues": [
+          "Hanches hautes"
+        ]
+      },
+      "pt": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl",
+          "Flexora na bola suíça",
+          "Flexão de pernas na bola"
+        ],
+        "setup": [
+          "Deite de costas com os calcanhares em uma bola suíça.",
+          "Suba o quadril em ponte."
+        ],
+        "execution": [
+          "Traga a bola até você dobrando os joelhos, com o quadril no alto.",
+          "Role-a de volta devagar."
+        ],
+        "mistakes": [
+          "Deixar o quadril cair.",
+          "Ter pressa."
+        ],
+        "cues": [
+          "Quadril no alto"
+        ]
+      },
+      "it": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl",
+          "Leg curl con fitball"
+        ],
+        "setup": [
+          "Sdraiati sulla schiena con i talloni su una fitball.",
+          "Solleva le anche in un ponte."
+        ],
+        "execution": [
+          "Porta la palla verso di te piegando le ginocchia, tenendo le anche alte.",
+          "Allontanala di nuovo lentamente."
+        ],
+        "mistakes": [
+          "Lasciar scendere le anche.",
+          "Andare di fretta."
+        ],
+        "cues": [
+          "Anche sempre alte"
+        ]
+      },
+      "ja": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl",
+          "バランスボールレッグカール"
+        ],
+        "setup": [
+          "かかとをバランスボールに乗せて仰向けになります。",
+          "腰を持ち上げてブリッジの姿勢になります。"
+        ],
+        "execution": [
+          "腰を上げたまま膝を曲げ、ボールを手前に引き寄せます。",
+          "ゆっくり転がし戻します。"
+        ],
+        "mistakes": [
+          "腰が落ちる。",
+          "急いで行う。"
+        ],
+        "cues": [
+          "腰は高く保つ"
+        ]
+      },
+      "ko": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl",
+          "짐볼 레그 컬",
+          "짐볼 햄스트링 컬"
+        ],
+        "setup": [
+          "누워서 뒤꿈치를 짐볼 위에 올려요.",
+          "골반을 들어 브리지 자세를 만들어요."
+        ],
+        "execution": [
+          "골반을 든 채 무릎을 굽혀 공을 몸 쪽으로 당겨요.",
+          "천천히 다시 굴려 펴요."
+        ],
+        "mistakes": [
+          "골반이 내려가기.",
+          "서두르기."
+        ],
+        "cues": [
+          "골반은 높게"
         ]
       }
     }
@@ -1143,6 +3406,155 @@
         "cues": [
           "Kalça geri, göğüs dik"
         ]
+      },
+      "es": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [
+          "Peso muerto con kettlebell",
+          "Peso muerto con pesa rusa"
+        ],
+        "setup": [
+          "Ponte de pie con una kettlebell entre los pies.",
+          "Inclínate desde la cadera y dobla las rodillas para agarrar el asa con la espalda recta."
+        ],
+        "execution": [
+          "Ponte de pie empujando el suelo.",
+          "Bájala volviendo a inclinarte desde la cadera."
+        ],
+        "mistakes": [
+          "Redondear la espalda.",
+          "Agacharse recto sin bisagra de cadera."
+        ],
+        "cues": [
+          "Cadera atrás, pecho arriba"
+        ]
+      },
+      "de": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [
+          "Kreuzheben mit Kettlebell"
+        ],
+        "setup": [
+          "Stell dich mit einer Kettlebell zwischen den Füßen hin.",
+          "Beug Hüfte und Knie und greif den Griff mit geradem Rücken."
+        ],
+        "execution": [
+          "Richte dich auf, indem du den Boden wegdrückst.",
+          "Senk sie ab, indem du aus der Hüfte wieder nach unten gehst."
+        ],
+        "mistakes": [
+          "Den Rücken runden.",
+          "Gerade nach unten hocken, ohne aus der Hüfte zu beugen."
+        ],
+        "cues": [
+          "Hüfte zurück, Brust raus"
+        ]
+      },
+      "fr": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [
+          "Soulevé de terre kettlebell"
+        ],
+        "setup": [
+          "Place un kettlebell entre tes pieds.",
+          "Bascule depuis les hanches et plie les genoux pour saisir la poignée, dos à plat."
+        ],
+        "execution": [
+          "Redresse-toi en poussant le sol.",
+          "Redescends-le en basculant depuis les hanches."
+        ],
+        "mistakes": [
+          "Arrondir le dos.",
+          "S'accroupir droit sans bascule de hanches."
+        ],
+        "cues": [
+          "Hanches en arrière, poitrine haute"
+        ]
+      },
+      "pt": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [
+          "Levantamento terra com kettlebell",
+          "Terra com kettlebell"
+        ],
+        "setup": [
+          "Fique com um kettlebell entre os pés.",
+          "Incline o quadril e dobre os joelhos para segurar a alça com as costas retas."
+        ],
+        "execution": [
+          "Fique em pé empurrando o chão.",
+          "Desça-o inclinando o quadril de novo."
+        ],
+        "mistakes": [
+          "Curvar as costas.",
+          "Agachar reto para baixo sem inclinar o quadril."
+        ],
+        "cues": [
+          "Quadril atrás, peito aberto"
+        ]
+      },
+      "it": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [
+          "Stacco con kettlebell"
+        ],
+        "setup": [
+          "Mettiti con un kettlebell tra i piedi.",
+          "Piegati dalle anche e piega le ginocchia per afferrare la maniglia con la schiena piatta."
+        ],
+        "execution": [
+          "Alzati spingendo via il pavimento.",
+          "Riabbassalo piegandoti di nuovo dalle anche."
+        ],
+        "mistakes": [
+          "Incurvare la schiena.",
+          "Accosciarsi dritto senza piegarsi dalle anche."
+        ],
+        "cues": [
+          "Anche indietro, petto su"
+        ]
+      },
+      "ja": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [
+          "ケトルベルデッドリフト"
+        ],
+        "setup": [
+          "ケトルベルを両足の間に置いて立ちます。",
+          "背中をまっすぐにして前傾し、膝を曲げてハンドルを握ります。"
+        ],
+        "execution": [
+          "床を押して立ち上がります。",
+          "再び前傾して下ろします。"
+        ],
+        "mistakes": [
+          "背中を丸める。",
+          "ヒンジせずにまっすぐしゃがむ。"
+        ],
+        "cues": [
+          "腰を後ろへ、胸を張る"
+        ]
+      },
+      "ko": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [
+          "케틀벨 데드리프트"
+        ],
+        "setup": [
+          "케틀벨을 양발 사이에 두고 서요.",
+          "등을 곧게 유지한 채 힌지하며 무릎을 굽혀 손잡이를 잡아요."
+        ],
+        "execution": [
+          "바닥을 밀어내며 일어서요.",
+          "다시 힌지하며 내려요."
+        ],
+        "mistakes": [
+          "등 말기.",
+          "힌지 없이 곧장 앉기."
+        ],
+        "cues": [
+          "골반 뒤로, 가슴 들기"
+        ]
       }
     }
   },
@@ -1220,6 +3632,177 @@
         "cues": [
           "Dizler pede bastırsın"
         ]
+      },
+      "es": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise",
+          "Elevación glúteo-femoral",
+          "Curl en GHD"
+        ],
+        "setup": [
+          "Ajusta el GHD para que las rodillas queden justo detrás del acolchado y los pies fijos.",
+          "Empieza con el torso vertical desde las rodillas."
+        ],
+        "execution": [
+          "Baja el torso hacia delante hasta que el cuerpo esté casi horizontal.",
+          "Vuelve a subir tirando con los isquiotibiales."
+        ],
+        "mistakes": [
+          "Doblarse por la cadera.",
+          "Subir con impulso."
+        ],
+        "safety": "Empieza con pocas repeticiones; al principio este ejercicio provoca agujetas fuertes.",
+        "cues": [
+          "Rodillas contra el acolchado"
+        ]
+      },
+      "de": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise"
+        ],
+        "setup": [
+          "Stell die GHD so ein, dass die Knie knapp hinter dem Polster liegen und die Füße fixiert sind.",
+          "Starte mit aufrechtem Oberkörper über den Knien."
+        ],
+        "execution": [
+          "Senk den Oberkörper nach vorn, bis dein Körper fast waagerecht ist.",
+          "Zieh dich mit dem Beinbeuger wieder hoch."
+        ],
+        "mistakes": [
+          "In der Hüfte abknicken.",
+          "Mit Schwung hochkommen."
+        ],
+        "safety": "Starte mit wenigen Wiederholungen; die Übung verursacht anfangs starken Muskelkater.",
+        "cues": [
+          "Knie ins Polster drücken"
+        ]
+      },
+      "fr": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise",
+          "Relevé ischio-fessiers",
+          "GHD ischios"
+        ],
+        "setup": [
+          "Règle le GHD pour que tes genoux soient juste derrière le coussin et tes pieds bloqués.",
+          "Pars le buste droit au-dessus des genoux."
+        ],
+        "execution": [
+          "Descends le buste vers l'avant jusqu'à être presque à l'horizontale.",
+          "Remonte en tirant avec les ischios."
+        ],
+        "mistakes": [
+          "Plier les hanches.",
+          "Remonter avec de l'élan."
+        ],
+        "safety": "Commence par quelques répétitions : cet exercice donne de grosses courbatures au début.",
+        "cues": [
+          "Genoux dans le coussin"
+        ]
+      },
+      "pt": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise",
+          "Flexão glúteo-posterior",
+          "GHR no GHD"
+        ],
+        "setup": [
+          "Ajuste o GHD para os joelhos ficarem logo atrás do apoio e os pés presos.",
+          "Comece com o tronco na vertical a partir dos joelhos."
+        ],
+        "execution": [
+          "Desça o tronco para a frente até o corpo ficar quase na horizontal.",
+          "Puxe-se de volta para cima flexionando com os posteriores de coxa."
+        ],
+        "mistakes": [
+          "Dobrar o quadril.",
+          "Subir no balanço."
+        ],
+        "safety": "Comece com poucas reps; este exercício causa muita dor muscular no início.",
+        "cues": [
+          "Joelhos pressionam o apoio"
+        ]
+      },
+      "it": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise"
+        ],
+        "setup": [
+          "Regola la GHD in modo che le ginocchia stiano appena dietro il cuscino e i piedi siano bloccati.",
+          "Parti con il busto dritto sopra le ginocchia."
+        ],
+        "execution": [
+          "Scendi in avanti con il busto finché il corpo è quasi orizzontale.",
+          "Tirati di nuovo su flettendo con i femorali."
+        ],
+        "mistakes": [
+          "Piegarsi dalle anche.",
+          "Risalire di slancio."
+        ],
+        "safety": "Inizia con poche ripetizioni; all'inizio questo esercizio provoca forti indolenzimenti.",
+        "cues": [
+          "Ginocchia spinte nel cuscino"
+        ]
+      },
+      "ja": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise",
+          "グルートハムレイズ",
+          "GHDレイズ"
+        ],
+        "setup": [
+          "膝がパッドのすぐ後ろに来て足が固定されるようにGHDを調整します。",
+          "膝から上体を起こした姿勢から始めます。"
+        ],
+        "execution": [
+          "体がほぼ水平になるまで上体を前に倒します。",
+          "ハムストリングスで巻き上げるようにして体を引き戻します。"
+        ],
+        "mistakes": [
+          "腰で体が折れる。",
+          "反動で上がる。"
+        ],
+        "cues": [
+          "膝をパッドに押しつける"
+        ],
+        "safety": "数回から始めてください。この種目は最初、強い筋肉痛を起こします。"
+      },
+      "ko": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise",
+          "글루트 햄 레이즈",
+          "GHD 레이즈"
+        ],
+        "setup": [
+          "무릎이 패드 바로 뒤에 오고 발이 고정되도록 GHD를 맞춰요.",
+          "무릎에서부터 상체를 세운 자세로 시작해요."
+        ],
+        "execution": [
+          "몸이 거의 수평이 될 때까지 상체를 앞으로 내려요.",
+          "햄스트링으로 당기며 다시 올라와요."
+        ],
+        "mistakes": [
+          "골반이 접히기.",
+          "반동으로 올라오기."
+        ],
+        "cues": [
+          "무릎으로 패드 누르기"
+        ],
+        "safety": "몇 회로 시작하세요. 처음에는 근육통이 심하게 와요."
       }
     }
   },
@@ -1293,6 +3876,170 @@
         "cues": [
           "Küçük adımlar, kalça yüksek"
         ]
+      },
+      "es": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout",
+          "Puente con pasos",
+          "Caminata en puente"
+        ],
+        "setup": [
+          "Túmbate boca arriba y eleva la cadera en puente de glúteos.",
+          "Deja los brazos a los lados."
+        ],
+        "execution": [
+          "Aleja los talones con unos pasos cortos manteniendo la cadera arriba.",
+          "Vuelve a acercarlos."
+        ],
+        "mistakes": [
+          "Dejar caer la cadera.",
+          "Dar pasos largos."
+        ],
+        "cues": [
+          "Pasos cortos, cadera alta"
+        ]
+      },
+      "de": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout"
+        ],
+        "setup": [
+          "Leg dich auf den Rücken und heb die Hüfte in eine Glute Bridge.",
+          "Leg die Arme neben den Körper."
+        ],
+        "execution": [
+          "Lauf mit den Fersen ein paar kleine Schritte nach vorn, die Hüfte bleibt oben.",
+          "Lauf wieder zurück."
+        ],
+        "mistakes": [
+          "Die Hüfte absinken lassen.",
+          "Große Schritte machen."
+        ],
+        "cues": [
+          "Kleine Schritte, Hüfte hoch"
+        ]
+      },
+      "fr": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout",
+          "Pont marché",
+          "Walkout ischios"
+        ],
+        "setup": [
+          "Allonge-toi sur le dos et monte les hanches en pont fessier.",
+          "Garde les bras le long du corps."
+        ],
+        "execution": [
+          "Avance les talons de quelques petits pas, hanches hautes.",
+          "Ramène-les."
+        ],
+        "mistakes": [
+          "Laisser tomber les hanches.",
+          "Faire de grands pas."
+        ],
+        "cues": [
+          "Petits pas, hanches hautes"
+        ]
+      },
+      "pt": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout",
+          "Caminhada em ponte",
+          "Ponte com passos"
+        ],
+        "setup": [
+          "Deite de costas e suba o quadril em ponte de glúteo.",
+          "Mantenha os braços ao lado do corpo."
+        ],
+        "execution": [
+          "Leve os calcanhares para a frente em alguns passos curtos mantendo o quadril no alto.",
+          "Traga-os de volta."
+        ],
+        "mistakes": [
+          "Deixar o quadril cair.",
+          "Dar passos grandes."
+        ],
+        "cues": [
+          "Passos curtos, quadril alto"
+        ]
+      },
+      "it": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout"
+        ],
+        "setup": [
+          "Sdraiati sulla schiena e solleva le anche in un ponte glutei.",
+          "Tieni le braccia lungo i fianchi."
+        ],
+        "execution": [
+          "Allontana i talloni con qualche piccolo passo tenendo le anche alte.",
+          "Riportali indietro."
+        ],
+        "mistakes": [
+          "Lasciar scendere le anche.",
+          "Fare passi lunghi."
+        ],
+        "cues": [
+          "Passi piccoli, anche alte"
+        ]
+      },
+      "ja": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout",
+          "ハムストリングウォークアウト",
+          "ブリッジウォークアウト"
+        ],
+        "setup": [
+          "仰向けになり、腰を持ち上げてヒップリフトの姿勢になります。",
+          "腕は体の横に置きます。"
+        ],
+        "execution": [
+          "腰を上げたまま、かかとを小さな歩幅で数歩前に出します。",
+          "歩いて戻します。"
+        ],
+        "mistakes": [
+          "腰が落ちる。",
+          "歩幅が大きい。"
+        ],
+        "cues": [
+          "小さな歩幅、腰は高く"
+        ]
+      },
+      "ko": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout",
+          "햄스트링 워크아웃",
+          "브리지 워크아웃"
+        ],
+        "setup": [
+          "누워서 골반을 들어 글루트 브리지 자세를 만들어요.",
+          "팔은 몸 옆에 둬요."
+        ],
+        "execution": [
+          "골반을 든 채 뒤꿈치를 작은 걸음으로 몇 번 내딛어 멀어지게 해요.",
+          "다시 걸어서 돌아와요."
+        ],
+        "mistakes": [
+          "골반이 내려가기.",
+          "크게 걷기."
+        ],
+        "cues": [
+          "작은 걸음, 골반은 높게"
+        ]
       }
     }
   },
@@ -1363,6 +4110,156 @@
         ],
         "cues": [
           "Kalça geri"
+        ]
+      },
+      "es": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [
+          "Buenos días sin peso",
+          "Buenos días con peso corporal"
+        ],
+        "setup": [
+          "Ponte de pie con los pies a la anchura de la cadera.",
+          "Coloca las manos detrás de la cabeza o cruzadas sobre el pecho."
+        ],
+        "execution": [
+          "Lleva la cadera atrás e inclina el torso hacia delante con la espalda recta.",
+          "Lleva la cadera hacia delante para ponerte de pie."
+        ],
+        "mistakes": [
+          "Redondear la espalda.",
+          "Doblar demasiado las rodillas."
+        ],
+        "cues": [
+          "Cadera atrás"
+        ]
+      },
+      "de": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [
+          "Good Morning ohne Gewicht"
+        ],
+        "setup": [
+          "Stell dich hüftbreit hin.",
+          "Leg die Hände hinter den Kopf oder kreuz sie vor der Brust."
+        ],
+        "execution": [
+          "Schieb die Hüfte nach hinten und neig den Oberkörper mit geradem Rücken nach vorn.",
+          "Schieb die Hüfte nach vorn und richte dich auf."
+        ],
+        "mistakes": [
+          "Den Rücken runden.",
+          "Die Knie zu stark beugen."
+        ],
+        "cues": [
+          "Hüfte zurück"
+        ]
+      },
+      "fr": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [
+          "Good morning au poids du corps"
+        ],
+        "setup": [
+          "Pieds à largeur de hanches.",
+          "Mains derrière la tête ou croisées sur la poitrine."
+        ],
+        "execution": [
+          "Recule les hanches et penche le buste vers l'avant, dos à plat.",
+          "Pousse les hanches vers l'avant pour te redresser."
+        ],
+        "mistakes": [
+          "Arrondir le dos.",
+          "Trop plier les genoux."
+        ],
+        "cues": [
+          "Hanches en arrière"
+        ]
+      },
+      "pt": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [
+          "Bom dia sem peso",
+          "Good morning livre"
+        ],
+        "setup": [
+          "Fique com os pés na largura do quadril.",
+          "Coloque as mãos atrás da cabeça ou cruzadas no peito."
+        ],
+        "execution": [
+          "Leve o quadril para trás e incline o tronco à frente com as costas retas.",
+          "Projete o quadril à frente para ficar em pé."
+        ],
+        "mistakes": [
+          "Curvar as costas.",
+          "Dobrar demais os joelhos."
+        ],
+        "cues": [
+          "Quadril para trás"
+        ]
+      },
+      "it": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [
+          "Good morning a corpo libero"
+        ],
+        "setup": [
+          "Stai con i piedi alla larghezza delle anche.",
+          "Metti le mani dietro la testa o incrociate sul petto."
+        ],
+        "execution": [
+          "Porta indietro le anche e inclina il busto in avanti con la schiena piatta.",
+          "Spingi le anche in avanti per tornare dritto."
+        ],
+        "mistakes": [
+          "Incurvare la schiena.",
+          "Piegare troppo le ginocchia."
+        ],
+        "cues": [
+          "Anche indietro"
+        ]
+      },
+      "ja": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [
+          "自重グッドモーニング"
+        ],
+        "setup": [
+          "足を腰幅に開いて立ちます。",
+          "手を頭の後ろに置くか、胸の前で組みます。"
+        ],
+        "execution": [
+          "背中をまっすぐにしたまま、腰を後ろに引いて上体を前に倒します。",
+          "腰を前に突き出して立ちます。"
+        ],
+        "mistakes": [
+          "背中を丸める。",
+          "膝を曲げすぎる。"
+        ],
+        "cues": [
+          "腰を後ろへ"
+        ]
+      },
+      "ko": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [
+          "맨몸 굿모닝",
+          "굿모닝"
+        ],
+        "setup": [
+          "발을 골반 너비로 벌리고 서요.",
+          "손을 머리 뒤에 두거나 가슴 앞에 교차해요."
+        ],
+        "execution": [
+          "등을 곧게 유지한 채 골반을 뒤로 빼며 상체를 앞으로 숙여요.",
+          "골반을 앞으로 밀어 일어서요."
+        ],
+        "mistakes": [
+          "등 말기.",
+          "무릎을 너무 많이 굽히기."
+        ],
+        "cues": [
+          "골반 뒤로"
         ]
       }
     }
@@ -1437,6 +4334,153 @@
         "cues": [
           "Kalça ileri"
         ]
+      },
+      "es": {
+        "name": "Band Good Morning",
+        "aliases": [
+          "Buenos días con banda"
+        ],
+        "setup": [
+          "Pisa una banda y pasa el otro extremo por la parte alta de la espalda, por debajo del cuello.",
+          "Ponte erguido con las rodillas ligeramente flexionadas."
+        ],
+        "execution": [
+          "Inclínate hacia delante desde la cadera con la espalda recta contra la banda.",
+          "Lleva la cadera hacia delante para ponerte de pie."
+        ],
+        "mistakes": [
+          "Redondear la espalda.",
+          "Agacharse."
+        ],
+        "cues": [
+          "Cadera adelante"
+        ]
+      },
+      "de": {
+        "name": "Band Good Morning",
+        "aliases": [
+          "Good Morning mit Band"
+        ],
+        "setup": [
+          "Stell dich auf ein Band und leg das andere Ende über den oberen Rücken, unterhalb des Nackens.",
+          "Steh aufrecht, die Knie leicht gebeugt."
+        ],
+        "execution": [
+          "Kipp mit geradem Rücken gegen das Band nach vorn.",
+          "Schieb die Hüfte nach vorn und richte dich auf."
+        ],
+        "mistakes": [
+          "Den Rücken runden.",
+          "In die Hocke gehen."
+        ],
+        "cues": [
+          "Hüfte vor"
+        ]
+      },
+      "fr": {
+        "name": "Band Good Morning",
+        "aliases": [
+          "Good morning à l'élastique"
+        ],
+        "setup": [
+          "Mets les pieds sur un élastique et passe l'autre bout sur le haut du dos, sous la nuque.",
+          "Tiens-toi droit, genoux légèrement fléchis."
+        ],
+        "execution": [
+          "Bascule vers l'avant contre l'élastique, dos à plat.",
+          "Pousse les hanches vers l'avant pour te redresser."
+        ],
+        "mistakes": [
+          "Arrondir le dos.",
+          "S'accroupir."
+        ],
+        "cues": [
+          "Hanches devant"
+        ]
+      },
+      "pt": {
+        "name": "Band Good Morning",
+        "aliases": [
+          "Bom dia com elástico"
+        ],
+        "setup": [
+          "Pise em um elástico e passe a outra ponta pela parte de cima das costas, abaixo do pescoço.",
+          "Fique em pé com os joelhos levemente soltos."
+        ],
+        "execution": [
+          "Incline à frente com as costas retas contra o elástico.",
+          "Projete o quadril à frente para ficar em pé."
+        ],
+        "mistakes": [
+          "Curvar as costas.",
+          "Agachar."
+        ],
+        "cues": [
+          "Quadril à frente"
+        ]
+      },
+      "it": {
+        "name": "Band Good Morning",
+        "aliases": [
+          "Good morning con elastico"
+        ],
+        "setup": [
+          "Sali su un elastico e passa l'altra estremità sulla parte alta della schiena, sotto il collo.",
+          "Stai dritto con le ginocchia morbide."
+        ],
+        "execution": [
+          "Piegati in avanti dalle anche con la schiena piatta contro la resistenza dell'elastico.",
+          "Spingi le anche in avanti per tornare dritto."
+        ],
+        "mistakes": [
+          "Incurvare la schiena.",
+          "Accosciarsi."
+        ],
+        "cues": [
+          "Anche avanti"
+        ]
+      },
+      "ja": {
+        "name": "Band Good Morning",
+        "aliases": [
+          "チューブグッドモーニング"
+        ],
+        "setup": [
+          "チューブを踏み、もう一方の端を首より下の背中の上部にかけます。",
+          "膝を緩めてまっすぐ立ちます。"
+        ],
+        "execution": [
+          "チューブに逆らい、背中をまっすぐにして前傾します。",
+          "腰を前に突き出して立ちます。"
+        ],
+        "mistakes": [
+          "背中を丸める。",
+          "しゃがみ込む。"
+        ],
+        "cues": [
+          "腰を突き出す"
+        ]
+      },
+      "ko": {
+        "name": "Band Good Morning",
+        "aliases": [
+          "밴드 굿모닝"
+        ],
+        "setup": [
+          "밴드를 밟고 다른 쪽 끝을 목 아래 등 위쪽에 걸어요.",
+          "무릎을 살짝 풀고 곧게 서요."
+        ],
+        "execution": [
+          "등을 곧게 유지한 채 밴드를 버티며 앞으로 힌지해요.",
+          "골반을 앞으로 밀어 일어서요."
+        ],
+        "mistakes": [
+          "등 말기.",
+          "스쿼트처럼 앉기."
+        ],
+        "cues": [
+          "골반 밀기"
+        ]
       }
     }
   },
@@ -1505,6 +4549,155 @@
         ],
         "cues": [
           "Kalça aşağıda"
+        ]
+      },
+      "es": {
+        "name": "Band Leg Curl",
+        "aliases": [
+          "Curl femoral con banda"
+        ],
+        "setup": [
+          "Ancla una banda baja delante de ti y pásala alrededor de un tobillo.",
+          "Túmbate boca abajo lo bastante lejos para tener tensión."
+        ],
+        "execution": [
+          "Lleva el talón hacia el glúteo.",
+          "Baja despacio."
+        ],
+        "mistakes": [
+          "Levantar la cadera.",
+          "Dejar que la banda vuelva de golpe."
+        ],
+        "cues": [
+          "Cadera abajo"
+        ]
+      },
+      "de": {
+        "name": "Band Leg Curl",
+        "aliases": [
+          "Beincurl mit Band"
+        ],
+        "setup": [
+          "Befestige ein Band tief vor dir und leg es um ein Fußgelenk.",
+          "Leg dich so weit entfernt auf den Bauch, dass das Band gespannt ist."
+        ],
+        "execution": [
+          "Zieh die Ferse Richtung Po.",
+          "Langsam absenken."
+        ],
+        "mistakes": [
+          "Die Hüfte anheben.",
+          "Das Band zurückschnellen lassen."
+        ],
+        "cues": [
+          "Hüfte unten"
+        ]
+      },
+      "fr": {
+        "name": "Band Leg Curl",
+        "aliases": [
+          "Leg curl à l'élastique",
+          "Curl ischio élastique"
+        ],
+        "setup": [
+          "Fixe un élastique en bas devant toi et passe-le autour d'une cheville.",
+          "Allonge-toi sur le ventre assez loin pour avoir de la tension."
+        ],
+        "execution": [
+          "Ramène le talon vers le fessier.",
+          "Redescends lentement."
+        ],
+        "mistakes": [
+          "Décoller les hanches.",
+          "Laisser l'élastique revenir d'un coup."
+        ],
+        "cues": [
+          "Hanches au sol"
+        ]
+      },
+      "pt": {
+        "name": "Band Leg Curl",
+        "aliases": [
+          "Flexora com elástico",
+          "Flexão de pernas com elástico"
+        ],
+        "setup": [
+          "Prenda um elástico embaixo à sua frente e passe-o em volta de um tornozelo.",
+          "Deite de bruços longe o bastante para ter tensão."
+        ],
+        "execution": [
+          "Leve o calcanhar em direção ao glúteo.",
+          "Desça devagar."
+        ],
+        "mistakes": [
+          "Subir o quadril.",
+          "Deixar o elástico voltar de uma vez."
+        ],
+        "cues": [
+          "Quadril no chão"
+        ]
+      },
+      "it": {
+        "name": "Band Leg Curl",
+        "aliases": [
+          "Leg curl con elastico"
+        ],
+        "setup": [
+          "Fissa un elastico in basso davanti a te e passalo intorno a una caviglia.",
+          "Sdraiati a pancia in giù abbastanza lontano da mettere in tensione l'elastico."
+        ],
+        "execution": [
+          "Porta il tallone verso il gluteo.",
+          "Scendi lentamente."
+        ],
+        "mistakes": [
+          "Sollevare le anche.",
+          "Lasciare che l'elastico torni di scatto."
+        ],
+        "cues": [
+          "Anche giù"
+        ]
+      },
+      "ja": {
+        "name": "Band Leg Curl",
+        "aliases": [
+          "チューブレッグカール"
+        ],
+        "setup": [
+          "前方の低い位置にチューブを固定し、片方の足首にかけます。",
+          "張力がかかる距離まで離れてうつ伏せになります。"
+        ],
+        "execution": [
+          "かかとをお尻に向かって巻き上げます。",
+          "ゆっくり下ろします。"
+        ],
+        "mistakes": [
+          "腰が浮く。",
+          "チューブの反動で勢いよく戻す。"
+        ],
+        "cues": [
+          "腰は下に"
+        ]
+      },
+      "ko": {
+        "name": "Band Leg Curl",
+        "aliases": [
+          "밴드 레그 컬"
+        ],
+        "setup": [
+          "밴드를 앞쪽 낮은 곳에 고정하고 한쪽 발목에 걸어요.",
+          "장력이 생길 만큼 떨어져서 엎드려요."
+        ],
+        "execution": [
+          "뒤꿈치를 엉덩이 쪽으로 당겨요.",
+          "천천히 내려요."
+        ],
+        "mistakes": [
+          "골반 들기.",
+          "밴드가 튕겨 돌아가게 두기."
+        ],
+        "cues": [
+          "골반은 아래로"
         ]
       }
     }
@@ -1580,6 +4773,162 @@
         "cues": [
           "Ayakları birbirine sık"
         ]
+      },
+      "es": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl",
+          "Curl femoral con mancuerna"
+        ],
+        "setup": [
+          "Túmbate boca abajo en un banco con las rodillas en el extremo.",
+          "Pide a un compañero que te ponga una mancuerna entre los pies, o colócala tú con cuidado."
+        ],
+        "execution": [
+          "Lleva los talones hacia los glúteos apretando la mancuerna.",
+          "Baja despacio."
+        ],
+        "mistakes": [
+          "Dejar que la mancuerna se resbale.",
+          "Levantar la cadera."
+        ],
+        "cues": [
+          "Aprieta los pies"
+        ]
+      },
+      "de": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl",
+          "Beincurl mit Kurzhantel"
+        ],
+        "setup": [
+          "Leg dich bäuchlings auf eine Bank, die Knie am Ende.",
+          "Lass dir von einem Partner eine Kurzhantel zwischen die Füße legen oder platzier sie vorsichtig selbst."
+        ],
+        "execution": [
+          "Zieh die Fersen Richtung Po und drück die Kurzhantel dabei fest zwischen den Füßen.",
+          "Langsam absenken."
+        ],
+        "mistakes": [
+          "Die Kurzhantel rutschen lassen.",
+          "Die Hüfte anheben."
+        ],
+        "cues": [
+          "Füße zusammendrücken"
+        ]
+      },
+      "fr": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl",
+          "Leg curl haltère",
+          "Leg curl allongé haltère"
+        ],
+        "setup": [
+          "Allonge-toi sur le ventre sur un banc, genoux au bout.",
+          "Demande à un partenaire de placer un haltère entre tes pieds, ou place-le toi-même avec soin."
+        ],
+        "execution": [
+          "Ramène les talons vers les fessiers en serrant l'haltère.",
+          "Redescends lentement."
+        ],
+        "mistakes": [
+          "Laisser glisser l'haltère.",
+          "Décoller les hanches."
+        ],
+        "cues": [
+          "Serre les pieds"
+        ]
+      },
+      "pt": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl",
+          "Flexora com halter",
+          "Flexora deitada com halter"
+        ],
+        "setup": [
+          "Deite de bruços em um banco com os joelhos na ponta.",
+          "Peça para alguém colocar um halter entre seus pés, ou coloque-o com cuidado."
+        ],
+        "execution": [
+          "Leve os calcanhares em direção aos glúteos apertando o halter.",
+          "Desça devagar."
+        ],
+        "mistakes": [
+          "Deixar o halter escorregar.",
+          "Subir o quadril."
+        ],
+        "cues": [
+          "Aperte os pés"
+        ]
+      },
+      "it": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl",
+          "Leg curl con manubrio"
+        ],
+        "setup": [
+          "Sdraiati a pancia in giù su una panca con le ginocchia all'estremità.",
+          "Fatti mettere un manubrio tra i piedi da un compagno, oppure sistemalo con attenzione."
+        ],
+        "execution": [
+          "Porta i talloni verso i glutei stringendo il manubrio.",
+          "Scendi lentamente."
+        ],
+        "mistakes": [
+          "Lasciar scivolare il manubrio.",
+          "Sollevare le anche."
+        ],
+        "cues": [
+          "Stringi i piedi"
+        ]
+      },
+      "ja": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl",
+          "ダンベルレッグカール"
+        ],
+        "setup": [
+          "膝をベンチの端に合わせてうつ伏せになります。",
+          "パートナーにダンベルを両足の間に置いてもらうか、慎重に自分で挟みます。"
+        ],
+        "execution": [
+          "ダンベルを挟んだまま、かかとをお尻に向かって巻き上げます。",
+          "ゆっくり下ろします。"
+        ],
+        "mistakes": [
+          "ダンベルが滑り落ちる。",
+          "腰が浮く。"
+        ],
+        "cues": [
+          "両足で挟み込む"
+        ]
+      },
+      "ko": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl",
+          "덤벨 레그 컬"
+        ],
+        "setup": [
+          "무릎이 벤치 끝에 오도록 엎드려요.",
+          "파트너가 덤벨을 양발 사이에 끼워 주거나 직접 조심해서 끼워요."
+        ],
+        "execution": [
+          "덤벨을 발로 꽉 쥔 채 뒤꿈치를 엉덩이 쪽으로 당겨요.",
+          "천천히 내려요."
+        ],
+        "mistakes": [
+          "덤벨이 미끄러지게 두기.",
+          "골반 들기."
+        ],
+        "cues": [
+          "양발을 꽉 모으기"
+        ]
       }
     }
   },
@@ -1651,6 +5000,164 @@
         ],
         "cues": [
           "Kalça yukarı"
+        ]
+      },
+      "es": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl",
+          "Curl femoral en TRX"
+        ],
+        "setup": [
+          "Túmbate boca arriba con los talones en los estribos.",
+          "Eleva la cadera en puente."
+        ],
+        "execution": [
+          "Lleva los talones hacia los glúteos.",
+          "Estira despacio."
+        ],
+        "mistakes": [
+          "La cadera cae.",
+          "Balancearse."
+        ],
+        "cues": [
+          "Cadera arriba"
+        ]
+      },
+      "de": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl",
+          "TRX Beincurl"
+        ],
+        "setup": [
+          "Leg dich auf den Rücken, die Fersen in den Fußschlaufen.",
+          "Heb die Hüfte in eine Brücke."
+        ],
+        "execution": [
+          "Zieh die Fersen Richtung Po.",
+          "Langsam strecken."
+        ],
+        "mistakes": [
+          "Die Hüfte sinkt ab.",
+          "Schwingen."
+        ],
+        "cues": [
+          "Hüfte oben"
+        ]
+      },
+      "fr": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl",
+          "Leg curl TRX",
+          "Curl ischio sangles"
+        ],
+        "setup": [
+          "Allonge-toi sur le dos, talons dans les repose-pieds.",
+          "Monte les hanches en pont."
+        ],
+        "execution": [
+          "Ramène les talons vers les fessiers.",
+          "Tends lentement."
+        ],
+        "mistakes": [
+          "Hanches qui tombent.",
+          "Se balancer."
+        ],
+        "cues": [
+          "Hanches hautes"
+        ]
+      },
+      "pt": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl",
+          "Flexora no TRX",
+          "Flexão de pernas no TRX"
+        ],
+        "setup": [
+          "Deite de costas com os calcanhares nos apoios dos pés.",
+          "Suba o quadril em ponte."
+        ],
+        "execution": [
+          "Puxe os calcanhares em direção aos glúteos.",
+          "Estenda devagar."
+        ],
+        "mistakes": [
+          "Quadril caindo.",
+          "Balançar o corpo."
+        ],
+        "cues": [
+          "Quadril para cima"
+        ]
+      },
+      "it": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl",
+          "Leg curl al TRX"
+        ],
+        "setup": [
+          "Sdraiati sulla schiena con i talloni nelle staffe.",
+          "Solleva le anche in un ponte."
+        ],
+        "execution": [
+          "Porta i talloni verso i glutei.",
+          "Distendi lentamente."
+        ],
+        "mistakes": [
+          "Anche che scendono.",
+          "Dondolare."
+        ],
+        "cues": [
+          "Anche su"
+        ]
+      },
+      "ja": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl",
+          "TRXレッグカール",
+          "TRXハムストリングカール"
+        ],
+        "setup": [
+          "かかとをフットクレードルに入れて仰向けになります。",
+          "腰を持ち上げてブリッジの姿勢になります。"
+        ],
+        "execution": [
+          "かかとをお尻に向かって引き寄せます。",
+          "ゆっくり伸ばします。"
+        ],
+        "mistakes": [
+          "腰が落ちる。",
+          "体が揺れる。"
+        ],
+        "cues": [
+          "腰は上に"
+        ]
+      },
+      "ko": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl",
+          "TRX 레그 컬",
+          "TRX 햄스트링 컬"
+        ],
+        "setup": [
+          "누워서 뒤꿈치를 발걸이에 걸어요.",
+          "골반을 들어 브리지 자세를 만들어요."
+        ],
+        "execution": [
+          "뒤꿈치를 엉덩이 쪽으로 당겨요.",
+          "천천히 펴요."
+        ],
+        "mistakes": [
+          "골반이 내려가기.",
+          "몸 흔들기."
+        ],
+        "cues": [
+          "골반 들기"
         ]
       }
     }
@@ -1734,6 +5241,174 @@
         "cues": [
           "Bacaklar uzun, sırt düz"
         ]
+      },
+      "es": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift",
+          "Peso muerto piernas rígidas",
+          "Peso muerto con piernas rectas"
+        ],
+        "setup": [
+          "Deja la barra en el suelo y ponte con los pies a la anchura de la cadera.",
+          "Inclínate desde la cadera para agarrarla con las piernas casi rectas y la espalda recta."
+        ],
+        "execution": [
+          "Levanta la barra llevando la cadera hacia delante.",
+          "Bájala inclinándote desde la cadera hasta que toque el suelo o te frenen los isquiotibiales."
+        ],
+        "mistakes": [
+          "Redondear la espalda para llegar al suelo.",
+          "Doblar las rodillas."
+        ],
+        "safety": "Empieza ligero; carga la zona lumbar con una palanca larga.",
+        "cues": [
+          "Piernas largas, espalda recta"
+        ]
+      },
+      "de": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift",
+          "Kreuzheben mit gestreckten Beinen"
+        ],
+        "setup": [
+          "Leg die Stange auf den Boden und stell dich hüftbreit hin.",
+          "Beug dich aus der Hüfte und greif sie mit fast gestreckten Beinen und geradem Rücken."
+        ],
+        "execution": [
+          "Heb die Stange, indem du die Hüfte nach vorn schiebst.",
+          "Senk sie aus der Hüfte ab, bis sie den Boden berührt oder dein Beinbeuger dich stoppt."
+        ],
+        "mistakes": [
+          "Den Rücken runden, um den Boden zu erreichen.",
+          "Die Knie beugen."
+        ],
+        "safety": "Starte leicht; die Übung belastet den unteren Rücken über einen langen Hebel.",
+        "cues": [
+          "Beine lang, Rücken gerade"
+        ]
+      },
+      "fr": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift",
+          "Soulevé de terre jambes tendues",
+          "SDT jambes tendues"
+        ],
+        "setup": [
+          "Pose la barre au sol, pieds à largeur de hanches.",
+          "Bascule pour la saisir, jambes presque tendues et dos à plat."
+        ],
+        "execution": [
+          "Monte la barre en poussant les hanches vers l'avant.",
+          "Redescends en basculant jusqu'à toucher le sol ou jusqu'à ce que tes ischios t'arrêtent."
+        ],
+        "mistakes": [
+          "Arrondir le dos pour toucher le sol.",
+          "Plier les genoux."
+        ],
+        "safety": "Commence léger : le bas du dos travaille avec un long bras de levier.",
+        "cues": [
+          "Jambes longues, dos plat"
+        ]
+      },
+      "pt": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift",
+          "Stiff",
+          "Stiff com barra",
+          "Terra com pernas estendidas"
+        ],
+        "setup": [
+          "Deixe a barra no chão e fique com os pés na largura do quadril.",
+          "Incline o quadril para segurá-la com as pernas quase esticadas e as costas retas."
+        ],
+        "execution": [
+          "Suba a barra projetando o quadril à frente.",
+          "Desça-a inclinando o quadril até tocar o chão ou os posteriores de coxa pararem você."
+        ],
+        "mistakes": [
+          "Curvar as costas para alcançar o chão.",
+          "Dobrar os joelhos."
+        ],
+        "safety": "Comece leve; este exercício carrega a lombar com uma alavanca longa.",
+        "cues": [
+          "Pernas longas, costas retas"
+        ]
+      },
+      "it": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift",
+          "Stacco a gambe tese"
+        ],
+        "setup": [
+          "Appoggia il bilanciere a terra e stai con i piedi alla larghezza delle anche.",
+          "Piegati dalle anche per afferrarlo con le gambe quasi tese e la schiena piatta."
+        ],
+        "execution": [
+          "Solleva il bilanciere spingendo le anche in avanti.",
+          "Abbassalo piegandoti dalle anche finché tocca terra o i femorali ti fermano."
+        ],
+        "mistakes": [
+          "Incurvare la schiena per arrivare a terra.",
+          "Piegare le ginocchia."
+        ],
+        "safety": "Inizia leggero; questo esercizio carica la zona lombare con una leva lunga.",
+        "cues": [
+          "Gambe lunghe, schiena piatta"
+        ]
+      },
+      "ja": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift",
+          "スティッフレッグデッドリフト",
+          "ストレートレッグデッドリフト"
+        ],
+        "setup": [
+          "バーを床に置き、足を腰幅に開いて立ちます。",
+          "脚をほぼ伸ばし背中をまっすぐにしたまま前傾してバーを握ります。"
+        ],
+        "execution": [
+          "腰を前に突き出してバーを持ち上げます。",
+          "バーが床に触れるか、ハムストリングスで止まるところまで前傾して下ろします。"
+        ],
+        "mistakes": [
+          "床に届かせようと背中を丸める。",
+          "膝を曲げる。"
+        ],
+        "cues": [
+          "脚は長く、背中はまっすぐ"
+        ],
+        "safety": "軽い重量から始めてください。この種目は長いレバーで腰に負荷がかかります。"
+      },
+      "ko": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift",
+          "스티프 레그 데드리프트",
+          "스티프 데드리프트",
+          "스티프 데드"
+        ],
+        "setup": [
+          "바를 바닥에 두고 발은 골반 너비로 벌려 서요.",
+          "다리를 거의 편 채 등을 곧게 하고 힌지해서 바를 잡아요."
+        ],
+        "execution": [
+          "골반을 앞으로 밀며 바를 들어요.",
+          "바가 바닥에 닿거나 햄스트링이 더는 늘어나지 않을 때까지 힌지하며 내려요."
+        ],
+        "mistakes": [
+          "바닥에 닿으려고 등 말기.",
+          "무릎 굽히기."
+        ],
+        "cues": [
+          "다리는 길게, 등은 곧게"
+        ],
+        "safety": "가볍게 시작하세요. 이 운동은 긴 지렛대로 허리에 부하를 줘요."
       }
     }
   },
@@ -1818,6 +5493,170 @@
         "cues": [
           "Öndeki bacak çalışsın"
         ]
+      },
+      "es": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL",
+          "Peso muerto rumano escalonado"
+        ],
+        "setup": [
+          "Sujeta una mancuerna en cada mano.",
+          "Coloca un pie un poco atrás, tocando el suelo solo con la punta para el equilibrio."
+        ],
+        "execution": [
+          "Inclínate desde la cadera sobre la pierna delantera bajando las mancuernas.",
+          "Lleva la cadera delantera hacia delante para ponerte de pie."
+        ],
+        "mistakes": [
+          "Empujar con el pie de atrás.",
+          "Redondear la espalda."
+        ],
+        "cues": [
+          "Trabaja la pierna delantera"
+        ]
+      },
+      "de": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL"
+        ],
+        "setup": [
+          "Halte in jeder Hand eine Kurzhantel.",
+          "Stell einen Fuß etwas nach hinten, nur die Zehen berühren zur Balance den Boden."
+        ],
+        "execution": [
+          "Beug dich auf dem vorderen Bein aus der Hüfte und senk die Kurzhanteln ab.",
+          "Schieb die vordere Hüfte nach vorn und richte dich auf."
+        ],
+        "mistakes": [
+          "Sich mit dem hinteren Fuß abdrücken.",
+          "Den Rücken runden."
+        ],
+        "cues": [
+          "Vorderes Bein arbeitet"
+        ]
+      },
+      "fr": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL",
+          "RDL pieds décalés",
+          "Soulevé de terre roumain décalé"
+        ],
+        "setup": [
+          "Tiens un haltère dans chaque main.",
+          "Place un pied légèrement derrière toi, seule la pointe au sol pour l'équilibre."
+        ],
+        "execution": [
+          "Bascule sur la jambe avant en descendant les haltères.",
+          "Pousse la hanche avant vers l'avant pour te redresser."
+        ],
+        "mistakes": [
+          "Pousser avec le pied arrière.",
+          "Arrondir le dos."
+        ],
+        "cues": [
+          "La jambe avant travaille"
+        ]
+      },
+      "pt": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL",
+          "Stiff com apoio",
+          "Stiff em base alternada",
+          "Terra romeno kickstand"
+        ],
+        "setup": [
+          "Segure um halter em cada mão.",
+          "Coloque um pé um pouco atrás, só com a ponta tocando o chão para se equilibrar."
+        ],
+        "execution": [
+          "Incline o quadril sobre a perna da frente, descendo os halteres.",
+          "Projete o quadril da frente à frente para ficar em pé."
+        ],
+        "mistakes": [
+          "Empurrar com o pé de trás.",
+          "Curvar as costas."
+        ],
+        "cues": [
+          "A perna da frente trabalha"
+        ]
+      },
+      "it": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL"
+        ],
+        "setup": [
+          "Tieni un manubrio per mano.",
+          "Porta un piede leggermente indietro, con solo la punta a terra per l'equilibrio."
+        ],
+        "execution": [
+          "Piegati dalle anche sulla gamba avanti, facendo scendere i manubri.",
+          "Spingi in avanti l'anca della gamba avanti per tornare in piedi."
+        ],
+        "mistakes": [
+          "Spingere con il piede dietro.",
+          "Incurvare la schiena."
+        ],
+        "cues": [
+          "Lavora la gamba avanti"
+        ]
+      },
+      "ja": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL",
+          "キックスタンドRDL",
+          "BスタンスRDL"
+        ],
+        "setup": [
+          "両手にダンベルを持ちます。",
+          "片足を少し後ろに置き、バランスのためにつま先だけを床につけます。"
+        ],
+        "execution": [
+          "前脚を軸に前傾し、ダンベルを下ろします。",
+          "前脚側の腰を前に突き出して立ちます。"
+        ],
+        "mistakes": [
+          "後ろ足で床を押す。",
+          "背中を丸める。"
+        ],
+        "cues": [
+          "前脚で動かす"
+        ]
+      },
+      "ko": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL",
+          "킥스탠드 루마니안 데드리프트",
+          "킥스탠드 RDL"
+        ],
+        "setup": [
+          "양손에 덤벨을 들어요.",
+          "한 발을 살짝 뒤에 두고 균형을 위해 발끝만 닿게 해요."
+        ],
+        "execution": [
+          "앞다리로 힌지하며 덤벨을 내려요.",
+          "앞쪽 골반을 앞으로 밀어 일어서요."
+        ],
+        "mistakes": [
+          "뒷발로 밀기.",
+          "등 말기."
+        ],
+        "cues": [
+          "앞다리가 일하기"
+        ]
       }
     }
   },
@@ -1891,6 +5730,157 @@
         ],
         "cues": [
           "Kalça geri"
+        ]
+      },
+      "es": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [
+          "Peso muerto rumano en landmine"
+        ],
+        "setup": [
+          "Ponte de frente al extremo de una barra landmine.",
+          "Sujeta el extremo con ambas manos a la altura de los muslos."
+        ],
+        "execution": [
+          "Lleva la cadera atrás dejando que la barra baje por las piernas.",
+          "Ponte erguido."
+        ],
+        "mistakes": [
+          "Redondear la espalda.",
+          "Agacharse."
+        ],
+        "cues": [
+          "Cadera atrás"
+        ]
+      },
+      "de": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [
+          "Rumänisches Kreuzheben an der Landmine"
+        ],
+        "setup": [
+          "Stell dich mit dem Gesicht zum Ende einer Landmine-Stange.",
+          "Halte das Ende mit beiden Händen vor den Oberschenkeln."
+        ],
+        "execution": [
+          "Beug dich aus der Hüfte nach hinten und lass die Stange an den Beinen nach unten gleiten.",
+          "Richte dich auf."
+        ],
+        "mistakes": [
+          "Den Rücken runden.",
+          "In die Hocke gehen."
+        ],
+        "cues": [
+          "Hüfte zurück"
+        ]
+      },
+      "fr": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [
+          "Soulevé de terre roumain landmine",
+          "RDL landmine"
+        ],
+        "setup": [
+          "Place-toi face au bout d'une barre landmine.",
+          "Tiens le bout à deux mains au niveau des cuisses."
+        ],
+        "execution": [
+          "Bascule en arrière en laissant la barre descendre le long des jambes.",
+          "Redresse-toi."
+        ],
+        "mistakes": [
+          "Arrondir le dos.",
+          "S'accroupir."
+        ],
+        "cues": [
+          "Hanches en arrière"
+        ]
+      },
+      "pt": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [
+          "Stiff no landmine",
+          "Terra romeno no landmine"
+        ],
+        "setup": [
+          "Fique de frente para a ponta de uma barra no landmine.",
+          "Segure a ponta com as duas mãos na altura das coxas."
+        ],
+        "execution": [
+          "Incline o quadril para trás, deixando a barra descer pelas pernas.",
+          "Fique em pé com a postura alta."
+        ],
+        "mistakes": [
+          "Curvar as costas.",
+          "Agachar."
+        ],
+        "cues": [
+          "Quadril para trás"
+        ]
+      },
+      "it": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [
+          "Stacco rumeno al landmine"
+        ],
+        "setup": [
+          "Mettiti di fronte all'estremità di un bilanciere landmine.",
+          "Tieni l'estremità con entrambe le mani all'altezza delle cosce."
+        ],
+        "execution": [
+          "Porta indietro le anche, lasciando scendere il bilanciere lungo le gambe.",
+          "Torna dritto."
+        ],
+        "mistakes": [
+          "Incurvare la schiena.",
+          "Accosciarsi."
+        ],
+        "cues": [
+          "Anche indietro"
+        ]
+      },
+      "ja": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [
+          "ランドマインRDL",
+          "ランドマインルーマニアンデッドリフト"
+        ],
+        "setup": [
+          "ランドマインバーの端の方を向いて立ちます。",
+          "両手で端を持ち、太ももの位置に構えます。"
+        ],
+        "execution": [
+          "腰を後ろに引き、バーを脚に沿って下ろします。",
+          "まっすぐ立ちます。"
+        ],
+        "mistakes": [
+          "背中を丸める。",
+          "スクワットになる。"
+        ],
+        "cues": [
+          "腰を後ろへ"
+        ]
+      },
+      "ko": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [
+          "랜드마인 루마니안 데드리프트",
+          "랜드마인 RDL"
+        ],
+        "setup": [
+          "랜드마인 바 끝을 마주 보고 서요.",
+          "바 끝을 양손으로 잡아 허벅지 앞에 둬요."
+        ],
+        "execution": [
+          "골반을 뒤로 빼며 바가 다리를 따라 내려가게 해요.",
+          "곧게 일어서요."
+        ],
+        "mistakes": [
+          "등 말기.",
+          "스쿼트처럼 앉기."
+        ],
+        "cues": [
+          "골반 뒤로"
         ]
       }
     }

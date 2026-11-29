@@ -71,6 +71,181 @@
         "cues": [
           "Esnet, bekle, sık"
         ]
+      },
+      "es": {
+        "name": "Standing Calf Raise",
+        "aliases": [
+          "Machine Calf Raise",
+          "Standing Calf Raise Machine",
+          "Elevación de talones de pie",
+          "Gemelos de pie",
+          "Pantorrilla de pie"
+        ],
+        "setup": [
+          "Ponte de pie con la parte delantera de los pies en el borde de la plataforma y las almohadillas sobre los hombros.",
+          "Estira las piernas con las rodillas ligeramente flexionadas."
+        ],
+        "execution": [
+          "Baja los talones todo lo que puedas para un estiramiento completo.",
+          "Sube sobre las puntas lo más alto posible y haz una pausa."
+        ],
+        "mistakes": [
+          "Rebotar abajo.",
+          "Doblar las rodillas para empujar el peso."
+        ],
+        "cues": [
+          "Estira, pausa, aprieta"
+        ]
+      },
+      "de": {
+        "name": "Standing Calf Raise",
+        "aliases": [
+          "Machine Calf Raise",
+          "Standing Calf Raise Machine",
+          "Wadenheben stehend",
+          "Wadenmaschine"
+        ],
+        "setup": [
+          "Stell dich mit den Fußballen auf die Kante der Plattform, die Polster auf den Schultern.",
+          "Streck die Beine, die Knie leicht gebeugt."
+        ],
+        "execution": [
+          "Senk die Fersen so weit wie möglich ab, bis die Waden voll gedehnt sind.",
+          "Drück dich so hoch wie möglich auf die Zehenspitzen und halte kurz."
+        ],
+        "mistakes": [
+          "Unten federn.",
+          "Die Knie beugen, um das Gewicht hochzudrücken."
+        ],
+        "cues": [
+          "Dehnen, halten, anspannen"
+        ]
+      },
+      "fr": {
+        "name": "Standing Calf Raise",
+        "aliases": [
+          "Machine Calf Raise",
+          "Standing Calf Raise Machine",
+          "Mollets debout",
+          "Extension des mollets debout",
+          "Mollets à la machine"
+        ],
+        "setup": [
+          "Place l'avant de tes pieds au bord de la plateforme, les coussins sur les épaules.",
+          "Tends les jambes, genoux légèrement fléchis."
+        ],
+        "execution": [
+          "Descends les talons le plus bas possible pour bien étirer.",
+          "Monte sur la pointe des pieds le plus haut possible et marque une pause."
+        ],
+        "mistakes": [
+          "Rebondir en bas.",
+          "Plier les genoux pour pousser la charge."
+        ],
+        "cues": [
+          "Étire, pause, serre"
+        ]
+      },
+      "pt": {
+        "name": "Standing Calf Raise",
+        "aliases": [
+          "Machine Calf Raise",
+          "Standing Calf Raise Machine",
+          "Panturrilha em pé",
+          "Gêmeos em pé",
+          "Elevação de panturrilha em pé",
+          "Panturrilha na máquina"
+        ],
+        "setup": [
+          "Fique com a parte da frente dos pés na borda da plataforma e os apoios sobre os ombros.",
+          "Estique as pernas com os joelhos levemente soltos."
+        ],
+        "execution": [
+          "Desça os calcanhares o máximo que puder para alongar bem.",
+          "Suba na ponta dos pés o mais alto possível e pause."
+        ],
+        "mistakes": [
+          "Quicar embaixo.",
+          "Dobrar os joelhos para empurrar o peso."
+        ],
+        "cues": [
+          "Alonga, pausa, contrai"
+        ]
+      },
+      "it": {
+        "name": "Standing Calf Raise",
+        "aliases": [
+          "Machine Calf Raise",
+          "Standing Calf Raise Machine",
+          "Calf in piedi",
+          "Polpacci in piedi alla macchina",
+          "Calf machine"
+        ],
+        "setup": [
+          "Mettiti in piedi con l'avampiede sul bordo della pedana e i cuscinetti sulle spalle.",
+          "Distendi le gambe con le ginocchia leggermente morbide."
+        ],
+        "execution": [
+          "Abbassa i talloni il più possibile per un allungamento completo.",
+          "Sali sulle punte il più in alto possibile e fermati un attimo."
+        ],
+        "mistakes": [
+          "Rimbalzare in basso.",
+          "Piegare le ginocchia per spingere il peso."
+        ],
+        "cues": [
+          "Allunga, fermati, stringi"
+        ]
+      },
+      "ja": {
+        "name": "Standing Calf Raise",
+        "aliases": [
+          "Machine Calf Raise",
+          "Standing Calf Raise Machine",
+          "スタンディングカーフレイズ",
+          "カーフレイズ",
+          "マシンカーフレイズ"
+        ],
+        "setup": [
+          "母趾球をプラットフォームの端に乗せ、パッドを肩に当てて立ちます。",
+          "膝を軽く緩めたまま脚を伸ばします。"
+        ],
+        "execution": [
+          "かかとをできるだけ下げ、しっかりストレッチさせます。",
+          "つま先でできるだけ高く伸び上がり、一時停止します。"
+        ],
+        "mistakes": [
+          "ボトムで反動をつける。",
+          "膝を曲げて重りを押し上げる。"
+        ],
+        "cues": [
+          "伸ばして、止めて、絞る"
+        ]
+      },
+      "ko": {
+        "name": "Standing Calf Raise",
+        "aliases": [
+          "Machine Calf Raise",
+          "Standing Calf Raise Machine",
+          "스탠딩 카프 레이즈",
+          "카프 레이즈",
+          "머신 카프 레이즈"
+        ],
+        "setup": [
+          "발볼을 플랫폼 끝에 올리고 패드를 어깨에 대고 서요.",
+          "무릎을 살짝 풀고 다리를 펴요."
+        ],
+        "execution": [
+          "뒤꿈치를 최대한 내려 끝까지 늘려요.",
+          "발끝으로 최대한 높이 올라가서 잠시 멈춰요."
+        ],
+        "mistakes": [
+          "바닥에서 반동 주기.",
+          "무릎을 굽혀 무게를 밀어 올리기."
+        ],
+        "cues": [
+          "늘리고, 멈추고, 쥐어짜기"
+        ]
       }
     }
   },
@@ -143,6 +318,170 @@
         ],
         "cues": [
           "Her tekrarda tam esneme"
+        ]
+      },
+      "es": {
+        "name": "Seated Calf Raise",
+        "aliases": [
+          "Seated Calf Machine",
+          "Elevación de talones sentado",
+          "Gemelos sentado",
+          "Sóleo sentado"
+        ],
+        "setup": [
+          "Siéntate en la máquina con la parte delantera de los pies en la plataforma.",
+          "Ajusta bien la almohadilla sobre la parte baja de los muslos."
+        ],
+        "execution": [
+          "Baja los talones hasta un estiramiento profundo.",
+          "Sube sobre las puntas y haz una pausa."
+        ],
+        "mistakes": [
+          "Repeticiones cortas y con rebote.",
+          "Levantar con las manos."
+        ],
+        "cues": [
+          "Estira en cada repetición"
+        ]
+      },
+      "de": {
+        "name": "Seated Calf Raise",
+        "aliases": [
+          "Seated Calf Machine",
+          "Wadenheben sitzend"
+        ],
+        "setup": [
+          "Setz dich in die Maschine, die Fußballen auf der Plattform.",
+          "Fixier das Polster fest über den unteren Oberschenkeln."
+        ],
+        "execution": [
+          "Senk die Fersen in eine tiefe Dehnung.",
+          "Drück dich auf die Zehenspitzen und halte kurz."
+        ],
+        "mistakes": [
+          "Kurze, federnde Wiederholungen.",
+          "Mit den Händen mitheben."
+        ],
+        "cues": [
+          "Jede Wdh. voll dehnen"
+        ]
+      },
+      "fr": {
+        "name": "Seated Calf Raise",
+        "aliases": [
+          "Seated Calf Machine",
+          "Mollets assis",
+          "Mollets assis à la machine",
+          "Extension des mollets assis"
+        ],
+        "setup": [
+          "Assieds-toi dans la machine, l'avant des pieds sur la plateforme.",
+          "Cale bien le coussin sur le bas de tes cuisses."
+        ],
+        "execution": [
+          "Descends les talons pour un étirement profond.",
+          "Pousse sur la pointe des pieds et marque une pause."
+        ],
+        "mistakes": [
+          "Répétitions courtes et rebondies.",
+          "Soulever avec les mains."
+        ],
+        "cues": [
+          "Étirement complet"
+        ]
+      },
+      "pt": {
+        "name": "Seated Calf Raise",
+        "aliases": [
+          "Seated Calf Machine",
+          "Panturrilha sentado",
+          "Gêmeos sentado",
+          "Sóleo sentado"
+        ],
+        "setup": [
+          "Sente na máquina com a parte da frente dos pés na plataforma.",
+          "Encaixe bem o apoio sobre a parte de baixo das coxas."
+        ],
+        "execution": [
+          "Desça os calcanhares até um alongamento profundo.",
+          "Suba na ponta dos pés e pause."
+        ],
+        "mistakes": [
+          "Reps curtas e quicadas.",
+          "Levantar com as mãos."
+        ],
+        "cues": [
+          "Alongue bem a cada rep"
+        ]
+      },
+      "it": {
+        "name": "Seated Calf Raise",
+        "aliases": [
+          "Seated Calf Machine",
+          "Calf seduto",
+          "Polpacci seduto"
+        ],
+        "setup": [
+          "Siediti alla macchina con l'avampiede sulla pedana.",
+          "Fissa bene il cuscinetto sulla parte bassa delle cosce."
+        ],
+        "execution": [
+          "Abbassa i talloni fino a un allungamento profondo.",
+          "Spingi sulle punte e fermati un attimo."
+        ],
+        "mistakes": [
+          "Ripetizioni corte e rimbalzate.",
+          "Sollevare con le mani."
+        ],
+        "cues": [
+          "Allungamento completo a ogni ripetizione"
+        ]
+      },
+      "ja": {
+        "name": "Seated Calf Raise",
+        "aliases": [
+          "Seated Calf Machine",
+          "シーテッドカーフレイズ",
+          "カーフレイズ"
+        ],
+        "setup": [
+          "マシンに座り、母趾球をプラットフォームに乗せます。",
+          "パッドを太ももの膝寄りにぴったり固定します。"
+        ],
+        "execution": [
+          "かかとを下げて深くストレッチさせます。",
+          "つま先で押し上げて一時停止します。"
+        ],
+        "mistakes": [
+          "短く弾むような反復。",
+          "手で持ち上げる。"
+        ],
+        "cues": [
+          "毎回しっかり伸ばす"
+        ]
+      },
+      "ko": {
+        "name": "Seated Calf Raise",
+        "aliases": [
+          "Seated Calf Machine",
+          "시티드 카프 레이즈",
+          "앉아서 카프 레이즈",
+          "카프 레이즈"
+        ],
+        "setup": [
+          "머신에 앉아 발볼을 플랫폼에 올려요.",
+          "패드를 허벅지 아래쪽에 꼭 맞게 고정해요."
+        ],
+        "execution": [
+          "뒤꿈치를 내려 깊게 늘려요.",
+          "발끝으로 밀어 올리고 잠시 멈춰요."
+        ],
+        "mistakes": [
+          "짧게 튕기는 반복.",
+          "손으로 들어 올리기."
+        ],
+        "cues": [
+          "매번 끝까지 늘리기"
         ]
       }
     }
@@ -219,6 +558,180 @@
         "cues": [
           "Başparmak üstünde yüksel"
         ]
+      },
+      "es": {
+        "name": "Bodyweight Calf Raise",
+        "aliases": [
+          "Calf Raise",
+          "Heel Raise",
+          "Elevación de talones",
+          "Elevación de gemelos",
+          "Pantorrillas sin peso"
+        ],
+        "setup": [
+          "Ponte en el borde de un escalón con los talones fuera, o en el suelo plano.",
+          "Apóyate en una pared o barandilla para mantener el equilibrio."
+        ],
+        "execution": [
+          "Baja los talones todo lo que puedas.",
+          "Sube sobre las puntas lo más alto posible y haz una pausa."
+        ],
+        "mistakes": [
+          "Ir con prisa.",
+          "Apoyar el peso en el borde exterior del pie."
+        ],
+        "cues": [
+          "Arriba sobre el dedo gordo"
+        ]
+      },
+      "de": {
+        "name": "Bodyweight Calf Raise",
+        "aliases": [
+          "Calf Raise",
+          "Heel Raise",
+          "Wadenheben",
+          "Zehenstand"
+        ],
+        "setup": [
+          "Stell dich auf die Kante einer Stufe, die Fersen hängen frei, oder auf ebenen Boden.",
+          "Halt dich zur Balance an einer Wand oder einem Geländer fest."
+        ],
+        "execution": [
+          "Senk die Fersen so weit wie möglich ab.",
+          "Drück dich so hoch wie möglich auf die Zehenspitzen und halte kurz."
+        ],
+        "mistakes": [
+          "Hetzen.",
+          "Auf die Außenkante des Fußes kippen."
+        ],
+        "cues": [
+          "Hoch über den großen Zeh"
+        ]
+      },
+      "fr": {
+        "name": "Bodyweight Calf Raise",
+        "aliases": [
+          "Calf Raise",
+          "Heel Raise",
+          "Mollets au poids du corps",
+          "Élévation des talons",
+          "Extension des mollets"
+        ],
+        "setup": [
+          "Tiens-toi au bord d'une marche, talons dans le vide, ou sur un sol plat.",
+          "Tiens-toi à un mur ou une rampe pour l'équilibre."
+        ],
+        "execution": [
+          "Descends les talons le plus bas possible.",
+          "Monte sur la pointe des pieds le plus haut possible et marque une pause."
+        ],
+        "mistakes": [
+          "Aller trop vite.",
+          "Basculer sur l'extérieur du pied."
+        ],
+        "cues": [
+          "Haut sur le gros orteil"
+        ]
+      },
+      "pt": {
+        "name": "Bodyweight Calf Raise",
+        "aliases": [
+          "Calf Raise",
+          "Heel Raise",
+          "Panturrilha livre",
+          "Elevação de panturrilha",
+          "Panturrilha no degrau"
+        ],
+        "setup": [
+          "Fique na borda de um degrau com os calcanhares para fora, ou no chão plano.",
+          "Segure em uma parede ou corrimão para se equilibrar."
+        ],
+        "execution": [
+          "Desça os calcanhares o máximo que puder.",
+          "Suba na ponta dos pés o mais alto que puder e pause."
+        ],
+        "mistakes": [
+          "Ter pressa.",
+          "Rolar o pé para a borda de fora."
+        ],
+        "cues": [
+          "Alto no dedão"
+        ]
+      },
+      "it": {
+        "name": "Bodyweight Calf Raise",
+        "aliases": [
+          "Calf Raise",
+          "Heel Raise",
+          "Sollevamenti sulle punte",
+          "Calf a corpo libero",
+          "Polpacci a corpo libero"
+        ],
+        "setup": [
+          "Mettiti sul bordo di un gradino con i talloni fuori, oppure a terra.",
+          "Tieniti a un muro o a un corrimano per l'equilibrio."
+        ],
+        "execution": [
+          "Abbassa i talloni il più possibile.",
+          "Sali sulle punte il più in alto possibile e fermati un attimo."
+        ],
+        "mistakes": [
+          "Andare di fretta.",
+          "Rollare sul bordo esterno del piede."
+        ],
+        "cues": [
+          "In alto sull'alluce"
+        ]
+      },
+      "ja": {
+        "name": "Bodyweight Calf Raise",
+        "aliases": [
+          "Calf Raise",
+          "Heel Raise",
+          "カーフレイズ",
+          "ヒールレイズ",
+          "かかと上げ"
+        ],
+        "setup": [
+          "かかとをはみ出させて段差の端に立つか、平らな床に立ちます。",
+          "壁や手すりにつかまってバランスを取ります。"
+        ],
+        "execution": [
+          "かかとをできるだけ下げます。",
+          "つま先でできるだけ高く伸び上がり、一時停止します。"
+        ],
+        "mistakes": [
+          "急いで行う。",
+          "足の外側に体重が流れる。"
+        ],
+        "cues": [
+          "親指側で高く"
+        ]
+      },
+      "ko": {
+        "name": "Bodyweight Calf Raise",
+        "aliases": [
+          "Calf Raise",
+          "Heel Raise",
+          "맨몸 카프 레이즈",
+          "카프 레이즈",
+          "까치발 들기"
+        ],
+        "setup": [
+          "계단 끝에 뒤꿈치가 걸쳐지게 서거나 평평한 바닥에 서요.",
+          "벽이나 난간을 잡고 균형을 잡아요."
+        ],
+        "execution": [
+          "뒤꿈치를 최대한 내려요.",
+          "발끝으로 최대한 높이 올라가서 잠시 멈춰요."
+        ],
+        "mistakes": [
+          "서두르기.",
+          "발 바깥쪽으로 체중이 쏠리기."
+        ],
+        "cues": [
+          "엄지발가락으로 높이"
+        ]
       }
     }
   },
@@ -287,6 +800,159 @@
         ],
         "cues": [
           "Yavaş in, yükseğe çık"
+        ]
+      },
+      "es": {
+        "name": "Single-Leg Calf Raise",
+        "aliases": [
+          "Elevación de talón a una pierna",
+          "Gemelo a una pierna"
+        ],
+        "setup": [
+          "Ponte sobre un pie en el borde de un escalón.",
+          "Sujétate a un apoyo para mantener el equilibrio."
+        ],
+        "execution": [
+          "Baja el talón despacio.",
+          "Sube lo más alto que puedas."
+        ],
+        "mistakes": [
+          "Doblar la rodilla para rebotar.",
+          "Medias repeticiones."
+        ],
+        "cues": [
+          "Baja lento, sube alto"
+        ]
+      },
+      "de": {
+        "name": "Single-Leg Calf Raise",
+        "aliases": [
+          "Einbeiniges Wadenheben"
+        ],
+        "setup": [
+          "Stell dich auf einem Fuß auf die Kante einer Stufe.",
+          "Halt dich zur Balance an einer Stütze fest."
+        ],
+        "execution": [
+          "Senk die Ferse langsam ab.",
+          "Drück dich so hoch wie möglich."
+        ],
+        "mistakes": [
+          "Das Knie beugen, um zu federn.",
+          "Halbe Wiederholungen."
+        ],
+        "cues": [
+          "Langsam runter, hoch rauf"
+        ]
+      },
+      "fr": {
+        "name": "Single-Leg Calf Raise",
+        "aliases": [
+          "Mollets sur une jambe",
+          "Extension des mollets unilatérale"
+        ],
+        "setup": [
+          "Tiens-toi sur un pied au bord d'une marche.",
+          "Tiens-toi à un appui pour l'équilibre."
+        ],
+        "execution": [
+          "Descends le talon lentement.",
+          "Monte le plus haut possible."
+        ],
+        "mistakes": [
+          "Plier le genou pour rebondir.",
+          "Demi-répétitions."
+        ],
+        "cues": [
+          "Descends lentement, monte haut"
+        ]
+      },
+      "pt": {
+        "name": "Single-Leg Calf Raise",
+        "aliases": [
+          "Panturrilha unilateral",
+          "Elevação de panturrilha unilateral"
+        ],
+        "setup": [
+          "Fique em um pé só na borda de um degrau.",
+          "Segure em um apoio para se equilibrar."
+        ],
+        "execution": [
+          "Desça o calcanhar devagar.",
+          "Suba o mais alto que puder."
+        ],
+        "mistakes": [
+          "Dobrar o joelho para quicar.",
+          "Meias repetições."
+        ],
+        "cues": [
+          "Desce lento, sobe alto"
+        ]
+      },
+      "it": {
+        "name": "Single-Leg Calf Raise",
+        "aliases": [
+          "Calf su una gamba",
+          "Polpacci su una gamba"
+        ],
+        "setup": [
+          "Mettiti su un piede sul bordo di un gradino.",
+          "Tieniti a un appoggio per l'equilibrio."
+        ],
+        "execution": [
+          "Abbassa lentamente il tallone.",
+          "Sali il più in alto possibile."
+        ],
+        "mistakes": [
+          "Piegare il ginocchio per rimbalzare.",
+          "Mezze ripetizioni."
+        ],
+        "cues": [
+          "Giù lento, su in alto"
+        ]
+      },
+      "ja": {
+        "name": "Single-Leg Calf Raise",
+        "aliases": [
+          "シングルレッグカーフレイズ",
+          "片脚カーフレイズ"
+        ],
+        "setup": [
+          "段差の端に片足で立ちます。",
+          "支えにつかまってバランスを取ります。"
+        ],
+        "execution": [
+          "かかとをゆっくり下げます。",
+          "できるだけ高く伸び上がります。"
+        ],
+        "mistakes": [
+          "膝を曲げて反動をつける。",
+          "可動域が半分になる。"
+        ],
+        "cues": [
+          "ゆっくり下げて高く上げる"
+        ]
+      },
+      "ko": {
+        "name": "Single-Leg Calf Raise",
+        "aliases": [
+          "싱글 레그 카프 레이즈",
+          "한 발 카프 레이즈"
+        ],
+        "setup": [
+          "계단 끝에 한 발로 서요.",
+          "지지대를 잡고 균형을 잡아요."
+        ],
+        "execution": [
+          "뒤꿈치를 천천히 내려요.",
+          "최대한 높이 올라가요."
+        ],
+        "mistakes": [
+          "무릎을 굽혀 반동 주기.",
+          "절반만 반복하기."
+        ],
+        "cues": [
+          "천천히 내리고, 높이 올라가기"
         ]
       }
     }
@@ -363,6 +1029,173 @@
         "cues": [
           "Parmaklar iter, dizler sabit"
         ]
+      },
+      "es": {
+        "name": "Leg Press Calf Raise",
+        "aliases": [
+          "Calf Press",
+          "Gemelos en prensa",
+          "Pantorrillas en prensa"
+        ],
+        "setup": [
+          "Siéntate en la prensa con la parte delantera de los pies en el borde inferior de la plataforma.",
+          "Estira las piernas sin bloquearlas."
+        ],
+        "execution": [
+          "Deja que la plataforma empuje tus puntas hacia atrás para estirar.",
+          "Empújala con las puntas de los pies."
+        ],
+        "mistakes": [
+          "Dejar que los pies resbalen.",
+          "Doblar las rodillas."
+        ],
+        "safety": "Mantén los pies firmes para que la plataforma no se resbale de tus puntas.",
+        "cues": [
+          "Empujan las puntas, rodillas quietas"
+        ]
+      },
+      "de": {
+        "name": "Leg Press Calf Raise",
+        "aliases": [
+          "Calf Press",
+          "Wadendrücken an der Beinpresse"
+        ],
+        "setup": [
+          "Setz dich in die Beinpresse, die Fußballen auf der unteren Kante der Plattform.",
+          "Streck die Beine, ohne die Knie durchzudrücken."
+        ],
+        "execution": [
+          "Lass die Plattform die Zehen zur Dehnung zurückdrücken.",
+          "Drück sie mit den Zehen weg."
+        ],
+        "mistakes": [
+          "Die Füße abrutschen lassen.",
+          "Die Knie beugen."
+        ],
+        "safety": "Halte die Füße fest in Position, damit die Plattform nicht von deinen Zehen rutschen kann.",
+        "cues": [
+          "Zehen drücken, Knie ruhig"
+        ]
+      },
+      "fr": {
+        "name": "Leg Press Calf Raise",
+        "aliases": [
+          "Calf Press",
+          "Mollets à la presse",
+          "Extension des mollets à la presse"
+        ],
+        "setup": [
+          "Assieds-toi à la presse, l'avant des pieds sur le bord bas de la plateforme.",
+          "Tends les jambes sans verrouiller les genoux."
+        ],
+        "execution": [
+          "Laisse la plateforme ramener tes orteils vers toi pour étirer.",
+          "Repousse-la avec les orteils."
+        ],
+        "mistakes": [
+          "Laisser les pieds glisser.",
+          "Plier les genoux."
+        ],
+        "safety": "Garde une position de pieds stable pour que la plateforme ne glisse pas de tes orteils.",
+        "cues": [
+          "Orteils poussent, genoux fixes"
+        ]
+      },
+      "pt": {
+        "name": "Leg Press Calf Raise",
+        "aliases": [
+          "Calf Press",
+          "Panturrilha no leg press",
+          "Gêmeos no leg press"
+        ],
+        "setup": [
+          "Sente no leg press com a parte da frente dos pés na borda de baixo da plataforma.",
+          "Estique as pernas sem travar os joelhos."
+        ],
+        "execution": [
+          "Deixe a plataforma empurrar os dedos para trás para alongar.",
+          "Empurre-a com a ponta dos pés."
+        ],
+        "mistakes": [
+          "Deixar os pés escorregarem.",
+          "Dobrar os joelhos."
+        ],
+        "safety": "Mantenha os pés firmes para a plataforma não escapar dos dedos.",
+        "cues": [
+          "Dedos empurram, joelhos parados"
+        ]
+      },
+      "it": {
+        "name": "Leg Press Calf Raise",
+        "aliases": [
+          "Calf Press",
+          "Calf alla leg press",
+          "Polpacci alla pressa"
+        ],
+        "setup": [
+          "Siediti alla leg press con l'avampiede sul bordo inferiore della pedana.",
+          "Distendi le gambe senza bloccarle."
+        ],
+        "execution": [
+          "Lascia che la pedana spinga indietro le punte per allungare.",
+          "Spingila via con le punte."
+        ],
+        "mistakes": [
+          "Lasciar scivolare i piedi.",
+          "Piegare le ginocchia."
+        ],
+        "safety": "Tieni i piedi ben saldi, così la pedana non può scivolarti via dalle punte.",
+        "cues": [
+          "Spingono le punte, ginocchia ferme"
+        ]
+      },
+      "ja": {
+        "name": "Leg Press Calf Raise",
+        "aliases": [
+          "Calf Press",
+          "レッグプレスカーフレイズ",
+          "カーフプレス"
+        ],
+        "setup": [
+          "レッグプレスに座り、母趾球をプラットフォームの下端に乗せます。",
+          "膝をロックせずに脚を伸ばします。"
+        ],
+        "execution": [
+          "プラットフォームでつま先を押し戻させ、ストレッチさせます。",
+          "つま先でプラットフォームを押し返します。"
+        ],
+        "mistakes": [
+          "足が滑る。",
+          "膝を曲げる。"
+        ],
+        "cues": [
+          "つま先で押す、膝は固定"
+        ],
+        "safety": "プラットフォームがつま先から外れないよう、足の位置をしっかり固定してください。"
+      },
+      "ko": {
+        "name": "Leg Press Calf Raise",
+        "aliases": [
+          "Calf Press",
+          "레그 프레스 카프 레이즈",
+          "카프 프레스"
+        ],
+        "setup": [
+          "레그 프레스에 앉아 발볼을 플랫폼 아래쪽 끝에 올려요.",
+          "무릎을 잠그지 않고 다리를 펴요."
+        ],
+        "execution": [
+          "플랫폼이 발끝을 뒤로 밀어 늘어나게 해요.",
+          "발끝으로 플랫폼을 밀어내요."
+        ],
+        "mistakes": [
+          "발이 미끄러지게 두기.",
+          "무릎 굽히기."
+        ],
+        "cues": [
+          "발끝으로 밀고, 무릎은 고정"
+        ],
+        "safety": "플랫폼이 발끝에서 미끄러지지 않도록 발을 단단히 고정하세요."
       }
     }
   },
@@ -432,6 +1265,157 @@
         ],
         "cues": [
           "Tam açıklık"
+        ]
+      },
+      "es": {
+        "name": "Dumbbell Single-Leg Calf Raise",
+        "aliases": [
+          "Gemelo a una pierna con mancuerna",
+          "Elevación de talón con mancuerna"
+        ],
+        "setup": [
+          "Sujeta una mancuerna en una mano y ponte sobre el pie del mismo lado en un escalón.",
+          "Sujétate a un apoyo con la otra mano."
+        ],
+        "execution": [
+          "Baja el talón.",
+          "Sube alto y haz una pausa."
+        ],
+        "mistakes": [
+          "Rebotar.",
+          "Apoyarse demasiado en el soporte."
+        ],
+        "cues": [
+          "Recorrido completo"
+        ]
+      },
+      "de": {
+        "name": "Dumbbell Single-Leg Calf Raise",
+        "aliases": [
+          "Einbeiniges Wadenheben mit Kurzhantel"
+        ],
+        "setup": [
+          "Halte eine Kurzhantel in einer Hand und stell dich mit dem Fuß derselben Seite auf eine Stufe.",
+          "Halt dich mit der anderen Hand an einer Stütze fest."
+        ],
+        "execution": [
+          "Senk die Ferse ab.",
+          "Drück dich hoch und halte kurz."
+        ],
+        "mistakes": [
+          "Federn.",
+          "Sich zu sehr auf die Stütze lehnen."
+        ],
+        "cues": [
+          "Volle Bewegung"
+        ]
+      },
+      "fr": {
+        "name": "Dumbbell Single-Leg Calf Raise",
+        "aliases": [
+          "Mollets unilatéral haltère",
+          "Extension des mollets à un pied avec haltère"
+        ],
+        "setup": [
+          "Tiens un haltère d'une main et tiens-toi sur le pied du même côté, sur une marche.",
+          "Tiens-toi à un appui avec l'autre main."
+        ],
+        "execution": [
+          "Descends le talon.",
+          "Monte haut et marque une pause."
+        ],
+        "mistakes": [
+          "Rebondir.",
+          "Trop s'appuyer sur le support."
+        ],
+        "cues": [
+          "Amplitude complète"
+        ]
+      },
+      "pt": {
+        "name": "Dumbbell Single-Leg Calf Raise",
+        "aliases": [
+          "Panturrilha unilateral com halter"
+        ],
+        "setup": [
+          "Segure um halter em uma mão e fique no pé do mesmo lado em um degrau.",
+          "Segure um apoio com a outra mão."
+        ],
+        "execution": [
+          "Desça o calcanhar.",
+          "Suba alto e pause."
+        ],
+        "mistakes": [
+          "Quicar.",
+          "Apoiar demais no suporte."
+        ],
+        "cues": [
+          "Amplitude total"
+        ]
+      },
+      "it": {
+        "name": "Dumbbell Single-Leg Calf Raise",
+        "aliases": [
+          "Calf su una gamba con manubrio"
+        ],
+        "setup": [
+          "Tieni un manubrio in una mano e mettiti sul piede dello stesso lato su un gradino.",
+          "Tieniti a un appoggio con l'altra mano."
+        ],
+        "execution": [
+          "Abbassa il tallone.",
+          "Sali in alto e fermati un attimo."
+        ],
+        "mistakes": [
+          "Rimbalzare.",
+          "Appoggiarsi troppo al sostegno."
+        ],
+        "cues": [
+          "Escursione completa"
+        ]
+      },
+      "ja": {
+        "name": "Dumbbell Single-Leg Calf Raise",
+        "aliases": [
+          "ダンベルカーフレイズ",
+          "片脚カーフレイズ"
+        ],
+        "setup": [
+          "片手にダンベルを持ち、同じ側の足で段差に立ちます。",
+          "反対の手で支えにつかまります。"
+        ],
+        "execution": [
+          "かかとを下げます。",
+          "高く伸び上がって一時停止します。"
+        ],
+        "mistakes": [
+          "反動をつける。",
+          "支えに頼りすぎる。"
+        ],
+        "cues": [
+          "可動域いっぱいに"
+        ]
+      },
+      "ko": {
+        "name": "Dumbbell Single-Leg Calf Raise",
+        "aliases": [
+          "덤벨 싱글 레그 카프 레이즈",
+          "덤벨 카프 레이즈"
+        ],
+        "setup": [
+          "한 손에 덤벨을 들고 같은 쪽 발로 계단 위에 서요.",
+          "다른 손으로 지지대를 잡아요."
+        ],
+        "execution": [
+          "뒤꿈치를 내려요.",
+          "높이 올라가서 잠시 멈춰요."
+        ],
+        "mistakes": [
+          "반동 주기.",
+          "지지대에 너무 기대기."
+        ],
+        "cues": [
+          "가동 범위 끝까지"
         ]
       }
     }
@@ -503,6 +1487,160 @@
         "cues": [
           "Tepede bekle"
         ]
+      },
+      "es": {
+        "name": "Smith Machine Calf Raise",
+        "aliases": [
+          "Gemelos en Smith",
+          "Elevación de talones en multipower"
+        ],
+        "setup": [
+          "Coloca un disco o un step bajo la barra Smith y súbete con los talones fuera.",
+          "Apoya la barra en la parte alta de la espalda."
+        ],
+        "execution": [
+          "Baja los talones.",
+          "Sube sobre las puntas y haz una pausa."
+        ],
+        "mistakes": [
+          "Recorrido corto.",
+          "Doblar las rodillas."
+        ],
+        "cues": [
+          "Pausa arriba"
+        ]
+      },
+      "de": {
+        "name": "Smith Machine Calf Raise",
+        "aliases": [
+          "Wadenheben an der Multipresse"
+        ],
+        "setup": [
+          "Leg eine Scheibe oder Stufe unter die Multipresse und stell dich so darauf, dass die Fersen frei sind.",
+          "Leg die Stange auf deinen oberen Rücken."
+        ],
+        "execution": [
+          "Senk die Fersen ab.",
+          "Drück dich auf die Zehenspitzen und halte kurz."
+        ],
+        "mistakes": [
+          "Zu kurzer Bewegungsumfang.",
+          "Die Knie beugen."
+        ],
+        "cues": [
+          "Oben halten"
+        ]
+      },
+      "fr": {
+        "name": "Smith Machine Calf Raise",
+        "aliases": [
+          "Mollets à la Smith machine",
+          "Mollets au cadre guidé",
+          "Mollets debout barre guidée"
+        ],
+        "setup": [
+          "Place un disque ou une marche sous la barre de la Smith et monte dessus, talons dans le vide.",
+          "Pose la barre sur le haut de ton dos."
+        ],
+        "execution": [
+          "Descends les talons.",
+          "Monte sur la pointe des pieds et marque une pause."
+        ],
+        "mistakes": [
+          "Amplitude réduite.",
+          "Plier les genoux."
+        ],
+        "cues": [
+          "Pause en haut"
+        ]
+      },
+      "pt": {
+        "name": "Smith Machine Calf Raise",
+        "aliases": [
+          "Panturrilha no Smith",
+          "Gêmeos no Smith"
+        ],
+        "setup": [
+          "Coloque uma anilha ou um step embaixo da barra do Smith e suba nele com os calcanhares para fora.",
+          "Apoie a barra na parte de cima das costas."
+        ],
+        "execution": [
+          "Desça os calcanhares.",
+          "Suba na ponta dos pés e pause."
+        ],
+        "mistakes": [
+          "Amplitude curta.",
+          "Dobrar os joelhos."
+        ],
+        "cues": [
+          "Pause em cima"
+        ]
+      },
+      "it": {
+        "name": "Smith Machine Calf Raise",
+        "aliases": [
+          "Calf al multipower",
+          "Polpacci al multipower"
+        ],
+        "setup": [
+          "Metti un disco o uno step sotto il bilanciere del multipower e salici sopra con i talloni fuori.",
+          "Appoggia il bilanciere sulla parte alta della schiena."
+        ],
+        "execution": [
+          "Abbassa i talloni.",
+          "Sali sulle punte e fermati un attimo."
+        ],
+        "mistakes": [
+          "Escursione ridotta.",
+          "Piegare le ginocchia."
+        ],
+        "cues": [
+          "Pausa in alto"
+        ]
+      },
+      "ja": {
+        "name": "Smith Machine Calf Raise",
+        "aliases": [
+          "スミスマシンカーフレイズ",
+          "スミスカーフレイズ"
+        ],
+        "setup": [
+          "スミスマシンのバーの下にプレートか台を置き、かかとをはみ出させて乗ります。",
+          "バーを背中の上部に乗せます。"
+        ],
+        "execution": [
+          "かかとを下げます。",
+          "つま先で伸び上がって一時停止します。"
+        ],
+        "mistakes": [
+          "可動域が狭い。",
+          "膝を曲げる。"
+        ],
+        "cues": [
+          "トップで一時停止"
+        ]
+      },
+      "ko": {
+        "name": "Smith Machine Calf Raise",
+        "aliases": [
+          "스미스 머신 카프 레이즈",
+          "스미스 카프 레이즈"
+        ],
+        "setup": [
+          "스미스 바 아래에 원판이나 스텝을 놓고 뒤꿈치가 걸쳐지게 올라서요.",
+          "바를 등 위쪽에 올려요."
+        ],
+        "execution": [
+          "뒤꿈치를 내려요.",
+          "발끝으로 올라가서 잠시 멈춰요."
+        ],
+        "mistakes": [
+          "짧은 가동 범위.",
+          "무릎 굽히기."
+        ],
+        "cues": [
+          "위에서 멈추기"
+        ]
       }
     }
   },
@@ -572,6 +1710,168 @@
         ],
         "cues": [
           "Parmaklar kaval kemiğine"
+        ]
+      },
+      "es": {
+        "name": "Tibialis Raise",
+        "aliases": [
+          "Tib Raise",
+          "Elevación de tibial",
+          "Tibial anterior"
+        ],
+        "setup": [
+          "Apoya la espalda en una pared con los pies unos 30 cm por delante.",
+          "Mantén las piernas rectas."
+        ],
+        "execution": [
+          "Levanta las puntas de los pies hacia las espinillas lo más alto posible.",
+          "Baja despacio."
+        ],
+        "mistakes": [
+          "Doblar las rodillas.",
+          "Ir con prisa."
+        ],
+        "cues": [
+          "Puntas a las espinillas"
+        ]
+      },
+      "de": {
+        "name": "Tibialis Raise",
+        "aliases": [
+          "Tib Raise",
+          "Schienbeinheben",
+          "Fußheben"
+        ],
+        "setup": [
+          "Lehn dich mit dem Rücken an eine Wand, die Füße etwa 30 cm davor.",
+          "Halte die Beine gestreckt."
+        ],
+        "execution": [
+          "Zieh die Zehen so weit wie möglich Richtung Schienbein.",
+          "Langsam absenken."
+        ],
+        "mistakes": [
+          "Die Knie beugen.",
+          "Hetzen."
+        ],
+        "cues": [
+          "Zehen zum Schienbein"
+        ]
+      },
+      "fr": {
+        "name": "Tibialis Raise",
+        "aliases": [
+          "Tib Raise",
+          "Relevé des orteils",
+          "Tibial antérieur contre le mur"
+        ],
+        "setup": [
+          "Adosse-toi à un mur, les pieds environ 30 cm devant toi.",
+          "Garde les jambes tendues."
+        ],
+        "execution": [
+          "Remonte les orteils vers les tibias le plus haut possible.",
+          "Redescends lentement."
+        ],
+        "mistakes": [
+          "Plier les genoux.",
+          "Aller trop vite."
+        ],
+        "cues": [
+          "Orteils vers tibias"
+        ]
+      },
+      "pt": {
+        "name": "Tibialis Raise",
+        "aliases": [
+          "Tib Raise",
+          "Elevação de tibial",
+          "Tibial anterior na parede",
+          "Dorsiflexão"
+        ],
+        "setup": [
+          "Encoste as costas na parede com os pés uns 30 cm à frente.",
+          "Mantenha as pernas esticadas."
+        ],
+        "execution": [
+          "Levante a ponta dos pés em direção às canelas o mais alto que puder.",
+          "Desça devagar."
+        ],
+        "mistakes": [
+          "Dobrar os joelhos.",
+          "Ter pressa."
+        ],
+        "cues": [
+          "Dedos às canelas"
+        ]
+      },
+      "it": {
+        "name": "Tibialis Raise",
+        "aliases": [
+          "Tib Raise",
+          "Tibiale anteriore al muro"
+        ],
+        "setup": [
+          "Appoggia la schiena a un muro con i piedi circa 30 cm più avanti.",
+          "Tieni le gambe tese."
+        ],
+        "execution": [
+          "Solleva le punte verso gli stinchi il più possibile.",
+          "Abbassa lentamente."
+        ],
+        "mistakes": [
+          "Piegare le ginocchia.",
+          "Andare di fretta."
+        ],
+        "cues": [
+          "Punte verso gli stinchi"
+        ]
+      },
+      "ja": {
+        "name": "Tibialis Raise",
+        "aliases": [
+          "Tib Raise",
+          "ティビアリスレイズ",
+          "トゥレイズ",
+          "つま先上げ"
+        ],
+        "setup": [
+          "足を壁から約30 cm前に置き、背中を壁にもたせかけます。",
+          "脚はまっすぐ伸ばしておきます。"
+        ],
+        "execution": [
+          "つま先をすねに向けてできるだけ高く引き上げます。",
+          "ゆっくり下ろします。"
+        ],
+        "mistakes": [
+          "膝を曲げる。",
+          "急いで行う。"
+        ],
+        "cues": [
+          "つま先をすねへ"
+        ]
+      },
+      "ko": {
+        "name": "Tibialis Raise",
+        "aliases": [
+          "Tib Raise",
+          "티비알리스 레이즈",
+          "정강이 운동"
+        ],
+        "setup": [
+          "등을 벽에 기대고 발은 약 30 cm 앞에 둬요.",
+          "다리를 곧게 유지해요."
+        ],
+        "execution": [
+          "발끝을 정강이 쪽으로 최대한 높이 들어 올려요.",
+          "천천히 내려요."
+        ],
+        "mistakes": [
+          "무릎 굽히기.",
+          "서두르기."
+        ],
+        "cues": [
+          "발끝을 정강이로"
         ]
       }
     }
@@ -643,6 +1943,157 @@
         ],
         "cues": [
           "Büyük esneme"
+        ]
+      },
+      "es": {
+        "name": "Seated Dumbbell Calf Raise",
+        "aliases": [
+          "Gemelos sentado con mancuernas",
+          "Elevación de talones sentado con mancuernas"
+        ],
+        "setup": [
+          "Siéntate en un banco con la parte delantera de los pies sobre un disco o un step.",
+          "Apoya las mancuernas sobre la parte baja de los muslos."
+        ],
+        "execution": [
+          "Baja los talones.",
+          "Sube sobre las puntas."
+        ],
+        "mistakes": [
+          "Recorrido corto.",
+          "Levantar con las manos."
+        ],
+        "cues": [
+          "Gran estiramiento"
+        ]
+      },
+      "de": {
+        "name": "Seated Dumbbell Calf Raise",
+        "aliases": [
+          "Wadenheben sitzend mit Kurzhanteln"
+        ],
+        "setup": [
+          "Setz dich auf eine Bank, die Fußballen auf einer Scheibe oder Stufe.",
+          "Leg die Kurzhanteln auf deine unteren Oberschenkel."
+        ],
+        "execution": [
+          "Senk die Fersen ab.",
+          "Drück dich auf die Zehenspitzen."
+        ],
+        "mistakes": [
+          "Zu kurzer Bewegungsumfang.",
+          "Mit den Händen mitheben."
+        ],
+        "cues": [
+          "Tief dehnen"
+        ]
+      },
+      "fr": {
+        "name": "Seated Dumbbell Calf Raise",
+        "aliases": [
+          "Mollets assis avec haltères",
+          "Extension des mollets assis haltères"
+        ],
+        "setup": [
+          "Assieds-toi sur un banc, l'avant des pieds sur un disque ou une marche.",
+          "Pose les haltères sur le bas de tes cuisses."
+        ],
+        "execution": [
+          "Descends les talons.",
+          "Monte sur la pointe des pieds."
+        ],
+        "mistakes": [
+          "Amplitude réduite.",
+          "Soulever avec les mains."
+        ],
+        "cues": [
+          "Grand étirement"
+        ]
+      },
+      "pt": {
+        "name": "Seated Dumbbell Calf Raise",
+        "aliases": [
+          "Panturrilha sentado com halteres"
+        ],
+        "setup": [
+          "Sente em um banco com a parte da frente dos pés em uma anilha ou step.",
+          "Apoie os halteres na parte de baixo das coxas."
+        ],
+        "execution": [
+          "Desça os calcanhares.",
+          "Suba na ponta dos pés."
+        ],
+        "mistakes": [
+          "Amplitude curta.",
+          "Levantar com as mãos."
+        ],
+        "cues": [
+          "Alongue bem"
+        ]
+      },
+      "it": {
+        "name": "Seated Dumbbell Calf Raise",
+        "aliases": [
+          "Calf seduto con manubri"
+        ],
+        "setup": [
+          "Siediti su una panca con l'avampiede su un disco o uno step.",
+          "Appoggia i manubri sulla parte bassa delle cosce."
+        ],
+        "execution": [
+          "Abbassa i talloni.",
+          "Sali sulle punte."
+        ],
+        "mistakes": [
+          "Escursione ridotta.",
+          "Sollevare con le mani."
+        ],
+        "cues": [
+          "Allungamento ampio"
+        ]
+      },
+      "ja": {
+        "name": "Seated Dumbbell Calf Raise",
+        "aliases": [
+          "シーテッドカーフレイズ",
+          "ダンベルカーフレイズ"
+        ],
+        "setup": [
+          "ベンチに座り、母趾球をプレートか台に乗せます。",
+          "ダンベルを太ももの膝寄りに乗せます。"
+        ],
+        "execution": [
+          "かかとを下げます。",
+          "つま先で伸び上がります。"
+        ],
+        "mistakes": [
+          "可動域が狭い。",
+          "手で持ち上げる。"
+        ],
+        "cues": [
+          "大きく伸ばす"
+        ]
+      },
+      "ko": {
+        "name": "Seated Dumbbell Calf Raise",
+        "aliases": [
+          "시티드 덤벨 카프 레이즈",
+          "앉아서 덤벨 카프 레이즈"
+        ],
+        "setup": [
+          "벤치에 앉아 발볼을 원판이나 스텝에 올려요.",
+          "덤벨을 허벅지 아래쪽에 올려요."
+        ],
+        "execution": [
+          "뒤꿈치를 내려요.",
+          "발끝으로 올라가요."
+        ],
+        "mistakes": [
+          "짧은 가동 범위.",
+          "손으로 들어 올리기."
+        ],
+        "cues": [
+          "크게 늘리기"
         ]
       }
     }
@@ -724,6 +2175,181 @@
         "cues": [
           "Hızlı, yaylı temaslar"
         ]
+      },
+      "es": {
+        "name": "Pogo Hop",
+        "aliases": [
+          "Pogo Jump",
+          "Ankle Hop",
+          "Saltos pogo",
+          "Saltos de tobillo"
+        ],
+        "setup": [
+          "Ponte erguido con los pies a la anchura de la cadera.",
+          "Mantén las rodillas casi rectas."
+        ],
+        "execution": [
+          "Rebota rápido sobre la parte delantera de los pies con los tobillos firmes.",
+          "Haz que cada contacto con el suelo sea lo más corto posible."
+        ],
+        "mistakes": [
+          "Doblar mucho las rodillas.",
+          "Caer sobre los talones."
+        ],
+        "safety": "Aumenta el volumen poco a poco para proteger los tendones de Aquiles.",
+        "cues": [
+          "Contactos rápidos y elásticos"
+        ]
+      },
+      "de": {
+        "name": "Pogo Hop",
+        "aliases": [
+          "Pogo Jump",
+          "Ankle Hop",
+          "Pogo-Sprünge",
+          "Fußgelenksprünge"
+        ],
+        "setup": [
+          "Steh aufrecht, die Füße hüftbreit.",
+          "Halte die Knie fast gestreckt."
+        ],
+        "execution": [
+          "Spring schnell von den Fußballen ab, die Fußgelenke fest.",
+          "Halte jeden Bodenkontakt so kurz wie möglich."
+        ],
+        "mistakes": [
+          "Die Knie stark beugen.",
+          "Auf den Fersen landen."
+        ],
+        "safety": "Steigere das Volumen schrittweise, um deine Achillessehnen zu schonen.",
+        "cues": [
+          "Schnell und federnd"
+        ]
+      },
+      "fr": {
+        "name": "Pogo Hop",
+        "aliases": [
+          "Pogo Jump",
+          "Ankle Hop",
+          "Sauts pogo",
+          "Sauts de chevilles"
+        ],
+        "setup": [
+          "Tiens-toi droit, pieds à largeur de hanches.",
+          "Garde les genoux presque tendus."
+        ],
+        "execution": [
+          "Rebondis vite sur l'avant des pieds, chevilles gainées.",
+          "Garde chaque contact au sol le plus court possible."
+        ],
+        "mistakes": [
+          "Trop plier les genoux.",
+          "Atterrir sur les talons."
+        ],
+        "safety": "Augmente le volume progressivement pour protéger tes tendons d'Achille.",
+        "cues": [
+          "Contacts rapides, élastiques"
+        ]
+      },
+      "pt": {
+        "name": "Pogo Hop",
+        "aliases": [
+          "Pogo Jump",
+          "Ankle Hop",
+          "Saltos pogo",
+          "Saltitos de tornozelo"
+        ],
+        "setup": [
+          "Fique em pé com os pés na largura do quadril.",
+          "Mantenha os joelhos quase esticados."
+        ],
+        "execution": [
+          "Quique rápido na ponta dos pés com os tornozelos firmes.",
+          "Deixe cada contato com o chão o mais curto possível."
+        ],
+        "mistakes": [
+          "Dobrar muito os joelhos.",
+          "Aterrissar nos calcanhares."
+        ],
+        "safety": "Aumente o volume aos poucos para proteger os tendões de Aquiles.",
+        "cues": [
+          "Contatos rápidos e elásticos"
+        ]
+      },
+      "it": {
+        "name": "Pogo Hop",
+        "aliases": [
+          "Pogo Jump",
+          "Ankle Hop",
+          "Pogo jumps",
+          "Saltelli sulle caviglie"
+        ],
+        "setup": [
+          "Stai dritto con i piedi alla larghezza delle anche.",
+          "Tieni le ginocchia quasi tese."
+        ],
+        "execution": [
+          "Rimbalza velocemente sull'avampiede con le caviglie rigide.",
+          "Tieni ogni contatto con il suolo il più breve possibile."
+        ],
+        "mistakes": [
+          "Piegare molto le ginocchia.",
+          "Atterrare sui talloni."
+        ],
+        "safety": "Aumenta il volume gradualmente per proteggere i tendini d'Achille.",
+        "cues": [
+          "Contatti rapidi ed elastici"
+        ]
+      },
+      "ja": {
+        "name": "Pogo Hop",
+        "aliases": [
+          "Pogo Jump",
+          "Ankle Hop",
+          "ポゴジャンプ",
+          "アンクルホップ"
+        ],
+        "setup": [
+          "足を腰幅に開いてまっすぐ立ちます。",
+          "膝はほぼ伸ばしたままにします。"
+        ],
+        "execution": [
+          "足首を固めたまま、母趾球で素早く弾みます。",
+          "接地時間をできるだけ短くします。"
+        ],
+        "mistakes": [
+          "膝を大きく曲げる。",
+          "かかとで着地する。"
+        ],
+        "cues": [
+          "素早く弾むように"
+        ],
+        "safety": "アキレス腱を守るため、量は少しずつ増やしてください。"
+      },
+      "ko": {
+        "name": "Pogo Hop",
+        "aliases": [
+          "Pogo Jump",
+          "Ankle Hop",
+          "포고 점프",
+          "제자리 점프"
+        ],
+        "setup": [
+          "발을 골반 너비로 벌리고 곧게 서요.",
+          "무릎은 거의 편 상태로 유지해요."
+        ],
+        "execution": [
+          "발목을 단단히 고정하고 발볼로 빠르게 튀어 올라요.",
+          "바닥에 닿는 시간을 최대한 짧게 해요."
+        ],
+        "mistakes": [
+          "무릎을 많이 굽히기.",
+          "뒤꿈치로 착지하기."
+        ],
+        "cues": [
+          "빠르고 탄력 있게"
+        ],
+        "safety": "아킬레스건을 보호하려면 양을 점차 늘리세요."
       }
     }
   },
@@ -793,6 +2419,165 @@
         ],
         "cues": [
           "Uzat ve geri dön"
+        ]
+      },
+      "es": {
+        "name": "Band Calf Press",
+        "aliases": [
+          "Band Plantar Flexion",
+          "Flexión plantar con banda",
+          "Gemelos con banda"
+        ],
+        "setup": [
+          "Siéntate en el suelo con las piernas estiradas.",
+          "Pasa una banda por la parte delantera de los pies y sujeta los extremos."
+        ],
+        "execution": [
+          "Estira las puntas hacia delante contra la banda.",
+          "Vuelve despacio."
+        ],
+        "mistakes": [
+          "Doblar las rodillas.",
+          "Dejar que la banda vuelva de golpe."
+        ],
+        "cues": [
+          "Estira y vuelve"
+        ]
+      },
+      "de": {
+        "name": "Band Calf Press",
+        "aliases": [
+          "Band Plantar Flexion",
+          "Wadendrücken mit Band"
+        ],
+        "setup": [
+          "Setz dich mit gestreckten Beinen auf den Boden.",
+          "Leg ein Band um die Fußballen und halte die Enden fest."
+        ],
+        "execution": [
+          "Streck die Zehen gegen das Band von dir weg.",
+          "Langsam zurückkommen."
+        ],
+        "mistakes": [
+          "Die Knie beugen.",
+          "Das Band zurückschnellen lassen."
+        ],
+        "cues": [
+          "Strecken und zurück"
+        ]
+      },
+      "fr": {
+        "name": "Band Calf Press",
+        "aliases": [
+          "Band Plantar Flexion",
+          "Mollets à l'élastique",
+          "Flexion plantaire élastique"
+        ],
+        "setup": [
+          "Assieds-toi au sol, jambes tendues.",
+          "Passe un élastique autour de l'avant de tes pieds et tiens les extrémités."
+        ],
+        "execution": [
+          "Pointe les orteils vers l'avant contre l'élastique.",
+          "Reviens lentement."
+        ],
+        "mistakes": [
+          "Plier les genoux.",
+          "Laisser l'élastique revenir d'un coup."
+        ],
+        "cues": [
+          "Pointe et reviens"
+        ]
+      },
+      "pt": {
+        "name": "Band Calf Press",
+        "aliases": [
+          "Band Plantar Flexion",
+          "Panturrilha com elástico",
+          "Flexão plantar com elástico"
+        ],
+        "setup": [
+          "Sente no chão com as pernas esticadas.",
+          "Passe um elástico pela parte da frente dos pés e segure as pontas."
+        ],
+        "execution": [
+          "Aponte os dedos para longe contra o elástico.",
+          "Volte devagar."
+        ],
+        "mistakes": [
+          "Dobrar os joelhos.",
+          "Deixar o elástico voltar de uma vez."
+        ],
+        "cues": [
+          "Aponta e volta"
+        ]
+      },
+      "it": {
+        "name": "Band Calf Press",
+        "aliases": [
+          "Band Plantar Flexion",
+          "Flessione plantare con elastico",
+          "Polpacci con elastico"
+        ],
+        "setup": [
+          "Siediti a terra con le gambe tese.",
+          "Passa un elastico intorno all'avampiede e tieni le estremità."
+        ],
+        "execution": [
+          "Spingi le punte in avanti contro l'elastico.",
+          "Torna lentamente."
+        ],
+        "mistakes": [
+          "Piegare le ginocchia.",
+          "Lasciare che l'elastico torni di scatto."
+        ],
+        "cues": [
+          "Spingi e torna"
+        ]
+      },
+      "ja": {
+        "name": "Band Calf Press",
+        "aliases": [
+          "Band Plantar Flexion",
+          "チューブカーフプレス"
+        ],
+        "setup": [
+          "脚を伸ばして床に座ります。",
+          "チューブを母趾球にかけ、両端を持ちます。"
+        ],
+        "execution": [
+          "チューブに逆らってつま先を前に伸ばします。",
+          "ゆっくり戻します。"
+        ],
+        "mistakes": [
+          "膝を曲げる。",
+          "チューブの反動で勢いよく戻す。"
+        ],
+        "cues": [
+          "伸ばして戻す"
+        ]
+      },
+      "ko": {
+        "name": "Band Calf Press",
+        "aliases": [
+          "Band Plantar Flexion",
+          "밴드 카프 프레스",
+          "밴드 카프 레이즈"
+        ],
+        "setup": [
+          "다리를 펴고 바닥에 앉아요.",
+          "밴드를 발볼에 걸고 양 끝을 잡아요."
+        ],
+        "execution": [
+          "밴드를 버티며 발끝을 앞으로 뻗어요.",
+          "천천히 돌아와요."
+        ],
+        "mistakes": [
+          "무릎 굽히기.",
+          "밴드가 튕겨 돌아가게 두기."
+        ],
+        "cues": [
+          "뻗고 돌아오기"
         ]
       }
     }
@@ -869,6 +2654,169 @@
         ],
         "cues": [
           "Alçak zıpla, bilekler çevirsin"
+        ]
+      },
+      "es": {
+        "name": "Jump Rope",
+        "aliases": [
+          "Skipping Rope",
+          "Saltar la cuerda",
+          "Comba",
+          "Cuerda"
+        ],
+        "setup": [
+          "Sujeta los mangos de la cuerda a la altura de la cadera.",
+          "Coloca la cuerda detrás de los talones."
+        ],
+        "execution": [
+          "Gira la cuerda con las muñecas y sáltala sobre la parte delantera de los pies.",
+          "Mantén los saltos bajos y constantes."
+        ],
+        "mistakes": [
+          "Saltar demasiado alto.",
+          "Girar la cuerda con todo el brazo."
+        ],
+        "cues": [
+          "Saltos bajos, giran las muñecas"
+        ]
+      },
+      "de": {
+        "name": "Jump Rope",
+        "aliases": [
+          "Skipping Rope",
+          "Seilspringen",
+          "Springseil"
+        ],
+        "setup": [
+          "Halte die Griffe des Seils auf Hüfthöhe.",
+          "Leg das Seil hinter deine Fersen."
+        ],
+        "execution": [
+          "Dreh das Seil aus den Handgelenken und spring auf den Fußballen darüber.",
+          "Halte die Sprünge flach und gleichmäßig."
+        ],
+        "mistakes": [
+          "Zu hoch springen.",
+          "Das Seil mit dem ganzen Arm drehen."
+        ],
+        "cues": [
+          "Flach springen, Handgelenke drehen"
+        ]
+      },
+      "fr": {
+        "name": "Jump Rope",
+        "aliases": [
+          "Skipping Rope",
+          "Corde à sauter",
+          "Sauts à la corde"
+        ],
+        "setup": [
+          "Tiens les poignées de la corde à hauteur de hanches.",
+          "Place la corde derrière tes talons."
+        ],
+        "execution": [
+          "Fais tourner la corde avec les poignets et saute par-dessus sur l'avant des pieds.",
+          "Garde des sauts bas et réguliers."
+        ],
+        "mistakes": [
+          "Sauter trop haut.",
+          "Tourner la corde avec tout le bras."
+        ],
+        "cues": [
+          "Sauts bas, poignets tournent"
+        ]
+      },
+      "pt": {
+        "name": "Jump Rope",
+        "aliases": [
+          "Skipping Rope",
+          "Pular corda",
+          "Corda"
+        ],
+        "setup": [
+          "Segure os cabos da corda na altura do quadril.",
+          "Deixe a corda atrás dos calcanhares."
+        ],
+        "execution": [
+          "Gire a corda com os punhos e salte por cima dela na ponta dos pés.",
+          "Mantenha os saltos baixos e constantes."
+        ],
+        "mistakes": [
+          "Saltar alto demais.",
+          "Girar a corda com o braço inteiro."
+        ],
+        "cues": [
+          "Saltos baixos, punhos giram"
+        ]
+      },
+      "it": {
+        "name": "Jump Rope",
+        "aliases": [
+          "Skipping Rope",
+          "Salto della corda",
+          "Corda",
+          "Saltare la corda"
+        ],
+        "setup": [
+          "Tieni le maniglie della corda all'altezza delle anche.",
+          "Porta la corda dietro i talloni."
+        ],
+        "execution": [
+          "Fai girare la corda con i polsi e saltala sull'avampiede.",
+          "Tieni i salti bassi e regolari."
+        ],
+        "mistakes": [
+          "Saltare troppo in alto.",
+          "Girare la corda con tutto il braccio."
+        ],
+        "cues": [
+          "Salti bassi, girano i polsi"
+        ]
+      },
+      "ja": {
+        "name": "Jump Rope",
+        "aliases": [
+          "Skipping Rope",
+          "縄跳び",
+          "なわとび",
+          "ジャンプロープ"
+        ],
+        "setup": [
+          "縄のグリップを腰の高さで持ちます。",
+          "縄をかかとの後ろに置きます。"
+        ],
+        "execution": [
+          "手首で縄を回し、母趾球で跳んで縄を越えます。",
+          "低く一定のリズムで跳びます。"
+        ],
+        "mistakes": [
+          "高く跳びすぎる。",
+          "腕全体で縄を回す。"
+        ],
+        "cues": [
+          "低く跳ぶ、手首で回す"
+        ]
+      },
+      "ko": {
+        "name": "Jump Rope",
+        "aliases": [
+          "Skipping Rope",
+          "줄넘기"
+        ],
+        "setup": [
+          "줄 손잡이를 골반 높이로 잡아요.",
+          "줄을 뒤꿈치 뒤에 둬요."
+        ],
+        "execution": [
+          "손목으로 줄을 돌리고 발볼로 가볍게 뛰어넘어요.",
+          "낮고 일정하게 뛰어요."
+        ],
+        "mistakes": [
+          "너무 높이 뛰기.",
+          "팔 전체로 줄 돌리기."
+        ],
+        "cues": [
+          "낮게 뛰고, 손목으로 돌리기"
         ]
       }
     }

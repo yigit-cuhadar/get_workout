@@ -1,0 +1,4 @@
+/* Titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Encurtar descanso";
+"Extend rest" = "Estender descanso";
+"Skip rest" = "Pular descanso";

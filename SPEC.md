@@ -21,8 +21,10 @@ Updated 2026-11-29. Keep this block and Open true with every change.
   2. The App Review result, then what waits on it (Open › Waits outside).
   3. Google Play, once the owner has created the app there (Open › Waits
      outside › Google Play).
-- **Waits on the owner**: two playback
-  details to draw and ask; checks on a real device (Open); in Play Console,
+  4. Once the seven new languages are merged (2026-11-29): their content on
+     prod and the generator texts (Open › An agent can do now).
+- **Waits on the owner**: Apple trader status for the EU countries; two
+  playback details to draw and ask; checks on a real device (Open); in Play Console,
   creating the app, inviting the service account and uploading the first
   bundle; 12 Android testers for the closed test.
 - **Waits outside**: App Review of 1.0.0; verification of the Play Console
@@ -48,11 +50,19 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   account files are ever committed. Firebase client config files are not
   secrets; security rests on Firestore and Storage rules.
 - **Platforms**: iOS + Android. Admin panel is Flutter web from this repo.
-- **Language**: English and Turkish (2026-11-25). Every UI string goes
+- **Language**: English and Turkish (2026-11-25); Spanish, German, French,
+  Portuguese (Brazilian, code `pt`), Italian, Japanese and Korean added
+  2026-11-29 (the owner's pick of the largest paying markets; they are
+  machine-translated and reviewed by no native speaker). Every UI string goes
   through `gen_l10n` ARB files; exercise and program text is stored per
-  language (`l10n.en`, `l10n.tr`). The app follows the phone's language
-  (anything but Turkish gives English) and Profile › Appearance › Language
-  overrides it. Turkish rules (2026-11-25): the user is addressed as "sen";
+  language (`l10n.<code>`), a missing language falling back to English. The
+  app follows the phone's language (one it lacks gives English) and
+  Profile › Appearance › Language overrides it. The Turkish rules below hold
+  for every language: exercise names, training terms, split terms and day
+  names stay English, W and D stay, muscles follow that language's gym usage,
+  and aliases add the local search names after the English ones. Address:
+  es tú (neutral Spanish), de du, fr tu, pt você, it tu, ja です/ます, ko
+  해요체. Turkish rules (2026-11-25): the user is addressed as "sen";
   exercise names stay English, their texts are Turkish; program and split
   names keep the English split term with Turkish around it ("Upper/Lower 4
   Gün"); day names stay as stored; the set bubbles' warm-up and drop marks are W and D in every language; muscles are Turkish in gym usage (biceps
@@ -60,9 +70,16 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   where the tape goes); established training terms stay English (set,
   superset, drop set, circuit, RIR, RPE, 1RM; Squat, Hinge, Lunge as
   movement patterns), the rest is Turkish; the terms themselves are in the
-  ARB files. Privacy policy and terms stay English (the KVKK text is
-  Turkish). Announcements follow one topic per language, so the panel must
-  send a Turkish version for Turkish users.
+  ARB files. Privacy policy and terms stay English in every language (the
+  KVKK text is Turkish). Announcements follow one topic per language, so the
+  panel must send a version in each language for its users.
+- **Countries** (2026-11-29, the owner's choice): sold where one of the
+  app's languages is the main language, in both stores. English: US, GB,
+  CA, AU, NZ, IE. Turkish: TR. Spanish: ES, MX, AR, CO, CL, PE, EC, VE, GT,
+  CR, PA, UY, PY, BO, DO, SV, HN, NI. German: DE, AT, CH, LU, LI. French:
+  FR, BE. Portuguese: BR, PT. Italian: IT. Japanese: JP. Korean: KR. The EU
+  countries among them need Apple's trader status (EU Digital Services
+  Act), whose address, phone and email the App Store shows publicly.
 - **Accounts**: starts as an anonymous Firebase user. Linking email, Google or
   Apple keeps the uid and all data. Signing in to an *existing* account from a
   guest session discards the guest data after a warning; there is no merge.
@@ -195,7 +212,6 @@ After release (owner's list, 2026-11-19; not before the first release):
 - Progressive overload suggestions.
 - Quick routines and templates outside programs.
 - Exercise images and videos (beyond the animations of Group 15).
-- Other languages.
 - Timers for time-based sets and exercises, and rest set per series.
 
 ## Open
@@ -205,6 +221,15 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
+- **New languages on prod**: once the languages PR is merged, import the
+  content to prod (`tool/import_content.dart --project getworkout-prod`;
+  dev got it on 2026-11-29).
+- **Generator texts in the new languages**: `content/generator/rules.json`
+  has es, de, fr, pt, it, ja and ko for the splits and body-part days, but
+  the import leaves published rules to the panel, so neither project has
+  them; publish them as a new rules version on dev and prod (the panel's
+  split editor or a one-off publish), merging into the live rules by split
+  id. Until then those names fall back to English.
 - **Next animation batch** (Features, Group 15): 62 live exercises have no
   recipe, most of them with bands or the suspension trainer. Read Feature notes ›
   Exercise animations: Where it stands, then A batch, step by step (it starts with `python3 tool/animation/batch.py`). Sample every clip frame by frame for body
@@ -297,6 +322,13 @@ behaviour and traps are under Feature notes.
   platform; where the iOS steps hint's "Open Settings" (`app-settings:`) lands
   on a device.
 - **Legal pages** are not reviewed by a lawyer.
+- **Apple trader status** (EU Digital Services Act), before the EU
+  countries of Decisions › Countries: declared by the owner in App Store
+  Connect › Business; its address, phone and email become public on the
+  store page.
+- **Native check of the new languages** (optional): es, de, fr, pt, it, ja
+  and ko are machine-translated; a native speaker's pass over the ARB file,
+  the store text and a sample of exercises would catch what reads oddly.
 - **App Check, DeviceCheck** for iOS below 14, per project:
   `deviceCheckConfig` needs a DeviceCheck key (.p8) of team A8J42TV74R, stored
   with `tools/secret.sh`.
@@ -309,6 +341,12 @@ behaviour and traps are under Feature notes.
 - **Turkish App Store listing**, once the review ends: the text approved on
   2026-11-25 is in `store/app_store_tr.txt`; enter it with Turkey added and
   Turkish screenshots.
+- **Countries and the other listings**, once the review ends and the app
+  version with the new languages is live: the countries of Decisions ›
+  Countries (the EU ones after the trader status), and a listing per
+  language from `store/app_store_<code>.txt` with screenshots captured in
+  that language (as the English ones were). Google Play takes the same
+  countries and texts when its app exists.
 - **Win-back offers**, once the subscriptions are approved: one per plan
   (Feature notes › Subscription and paywall › Win-back offer).
 - **Google Play** (Decisions › Google Play Console), in order: the owner
@@ -1024,7 +1062,8 @@ files, not here.
   `tool/seed_demo.dart` data; the paywall capture is both subscriptions'
   review screenshot. App Privacy: 16 types, all linked, none tracking; custom
   EULA = the Terms; review notes: guest sign-in, no demo account. Sold in the
-  US, UK, Canada, Australia, New Zealand and Ireland only; iPhone only (#216).
+  US, UK, Canada, Australia, New Zealand and Ireland only until the
+  countries of Decisions › Countries are entered; iPhone only (#216).
 - **App Store submission** (2026-11-24): version 1.0.0 goes with both
   subscriptions and manual release. The price is free, content rights "no
   third-party content", the regulated medical device declaration "No". The
@@ -1276,11 +1315,13 @@ files, not here.
   and schedules, `nextDate` and program lengths (counted from the start
   date) never depend on it.
 - **Language**: Settings → Appearance → "Language": Automatic (default),
-  English or Türkçe, each language in its own name, never translated
-  (`settings.language`, `en` \| `tr`, written only when not automatic;
+  then each of the app's languages in its own name, never translated
+  (`settings.language`, a language code, written only when not automatic;
   absent or unknown is automatic, so per user like the week start, and
   automatic while signed out). Automatic is the phone's first language the
-  app has, else English. The app switches at once with no restart, and
+  app has, else English. English is first only through `preferred-supported-locales`
+  in `l10n.yaml`; without it gen_l10n sorts the locales and the fallback
+  becomes German. The app switches at once with no restart, and
   everything that reads the language follows the choice: content, the
   generator's `lang`, dates, numbers, and the notification, lock-screen
   and self-ended-workout texts. Reminders are written and the announcement

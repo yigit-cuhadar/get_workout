@@ -38,6 +38,34 @@
     "tr": {
       "name": "Bantlarla Her Yerde 3 Gün",
       "summary": "Bir direnç bandı seti ve bir kapı bağlantısıyla yapılan, seyahat ya da küçük bir oda için ideal bir full body plan. Haftada üç antrenman bant çalışmasını basit vücut ağırlığı hareketleriyle birleştirir."
+    },
+    "es": {
+      "name": "Bandas en cualquier lugar 3 días",
+      "summary": "Un plan de cuerpo completo con un juego de bandas elásticas y un anclaje de puerta, ideal para viajes o un espacio pequeño. Tres sesiones por semana que combinan trabajo con bandas y ejercicios sencillos con peso corporal."
+    },
+    "de": {
+      "name": "Bänder überall 3 Tage",
+      "summary": "Ein Ganzkörperplan für ein Set Widerstandsbänder und einen Türanker, ideal für Reisen oder einen kleinen Raum. Drei Einheiten pro Woche kombinieren Bandübungen mit einfachen Körpergewichtsübungen."
+    },
+    "fr": {
+      "name": "Élastiques partout 3 jours",
+      "summary": "Un plan full body pour un jeu d'élastiques et un ancrage de porte, idéal en voyage ou dans une petite pièce. Trois séances par semaine mêlent élastiques et mouvements simples au poids du corps."
+    },
+    "pt": {
+      "name": "Elásticos em qualquer lugar 3 dias",
+      "summary": "Um plano de corpo inteiro para um kit de elásticos e uma âncora de porta, ideal para viagens ou um cômodo pequeno. Três sessões por semana misturam exercícios com elástico e movimentos simples com peso corporal."
+    },
+    "it": {
+      "name": "Elastici ovunque 3 giorni",
+      "summary": "Un piano full body per un set di elastici e un ancoraggio da porta, ideale in viaggio o in una stanza piccola. Tre allenamenti a settimana alternano esercizi con gli elastici e semplici movimenti a corpo libero."
+    },
+    "ja": {
+      "name": "どこでもチューブ 週3日",
+      "summary": "トレーニングチューブ一式とドアアンカーで行う全身プランで、旅行先や狭い部屋に最適です。週3回、チューブ種目とシンプルな自重種目を組み合わせます。"
+    },
+    "ko": {
+      "name": "어디서나 밴드 주 3일",
+      "summary": "저항 밴드 세트와 도어 앵커로 하는 전신 플랜으로, 여행이나 좁은 방에 딱 맞아요. 주 3회 세션에서 밴드 운동과 간단한 맨몸 운동을 섞어서 해요."
     }
   },
   "days": [

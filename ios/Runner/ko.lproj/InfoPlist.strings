@@ -1,0 +1,4 @@
+/* Korean texts of Info.plist. */
+"NSCameraUsageDescription" = "GetWorkout은 진행 사진을 찍기 위해 카메라를 사용해요. 사진은 앱 안에서 비공개로 유지되며 사진 보관함에 저장되지 않아요.";
+"NSHealthShareUsageDescription" = "GetWorkout은 활동을 보여 주기 위해 건강 앱에서 걸음 수, 운동, 심박수를 읽어 와요. 건강 앱에 데이터를 쓰지 않아요.";
+"NSHealthUpdateUsageDescription" = "GetWorkout은 활동을 보여 주기 위해 건강 앱의 데이터를 읽기만 해요. 건강 앱 데이터를 저장하거나 변경하지 않아요.";

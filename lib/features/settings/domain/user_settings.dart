@@ -37,7 +37,14 @@ enum AppLanguage {
   /// The phone's, when the app has it; else English.
   automatic(null),
   english('en'),
-  turkish('tr');
+  turkish('tr'),
+  spanish('es'),
+  german('de'),
+  french('fr'),
+  portuguese('pt'),
+  italian('it'),
+  japanese('ja'),
+  korean('ko');
 
   const AppLanguage(this.code);
 

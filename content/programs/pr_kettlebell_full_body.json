@@ -39,6 +39,34 @@
     "tr": {
       "name": "Kettlebell Full Body 3 Gün",
       "summary": "Haftada üç kez bir ya da iki kettlebell ile swing, squat, press ve row; her hareket dambıl ile de yapılabilir. En çok kalça ve karın çalışır; kaldırış ve curl olmadığından yan omuz ve ön kol salon programından daha az çalışır."
+    },
+    "es": {
+      "name": "Full Body con kettlebell 3 días",
+      "summary": "Swings, sentadillas, presses y remos con una o dos kettlebells tres veces por semana, y cada movimiento también funciona con una mancuerna. Caderas y core son los que más trabajan, mientras que los deltoides laterales y los bíceps reciben menos que en un programa de gimnasio, porque no hay elevaciones ni curls."
+    },
+    "de": {
+      "name": "Kettlebell Full Body 3 Tage",
+      "summary": "Swings, Kniebeugen, Drücken und Rudern mit einer oder zwei Kettlebells dreimal pro Woche, und jede Übung funktioniert auch mit einer Kurzhantel. Hüfte und Core bekommen die meiste Arbeit, seitliche Schultern und Bizeps weniger als in einem Gym-Plan, da es keine Raises oder Curls gibt."
+    },
+    "fr": {
+      "name": "Full Body kettlebell 3 jours",
+      "summary": "Swings, squats, développés et rowings avec un ou deux kettlebells trois fois par semaine, et chaque mouvement marche aussi avec un haltère. Hanches et abdos travaillent le plus, deltoïdes latéraux et biceps moins qu'en salle, faute d'élévations et de curls."
+    },
+    "pt": {
+      "name": "Full Body com kettlebell 3 dias",
+      "summary": "Swings, agachamentos, desenvolvimentos e remadas com um ou dois kettlebells três vezes por semana, e todo movimento também funciona com halter. Quadril e core recebem mais trabalho, enquanto deltoides laterais e bíceps recebem menos que num programa de academia, já que não há elevações nem roscas."
+    },
+    "it": {
+      "name": "Full Body con kettlebell 3 giorni",
+      "summary": "Swing, squat, distensioni e rematori con uno o due kettlebell tre volte a settimana, e ogni movimento funziona anche con un manubrio. Anche e core lavorano di più, mentre deltoidi laterali e bicipiti lavorano meno che in un programma in palestra, perché non ci sono alzate o curl."
+    },
+    "ja": {
+      "name": "ケトルベルFull Body 週3日",
+      "summary": "ケトルベル1〜2個でスイング、スクワット、プレス、ロウを週3回行います。どの動作もダンベルで代用できます。股関節と体幹が最も鍛えられる一方、レイズやカールがないため、三角筋中部と上腕二頭筋への刺激はジムのプログラムより少なめです。"
+    },
+    "ko": {
+      "name": "케틀벨 Full Body 주 3일",
+      "summary": "케틀벨 한두 개로 스윙, 스쿼트, 프레스, 로우를 주 3회 하고, 모든 동작은 덤벨로도 할 수 있어요. 고관절과 코어를 가장 많이 운동하고, 레이즈나 컬이 없어서 측면 삼각근과 이두는 헬스장 프로그램보다 덜 운동해요."
     }
   },
   "days": [

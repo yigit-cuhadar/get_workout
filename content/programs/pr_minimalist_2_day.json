@@ -38,6 +38,34 @@
     "tr": {
       "name": "Minimalist Full Body 2 Gün",
       "summary": "Birkaç bileşik hareketle tüm büyük kasları kapsayan haftada iki full body salon antrenmanı. Zamanın kısıtlı olduğu haftalar için; hacim, ilerlemeyi sürdürecek düzeyin alt sınırında."
+    },
+    "es": {
+      "name": "Full Body minimalista 2 días",
+      "summary": "Dos sesiones de cuerpo completo en el gimnasio por semana que cubren todos los músculos principales con unos pocos ejercicios compuestos. Para semanas con poco tiempo: el volumen está en el mínimo que te permite seguir progresando."
+    },
+    "de": {
+      "name": "Minimalistisch Full Body 2 Tage",
+      "summary": "Zwei Ganzkörper-Einheiten im Gym pro Woche, die mit einer Handvoll Grundübungen jeden großen Muskel abdecken. Für Wochen mit wenig Zeit; das Volumen liegt am unteren Ende dessen, was dich weiter Fortschritte machen lässt."
+    },
+    "fr": {
+      "name": "Full Body minimaliste 2 jours",
+      "summary": "Deux séances full body en salle par semaine qui couvrent tous les grands muscles avec quelques polyarticulaires. Pour les semaines chargées, le volume est au minimum de ce qui te fait encore progresser."
+    },
+    "pt": {
+      "name": "Full Body minimalista 2 dias",
+      "summary": "Duas sessões de corpo inteiro na academia por semana que cobrem todos os grandes músculos com poucos exercícios compostos. Para semanas com pouco tempo, o volume fica no mínimo que ainda mantém você evoluindo."
+    },
+    "it": {
+      "name": "Full Body minimalista 2 giorni",
+      "summary": "Due allenamenti full body in palestra a settimana che coprono tutti i muscoli principali con pochi esercizi multiarticolari. Per le settimane con poco tempo, il volume è al minimo di ciò che ti fa continuare a progredire."
+    },
+    "ja": {
+      "name": "ミニマルFull Body 週2日",
+      "summary": "少数のコンパウンド種目ですべての主要な筋肉をカバーする、ジムでの全身セッションを週2回行います。時間がない週向けで、ボリュームは成長を続けられる範囲の下限に設定しています。"
+    },
+    "ko": {
+      "name": "미니멀 Full Body 주 2일",
+      "summary": "몇 가지 복합 운동으로 모든 주요 근육을 다루는 전신 헬스장 세션을 주 2회 해요. 시간이 부족한 주를 위해, 볼륨은 꾸준히 성장할 수 있는 최소 수준이에요."
     }
   },
   "days": [

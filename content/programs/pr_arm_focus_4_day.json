@@ -48,6 +48,34 @@
     "tr": {
       "name": "Kol Odaklı 4 Gün",
       "summary": "İki üst vücut ve bir alt vücut günü, ayrıca curl ve extension superset'lerinden oluşan bir kol günü. Odaklı bir dönem için ön kol ve arka kol standardın epey üstünde hacim alır, vücudun geri kalanı standart yük alır."
+    },
+    "es": {
+      "name": "Enfoque en brazos 4 días",
+      "summary": "Dos días de tren superior y uno de tren inferior, más un día de brazos con superseries de curl y extensión. Bíceps y tríceps reciben bastante más volumen de lo habitual durante un bloque específico, mientras el resto del cuerpo lleva una carga estándar."
+    },
+    "de": {
+      "name": "Arm-Fokus 4 Tage",
+      "summary": "Zwei Oberkörpertage und ein Unterkörpertag, dazu ein eigener Armtag mit Supersets aus Curls und Extensions. Bizeps und Trizeps bekommen für einen gezielten Block deutlich mehr als das übliche Volumen, der Rest des Körpers ein normales Pensum."
+    },
+    "fr": {
+      "name": "Focus bras 4 jours",
+      "summary": "Deux jours haut du corps et un jour bas du corps, plus un jour bras dédié en supersets de curls et d'extensions. Biceps et triceps reçoivent bien plus que le volume standard le temps d'un bloc ciblé, et le reste du corps garde une charge de travail standard."
+    },
+    "pt": {
+      "name": "Foco em braços 4 dias",
+      "summary": "Dois dias de membros superiores e um de inferiores, além de um dia só de braços com supersets de rosca e extensão. Bíceps e tríceps recebem bem mais volume que o normal durante um bloco focado, enquanto o resto do corpo recebe uma carga padrão."
+    },
+    "it": {
+      "name": "Focus braccia 4 giorni",
+      "summary": "Due giorni per la parte superiore e uno per la parte inferiore, più un giorno dedicato alle braccia con superset di curl ed estensioni. Bicipiti e tricipiti ricevono un volume ben sopra la norma per un blocco mirato, mentre il resto del corpo ha un carico di lavoro standard."
+    },
+    "ja": {
+      "name": "腕集中 週4日",
+      "summary": "上半身の日が2回、下半身の日が1回、さらにカールとエクステンションのスーパーセットで構成した腕の専用日があります。集中期間として上腕二頭筋と上腕三頭筋に通常を大きく上回るボリュームをかけ、他の部位は標準的な負荷を保ちます。"
+    },
+    "ko": {
+      "name": "팔 집중 주 4일",
+      "summary": "상체 날 이틀과 하체 날 하루에, 컬과 익스텐션 superset으로 이뤄진 팔 전용 날이 더해져요. 집중 기간 동안 이두와 삼두는 일반보다 훨씬 많은 볼륨을 받고, 나머지 부위는 일반적인 양을 운동해요."
     }
   },
   "days": [

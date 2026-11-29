@@ -43,6 +43,34 @@
     "tr": {
       "name": "Dambıl Upper/Lower 4 Gün",
       "summary": "Haftada dambıl ve sehpayla iki üst vücut ve iki alt vücut antrenmanı; her kas iki kez çalışır. Önce tekrar, sonra ağırlık artırarak ilerleyen eksiksiz bir ev planı."
+    },
+    "es": {
+      "name": "Upper/Lower con mancuernas 4 días",
+      "summary": "Dos sesiones de tren superior y dos de tren inferior por semana con mancuernas y un banco, para trabajar cada músculo dos veces. Un plan completo para casa que progresa primero en repeticiones y luego en peso."
+    },
+    "de": {
+      "name": "Kurzhantel Upper/Lower 4 Tage",
+      "summary": "Zwei Oberkörper- und zwei Unterkörper-Einheiten pro Woche mit Kurzhanteln und einer Bank, sodass jeder Muskel zweimal trainiert wird. Ein kompletter Plan für zu Hause, der zuerst über Wiederholungen, dann über Gewicht steigert."
+    },
+    "fr": {
+      "name": "Upper/Lower haltères 4 jours",
+      "summary": "Deux séances haut du corps et deux séances bas du corps par semaine avec haltères et banc : chaque muscle travaille deux fois. Un plan maison complet qui progresse d'abord en répétitions, puis en poids."
+    },
+    "pt": {
+      "name": "Upper/Lower com halteres 4 dias",
+      "summary": "Duas sessões de membros superiores e duas de inferiores por semana com halteres e um banco, para que cada músculo seja treinado duas vezes. Um plano completo para casa que evolui primeiro nas reps e depois no peso."
+    },
+    "it": {
+      "name": "Upper/Lower con manubri 4 giorni",
+      "summary": "Due allenamenti per la parte superiore e due per la parte inferiore a settimana con manubri e una panca, così ogni muscolo viene allenato due volte. Un piano completo da casa che progredisce prima con le ripetizioni, poi con il peso."
+    },
+    "ja": {
+      "name": "ダンベルUpper/Lower 週4日",
+      "summary": "ダンベルとベンチで上半身と下半身のセッションを週2回ずつ行い、すべての筋肉を週2回鍛えます。まず回数、次に重量を伸ばしていく、自宅向けの本格プランです。"
+    },
+    "ko": {
+      "name": "덤벨 Upper/Lower 주 4일",
+      "summary": "덤벨과 벤치로 하는 상체 세션 두 번과 하체 세션 두 번이 매주 있어서 모든 근육을 두 번씩 운동해요. 먼저 횟수를, 그다음 무게를 늘려 가는 완성형 홈트 플랜이에요."
     }
   },
   "days": [

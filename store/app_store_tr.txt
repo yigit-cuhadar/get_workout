@@ -43,4 +43,3 @@ GetWorkout Premium, Aylık ve Yıllık planı olan, otomatik yenilenen bir abone
 
 Gizlilik Politikası: https://getworkout-prod.web.app/privacy
 Kullanım Şartları: https://getworkout-prod.web.app/terms
-  The text says "420+" and "422" exercises; 419 are live. Remove this

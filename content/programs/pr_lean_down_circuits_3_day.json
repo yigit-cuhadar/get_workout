@@ -39,6 +39,34 @@
     "tr": {
       "name": "Yağ Yakımı Circuit 3 Gün",
       "summary": "Haftada üç kez, turlar arasında kısa dinlenmelerle dambıl ve vücut ağırlığı circuit'leri. Tüm vücudu çalıştıran, tempolu ve terleten bir yol; dengeli beslenmeyle iyi gider."
+    },
+    "es": {
+      "name": "Circuitos para definir 3 días",
+      "summary": "Circuitos con mancuernas y peso corporal con descansos cortos entre rondas, tres veces por semana. Una forma intensa y sudorosa de entrenar todo el cuerpo que combina bien con una alimentación sensata."
+    },
+    "de": {
+      "name": "Definitions-Circuits 3 Tage",
+      "summary": "Circuits mit Kurzhanteln und Körpergewicht mit kurzen Pausen zwischen den Runden, dreimal pro Woche. Ein intensiver, schweißtreibender Weg, den ganzen Körper zu trainieren, der gut zu einer vernünftigen Ernährung passt."
+    },
+    "fr": {
+      "name": "Circuits sèche 3 jours",
+      "summary": "Des circuits haltères et poids du corps avec peu de repos entre les tours, trois fois par semaine. Une façon intense et transpirante de faire travailler tout le corps, qui va bien avec une alimentation raisonnable."
+    },
+    "pt": {
+      "name": "Circuitos para secar 3 dias",
+      "summary": "Circuitos com halteres e peso corporal com descansos curtos entre as rodadas, três vezes por semana. Um jeito intenso e suado de treinar o corpo inteiro que combina bem com uma alimentação equilibrada."
+    },
+    "it": {
+      "name": "Circuiti per definire 3 giorni",
+      "summary": "Circuiti con manubri e a corpo libero con brevi recuperi tra un giro e l'altro, tre volte a settimana. Un modo intenso e sudato di allenare tutto il corpo che funziona bene con un'alimentazione equilibrata."
+    },
+    "ja": {
+      "name": "引き締めサーキット 週3日",
+      "summary": "ラウンド間の休憩を短くしたダンベルと自重のサーキットを週3回行います。しっかり汗をかきながら全身を鍛える方法で、適切な食事と相性抜群です。"
+    },
+    "ko": {
+      "name": "체지방 감량 Circuit 주 3일",
+      "summary": "라운드 사이 휴식이 짧은 덤벨·맨몸 circuit을 주 3회 해요. 땀나게 바쁘게 전신을 운동하는 방법이고, 적당한 식단과 함께하면 좋아요."
     }
   },
   "days": [

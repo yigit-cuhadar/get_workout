@@ -55,6 +55,34 @@
     "tr": {
       "name": "Push Pull Legs 6 Gün",
       "summary": "Haftada iki kez itiş, çekiş ve bacak: düşük tekrarlı bileşik hareketlere dayanan daha ağır bir ilk tur ve daha fazla hacim ile izolasyon içeren ikinci bir tur. Altı antrenmandan iyi toparlanan deneyimli sporcular için."
+    },
+    "es": {
+      "name": "Push Pull Legs 6 días",
+      "summary": "Push, pull y legs dos veces por semana: una primera ronda más pesada con compuestos de pocas repeticiones y una segunda con más volumen y trabajo de aislamiento. Pensado para quienes tienen experiencia y se recuperan bien de seis sesiones."
+    },
+    "de": {
+      "name": "Push Pull Legs 6 Tage",
+      "summary": "Push, Pull und Beine zweimal pro Woche: eine schwerere erste Runde mit Grundübungen im niedrigen Wiederholungsbereich und eine zweite Runde mit mehr Volumen und Isolationsübungen. Für erfahrene Athleten, die sich von sechs Einheiten gut erholen."
+    },
+    "fr": {
+      "name": "Push Pull Legs 6 jours",
+      "summary": "Push, pull et jambes deux fois par semaine : un premier tour plus lourd sur des polyarticulaires à faibles répétitions et un second avec plus de volume et d'isolation. Pour pratiquants expérimentés qui récupèrent bien de six séances."
+    },
+    "pt": {
+      "name": "Push Pull Legs 6 dias",
+      "summary": "Push, pull e pernas duas vezes por semana: uma primeira rodada mais pesada com compostos de poucas reps e uma segunda com mais volume e exercícios isoladores. Feito para quem já tem experiência e se recupera bem de seis sessões."
+    },
+    "it": {
+      "name": "Push Pull Legs 6 giorni",
+      "summary": "Spinta, tirata e gambe due volte a settimana: un primo giro più pesante basato su multiarticolari a basse ripetizioni e un secondo giro con più volume ed esercizi di isolamento. Pensato per chi si allena da tempo e recupera bene da sei allenamenti."
+    },
+    "ja": {
+      "name": "Push Pull Legs 週6日",
+      "summary": "プッシュ、プル、脚を週2回。1巡目は低回数のコンパウンド種目を軸にした高重量の日、2巡目はボリュームとアイソレーション種目を増やした日です。週6回のセッションから十分に回復できる経験者向けです。"
+    },
+    "ko": {
+      "name": "Push Pull Legs 주 6일",
+      "summary": "push, pull, 하체를 주 2회 해요: 첫 바퀴는 저반복 복합 운동 중심으로 무겁게, 두 번째 바퀴는 볼륨과 고립 운동을 늘려요. 주 6회 세션에서도 회복이 잘 되는 경험 많은 리프터를 위한 프로그램이에요."
     }
   },
   "days": [

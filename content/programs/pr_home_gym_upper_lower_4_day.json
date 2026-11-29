@@ -45,6 +45,34 @@
     "tr": {
       "name": "Ev Salonu Upper/Lower 4 Gün",
       "summary": "Halter, rack, dambıl, sehpa ve barfiks barı olan bir ev salonu için haftada iki üst vücut ve iki alt vücut antrenmanı. Dört günün üçüne ağır halter hareketleri öncülük eder, gerisini dambıl çalışması tamamlar."
+    },
+    "es": {
+      "name": "Upper/Lower para gimnasio en casa 4 días",
+      "summary": "Dos sesiones de tren superior y dos de tren inferior por semana para un gimnasio en casa con barra, rack, mancuernas, banco y barra de dominadas. Los levantamientos pesados con barra abren tres de los cuatro días y el trabajo con mancuernas completa el resto."
+    },
+    "de": {
+      "name": "Home Gym Upper/Lower 4 Tage",
+      "summary": "Zwei Oberkörper- und zwei Unterkörper-Einheiten pro Woche für ein Home Gym mit Langhantel, Rack, Kurzhanteln, Bank und Klimmzugstange. Schwere Langhantelübungen führen drei der vier Tage an, Kurzhantelübungen ergänzen den Rest."
+    },
+    "fr": {
+      "name": "Upper/Lower salle maison 4 jours",
+      "summary": "Deux séances haut du corps et deux séances bas du corps par semaine pour une salle maison avec barre, rack, haltères, banc et barre de traction. Les mouvements lourds à la barre ouvrent trois des quatre jours, les haltères complètent le reste."
+    },
+    "pt": {
+      "name": "Upper/Lower para academia em casa 4 dias",
+      "summary": "Duas sessões de membros superiores e duas de inferiores por semana para uma academia em casa com barra, rack, halteres, banco e barra fixa. Levantamentos pesados com barra abrem três dos quatro dias e o trabalho com halteres completa o resto."
+    },
+    "it": {
+      "name": "Upper/Lower per palestra di casa 4 giorni",
+      "summary": "Due allenamenti per la parte superiore e due per la parte inferiore a settimana, per una palestra di casa con bilanciere, rack, manubri, panca e sbarra per trazioni. Esercizi pesanti con il bilanciere aprono tre giorni su quattro e il lavoro con i manubri completa il resto."
+    },
+    "ja": {
+      "name": "ホームジムUpper/Lower 週4日",
+      "summary": "バーベル、ラック、ダンベル、ベンチ、懸垂バーのあるホームジム向けに、上半身と下半身のセッションを週2回ずつ行います。4日のうち3日は高重量のバーベル種目から始め、残りはダンベル種目で補います。"
+    },
+    "ko": {
+      "name": "홈짐 Upper/Lower 주 4일",
+      "summary": "바벨, 랙, 덤벨, 벤치, 철봉이 있는 홈짐을 위한 상체 세션 두 번과 하체 세션 두 번이 매주 있어요. 네 날 중 세 날은 무거운 바벨 리프트로 시작하고, 나머지는 덤벨 운동으로 채워요."
     }
   },
   "days": [

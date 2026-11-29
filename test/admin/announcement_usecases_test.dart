@@ -30,7 +30,7 @@ void main() {
         'title',
         'body',
       ]);
-      expect(fields(draft.copyWith(locale: 'de')), ['locale']);
+      expect(fields(draft.copyWith(locale: 'zh')), ['locale']);
     });
 
     test('the limits count the trimmed text', () {

@@ -1,0 +1,4 @@
+/* German texts of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Pause verkürzen";
+"Extend rest" = "Pause verlängern";
+"Skip rest" = "Pause überspringen";

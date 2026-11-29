@@ -49,6 +49,34 @@
     "tr": {
       "name": "Kuvvet Geliştirme 4 Gün",
       "summary": "Haftada dört antrenman; her birine squat, bench press, deadlift ve omuz press'ten biri, 3-5 tekrarlık ağır setlerle öncülük eder. Hedefli yardımcı çalışmalar günün ana hareketini destekler."
+    },
+    "es": {
+      "name": "Constructor de fuerza 4 días",
+      "summary": "Cuatro sesiones por semana, cada una encabezada por sentadilla, press de banca, peso muerto o press militar en series pesadas de 3-5. El trabajo de asistencia específico apoya el levantamiento principal del día."
+    },
+    "de": {
+      "name": "Kraftaufbau 4 Tage",
+      "summary": "Vier Einheiten pro Woche, jede angeführt von Kniebeuge, Bankdrücken, Kreuzheben oder Schulterdrücken in schweren Sätzen à 3-5. Gezielte Zusatzübungen unterstützen die Hauptübung des Tages."
+    },
+    "fr": {
+      "name": "Développement de la force 4 jours",
+      "summary": "Quatre séances par semaine, chacune menée par le squat, le développé couché, le soulevé de terre ou le développé militaire en séries lourdes de 3 à 5. Un travail d'assistance ciblé soutient le mouvement principal du jour."
+    },
+    "pt": {
+      "name": "Construtor de força 4 dias",
+      "summary": "Quatro sessões por semana, cada uma liderada por agachamento, supino, levantamento terra ou desenvolvimento em pé em sets pesados de 3-5. Exercícios auxiliares direcionados apoiam o levantamento principal do dia."
+    },
+    "it": {
+      "name": "Costruisci la forza 4 giorni",
+      "summary": "Quattro allenamenti a settimana, ognuno guidato da uno tra squat, panca piana, stacco e military press in set pesanti da 3-5. Esercizi complementari mirati supportano l'esercizio principale del giorno."
+    },
+    "ja": {
+      "name": "筋力強化 週4日",
+      "summary": "週4回のセッションを、それぞれスクワット、ベンチプレス、デッドリフト、オーバーヘッドプレスのいずれかから始め、3〜5回の高重量セットで行います。その日のメイン種目を狙いを絞った補助種目で支えます。"
+    },
+    "ko": {
+      "name": "근력 키우기 주 4일",
+      "summary": "주 4회 세션마다 스쿼트, 벤치프레스, 데드리프트, 오버헤드 프레스 중 하나를 3-5회의 무거운 세트로 시작해요. 목표에 맞춘 보조 운동이 그날의 메인 리프트를 받쳐 줘요."
     }
   },
   "days": [

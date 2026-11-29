@@ -43,6 +43,34 @@
     "tr": {
       "name": "İleri Seviye Kalistenik 4 Gün",
       "summary": "Barfiks barı ve paralel barlarda zorlu vücut ağırlığı kuvveti: amut şınavı ve okçu barfiksten muscle-up ve tek bacak squat'a; halkan varsa alternatif olarak halkalar. Vücut ağırlığıyla yüklemenin az yolu olduğundan yan omuz az doğrudan çalışır."
+    },
+    "es": {
+      "name": "Calistenia avanzada 4 días",
+      "summary": "Fuerza exigente con peso corporal en barra de dominadas y paralelas, desde flexiones en pino y dominadas arquero hasta muscle-ups y sentadillas pistol, con anillas como alternativa si las tienes. Los deltoides laterales reciben poco trabajo directo, porque con peso corporal hay pocas formas de cargarlos."
+    },
+    "de": {
+      "name": "Profi-Calisthenics 4 Tage",
+      "summary": "Harte Körpergewichtskraft an Klimmzugstange und Dipbarren, von Handstand-Liegestützen und Archer-Klimmzügen bis zu Muscle-ups und Pistol Squats, mit Ringen als Alternative, falls du welche hast. Seitliche Schultern bekommen wenig direkte Arbeit, da Körpergewichtstraining wenige Möglichkeiten bietet, sie zu belasten."
+    },
+    "fr": {
+      "name": "Callisthénie avancée 4 jours",
+      "summary": "De la force au poids du corps exigeante sur barre de traction et barres à dips, des pompes en équilibre et tractions archer aux muscle-ups et pistol squats, avec les anneaux en alternative si tu en as. Les deltoïdes latéraux reçoivent peu de travail direct, car le poids du corps offre peu de moyens de les charger."
+    },
+    "pt": {
+      "name": "Calistenia avançada 4 dias",
+      "summary": "Força pesada com peso corporal na barra fixa e nas paralelas, de flexões em parada de mão e barras fixas archer a muscle-ups e pistol squats, com argolas como alternativa se você tiver. Deltoides laterais recebem pouco trabalho direto, já que o treino com peso corporal tem poucas formas de carregá-los."
+    },
+    "it": {
+      "name": "Calisthenics avanzato 4 giorni",
+      "summary": "Forza a corpo libero impegnativa su sbarra e parallele, dai piegamenti in verticale e dalle trazioni archer fino a muscle-up e pistol squat, con gli anelli come alternativa se li hai. I deltoidi laterali ricevono poco lavoro diretto, perché a corpo libero ci sono pochi modi per caricarli."
+    },
+    "ja": {
+      "name": "上級カリステニクス 週4日",
+      "summary": "懸垂バーとディップバーで行う高強度の自重筋力トレーニングです。逆立ち腕立て伏せやアーチャープルアップから、マッスルアップやピストルスクワットまで取り組み、リングがあれば代替種目として使えます。自重トレーニングでは負荷をかける手段が少ないため、三角筋中部への直接的な刺激は少なめです。"
+    },
+    "ko": {
+      "name": "고급 맨몸 운동 주 4일",
+      "summary": "철봉과 딥스 바에서 하는 고강도 맨몸 근력 운동으로, 핸드스탠드 푸시업과 아처 풀업부터 머슬업과 피스톨 스쿼트까지 해요. 링이 있다면 대체 운동으로 쓸 수 있어요. 맨몸 운동으로는 부하를 줄 방법이 적어서 측면 삼각근은 직접 자극이 적어요."
     }
   },
   "days": [
