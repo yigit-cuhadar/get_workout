@@ -149,7 +149,7 @@ class Quality extends Equatable {
   List<Object?> get props => [crashFreeUsers, handledErrors, topIssues];
 }
 
-/// Every metric of a period (`functions/src/dashboard/report.ts`).
+/// Every metric of a period (forge_functions' `dashboard/report.ts`).
 class Report extends Equatable {
   const Report({
     required this.range,

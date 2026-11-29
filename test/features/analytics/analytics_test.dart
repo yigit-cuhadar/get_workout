@@ -5,7 +5,6 @@ import 'package:get_workout/features/analytics/domain/analytics.dart';
 import 'package:get_workout/features/cardio/domain/cardio_type.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/programs/domain/program.dart';
-import 'package:get_workout/features/subscription/domain/paywall_layout.dart';
 import 'package:get_workout/features/subscription/domain/paywall_moment.dart';
 import 'package:get_workout/features/workout/domain/exercise_stats.dart';
 

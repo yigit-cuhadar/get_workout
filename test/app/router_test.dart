@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
-import 'package:get_workout/features/account/domain/account_usecases.dart';
-import 'package:get_workout/features/account/domain/sync_repository.dart';
-import 'package:get_workout/features/account/presentation/sync_status_cubit.dart';
+import 'package:forge_account/forge_account.dart';
+import 'package:forge_notifications/forge_notifications.dart'
+    show NotificationAccessState;
 import 'package:get_workout/features/body/presentation/weight_form_cubit.dart';
 import 'package:get_workout/features/body/presentation/weight_sheet.dart';
 import 'package:get_workout/features/progress/domain/progress_usecases.dart';
@@ -44,9 +44,6 @@ import 'package:get_workout/features/exercises/presentation/library_cubit.dart';
 import 'package:get_workout/features/exercises/presentation/library_page.dart';
 import 'package:get_workout/features/exercises/presentation/widgets/body_view.dart';
 import 'package:get_workout/features/account/presentation/account_page.dart';
-import 'package:get_workout/features/account/domain/consent_repository.dart';
-import 'package:get_workout/features/account/presentation/consent_cubit.dart';
-import 'package:get_workout/features/account/presentation/delete_account_cubit.dart';
 import 'package:get_workout/features/body/domain/body_repository.dart';
 import 'package:get_workout/features/body/domain/body_usecases.dart';
 import 'package:get_workout/features/body/presentation/body_entry_page.dart';
@@ -98,7 +95,6 @@ import 'package:get_workout/features/subscription/domain/subscription_usecases.d
 import 'package:get_workout/features/subscription/domain/paywall_moment.dart';
 import 'package:get_workout/features/subscription/presentation/paywall_page.dart';
 import 'package:get_workout/features/subscription/presentation/premium_paywall_cubit.dart';
-import 'package:get_workout/features/subscription/presentation/premium_trial_cubit.dart';
 import 'package:get_workout/features/subscription/subscription_module.dart';
 import 'package:get_workout/features/strength/presentation/exercise_strength_cubit.dart';
 import 'package:get_workout/features/strength/presentation/exercise_strength_page.dart';
@@ -134,7 +130,7 @@ import '../features/body/body_fakes.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
-class _NotificationsStandIn extends MockCubit<NotificationsState>
+class _NotificationsStandIn extends MockCubit<NotificationAccessState>
     implements NotificationsCubit {}
 
 class _FakeActiveProgram extends Fake implements ActiveProgram {}
@@ -571,7 +567,7 @@ void main() {
         .thenAnswer((_) async {});
     notifications = _NotificationsStandIn();
     when(() => notifications.state)
-        .thenReturn(const NotificationsState(allowed: true));
+        .thenReturn(const NotificationAccessState(allowed: true));
     sl.registerFactory<HealthAccessCubit>(() {
       health = _HealthAccessStandIn();
       when(() => health.state).thenReturn(healthAccess);
@@ -586,14 +582,12 @@ void main() {
         getOffering: GetPaywallOffering(store),
         purchasePlan: PurchasePlan(store),
         restorePurchases: RestorePurchases(store),
-        getLayout: GetPaywallLayout(remoteConfig),
+        getLayout: GetPaywallLayout(readPaywallLayout(remoteConfig)),
         isPremium: () => entitlement.isActive,
         moment: moment,
       ),
     );
-    sl.registerFactory(
-      () => PremiumTrialCubit(GetPremiumTrial(GetPaywallOffering(store))),
-    );
+    sl.registerFactory(() => TrialCubit(GetTrial(GetPaywallOffering(store))));
     sl.registerSingleton(fakeAnalytics());
   }
 
@@ -1832,7 +1826,7 @@ void main() {
       storedProfile = choicesAnswered;
       await startAsGuest(tester);
       when(() => notifications.state)
-          .thenReturn(const NotificationsState(allowed: false));
+          .thenReturn(const NotificationAccessState(allowed: false));
       when(() => notifications.allow()).thenAnswer((_) async => false);
       await tester.tap(find.text('Get started'));
       await tester.pumpAndSettle();

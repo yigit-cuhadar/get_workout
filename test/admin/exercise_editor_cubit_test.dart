@@ -2,16 +2,14 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_core/forge_core.dart';
-import 'package:get_workout/admin/access/domain/access_usecases.dart';
-import 'package:get_workout/admin/access/domain/admin_access_repository.dart';
 import 'package:get_workout/admin/exercises/domain/admin_exercise_repository.dart';
 import 'package:get_workout/admin/exercises/domain/exercise_admin_usecases.dart';
 import 'package:get_workout/admin/exercises/domain/exercise_draft.dart';
 import 'package:get_workout/admin/exercises/presentation/exercise_editor_cubit.dart';
 import 'package:get_workout/admin/shell/admin_text.dart';
-import 'package:get_workout/admin/shell/editor_status.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:forge_admin/forge_admin.dart';
 
 import 'fixtures.dart';
 

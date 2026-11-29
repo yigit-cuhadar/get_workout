@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:forge_account/forge_account.dart';
+import 'package:forge_notifications/forge_notifications.dart'
+    show NotificationAccessState;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,11 +14,6 @@ import 'package:forge_remote_config/forge_remote_config.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/router.dart';
 import 'package:get_workout/app/theme.dart';
-import 'package:get_workout/features/account/domain/account_repository.dart';
-import 'package:get_workout/features/account/domain/account_usecases.dart';
-import 'package:get_workout/features/account/domain/sync_repository.dart';
-import 'package:get_workout/features/account/presentation/delete_account_cubit.dart';
-import 'package:get_workout/features/account/presentation/sync_status_cubit.dart';
 import 'package:get_workout/features/body/domain/body_repository.dart';
 import 'package:get_workout/features/body/domain/body_usecases.dart';
 import 'package:get_workout/features/calculators/calculators_module.dart';
@@ -53,7 +51,6 @@ import 'package:get_workout/features/steps/presentation/health_access_cubit.dart
 import 'package:get_workout/features/subscription/domain/paywall_moment.dart';
 import 'package:get_workout/features/subscription/domain/subscription_usecases.dart';
 import 'package:get_workout/features/subscription/presentation/premium_paywall_cubit.dart';
-import 'package:get_workout/features/subscription/presentation/premium_trial_cubit.dart';
 import 'package:get_workout/features/subscription/subscription_module.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -96,7 +93,7 @@ class MockPrograms extends Mock implements ProgramRepository {}
 
 class _Catalogue extends Mock implements CatalogueRepository {}
 
-class _NotificationsStandIn extends MockCubit<NotificationsState>
+class _NotificationsStandIn extends MockCubit<NotificationAccessState>
     implements NotificationsCubit {}
 
 class HealthStandIn extends MockCubit<StepsAccess?>
@@ -262,8 +259,6 @@ class FlowApp {
         reauthenticateWithProvider: ReauthenticateWithProvider(repository),
         reauthenticateWithAppleCode: ReauthenticateWithAppleCode(repository),
         underway: deletionUnderway,
-        releaseWorkouts: (_) async {},
-        resumeWorkouts: () async {},
       ),
     );
     sl.registerSingleton(fakeAnalytics());
@@ -370,7 +365,7 @@ class FlowApp {
         .thenAnswer((_) async {});
     notifications = _NotificationsStandIn();
     when(() => notifications.state)
-        .thenReturn(NotificationsState(allowed: notificationsAllowed));
+        .thenReturn(NotificationAccessState(allowed: notificationsAllowed));
     sl.registerFactory<HealthAccessCubit>(() {
       health = HealthStandIn();
       when(() => health.state).thenReturn(healthAccess);
@@ -385,14 +380,12 @@ class FlowApp {
         getOffering: GetPaywallOffering(store),
         purchasePlan: PurchasePlan(store),
         restorePurchases: RestorePurchases(store),
-        getLayout: GetPaywallLayout(remoteConfig),
+        getLayout: GetPaywallLayout(readPaywallLayout(remoteConfig)),
         isPremium: () => entitlement.isActive,
         moment: moment,
       ),
     );
-    sl.registerFactory(
-      () => PremiumTrialCubit(GetPremiumTrial(GetPaywallOffering(store))),
-    );
+    sl.registerFactory(() => TrialCubit(GetTrial(GetPaywallOffering(store))));
   }
 
   /// The user has no programs of their own; the catalogue holds

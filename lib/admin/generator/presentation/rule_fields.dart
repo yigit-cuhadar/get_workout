@@ -5,9 +5,9 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_ui/forge_ui.dart';
+import 'package:forge_admin/forge_admin.dart';
 
 import '../../../features/exercises/domain/vocabulary.dart';
-import '../../shell/admin_form.dart';
 import '../../shell/admin_text.dart';
 import '../domain/generator_rules.dart';
 import 'generator_rules_cubit.dart';

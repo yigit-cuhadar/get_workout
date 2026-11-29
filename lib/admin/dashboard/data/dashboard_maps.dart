@@ -1,7 +1,7 @@
 import '../domain/dashboard.dart';
 
 /// Reads the dashboard documents and the callables' answers as the
-/// functions write them (`functions/src/dashboard`). Every field is read
+/// functions write them (forge_functions' `dashboard`). Every field is read
 /// defensively: one missing or of another type is null, never an error.
 abstract final class DashboardMaps {
   static Report report(Map<Object?, Object?> data) {

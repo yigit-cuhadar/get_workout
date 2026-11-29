@@ -10,7 +10,6 @@ import 'package:forge_ui/forge_ui.dart';
 import '../../../app/legal_links.dart';
 import '../../../core/open_link.dart';
 import '../../../l10n/app_localizations.dart';
-import '../domain/paywall_layout.dart';
 import '../domain/paywall_moment.dart';
 import 'premium_paywall_cubit.dart';
 import 'subscription_text.dart';

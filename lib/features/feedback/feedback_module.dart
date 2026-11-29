@@ -1,17 +1,15 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:device_info_plus/device_info_plus.dart';
+import 'dart:async';
+
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_review/forge_review.dart';
+import 'package:forge_support/forge_support.dart';
 import 'package:get_it/get_it.dart';
 
-import '../../core/device_details.dart';
-import 'data/firestore_feedback_repository.dart';
-import 'domain/feedback.dart';
-import 'domain/feedback_repository.dart';
-import 'domain/feedback_usecases.dart';
-import 'presentation/feedback_cubit.dart';
+import '../analytics/domain/analytics.dart';
 
-/// Registers the feedback form. Needs `AuthModule` for the current user.
+/// Registers forge_support's feedback form, with messages in [path].
+/// Needs `AuthModule` for the current user and forge_device's
+/// `DeviceModule`.
 class FeedbackModule implements FeatureModule {
   const FeedbackModule();
 
@@ -25,23 +23,19 @@ class FeedbackModule implements FeatureModule {
     cooldown: Duration(days: 30),
   );
 
+  /// The id of each user's feedback collection, which the admin panel's
+  /// support inbox reads as a collection group. It must match
+  /// `firestore.rules` (`match /feedback/{id}` and the collection-group
+  /// match), `firestore.indexes.json` and `THREAD_PATH` in
+  /// `threads` in `functions/src/config.ts`.
+  static const collection = 'feedback';
+
+  /// User [uid]'s feedback collection.
+  static String path(String uid) => 'users/$uid/$collection';
+
+  static void _sent() => unawaited(sl<Analytics>().feedbackSend());
+
   @override
-  void register(GetIt sl) {
-    sl
-      ..registerLazySingleton<FeedbackRepository>(
-        () => FirestoreFeedbackRepository(
-          FirebaseFirestore.instance,
-          PlatformDeviceDetails(DeviceInfoPlugin()),
-        ),
-      )
-      ..registerFactory(() => SendFeedback(sl()))
-      ..registerFactoryParam<FeedbackCubit, FeedbackSource, void>(
-        (source, _) => FeedbackCubit(
-          sendFeedback: sl(),
-          getCurrentUser: sl(),
-          source: source,
-          analytics: sl(),
-        ),
-      );
-  }
+  void register(GetIt sl) =>
+      const FeedbackFormModule(feedback: path, onSent: _sent).register(sl);
 }

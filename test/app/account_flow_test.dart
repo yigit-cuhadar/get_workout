@@ -1,12 +1,11 @@
+import 'package:forge_account/forge_account.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/router.dart';
-import 'package:get_workout/features/account/domain/account_repository.dart';
 import 'package:get_workout/features/account/presentation/account_page.dart';
-import 'package:get_workout/features/account/presentation/delete_account_page.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';
 import 'package:get_workout/features/profile/presentation/onboarding_page.dart';
 import 'package:get_workout/features/profile/presentation/profile_page.dart';

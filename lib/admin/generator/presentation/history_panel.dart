@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_ui/forge_ui.dart';
+import 'package:forge_admin/forge_admin.dart';
 
 import '../../shell/admin_text.dart';
-import '../../shell/publishing.dart';
 import '../domain/generator_rules.dart';
 import 'generator_rules_cubit.dart';
 

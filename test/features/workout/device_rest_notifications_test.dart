@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_notifications/forge_notifications.dart';
-import 'package:get_workout/features/notifications/data/notifications_asked_marker.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/workout/data/device_rest_notifications.dart';
 import 'package:mocktail/mocktail.dart';
@@ -34,7 +33,10 @@ void main() {
     rest = DeviceRestNotifications(
       Future.value(notifications),
       () async => directory,
-      NotificationsAskedMarker(() async => directory),
+      DeviceNotificationAccess(
+        Future.value(notifications),
+        NotificationsAskedMarker(() async => directory),
+      ),
       channelName: (alert) => 'Rest over · ${alert.name}',
       channelDescription: 'When a rest ends',
     );
@@ -135,7 +137,10 @@ void main() {
     final again = DeviceRestNotifications(
       Future.value(notifications),
       () async => directory,
-      NotificationsAskedMarker(() async => directory),
+      DeviceNotificationAccess(
+        Future.value(notifications),
+        NotificationsAskedMarker(() async => directory),
+      ),
       channelName: (alert) => 'Rest over · ${alert.name}',
       channelDescription: 'When a rest ends',
     );

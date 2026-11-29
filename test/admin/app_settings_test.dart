@@ -3,7 +3,6 @@ import 'package:cloud_functions/cloud_functions.dart' hide Result;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_app_gate/forge_app_gate.dart';
 import 'package:forge_core/forge_core.dart';
-import 'package:get_workout/admin/access/domain/access_usecases.dart';
 import 'package:get_workout/admin/app_settings/data/callable_app_settings_repository.dart';
 import 'package:get_workout/admin/app_settings/domain/app_settings.dart';
 import 'package:get_workout/admin/app_settings/domain/app_settings_repository.dart';
@@ -11,6 +10,7 @@ import 'package:get_workout/admin/app_settings/domain/app_settings_usecases.dart
 import 'package:get_workout/admin/app_settings/presentation/app_settings_cubit.dart';
 import 'package:get_workout/features/subscription/subscription_module.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:forge_admin/forge_admin.dart';
 
 class MockRepository extends Mock implements AppSettingsRepository {}
 

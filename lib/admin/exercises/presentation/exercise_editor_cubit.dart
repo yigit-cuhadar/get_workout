@@ -2,11 +2,10 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_core/forge_core.dart';
+import 'package:forge_admin/forge_admin.dart';
 
 import '../../../features/exercises/domain/content_rules.dart';
 import '../../../features/exercises/domain/vocabulary.dart';
-import '../../access/domain/access_usecases.dart';
-import '../../shell/editor_status.dart';
 import '../domain/exercise_admin_usecases.dart';
 import '../domain/exercise_draft.dart';
 

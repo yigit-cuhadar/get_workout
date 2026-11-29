@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_purchases/forge_purchases.dart';
@@ -9,13 +10,11 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
-import '../../../core/widgets/settings_group.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../analytics/domain/analytics.dart';
 import '../../subscription/presentation/premium.dart';
 import '../../subscription/presentation/subscription_summary.dart';
 import '../../subscription/presentation/subscription_text.dart';
-import 'sync_status_cubit.dart';
 
 /// Account status. A signed-in user sees how they sign in and whether
 /// their data is backed up, then the subscription, then Sign out and

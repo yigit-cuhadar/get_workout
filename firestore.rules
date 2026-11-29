@@ -399,7 +399,7 @@ service cloud.firestore {
     }
 
     // Mirrors FeedbackDraft and FirestoreFeedbackRepository.toMap in
-    // lib/features/feedback.
+    // forge_support; the sources are FeedbackSource in lib/features/feedback.
     function isFeedback(uid, data) {
       return data.keys().hasAll(['uid', 'message', 'source', 'appVersion',
           'platform', 'osVersion', 'deviceModel', 'locale', 'status',
@@ -423,7 +423,7 @@ service cloud.firestore {
         && data.createdAt == request.time;
     }
 
-    // Mirrors FirestoreDeviceRepository.toMap in lib/features/devices;
+    // Mirrors FirestoreDeviceRepository.toMap in forge_messaging;
     // pushToken (FCM's, for test announcements) only once the install has
     // one.
     function isDevice(data) {

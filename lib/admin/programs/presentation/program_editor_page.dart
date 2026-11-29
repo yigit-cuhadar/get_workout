@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:forge_admin/forge_admin.dart';
 
 import '../../../core/grouping.dart';
 import '../../../features/exercises/domain/content_rules.dart';
@@ -14,9 +15,6 @@ import '../../../features/programs/domain/program.dart';
 import '../../admin_router.dart';
 import '../../shell/admin_form.dart';
 import '../../shell/admin_text.dart';
-import '../../shell/editor_status.dart';
-import '../../shell/page_header.dart';
-import '../../shell/problem_card.dart';
 import '../../shell/save_bar.dart';
 import '../../shell/status_tag.dart';
 import 'access_tag.dart';

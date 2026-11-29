@@ -4,7 +4,6 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../domain/paywall_layout.dart';
 import 'subscription_summary.dart';
 
 extension SubscriptionText on AppLocalizations {

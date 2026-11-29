@@ -2,22 +2,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
+import 'package:forge_purchases/forge_purchases.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
-import '../../../core/widgets/settings_group.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../account/presentation/account_auth_page.dart';
 import '../../account/presentation/auth_strings.dart';
-import '../../account/presentation/privacy_section.dart';
+import '../../account/presentation/help_privacy_section.dart';
 import '../../notifications/presentation/reminder_settings_group.dart';
 import '../../settings/presentation/settings_cubit.dart';
 import '../../settings/presentation/settings_section.dart';
 import '../../steps/presentation/connected_apps_group.dart';
 import '../../steps/presentation/health_access_cubit.dart';
 import '../../subscription/presentation/premium_card.dart';
-import '../../subscription/presentation/premium_trial_cubit.dart';
 import 'profile_cubit.dart';
 
 /// The Profile tab: the account header, the Premium card, the profile,
@@ -58,7 +57,7 @@ class ProfilePage extends StatelessWidget {
         providers: [
           BlocProvider(create: (_) => sl<HealthAccessCubit>()),
           // Read, and so loaded, only while the user is free.
-          BlocProvider(create: (_) => sl<PremiumTrialCubit>()..load()),
+          BlocProvider(create: (_) => sl<TrialCubit>()..load()),
         ],
         child: Scaffold(
           appBar: ForgeAppBar(title: l10n.tabProfile),
@@ -84,7 +83,7 @@ class ProfilePage extends StatelessWidget {
                   const ReminderSettingsGroup(),
                   const ConnectedAppsGroup(),
                   const AppearanceGroup(),
-                  const PrivacySection(),
+                  const HelpPrivacySection(),
                   ...devTools,
                 ],
               ),

@@ -7,7 +7,7 @@ import '../domain/app_settings_repository.dart';
 
 /// [AppSettingsRepository] on the callables `appSettingsGet`,
 /// `appSettingsPublish` and `appSettingsHistory`
-/// (`functions/src/app_settings`), which read and write Remote Config
+/// (forge_functions' `app_settings`), which read and write Remote Config
 /// with the Admin SDK.
 class CallableAppSettingsRepository implements AppSettingsRepository {
   const CallableAppSettingsRepository(this._functions);

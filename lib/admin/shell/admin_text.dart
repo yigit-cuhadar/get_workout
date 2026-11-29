@@ -1,5 +1,5 @@
+import 'package:forge_admin/forge_admin.dart';
 import 'package:forge_core/forge_core.dart';
-import 'package:intl/intl.dart';
 
 import '../../features/exercises/domain/vocabulary.dart';
 
@@ -19,24 +19,9 @@ String codeWords(String code) {
 
 String codeLabels(Iterable<Coded> values) => values.map(codeLabel).join(', ');
 
-final _dateTime = DateFormat('yyyy-MM-dd HH:mm');
-
-String dateTimeLabel(DateTime? value) =>
-    value == null ? 'pending' : _dateTime.format(value.toLocal());
-
-/// What the panel says about a failed load or save.
+/// What the panel says about a failed load or save; a missing document is
+/// an exercise, the content most edited.
 String failureMessage(Failure failure) => switch (failure) {
-  PermissionFailure() =>
-    'You are not allowed to edit: this account has no current admin claim.',
-  NetworkFailure() => 'No connection to Firebase. Try again.',
   NotFoundFailure() => 'This exercise does not exist.',
-  AuthFailure(:final code) => switch (code) {
-    'invalid-credential' ||
-    'wrong-password' ||
-    'user-not-found' => 'Wrong email or password.',
-    'too-many-requests' => 'Too many attempts. Try again later.',
-    'invalid-email' => 'That email address is not valid.',
-    _ => 'Sign-in failed: ${failure.message}',
-  },
-  _ => 'Something went wrong: ${failure.message}',
+  _ => adminFailureMessage(failure),
 };

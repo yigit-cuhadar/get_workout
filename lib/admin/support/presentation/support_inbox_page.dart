@@ -1,15 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_core/forge_core.dart';
+import 'package:forge_support/forge_support.dart';
 import 'package:forge_ui/forge_ui.dart';
 
 import '../../shell/page_header.dart';
-import '../domain/support_inbox_repository.dart';
-import '../domain/support_thread.dart';
-import 'new_thread_count_cubit.dart';
 import 'support_format.dart';
-import 'support_inbox_cubit.dart';
-import 'support_thread_cubit.dart';
 
 /// The width of the thread list on the T1 board.
 const _listWidth = 380.0;

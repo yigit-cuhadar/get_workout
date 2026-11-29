@@ -10,7 +10,6 @@ import '../settings/domain/user_settings.dart';
 import '../settings/presentation/app_language.dart';
 import 'data/device_notification_repository.dart';
 import 'data/notification_payloads.dart';
-import 'data/notifications_asked_marker.dart';
 import 'domain/notification_repository.dart';
 import 'domain/notifications_usecases.dart';
 import 'domain/reminder_plan.dart';
@@ -30,6 +29,11 @@ class NotificationsModule implements FeatureModule {
   /// The local notification an announcement shows in front of the app; a
   /// newer one replaces it.
   static const _announcementNotificationId = 300;
+
+  /// User [uid]'s device records, for forge_messaging's `DevicesModule`
+  /// (`bootstrap`); `firestore.rules` matches them as
+  /// `users/{uid}/devices/{installId}`.
+  static String devices(String uid) => 'users/$uid/devices';
 
   @override
   void register(GetIt sl) {
@@ -66,10 +70,13 @@ class NotificationsModule implements FeatureModule {
         return notifications;
       })
       ..registerLazySingleton<NotificationRepository>(
-        () => DeviceNotificationRepository(sl.getAsync<Notifications>(), sl()),
+        () => DeviceNotificationRepository(sl.getAsync<Notifications>()),
       )
       ..registerLazySingleton(
         () => const NotificationsAskedMarker(getApplicationSupportDirectory),
+      )
+      ..registerLazySingleton<NotificationAccessRepository>(
+        () => DeviceNotificationAccess(sl.getAsync<Notifications>(), sl()),
       )
       ..registerFactory(() => GetNotificationAccess(sl()))
       ..registerFactory(() => RequestNotificationAccess(sl()))

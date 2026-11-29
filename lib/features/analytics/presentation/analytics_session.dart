@@ -1,9 +1,8 @@
 import 'dart:async';
 
+import 'package:forge_account/forge_account.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_purchases/forge_purchases.dart';
-
-import '../../account/domain/account_usecases.dart';
 
 import '../../exercises/domain/vocabulary.dart';
 import '../../profile/presentation/profile_cubit.dart';

@@ -1,4 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:forge_notifications/forge_notifications.dart'
+    show NotificationAccessState;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,7 +15,6 @@ import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:get_workout/features/settings/presentation/rest_timer_settings_page.dart';
 import 'package:get_workout/features/settings/presentation/settings_section.dart';
 import 'package:get_workout/features/subscription/presentation/premium_card.dart';
-import 'package:get_workout/features/subscription/presentation/premium_trial_cubit.dart';
 import 'package:get_workout/features/workout/presentation/rest_timer_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -22,14 +23,13 @@ import '../../../component_harness.dart';
 class _SettingsCubit extends MockCubit<SettingsState>
     implements SettingsCubit {}
 
-class _NotificationsCubit extends MockCubit<NotificationsState>
+class _NotificationsCubit extends MockCubit<NotificationAccessState>
     implements NotificationsCubit {}
 
 class _RestTimerCubit extends MockCubit<RestTimerState>
     implements RestTimerCubit {}
 
-class _TrialCubit extends MockCubit<OfferPeriod?>
-    implements PremiumTrialCubit {}
+class _TrialCubit extends MockCubit<OfferPeriod?> implements TrialCubit {}
 
 class _EntitlementCubit extends MockCubit<EntitlementState>
     implements EntitlementCubit {}
@@ -64,7 +64,7 @@ void main() {
   }) {
     when(() => settings.state).thenReturn(SettingsState(shown, loaded: true));
     when(() => notifications.state)
-        .thenReturn(NotificationsState(allowed: allowed, asked: asked));
+        .thenReturn(NotificationAccessState(allowed: allowed, asked: asked));
     return pumpComponent(
       tester,
       MultiBlocProvider(
@@ -321,7 +321,7 @@ void main() {
         MultiBlocProvider(
           providers: [
             BlocProvider<EntitlementCubit>.value(value: entitlement),
-            BlocProvider<PremiumTrialCubit>.value(value: trials),
+            BlocProvider<TrialCubit>.value(value: trials),
           ],
           child: const PremiumCard(),
         ),

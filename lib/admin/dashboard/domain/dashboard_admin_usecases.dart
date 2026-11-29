@@ -17,7 +17,7 @@ class LoadRangeReport implements UseCase<Report, DayRange> {
   const LoadRangeReport(this._repository);
   final AdminDashboardRepository _repository;
 
-  /// `MAX_RANGE_DAYS` in `functions/src/dashboard/dashboard_range.ts`.
+  /// `MAX_RANGE_DAYS` in forge_functions' `dashboard/dashboard_range.ts`.
   static const maxDays = 366;
 
   @override

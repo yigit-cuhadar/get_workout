@@ -6,7 +6,6 @@ import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
 import '../../../core/widgets/choice_sheet.dart';
-import '../../../core/widgets/settings_group.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../programs/presentation/program_text.dart';
 import '../domain/user_settings.dart';
