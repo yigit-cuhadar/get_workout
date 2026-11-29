@@ -9,7 +9,7 @@ import {
 import { logger } from "firebase-functions/v2";
 import { CallableRequest, HttpsError } from "firebase-functions/v2/https";
 
-import { requireAdmin } from "../dashboard/run";
+import { requireAdmin } from "forge_functions";
 import { Exercise, estimateDayS, generate } from "./engine";
 import { Options, Rules, optionsOf, rulesProblems } from "./rules";
 import {
