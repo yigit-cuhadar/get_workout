@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "approved",
   "view": [60, 8],
   "poses": {
     "start": {"pelvis": [0.0, -0.03, 0.465], "pelvis_rot": [14, 0, 0], "lumbar": 0, "chest": 4, "neck": -6, "clavicle": [0, 0], "foot": {"at": [0.13, -0.53], "floor": 0, "yaw": 8}, "knee": [0.1, -1, 0.3], "foot_R": {"pos": [-0.11, 0.245, 0.465], "yaw": 0, "pitch": -100}, "knee_R": [0, -0.3, -1], "hand": {"pos": [0.19, -0.02, 0.06], "fingers": [0, -1, -0.4], "palm": [-1, 0, 0], "curl": 20, "rel": "pelvis"}, "elbow": [1, 0.6, 0]},
@@ -10,7 +10,7 @@
     {"kit": "block", "at": [0, 0.339, 0], "w": 1.4, "d": 0.12, "h": 2.2}
   ],
   "mistakes": [
-    {"line": 0, "status": "draft", "ring": ["lumbar", "pelvis"], "poses": {"stretch": {"pelvis_rot": [8, 0, 0], "lumbar": -16, "chest": -6, "neck": 4}}},
+    {"line": 0, "status": "approved", "ring": ["lumbar", "pelvis"], "poses": {"stretch": {"pelvis_rot": [8, 0, 0], "lumbar": -16, "chest": -6, "neck": 4}}},
     {"line": 1, "shown": false, "why": "How hard a stretch is forced cannot be shown by a pose."}
   ]
 }

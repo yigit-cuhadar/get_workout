@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "approved",
   "view": [60, 8],
   "gear": [
     {"kit": "reverse_hyper_pendulum"}
@@ -13,7 +13,7 @@
   },
   "keys": [[0, "bottom"], [0.3, "a1"], [0.6, "a2"], [0.9, "a3"], [1.2, "top"], [1.5, "top"], [1.95, "a3"], [2.4, "a2"], [2.85, "a1"], [3.3, "bottom"], [3.7, "bottom"]],
   "mistakes": [
-    {"line": 0, "status": "draft", "ring": ["hip_L", "hip_R"], "poses": {"swing": {"extends": "bottom", "foot": {"pos": [0.0981, 0.02, 0.3396], "yaw": 0, "pitch": 49}, "foot_R": {"pos": [-0.0981, 0.02, 0.3396], "yaw": 0, "pitch": 49}, "knee": [0.0, -0.9945, 0.1045]}, "back": {"extends": "bottom", "foot": {"pos": [0.0981, 0.3653, 0.3759], "yaw": 0, "pitch": 73}, "foot_R": {"pos": [-0.0981, 0.3653, 0.3759], "yaw": 0, "pitch": 73}, "knee": [0.0, -0.9511, -0.309]}}, "keys": [[0, "bottom"], [0.3, "a1"], [0.6, "a2"], [0.9, "a3"], [1.2, "top"], [1.5, "top"], [1.7, "a3"], [1.9, "a2"], [2.1, "a1"], [2.3, "swing"], [2.55, "back"], [2.8, "swing"], [3.05, "bottom"], [3.45, "bottom"]]},
-    {"line": 1, "status": "draft", "ring": ["lumbar", "pelvis"], "poses": {"top": {"extends": "bottom", "pelvis_rot": [74, 0, 0], "lumbar": 16, "foot": {"pos": [0.0981, 0.9285, 1.3075], "yaw": 0, "pitch": 155}, "foot_R": {"pos": [-0.0981, 0.9285, 1.3075], "yaw": 0, "pitch": 155}, "knee": [0.0, 0.1736, -0.9848]}, "a3": {"extends": "bottom", "pelvis_rot": [82, 0, 0], "lumbar": 8, "foot": {"pos": [0.0981, 0.9011, 0.9082], "yaw": 0, "pitch": 127}, "foot_R": {"pos": [-0.0981, 0.9011, 0.9082], "yaw": 0, "pitch": 127}, "knee": [0.0, -0.309, -0.9511]}}}
+    {"line": 0, "status": "approved", "ring": ["hip_L", "hip_R"], "poses": {"swing": {"extends": "bottom", "foot": {"pos": [0.0981, 0.02, 0.3396], "yaw": 0, "pitch": 49}, "foot_R": {"pos": [-0.0981, 0.02, 0.3396], "yaw": 0, "pitch": 49}, "knee": [0.0, -0.9945, 0.1045]}, "back": {"extends": "bottom", "foot": {"pos": [0.0981, 0.3653, 0.3759], "yaw": 0, "pitch": 73}, "foot_R": {"pos": [-0.0981, 0.3653, 0.3759], "yaw": 0, "pitch": 73}, "knee": [0.0, -0.9511, -0.309]}}, "keys": [[0, "bottom"], [0.3, "a1"], [0.6, "a2"], [0.9, "a3"], [1.2, "top"], [1.5, "top"], [1.7, "a3"], [1.9, "a2"], [2.1, "a1"], [2.3, "swing"], [2.55, "back"], [2.8, "swing"], [3.05, "bottom"], [3.45, "bottom"]]},
+    {"line": 1, "status": "approved", "ring": ["lumbar", "pelvis"], "poses": {"top": {"extends": "bottom", "pelvis_rot": [74, 0, 0], "lumbar": 16, "foot": {"pos": [0.0981, 0.9285, 1.3075], "yaw": 0, "pitch": 155}, "foot_R": {"pos": [-0.0981, 0.9285, 1.3075], "yaw": 0, "pitch": 155}, "knee": [0.0, 0.1736, -0.9848]}, "a3": {"extends": "bottom", "pelvis_rot": [82, 0, 0], "lumbar": 8, "foot": {"pos": [0.0981, 0.9011, 0.9082], "yaw": 0, "pitch": 127}, "foot_R": {"pos": [-0.0981, 0.9011, 0.9082], "yaw": 0, "pitch": 127}, "knee": [0.0, -0.309, -0.9511]}}}
   ]
 }
