@@ -2030,5 +2030,20 @@
       {"cyl": [[-0.03, 0.62, 1.59], [0.03, 0.62, 1.59]], "r": 0.05, "colour": "steel"},
       {"cyl": [[0, 0.6, 1.64], [0, 0.06, 1.64]], "r": 0.006, "colour": "steel"}
     ]
+  },
+  "hamstring_stretch_band_sole": {
+    "status": "draft",
+    "values": {"side": "L", "xa": 0.1, "xb": -0.06, "sy": -0.12, "sz": -0.12, "ea": 0, "eo": 0, "el": 0.05, "er": -0.05},
+    "pieces": [
+      {"cyl": [{"foot": "$side", "at": ["$xa", "$sy", "$sz"]}, {"foot": "$side", "at": ["$xb", "$sy", "$sz"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"foot": "$side", "at": ["$xa", "$sy", "$sz"]}, {"hand": "L", "at": ["$ea", "$eo", "$el"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"hand": "L", "at": ["$ea", "$eo", "$el"]}, {"hand": "L", "at": [0, 0, 0]}], "r": 0.009, "colour": "pad"},
+      {"ball": {"hand": "L", "at": ["$ea", "$eo", "$el"]}, "r": 0.009, "colour": "pad"},
+      {"cyl": [{"foot": "$side", "at": ["$xb", "$sy", "$sz"]}, {"hand": "R", "at": ["$ea", "$eo", "$er"]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"hand": "R", "at": ["$ea", "$eo", "$er"]}, {"hand": "R", "at": [0, 0, 0]}], "r": 0.009, "colour": "pad"},
+      {"ball": {"hand": "R", "at": ["$ea", "$eo", "$er"]}, "r": 0.009, "colour": "pad"},
+      {"cyl": [{"hand": "L", "at": [0, 0, -0.05]}, {"hand": "L", "at": [0, 0, 0.05]}], "r": 0.009, "colour": "pad"},
+      {"cyl": [{"hand": "R", "at": [0, 0, -0.05]}, {"hand": "R", "at": [0, 0, 0.05]}], "r": 0.009, "colour": "pad"}
+    ]
   }
 }

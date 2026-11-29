@@ -1,5 +1,5 @@
 {
-  "status": "approved",
+  "status": "review",
   "view": [
     25,
     8
@@ -331,7 +331,7 @@
   "mistakes": [
     {
       "line": 0,
-      "status": "approved",
+      "status": "review",
       "ring": [
         "elbow_L",
         "elbow_R"
@@ -355,8 +355,8 @@
           ],
           "hand_R": {
             "pos": [
-              0.117,
-              -0.33,
+              0.037,
+              -0.36,
               1.073
             ],
             "fingers": [
@@ -372,8 +372,8 @@
           },
           "hand": {
             "pos": [
-              0.273,
-              -0.322,
+              0.193,
+              -0.352,
               0.917
             ],
             "fingers": [
