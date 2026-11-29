@@ -2,6 +2,9 @@
 
   python3 validate.py [exercise id ...]     (default: every recipe)
 
+A fixture's recipe (a path to its .json) is checked with its own kits and
+without the catalogue.
+
 Reads the rigs preview.sh built in build/animation; without them only the
 files' shape is checked. Exits 1 when anything is wrong.
 """
@@ -12,14 +15,14 @@ import sys
 import numpy as np
 
 import recipe
-from pose import SIDES, Rig, normalized
+from pose import SIDES, Rig, normalized, on_floor
 
 REACH = 0.005  # metres a hand or foot may end from its target
 FLOOR = -0.001
-POSE_KEYS = {"pelvis", "pelvis_rot", "lumbar", "chest", "neck", "head", "clavicle", "hand", "elbow", "foot", "knee"}
+POSE_KEYS = {"pelvis", "pelvis_rot", "lumbar", "chest", "neck", "head", "clavicle", "hand", "elbow", "foot", "knee", "values"}
 POSE_KEYS |= {f"{k}_{side}" for k in ("clavicle", "hand", "elbow", "foot", "knee") for side, _ in SIDES}
 
-catalogue, kits = recipe.catalogue(), recipe.kits()
+catalogue = recipe.catalogue()
 rigs = {
     body: Rig(path)
     for body in ("male", "female")
@@ -33,25 +36,45 @@ def check(name):
     def bad(text):
         problems.append(f"{name}: {text}")
 
-    if name not in catalogue:
+    fixture = name.endswith(".json")
+    if not fixture and name not in catalogue:
         return bad("no such exercise in the catalogue")
-    spec = recipe.load(name)
+    spec, kits = recipe.load(name), recipe.kits_for(name)
     if spec.get("status") not in recipe.STATUSES:
         bad(f"status is {spec.get('status')!r}")
     if spec.get("status") == "fix" and not spec.get("note"):
         bad("a fix needs the owner's note")
-    for use in spec["gear"]:
+    every_use = spec["gear"] + [use for m in spec["mistakes"] for use in m.get("gear", [])]
+    for use in every_use:
         if set(use) - {"kit", "at", "turn"} - set(kits.get(use.get("kit"), {}).get("values", {})):
             bad(f"gear {use} is not a kit with its values: gear is designed in _kits.json only")
         elif use["kit"] not in kits:
             bad(f"no kit {use['kit']!r}")
         elif spec["status"] in ("review", "approved") and kits[use["kit"]]["status"] != "approved":
             bad(f"kit {use['kit']!r} is not approved yet")
+        elif set(kits[use["kit"]].get("cycle", {})) - set(kits[use["kit"]].get("values", {})):
+            bad(f"kit {use['kit']!r} cycles values it does not declare")
+    # A pose value is a number a kit of the recipe declares as a number.
+    declared = {
+        k
+        for use in every_use
+        for k, v in kits.get(use["kit"], {}).get("values", {}).items()
+        if isinstance(v, (int, float))
+    }
+    travel = spec.get("travel")
+    if travel is not None and (len(travel) != 2 or not all(isinstance(v, (int, float)) for v in travel)):
+        bad(f"travel {travel} is not [x, y] metres")
     for pose_name, pose in recipe.poses_of(spec).items():
         if set(pose) - POSE_KEYS:
             bad(f"pose {pose_name!r} has unknown fields {sorted(set(pose) - POSE_KEYS)}")
+        for value, number in pose.get("values", {}).items():
+            if value not in declared or not isinstance(number, (int, float)):
+                bad(f"pose {pose_name!r} sets {value!r}, which no kit of the recipe declares as a number")
+        for hand in ("hand", "hand_L", "hand_R"):
+            if len(pose.get(hand, {}).get("thumb", (0, 0))) != 2:
+                return bad(f"pose {pose_name!r}: a thumb is [roll, swing]")
 
-    lines = catalogue[name]["l10n"]["en"].get("mistakes", [])
+    lines = catalogue[name]["l10n"]["en"].get("mistakes", []) if not fixture else [m["line"] for m in spec["mistakes"]]
     seen = [m["line"] for m in spec["mistakes"]]
     if len(set(seen)) != len(seen) or any(not 0 <= line < len(lines) for line in seen):
         bad(f"mistake lines {seen} do not match the catalogue's {len(lines)}")
@@ -64,23 +87,33 @@ def check(name):
         elif not mistake.get("why"):
             bad(f"mistake {mistake['line']} is not shown and does not say why")
 
-    clips = [("correct form", recipe.clip(spec), [])]
+    clips = [(None, "correct form", recipe.clip(spec), [])]
     clips += [
-        (f"mistake {m['line']}", recipe.clip(spec, i), m["ring"])
+        (i, f"mistake {m['line']}", recipe.clip(spec, i), m["ring"])
         for i, m in enumerate(spec["mistakes"])
         if m.get("shown", True)
     ]
-    gear = recipe.gear_of(spec["gear"])
-    for label, keys, ring in clips:
+    for mistake, label, keys, ring in clips:
         times = [t for t, _ in keys]
-        if times[0] != 0 or times != sorted(times) or keys[0][1] is not keys[-1][1]:
-            bad(f"{label}: keys must start at 0, run forward and end on the first pose")
+        if times[0] != 0 or times != sorted(times):
+            bad(f"{label}: keys must start at 0 and run forward")
+        cycles = {k: v for use in recipe.uses_of(spec, mistake) for k, v in kits.get(use["kit"], {}).get("cycle", {}).items()}
+        if not ends_where_it_starts(keys, travel, cycles):
+            bad(f"{label}: keys must end on the first pose" + (", every foot travel further on" if travel else ""))
+        gear = recipe.gear_of(spec, mistake, kits)
+
+        def at_key(t, pose):
+            pose = normalized(pose)
+            return on_floor(pose, np.asarray(travel, float) * t / times[-1]) if travel else pose
+
         for body, rig in rigs.items():
             if set(ring) - set(rig.bones):
                 bad(f"{label}: no joints {sorted(set(ring) - set(rig.bones))}")
-            first = rig.solve(normalized(keys[0][1]))
+            start = normalized(keys[0][1])
+            first = (*rig.solve(start), start["values"])
             for t, pose in keys:
-                solved = rig.solve(normalized(pose))
+                pose = at_key(t, pose)
+                solved = (*rig.solve(pose), pose["values"])
                 for limb, miss in rig.missed.items():
                     if miss > REACH:
                         bad(f"{label} at {t}s on the {body} body: {limb} ends {miss * 100:.1f} cm short of its target")
@@ -90,7 +123,8 @@ def check(name):
                     if kind == "box" and low < FLOOR:
                         bad(f"{label} at {t}s: a box of the gear goes {-low * 100:.1f} cm under the floor")
         # A foot that stands does not slide: it may turn on the spot, and it
-        # stands somewhere else only after a key that lifts it.
+        # stands somewhere else only after a key that lifts it. With travel
+        # the feet are given in the floor's frame, so this holds there.
         for side, _ in SIDES:
             feet = [normalized(pose)[f"foot_{side}"] for _, pose in keys]
             for here, there in zip(feet, feet[1:]):
@@ -100,8 +134,38 @@ def check(name):
                     bad(f"{label}: foot {side} steps to or from a foot given in a bone")
 
 
+def ends_where_it_starts(keys, travel, cycles):
+    """The last key is the first pose, or, with travel or a kit's cycle, one
+    that is the same in the body's frame and modulo the cycles."""
+    first, last = keys[0][1], keys[-1][1]
+    if first is last:
+        return not travel or not any(travel)
+    if not travel and not cycles:
+        return False
+    a, b = normalized(first), normalized(last)
+    if travel:
+        b = on_floor(b, np.asarray(travel, float))
+    values_a, values_b = a.pop("values"), b.pop("values")
+    if set(values_a) != set(values_b):
+        return False
+    for name, va in values_a.items():
+        period = cycles.get(name)
+        turned = (values_b[name] - va) % period if period else values_b[name] - va
+        if not (np.isclose(turned, 0) or (period and np.isclose(turned, period))):
+            return False
+
+    def same(x, y):
+        if isinstance(x, dict):
+            return set(x) == set(y) and all(same(x[k], y[k]) for k in x)
+        if isinstance(x, np.ndarray) and isinstance(y, np.ndarray):
+            return x.shape == y.shape and np.allclose(x, y)
+        return x == y
+
+    return same(a, b)
+
+
 names = sys.argv[1:] or sorted(f[:-5] for f in os.listdir(recipe.RECIPES) if not f.startswith("_"))
-for kit_name, kit in kits.items():
+for kit_name, kit in recipe.kits().items():
     if kit.get("status") not in ("draft", "approved"):
         problems.append(f"kit {kit_name}: status is {kit.get('status')!r}")
 for name in names:

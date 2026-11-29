@@ -1644,6 +1644,19 @@ files, not here.
   rendered on its own and checked before any exercise uses it; a change to a kit changes every exercise using it, so those are
   rendered again. Under every exercise lies a light floor disc with the
   body's soft shadow, in the preview and in the app.
+- **Format additions** (2026-11-30, `forge_motion` follows; fixtures in
+  `tool/animation/fixtures/`, rendered by `preview.sh` from their path):
+  a gear point may sit on any bone (`{"bone", "at"}`, as on a foot), or
+  turn about a line between two points by degrees (`{"turn", "about",
+  "by"}`: a kettlebell flipping onto the forearm, a jump rope's arc). A
+  pose may set kit values (`values`), which blend from key to key like the
+  pose; a kit may `cycle` a value, so a loop ends a whole turn on. A
+  mistake may bring its own `gear`; a mover may measure `from` a named
+  pose. A recipe with `travel` moves over the floor: its feet are given on
+  the floor, which slides back under the body at an even speed, and
+  `floor_mark` lines across the travel (|travel| / n apart, n the nearest
+  whole number to |travel| / 0.5 m, cut to the disc) move with it; the
+  disc, shadow and gear stay with the body.
 - **Status** (in the recipe file): `draft` (being written), `review`
   (rendered, waiting for the Reviewer), `approved`, `fix` with the
   owner's `note`. A mistake carries its own status. Only `approved`
@@ -1713,7 +1726,10 @@ files, not here.
 - **Hands** (2026-11-26): the grip point is 6.4 cm from the wrist along
   the fingers and 3.6 cm into the palm, where two finger joints curled 75
   degrees each close round a 28 mm bar; the thumb turns about its base by
-  1.2 times the curl. A bar grip uses `curl` 75. A hand that holds the bar
+  1.2 times the curl, or as the hand's `thumb` [roll, swing] says
+  (2026-11-30): roll about the fingers' direction toward the palm, swing
+  about the palm's normal toward the little finger; a pinch on a plate's
+  rim is `curl` about 10, `thumb` about [100, 30]. A bar grip uses `curl` 75. A hand that holds the bar
   elsewhere says so with `hold` ([along the fingers, into the palm]): the
   front squat's rack rests the bar on the fingers (`hold` [0.10, 0.028],
   `curl` 30). The same numbers live in `forge_motion`; the two change

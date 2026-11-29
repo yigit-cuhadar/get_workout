@@ -7,9 +7,15 @@ degrees. A pose is a dict:
   pelvis_rot  (pitch, yaw, roll); pitch leans forward, yaw turns left
   lumbar, chest, neck, head   (pitch, yaw, roll) against the parent
   clavicle    (elevation, protraction) of both shoulders
-  hand        {pos, fingers, palm, curl, hold?}: the grip point, the directions the
-              fingers and the palm face, and how far the fingers close;
-              hold moves the grip point (see GRIP)
+  hand        {pos, fingers, palm, curl, hold?, thumb?}: the grip point, the
+              directions the fingers and the palm face, and how far the
+              fingers close; hold moves the grip point (see GRIP); thumb is
+              [roll, swing] in degrees, turning the thumb about its base:
+              roll about the fingers' direction, toward the palm (default
+              1.2 x curl), then swing about the palm's normal, toward the
+              little finger so the thumb opposes the fingers (default 0).
+              A pinch on a plate's rim: curl about 10, thumb about [100, 30]:
+              the fingers on the near face, the thumb on the far one
   elbow       where the elbow points
   foot        {pos, yaw, pitch, roll}: the ankle, the toe-out, the toes-down
               angle and how far the sole turns inward; a standing foot gives
@@ -18,11 +24,15 @@ degrees. A pose is a dict:
               on the spot from one key to the next (a pivot); to stand
               somewhere else it is lifted in a key between (a step)
   knee        where the knee points (default: over the toes)
+  values      {name: number} for the kits' values (see recipe.py)
 
 `hand`, `elbow`, `foot`, `knee` and `clavicle` describe the left side and are
 mirrored to the right; `hand_R` and the like override one side. A hand or
 foot with `rel` names the bone its position, its directions and its elbow or
 knee are given in.
+
+A recipe with `travel` gives every foot that is not in a bone in the
+floor's frame, which moves back under the body: see `on_floor`.
 """
 
 import json
@@ -137,6 +147,7 @@ def normalized(pose):
     out = {
         "pelvis": pose["pelvis"],
         "pelvis_rot": pose.get("pelvis_rot", np.zeros(3)),
+        "values": pose.get("values", {}),
     }
     for joint in ("lumbar", "chest", "neck", "head"):
         angles = pose.get(joint, np.zeros(3))
@@ -157,7 +168,7 @@ def normalized(pose):
             out[f"{key}_{side}"] = value
         foot = out[f"foot_{side}"]
         out[f"foot_{side}"] = {"yaw": np.float64(10), "pitch": np.float64(0), "roll": np.float64(0), "floor": np.float64(0), "rel": None} | foot
-        out[f"hand_{side}"] = {"curl": np.float64(0), "rel": None, "hold": np.array(GRIP)} | out[f"hand_{side}"]
+        out[f"hand_{side}"] = {"curl": np.float64(0), "rel": None, "hold": np.array(GRIP), "thumb": None} | out[f"hand_{side}"]
     return out
 
 
@@ -266,8 +277,14 @@ class Rig:
             R[f"wrist_{side}"] = rot_axis(wrist - elbow, twist * 2 / 3) @ swing
             p[f"upper_arm_{side}"], p[f"forearm_{side}"] = shoulder, elbow
             p[f"wrist_{side}"], p[f"hand_{side}"] = (elbow + wrist) / 2, wrist
-            # The thumb closes round the fingers' direction, toward the palm.
-            R[f"thumb_{side}"] = rot_axis(fingers, sign * np.radians(hand["curl"]) * 1.2) @ R[f"hand_{side}"]
+            # The thumb closes round the fingers' direction, toward the palm,
+            # and swings about the palm's normal to oppose the fingers.
+            if hand["thumb"] is None:
+                R[f"thumb_{side}"] = rot_axis(fingers, sign * np.radians(hand["curl"]) * 1.2) @ R[f"hand_{side}"]
+            else:
+                roll, swing = hand["thumb"]
+                R[f"thumb_{side}"] = rot_axis(fingers, sign * np.radians(roll)) @ R[f"hand_{side}"]
+                R[f"thumb_{side}"] = rot_axis(hand_frame[:, 1], -sign * np.radians(swing)) @ R[f"thumb_{side}"]
             for bone, parent in (("fingers", "hand"), ("fingertips", "fingers"), ("thumb", "hand")):
                 p[f"{bone}_{side}"] = p[f"{parent}_{side}"] + R[f"{parent}_{side}"] @ (h[f"{bone}_{side}"] - h[f"{parent}_{side}"])
 
@@ -322,16 +339,20 @@ def ease(t):
     return t * t * (3 - 2 * t)
 
 
-def pose_at(keys, time):
-    """The pose at `time` seconds from [(time, normalized pose), ...].
+def pose_at(keys, time, travel=None):
+    """The pose at `time` seconds from [(time, normalized pose), ...], moved
+    `travel` metres per loop over the floor (see `on_floor`).
 
     The motion eases in and out only where it rests: at the first and last
     key, at a key that holds (the same pose as its neighbour) and where it
     turns back (the poses before and after are the same). It passes through
     every other key at speed, so a mid pose shapes the path without a stop.
     The same pose is the same object; `keyed` makes the keys.
+
+    The pose's `values` come out as (values of the key before, of the key
+    after, how far between): each kit fills in its own before blending.
     """
-    last = len(keys) - 1
+    last, clock = len(keys) - 1, time
 
     def rests(k):
         if k in (0, last):
@@ -362,13 +383,39 @@ def pose_at(keys, time):
             if here["rel"] is not None or there["rel"] is not None:
                 raise ValueError(f"{foot} cannot step to or from a foot given in a bone")
             a, b = ({**pose, foot: lifted(pose[foot])} for pose in (a, b))
-    pose = lerp(a, b, (time - t0) / (t1 - t0))
+    for side, _ in SIDES:
+        # A thumb given in one key only turns from the other's default.
+        hand = f"hand_{side}"
+        if (a[hand]["thumb"] is None) != (b[hand]["thumb"] is None):
+            a, b = ({**pose, hand: {**pose[hand], "thumb": thumb(pose[hand])}} for pose in (a, b))
+    between = (time - t0) / (t1 - t0)
+    pose = lerp({k: v for k, v in a.items() if k != "values"}, b, between)
+    pose["values"] = (a["values"], b["values"], between)
     for side, _ in SIDES:
         # A hand that stays where it is (on the floor, on a fixed bar) keeps
         # its place; one that moves keeps the arm's stretch between the keys,
         # so a straight arm swings as a straight arm instead of along a chord.
         if np.array_equal(a[f"hand_{side}"]["pos"], b[f"hand_{side}"]["pos"]):
             pose[f"hand_{side}"]["reach"] = None
+    return on_floor(pose, np.asarray(travel, float) * clock / keys[-1][0]) if travel else pose
+
+
+def thumb(hand):
+    """A hand's [roll, swing], its default when the pose gives none."""
+    return np.array([hand["curl"] * 1.2, 0.0]) if hand["thumb"] is None else hand["thumb"]
+
+
+def on_floor(pose, moved):
+    """A pose of a recipe with travel, `moved` [x, y] metres into its loop:
+    the floor has moved back under the body by that much, so every foot not
+    given in a bone, standing or lifted, is drawn that much further back."""
+    pose = dict(pose)
+    for side, _ in SIDES:
+        foot = pose[f"foot_{side}"]
+        if "at" in foot:
+            pose[f"foot_{side}"] = foot | {"at": foot["at"] - moved}
+        elif foot["rel"] is None:
+            pose[f"foot_{side}"] = foot | {"pos": foot["pos"] - (*moved, 0)}
     return pose
 
 

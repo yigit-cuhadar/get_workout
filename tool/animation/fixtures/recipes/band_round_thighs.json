@@ -1,0 +1,114 @@
+{
+ "status": "approved",
+ "view": [
+  35,
+  8
+ ],
+ "poses": {
+  "top": {
+   "pelvis": [
+    0,
+    0,
+    0.97
+   ],
+   "pelvis_rot": [
+    3,
+    0,
+    0
+   ],
+   "lumbar": 0,
+   "chest": 0,
+   "neck": 0,
+   "foot": {
+    "at": [
+     0.15,
+     0.04
+    ],
+    "floor": 0,
+    "yaw": 20
+   },
+   "hand": {
+    "pos": [
+     0.3,
+     -0.25,
+     -0.1
+    ],
+    "fingers": [
+     0,
+     -1,
+     0
+    ],
+    "palm": [
+     -1,
+     0,
+     0
+    ],
+    "curl": 30,
+    "rel": "chest"
+   },
+   "elbow": [
+    1,
+    0.3,
+    -0.5
+   ],
+   "clavicle": [
+    0,
+    0
+   ],
+   "knee": [
+    0.2,
+    -1,
+    0
+   ]
+  },
+  "bottom": {
+   "extends": "top",
+   "pelvis": [
+    0,
+    0.22,
+    0.55
+   ],
+   "pelvis_rot": [
+    35,
+    0,
+    0
+   ],
+   "lumbar": 3,
+   "chest": 3,
+   "neck": -22,
+   "knee": [
+    0.5,
+    -1,
+    0
+   ]
+  }
+ },
+ "keys": [
+  [
+   0,
+   "top"
+  ],
+  [
+   1.4,
+   "bottom"
+  ],
+  [
+   1.7,
+   "bottom"
+  ],
+  [
+   2.8,
+   "top"
+  ],
+  [
+   3.1,
+   "top"
+  ]
+ ],
+ "gear": [
+  {
+   "kit": "thigh_band"
+  }
+ ],
+ "mistakes": []
+}
