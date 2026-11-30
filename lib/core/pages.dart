@@ -23,8 +23,8 @@ class _SheetRoute<T> extends CupertinoSheetRoute<T> {
       );
 
   // So its ForgeAppBar shows close, as on the full-screen dialog this
-  // sheet is elsewhere. A page below steps back still: AppPage allows it,
-  // go_router's own pages always do.
+  // sheet is elsewhere. A page below steps back still: forge_ui's AppPage
+  // allows it, go_router's own pages always do.
   @override
   bool get fullscreenDialog => true;
 
@@ -115,7 +115,7 @@ class DragToClose extends StatefulWidget {
 }
 
 class _DragToCloseState extends State<DragToClose> {
-  // As the edge swipe's (_AskingSwipe): a fling in page heights per
+  // As the edge swipe of forge_ui's AppPage: a fling in page heights per
   // second, and how long the page takes to settle.
   static const _minFling = 1.0;
   static const _settle = Duration(milliseconds: 350);

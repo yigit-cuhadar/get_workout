@@ -178,3 +178,20 @@ Widget muscleLegendMain(BuildContext context) => const Padding(
   padding: EdgeInsets.all(Gap.md),
   child: MuscleLegend(main: [Muscle.quads]),
 );
+
+@widgetbook.UseCase(name: 'Filling a question page', type: MuscleModel)
+Widget muscleModelQuestion(BuildContext context) => OnboardingQuestion(
+  step: 2,
+  count: 6,
+  onBack: () {},
+  backLabel: 'Back',
+  counterLabel: '3 / 6',
+  body: const OnboardingQuestionBody.filled(
+    eyebrow: 'Generate a program',
+    title: 'Any areas to focus on?',
+    info: 'They get more sets. Tap up to 2, or none.',
+    answer: MuscleModel.loading(),
+  ),
+  actionLabel: 'Continue',
+  onAction: () {},
+);

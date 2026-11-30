@@ -1,16 +1,16 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:forge_core/forge_core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:forge_core/forge_core.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../analytics/domain/analytics.dart';
 import '../../exercises/domain/exercise.dart';
 import '../../exercises/presentation/vocabulary_labels.dart';
 import '../../programs/domain/program.dart';
 import '../../programs/presentation/program_text.dart';
-import '../../analytics/domain/analytics.dart';
 import '../../subscription/presentation/premium.dart';
 import '../domain/workout.dart';
 import 'active_workout_cubit.dart';

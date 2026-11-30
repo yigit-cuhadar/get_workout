@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:forge_ui/forge_ui.dart';
-
 import 'package:intl/intl.dart';
 
 import '../../../l10n/app_localizations.dart';

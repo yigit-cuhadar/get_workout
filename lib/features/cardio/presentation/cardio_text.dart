@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:forge_ui/forge_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../settings/domain/user_settings.dart';
