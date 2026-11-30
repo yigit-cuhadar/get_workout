@@ -8,10 +8,10 @@ the sections they point to.
 Updated 2026-11-30. Keep this block and Open true with every change.
 
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
-  1.0.0 (build 7) submitted to App Review 2026-11-24, result unknown;
-  TestFlight builds 8-15 followed (to 2026-11-27). 403 of 419 live exercises
-  have an approved animation; the other 16 are reviewed (2026-11-30) and wait
-  at `review` for an app build with Forge v0.68.0 (pinned). Android builds
+  1.0.0 is in App Review with build 298 (Forge v0.70.0), resubmitted
+  2026-11-30 in place of build 7, which could not draw the last 16
+  animations. All 419 live exercises have an approved animation, on dev and
+  prod (2026-11-30). Android builds
   and runs (2026-11-29, emulator, dev); release bundles are signed with the
   upload key; the Play service account exists; the Play Console account is
   in verification. `functions/` uses forge_functions' release asset. Forge
@@ -22,10 +22,8 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   weekly sets by training days, supersets as one block, no workout volume in
   kg) are checked on the simulator, not on the phone.
 - **Next**:
-  1. The last 16 animations, once an app build with Forge v0.68.0 is out
-     (Open › Animations waiting for a build).
-  2. The App Review result, then what waits on it (Open › Waits outside).
-  3. Google Play, once the owner has created the app there (Open › Waits
+  1. The App Review result, then what waits on it (Open › Waits outside).
+  2. Google Play, once the owner has created the app there (Open › Waits
      outside › Google Play).
 - **Waits on the owner**: rest alert and rest card on the phone; Apple trader
   status for the EU; two playback details to draw and ask; real-device
@@ -202,7 +200,7 @@ Group 15, exercise animations (Feature notes › Exercise animations, whose
 - [x] Solver on the phone — pose solver and gear builder in Dart (`forge_motion`)
 - [x] Recipes in Firestore — the import writes approved recipes to `exercises/{id}/animation/main`, rules, the app reads and caches them
 - [x] Animations in the app — Exercise detail's first card (movement and muscles tabs, mistake chips), the workout's play button and sheet, both body models
-- [ ] All exercises — batches by family, most popular first, each with correct form and mistakes, each batch passing the checks — every live exercise has an approved recipe (403 of 419; 16 wait for a build, Open)
+- [x] All exercises — batches by family, most popular first, each with correct form and mistakes, each batch passing the checks — every live exercise has an approved recipe
 
 After release (owner's list; not before the first release):
 - Health improvements.
@@ -221,12 +219,9 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Next Forge upgrade** (from v0.69.0): forge_account's `AccountModule`,
-  `ConsentCubit` and `ConsentState` require `collectUnanswered`; GetWorkout
-  is opt-out, so pass `true` (`AppAccountModule`, and
-  `test/app/answered_consent.dart`, `router_test.dart`). `AccountModule` no
-  longer takes or registers `telemetry`: drop `telemetry:` there and
-  register `Telemetry` in `lib/app/bootstrap.dart`.
+- **Next Forge upgrade** (from v0.70.0): copy the template's "Docs match
+  the repo" step into `.github/workflows/ci.yml`; it needs a pinned Forge
+  commit with `tools/docs_check.py`.
 - **Prod dashboard refresh**: the prod Paywall test card fills at the next
   `dashboardNightly` run or a Refresh in the prod panel; the query ran on
   dev 2026-11-30 (Feature notes › Analytics › Dashboard page).
@@ -234,15 +229,6 @@ behaviour and traps are under Feature notes.
   front of you", but a head-side anchor assists the curl; the recipe
   anchors it past the feet (2026-11-29). Correct the line in every
   language.
-- **Animations waiting for a build** (2026-11-30): 16 reviewed recipes stay
-  at `review` (admins see them as drafts) because installed builds cannot
-  draw their new fields. Once an app build with Forge v0.68.0+ is out: set
-  them and their 13 draft kits to `approved`, merge branch
-  `content/battle-rope-flicks` (the battle rope's "using only the hands"
-  mistake on its own gear, measured `from` a flick pose, which installed
-  builds would draw wrong), then import to dev and prod. The recipes are the
-  16 with status `review` in `content/animations/`. Accepted: the muscle-up's ring and strap rest on the
-  arm up to the tube's radius; the pinch thumb hooks over the plate's rim.
 - **Animations, travelling loops ease at their ends** (2026-11-30): the clip
   eases at its first and last key while the floor moves evenly, so feet and
   floor drift apart up to ~12 cm mid-loop; pre-warping the keys breaks the
@@ -338,9 +324,10 @@ behaviour and traps are under Feature notes.
 
 ### Waits outside
 
-- **App Review of 1.0.0 (build 7)**: submitted 2026-11-24 with both
-  subscriptions, manual release; WAITING_FOR_REVIEW on 2026-11-25, not
-  looked at since. Record the result here and in Now.
+- **App Review of 1.0.0 (build 298)**: resubmitted 2026-11-30 with both
+  subscriptions, manual release, through the API (the version, the
+  subscription group version and both subscription versions as review
+  submission items). Record the result here and in Now.
 - **Turkish App Store listing**, once the review ends: the approved text is
   `store/app_store_tr.txt`; enter it with Turkey added and Turkish
   screenshots.
@@ -1395,9 +1382,7 @@ Looks and screen text are in the studio and ARB files.
 - **Where it stands** (keep this entry current): built end to end;
   animations play in exercise detail and on the open workout card for
   every approved recipe, solved on the phone by `forge_motion`. Approved:
-  403 of 419 live exercises and all 89 kits; dev and prod hold all of them
-  since 2026-11-29. The other 16 wait for the format additions to be
-  released and their recipes written (Open).
+  all 419 live exercises and their kits, on dev and prod.
 - **Tools** (`tool/animation/`; prerequisites under Operations; each
   script's header says what it does, `recipe.py`'s is the recipe and kit
   format reference): `preview.sh <exercise id> [keys|loop|hands]
