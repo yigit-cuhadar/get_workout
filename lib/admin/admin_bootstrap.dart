@@ -6,6 +6,7 @@ import 'package:forge_core/forge_core.dart';
 
 import '../app/functions_region.dart';
 import '../features/exercises/domain/content_rules.dart';
+import '../features/subscription/domain/paywall_layout.dart';
 import 'admin_functions.dart';
 import 'admin_router.dart';
 import 'app_settings_keys.dart';
@@ -56,6 +57,12 @@ const dashboardSetup = DashboardSetup(
     FunnelStep('paywallSeen', 'Paywall seen'),
   ],
   metrics: WorkoutMetrics(),
+  // `dashboardConfig.paywallTest` counts these arms and plans.
+  paywallTest: PaywallTestSetup(
+    key: paywallLayoutKey,
+    arms: {'a': 'A · List', 'b': 'B · Cards', 'c': 'C · Single'},
+    plans: {'yearly': 'Yearly', 'monthly': 'Monthly'},
+  ),
 );
 
 final appSettingsSetup = AppSettingsSetup(

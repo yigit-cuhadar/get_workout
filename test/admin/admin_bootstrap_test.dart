@@ -132,4 +132,15 @@ void main() {
       ],
     );
   });
+
+  test("the dashboard's paywall test labels every layout", () {
+    final test = dashboardSetup.paywallTest!;
+    expect(test.key, 'paywall_layout');
+    // `dashboardConfig.paywallTest` in functions/src/config.ts.
+    expect(test.arms, {'a': 'A · List', 'b': 'B · Cards', 'c': 'C · Single'});
+    expect(test.arms.keys, [
+      for (final layout in PaywallLayout.values) layout.code,
+    ]);
+    expect(test.plans, {'yearly': 'Yearly', 'monthly': 'Monthly'});
+  });
 }
