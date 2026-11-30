@@ -554,10 +554,11 @@ service cloud.firestore {
         && (request.resource.data.status in ['open', 'closed']
           || (request.resource.data.status == 'replied' && 'lastReplyAt' in resource.data));
 
-      // The replies sent by email, written only by sendSupportReply.
-      match /replies/{requestId} {
-        allow read: if isAdmin();
-      }
+    }
+
+    // The replies sent by email, written only by sendSupportReply.
+    match /users/{uid}/feedback/{id}/replies/{requestId} {
+      allow read: if isAdmin();
     }
 
     // The history of sent announcements, written only by the
