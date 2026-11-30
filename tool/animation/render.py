@@ -63,7 +63,7 @@ for i, mistake in enumerate(spec["mistakes"]):
     if mistake.get("shown", True):
         clips.append((f"{name}-m{mistake['line']}", i, mistake["ring"]))
 clips = [
-    (label, keyed(rig, recipe.clip(spec, i)), ring, recipe.gear_of(spec, i, kit_set)) for label, i, ring in clips
+    (label, keyed(rig, recipe.clip(spec, i), travel), ring, recipe.gear_of(spec, i, kit_set)) for label, i, ring in clips
 ]
 
 

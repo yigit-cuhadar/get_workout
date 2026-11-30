@@ -13,7 +13,7 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   known here. TestFlight builds 8-15 followed (2026-11-25 to 2026-11-27).
   403 of 419 live exercises have an approved animation; the format the
   other 16 need is built in the tools and in `forge_motion` (Forge
-  v0.67.0, pinned 2026-11-30), and their recipes are still to write. Android builds and
+  v0.67.1, pinned 2026-11-30), and their recipes are still to write. Android builds and
   runs (2026-11-29, emulator against dev), release bundles are signed with
   the upload key, and the Play service account exists; the Play Console
   account is in verification. Generic code moved to Forge v0.66.0
@@ -247,7 +247,7 @@ behaviour and traps are under Feature notes.
 - **Animations that need `forge_motion`** (2026-11-29, the owner: held
   until one change brings them together). The format they need is built
   in `tool/animation` and in `forge_motion` (2026-11-30: Feature notes ›
-  Exercise animations › Format additions), released in Forge v0.67.0
+  Exercise animations › Format additions), released in Forge v0.67.1
   and pinned, with the floor marks drawn. What remains: write the 16
   recipes, which reach prod only after an app build with
   the new `forge_motion` is out: `ex_jump_rope` (an arc that turns round

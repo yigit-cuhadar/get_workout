@@ -52,7 +52,7 @@ for path in recipes:
     for mistake in shown:
         gear = recipe.gear_of(spec, mistake, kit_set)
         raw = recipe.clip(spec, mistake)
-        keys = keyed(rig, raw)
+        keys = keyed(rig, raw, spec.get("travel"))
         first = (*rig.solve(keys[0][1]), keys[0][1]["values"])
         samples = []
         for t in (0.0, round(keys[-1][0] * 0.37, 3), round(keys[-1][0] * 0.71, 3)):
