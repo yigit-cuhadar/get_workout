@@ -8,13 +8,13 @@ import '../app/functions_region.dart';
 import '../features/exercises/domain/content_rules.dart';
 import 'admin_functions.dart';
 import 'admin_router.dart';
-import 'app_settings/app_settings_admin_module.dart';
-import 'dashboard/dashboard_admin_module.dart';
+import 'app_settings_keys.dart';
 import 'exercises/exercise_admin_module.dart';
 import 'generator/generator_admin_module.dart';
 import 'programs/program_admin_module.dart';
 import 'support/support_admin_module.dart';
 import 'workout_activity.dart';
+import 'workout_metrics.dart';
 
 const usersSetup = UsersSetup(
   functionsRegion: functionsRegion,
@@ -36,6 +36,38 @@ const announcementsSetup = AnnouncementsSetup(
   opens: 'Today',
 );
 
+/// As `dashboardConfig` in `functions/src/config.ts` has it.
+const dashboardSetup = DashboardSetup(
+  functionsRegion: functionsRegion,
+  collection: 'dashboard',
+  rangeFunction: AdminFunctions.dashboardRange,
+  refreshFunction: AdminFunctions.dashboardRefresh,
+  funnel: [
+    FunnelStep(
+      'onboardingComplete',
+      'Onboarding complete',
+      tile: DashboardTile.share('onboardingCompleted', 'Onboarding completed'),
+    ),
+    FunnelStep(
+      'firstWorkout',
+      'First workout',
+      tile: DashboardTile.share('firstWorkout', 'First workout'),
+    ),
+    FunnelStep('paywallSeen', 'Paywall seen'),
+  ],
+  metrics: WorkoutMetrics(),
+);
+
+final appSettingsSetup = AppSettingsSetup(
+  functionsRegion: functionsRegion,
+  getFunction: AdminFunctions.appSettingsGet,
+  publishFunction: AdminFunctions.appSettingsPublish,
+  historyFunction: AdminFunctions.appSettingsHistory,
+  groups: settingGroups,
+  // Release builds' minimum fetch interval (`lib/app/bootstrap.dart`).
+  fetchInterval: const Duration(hours: 12),
+);
+
 /// Composition root of the admin panel; the mobile app's is
 /// `lib/app/bootstrap.dart`, and the two share no registrations.
 Future<void> bootstrapAdmin(AppEnv env, FirebaseOptions options) async {
@@ -44,17 +76,17 @@ Future<void> bootstrapAdmin(AppEnv env, FirebaseOptions options) async {
   // an internal tool collects no analytics.
   await Firebase.initializeApp(options: options);
   sl.registerSingleton<AppEnv>(env);
-  registerModules(const [
-    AuthModule(),
-    AdminAccessModule(),
-    DashboardAdminModule(),
-    UserAdminModule(usersSetup),
-    ExerciseAdminModule(),
-    ProgramAdminModule(),
-    GeneratorAdminModule(),
-    AnnouncementAdminModule(announcementsSetup),
-    SupportAdminModule(),
-    AppSettingsAdminModule(),
+  registerModules([
+    const AuthModule(),
+    const AdminAccessModule(),
+    const DashboardAdminModule(dashboardSetup),
+    const UserAdminModule(usersSetup),
+    const ExerciseAdminModule(),
+    const ProgramAdminModule(),
+    const GeneratorAdminModule(),
+    const AnnouncementAdminModule(announcementsSetup),
+    const SupportAdminModule(),
+    AppSettingsAdminModule(appSettingsSetup),
   ]);
   runApp(AdminApp(env: env, projectId: options.projectId, panel: adminPanel));
 }

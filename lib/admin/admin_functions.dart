@@ -9,4 +9,9 @@ abstract final class AdminFunctions {
   static const deleteUser = 'adminDeleteUser';
   static const sendAnnouncement = 'sendAnnouncement';
   static const cancelAnnouncement = 'cancelAnnouncement';
+  static const appSettingsGet = 'appSettingsGet';
+  static const appSettingsPublish = 'appSettingsPublish';
+  static const appSettingsHistory = 'appSettingsHistory';
+  static const dashboardRange = 'dashboardRange';
+  static const dashboardRefresh = 'dashboardRefresh';
 }
