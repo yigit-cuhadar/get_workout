@@ -2047,7 +2047,7 @@
     ]
   },
   "hip_band_thighs": {
-    "status": "draft",
+    "status": "approved",
     "pieces": [
       {"cyl": [{"bone": "thigh_L", "at": [-0.0444, -0.1072, -0.29]}, {"bone": "thigh_L", "at": [-0.0152, -0.1151, -0.29]}], "r": 0.009, "colour": "pad"},
       {"cyl": [{"bone": "thigh_L", "at": [-0.0152, -0.1151, -0.29]}, {"bone": "thigh_L", "at": [0.0142, -0.108, -0.29]}], "r": 0.009, "colour": "pad"},
@@ -2116,7 +2116,7 @@
     ]
   },
   "spanish_squat_band": {
-    "status": "draft",
+    "status": "approved",
     "values": {"h": 0.48},
     "pieces": [
       {"box": [0, 0, "$h"], "size": [0.112, 0.092, 0.03], "colour": "pad"},
@@ -2177,7 +2177,7 @@
     ]
   },
   "plank_back_plate": {
-    "status": "draft",
+    "status": "approved",
     "values": {"bone": "head", "a": [0.0, 0.2169, -0.3366], "b": [0.0, 0.2569, -0.3366], "c": [0.0, 0.2629, -0.3366]},
     "pieces": [
       {"cyl": [{"bone": "$bone", "at": "$a"}, {"bone": "$bone", "at": "$b"}], "r": 0.16, "colour": "plate"},
@@ -2185,7 +2185,7 @@
     ]
   },
   "battle_rope_flicks": {
-    "status": "draft",
+    "status": "approved",
     "pieces": [
       {"box": [0, -2.67, 0.11], "size": [0.24, 0.14, 0.22], "colour": "steel"},
       {"cyl": [{"hand": "L", "at": [0, 0, -0.05]}, {"hand": "L", "at": [0, 0, 0.05]}], "r": 0.015, "colour": "pad"},
@@ -2319,7 +2319,7 @@
     }
   },
   "sled": {
-    "status": "draft",
+    "status": "approved",
     "pieces": [
       {"box": [0.25, 0, 0.02], "size": [0.06, 1.1, 0.04], "colour": "steel"},
       {"box": [-0.25, 0, 0.02], "size": [0.06, 1.1, 0.04], "colour": "steel"},
@@ -2340,7 +2340,7 @@
     ]
   },
   "sled_drag_handles": {
-    "status": "draft",
+    "status": "approved",
     "pieces": [
       {"cyl": [{"hand": "L", "at": [0, 0, -0.065]}, {"hand": "L", "at": [0, 0, 0.065]}], "r": 0.014, "colour": "steel"},
       {"cyl": [{"hand": "L", "at": [0, 0, -0.065]}, {"hand": "L", "at": [0.12, 0.03, 0]}], "r": 0.01, "colour": "steel"},
@@ -2353,7 +2353,7 @@
     ]
   },
   "sled_shoulder_straps": {
-    "status": "draft",
+    "status": "approved",
     "pieces": [
       {"cyl": [{"hand": "L", "at": [0, 0, -0.07]}, {"hand": "L", "at": [0, 0, 0.07]}], "r": 0.012, "colour": "pad"},
       {"cyl": [{"hand": "L", "at": [0, 0, 0]}, {"bone": "clavicle_L", "at": [0.084, 0.021, 0.085]}], "r": 0.012, "colour": "pad"},
@@ -2366,7 +2366,7 @@
     ]
   },
   "sled_rope": {
-    "status": "draft",
+    "status": "approved",
     "values": {"phi": 0},
     "cycle": {"phi": 360},
     "pieces": [
@@ -2551,7 +2551,7 @@
   }
 ,
   "wrist_roller_rope": {
-    "status": "draft",
+    "status": "approved",
     "values": {"roll": 0, "low": -0.95, "pz": -1.06},
     "pieces": [
       {"cyl": [{"grips": [-0.33, 0, 0]}, {"grips": [0.33, 0, 0]}], "r": 0.016, "colour": "gear"},
@@ -2577,7 +2577,7 @@
     ]
   },
   "kettlebell_turnover": {
-    "status": "draft",
+    "status": "approved",
     "values": {"side": "L", "f": 0},
     "pieces": [
       {"cyl": [{"hand": "$side", "at": [0, 0, 0.06]}, {"hand": "$side", "at": [0, 0, -0.06]}], "r": 0.015, "colour": "steel"},
@@ -2589,7 +2589,7 @@
     ]
   },
   "jump_rope_arc": {
-    "status": "draft",
+    "status": "approved",
     "values": {"spin": 0, "low": -1.08},
     "cycle": {"spin": 360},
     "pieces": [
@@ -2619,7 +2619,7 @@
     ]
   },
   "rings_on_straps": {
-    "status": "draft",
+    "status": "approved",
     "values": {"ax": 0.46, "mx": -0.46, "ay": 0.0, "top": 3.45},
     "pieces": [
       {"box": [0, "$ay", "$top"], "size": [0.9, 0.08, 0.08]},
@@ -2692,7 +2692,7 @@
     ]
   },
   "plate_pinch_pair": {
-    "status": "draft",
+    "status": "approved",
     "values": {"side": "L", "pa": [0.0348, 0.0156, -0.134], "pb": [0.0228, 0.0485, -0.134], "ha": [0.0358, 0.0128, -0.134], "hb": [0.0218, 0.0513, -0.134]},
     "pieces": [
       {"cyl": [{"hand": "$side", "at": "$pa"}, {"hand": "$side", "at": "$pb"}], "r": 0.12, "colour": "steel"},
