@@ -19,7 +19,9 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   account is in verification. Generic code moved to Forge v0.66.0
   (forge_admin, forge_support, forge_device, forge_account, forge_functions
   and changes to five other packages); `functions/` uses forge_functions'
-  release asset. Nothing is deployed from it yet.
+  release asset. Round 2 (2026-11-30, Forge v0.68.0): the `lib/core` helpers,
+  the admin App settings and Dashboard with its Paywall test card, and push
+  deep links. Nothing is deployed from either round yet.
 - **Next**:
   1. The last 16 animations: write the recipes (Open › Animations that
      need `forge_motion`).
@@ -234,12 +236,6 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Round 2 lands** (2026-11-30): the `lib/core` helpers (forge_core,
-  forge_ui), the admin App settings and Dashboard (forge_admin), the
-  Dashboard's Paywall test card and push deep links are built on
-  `integration/round2` in both repos. Before the app PR: merge and tag
-  Forge, pin the tag in the app, its `widgetbook/` and
-  `functions/package.json` (drop `functions/.npmrc`).
 - **Deploy the functions** (waits on the owner): the Paywall test card shows
   only once the functions with `dashboardConfig.paywallTest` are deployed and
   a dashboard refresh has run, and the panel's Opens choice only reaches
