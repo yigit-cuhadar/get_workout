@@ -1,5 +1,5 @@
 {
- "status": "draft",
+ "status": "review",
  "view": [
   55,
   20
@@ -488,7 +488,7 @@
  "mistakes": [
   {
    "line": 0,
-   "status": "draft",
+   "status": "review",
    "ring": [
     "pelvis",
     "lumbar",
@@ -950,11 +950,31 @@
      1.4,
      "u2"
     ]
+   ],
+   "gear": [
+    {
+     "kit": "sled",
+     "at": [
+      0,
+      2.18,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "kit": "sled_shoulder_straps",
+     "at": [
+      0,
+      2.18,
+      0
+     ],
+     "turn": 180
+    }
    ]
   },
   {
    "line": 1,
-   "status": "draft",
+   "status": "review",
    "ring": [
     "knee_L",
     "knee_R",

@@ -1,5 +1,5 @@
 {
- "status": "draft",
+ "status": "review",
  "view": [
   55,
   20
@@ -617,7 +617,7 @@
  "mistakes": [
   {
    "line": 0,
-   "status": "draft",
+   "status": "review",
    "ring": [
     "pelvis",
     "lumbar",
@@ -1232,7 +1232,7 @@
   },
   {
    "line": 1,
-   "status": "draft",
+   "status": "review",
    "ring": [
     "knee_L",
     "knee_R",
