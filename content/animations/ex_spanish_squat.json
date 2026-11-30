@@ -1,0 +1,212 @@
+{
+  "status": "review",
+  "view": [
+    60,
+    8
+  ],
+  "poses": {
+    "stand": {
+      "pelvis": [
+        0,
+        0.0,
+        0.98
+      ],
+      "pelvis_rot": [
+        3,
+        0,
+        0
+      ],
+      "lumbar": 0,
+      "chest": 0,
+      "neck": 0,
+      "clavicle": [
+        0,
+        0
+      ],
+      "foot": {
+        "at": [
+          0.15,
+          0.04
+        ],
+        "floor": 0,
+        "yaw": 15
+      },
+      "knee": [
+        0.12,
+        -1,
+        0
+      ],
+      "elbow": [
+        0.6,
+        0.3,
+        -1
+      ],
+      "hand": {
+        "pos": [
+          0.16,
+          -0.3,
+          0.02
+        ],
+        "fingers": [
+          -0.394,
+          -0.822,
+          0.412
+        ],
+        "palm": [
+          -0.919,
+          0.352,
+          -0.177
+        ],
+        "curl": 40,
+        "rel": "chest"
+      }
+    },
+    "squat": {
+      "extends": "stand",
+      "pelvis": [
+        0,
+        0.44,
+        0.68
+      ],
+      "pelvis_rot": [
+        22.0,
+        0,
+        0
+      ],
+      "chest": -2,
+      "neck": -14,
+      "hand": {
+        "pos": [
+          0.16,
+          -0.3,
+          0.02
+        ],
+        "fingers": [
+          -0.394,
+          -0.822,
+          0.412
+        ],
+        "palm": [
+          -0.919,
+          0.352,
+          -0.177
+        ],
+        "curl": 40,
+        "rel": "chest"
+      }
+    }
+  },
+  "keys": [
+    [
+      0,
+      "stand"
+    ],
+    [
+      1.6,
+      "squat"
+    ],
+    [
+      5.6,
+      "squat"
+    ],
+    [
+      6.6,
+      "stand"
+    ],
+    [
+      7.0,
+      "stand"
+    ]
+  ],
+  "gear": [
+    {
+      "kit": "band_post",
+      "at": [
+        0,
+        -0.95,
+        0
+      ]
+    },
+    {
+      "kit": "spanish_squat_band",
+      "at": [
+        0,
+        -0.95,
+        0
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "line": 0,
+      "status": "review",
+      "ring": [
+        "knee_L",
+        "knee_R",
+        "shin_L",
+        "shin_R"
+      ],
+      "poses": {
+        "tilt": {
+          "extends": "squat",
+          "pelvis": [
+            0,
+            0.3,
+            0.62
+          ],
+          "pelvis_rot": [
+            28.0,
+            0,
+            0
+          ],
+          "hand": {
+            "pos": [
+              0.16,
+              -0.3,
+              0.02
+            ],
+            "fingers": [
+              -0.394,
+              -0.822,
+              0.412
+            ],
+            "palm": [
+              -0.919,
+              0.352,
+              -0.177
+            ],
+            "curl": 40,
+            "rel": "chest"
+          }
+        }
+      },
+      "keys": [
+        [
+          0,
+          "stand"
+        ],
+        [
+          1.6,
+          "tilt"
+        ],
+        [
+          5.6,
+          "tilt"
+        ],
+        [
+          6.6,
+          "stand"
+        ],
+        [
+          7.0,
+          "stand"
+        ]
+      ]
+    },
+    {
+      "line": 1,
+      "shown": false,
+      "why": "Band tension is a setting: a looser band only lets the knees drift forward, which is the first mistake."
+    }
+  ]
+}
