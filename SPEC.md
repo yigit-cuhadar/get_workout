@@ -242,6 +242,8 @@ behaviour and traps are under Feature notes.
   `ConsentCubit` and `ConsentState` require `collectUnanswered`; GetWorkout is
   opt-out, so it passes `true` (`AppAccountModule`, and the tests that build
   consent state: `test/app/answered_consent.dart`, `router_test.dart`).
+  `AccountModule` also no longer takes or registers `telemetry`: drop
+  `telemetry:` there and register `Telemetry` in `lib/app/bootstrap.dart`.
 - **Prod dashboard refresh**: the Paywall test card on prod fills at the
   next `dashboardNightly` run, or at a Refresh in the prod panel; its query
   ran on dev on 2026-11-30 (Feature notes › Analytics › Dashboard page).
