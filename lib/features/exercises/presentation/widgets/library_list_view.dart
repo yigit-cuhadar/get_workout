@@ -354,10 +354,8 @@ class _LibraryListViewState extends State<LibraryListView> {
 
   /// The page's one scroll view; on a sheet it is the primary one, so a
   /// drag down from its top closes the sheet.
-  static Widget _list(List<Widget> slivers) => CustomScrollView(
-    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-    slivers: slivers,
-  );
+  static Widget _list(List<Widget> slivers) =>
+      CustomScrollView(slivers: slivers);
 
   Widget _rows(List<Exercise> exercises) => SliverPadding(
     padding: const EdgeInsets.fromLTRB(Gap.md, 0, Gap.md, Gap.md),
