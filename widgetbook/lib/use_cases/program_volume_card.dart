@@ -24,6 +24,10 @@ Widget programVolumeCard(BuildContext context) {
         Muscle.biceps: 6,
       },
       total: 96,
+      basis: context.knobs.string(
+        label: 'Basis',
+        initialValue: 'By your training days · Upper ×2, Lower ×2',
+      ),
       onTap: () {},
     ),
   );

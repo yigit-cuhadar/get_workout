@@ -1,4 +1,6 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_workout/features/programs/data/firestore_program_repository.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/programs/domain/program_volume.dart';
 
@@ -46,5 +48,65 @@ void main() {
     ]);
     // Untrained, in vocabulary order.
     expect(ranked[2], (muscle: Muscle.lat, sets: 0.0));
+  });
+
+  group('timesAWeek', () {
+    test('a day on several weekdays counts each, one on none 0', () {
+      expect(timesAWeek(const {1: 0, 3: 0, 5: 2}, 3), {0: 2, 1: 0, 2: 1});
+    });
+
+    test('a day index past the days counts as the day in turn', () {
+      expect(timesAWeek(const {1: 0, 2: 1, 4: 2}, 2), {0: 2, 1: 1});
+    });
+
+    test('the legacy weekdays read as one day each in turn', () {
+      final active = FirestoreProgramRepository.activeFromMap({
+        'programId': 'p1',
+        'weekdays': [1, 3, 5, 6],
+        'nextDate': '2026-11-30',
+        'startedAt': Timestamp.fromDate(DateTime(2026, 11, 2)),
+      })!;
+      // Four weekdays over a two-day program: each day twice.
+      expect(timesAWeek(active.schedule, 2), {0: 2, 1: 2});
+    });
+  });
+
+  group('programVolume by times a week', () {
+    final exercises = {
+      'a': exercise('a', main: [Muscle.pec]),
+      'c': exercise('c', main: [Muscle.quads]),
+    };
+
+    test('each day counts its times, total and muscles alike', () {
+      final volume = programVolume(
+        program(id: 'p1'),
+        exercises,
+        timesAWeek: const {0: 2, 1: 3},
+      );
+      // Upper 6 sets twice, Lower 6 sets three times.
+      expect(volume.total, 30);
+      expect(volume.sets, {Muscle.pec: 6, Muscle.quads: 9});
+    });
+
+    test('a day done on no weekday adds nothing', () {
+      final volume = programVolume(
+        program(id: 'p1'),
+        exercises,
+        timesAWeek: const {0: 2, 1: 0},
+      );
+      expect(volume.total, 12);
+      expect(volume.sets, {Muscle.pec: 6});
+    });
+
+    test('without times each day counts once', () {
+      expect(
+        programVolume(program(id: 'p1'), exercises).total,
+        programVolume(
+          program(id: 'p1'),
+          exercises,
+          timesAWeek: const {0: 1, 1: 1},
+        ).total,
+      );
+    });
   });
 }

@@ -96,13 +96,27 @@ class ProgramListState extends Equatable {
 
   ProgramAccess access(Program program) => programAccess(program, premium);
 
-  /// The working sets a week of the active program plans, until it has
-  /// run its length; null without one.
+  /// How many times a week each day of [program] is done, by day index:
+  /// by the schedule for the active program, null (each day once) for any
+  /// other.
+  Map<int, int>? daysAWeek(Program program) {
+    final active = this.active;
+    return active == null || program.id != active.programId
+        ? null
+        : timesAWeek(active.schedule, program.days.length);
+  }
+
+  /// The working sets a week of the active program plans by its schedule,
+  /// until it has run its length; null without one.
   int? get plannedWeeklySets {
     final program = activeProgram;
     return program == null || finished
         ? null
-        : programVolume(program, const {}).total;
+        : programVolume(
+            program,
+            const {},
+            timesAWeek: daysAWeek(program),
+          ).total;
   }
 
   /// The days of this week's plan done so far.

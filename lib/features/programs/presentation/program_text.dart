@@ -13,6 +13,21 @@ extension ProgramText on AppLocalizations {
     return name.isEmpty ? programDayDefault(index + 1) : name;
   }
 
+  /// How a week of [program]'s volume counts its days: [daysAWeek] (see
+  /// `ProgramListState.daysAWeek`) naming each day done other than once,
+  /// "By your training days · Upper ×2, Lower ×2", or each day once.
+  String volumeBasis(Program program, Map<int, int>? daysAWeek) {
+    final days = [
+      if (daysAWeek != null)
+        for (final (index, day) in program.days.indexed)
+          if ((daysAWeek[index] ?? 0) case final times when times != 1)
+            programVolumeDayTimes(dayName(day, index), times),
+    ];
+    return days.isEmpty
+        ? programVolumeEachDayOnce
+        : programVolumeByDays(days.join(listSeparator));
+  }
+
   /// A day's card title, "Day 2 · Pull", or "Day 2" without a name.
   String dayTitle(int index, String name) {
     final trimmed = name.trim();

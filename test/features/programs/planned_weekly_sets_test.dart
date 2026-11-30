@@ -30,4 +30,26 @@ void main() {
     expect(finished.plannedWeeklySets, isNull);
     expect(const ProgramListState().plannedWeeklySets, isNull);
   });
+
+  test('a day on two weekdays plans its sets twice, one on none not', () {
+    final state = ProgramListState(
+      programs: [program(id: 'p1')],
+      active: active.copyWith(schedule: const {1: 0, 3: 0, 5: 0}),
+    );
+    // Upper's six sets three times, Lower on no weekday.
+    expect(state.plannedWeeklySets, 18);
+  });
+
+  test('times a week by the schedule for the active program only', () {
+    final state = ProgramListState(
+      programs: [
+        program(id: 'p1'),
+        program(id: 'p2'),
+      ],
+      active: active.copyWith(schedule: const {1: 0, 2: 1, 4: 0}),
+    );
+    expect(state.daysAWeek(program(id: 'p1')), {0: 2, 1: 1});
+    expect(state.daysAWeek(program(id: 'p2')), isNull);
+    expect(const ProgramListState().daysAWeek(program(id: 'p1')), isNull);
+  });
 }
