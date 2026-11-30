@@ -275,10 +275,15 @@ class _PickerViewState extends State<_PickerView> {
             title: title,
             actions: [
               if (keyboard)
-                ForgeButton(
-                  label: l10n.pickerAddShort(count),
-                  size: ForgeButtonSize.small,
-                  onPressed: count == 0 ? null : add,
+                // The bar's edge inset is for icon buttons, which carry
+                // their own.
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: Gap.sm),
+                  child: ForgeButton(
+                    label: l10n.pickerAddShort(count),
+                    size: ForgeButtonSize.small,
+                    onPressed: count == 0 ? null : add,
+                  ),
                 ),
             ],
           ),

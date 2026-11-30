@@ -169,7 +169,7 @@ struct RestCard: View {
       HStack(spacing: 10) {
         Text(rest.title).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
         RestBar(rest: rest)
-        RestClock(rest: rest).font(.title3.monospacedDigit()).frame(width: 64, alignment: .trailing)
+        RestClock(rest: rest).font(.title3.monospacedDigit()).frame(width: 84, alignment: .trailing)
       }
       if #available(iOS 17.0, *) {
         RestButtons(rest: rest)
