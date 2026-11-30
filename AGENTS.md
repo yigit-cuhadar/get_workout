@@ -6,6 +6,7 @@ forge; follow the forge's `AGENTS.md`.
 - State of the app and what to do next: `SPEC.md`.
 - Run: `flutter run` (debug and profile use the dev Firebase project, release uses prod)
 - Check before every commit: `dart format lib tool test && flutter analyze && flutter test`
+- Security rules tests (`rules_test/`) run on the Firebase Emulator in CI only, never on this machine
 - Widgetbook of the app's components: `cd widgetbook && dart run build_runner build -d && flutter run -d chrome`
 - Admin panel (Flutter web, `lib/main_admin.dart`, code in `lib/admin/`): `flutter run -d chrome -t lib/main_admin.dart` against dev, with an account that has the admin claim; `tool/deploy_admin.sh <dev|prod>` deploys it to Firebase Hosting
 

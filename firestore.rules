@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Expected results. There is no emulator here, so check changes against this.
+// Expected results. `rules_test/` checks this table on the emulator in CI; keep both in step.
 //
 //   Path                     Who                                    Read  Write
 //   exercises/{id}           signed out                             deny  deny
