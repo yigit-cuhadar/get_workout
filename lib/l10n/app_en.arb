@@ -2075,6 +2075,11 @@
   "muscleHeatFull": "{sets} sets",
   "@muscleHeatFull": {"placeholders": {"sets": {"type": "int"}}},
   "programVolumeTitle": "Weekly sets in this program",
+  "programVolumeEachDayOnce": "Each day once a week",
+  "programVolumeByDays": "By your training days · {days}",
+  "@programVolumeByDays": {"placeholders": {"days": {"type": "String"}}},
+  "programVolumeDayTimes": "{name} ×{times}",
+  "@programVolumeDayTimes": {"placeholders": {"name": {"type": "String"}, "times": {"type": "int"}}},
 
   "settingsReminders": "Reminders",
   "settingsWorkoutReminder": "Workout reminder",

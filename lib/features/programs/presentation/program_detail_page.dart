@@ -192,6 +192,7 @@ class _ProgramDetailView extends StatelessWidget {
                 const SizedBox(height: Gap.sm),
                 ProgramVolumeSection(
                   program: program,
+                  daysAWeek: list.daysAWeek(program),
                   onOpen: () => context.go(Routes.programVolume(program.id!)),
                 ),
               ],

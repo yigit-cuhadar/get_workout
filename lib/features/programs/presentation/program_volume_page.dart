@@ -52,7 +52,7 @@ class ProgramVolumePage extends StatelessWidget {
                   name: program!.name,
                   volume: programVolume(program, {
                     for (final exercise in exercises) exercise.id: exercise,
-                  }),
+                  }, timesAWeek: list.daysAWeek(program)),
                 ),
               _ => const LoadingView(),
             };

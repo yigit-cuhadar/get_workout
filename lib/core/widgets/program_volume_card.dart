@@ -10,21 +10,25 @@ import 'volume_band.dart';
 /// How a program spreads its weekly [sets] per muscle: the busiest of the
 /// major muscles, in [_majors] order, as full-width VolumeBands (small
 /// muscles such as traps, which indirect sets can put on top, stay on the
-/// full list), under the title
-/// and the program's [total] sets and a chevron. A tap opens the full list,
-/// with the body model, through [onTap].
+/// full list), under the title with the program's [total] sets and a
+/// chevron, and a muted line saying how the days were counted, [basis]. A
+/// tap opens the full list, with the body model, through [onTap].
 class ProgramVolumeCard extends StatelessWidget {
   const ProgramVolumeCard({
     super.key,
     required this.sets,
     required this.total,
+    required this.basis,
     required this.onTap,
   });
 
   final Map<Muscle, double> sets;
 
-  /// The working sets of a week of the program, each once.
+  /// The working sets of a week of the program.
   final int total;
+
+  /// How the days of a week were counted, such as "Each day once a week".
+  final String basis;
   final VoidCallback onTap;
 
   /// The busiest major muscles shown.
@@ -80,24 +84,33 @@ class ProgramVolumeCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: Gap.sm,
             children: [
-              Row(
-                spacing: 10,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 2,
                 children: [
-                  Expanded(
-                    child: Text(
-                      l10n.programVolumeTitle,
-                      style: text.titleMedium,
-                    ),
+                  Row(
+                    spacing: 10,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.programVolumeTitle,
+                          style: text.titleMedium,
+                        ),
+                      ),
+                      Text(
+                        l10n.setsText(total.toDouble()),
+                        style: style.figures.copyWith(
+                          color: style.colors.inkMuted,
+                        ),
+                      ),
+                      ForgeIcon(
+                        ForgeIcons.chevronRight,
+                        size: 18,
+                        color: style.colors.inkMuted,
+                      ),
+                    ],
                   ),
-                  Text(
-                    l10n.setsText(total.toDouble()),
-                    style: style.figures.copyWith(color: style.colors.inkMuted),
-                  ),
-                  ForgeIcon(
-                    ForgeIcons.chevronRight,
-                    size: 18,
-                    color: style.colors.inkMuted,
-                  ),
+                  Text(basis, style: text.bodySmall),
                 ],
               ),
               for (final MapEntry(key: muscle, value: count) in busiest.take(
