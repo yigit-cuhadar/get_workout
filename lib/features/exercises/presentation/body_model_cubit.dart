@@ -5,7 +5,6 @@ import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_model_viewer/forge_model_viewer.dart';
 
-import '../../../core/user_stream_follower.dart';
 import '../../profile/domain/profile_usecases.dart';
 import '../../profile/domain/user_profile.dart';
 

@@ -9,8 +9,6 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
-import '../../../core/max_length_formatter.dart';
-import '../../../core/text_length.dart';
 import '../../../core/widgets/featured_card.dart';
 import '../../../core/widgets/muscle_heat.dart';
 import '../../../core/widgets/records.dart';

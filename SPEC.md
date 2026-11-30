@@ -20,7 +20,9 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   account is in verification. Generic code moved to Forge v0.66.0
   (forge_admin, forge_support, forge_device, forge_account, forge_functions
   and changes to five other packages); `functions/` uses forge_functions'
-  release asset. Nothing is deployed from it yet.
+  release asset. Round 2 (2026-11-30, Forge v0.68.0): the `lib/core` helpers,
+  the admin App settings and Dashboard with its Paywall test card, and push
+  deep links. Nothing is deployed from either round yet.
 - **Next**:
   1. The last 16 animations: write the recipes (Open › Animations that
      need `forge_motion`).
@@ -163,6 +165,10 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   camera with it and drop the copy and its `dependency_overrides` entry.
 - **Notifications**: local for rest end, workout reminders and measurement
   reminders; FCM topic push for announcements.
+- **Announcement links** (2026-11-30, the owner): a pushed announcement may
+  open any route of the app, so the panel can point at any screen without an
+  app release; only a same-app path is taken, and anything else, or a route
+  this version does not know, opens Today.
 - **Google Play Console** (2026-11-29): a personal developer account, so a
   closed test with 12 or more testers for 14 days comes before production.
   It blocks Play billing, Play Integrity, the prod signing SHA and the Health
@@ -231,16 +237,10 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Next after the moves** (the owner's picks, 2026-11-29): the remaining
-  generic app code to Forge (`lib/core` helpers such as
-  UserStreamFollower, unsaved changes, AppPage, the text and number
-  formatters, choice and number sheets, the question page, and the app's
-  second `tap_band.dart`), the admin App settings and Dashboard pages into
-  forge_admin, per-arm paywall A/B statistics in the admin dashboard from
-  the existing BigQuery pipeline (the test itself stays a Firebase A/B
-  Testing experiment), and push deep links: a pushed announcement carries a
-  `link` that opens an allowed route (forge_messaging passes it as the tap
-  payload; the panel picks the screen).
+- **Deploy the functions** (waits on the owner): the Paywall test card shows
+  only once the functions with `dashboardConfig.paywallTest` are deployed and
+  a dashboard refresh has run, and the panel's Opens choice only reaches
+  phones once `sendAnnouncement` carries the link.
 - **Band leg curl text**: its catalogue `setup` says to anchor the band
   "low in front of you", but a band anchored at the head assists the curl;
   the recipe anchors it past the feet (2026-11-29). Correct the line in
@@ -632,6 +632,7 @@ redelivery). Written only by the RevenueCat webhook (and
 
 **`announcements/{requestId}`**: `locale`, `title`, `body`, `audience`
 (`everyone` \| `free` \| `premium`; absent on older rows: everyone),
+`link?` (the app path a tap opens; absent: Today),
 `status` (`scheduled`, `sending`, `sent`, `failed`, `cancelled`),
 `sentBy` (uid), `senderEmail?` (older rows have none and the history shows
 the uid), `requestedAt`, `scheduledFor?`, once sent `sentAt` and
@@ -695,7 +696,12 @@ Every admin function needs the `admin` custom claim, set by
   `sendScheduledAnnouncement` (Cloud Tasks queue function): a push to the
   audience's FCM topic (`announcements_<locale>`, with `_free` or
   `_premium` for those audiences; 2026-11-24), recorded in
-  `announcements/{requestId}`. Idempotent per request id: one already sent
+  `announcements/{requestId}`. An optional `link` (2026-11-30) must be a
+  path in the app (one leading `/`, not `//` or `/\`, no whitespace,
+  control character or backslash, at most 256 characters, `%` escapes that
+  decode as UTF-8; forge's `isAppLink`) and goes as FCM `data.link`, on
+  immediate, scheduled and test sends; a request id sent again with another
+  link is refused as reused. Idempotent per request id: one already sent
   is not sent again. Only an FCM error that certainly means it was not
   accepted records it `failed`, which a retry of the same id may send
   again; any other error leaves it `sending` and it is never sent again;
@@ -830,6 +836,7 @@ of the older row.
 | 2026-11-27 | Mistakes and cues | The forms the animation plays are picked on the stage's foot in frosted see-through chips: the picked one open with its name or mistake line, each other a small circle with a check or its number; pause and half speed move to the stage's top corner (45 of 852 mistakes cannot be shown; 118 of 419 exercises have no animation and no picker); How to do it lists every mistake numbered in danger, one with a clip ending in a play button that scrolls up and plays it on the stage; the cues are the third part of the How to do it card, each beside a bulb in a pale warning circle aligned with the steps | https://claude.ai/artifact/GEGQYC6oV96g6h38z6BLmC |
 | 2026-11-27 | Exercise page, second pass | The stage plays the correct form with nothing on it; a mistake plays from its play button in Common mistakes, now first on How to do it, and the stage's foot names it with × back to the correct form (FM2 A); the workout's play button, shown only with an animation, opens the exercise page; gesture lines that always showed become first-use tips dismissed with Got it: turning a model (exercise page, Weekly volume), picking training days and the ruler answers (HN1-HN4 B); icon buttons' press ink stays inside their circle (forge v0.65.0) | https://claude.ai/artifact/GEGQYC6oV96g6h38z6BLmC |
 | 2026-11-27 | Stage legend | The owner's ask, without a canvas: the main / secondary colour key moves from under the stage into it, below the animation or the still pair, on both tabs | |
+| 2026-11-30 | Paywall A/B section on the Dashboard | A: one Paywall test card ("Remote Config paywall_layout · this period"), a row per layout (A · List, B · Cards, C · Single) with Views, Purchases, Conversion, Yearly and Monthly, and a footnote that opted-out users are not counted and the winner is read in Firebase A/B Testing; Yearly and Monthly are each plan's share of the arm's purchases (S2 A); the card sits after Usage (S3 A) | https://claude.ai/artifact/Ai2zQKH4UshprMWLXXYhMv |
 
 Rules still binding that the studio does not show:
 - Colours stay muted and black is not a default accent; the plates'
@@ -2945,8 +2952,9 @@ files, not here.
     not ask for exact alarms on Android (they may fire up to an hour late).
   - Taps: a workout reminder opens Today (tapped while the workout in progress
     is in front it stays there), a measurement reminder a new measurement day
-    (unless one is already open), an announcement Today. A tap at launch waits
-    until the app is past splash and onboarding.
+    (unless one is already open), an announcement its link, else Today. A
+    tap at launch waits until the app is past splash, onboarding and email
+    verification.
   - Permission: turning a reminder, or the rest notification in the settings,
     on asks in the app first (unless the device already allows), then the
     system; after a refusal the wish is stored on anyway and the app's
@@ -2962,7 +2970,17 @@ files, not here.
   language, leaving the other languages' topics. Notification messages: the
   system shows them in the background (Android: channel `workout`, icon
   `ic_notification`); in front the app shows them as a local notification. A
-  tap opens Today; no deep links in v1. Besides the language's topic the
+  tap opens the message's `data.link` (2026-11-30; forge_messaging passes it
+  as the tap payload, for the shown-in-front notification too), else Today.
+  The app takes any payload that is not a reminder's or the workout's as an
+  announcement's; it opens the link only when it is a path in the app
+  (`isAppLink`) that this version's router matches and reads, past the
+  start (not `/`, splash, onboarding, email verification or the suggested
+  program), else Today. A link to a page above the tabs (paywall,
+  generator, workout) is pushed onto the open pages so closing it returns
+  there, and the tap stays when that page is open already; a page in the
+  tabs is gone to. App versions before links ignore it and open Today.
+  Besides the language's topic the
   device follows `announcements_<locale>_free` or `_premium` as the user's
   Premium entitlement says, leaving the other, and switches when it changes;
   while it is unknown the tier topics are left as they are. Everyone stays on
@@ -3005,7 +3023,18 @@ files, not here.
     and goes back to Now. Scheduled rows sort soonest first and can be
     cancelled after a confirmation; a cancelled one stays in the history.
   - A test send goes to the admin's own devices; its result shows apart from
-    the send's and it is not recorded.
+    the send's and it is not recorded. It carries the link too.
+  - Opens (2026-11-30, layout C of the owner's pick,
+    https://claude.ai/artifact/NPkxZ34rm7zdjnJRpdt6V3): below Body, a choice
+    of Today (the default, no link), Programs, Program generator, Premium
+    (paywall), Progress, An exercise, A catalogue program and Custom path…;
+    beside it a search for the exercise or program (by name or id, every
+    status, the first 20 by name, from the panel's own exercise and program
+    lists) or the path. A hint line says the link sent, or what is missing.
+    The confirmation and the history say where it opens (a fixed screen by
+    name, an item's link as its path). After a send the choice goes back to
+    Today. The destinations are in `lib/admin/announcement_destinations.dart`
+    and wired in `admin_bootstrap.dart`; the form is forge_admin's.
 
 ### Analytics
 
@@ -3126,6 +3155,16 @@ admin panel's Dashboard, not in a separate dashboard tool.
   the first export it shows that there is no data yet and the revenue snapshot
   only. Tile changes: counts in whole percent (nothing when the previous
   period is unknown or zero), shares in points to one decimal.
+  - Paywall test (2026-11-30): each report also counts the paywall A/B
+    test's arms in its period alone, `paywall_view` by `layout` (views) and
+    `paywall_purchase` by `layout` and `plan`; conversion is purchases per
+    view, Yearly and Monthly each plan's share of the arm's purchases
+    (`dashboardConfig.paywallTest`). Analytics events, so users who turned
+    usage data off are missing; the test's verdict stays in Firebase A/B
+    Testing. Reports stored before it have no arms and show no card until
+    the next refresh. A plan not listed in the config is counted in
+    Purchases but has no column; add it to `config.ts` when the offering
+    gains one.
 
 ### Admin panel
 

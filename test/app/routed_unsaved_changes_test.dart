@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forge_ui/forge_ui.dart';
+import 'package:get_workout/app/routed_unsaved_changes.dart';
 import 'package:get_workout/app/router.dart';
 import 'package:go_router/go_router.dart';
-import 'package:get_workout/core/unsaved_changes.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _Page implements UnsavedPage {
   _Page(this.location, {this.hasUnsavedChanges = true});
@@ -23,7 +23,7 @@ class _Page implements UnsavedPage {
 void main() {
   group('drops', () {
     // Every tab under its own first segment.
-    final separate = UnsavedChanges();
+    final separate = RoutedUnsavedChanges();
 
     test('going elsewhere in the same tab drops the page', () {
       expect(separate.drops(Routes.program('p1'), Routes.programNew), isTrue);
@@ -77,7 +77,7 @@ void main() {
 
   group('droppedBy', () {
     test('finds the page with changes that a location drops', () {
-      final unsaved = UnsavedChanges();
+      final unsaved = RoutedUnsavedChanges();
       final builder = _Page(Routes.programNew);
       final measure = _Page(Routes.bodyMeasureNew);
       unsaved
@@ -91,7 +91,7 @@ void main() {
     });
 
     test('skips pages without changes', () {
-      final unsaved = UnsavedChanges();
+      final unsaved = RoutedUnsavedChanges();
       final builder = _Page(Routes.programNew, hasUnsavedChanges: false);
       unsaved.add(builder);
 
@@ -101,7 +101,7 @@ void main() {
     });
 
     test('forgets a removed page', () {
-      final unsaved = UnsavedChanges();
+      final unsaved = RoutedUnsavedChanges();
       final builder = _Page(Routes.programNew);
       unsaved
         ..add(builder)
@@ -119,7 +119,7 @@ void main() {
     Future<void> pumpApp(WidgetTester tester) async {
       dirty = ValueNotifier(false);
       prompts = 0;
-      final unsaved = UnsavedChanges();
+      final unsaved = RoutedUnsavedChanges();
       router = GoRouter(
         initialLocation: '/a',
         onEnter: unsaved.onEnter,
@@ -127,7 +127,7 @@ void main() {
           GoRoute(path: '/c', builder: (_, _) => const Text('c')),
           StatefulShellRoute.indexedStack(
             builder: (_, _, shell) =>
-                RepositoryProvider.value(value: unsaved, child: shell),
+                UnsavedChangesScope(unsavedChanges: unsaved, child: shell),
             branches: [
               StatefulShellBranch(
                 routes: [

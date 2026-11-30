@@ -8,7 +8,6 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
-import '../../../core/page_parts.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../cardio/presentation/cardio_text.dart';
 import '../../programs/domain/calendar_date.dart';

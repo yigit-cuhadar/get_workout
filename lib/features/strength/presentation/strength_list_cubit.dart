@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 
-import '../../../core/user_stream_follower.dart';
 import '../../exercises/domain/exercise.dart';
 import '../../exercises/domain/exercise_queries.dart';
 import '../../exercises/presentation/exercise_catalogue_cubit.dart';

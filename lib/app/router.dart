@@ -1,28 +1,23 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_account/forge_account.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_support/forge_support.dart';
+import 'package:forge_ui/forge_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/pages.dart';
-import '../core/unsaved_changes.dart';
-import '../features/account/presentation/account_page.dart';
-import '../features/analytics/domain/analytics.dart';
 import '../features/account/presentation/account_auth_page.dart';
+import '../features/account/presentation/account_page.dart';
 import '../features/account/presentation/account_strings.dart';
 import '../features/account/presentation/auth_strings.dart';
+import '../features/analytics/domain/analytics.dart';
 import '../features/body/presentation/body_entry_page.dart';
 import '../features/body/presentation/body_page.dart';
 import '../features/body/presentation/measurement_day_page.dart';
 import '../features/body/presentation/measurement_summary_page.dart';
-import '../features/calendar/presentation/calendar_page.dart';
-import '../features/cardio/presentation/cardio_form_page.dart';
-import '../features/cardio/presentation/cardio_session_page.dart';
-import '../features/cardio/presentation/cardio_list_page.dart';
 import '../features/calculators/presentation/bar_plates_page.dart';
 import '../features/calculators/presentation/body_fat_page.dart';
 import '../features/calculators/presentation/body_indices_page.dart';
@@ -31,18 +26,22 @@ import '../features/calculators/presentation/calories_page.dart';
 import '../features/calculators/presentation/macros_page.dart';
 import '../features/calculators/presentation/one_rep_max_page.dart';
 import '../features/calculators/presentation/plates_page.dart';
-import '../features/exercises/presentation/custom_exercise_form_page.dart';
+import '../features/calendar/presentation/calendar_page.dart';
+import '../features/cardio/presentation/cardio_form_page.dart';
+import '../features/cardio/presentation/cardio_list_page.dart';
+import '../features/cardio/presentation/cardio_session_page.dart';
 import '../features/exercises/domain/vocabulary.dart';
+import '../features/exercises/presentation/custom_exercise_form_page.dart';
 import '../features/exercises/presentation/exercise_detail_page.dart';
 import '../features/exercises/presentation/exercises_page.dart';
 import '../features/exercises/presentation/library_page.dart';
+import '../features/feedback/domain/feedback_source.dart';
+import '../features/feedback/presentation/feedback_strings.dart';
 import '../features/generator/domain/generator_answers.dart';
-import '../features/notifications/data/notification_payloads.dart';
 import '../features/generator/presentation/generator_page.dart';
 import '../features/generator/presentation/generator_preview_page.dart';
 import '../features/generator/presentation/generator_profile_question_page.dart';
-import '../features/feedback/domain/feedback_source.dart';
-import '../features/feedback/presentation/feedback_strings.dart';
+import '../features/notifications/data/notification_payloads.dart';
 import '../features/profile/domain/user_profile.dart';
 import '../features/profile/presentation/onboarding_page.dart';
 import '../features/profile/presentation/onboarding_permissions_page.dart';
@@ -53,10 +52,10 @@ import '../features/programs/domain/program.dart';
 import '../features/programs/presentation/catalogue_detail_page.dart';
 import '../features/programs/presentation/catalogue_page.dart';
 import '../features/programs/presentation/exercise_picker_page.dart';
-import '../features/programs/presentation/program_suggestion_page.dart';
-import '../features/programs/presentation/program_volume_page.dart';
 import '../features/programs/presentation/program_builder_page.dart';
 import '../features/programs/presentation/program_detail_page.dart';
+import '../features/programs/presentation/program_suggestion_page.dart';
+import '../features/programs/presentation/program_volume_page.dart';
 import '../features/programs/presentation/programs_page.dart';
 import '../features/progress/presentation/progress_page.dart';
 import '../features/settings/presentation/rest_timer_settings_page.dart';
@@ -70,12 +69,13 @@ import '../features/subscription/presentation/premium.dart';
 import '../features/today/presentation/today_page.dart';
 import '../features/volume/presentation/volume_page.dart';
 import '../features/workout/domain/workout.dart';
-import '../features/workout/presentation/workout_detail_page.dart';
 import '../features/workout/domain/workout_editing.dart';
+import '../features/workout/presentation/workout_detail_page.dart';
 import '../features/workout/presentation/workout_edit_page.dart';
 import '../features/workout/presentation/workout_page.dart';
 import '../l10n/app_localizations.dart';
 import 'app_shell.dart';
+import 'routed_unsaved_changes.dart';
 import 'splash.dart';
 
 abstract final class Routes {
@@ -374,6 +374,40 @@ String? notificationDestination(NotificationTarget target, List<String> open) =>
         open.contains(Routes.bodyMeasureNew) ? null : Routes.bodyMeasureNew,
     };
 
+/// Where a page opens: its location, and whether it is pushed onto the
+/// open pages rather than gone to.
+typedef Destination = ({String to, bool push});
+
+/// Where a tapped announcement's [link] ([NotificationPayloads.linkOf])
+/// leads among [routes] with the [open] pages ([openLocations]), or null to
+/// stay. The link when this version knows it and it is past the start
+/// ([isPastStart]; `/` is not a page), else Today (also without a link, or
+/// one go_router cannot read). A page above the tabs (the paywall, the
+/// generator, the workout) is pushed onto the open pages, as the app opens
+/// it elsewhere, so closing it returns there; when it is open already, the
+/// tap stays. A page in the tabs is gone to, with the pages above it in its
+/// tab.
+Destination? announcementDestination(
+  String? link,
+  RouteConfiguration routes,
+  List<String> open,
+) {
+  const today = (to: Routes.today, push: false);
+  if (link == null) return today;
+  final RouteMatchList match;
+  try {
+    match = routes.findMatch(Uri.parse(link));
+  } on Object {
+    return today;
+  }
+  if (match.isError || match.isEmpty) return today;
+  final first = match.matches.first;
+  final location = match.uri.path;
+  if (location == '/' || !isPastStart(location)) return today;
+  if (first is ShellRouteMatch) return (to: link, push: false);
+  return open.contains(first.matchedLocation) ? null : (to: link, push: true);
+}
+
 /// Where a tap on the workout's lock-screen activity or notification leads
 /// with the [open] pages: the workout, pushed like from its bar so going
 /// back minimizes it, or null to stay: it is open already (also under a
@@ -403,7 +437,7 @@ GoRouter buildRouter(
 }) {
   // Who onboarding was last shown to.
   String? onboardingUid;
-  final unsavedChanges = UnsavedChanges();
+  final unsavedChanges = RoutedUnsavedChanges();
   final root = GlobalKey<NavigatorState>();
   return GoRouter(
     navigatorKey: root,
@@ -589,8 +623,8 @@ GoRouter buildRouter(
         },
       ),
       StatefulShellRoute.indexedStack(
-        builder: (_, _, shell) => RepositoryProvider.value(
-          value: unsavedChanges,
+        builder: (_, _, shell) => UnsavedChangesScope(
+          unsavedChanges: unsavedChanges,
           child: AppShell(shell: shell),
         ),
         branches: [

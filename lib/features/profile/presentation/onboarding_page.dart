@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/widgets/app_mark.dart';
-import '../../../core/widgets/onboarding_question.dart';
 import '../../../l10n/app_localizations.dart';
 import 'profile_cubit.dart';
 import 'profile_form_cubit.dart';
@@ -82,6 +81,11 @@ class _OnboardingView extends StatelessWidget {
             step: state.step,
             count: state.questions.length,
             onBack: submitted ? null : cubit.back,
+            backLabel: l10n.onboardingQuestionBack,
+            counterLabel: l10n.questionCounter(
+              state.step + 1,
+              state.questions.length,
+            ),
             body: _StepSlide(
               step: state.step,
               child: ProfileQuestion(

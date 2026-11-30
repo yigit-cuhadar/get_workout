@@ -6,7 +6,6 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/page_parts.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../exercises/presentation/vocabulary_labels.dart';
 import '../../programs/domain/calendar_date.dart';

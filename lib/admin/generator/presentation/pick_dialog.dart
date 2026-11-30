@@ -3,7 +3,6 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:forge_admin/forge_admin.dart';
 
 import '../../../features/exercises/domain/vocabulary.dart';
-import '../../shell/admin_form.dart';
 import '../../shell/admin_text.dart';
 import '../domain/generator_rules.dart';
 import 'rule_fields.dart';

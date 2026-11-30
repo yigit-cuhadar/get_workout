@@ -1,11 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_core/forge_core.dart';
+import 'package:forge_ui/forge_ui.dart';
 
 import '../../settings/domain/user_settings.dart';
 import '../domain/calculation.dart';
 import '../domain/calculators_usecases.dart';
 import '../domain/one_rep_max.dart';
-import '../../../core/number_text.dart';
 
 class OneRepMaxState extends Equatable {
   const OneRepMaxState({this.weight = '', this.reps = '', this.result});

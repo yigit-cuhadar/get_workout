@@ -1,13 +1,14 @@
+import 'package:forge_core/forge_core.dart';
+
+import '../../../core/grouping.dart';
 import '../../exercises/domain/exercise.dart';
 import '../../exercises/domain/vocabulary.dart';
-import '../../../core/text_length.dart';
 import '../../programs/domain/active_program.dart';
 import '../../programs/domain/program.dart';
-import '../../../core/grouping.dart';
 import '../../programs/domain/program_editing.dart';
 import '../../programs/domain/program_schedule.dart';
-import 'exercise_stats.dart';
 import '../../settings/domain/user_settings.dart';
+import 'exercise_stats.dart';
 import 'set_logging.dart';
 import 'warmups.dart';
 import 'workout.dart';

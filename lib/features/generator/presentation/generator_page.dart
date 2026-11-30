@@ -5,7 +5,6 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
-import '../../../core/widgets/onboarding_question.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../exercises/presentation/body_model_cubit.dart';
@@ -102,6 +101,8 @@ class _QuestionsViewState extends State<_QuestionsView> {
           step: step,
           count: steps.length,
           onBack: step == 0 ? null : cubit.back,
+          backLabel: l10n.onboardingQuestionBack,
+          counterLabel: l10n.questionCounter(step + 1, steps.length),
           body: _Page(
             key: ValueKey(state.step),
             state: state,

@@ -4,8 +4,6 @@ import 'package:forge_admin/forge_admin.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:go_router/go_router.dart';
 
-import 'app_settings/presentation/app_settings_page.dart';
-import 'dashboard/presentation/dashboard_page.dart';
 import 'exercises/presentation/exercise_editor_page.dart';
 import 'exercises/presentation/exercise_list_cubit.dart';
 import 'exercises/presentation/exercise_list_page.dart';

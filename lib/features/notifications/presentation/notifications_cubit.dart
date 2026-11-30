@@ -4,7 +4,6 @@ import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_notifications/forge_notifications.dart';
 
-import '../../../core/user_stream_follower.dart';
 import '../../body/domain/body_usecases.dart';
 import '../../programs/domain/calendar_date.dart';
 import '../../programs/domain/completed_days.dart';

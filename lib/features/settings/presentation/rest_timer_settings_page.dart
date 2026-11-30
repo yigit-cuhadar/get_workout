@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_notifications/forge_notifications.dart';
 import 'package:forge_ui/forge_ui.dart';
 
-import '../../../core/widgets/choice_sheet.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../notifications/presentation/notification_permission_strings.dart';
 import '../../notifications/presentation/notifications_cubit.dart';

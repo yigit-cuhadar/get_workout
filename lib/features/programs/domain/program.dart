@@ -1,7 +1,6 @@
 import 'package:forge_core/forge_core.dart';
 
 import '../../../core/grouping.dart';
-import '../../../core/text_length.dart';
 import '../../exercises/domain/vocabulary.dart';
 
 /// Where a user's program came from. Only [own] is created by the builder.
