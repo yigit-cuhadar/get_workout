@@ -4,6 +4,8 @@
   view     [yaw, pitch] in degrees the camera starts from
   poses    name -> pose (fields in pose.py); `extends` names the pose it
            starts from. A standing foot is {"at": [x, y], "floor": height}.
+           A hand's thumb is [roll, swing, open?]: open turns it away from
+           the palm, to pinch a plate across its thickness.
   keys     [[seconds, pose name], ...]; the last pose equals the first
            (with travel, in the body's frame; values a kit cycles, modulo
            the cycle)
@@ -55,7 +57,11 @@ thigh_L, [0, 0, -0.2] is 20 cm down the thigh from the hip),
 {"at": [x, y, z], "with": mover}, {"between": [point, point], "t": how far
 from the first to the second, past it above 1}, or {"turn": point, "about":
 [point a, point b], "by": degrees}: the point turned about the line from a
-to b, right-handed (counter-clockwise seen from b looking at a).
+to b, right-handed (counter-clockwise seen from b looking at a), or
+{"aim": [from, to, up], "at": [x, y, z]}: the point at x, y, z in a frame at
+`from` whose z points toward `to` and whose x is toward `up`, made square to
+z (y is z cross x): a ring that lies along its strap, from the grip toward the
+anchor, whatever the hand does.
 """
 
 import json
@@ -235,6 +241,11 @@ def gear_of(recipe, mistake=None, kit_set=None):
                 if "turn" in spec:
                     a, b = (point(end, solved) for end in spec["about"])
                     return a + rot_axis(b - a, np.radians(spec["by"])) @ (point(spec["turn"], solved) - a)
+                if "aim" in spec:
+                    a, b, up = (point(end, solved) for end in spec["aim"])
+                    z = unit(b - a)
+                    x = unit(up - a - ((up - a) @ z) * z)
+                    return a + np.stack([x, np.cross(z, x), z], axis=1) @ spec["at"]
                 mover = movers[spec["with"]]
                 since = anchor(rig, mover["from"]) if "from" in mover else first
                 moved = point(mover["follows"]) - point(mover["follows"], since)

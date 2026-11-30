@@ -1655,7 +1655,12 @@ files, not here.
   `floor_mark` lines across the travel (|travel| / n apart, n the nearest
   whole number to |travel| / 0.5 m, cut to the disc) move with it; the
   disc, the shadow and fixed gear points stay with the body. A travel is
-  at least 0.25 m a loop.
+  at least 0.25 m a loop. A hand's `thumb` is [roll, swing, open?]: `open`
+  (default 0) turns the thumb away from the palm about the axis across it,
+  so it can oppose the fingers across a plate about 3.5 cm thick (curl 20,
+  thumb [0, 30, 90]). A gear point may be aimed (`{"aim": [from, to, up],
+  "at"}`): `at` in a frame at `from` whose z points to `to` and whose x is
+  toward `up`, so a ring lies along its strap whatever the hand does.
 - **Status** (in the recipe file): `draft` (being written), `review`
   (rendered, waiting for the Reviewer), `approved`, `fix` with the
   owner's `note`. A mistake carries its own status. Only `approved`

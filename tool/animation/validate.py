@@ -44,6 +44,7 @@ def check(name):
         bad(f"status is {spec.get('status')!r}")
     if spec.get("status") == "fix" and not spec.get("note"):
         bad("a fix needs the owner's note")
+    broken = False
     every_use = spec["gear"] + [use for m in spec["mistakes"] for use in m.get("gear", [])]
     for use in every_use:
         if set(use) - {"kit", "at", "turn"} - set(kits.get(use.get("kit"), {}).get("values", {})):
@@ -54,6 +55,11 @@ def check(name):
             bad(f"kit {use['kit']!r} is not approved yet")
         elif set(kits[use["kit"]].get("cycle", {})) - set(kits[use["kit"]].get("values", {})):
             bad(f"kit {use['kit']!r} cycles values it does not declare")
+        else:
+            for aim in aims(kits[use["kit"]]):
+                if not isinstance(aim["aim"], list) or len(aim["aim"]) != 3 or len(aim.get("at", ())) != 3:
+                    bad(f"kit {use['kit']!r}: an aimed point is {{'aim': [from, to, up], 'at': [x, y, z]}}")
+                    broken = True
     # A pose value is a number a kit of the recipe declares as a number.
     declared = {
         k
@@ -61,7 +67,7 @@ def check(name):
         for k, v in kits.get(use["kit"], {}).get("values", {}).items()
         if isinstance(v, (int, float))
     }
-    travel, broken = spec.get("travel"), False
+    travel = spec.get("travel")
     if travel is not None:
         if len(travel) != 2 or not all(isinstance(v, (int, float)) for v in travel):
             bad(f"travel {travel} is not [x, y] metres")
@@ -84,8 +90,8 @@ def check(name):
                     bad(f"{label} sets {value!r}, which no kit of the recipe declares as a number")
             for hand in ("hand", "hand_L", "hand_R"):
                 thumb = pose.get(hand, {}).get("thumb", (0, 0))
-                if len(thumb) != 2 or not all(isinstance(v, (int, float)) for v in thumb):
-                    bad(f"{label}: a thumb is [roll, swing] in degrees")
+                if len(thumb) not in (2, 3) or not all(isinstance(v, (int, float)) for v in thumb):
+                    bad(f"{label}: a thumb is [roll, swing, open?] in degrees")
                     broken = True
 
     lines = catalogue[name]["l10n"]["en"].get("mistakes", []) if not fixture else [m["line"] for m in spec["mistakes"]]
@@ -169,6 +175,18 @@ def check(name):
                     bad(f"{label}: foot {side} slides from one standing place to another; lift it in a key between")
                 if ("at" in here) != ("at" in there) and (here["rel"] is not None or there["rel"] is not None):
                     bad(f"{label}: foot {side} steps to or from a foot given in a bone")
+
+
+def aims(value):
+    """Every aimed point in a kit's pieces and movers."""
+    if isinstance(value, dict):
+        if "aim" in value:
+            yield value
+        for v in value.values():
+            yield from aims(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from aims(v)
 
 
 def ends_where_it_starts(keys, travel, uses):

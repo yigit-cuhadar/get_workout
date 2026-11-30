@@ -10,12 +10,15 @@ degrees. A pose is a dict:
   hand        {pos, fingers, palm, curl, hold?, thumb?}: the grip point, the
               directions the fingers and the palm face, and how far the
               fingers close; hold moves the grip point (see GRIP); thumb is
-              [roll, swing] in degrees, turning the thumb about its base:
-              roll about the fingers' direction, toward the palm (default
-              1.2 x curl), then swing about the palm's normal, toward the
-              little finger so the thumb opposes the fingers (default 0).
-              A pinch on a plate's rim: curl about 10, thumb about [100, 30]:
-              the fingers on the near face, the thumb on the far one
+              [roll, swing, open?] in degrees, turning the thumb about its
+              base: roll about the fingers' direction, toward the palm
+              (default 1.2 x curl), then swing about the palm's normal,
+              toward the little finger so the thumb opposes the fingers
+              (default 0), then open about the axis across the palm, away
+              from the palm (default 0), so the thumb stands clear in front
+              of it. A pinch on a plate 3.5 cm thick: curl 20, thumb
+              [0, 30, 90]: the fingers on the near face, the thumb on the
+              far one
   elbow       where the elbow points
   foot        {pos, yaw, pitch, roll}: the ankle, the toe-out, the toes-down
               angle and how far the sole turns inward; a standing foot gives
@@ -30,6 +33,9 @@ degrees. A pose is a dict:
 mirrored to the right; `hand_R` and the like override one side. A hand or
 foot with `rel` names the bone its position, its directions and its elbow or
 knee are given in.
+
+Gear held by a hand is placed from its grip point in recipe.py, where a
+point may also be aimed from one point toward another (`aim`).
 
 A recipe with `travel` gives every foot that is not in a bone in the
 floor's frame, which moves back under the body: see `on_floor`.
@@ -120,7 +126,7 @@ def solve_limb(root, target, upper, lower, pole):
 
 def mirrored(value):
     if isinstance(value, dict):
-        return {k: v * (-1, 1) if k == "at" else mirrored(v) for k, v in value.items()}
+        return {k: v * (-1, 1) if k == "at" else v if k == "thumb" else mirrored(v) for k, v in value.items()}
     if isinstance(value, np.ndarray) and value.shape == (3,):
         return value * (-1, 1, 1)
     return value
@@ -168,7 +174,9 @@ def normalized(pose):
             out[f"{key}_{side}"] = value
         foot = out[f"foot_{side}"]
         out[f"foot_{side}"] = {"yaw": np.float64(10), "pitch": np.float64(0), "roll": np.float64(0), "floor": np.float64(0), "rel": None} | foot
-        out[f"hand_{side}"] = {"curl": np.float64(0), "rel": None, "hold": np.array(GRIP), "thumb": None} | out[f"hand_{side}"]
+        out[f"hand_{side}"] = hand = {"curl": np.float64(0), "rel": None, "hold": np.array(GRIP), "thumb": None} | out[f"hand_{side}"]
+        if hand["thumb"] is not None and len(hand["thumb"]) == 2:
+            hand["thumb"] = np.append(hand["thumb"], 0.0)
     return out
 
 
@@ -279,13 +287,16 @@ class Rig:
             p[f"upper_arm_{side}"], p[f"forearm_{side}"] = shoulder, elbow
             p[f"wrist_{side}"], p[f"hand_{side}"] = (elbow + wrist) / 2, wrist
             # The thumb closes round the fingers' direction, toward the palm,
-            # and swings about the palm's normal to oppose the fingers.
+            # swings about the palm's normal to oppose the fingers and opens
+            # about the axis across the palm, away from it.
             if hand["thumb"] is None:
                 R[f"thumb_{side}"] = rot_axis(fingers, sign * np.radians(hand["curl"]) * 1.2) @ R[f"hand_{side}"]
             else:
-                roll, swing = hand["thumb"]
+                roll, swing, opened = hand["thumb"]
                 R[f"thumb_{side}"] = rot_axis(fingers, sign * np.radians(roll)) @ R[f"hand_{side}"]
                 R[f"thumb_{side}"] = rot_axis(hand_frame[:, 1], -sign * np.radians(swing)) @ R[f"thumb_{side}"]
+                if opened:
+                    R[f"thumb_{side}"] = rot_axis(hand_frame[:, 2], np.radians(opened)) @ R[f"thumb_{side}"]
             for bone, parent in (("fingers", "hand"), ("fingertips", "fingers"), ("thumb", "hand")):
                 p[f"{bone}_{side}"] = p[f"{parent}_{side}"] + R[f"{parent}_{side}"] @ (h[f"{bone}_{side}"] - h[f"{parent}_{side}"])
 
@@ -403,8 +414,8 @@ def pose_at(keys, time, travel=None):
 
 
 def thumb(hand):
-    """A hand's [roll, swing], its default when the pose gives none."""
-    return np.array([hand["curl"] * 1.2, 0.0]) if hand["thumb"] is None else hand["thumb"]
+    """A hand's [roll, swing, open], its default when the pose gives none."""
+    return np.array([hand["curl"] * 1.2, 0.0, 0.0]) if hand["thumb"] is None else hand["thumb"]
 
 
 def on_floor(pose, moved):

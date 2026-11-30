@@ -245,6 +245,68 @@ void main() {
     ]);
   });
 
+  test('a thumb has 2 or 3 numbers and an aimed point three points', () {
+    final grip = {
+      'hand': 'L',
+      'at': [0, 0, 0],
+    };
+    write('_kits.json', {
+      ...kits,
+      'strap': {
+        'status': 'approved',
+        'pieces': [
+          {
+            'ball': {
+              'aim': [
+                grip,
+                [0, -1, 0],
+                grip,
+              ],
+              'at': [0, 0, 0.1],
+            },
+            'r': 0.03,
+          },
+        ],
+      },
+      'loose': {
+        'status': 'approved',
+        'pieces': [
+          {
+            'ball': {
+              'aim': [grip, grip],
+              'at': [0, 0, 0.1],
+            },
+            'r': 0.03,
+          },
+        ],
+      },
+    });
+    write('ex_a.json', {
+      ...recipe(gear: ['strap']),
+      'poses': {
+        'top': {
+          'hand': {
+            'thumb': [0, 30, 90],
+          },
+        },
+        'bottom': {
+          'hand': {
+            'thumb': [0, 30],
+          },
+          'hand_R': {
+            'thumb': [0, 30, 90, 1],
+          },
+        },
+      },
+    });
+
+    expect(errors(), [
+      '_kits.json: kit loose: an aimed point is '
+          '{"aim": [from, to, up], "at": [x, y, z]}',
+      'ex_a.json: pose bottom: a thumb is [roll, swing, open?] in degrees',
+    ]);
+  });
+
   test('the kits file must exist', () {
     write('ex_a.json', recipe());
 
