@@ -299,10 +299,6 @@ behaviour and traps are under Feature notes.
   `enforceAppCheck: true` to the app's callables. What is enforced when is
   under Feature notes › Account and privacy › App Check.
 
-- **GetWorkout Studio's published copy is behind** `design/studio.html`
-  (2026-11-27: one wrapper tagged `Layout`, two derived lists rebuilt; no
-  look changed). Republish the file to the studio link from a Claude
-  session (Design, studio links).
 
 ### Waits on the owner
 
@@ -774,11 +770,11 @@ How anything looks lives only in the two studios; a design change is made
 there, never here. The studio rules (tags, build check, components chosen
 before drawing) are in the forge's `workflow/design.md`. This section keeps only
 what was decided and when; what is still owed is under Open.
-- GetWorkout Studio https://claude.ai/artifact/PuK5WUbeyhVHMxA6THNDC2 (in
+- GetWorkout Studio https://claude.ai/artifact/TjeuKdpPShook1CE8RAKkw (in
   git as `design/studio.html`): the app's preset tokens, rules, components
   and every screen with its states. `lib/app/theme.dart` is written by hand
   to follow it; no tokens file is in the repo.
-- MobileAppForge Studio https://claude.ai/artifact/6G4XXrCwoijEmEcFhNQDCU:
+- MobileAppForge Studio https://claude.ai/artifact/3sVc23xpHbAVAA5kDqax61:
   the shared Forge components, drawn once; each card is that component's
   rule.
 - The canvases linked below are the record of what was offered and picked
