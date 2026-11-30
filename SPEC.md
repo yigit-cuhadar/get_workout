@@ -11,10 +11,9 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   1.0.0 is in App Review with build 298 (Forge v0.70.0), resubmitted
   2026-11-30 in place of build 7, which could not draw the last 16
   animations. All 419 live exercises have an approved animation, on dev and
-  prod (2026-11-30). Android builds
-  and runs (2026-11-29, emulator, dev); release bundles are signed with the
-  upload key; the Play service account exists; the Play Console account is
-  in verification. `functions/` uses forge_functions' release asset. Forge
+  prod (2026-11-30). Google Play
+  (2026-11-30): the app exists, version code 297 is on Internal testing and
+  Play billing is set up; nothing of it is tried on an Android device yet. `functions/` uses forge_functions' release asset. Forge
   v0.68.0's functions and admin panel are deployed to dev and prod
   (2026-11-30); the dev Paywall test card is filled. Second gym test fixes
   (2026-11-30, Forge v0.70.0: picker's Add above the keyboard, keyboard
@@ -23,15 +22,14 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   kg) are checked on the simulator, not on the phone.
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
-  2. Google Play, once the owner has created the app there (Open › Waits
-     outside › Google Play).
+  2. Google Play: the closed test, once the owner has filled the Play
+     Console forms and found its testers (Open › Waits on the owner ›
+     Google Play).
 - **Waits on the owner**: rest alert and rest card on the phone; Apple trader
   status for the EU; two playback details to draw and ask; real-device
-  checks; in Play Console, creating the app, inviting the service account,
-  uploading the first bundle; 12 Android testers for the closed test (all
-  under Open).
-- **Waits outside**: App Review of 1.0.0; Play Console account verification
-  (Open).
+  checks; in Play Console, license testers, the app content forms and 12
+  Android testers for the closed test (all under Open).
+- **Waits outside**: App Review of 1.0.0 (Open).
 
 ## Product
 
@@ -155,10 +153,13 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   the panel can point anywhere without a release; only a same-app path is
   taken; anything else, or a route this version lacks, opens Today.
 - **Google Play Console**: personal developer account, so a closed test with
-  12+ testers for 14 days precedes production. Play billing, Play Integrity,
-  the prod signing SHA and the Health apps declaration wait until the app
-  exists there (Open › Waits outside). Apple Developer team A8J42TV74R;
-  RevenueCat is set up for iOS.
+  12+ testers for 14 days precedes production. The app exists (default
+  language en-US) and the service account publishes to it. Play billing
+  follows the App Store's terms (Feature notes › Subscription and paywall ›
+  Store set-up). The Play app signing SHA-1 and SHA-256 and the upload key's
+  SHA-1 are on the prod Firebase Android app; App Check's Play Integrity is
+  registered on prod, its Cloud project linked in Play Console. Apple
+  Developer team A8J42TV74R.
 - **Exercise animations**: every exercise is a skeletal animation on the
   app's own body model, not video; Claude writes them all. How recipes are
   written and checked: `workflow/animations.md`. One recipe file per
@@ -318,6 +319,15 @@ behaviour and traps are under Feature notes.
 - **App Check, DeviceCheck** for iOS below 14, per project:
   `deviceCheckConfig` needs a DeviceCheck key (.p8) of team A8J42TV74R,
   stored with `tools/secret.sh`.
+- **Google Play** (Decisions › Google Play Console), in Play Console, in
+  order: the owner's Gmail under Setup › License testing; the app content
+  forms: content rating, target audience, the Health apps declaration
+  (steps, exercise, distance, total calories burned, heart rate) and Data
+  safety (App activity, and App info and performance › Crash logs,
+  collected and linked to the user); then 12 or more testers for the closed
+  test. An agent then sends a build to `alpha`; after 14 days the owner
+  applies for production access. A purchase, a renewal and a restore are
+  tried on an Android phone with a license tester, as on iOS.
 
 ### Waits outside
 
@@ -335,23 +345,6 @@ behaviour and traps are under Feature notes.
   Play takes the same countries and texts when its app exists.
 - **Win-back offers**, once the subscriptions are approved: one per plan
   (Feature notes › Subscription and paywall › Win-back offer).
-- **Google Play** (Decisions › Google Play Console), in order: the owner
-  creates the app (GetWorkout, App, Free) and invites
-  `play-publisher@getworkout-prod.iam.gserviceaccount.com`; the first bundle
-  (`tools/android_upload.sh <app> none`) goes up by hand to Internal
-  testing; then the closed test with 12 testers; then production access.
-  Also in Play Console: content rating, target audience, the Health apps
-  declaration (steps, exercise, distance, total calories burned, heart
-  rate); Data safety (App activity, and App info and performance › Crash
-  logs, collected and linked to the user).
-- **Play billing**: not set up: products, the service account in
-  RevenueCat, license testers, the merged manifest's BILLING permission.
-- **Google sign-in on Android, prod**: the Play app signing SHA on the prod
-  Firebase Android app once the Play Console exists (Feature notes ›
-  Account and privacy › Google sign-in set-up).
-- **App Check, Play Integrity** (`playIntegrityConfig`), per project, once
-  the Play Console exists: link the Cloud project in Play Console › App
-  integrity and add the Play app signing SHA-256 to the Android app.
 - **Android, unchecked**: what the emulator could not show (Feature notes ›
   App shell, settings and onboarding › Android) waits for a real Android
   phone, at the latest the closed test's.
@@ -384,7 +377,7 @@ Paths are from the app root; `tools/` is the forge's, run from the forge root.
   --dart-define=REVENUECAT_ANDROID_KEY=...` (`none` only builds the bundle).
 - **Secrets**, by name. macOS Keychain via `tools/secret.sh`:
   `ASC_API_KEY_P8`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_IAP_KEY_P8`,
-  `REVENUECAT_IOS_KEY`, `REVENUECAT_SECRET_KEY`, `RC_WEBHOOK_AUTH_dev`,
+  `REVENUECAT_IOS_KEY`, `REVENUECAT_ANDROID_KEY`, `REVENUECAT_SECRET_KEY`, `RC_WEBHOOK_AUTH_dev`,
   `RC_WEBHOOK_AUTH_prod`, `PLAY_SERVICE_ACCOUNT_JSON`,
   `ANDROID_UPLOAD_KEYSTORE_get_workout`,
   `ANDROID_UPLOAD_KEYSTORE_PASSWORD_get_workout`, and a copy of
@@ -923,6 +916,14 @@ Looks and screen text are in the studio and ARB files.
   sandbox and production → prod (TestFlight and App Review buy in the
   sandbox with prod builds; each project skips unknown uids), each with its
   own `REVENUECAT_WEBHOOK_AUTHORIZATION`. TestFlight internal group "Team".
+  Google Play: the same product ids, each with one base plan (`monthly`
+  P1M, `yearly` P1Y, 7-day grace period), prices converted from USD by Play
+  for 174 regions, and on `yearly` the offer `free-trial` (7 days, users who
+  never subscribed in the app). RevenueCat's Play Store app has them as
+  `<product>:<base plan>` on `premium`, `$rc_monthly` and `$rc_annual`; it
+  holds the service account's key, and Play's real-time developer
+  notifications reach it through the Pub/Sub topic
+  `Play-Store-Notifications` on `getworkout-prod`.
   Purchase, renewal, restore to a new guest, cancellation and expiration are
   verified on prod via TestFlight.
 - **App Store listing** (screenshot canvas
@@ -1069,7 +1070,9 @@ Looks and screen text are in the studio and ARB files.
   deployed with `tool/deploy_admin.sh <dev|prod>`.
 - **Google sign-in set-up**: Android's Credential Manager needs the signing
   certificate's SHA on the Firebase Android app; the debug keystore's SHA-1
-  and SHA-256 are registered on dev.
+  and SHA-256 are registered on dev, the Play app signing SHA-1 and SHA-256
+  and the upload key's SHA-1 on prod. Play's signing certificate is read
+  from a split APK of the API's `generatedApks`.
 - **App Check**: monitoring only; enforcement after release. App Attest is
   registered for the iOS app on dev and prod; nothing enforced. Storage and
   the app's callables get enforced once metrics show nearly every request
