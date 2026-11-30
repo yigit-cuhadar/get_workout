@@ -233,7 +233,7 @@ behaviour and traps are under Feature notes.
   eases at its first and last key while the floor moves evenly, so feet and
   floor drift apart up to ~12 cm mid-loop; pre-warping the keys breaks the
   recorded-ankle check. A travelling clip should not ease at its seam
-  (pose.py and `forge_motion` together). Until then a walk keeps slightly
+  (both solvers in `forge_motion`). Until then a walk keeps slightly
   bent knees (`ex_plate_pinch_carry`, the walk fixture).
 - **Exercise page parts** (2026-11-27): studio component cards and
   Widgetbook use cases are owed for the stage (Widgetbook exists), the
@@ -461,8 +461,8 @@ then popularity; pinned first, excluded removed. Variations: same `family`,
 by rank.
 
 **`exercises/{id}/animation/main`**: `recipe` (compact JSON text, since a
-recipe is full of arrays of arrays), `updatedAt`, `contentHash`. Format: header
-of `tool/animation/recipe.py`. The import writes it from
+recipe is full of arrays of arrays), `updatedAt`, `contentHash`. Format:
+forge_motion's library documentation. The import writes it from
 `content/animations/<id>.json` only while status is `approved` (deletes it
 otherwise), dropping the file's `status`, `note` and unapproved mistakes.
 Muscles are the exercise's own.
@@ -1387,7 +1387,7 @@ Looks and screen text are in the studio and ARB files.
   checks before approval are in `workflow/animations.md`.
 - **In Firestore**: `tool/validate_content.dart` checks recipe files
   against catalogue and kits (only approved kits in an approved recipe);
-  geometry stays with `validate.py`. `tool/import_content.dart` writes
+  geometry stays with `tool/animation/validate.py`. `tool/import_content.dart` writes
   `animationKits/main` and each approved recipe's
   `exercises/{id}/animation/main` after the other content, skips unchanged
   ones by `contentHash`, and deletes the document of a recipe no longer

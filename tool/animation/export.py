@@ -14,6 +14,7 @@ import sys
 
 import numpy as np
 
+import forge  # noqa: F401  puts forge_motion's tools on the path
 from pose import Rig
 
 source, rig_path, body_out = sys.argv[1:4]

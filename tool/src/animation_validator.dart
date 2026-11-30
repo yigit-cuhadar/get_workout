@@ -1,6 +1,6 @@
 // Validates the exercise animations in content/animations: the recipes
-// (<exercise id>.json) and the gear kits (_kits.json), in the format of
-// tool/animation/recipe.py, against the catalogue. Geometry is checked by
+// (<exercise id>.json) and the gear kits (_kits.json), in forge_motion's
+// format, against the catalogue. Geometry is checked by
 // tool/animation/validate.py.
 import 'dart:convert';
 import 'dart:io';
@@ -12,7 +12,7 @@ const kitsFile = '_kits.json';
 const recipeStatuses = {'draft', 'review', 'approved', 'fix'};
 const kitStatuses = {'draft', 'approved'};
 
-/// Metres a travelling recipe moves a loop at least, as in recipe.py.
+/// Metres a travelling recipe moves a loop at least, as forge_motion says.
 const leastTravel = 0.25;
 
 /// A recipe file, `content/animations/<id>.json`.
