@@ -272,8 +272,6 @@ class _ActiveWorkout extends StatelessWidget {
                     ? const SizedBox.shrink()
                     : _Panel(state: state),
                 content: CustomScrollView(
-                  keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
                   slivers: [
                     SliverList.list(
                       children: [

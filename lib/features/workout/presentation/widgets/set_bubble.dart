@@ -16,7 +16,7 @@ const dropMark = 'D';
 /// warm-up. [SetBubble.add] ends a row of them. A [small] bubble (28px)
 /// stands for a set in a line of text, such as a warm-up set's row or the
 /// set table. [SetBubble.letter] is a superset's group letter: small, on
-/// the sunken fill, no ring.
+/// the sunken fill (the surface fill when it sits [onSunken]), no ring.
 ///
 /// [actions], also offered by [onLongPress], reach screen readers as
 /// custom actions.
@@ -32,7 +32,8 @@ class SetBubble extends StatelessWidget {
     this.onLongPress,
     this.actions,
     this.small = false,
-  }) : letter = false;
+  }) : letter = false,
+       onSunken = false;
 
   /// The add bubble: the add icon on a pending ring.
   const SetBubble.add({
@@ -46,10 +47,11 @@ class SetBubble extends StatelessWidget {
        onLongPress = null,
        actions = null,
        small = false,
-       letter = false;
+       letter = false,
+       onSunken = false;
 
   /// A group letter: no set, nothing to tap.
-  const SetBubble.letter(String this.label, {super.key})
+  const SetBubble.letter(String this.label, {super.key, this.onSunken = false})
     : semanticLabel = label,
       onTap = null,
       done = false,
@@ -72,6 +74,9 @@ class SetBubble extends StatelessWidget {
   final Map<CustomSemanticsAction, VoidCallback>? actions;
   final bool small;
   final bool letter;
+
+  /// A [letter] on the sunken fill, so filled with the surface.
+  final bool onSunken;
 
   static const double diameter = 48;
   static const double smallDiameter = 28;
@@ -126,7 +131,7 @@ class SetBubble extends StatelessWidget {
           painter: _BubblePainter(
             fill: done
                 ? colors.accent
-                : letter
+                : letter && !onSunken
                 ? colors.surfaceSunken
                 : colors.surface,
             ring: ring?.$1,

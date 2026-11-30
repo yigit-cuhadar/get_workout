@@ -419,19 +419,13 @@ class _EntryRow extends StatelessWidget {
     );
     switch (entry) {
       case WorkoutEntry(:final workout):
-        final unit = context.select(
-          (SettingsCubit cubit) => cubit.state.settings.weightUnit,
-        );
         final summary = summarizeWorkout(workout);
         return ListRow(
           leading: box,
           title: workout.name,
           detail: [
             l10n.durationMinutes(summary.duration),
-            if (summary.volumeKg > 0)
-              l10n.weightText(summary.volumeKg, unit)
-            else
-              l10n.historySetCount(summary.setCount),
+            l10n.historySetCount(summary.setCount),
           ].join(' · '),
           end: ListRowEnd.chevron,
           onTap: () => context.go(Routes.calendarWorkout(workout.id)),

@@ -20,15 +20,20 @@ void main() {
         Muscle.calf: 0,
       },
       total: 96,
+      basis: 'By your training days · Upper ×2, Lower ×2',
       onTap: () => taps++,
     ),
   );
 
-  testWidgets('the title and the total in sets', (tester) async {
+  testWidgets('the title, the total in sets and the basis', (tester) async {
     await show(tester);
 
     expect(find.text('Weekly sets in this program'), findsOneWidget);
     expect(find.text('96 sets'), findsOneWidget);
+    expect(
+      find.text('By your training days · Upper ×2, Lower ×2'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the busiest major muscles as bands, in body order', (

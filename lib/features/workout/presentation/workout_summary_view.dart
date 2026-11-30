@@ -158,7 +158,7 @@ class _WorkoutSummaryViewState extends State<WorkoutSummaryView> {
               eyebrow: l10n.summaryDoneOn(date.format(workout.startedAt)),
               title: day,
               note: compare.isEmpty ? null : compare.join(' · '),
-              stats: _stats(l10n, summary, unit, date),
+              stats: _stats(l10n, summary, date),
             ),
             const SizedBox(height: 10),
             if (summary.records.isEmpty)
@@ -198,15 +198,14 @@ class _WorkoutSummaryViewState extends State<WorkoutSummaryView> {
               const SizedBox(height: 10),
               SetTableList(
                 title: l10n.summaryYourSets,
-                tables: [
-                  for (final (i, exercise) in workout.exercises.indexed)
-                    ExerciseSetTable(
-                      exercise: exercise,
-                      group: exercise.group == null
-                          ? null
-                          : groupItemLabel(workout.exercises, i),
-                    ),
-                ],
+                tables: exerciseSetTables(
+                  l10n,
+                  workout.exercises,
+                  (i, group) => ExerciseSetTable(
+                    exercise: workout.exercises[i],
+                    group: group,
+                  ),
+                ),
               ),
             ],
             if (summary.programUnknown) ...[
@@ -247,14 +246,13 @@ class _WorkoutSummaryViewState extends State<WorkoutSummaryView> {
     );
   }
 
-  /// Duration, volume, sets and records; the first three with their
+  /// Duration, exercises, sets and records; the first three with their
   /// change since [WorkoutSummary.previous] and its [date] under them
-  /// (more volume or sets a gain, less a drop, a duration neither), the
+  /// (more exercises or sets a gain, less a drop, a duration neither), the
   /// records with the exercises that set them.
   List<FeaturedStat> _stats(
     AppLocalizations l10n,
     WorkoutSummary summary,
-    WeightUnit unit,
     DateFormat date,
   ) {
     final previous = summary.previous;
@@ -277,9 +275,6 @@ class _WorkoutSummaryViewState extends State<WorkoutSummaryView> {
         ? FeaturedChangeTone.gain
         : FeaturedChangeTone.drop;
     final numbers = NumberFormat.decimalPattern(l10n.localeName);
-    final percent = previous == null || previous.volumeKg == 0
-        ? null
-        : (summary.volumeKg / previous.volumeKg * 100).round() - 100;
     final records = summary.records.map((record) => record.name).toSet();
     return [
       FeaturedStat(
@@ -294,16 +289,18 @@ class _WorkoutSummaryViewState extends State<WorkoutSummaryView> {
               ),
       ),
       FeaturedStat(
-        l10n.workoutVolume,
-        l10n.weightText(summary.volumeKg, unit),
-        change: percent == null
+        l10n.workoutExercises,
+        '${summary.exerciseCount}',
+        change: previous == null
             ? null
             : change(
-                percent,
-                0,
-                (value) => l10n.summaryPercent(numbers.format(value)),
+                summary.exerciseCount,
+                previous.exerciseCount,
+                numbers.format,
               ),
-        tone: percent == null ? FeaturedChangeTone.neutral : tone(percent, 0),
+        tone: previous == null
+            ? FeaturedChangeTone.neutral
+            : tone(summary.exerciseCount, previous.exerciseCount),
       ),
       FeaturedStat(
         l10n.workoutSets,

@@ -2159,6 +2159,7 @@ void main() {
         saveConsent: SaveAnalyticsConsent(consents),
         followUser: FollowAnalyticsUser(telemetry),
         applyConsent: ApplyAnalyticsConsent(telemetry),
+        collectUnanswered: true,
       );
       addTearDown(consent!.close);
       await pumpApp(tester);

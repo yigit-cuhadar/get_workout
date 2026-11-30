@@ -503,6 +503,7 @@ void main() {
               duration: const Duration(minutes: 56),
               volumeKg: 11700,
               setCount: 18,
+              exerciseCount: 5,
             ),
             muscleSets: const {Muscle.pec: 10, Muscle.triceps: 6},
           ),
@@ -512,7 +513,7 @@ void main() {
       expect(find.text('Push Pull Legs · week 3'), findsOneWidget);
       // Each change with the day it compares with, under its number.
       expect(find.text('−4 min vs Fri, Nov 6'), findsOneWidget);
-      expect(find.text('+6 % vs Fri, Nov 6'), findsOneWidget);
+      expect(find.text('+1 vs Fri, Nov 6'), findsOneWidget);
       expect(find.text('same as Fri, Nov 6'), findsOneWidget);
       expect(find.text('10 sets'), findsOneWidget);
       expect(find.text('6 sets'), findsOneWidget);

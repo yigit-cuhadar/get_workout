@@ -26,7 +26,7 @@ struct WorkoutLiveActivity: Widget {
       let state = context.state.workout
       Group {
         if let rest = state.runningRest(isStale: context.isStale) {
-          RestCard(rest: rest)
+          RestCard(state: state, rest: rest)
         } else {
           SetCard(state: state)
         }
@@ -136,25 +136,46 @@ struct SetCard: View {
   }
 }
 
-/// During a rest: "Rest" and the next set beside the countdown, the bar
-/// emptying over the rest, and −15 s, +15 s and Skip (iOS 17+).
+/// During a rest: the set that follows it laid out as on the SetCard, so
+/// the card already reads as that set when the countdown reaches zero
+/// with the app suspended (iOS redraws it on the stale date only when it
+/// gets to it); under it the rest's title, a bar emptying over it and the
+/// countdown, then −15 s, +15 s and Skip (iOS 17+). With no set left, the
+/// rest's detail ("Back to your workout") stands in for it.
 struct RestCard: View {
+  let state: WorkoutActivityContent
   let rest: WorkoutActivityContent.Rest
 
   var body: some View {
-    VStack(spacing: 10) {
-      HStack(spacing: 12) {
-        VStack(alignment: .leading, spacing: 4) {
-          Text(rest.title).font(.headline).lineLimit(1)
-          if let detail = rest.detail {
-            SetLine(line: detail).font(.subheadline).foregroundStyle(.secondary)
+    VStack(alignment: .leading, spacing: 10) {
+      HStack(spacing: 10) {
+        AppMark()
+        Text(state.set?.position ?? "").lineLimit(1).foregroundStyle(.secondary)
+        Spacer(minLength: 8)
+      }
+      .font(.subheadline)
+      VStack(alignment: .leading, spacing: 4) {
+        Text(state.set?.exercise ?? rest.detail ?? state.name)
+          .font(.title3.weight(.semibold)).lineLimit(1)
+        if let set = state.set {
+          HStack(spacing: 12) {
+            Text(set.line).font(.subheadline).monospacedDigit().lineLimit(1)
+              .foregroundStyle(.secondary)
+            Spacer(minLength: 0)
+            SetDots(done: set.done).fixedSize()
           }
         }
-        .layoutPriority(1)
-        Spacer(minLength: 8)
-        RestClock(rest: rest).font(.system(size: 30).monospacedDigit()).frame(width: 96, alignment: .trailing)
       }
-      RestBar(rest: rest)
+      HStack(spacing: 10) {
+        Text(rest.title).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+        RestBar(rest: rest)
+        // Not RestClock: its scaling down shrank the digits here.
+        let now = Date()
+        Text(timerInterval: now...max(now, rest.endsAt), countsDown: true, showsHours: false)
+          .font(.title3.monospacedDigit())
+          .multilineTextAlignment(.trailing)
+          .frame(width: 84, alignment: .trailing)
+      }
       if #available(iOS 17.0, *) {
         RestButtons(rest: rest)
       }

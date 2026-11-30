@@ -179,10 +179,7 @@ SetRef? nextSet(Workout workout, SetRef? after) {
       }
     }
     final working = [for (var i = start; i < end; i++) _working(exercises[i])];
-    final rounds = working.fold(
-      0,
-      (most, w) => w.length > most ? w.length : most,
-    );
+    final rounds = groupRounds(exercises, start);
     for (var round = 0; round < rounds; round++) {
       for (var i = start; i < end; i++) {
         final positions = working[i - start];
@@ -197,6 +194,18 @@ SetRef? nextSet(Workout workout, SetRef? after) {
     ...order.skip(at + 1),
     ...order.take(at + 1),
   ].where((ref) => !exercises[ref.exercise].sets[ref.set].done).firstOrNull;
+}
+
+/// The rounds of the superset or circuit exercise [index] is in: the most
+/// working sets one of its exercises has (warm-ups are in no round).
+int groupRounds(List<WorkoutExercise> exercises, int index) {
+  final (start, end) = groupRange(exercises, index);
+  var rounds = 0;
+  for (var i = start; i < end; i++) {
+    final sets = _working(exercises[i]).length;
+    if (sets > rounds) rounds = sets;
+  }
+  return rounds;
 }
 
 /// The positions of [exercise]'s working (non-warm-up) sets.

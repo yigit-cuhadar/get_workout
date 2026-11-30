@@ -183,6 +183,7 @@ typedef WorkoutTotals = ({
   Duration duration,
   double volumeKg,
   int setCount,
+  int exerciseCount,
 });
 
 /// What a finished workout amounted to.
@@ -207,6 +208,8 @@ class WorkoutSummary extends Equatable {
 
   /// Done working sets; warm-ups do not count.
   final int setCount;
+
+  /// Exercises with a done working set; one done twice counts once.
   final int exerciseCount;
   final List<SummaryRecord> records;
 
@@ -507,6 +510,10 @@ WorkoutTotals workoutTotals(Workout workout) => (
     0,
     (count, e) => count + workingSets(e.sets).length,
   ),
+  exerciseCount: {
+    for (final e in workout.exercises)
+      if (workingSets(e.sets).isNotEmpty) e.exerciseId,
+  }.length,
 );
 
 /// The summary of finished [workout] with the records it beat, judged
@@ -579,7 +586,7 @@ WorkoutSummary summarizeWorkout(
     duration: totals.duration,
     volumeKg: totals.volumeKg,
     setCount: totals.setCount,
-    exerciseCount: workout.exerciseIds.length,
+    exerciseCount: totals.exerciseCount,
     records: records,
     closest: records.isEmpty ? closest : null,
     firstWorkout:

@@ -19,6 +19,8 @@ Future<void> _pump(WidgetTester tester, SetPanel panel, {double? height}) =>
     tester.pumpWidget(
       MaterialApp(
         theme: AppPreset.slate.lightTheme(),
+        // The app's, which closes the keyboard on a tap outside a field.
+        builder: (context, child) => KeyboardDismissal(child: child!),
         home: Scaffold(
           body: Align(
             alignment: Alignment.bottomCenter,

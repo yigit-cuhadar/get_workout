@@ -237,4 +237,47 @@ void main() {
 
     expect(find.text('+ 1 more exercise'), findsOneWidget);
   });
+
+  testWidgets('a group is one table of a list; + more counts its '
+      'exercises', (tester) async {
+    SetTable table(String name, [String? group]) => SetTable(
+      name: name,
+      group: group,
+      rows: const [SetTableRow(label: '1', values: '80 kg × 8')],
+    );
+    await pumpComponent(
+      tester,
+      SingleChildScrollView(
+        child: SetTableList(
+          title: 'Your sets',
+          tables: [
+            table('Squat'),
+            SetTableGroup(
+              title: 'Superset A · 3 rounds',
+              tables: [table('Bench Press', 'A1'), table('Row', 'A2')],
+            ),
+            SetTableGroup(
+              title: 'Circuit B · 2 rounds',
+              tables: [
+                table('Curl', 'B1'),
+                table('Dip', 'B2'),
+                table('Plank', 'B3'),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+
+    expect(find.text('Superset A · 3 rounds'), findsOneWidget);
+    expect(find.text('Row'), findsOneWidget);
+    expect(find.text('A2'), findsOneWidget);
+    expect(find.text('Curl'), findsNothing);
+
+    await tester.tap(find.text('+ 3 more exercises'));
+    await tester.pump();
+
+    expect(find.text('Circuit B · 2 rounds'), findsOneWidget);
+    expect(find.text('Plank'), findsOneWidget);
+  });
 }
