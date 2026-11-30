@@ -1,0 +1,15 @@
+name: PR
+# The body must say what the PR did to SPEC.md's Now and Open (AGENTS.md › Git).
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+jobs:
+  spec-note:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n' "$BODY" | grep -q '^SPEC:' ||
+            { echo "The PR body needs a line starting 'SPEC:' (AGENTS.md › Git)."; exit 1; }
