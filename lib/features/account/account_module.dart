@@ -40,8 +40,9 @@ class AppAccountModule implements FeatureModule {
 
   @override
   void register(GetIt sl) {
-    AccountModule(
-      telemetry: telemetry,
+    sl.registerSingleton<Telemetry>(telemetry);
+    const AccountModule(
+      collectUnanswered: true,
       consentCollection: consentCollection,
       consentField: consentField,
       deleteFunction: deleteFunction,

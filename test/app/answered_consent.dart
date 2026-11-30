@@ -10,8 +10,11 @@ class _AnsweredConsentCubit extends MockCubit<ConsentState>
 /// section.
 BlocProvider<ConsentCubit> answeredConsent() {
   final cubit = _AnsweredConsentCubit();
-  when(
-    () => cubit.state,
-  ).thenReturn(const ConsentState(stored: (consent: false, fromServer: true)));
+  when(() => cubit.state).thenReturn(
+    const ConsentState(
+      collectUnanswered: true,
+      stored: (consent: false, fromServer: true),
+    ),
+  );
   return BlocProvider<ConsentCubit>.value(value: cubit);
 }
