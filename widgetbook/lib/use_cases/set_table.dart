@@ -134,6 +134,54 @@ Widget groupSetTable(BuildContext context) => _page(const [
   ),
 ]);
 
+const _superset = [
+  SetTable(
+    name: 'Lateral Raise',
+    group: 'A1',
+    rows: [
+      SetTableRow(label: '1', values: '10 kg × 15', effort: 'Moderate'),
+      SetTableRow(label: '2', values: '10 kg × 14', effort: 'Hard'),
+      SetTableRow(label: '3', values: '10 kg × 12', effort: 'Hard'),
+    ],
+  ),
+  SetTable(
+    name: 'Triceps Pushdown',
+    group: 'A2',
+    rows: [
+      SetTableRow(label: '1', values: '25 kg × 12', effort: 'Moderate'),
+      SetTableRow(label: '2', values: '25 kg × 12', effort: 'Hard'),
+      SetTableRow(label: '3', values: '25 kg × 10', effort: 'Max'),
+    ],
+  ),
+];
+
+@widgetbook.UseCase(name: 'In a list', type: SetTableGroup)
+Widget listSetTableGroup(BuildContext context) => _page(const [
+  SetTableList(
+    title: 'Your sets',
+    tables: [
+      SetTable(
+        name: 'Bench Press',
+        rows: [
+          SetTableRow(label: '1', values: '82.5 kg × 8', effort: 'RIR 2'),
+          SetTableRow(label: '2', values: '82.5 kg × 8', effort: 'RIR 1'),
+        ],
+      ),
+      SetTableGroup(title: 'Superset A · 3 rounds', tables: _superset),
+      SetTable(
+        name: 'Plank',
+        type: 'Duration',
+        rows: [SetTableRow(label: '1', values: '45 s', effort: 'Moderate')],
+      ),
+    ],
+  ),
+]);
+
+@widgetbook.UseCase(name: 'Alone', type: SetTableGroup)
+Widget aloneSetTableGroup(BuildContext context) => _page(const [
+  SetTableGroup(title: 'Superset A · 3 rounds', tables: _superset),
+]);
+
 class _EditForm extends StatefulWidget {
   const _EditForm();
 

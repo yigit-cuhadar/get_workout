@@ -11,7 +11,6 @@ import '../../programs/domain/calendar_date.dart';
 import '../../programs/domain/program_schedule.dart';
 import '../../programs/presentation/program_list_cubit.dart';
 import '../../programs/presentation/program_text.dart';
-import '../../settings/presentation/settings_cubit.dart';
 import '../domain/exercise_stats.dart';
 import '../domain/workout.dart';
 import 'exercise_set_table.dart';
@@ -206,13 +205,12 @@ class _WorkoutState extends State<_Workout> {
                 const SizedBox(height: Gap.md),
                 SectionCard.plain(title: l10n.historyNote, child: Text(note)),
               ],
-              for (final (i, exercise) in workout.exercises.indexed) ...[
-                const SizedBox(height: Gap.md),
-                ExerciseSetTable(
-                  exercise: exercise,
-                  group: exercise.group == null
-                      ? null
-                      : groupItemLabel(workout.exercises, i),
+              for (final table in exerciseSetTables(
+                l10n,
+                workout.exercises,
+                (i, group) => ExerciseSetTable(
+                  exercise: workout.exercises[i],
+                  group: group,
                   records: {
                     for (final (e, set)
                         in state.records ?? const <(int, int)>{})
@@ -223,7 +221,7 @@ class _WorkoutState extends State<_Workout> {
                     () => _open.contains(i) ? _open.remove(i) : _open.add(i),
                   ),
                 ),
-              ],
+              )) ...[const SizedBox(height: Gap.md), table],
             ],
           ),
         ),
@@ -245,9 +243,6 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final dates = MaterialLocalizations.of(context);
-    final unit = context.select(
-      (SettingsCubit cubit) => cubit.state.settings.weightUnit,
-    );
     final start = workout.startedAt;
     final summary = summarizeWorkout(workout);
     final (origin, onOrigin) = _origin(context, l10n);
@@ -264,10 +259,7 @@ class _Header extends StatelessWidget {
           l10n.historyStatDuration,
           l10n.durationMinutes(summary.duration),
         ),
-        FeaturedStat(
-          l10n.historyStatVolume,
-          summary.volumeKg > 0 ? l10n.weightText(summary.volumeKg, unit) : '—',
-        ),
+        FeaturedStat(l10n.historyStatExercises, '${summary.exerciseCount}'),
         FeaturedStat(l10n.historyStatSets, '${summary.setCount}'),
         FeaturedStat(l10n.historyStatRecords, '${records ?? '—'}'),
       ],
