@@ -10,7 +10,8 @@ Updated 2026-11-30. Keep this block and Open true with every change.
 - **State**: feature groups 1-14 and the animation code of Group 15 are on
   main, the exercise page redesign included (#303, #309, #311). iOS 1.0.0
   (build 7) was submitted to App Review on 2026-11-24; its result is not
-  known here. TestFlight builds 8-15 followed (2026-11-25 to 2026-11-27).
+  known here. TestFlight builds 8-15 followed (2026-11-25 to 2026-11-27), then build 298
+  (2026-11-30, the second test round's fixes, Forge v0.70.0).
   403 of 419 live exercises have an approved animation; the other 16 are
   written and reviewed (2026-12-01) on the format added in Forge v0.67.1
   and v0.68.0 (pinned), and wait at `review` for an app build with it. Android builds and
@@ -29,8 +30,8 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   training days, supersets as one block and no workout volume in kg;
   checked on the simulator, not yet on the phone.
 - **Next**:
-  1. The last 16 animations: once an app build with Forge v0.68.0 is
-     out, approve and import them (Open › Animations waiting for a build).
+  1. The last 16 animations: build 298 (Forge v0.70.0) draws them;
+     approve and import them (Open › Animations waiting for a build).
   2. The App Review result, then what waits on it (Open › Waits outside).
   3. Google Play, once the owner has created the app there (Open › Waits
      outside › Google Play).
