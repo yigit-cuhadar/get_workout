@@ -219,9 +219,6 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Next Forge upgrade** (from v0.70.0): copy the template's "Docs match
-  the repo" step into `.github/workflows/ci.yml`; it needs a pinned Forge
-  commit with `tools/docs_check.py`.
 - **Prod dashboard refresh**: the prod Paywall test card fills at the next
   `dashboardNightly` run or a Refresh in the prod panel; the query ran on
   dev 2026-11-30 (Feature notes › Analytics › Dashboard page).

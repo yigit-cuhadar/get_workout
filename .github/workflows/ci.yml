@@ -21,6 +21,13 @@ jobs:
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed lib tool $([ -d test ] && echo test)
       - run: flutter analyze
+      # The check comes from the Forge commit the app pins.
+      - name: Docs match the repo
+        run: |
+          ref="$(sed -n '/forge_core:/,/path:/s/ *ref: *//p' pubspec.yaml)"
+          forge="https://raw.githubusercontent.com/yigit-cuhadar/MobileAppForge/$ref"
+          curl -fsSL "$forge/AGENTS.md" -o "$RUNNER_TEMP/AGENTS.md"
+          curl -fsSL "$forge/tools/docs_check.py" | python3 - . --rules "$RUNNER_TEMP/AGENTS.md"
       - name: Validate content
         run: dart run tool/validate_content.dart
       - name: Test
