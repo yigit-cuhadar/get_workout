@@ -23,13 +23,19 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   the admin App settings and Dashboard with its Paywall test card, and push
   deep links. Both rounds' functions and the admin panel are deployed to dev
   and prod (2026-11-30); the dev dashboard refresh filled the Paywall test card.
+  The owner's second gym test (2026-11-30, Forge v0.70.0): the picker's Add
+  above the keyboard, keyboard dismissal Forge-wide, the rest notification
+  scheduled at the rest's start and the set-first rest card, weekly sets by
+  training days, supersets as one block and no workout volume in kg;
+  checked on the simulator, not yet on the phone.
 - **Next**:
   1. The last 16 animations: once an app build with Forge v0.68.0 is
      out, approve and import them (Open › Animations waiting for a build).
   2. The App Review result, then what waits on it (Open › Waits outside).
   3. Google Play, once the owner has created the app there (Open › Waits
      outside › Google Play).
-- **Waits on the owner**: Apple trader status for the EU countries; two
+- **Waits on the owner**: the rest alert and rest card on the phone (Open);
+  Apple trader status for the EU countries; two
   playback details to draw and ask; checks on a real device (Open); in Play Console,
   creating the app, inviting the service account and uploading the first
   bundle; 12 Android testers for the closed test.
