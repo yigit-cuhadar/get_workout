@@ -3,7 +3,7 @@
 Built with MobileAppForge. This repo is cloned at `apps/get_workout` inside the
 forge; follow the forge's `AGENTS.md`.
 
-- State of the app and what to do next: `SPEC.md`.
+- State of the app and what to do next: `SPEC.md`. The app's own procedures: `workflow/` (`animations.md`: writing exercise animations).
 - Run: `flutter run` (debug and profile use the dev Firebase project, release uses prod)
 - Check before every commit: `dart format lib tool test && flutter analyze && flutter test`
 - Security rules tests (`rules_test/`) run on the Firebase Emulator in CI only, never on this machine
