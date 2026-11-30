@@ -9,11 +9,12 @@ Updated 2026-11-30. Keep this block and Open true with every change.
 
 - **State**: feature groups 1-14 and the animation code of Group 15 are on
   main, the exercise page redesign included (#303, #309, #311). iOS 1.0.0
-  (build 7) was submitted to App Review on 2026-11-24; its result is not
-  known here. TestFlight builds 8-15 followed (2026-11-25 to 2026-11-27).
-  403 of 419 live exercises have an approved animation; the other 16 are
-  written and reviewed (2026-12-01) on the format added in Forge v0.67.1
-  and v0.68.0 (pinned), and wait at `review` for an app build with it. Android builds and
+  is in App Review with build 298 (Forge v0.70.0, the second test round's
+  fixes), resubmitted 2026-11-30 in place of build 7, which could not draw
+  the last 16 animations. TestFlight builds 8-15 came between
+  (2026-11-25 to 2026-11-27). All 419 live exercises have an approved
+  animation, on dev and prod (the last 16 and the battle rope's hands-only
+  mistake imported 2026-11-30). Android builds and
   runs (2026-11-29, emulator against dev), release bundles are signed with
   the upload key, and the Play service account exists; the Play Console
   account is in verification. Generic code moved to Forge v0.66.0
@@ -29,10 +30,8 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   training days, supersets as one block and no workout volume in kg;
   checked on the simulator, not yet on the phone.
 - **Next**:
-  1. The last 16 animations: once an app build with Forge v0.68.0 is
-     out, approve and import them (Open › Animations waiting for a build).
-  2. The App Review result, then what waits on it (Open › Waits outside).
-  3. Google Play, once the owner has created the app there (Open › Waits
+  1. The App Review result, then what waits on it (Open › Waits outside).
+  2. Google Play, once the owner has created the app there (Open › Waits
      outside › Google Play).
 - **Waits on the owner**: the rest alert and rest card on the phone (Open);
   Apple trader status for the EU countries; two
@@ -256,22 +255,7 @@ behaviour and traps are under Feature notes.
   "low in front of you", but a band anchored at the head assists the curl;
   the recipe anchors it past the feet (2026-11-29). Correct the line in
   every language.
-- **Animations waiting for a build** (2026-12-01): the 16 recipes the
-  owner held for one `forge_motion` change are written and reviewed, and
-  stay at `review` (admins see them as drafts) because installed builds
-  cannot draw their new fields. Once an app build with Forge v0.68.0 or
-  later is out: set them and their 13 draft kits to `approved`, merge
-  branch `content/battle-rope-flicks` (the battle rope's "using only the
-  hands" mistake on its own gear, measured `from` a flick pose, which
-  installed builds would draw wrong), then import to dev and prod. The
-  recipes: `ex_jump_rope`, `ex_kettlebell_snatch`, `ex_kettlebell_clean`,
-  `ex_ring_muscle_up`, `ex_plate_pinch_hold`, `ex_plate_pinch_carry`,
-  `ex_wrist_roller`, `ex_banded_glute_bridge`, `ex_banded_clamshell`,
-  `ex_seated_band_abduction`, `ex_spanish_squat`, `ex_weighted_plank`,
-  `ex_sled_push`, `ex_forward_sled_drag`, `ex_backward_sled_drag`,
-  `ex_sled_rope_pull`. Accepted on review: the muscle-up's ring and strap
-  rest on the arm up to the tube's radius; the pinch thumb hooks over the
-  plate's rim.
+
 - **Animations, travelling loops ease at their ends** (2026-12-01): the
   clip eases in and out at its first and last key while the floor moves
   evenly, so the feet and the floor drift apart by up to about 12 cm
@@ -373,9 +357,12 @@ behaviour and traps are under Feature notes.
 
 ### Waits outside
 
-- **App Review of 1.0.0 (build 7)**: submitted 2026-11-24 with both
-  subscriptions, manual release; WAITING_FOR_REVIEW on 2026-11-25, not looked
-  at since. Check the review result and record it here and in Now.
+- **App Review of 1.0.0 (build 298)**: first submitted 2026-11-24 with build
+  7 and both subscriptions, manual release; cancelled while still waiting
+  and resubmitted 2026-11-30 with build 298 and the same items (the version,
+  the subscription group version and both subscription versions, as review
+  submission items through the API). Check the review result and record it
+  here and in Now.
 - **Turkish App Store listing**, once the review ends: the text approved on
   2026-11-25 is in `store/app_store_tr.txt`; enter it with Turkey added and
   Turkish screenshots.

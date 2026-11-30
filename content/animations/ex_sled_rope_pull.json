@@ -1,5 +1,5 @@
 {
- "status": "review",
+ "status": "approved",
  "view": [
   50,
   18
@@ -757,7 +757,7 @@
  "mistakes": [
   {
    "line": 0,
-   "status": "review",
+   "status": "approved",
    "ring": [
     "lumbar",
     "chest"
@@ -1497,7 +1497,7 @@
   },
   {
    "line": 1,
-   "status": "review",
+   "status": "approved",
    "ring": [
     "elbow_L",
     "elbow_R",
