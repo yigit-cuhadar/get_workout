@@ -10,9 +10,12 @@ import '../features/exercises/domain/content_rules.dart';
 import '../features/subscription/domain/paywall_layout.dart';
 import 'admin_functions.dart';
 import 'admin_router.dart';
+import 'announcement_destinations.dart';
 import 'app_settings_keys.dart';
+import 'exercises/domain/exercise_admin_usecases.dart';
 import 'exercises/exercise_admin_module.dart';
 import 'generator/generator_admin_module.dart';
+import 'programs/domain/program_admin_usecases.dart';
 import 'programs/program_admin_module.dart';
 import 'support/support_admin_module.dart';
 import 'workout_activity.dart';
@@ -30,12 +33,21 @@ const usersSetup = UsersSetup(
   activity: WorkoutActivity(),
 );
 
-const announcementsSetup = AnnouncementsSetup(
+/// The announcements page, its item searches reading the panel's exercise
+/// and program lists through [exercises] and [programs].
+AnnouncementsSetup announcementsSetup({
+  required WatchExerciseRecords exercises,
+  required WatchProgramCards programs,
+}) => AnnouncementsSetup(
   functionsRegion: functionsRegion,
   sendFunction: AdminFunctions.sendAnnouncement,
   cancelFunction: AdminFunctions.cancelAnnouncement,
   languages: languages,
   opens: 'Today',
+  destinations: announcementDestinations(
+    exercises: (query) => searchItems(exercises(), exerciseItem, query),
+    programs: (query) => searchItems(programs(), programItem, query),
+  ),
 );
 
 /// As `dashboardConfig` in `functions/src/config.ts` has it.
@@ -91,9 +103,11 @@ Future<void> bootstrapAdmin(AppEnv env, FirebaseOptions options) async {
     const ExerciseAdminModule(),
     const ProgramAdminModule(),
     const GeneratorAdminModule(),
-    const AnnouncementAdminModule(announcementsSetup),
     const SupportAdminModule(),
     AppSettingsAdminModule(appSettingsSetup),
   ]);
+  // After the exercise and program modules, whose lists it searches.
+  AnnouncementAdminModule(announcementsSetup(exercises: sl(), programs: sl()))
+      .register(sl);
   runApp(AdminApp(env: env, projectId: options.projectId, panel: adminPanel));
 }

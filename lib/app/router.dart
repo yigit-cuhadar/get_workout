@@ -374,6 +374,40 @@ String? notificationDestination(NotificationTarget target, List<String> open) =>
         open.contains(Routes.bodyMeasureNew) ? null : Routes.bodyMeasureNew,
     };
 
+/// Where a page opens: its location, and whether it is pushed onto the
+/// open pages rather than gone to.
+typedef Destination = ({String to, bool push});
+
+/// Where a tapped announcement's [link] ([NotificationPayloads.linkOf])
+/// leads among [routes] with the [open] pages ([openLocations]), or null to
+/// stay. The link when this version knows it and it is past the start
+/// ([isPastStart]; `/` is not a page), else Today (also without a link, or
+/// one go_router cannot read). A page above the tabs (the paywall, the
+/// generator, the workout) is pushed onto the open pages, as the app opens
+/// it elsewhere, so closing it returns there; when it is open already, the
+/// tap stays. A page in the tabs is gone to, with the pages above it in its
+/// tab.
+Destination? announcementDestination(
+  String? link,
+  RouteConfiguration routes,
+  List<String> open,
+) {
+  const today = (to: Routes.today, push: false);
+  if (link == null) return today;
+  final RouteMatchList match;
+  try {
+    match = routes.findMatch(Uri.parse(link));
+  } on Object {
+    return today;
+  }
+  if (match.isError || match.isEmpty) return today;
+  final first = match.matches.first;
+  final location = match.uri.path;
+  if (location == '/' || !isPastStart(location)) return today;
+  if (first is ShellRouteMatch) return (to: link, push: false);
+  return open.contains(first.matchedLocation) ? null : (to: link, push: true);
+}
+
 /// Where a tap on the workout's lock-screen activity or notification leads
 /// with the [open] pages: the workout, pushed like from its bar so going
 /// back minimizes it, or null to stay: it is open already (also under a

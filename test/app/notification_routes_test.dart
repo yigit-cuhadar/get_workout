@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_workout/app/router.dart';
+import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/notifications/data/notification_payloads.dart';
+import 'package:get_workout/features/notifications/domain/reminder_plan.dart';
 import 'package:go_router/go_router.dart';
 
 void main() {
@@ -39,6 +41,9 @@ void main() {
     final router = GoRouter(
       initialLocation: Routes.today,
       routes: [
+        GoRoute(path: '/', redirect: (_, _) => Routes.today),
+        route(Routes.splash),
+        route(Routes.onboarding, routes: [route('sign-in')]),
         route(
           Routes.workout,
           routes: [route('pick'), route('exercises/:exerciseId')],
@@ -151,6 +156,94 @@ void main() {
     expect(
       notificationDestination(NotificationTarget.announcement, [Routes.steps]),
       Routes.today,
+    );
+  });
+
+  testWidgets('an announcement opens a link this version knows', (
+    tester,
+  ) async {
+    final router = await pumpRouter(tester);
+    final routes = router.configuration;
+    Destination? to(String? link) =>
+        announcementDestination(link, routes, open(router));
+
+    expect(to('${Routes.progress}/body'), (
+      to: '${Routes.progress}/body',
+      push: false,
+    ));
+    // Above the tabs: pushed, so closing it returns.
+    expect(to(Routes.paywall), (to: Routes.paywall, push: true));
+    expect(to(Routes.workoutExercise('ex_squat')), (
+      to: Routes.workoutExercise('ex_squat'),
+      push: true,
+    ));
+    for (final link in [
+      null,
+      '/no-such-page',
+      '${Routes.progress}/x/y',
+      // go_router cannot read these.
+      '${Routes.progress}/%E0%A4%A',
+      '${Routes.progress}/%',
+      // Not past the start.
+      '/',
+      Routes.splash,
+      Routes.onboarding,
+      Routes.onboardingSignIn,
+    ]) {
+      expect(to(link), (to: Routes.today, push: false), reason: link);
+    }
+  });
+
+  testWidgets('an announcement never pushes a page open already', (
+    tester,
+  ) async {
+    final router = await pumpRouter(tester);
+    Destination? to(String link) =>
+        announcementDestination(link, router.configuration, open(router));
+
+    unawaited(router.push(Routes.paywall));
+    await tester.pumpAndSettle();
+    expect(to(Routes.paywall), isNull);
+
+    router.go(Routes.today);
+    unawaited(router.push(Routes.workout));
+    await tester.pumpAndSettle();
+    expect(to(Routes.workout), isNull);
+    expect(to(Routes.workoutExercise('ex_squat')), isNull);
+    expect(to(Routes.paywall), (to: Routes.paywall, push: true));
+  });
+
+  test('an announcement payload is its link when it is a path in the app', () {
+    for (final payload in [
+      Routes.programs,
+      Routes.catalogueProgram('p1'),
+      Routes.exerciseListOf(Muscle.pec),
+    ]) {
+      expect(
+        NotificationPayloads.targetOf(payload),
+        NotificationTarget.announcement,
+      );
+      expect(NotificationPayloads.linkOf(payload), payload);
+    }
+    for (final payload in [
+      NotificationPayloads.announcement,
+      '//evil.com/programs',
+      '${Routes.catalogue}/%E0%A4%A',
+      'https://evil.com',
+      'programs',
+    ]) {
+      expect(
+        NotificationPayloads.targetOf(payload),
+        NotificationTarget.announcement,
+        reason: payload,
+      );
+      expect(NotificationPayloads.linkOf(payload), isNull, reason: payload);
+    }
+    expect(
+      NotificationPayloads.linkOf(
+        NotificationPayloads.reminder(ReminderKind.workout),
+      ),
+      isNull,
     );
   });
 }
