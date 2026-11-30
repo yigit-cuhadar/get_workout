@@ -4,6 +4,7 @@ import { describe, test } from "node:test";
 import {
   announcementsConfig,
   appSettingsConfig,
+  dashboardConfig,
   deleteAccountConfig,
   guestCleanupConfig,
   supportReplyConfig,
@@ -52,6 +53,17 @@ describe("config", () => {
       min_version_android: { kind: "version", valueType: "STRING" },
       recommended_version_ios: { kind: "version", valueType: "STRING" },
       recommended_version_android: { kind: "version", valueType: "STRING" },
+    });
+  });
+
+  test("the dashboard counts the paywall test's arms as the app logs them", () => {
+    assert.deepEqual(dashboardConfig.paywallTest, {
+      viewEvent: "paywall_view",
+      purchaseEvent: "paywall_purchase",
+      armParam: "layout",
+      planParam: "plan",
+      arms: ["a", "b", "c"],
+      plans: ["yearly", "monthly"],
     });
   });
 });

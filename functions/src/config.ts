@@ -169,6 +169,16 @@ export const dashboardConfig: DashboardConfig = {
     },
     { field: "paywallSeen", event: "paywall_view" },
   ],
+  // The paywall A/B test on Remote Config's paywall_layout, as the app
+  // logs it (`lib/features/analytics/domain/analytics.dart`).
+  paywallTest: {
+    viewEvent: "paywall_view",
+    purchaseEvent: "paywall_purchase",
+    armParam: "layout",
+    planParam: "plan",
+    arms: ["a", "b", "c"],
+    plans: ["yearly", "monthly"],
+  },
   metrics: workoutMetrics,
   revenueCat,
   revenueEvents: account.revenueEvents,

@@ -4,9 +4,6 @@ import 'package:forge_admin/forge_admin.dart';
 import '../../features/exercises/domain/vocabulary.dart';
 import 'admin_text.dart';
 
-// Kept while lib/admin/app_settings imports them from this path.
-export 'package:forge_admin/forge_admin.dart' show FormSection, maxFormWidth;
-
 class CodePicker<T extends Coded> extends StatelessWidget {
   const CodePicker({
     super.key,
