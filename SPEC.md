@@ -283,7 +283,7 @@ behaviour and traps are under Feature notes.
   the admin pages (no admin component is tagged in the studio page).
 - **Screens with fuller data** (`tool/seed_demo.dart` fills a dev account):
   Body with several weigh-ins, measurement days and photos; the past-workout
-  band's four figures with a large volume ("12,400 kg" may be cut); the Cardio
+  band's four figures; the Cardio
   session's distance tile ("18.4 km" may wrap); large text beyond Today and
   Progress (both wrap without overflow at the largest accessibility size on
   the simulator, 2026-11-25).
@@ -345,6 +345,8 @@ behaviour and traps are under Feature notes.
   USD monthly revenue), set its accent to the app's, and map both products to
   their promotional offer on the Cancel path.
 - **Workout on the lock screen (iOS)**, checked on the simulator (2026-11-25).
+  On a phone (2026-11-30) the rest stayed at 0:00 and its notification did
+  not come; both changed the same day and wait for a check on the phone.
   Not checked yet: a tap with the workout page under the picker or paywall,
   below iOS 17, a real device.
 - **Notifications, not verified**: a tap on a push on iOS;
@@ -842,6 +844,7 @@ of the older row.
 | 2026-11-27 | Exercise page, second pass | The stage plays the correct form with nothing on it; a mistake plays from its play button in Common mistakes, now first on How to do it, and the stage's foot names it with × back to the correct form (FM2 A); the workout's play button, shown only with an animation, opens the exercise page; gesture lines that always showed become first-use tips dismissed with Got it: turning a model (exercise page, Weekly volume), picking training days and the ruler answers (HN1-HN4 B); icon buttons' press ink stays inside their circle (forge v0.65.0) | https://claude.ai/artifact/GEGQYC6oV96g6h38z6BLmC |
 | 2026-11-27 | Stage legend | The owner's ask, without a canvas: the main / secondary colour key moves from under the stage into it, below the animation or the still pair, on both tabs | |
 | 2026-11-30 | Paywall A/B section on the Dashboard | A: one Paywall test card ("Remote Config paywall_layout · this period"), a row per layout (A · List, B · Cards, C · Single) with Views, Purchases, Conversion, Yearly and Monthly, and a footnote that opted-out users are not counted and the winner is read in Firebase A/B Testing; Yearly and Monthly are each plan's share of the arm's purchases (S2 A); the card sits after Usage (S3 A) | https://claude.ai/artifact/Ai2zQKH4UshprMWLXXYhMv |
+| 2026-11-30 | Test findings 2 | The exercise picker's Add moves into the app bar as "Add (n)" while the keyboard is up (K1 B); the keyboard closes on any scroll and a tap outside a field, Forge-wide; the rest notification is scheduled as the rest starts on iOS and the lock-screen rest card leads with the set that follows (RT2 A2, no push); a program's weekly sets count each day by its weekdays for the active program, "Each day once a week" otherwise (WS1 A, WS2 A); a superset or circuit is one block in the set tables (SS A); workout volume in kg is shown nowhere: the summary's figure becomes Exercises, the detail band follows, calendar rows show sets (V1 B, V2 A, V3 A); Best set volume stays a record | https://claude.ai/artifact/55uQPpVdGbLyZnGjiWkWfe |
 
 Rules still binding that the studio does not show:
 - Colours stay muted and black is not a default accent; the plates'
@@ -1818,7 +1821,9 @@ files, not here.
   page, and an empty workout starts on Today. The entries to the
   ready-made programs, the generator (locked without premium) and the
   builder are the same with or without programs. The weekly sets card is
-  only on the program page.
+  only on the program page; for the active program it counts each day as
+  many times as the schedule has it (none on a day on no weekday) and
+  says so, any other program each day once (2026-11-30).
 - **Program page** (2026-11-13; Edit moved into the menu 2026-11-15): the
   menu has Edit, Duplicate and Delete; the page starts the program, or
   changes its days and stops it, or shows the premium lock (Start locked;
@@ -2358,12 +2363,17 @@ files, not here.
   its start, so its progress does not jump.
 - **Rest notification**: local, id 1, on the Android channel of the
   chosen rest sound (`rest_chime_vibrate`, `rest_chime`, `rest_vibrate`,
-  `rest_silent`; high importance). Scheduled only when the app hides and
-  cancelled when it shows or the rest ends, since the notifications
-  package cannot hide one over the app in front. A rest moved while the
-  app is hidden (a Live Activity button) reschedules it in place, never
-  cancelling it first, so a suspension in between cannot leave none. A
-  rest left running when the app is killed in front gets none. The wish
+  `rest_silent`; high importance). On iOS it is scheduled as the rest
+  starts, kept out of sight while the app is in front (forge_notifications'
+  `inFront: false`), and cancelled, which also takes a delivered one out
+  of the Notification Center, when the rest ends in front or changes
+  (2026-11-30: scheduled only at hiding, it never came on a phone, iOS
+  suspending the app in that moment). On Android it is scheduled only
+  when the app hides and cancelled when it shows or the rest ends, since
+  Android shows it over the app. A rest moved while the app is hidden (a
+  Live Activity button) reschedules it in place, never cancelling it
+  first, so a suspension in between cannot leave none. On Android a rest
+  left running when the app is killed in front gets none. The wish
   is the user's (`settings.restTimer.notify`, written only by their
   answer or the settings switch); the permission is the device's and is
   never written to Firestore. On a device not asked yet, any workout
@@ -2427,8 +2437,9 @@ files, not here.
     does. No push updates (`pushType: nil`), so the app cannot change the
     activity while suspended: the activity's stale date is the rest's
     end, and the widget draws the rest only while it is not stale and
-    its end is ahead, so at the end the system redraws it as the workout
-    by itself. iOS ends an activity after 8 h (kept on the lock screen up
+    its end is ahead. On a phone iOS does not always redraw it then
+    (seen 2026-11-30), so the rest card leads with the set that follows,
+    the rest a row under it, and at zero it already reads as that set. iOS ends an activity after 8 h (kept on the lock screen up
     to 4 h more); the app's next update in front then starts a new one,
     as after the user swiped it away. A tap elsewhere than a button opens
     the app with `getworkout://workout` (the `getworkout` scheme in
@@ -2473,10 +2484,10 @@ files, not here.
   includes its drops, its other records use its first part. A record must be
   beaten, not equalled; an exercise's first workout sets its records but
   celebrates none, in its summary or as tags on its page.
-- **Workout summary**: duration, volume (weight × reps of the working
-  sets of `weight_reps` and `weighted_bodyweight`; assistance is no
-  load), working sets and records, then the muscles worked and each
-  exercise's done sets; its look is in the studio. The comparison reads
+- **Workout summary**: duration, exercises, working sets and records
+  (no volume in kg, 2026-11-30; `volumeKg` is still computed and kept in
+  the stats), then the muscles worked and each exercise's done sets, a
+  superset or circuit as one block; its look is in the studio. The comparison reads
   the program's finished workouts by `programId` (no composite index),
   from the server within 2 s, else the cache, before the batch is
   written. A free workout's summary offers Save as program (see
@@ -2599,8 +2610,8 @@ files, not here.
   latest weight with its change since the previous weigh-in, the newest body
   fat and the last 2 weeks' weights. Calendar: this week's strip (the app's
   only one); no month count. Weekly volume (the app's only this-week sets):
-  this week's sets against the active program's planned weekly sets (every day
-  of a week once), the four most trained muscles, then how many trained
+  this week's sets against the active program's planned weekly sets (each
+  day as many times as its weekdays in the schedule, 2026-11-30), the four most trained muscles, then how many trained
   muscles are in, below and above the band; without a running program the
   count alone. Strength: the most recently trained exercise that has an
   estimated 1RM, its latest workout's best e1RM and the change since the first
