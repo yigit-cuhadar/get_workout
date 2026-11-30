@@ -225,11 +225,12 @@ class Rig:
     def solve(self, pose):
         """World rotation and position of every bone for a normalized pose.
 
-        `missed` then holds how far each hand and foot ended from its target.
+        `missed` then holds how far each hand and foot ended from its target,
+        and `targets` where each foot was asked to be.
         """
         h = self.heads
         R, p = {}, {}
-        self.missed, self.reach = {}, {}
+        self.missed, self.reach, self.targets = {}, {}, {}
 
         def place(bone, parent, rotation):
             R[bone] = rotation
@@ -306,6 +307,7 @@ class Rig:
                 target = world(foot, "pos")
             knee, ankle, normal = solve_limb(hip, target, *rest["leg"], knee_pole)
             self.missed[f"foot_{side}"] = np.linalg.norm(target - ankle)
+            self.targets[f"foot_{side}"] = target
             R[f"thigh_{side}"] = frame(knee - hip, normal) @ rest["thigh"].T
             R[f"shin_{side}"] = frame(ankle - knee, normal) @ rest["shin"].T
             p[f"thigh_{side}"], p[f"shin_{side}"], p[f"foot_{side}"] = hip, knee, ankle
@@ -424,16 +426,19 @@ def lifted(foot):
     return {k: v for k, v in foot.items() if k != "at"} | {"pos": foot["ankle"]}
 
 
-def keyed(rig, clip):
+def keyed(rig, clip, travel=None):
     """[(time, normalized pose)] of a clip for `pose_at`: the same pose is one
     object, and every pose knows how far each arm is stretched in it and
-    where each ankle is."""
+    where each ankle is. A pose is solved at its first key, with the floor
+    moved under it by then (see `on_floor`), and its ankles are kept in the
+    floor's frame, the frame its feet are given in."""
     poses = {}
-    for _, raw in clip:
+    for t, raw in clip:
         if id(raw) not in poses:
             poses[id(raw)] = pose = normalized(raw)
-            _, p = rig.solve(pose)
+            moved = np.asarray(travel or (0, 0), float) * t / clip[-1][0]
+            _, p = rig.solve(on_floor(pose, moved))
             for side, _ in SIDES:
                 pose[f"hand_{side}"]["reach"] = np.float64(rig.reach[side])
-                pose[f"foot_{side}"]["ankle"] = p[f"foot_{side}"]
+                pose[f"foot_{side}"]["ankle"] = p[f"foot_{side}"] + (*moved, 0)
     return [(t, poses[id(raw)]) for t, raw in clip]

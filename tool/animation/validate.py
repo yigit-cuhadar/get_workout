@@ -15,7 +15,7 @@ import sys
 import numpy as np
 
 import recipe
-from pose import SIDES, Rig, normalized, on_floor
+from pose import SIDES, Rig, keyed, normalized, on_floor
 
 REACH = 0.005  # metres a hand or foot may end from its target
 FLOOR = -0.001
@@ -124,21 +124,31 @@ def check(name):
             continue
         gear = recipe.gear_of(spec, mistake, kits)
 
+        def moved(t):
+            return np.asarray(travel or (0, 0), float) * t / times[-1]
+
         def at_key(t, pose):
             pose = normalized(pose)
-            return on_floor(pose, np.asarray(travel, float) * t / times[-1]) if travel else pose
+            return on_floor(pose, moved(t)) if travel else pose
 
         for body, rig in rigs.items():
             if set(ring) - set(rig.bones):
                 bad(f"{label}: no joints {sorted(set(ring) - set(rig.bones))}")
             start = normalized(keys[0][1])
             first = (*rig.solve(start), start["values"])
-            for k, (t, pose) in enumerate(keys):
+            for k, ((t, pose), (_, measured)) in enumerate(zip(keys, keyed(rig, keys, travel))):
                 pose = at_key(t, pose)
                 solved = (*rig.solve(pose), pose["values"])
                 for limb, miss in rig.missed.items():
                     if miss > REACH:
                         bad(f"{label} at {t}s on the {body} body: {limb} ends {miss * 100:.1f} cm short of its target")
+                # A step starts and ends at the ankles the keys record, in the
+                # floor's frame: each must be where its foot was asked to be.
+                for foot, target in rig.targets.items():
+                    ankle = measured[foot]["ankle"] - (*moved(t), 0)
+                    miss = np.linalg.norm(ankle - target)
+                    if miss > REACH:
+                        bad(f"{label} at {t}s on the {body} body: {foot}'s recorded ankle is {miss * 100:.1f} cm from its target")
                 for piece, (kind, m, _) in enumerate(gear(rig, solved, first)):
                     # The phone carries each piece on from where the first key
                     # puts it, so it must have a size there.
