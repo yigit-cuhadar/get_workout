@@ -105,10 +105,49 @@ Map<String, Object?> _kits(File file, List<String> errors) {
         '$kitsFile: kit $name has status ${kit['status']}, not one of '
         '${kitStatuses.join(', ')}',
       );
+    } else if (!_aims(kit).every(_isAim)) {
+      errors.add(
+        '$kitsFile: kit $name: an aimed point is '
+        '{"aim": [from, to, up], "at": [x, y, z]}',
+      );
     }
   }
   return decoded;
 }
+
+/// Every aimed point in [value], a kit or a part of one.
+Iterable<Map<Object?, Object?>> _aims(Object? value) sync* {
+  if (value is Map) {
+    if (value.containsKey('aim')) yield value;
+    for (final v in value.values) {
+      yield* _aims(v);
+    }
+  } else if (value is List) {
+    for (final v in value) {
+      yield* _aims(v);
+    }
+  }
+}
+
+bool _isAim(Map<Object?, Object?> point) =>
+    point['aim'] is List &&
+    (point['aim'] as List).length == 3 &&
+    point['at'] is List &&
+    (point['at'] as List).length == 3;
+
+/// A hand's `thumb` in [poses] is [roll, swing] or [roll, swing, open].
+List<String> _poseProblems(Object? poses, String where) => [
+  if (poses is Map)
+    for (final MapEntry(key: name, value: pose) in poses.entries)
+      for (final hand in const ['hand', 'hand_L', 'hand_R'])
+        if (pose is Map && pose[hand] is Map)
+          if ((pose[hand] as Map)['thumb'] case final thumb?)
+            if (thumb is! List ||
+                thumb.length < 2 ||
+                thumb.length > 3 ||
+                thumb.any((v) => v is! num))
+              '$where $name: a thumb is [roll, swing, open?] in degrees',
+];
 
 List<String> _recipeProblems(
   RecipeEntry recipe,
@@ -125,6 +164,7 @@ List<String> _recipeProblems(
   final poses = data['poses'];
   final poseNames = poses is Map ? poses.keys.toSet() : const <Object?>{};
   if (poseNames.isEmpty) problems.add('poses must be a non-empty object');
+  problems.addAll(_poseProblems(poses, 'pose'));
   final travel = data['travel'];
   switch (travel) {
     case null:
@@ -174,6 +214,7 @@ List<String> _recipeProblems(
       );
     }
     final own = mistake['poses'];
+    problems.addAll(_poseProblems(own, '$where pose'));
     final ownGear = mistake['gear'];
     if (ownGear != null) {
       problems.addAll([

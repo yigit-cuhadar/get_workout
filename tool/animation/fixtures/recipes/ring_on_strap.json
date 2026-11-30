@@ -1,0 +1,112 @@
+{
+ "status": "approved",
+ "view": [
+  60,
+  8
+ ],
+ "poses": {
+  "down": {
+   "pelvis": [
+    0,
+    0,
+    0.97
+   ],
+   "pelvis_rot": [
+    3,
+    0,
+    0
+   ],
+   "lumbar": 0,
+   "chest": 0,
+   "neck": 0,
+   "foot": {
+    "at": [
+     0.12,
+     0.04
+    ],
+    "floor": 0,
+    "yaw": 15
+   },
+   "hand": {
+    "pos": [
+     0.25,
+     -0.3,
+     -0.3
+    ],
+    "fingers": [
+     0,
+     -1,
+     0
+    ],
+    "palm": [
+     0,
+     0,
+     -1
+    ],
+    "curl": 40,
+    "rel": "chest"
+   },
+   "elbow": [
+    0.3,
+    1,
+    -0.3
+   ],
+   "clavicle": [
+    0,
+    0
+   ]
+  },
+  "in": {
+   "extends": "down",
+   "hand": {
+    "palm": [
+     -1,
+     0,
+     0
+    ]
+   }
+  },
+  "over": {
+   "extends": "down",
+   "hand": {
+    "palm": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ "keys": [
+  [
+   0,
+   "down"
+  ],
+  [
+   0.7,
+   "in"
+  ],
+  [
+   1.4,
+   "over"
+  ],
+  [
+   1.8,
+   "over"
+  ],
+  [
+   2.5,
+   "in"
+  ],
+  [
+   3.2,
+   "down"
+  ]
+ ],
+ "gear": [
+  {
+   "kit": "strap_ring"
+  }
+ ],
+ "mistakes": []
+}
