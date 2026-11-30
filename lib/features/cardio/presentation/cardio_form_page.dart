@@ -7,10 +7,6 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/day_time.dart';
-import '../../../core/unsaved_changes.dart';
-import '../../../core/number_text.dart';
-import '../../../core/widgets/choice_sheet.dart';
-import '../../../core/widgets/number_sheet.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../settings/presentation/settings_cubit.dart';
 import '../../workout/presentation/workout_editor_view.dart';
@@ -400,6 +396,8 @@ class _CardioFormViewState extends State<_CardioFormView> {
       bounds: bounds,
       error: error,
       value: value,
+      clearLabel: AppLocalizations.of(context).clear,
+      saveLabel: AppLocalizations.of(context).save,
     );
     if (result != null) onPicked(result.value);
   }

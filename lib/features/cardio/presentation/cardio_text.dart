@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:forge_ui/forge_ui.dart';
 
-import '../../../core/number_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../settings/domain/user_settings.dart';
 import '../domain/cardio_session.dart';

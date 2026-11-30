@@ -3,9 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/number_text.dart';
-import '../../../core/widgets/choice_sheet.dart';
-import '../../../core/widgets/number_sheet.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../settings/domain/user_settings.dart';
 import '../../settings/presentation/settings_cubit.dart';
@@ -131,6 +128,8 @@ class CalculatorInputRow extends StatelessWidget {
       bounds: bounds,
       error: format.rangeError(input),
       value: value == null || value.isNaN ? null : value,
+      clearLabel: format.l10n.clear,
+      saveLabel: format.l10n.save,
     );
     if (picked == null) return;
     final next = switch (picked.value) {

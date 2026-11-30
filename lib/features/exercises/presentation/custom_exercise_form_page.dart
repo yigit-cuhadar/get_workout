@@ -4,10 +4,6 @@ import 'package:forge_core/forge_core.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/max_length_formatter.dart';
-import '../../../core/page_parts.dart';
-import '../../../core/unsaved_changes.dart';
-import '../../../core/widgets/choice_sheet.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/custom_exercise.dart';
 import '../domain/exercise.dart';

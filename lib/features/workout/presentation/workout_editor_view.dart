@@ -1,10 +1,11 @@
 import 'dart:async';
 
+import 'package:forge_core/forge_core.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_ui/forge_ui.dart';
 
-import '../../../core/text_length.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/set_logging.dart';
 import '../../settings/domain/user_settings.dart';

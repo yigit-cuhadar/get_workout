@@ -1,4 +1,5 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:get_workout/app/routed_unsaved_changes.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,7 +7,6 @@ import 'package:intl/intl.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/theme.dart';
-import 'package:get_workout/core/unsaved_changes.dart';
 import 'package:get_workout/features/cardio/domain/cardio_session.dart';
 import 'package:get_workout/features/cardio/domain/cardio_type.dart';
 import 'package:get_workout/features/cardio/domain/cardio_week.dart';
@@ -275,7 +275,7 @@ void main() {
           loaded: true,
         ),
       );
-      final unsaved = UnsavedChanges();
+      final unsaved = RoutedUnsavedChanges();
       final router = GoRouter(
         initialLocation: '/form',
         onEnter: unsaved.onEnter,
@@ -296,8 +296,8 @@ void main() {
       );
       addTearDown(router.dispose);
       await tester.pumpWidget(
-        RepositoryProvider.value(
-          value: unsaved,
+        UnsavedChangesScope(
+          unsavedChanges: unsaved,
           child: BlocProvider<SettingsCubit>.value(
             value: settings,
             child: MaterialApp.router(

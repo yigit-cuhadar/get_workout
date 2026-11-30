@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 
-import '../../../core/user_stream_follower.dart';
 import '../domain/profile_usecases.dart';
 import '../domain/user_profile.dart';
 

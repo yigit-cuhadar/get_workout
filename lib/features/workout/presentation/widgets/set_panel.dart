@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:forge_ui/forge_ui.dart';
 
-import '../../../../core/widgets/tap_band.dart';
 import 'effort_question.dart';
 
 /// One value of a set in a [SetPanel], shown as a [StepperField].

@@ -6,7 +6,6 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/widgets/muscle_model.dart';
-import '../../../core/widgets/onboarding_question.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../exercises/presentation/body_model_cubit.dart';

@@ -9,7 +9,6 @@ import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
 import '../../../app/theme.dart';
-import '../../../core/number_text.dart';
 import '../../../core/widgets/featured_card.dart';
 import '../../../core/widgets/volume_band.dart';
 import '../../../l10n/app_localizations.dart';

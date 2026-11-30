@@ -1,15 +1,17 @@
 import 'dart:async';
 
+import 'routed_unsaved_changes.dart';
+
+import 'package:forge_ui/forge_ui.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_account/forge_account.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_support/forge_support.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/pages.dart';
-import '../core/unsaved_changes.dart';
 import '../features/account/presentation/account_page.dart';
 import '../features/analytics/domain/analytics.dart';
 import '../features/account/presentation/account_auth_page.dart';
@@ -403,7 +405,7 @@ GoRouter buildRouter(
 }) {
   // Who onboarding was last shown to.
   String? onboardingUid;
-  final unsavedChanges = UnsavedChanges();
+  final unsavedChanges = RoutedUnsavedChanges();
   final root = GlobalKey<NavigatorState>();
   return GoRouter(
     navigatorKey: root,
@@ -589,8 +591,8 @@ GoRouter buildRouter(
         },
       ),
       StatefulShellRoute.indexedStack(
-        builder: (_, _, shell) => RepositoryProvider.value(
-          value: unsavedChanges,
+        builder: (_, _, shell) => UnsavedChangesScope(
+          unsavedChanges: unsavedChanges,
           child: AppShell(shell: shell),
         ),
         branches: [

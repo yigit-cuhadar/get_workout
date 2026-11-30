@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/theme.dart';
-import 'package:get_workout/core/widgets/tap_band.dart';
 import 'package:get_workout/features/workout/presentation/widgets/set_panel.dart';
 
 const _labels = SetPanelLabels(

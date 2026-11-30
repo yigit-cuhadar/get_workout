@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:forge_ui/forge_ui.dart';
 
-import '../../../../core/widgets/tap_band.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// One value chip of a [BuilderRow]: what it is ([label]: Sets, Reps, Time,

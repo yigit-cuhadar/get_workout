@@ -1,11 +1,11 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:get_workout/app/routed_unsaved_changes.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/theme.dart';
-import 'package:get_workout/core/unsaved_changes.dart';
 import 'package:get_workout/features/exercises/presentation/exercise_catalogue_cubit.dart';
 import 'package:get_workout/features/programs/domain/program.dart';
 import 'package:get_workout/features/programs/domain/program_validation.dart';
@@ -79,8 +79,8 @@ void main() {
       routes: [
         GoRoute(
           path: '/edit',
-          builder: (_, _) => RepositoryProvider.value(
-            value: UnsavedChanges(),
+          builder: (_, _) => UnsavedChangesScope(
+            unsavedChanges: RoutedUnsavedChanges(),
             child: const ProgramBuilderPage(programId: 'p1'),
           ),
         ),

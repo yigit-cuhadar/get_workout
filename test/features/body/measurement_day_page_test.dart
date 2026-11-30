@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:get_workout/app/routed_unsaved_changes.dart';
+
 import 'package:bloc_test/bloc_test.dart';
 import 'package:camera_platform_interface/camera_platform_interface.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,7 +9,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:get_workout/app/theme.dart';
-import 'package:get_workout/core/unsaved_changes.dart';
 import 'package:get_workout/features/body/domain/body_entry.dart';
 import 'package:get_workout/features/body/presentation/body_list_cubit.dart';
 import 'package:get_workout/features/body/presentation/measurement_day_cubit.dart';
@@ -97,8 +98,8 @@ void main() {
     final profile = _ProfileCubit();
     when(() => profile.state).thenReturn(const ProfileState());
     await tester.pumpWidget(
-      RepositoryProvider.value(
-        value: UnsavedChanges(),
+      UnsavedChangesScope(
+        unsavedChanges: RoutedUnsavedChanges(),
         child: MultiBlocProvider(
           providers: [
             BlocProvider<SettingsCubit>.value(value: settings),

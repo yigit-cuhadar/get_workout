@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:forge_core/forge_core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
-import '../../../core/text_length.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../exercises/domain/exercise.dart';
 import '../../exercises/presentation/vocabulary_labels.dart';

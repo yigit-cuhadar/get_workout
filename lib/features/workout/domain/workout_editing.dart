@@ -1,6 +1,7 @@
+import 'package:forge_core/forge_core.dart';
+
 import '../../exercises/domain/exercise.dart';
 import '../../exercises/domain/vocabulary.dart';
-import '../../../core/text_length.dart';
 import '../../programs/domain/active_program.dart';
 import '../../programs/domain/program.dart';
 import '../../../core/grouping.dart';
