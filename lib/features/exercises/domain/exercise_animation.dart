@@ -1,8 +1,8 @@
 import 'package:forge_core/forge_core.dart';
 
 /// An exercise's animation as imported from its approved recipe: the recipe
-/// (poses, keys, gear, mistakes) and every approved gear kit, in the format
-/// of `tool/animation/recipe.py`. The phone's solver reads them.
+/// (poses, keys, gear, mistakes) and every approved gear kit, in
+/// forge_motion's format. The phone's solver reads them.
 class ExerciseAnimation extends Equatable {
   const ExerciseAnimation({required this.recipe, required this.kits});
 

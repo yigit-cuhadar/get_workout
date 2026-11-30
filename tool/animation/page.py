@@ -13,7 +13,8 @@ import sys
 
 from PIL import Image
 
-import recipe
+import forge
+import recipe  # forge_motion's, put on the path by forge
 
 out, title, notes_path, *ids = sys.argv[1:]
 folder = os.path.splitext(out)[0]
@@ -21,7 +22,7 @@ source = os.path.dirname(out)
 os.makedirs(folder, exist_ok=True)
 with open(notes_path) as f:
     notes = json.load(f)
-catalogue = recipe.catalogue()
+catalogue = forge.catalogue()
 
 
 def clip(name):
@@ -41,7 +42,7 @@ def figure(src, alt, caption):
 
 cards, count = [], 0
 for name in ids:
-    text, spec = catalogue[name]["l10n"]["tr"], recipe.load(name)
+    text, spec = catalogue[name]["l10n"]["tr"], recipe.load(forge.recipe_path(name))
     clips = figure(clip(name), f"{html.escape(text['name'])}, doğru yapılış", "<b>Doğru yapılış</b>")
     count += 1
     for mistake in spec["mistakes"]:

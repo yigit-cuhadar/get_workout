@@ -11,7 +11,8 @@ import os
 import sys
 from collections import Counter
 
-import recipe
+import forge
+import recipe  # forge_motion's, put on the path by forge
 
 GROUPS = [
     ("barbell", {"barbell", "ez_bar", "trap_bar", "smith_machine", "landmine", "plate"}),
@@ -22,9 +23,9 @@ GROUPS = [
     ("bands", {"resistance_band"}),
 ]
 size = int(sys.argv[1]) if len(sys.argv) > 1 else 15
-live = [e for e in recipe.catalogue().values() if e["status"] == "live"]
+live = [e for e in forge.catalogue().values() if e["status"] == "live"]
 status = {
-    e["id"]: recipe.load(e["id"])["status"] if os.path.exists(os.path.join(recipe.RECIPES, f"{e['id']}.json")) else "none"
+    e["id"]: recipe.load(forge.recipe_path(e["id"]))["status"] if os.path.exists(forge.recipe_path(e["id"])) else "none"
     for e in live
 }
 
@@ -46,7 +47,7 @@ order = sorted(families.items(), key=lambda kv: (first_todo(kv[1]), kv[0][1]))
 
 counts = Counter(status.values())
 print(f"{len(live)} live exercises: " + ", ".join(f"{counts[s]} {s}" for s in (*recipe.STATUSES, "none") if counts[s]))
-print("kits: " + ", ".join(f"{name} ({kit['status']})" for name, kit in recipe.kits().items()))
+print("kits: " + ", ".join(f"{name} ({kit['status']})" for name, kit in recipe.load(forge.KITS).items()))
 batch = []
 for (index, family), members in order:
     todo = [e for e in sorted(members, key=lambda e: e["familyRank"]) if status[e["id"]] != "approved"]

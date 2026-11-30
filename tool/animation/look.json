@@ -1,0 +1,12 @@
+{
+  "body": "#E2E4E8",
+  "main": "#3F7D62",
+  "secondary": "#8FB3A0",
+  "wrong": "#A6473C",
+  "tones": {"gear": "#DCE0E7", "steel": "#8B94A3", "plate": "#586273", "pad": "#8B94A3"},
+  "background": "#F1F3F6",
+  "disc": "#E3E7EE",
+  "disc_edge": "#DCE0E7",
+  "floor_mark": "#D6DBE3",
+  "shadow": [16, 18, 19, 70]
+}
