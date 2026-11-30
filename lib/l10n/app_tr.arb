@@ -229,6 +229,7 @@
   "pickerChosen": "{count} seçildi",
   "pickerChosenFull": "{count} seçildi · en fazla {limit}",
   "pickerAddCount": "{count, plural, =0{Egzersiz ekle} =1{1 egzersiz ekle} other{{count} egzersiz ekle}}",
+  "pickerAddShort": "Ekle ({count})",
   "pickerSwapLogged": "{count, plural, =1{1. set kaydedildi; kalanlar yeni egzersize geçer.} =2{1. ve 2. setler kaydedildi; kalanlar yeni egzersize geçer.} other{1–{count}. setler kaydedildi; kalanlar yeni egzersize geçer.}}",
   "pickerSwapWarmupsLogged": "{warmups, plural, =1{1 ısınma seti kaydedildi; kalanlar yeni egzersize geçer.} other{{warmups} ısınma seti kaydedildi; kalanlar yeni egzersize geçer.}}",
   "pickerSwapBothLogged": "{warmups, plural, =1{1 ısınma seti} other{{warmups} ısınma seti}} ile {count, plural, =1{1. set} =2{1. ve 2. setler} other{1–{count}. setler}} kaydedildi; kalanlar yeni egzersize geçer.",

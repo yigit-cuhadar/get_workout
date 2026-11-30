@@ -229,6 +229,7 @@
   "pickerChosen": "{count} elegidos",
   "pickerChosenFull": "{count} elegidos · máximo {limit}",
   "pickerAddCount": "{count, plural, =0{Añadir ejercicios} =1{Añadir 1 ejercicio} other{Añadir {count} ejercicios}}",
+  "pickerAddShort": "Añadir ({count})",
   "pickerSwapLogged": "{count, plural, =1{El set 1 está registrado; el resto pasa al nuevo ejercicio.} =2{Los sets 1 y 2 están registrados; el resto pasa al nuevo ejercicio.} other{Los sets 1–{count} están registrados; el resto pasa al nuevo ejercicio.}}",
   "pickerSwapWarmupsLogged": "{warmups, plural, =1{1 calentamiento está registrado; el resto pasa al nuevo ejercicio.} other{{warmups} calentamientos están registrados; el resto pasa al nuevo ejercicio.}}",
   "pickerSwapBothLogged": "{warmups, plural, =1{1 calentamiento} other{{warmups} calentamientos}} y {count, plural, =1{el set 1} =2{los sets 1 y 2} other{los sets 1–{count}}} ya están registrados; el resto pasa al nuevo ejercicio.",

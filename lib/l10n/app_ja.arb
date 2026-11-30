@@ -229,6 +229,7 @@
   "pickerChosen": "{count}件選択中",
   "pickerChosenFull": "{count}件選択中・最大{limit}件",
   "pickerAddCount": "{count, plural, =0{種目を追加} =1{1種目を追加} other{{count}種目を追加}}",
+  "pickerAddShort": "追加 ({count})",
   "pickerSwapLogged": "{count, plural, =1{セット1は記録済みです。残りは新しい種目に移ります。} =2{セット1と2は記録済みです。残りは新しい種目に移ります。} other{セット1〜{count}は記録済みです。残りは新しい種目に移ります。}}",
   "pickerSwapWarmupsLogged": "{warmups, plural, =1{ウォームアップ1セットは記録済みです。残りは新しい種目に移ります。} other{ウォームアップ{warmups}セットは記録済みです。残りは新しい種目に移ります。}}",
   "pickerSwapBothLogged": "{warmups, plural, =1{ウォームアップ1セット} other{ウォームアップ{warmups}セット}}と{count, plural, =1{セット1} =2{セット1と2} other{セット1〜{count}}}は記録済みです。残りは新しい種目に移ります。",

@@ -229,6 +229,7 @@
   "pickerChosen": "{count} choisi(s)",
   "pickerChosenFull": "{count} choisi(s) · {limit} maximum",
   "pickerAddCount": "{count, plural, =0{Ajouter des exercices} =1{Ajouter 1 exercice} other{Ajouter {count} exercices}}",
+  "pickerAddShort": "Ajouter ({count})",
   "pickerSwapLogged": "{count, plural, =1{La série 1 est notée ; les autres passent au nouvel exercice.} =2{Les séries 1 et 2 sont notées ; les autres passent au nouvel exercice.} other{Les séries 1–{count} sont notées ; les autres passent au nouvel exercice.}}",
   "pickerSwapWarmupsLogged": "{warmups, plural, =1{1 échauffement est noté ; les autres passent au nouvel exercice.} other{{warmups} échauffements sont notés ; les autres passent au nouvel exercice.}}",
   "pickerSwapBothLogged": "{warmups, plural, =1{1 échauffement} other{{warmups} échauffements}} et {count, plural, =1{la série 1} =2{les séries 1 et 2} other{les séries 1–{count}}} sont notés ; le reste passe au nouvel exercice.",

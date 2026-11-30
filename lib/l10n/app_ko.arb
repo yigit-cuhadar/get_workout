@@ -229,6 +229,7 @@
   "pickerChosen": "{count}개 선택됨",
   "pickerChosenFull": "{count}개 선택됨 · 최대 {limit}개",
   "pickerAddCount": "{count, plural, =0{운동 추가} =1{운동 1개 추가} other{운동 {count}개 추가}}",
+  "pickerAddShort": "추가 ({count})",
   "pickerSwapLogged": "{count, plural, =1{1세트는 기록됐어요. 나머지는 새 운동으로 옮겨져요.} =2{1, 2세트는 기록됐어요. 나머지는 새 운동으로 옮겨져요.} other{1–{count}세트는 기록됐어요. 나머지는 새 운동으로 옮겨져요.}}",
   "pickerSwapWarmupsLogged": "{warmups, plural, =1{워밍업 1세트가 기록됐어요. 나머지는 새 운동으로 옮겨져요.} other{워밍업 {warmups}세트가 기록됐어요. 나머지는 새 운동으로 옮겨져요.}}",
   "pickerSwapBothLogged": "{warmups, plural, =1{워밍업 1세트} other{워밍업 {warmups}세트}}와 {count, plural, =1{1세트} =2{1, 2세트} other{1–{count}세트}}가 기록됐어요. 나머지는 새 운동으로 옮겨져요.",

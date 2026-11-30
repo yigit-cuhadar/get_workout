@@ -266,8 +266,22 @@ class _PickerViewState extends State<_PickerView> {
       builder: (context, state) {
         final count = state.selected.length;
         final full = picker.isFull;
+        void add() => context.pop(state.selected);
+        // The keyboard covers the bottom bar: its button moves up here.
+        final keyboard =
+            picker.multiple && MediaQuery.viewInsetsOf(context).bottom > 0;
         return Scaffold(
-          appBar: ForgeAppBar(title: title),
+          appBar: ForgeAppBar(
+            title: title,
+            actions: [
+              if (keyboard)
+                ForgeButton(
+                  label: l10n.pickerAddShort(count),
+                  size: ForgeButtonSize.small,
+                  onPressed: count == 0 ? null : add,
+                ),
+            ],
+          ),
           body: Padding(
             padding: const EdgeInsets.only(top: Gap.xs),
             child: Column(
@@ -311,7 +325,7 @@ class _PickerViewState extends State<_PickerView> {
               ],
             ),
           ),
-          bottomNavigationBar: picker.multiple
+          bottomNavigationBar: picker.multiple && !keyboard
               ? ForgeBottomActionBar.count(
                   count: count == 0
                       ? l10n.pickerNoneChosen
@@ -322,9 +336,7 @@ class _PickerViewState extends State<_PickerView> {
                   action: ForgeButton(
                     label: l10n.pickerAddCount(count),
                     size: ForgeButtonSize.large,
-                    onPressed: count == 0
-                        ? null
-                        : () => context.pop(state.selected),
+                    onPressed: count == 0 ? null : add,
                   ),
                 )
               : null,
