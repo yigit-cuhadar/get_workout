@@ -10,7 +10,7 @@ Updated 2026-11-30. Keep this block and Open true with every change.
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
   1.0.0 (build 7) submitted to App Review 2026-11-24, result unknown;
   TestFlight builds 8-15 followed (to 2026-11-27). 403 of 419 live exercises
-  have an approved animation; the other 16 are reviewed (2026-12-01) and wait
+  have an approved animation; the other 16 are reviewed (2026-11-30) and wait
   at `review` for an app build with Forge v0.68.0 (pinned). Android builds
   and runs (2026-11-29, emulator, dev); release bundles are signed with the
   upload key; the Play service account exists; the Play Console account is
@@ -145,8 +145,8 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   `functions/package.json`). Held back: TypeScript at 6.0
   (typescript-eslint lacks 7); `equatable` at 2, only via the `cel` test
   dependency; the `camera_avfoundation` override
-  (`third_party/camera_avfoundation`, patched 0.11.1; Feature notes › Body,
-  Camera orientation) until flutter/flutter#196204 is fixed. Until then do
+  (`third_party/camera_avfoundation`, patched 0.11.1; Feature notes ›
+  Body, steps and calculators › Camera orientation) until flutter/flutter#196204 is fixed. Until then do
   not bump `camera` past what 0.11.1 satisfies without re-copying the new
   release and re-applying the `PATCH` lines; once fixed upstream, check the
   iPhone 17 front camera and drop the copy and its `dependency_overrides`
@@ -234,7 +234,7 @@ behaviour and traps are under Feature notes.
   front of you", but a head-side anchor assists the curl; the recipe
   anchors it past the feet (2026-11-29). Correct the line in every
   language.
-- **Animations waiting for a build** (2026-12-01): 16 reviewed recipes stay
+- **Animations waiting for a build** (2026-11-30): 16 reviewed recipes stay
   at `review` (admins see them as drafts) because installed builds cannot
   draw their new fields. Once an app build with Forge v0.68.0+ is out: set
   them and their 13 draft kits to `approved`, merge branch
@@ -243,7 +243,7 @@ behaviour and traps are under Feature notes.
   builds would draw wrong), then import to dev and prod. The recipes are the
   16 with status `review` in `content/animations/`. Accepted: the muscle-up's ring and strap rest on the
   arm up to the tube's radius; the pinch thumb hooks over the plate's rim.
-- **Animations, travelling loops ease at their ends** (2026-12-01): the clip
+- **Animations, travelling loops ease at their ends** (2026-11-30): the clip
   eases at its first and last key while the floor moves evenly, so feet and
   floor drift apart up to ~12 cm mid-loop; pre-warping the keys breaks the
   recorded-ankle check. A travelling clip should not ease at its seam
@@ -1112,7 +1112,7 @@ Looks and screen text are in the studio and ARB files.
   - A `go` (link, notification tap) replaces its tab's stack (tab = first
     path segment), but a page with unsaved changes (program builder, custom
     exercise form, workout edit, measurement day) is never dropped silently:
-    one router guard (`lib/core/unsaved_changes.dart`) brings it up (workout
+    one router guard (`lib/app/routed_unsaved_changes.dart`) brings it up (workout
     or paywall over the tabs put away, workout staying in its bar) and asks
     with the page's own discard prompt: keep editing stays, discard redoes
     the navigation. Pages without changes, other tabs' stacks, pushes and
