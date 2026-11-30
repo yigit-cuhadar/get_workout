@@ -32,6 +32,7 @@ import '../features/strength/strength_module.dart';
 import '../features/workout/workout_module.dart';
 import '../features/subscription/subscription_module.dart';
 import 'app.dart';
+import 'remote_config_fetch.dart';
 
 /// Composition root: every feature module is registered here.
 Future<void> bootstrap(AppEnv env, FirebaseOptions options) async {
@@ -50,7 +51,7 @@ Future<void> bootstrap(AppEnv env, FirebaseOptions options) async {
     backend: FirebaseRemoteConfigBackend(
       // Debug builds pick up a console change on the second launch after it.
       minimumFetchInterval: kReleaseMode
-          ? Duration(hours: 12)
+          ? remoteConfigFetchInterval
           : Duration(minutes: 1),
     ),
   ).register(sl);

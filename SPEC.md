@@ -234,12 +234,12 @@ behaviour and traps are under Feature notes.
   generic app code to Forge (`lib/core` helpers such as
   UserStreamFollower, unsaved changes, AppPage, the text and number
   formatters, choice and number sheets, the question page, and the app's
-  second `tap_band.dart`), the admin App settings and Dashboard pages into
-  forge_admin, per-arm paywall A/B statistics in the admin dashboard from
-  the existing BigQuery pipeline (the test itself stays a Firebase A/B
-  Testing experiment), and push deep links: a pushed announcement carries a
+  second `tap_band.dart`), and push deep links: a pushed announcement carries a
   `link` that opens an allowed route (forge_messaging passes it as the tap
   payload; the panel picks the screen).
+- **Paywall test card**: the Dashboard's Paywall test card shows only once
+  the functions with `dashboardConfig.paywallTest` are deployed and a
+  dashboard refresh has run; the deploy waits on the owner.
 - **Band leg curl text**: its catalogue `setup` says to anchor the band
   "low in front of you", but a band anchored at the head assists the curl;
   the recipe anchors it past the feet (2026-11-29). Correct the line in
@@ -827,7 +827,7 @@ of the older row.
 | 2026-11-27 | Mistakes and cues | The forms the animation plays are picked on the stage's foot in frosted see-through chips: the picked one open with its name or mistake line, each other a small circle with a check or its number; pause and half speed move to the stage's top corner (45 of 852 mistakes cannot be shown; 118 of 419 exercises have no animation and no picker); How to do it lists every mistake numbered in danger, one with a clip ending in a play button that scrolls up and plays it on the stage; the cues are the third part of the How to do it card, each beside a bulb in a pale warning circle aligned with the steps | https://claude.ai/artifact/GEGQYC6oV96g6h38z6BLmC |
 | 2026-11-27 | Exercise page, second pass | The stage plays the correct form with nothing on it; a mistake plays from its play button in Common mistakes, now first on How to do it, and the stage's foot names it with × back to the correct form (FM2 A); the workout's play button, shown only with an animation, opens the exercise page; gesture lines that always showed become first-use tips dismissed with Got it: turning a model (exercise page, Weekly volume), picking training days and the ruler answers (HN1-HN4 B); icon buttons' press ink stays inside their circle (forge v0.65.0) | https://claude.ai/artifact/GEGQYC6oV96g6h38z6BLmC |
 | 2026-11-27 | Stage legend | The owner's ask, without a canvas: the main / secondary colour key moves from under the stage into it, below the animation or the still pair, on both tabs | |
-| 2026-11-30 | Paywall A/B section on the Dashboard | A: one Paywall test card ("Remote Config paywall_layout · this period"), a row per layout (A · List, B · Cards, C · Single) with Views, Purchases, Conversion, Yearly and Monthly, and a footnote that opted-out users are not counted and the winner is read in Firebase A/B Testing | https://claude.ai/artifact/Ai2zQKH4UshprMWLXXYhMv |
+| 2026-11-30 | Paywall A/B section on the Dashboard | A: one Paywall test card ("Remote Config paywall_layout · this period"), a row per layout (A · List, B · Cards, C · Single) with Views, Purchases, Conversion, Yearly and Monthly, and a footnote that opted-out users are not counted and the winner is read in Firebase A/B Testing; Yearly and Monthly are each plan's share of the arm's purchases (S2 A); the card sits after Usage (S3 A) | https://claude.ai/artifact/Ai2zQKH4UshprMWLXXYhMv |
 
 Rules still binding that the studio does not show:
 - Colours stay muted and black is not a default accent; the plates'
@@ -3126,7 +3126,9 @@ admin panel's Dashboard, not in a separate dashboard tool.
     (`dashboardConfig.paywallTest`). Analytics events, so users who turned
     usage data off are missing; the test's verdict stays in Firebase A/B
     Testing. Reports stored before it have no arms and show no card until
-    the next refresh.
+    the next refresh. A plan not listed in the config is counted in
+    Purchases but has no column; add it to `config.ts` when the offering
+    gains one.
 
 ### Admin panel
 

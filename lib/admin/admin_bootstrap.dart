@@ -5,6 +5,7 @@ import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 
 import '../app/functions_region.dart';
+import '../app/remote_config_fetch.dart';
 import '../features/exercises/domain/content_rules.dart';
 import '../features/subscription/domain/paywall_layout.dart';
 import 'admin_functions.dart';
@@ -71,8 +72,7 @@ final appSettingsSetup = AppSettingsSetup(
   publishFunction: AdminFunctions.appSettingsPublish,
   historyFunction: AdminFunctions.appSettingsHistory,
   groups: settingGroups,
-  // Release builds' minimum fetch interval (`lib/app/bootstrap.dart`).
-  fetchInterval: const Duration(hours: 12),
+  fetchInterval: remoteConfigFetchInterval,
 );
 
 /// Composition root of the admin panel; the mobile app's is

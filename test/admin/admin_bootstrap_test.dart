@@ -5,6 +5,7 @@ import 'package:forge_purchases/paywall.dart';
 import 'package:get_workout/admin/admin_bootstrap.dart';
 import 'package:get_workout/admin/admin_router.dart';
 import 'package:get_workout/app/functions_region.dart';
+import 'package:get_workout/app/remote_config_fetch.dart';
 import 'package:get_workout/features/exercises/domain/content_rules.dart';
 import 'package:get_workout/features/subscription/subscription_module.dart';
 
@@ -60,7 +61,9 @@ void main() {
         ],
         ['appSettingsGet', 'appSettingsPublish', 'appSettingsHistory'],
       );
-      expect(appSettingsSetup.fetchInterval, const Duration(hours: 12));
+      // The app's release fetch interval, which the panel promises.
+      expect(appSettingsSetup.fetchInterval, remoteConfigFetchInterval);
+      expect(remoteConfigFetchInterval, const Duration(hours: 12));
     });
 
     test("edit the app's Remote Config keys with its defaults", () {
