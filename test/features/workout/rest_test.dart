@@ -219,6 +219,19 @@ void main() {
       expect(rest(w, (exercise: 1, set: 2)), const Duration(seconds: 45));
     });
 
+    test('a group has as many rounds as its most working sets', () {
+      expect(groupRounds(w.exercises, 0), 3);
+      expect(groupRounds(w.exercises, 1), 3);
+      final uneven = workout('u', [
+        exercise('bench', [open(), open()], group: 'A'),
+        exercise('fly', [open(), open(), open(), open()], group: 'A'),
+        exercise('dip', [open()], group: 'A'),
+        exercise('squat', [warmup(), open()]),
+      ]);
+      expect(groupRounds(uneven.exercises, 2), 4);
+      expect(groupRounds(uneven.exercises, 3), 1);
+    });
+
     test('the next set follows the same rounds, warm-ups first', () {
       expect(nextSet(w, null), (exercise: 0, set: 0));
       expect(nextSet(w, (exercise: 0, set: 0)), (exercise: 0, set: 1));

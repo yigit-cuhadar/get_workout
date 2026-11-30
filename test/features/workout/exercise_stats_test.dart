@@ -383,6 +383,18 @@ void main() {
     );
   });
 
+  test('exercises count once each, only with a done working set', () {
+    final done = workout('w1', [
+      exercise('squat', [lift(100, 5)]),
+      exercise('bench', [lift(40, 10, type: SetType.warmup)]),
+      exercise('row', [lift(60, 8, done: false)]),
+      exercise('squat', [lift(90, 5)]),
+      exercise('curl', [lift(12, 10)]),
+    ], startedAt: monday);
+    expect(workoutTotals(done).exerciseCount, 2);
+    expect(summarizeWorkout(done).exerciseCount, 2);
+  });
+
   group('summarizeWorkout records', () {
     final before = workout('w0', [
       exercise('squat', [lift(100, 5)]),

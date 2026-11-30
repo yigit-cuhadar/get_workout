@@ -86,7 +86,8 @@ class SetTableEditRow {
 /// the card (a chevron down while closed, up while [open]); closed, only
 /// the header shows.
 ///
-/// Inside a [SetTableList] it leaves the card to the list.
+/// Inside a [SetTableList] or a [SetTableGroup] it leaves the card to
+/// them.
 ///
 /// [SetTable.edit] (Add past workout, Edit workout) has the exercise's ⋯
 /// [menu] on top, the values in small boxes and "Add set" ([onAddSet]) at
@@ -170,8 +171,8 @@ class SetTable extends StatelessWidget {
         ),
       );
     }
-    final inList =
-        context.dependOnInheritedWidgetOfExactType<_InList>() != null;
+    final scope = context.dependOnInheritedWidgetOfExactType<_InList>();
+    final inList = scope != null;
     return Container(
       decoration: inList ? null : decoration,
       padding: inList
@@ -183,6 +184,7 @@ class SetTable extends StatelessWidget {
           _Header(
             name: name,
             group: group,
+            onSunken: scope?.grouped ?? false,
             type: type,
             note: note,
             count: count,
@@ -202,9 +204,10 @@ class SetTable extends StatelessWidget {
   }
 }
 
-/// Several exercises' [tables] ([SetTable]s) on one card under its
-/// [title], a line between them. Past the first [shown], a text button
-/// ("+ 3 more exercises") shows the rest in place.
+/// Several exercises' [tables] ([SetTable]s, a superset or circuit as one
+/// [SetTableGroup]) on one card under its [title], a line between them.
+/// Past the first [shown], a text button ("+ 3 more exercises", every
+/// exercise of a hidden group counted) shows the rest in place.
 class SetTableList extends StatefulWidget {
   const SetTableList({super.key, required this.title, required this.tables});
 
@@ -225,7 +228,10 @@ class _SetTableListState extends State<SetTableList> {
     final style = ForgeStyle.of(context);
     final colors = style.colors;
     final tables = widget.tables;
-    final hidden = _all ? 0 : tables.length - SetTableList.shown;
+    final shown = _all ? tables.length : SetTableList.shown;
+    final hidden = tables
+        .skip(shown)
+        .fold(0, (n, t) => n + (t is SetTableGroup ? t.tables.length : 1));
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
       decoration: BoxDecoration(
@@ -236,16 +242,16 @@ class _SetTableListState extends State<SetTableList> {
             : Border.all(color: colors.line, width: style.cardBorder),
       ),
       child: _InList(
+        grouped: false,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(widget.title, style: Theme.of(context).textTheme.titleMedium),
-            for (final (i, table) in tables.indexed)
-              if (hidden <= 0 || i < SetTableList.shown) ...[
-                if (i > 0)
-                  Divider(height: Gap.md, thickness: 1, color: colors.line),
-                table,
-              ],
+            for (final (i, table) in tables.take(shown).indexed) ...[
+              if (i > 0)
+                Divider(height: Gap.md, thickness: 1, color: colors.line),
+              table,
+            ],
             if (hidden > 0)
               Align(
                 alignment: Alignment.centerLeft,
@@ -263,18 +269,82 @@ class _SetTableListState extends State<SetTableList> {
   }
 }
 
-/// Marks the [SetTable]s of a [SetTableList].
-class _InList extends InheritedWidget {
-  const _InList({required super.child});
+/// A superset's or circuit's [tables] ([SetTable]s) together on the
+/// sunken fill under [title] ("Superset A · 3 rounds") after a loop icon,
+/// no line between them. In a [SetTableList] it is one of its tables;
+/// alone it sits on a card of its own.
+class SetTableGroup extends StatelessWidget {
+  const SetTableGroup({super.key, required this.title, required this.tables});
+
+  final String title;
+  final List<Widget> tables;
 
   @override
-  bool updateShouldNotify(_InList oldWidget) => false;
+  Widget build(BuildContext context) {
+    final style = ForgeStyle.of(context);
+    final colors = style.colors;
+    final inList =
+        context.dependOnInheritedWidgetOfExactType<_InList>() != null;
+    final block = Container(
+      padding: const EdgeInsets.fromLTRB(Gap.sm, Gap.sm, Gap.sm, Gap.xs),
+      decoration: BoxDecoration(
+        color: colors.surfaceSunken,
+        borderRadius: BorderRadius.circular(style.radii.md),
+      ),
+      child: _InList(
+        grouped: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              spacing: 6,
+              children: [
+                ForgeIcon(ForgeIcons.sync, size: 14, color: colors.inkMuted),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: Theme.of(context).textTheme.labelMedium!
+                        .copyWith(color: colors.inkMuted),
+                  ),
+                ),
+              ],
+            ),
+            ...tables,
+          ],
+        ),
+      ),
+    );
+    if (inList) return block;
+    return Container(
+      padding: const EdgeInsets.all(Gap.sm),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(style.radii.lg),
+        border: style.cardBorder == 0
+            ? null
+            : Border.all(color: colors.line, width: style.cardBorder),
+      ),
+      child: block,
+    );
+  }
+}
+
+/// Marks the [SetTable]s of a [SetTableList] or, [grouped], of a
+/// [SetTableGroup].
+class _InList extends InheritedWidget {
+  const _InList({required this.grouped, required super.child});
+
+  final bool grouped;
+
+  @override
+  bool updateShouldNotify(_InList oldWidget) => grouped != oldWidget.grouped;
 }
 
 class _Header extends StatelessWidget {
   const _Header({
     required this.name,
     required this.group,
+    required this.onSunken,
     required this.type,
     required this.note,
     required this.count,
@@ -284,6 +354,7 @@ class _Header extends StatelessWidget {
 
   final String name;
   final String? group;
+  final bool onSunken;
   final String? type;
   final String? note;
   final String? count;
@@ -309,7 +380,7 @@ class _Header extends StatelessWidget {
         child: Row(
           spacing: 10,
           children: [
-            if (group != null) SetBubble.letter(group),
+            if (group != null) SetBubble.letter(group, onSunken: onSunken),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

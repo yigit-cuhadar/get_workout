@@ -1,14 +1,42 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/grouping.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../exercises/presentation/exercise_catalogue_cubit.dart';
 import '../../exercises/presentation/vocabulary_labels.dart';
+import '../../programs/presentation/program_text.dart';
 import '../../settings/presentation/settings_cubit.dart';
+import '../domain/rest.dart';
 import '../domain/workout.dart';
 import 'widgets/set_table.dart';
 import 'workout_text.dart';
+
+/// The tables of [exercises] in order, each superset or circuit together in
+/// a [SetTableGroup] headed "Superset A · 3 rounds". [table] builds
+/// exercise `index`'s table with its group letter (A1; null outside a
+/// group).
+List<Widget> exerciseSetTables(
+  AppLocalizations l10n,
+  List<WorkoutExercise> exercises,
+  Widget Function(int index, String? group) table,
+) => [
+  for (final (start, end) in groupBlocks(exercises))
+    if (end - start == 1)
+      table(start, null)
+    else
+      SetTableGroup(
+        title: l10n.setTableGroup(
+          l10n.groupLabel(exercises[start].group!, end - start),
+          groupRounds(exercises, start),
+        ),
+        tables: [
+          for (var i = start; i < end; i++)
+            table(i, groupItemLabel(exercises, i)),
+        ],
+      ),
+];
 
 /// An exercise as logged, as a [SetTable]: its [group] letter, name (the
 /// catalogue's, else the one stored with it), logging type (when not
