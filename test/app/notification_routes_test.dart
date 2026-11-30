@@ -41,6 +41,9 @@ void main() {
     final router = GoRouter(
       initialLocation: Routes.today,
       routes: [
+        GoRoute(path: '/', redirect: (_, _) => Routes.today),
+        route(Routes.splash),
+        route(Routes.onboarding, routes: [route('sign-in')]),
         route(
           Routes.workout,
           routes: [route('pick'), route('exercises/:exerciseId')],
@@ -159,27 +162,55 @@ void main() {
   testWidgets('an announcement opens a link this version knows', (
     tester,
   ) async {
-    final routes = (await pumpRouter(tester)).configuration;
+    final router = await pumpRouter(tester);
+    final routes = router.configuration;
+    Destination? to(String? link) =>
+        announcementDestination(link, routes, open(router));
 
-    expect(announcementDestination('${Routes.progress}/body', routes), (
+    expect(to('${Routes.progress}/body'), (
       to: '${Routes.progress}/body',
       push: false,
     ));
     // Above the tabs: pushed, so closing it returns.
-    expect(announcementDestination(Routes.paywall, routes), (
-      to: Routes.paywall,
+    expect(to(Routes.paywall), (to: Routes.paywall, push: true));
+    expect(to(Routes.workoutExercise('ex_squat')), (
+      to: Routes.workoutExercise('ex_squat'),
       push: true,
     ));
-    expect(
-      announcementDestination(Routes.workoutExercise('ex_squat'), routes),
-      (to: Routes.workoutExercise('ex_squat'), push: true),
-    );
-    for (final link in [null, '/no-such-page', '${Routes.progress}/x/y']) {
-      expect(announcementDestination(link, routes), (
-        to: Routes.today,
-        push: false,
-      ), reason: link);
+    for (final link in [
+      null,
+      '/no-such-page',
+      '${Routes.progress}/x/y',
+      // go_router cannot read these.
+      '${Routes.progress}/%E0%A4%A',
+      '${Routes.progress}/%',
+      // Not past the start.
+      '/',
+      Routes.splash,
+      Routes.onboarding,
+      Routes.onboardingSignIn,
+    ]) {
+      expect(to(link), (to: Routes.today, push: false), reason: link);
     }
+  });
+
+  testWidgets('an announcement never pushes a page open already', (
+    tester,
+  ) async {
+    final router = await pumpRouter(tester);
+    Destination? to(String link) =>
+        announcementDestination(link, router.configuration, open(router));
+
+    unawaited(router.push(Routes.paywall));
+    await tester.pumpAndSettle();
+    expect(to(Routes.paywall), isNull);
+
+    router.go(Routes.today);
+    unawaited(router.push(Routes.workout));
+    await tester.pumpAndSettle();
+    expect(to(Routes.workout), isNull);
+    expect(to(Routes.workoutExercise('ex_squat')), isNull);
+    expect(to(Routes.paywall), (to: Routes.paywall, push: true));
   });
 
   test('an announcement payload is its link when it is a path in the app', () {
@@ -197,6 +228,7 @@ void main() {
     for (final payload in [
       NotificationPayloads.announcement,
       '//evil.com/programs',
+      '${Routes.catalogue}/%E0%A4%A',
       'https://evil.com',
       'programs',
     ]) {

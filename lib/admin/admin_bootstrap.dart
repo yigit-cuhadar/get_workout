@@ -11,8 +11,10 @@ import 'announcement_destinations.dart';
 import 'admin_router.dart';
 import 'app_settings/app_settings_admin_module.dart';
 import 'dashboard/dashboard_admin_module.dart';
+import 'exercises/domain/exercise_admin_usecases.dart';
 import 'exercises/exercise_admin_module.dart';
 import 'generator/generator_admin_module.dart';
+import 'programs/domain/program_admin_usecases.dart';
 import 'programs/program_admin_module.dart';
 import 'support/support_admin_module.dart';
 import 'workout_activity.dart';
@@ -29,13 +31,21 @@ const usersSetup = UsersSetup(
   activity: WorkoutActivity(),
 );
 
-const announcementsSetup = AnnouncementsSetup(
+/// The announcements page, its item searches reading the panel's exercise
+/// and program lists through [exercises] and [programs].
+AnnouncementsSetup announcementsSetup({
+  required WatchExerciseRecords exercises,
+  required WatchProgramCards programs,
+}) => AnnouncementsSetup(
   functionsRegion: functionsRegion,
   sendFunction: AdminFunctions.sendAnnouncement,
   cancelFunction: AdminFunctions.cancelAnnouncement,
   languages: languages,
   opens: 'Today',
-  destinations: announcementDestinations,
+  destinations: announcementDestinations(
+    exercises: (query) => searchItems(exercises(), exerciseItem, query),
+    programs: (query) => searchItems(programs(), programItem, query),
+  ),
 );
 
 /// Composition root of the admin panel; the mobile app's is
@@ -54,9 +64,11 @@ Future<void> bootstrapAdmin(AppEnv env, FirebaseOptions options) async {
     ExerciseAdminModule(),
     ProgramAdminModule(),
     GeneratorAdminModule(),
-    AnnouncementAdminModule(announcementsSetup),
     SupportAdminModule(),
     AppSettingsAdminModule(),
   ]);
+  // After the exercise and program modules, whose lists it searches.
+  AnnouncementAdminModule(announcementsSetup(exercises: sl(), programs: sl()))
+      .register(sl);
   runApp(AdminApp(env: env, projectId: options.projectId, panel: adminPanel));
 }

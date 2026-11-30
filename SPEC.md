@@ -702,9 +702,10 @@ Every admin function needs the `admin` custom claim, set by
   `_premium` for those audiences; 2026-11-24), recorded in
   `announcements/{requestId}`. An optional `link` (2026-11-30) must be a
   path in the app (one leading `/`, not `//` or `/\`, no whitespace,
-  control character or backslash, at most 256 characters; forge's
-  `isAppLink`) and goes as FCM `data.link`, on immediate, scheduled and test
-  sends; a request id sent again with another link is refused as reused. Idempotent per request id: one already sent
+  control character or backslash, at most 256 characters, `%` escapes that
+  decode as UTF-8; forge's `isAppLink`) and goes as FCM `data.link`, on
+  immediate, scheduled and test sends; a request id sent again with another
+  link is refused as reused. Idempotent per request id: one already sent
   is not sent again. Only an FCM error that certainly means it was not
   accepted records it `failed`, which a retry of the same id may send
   again; any other error leaves it `sending` and it is never sent again;
@@ -2971,10 +2972,13 @@ files, not here.
   as the tap payload, for the shown-in-front notification too), else Today.
   The app takes any payload that is not a reminder's or the workout's as an
   announcement's; it opens the link only when it is a path in the app
-  (`isAppLink`) that this version's router matches, else Today. A link to a
-  page above the tabs (paywall, generator, workout) is pushed onto the open
-  pages so closing it returns there; a page in the tabs is gone to. App
-  versions before links ignore it and open Today. Besides the language's topic the
+  (`isAppLink`) that this version's router matches and reads, past the
+  start (not `/`, splash, onboarding, email verification or the suggested
+  program), else Today. A link to a page above the tabs (paywall,
+  generator, workout) is pushed onto the open pages so closing it returns
+  there, and the tap stays when that page is open already; a page in the
+  tabs is gone to. App versions before links ignore it and open Today.
+  Besides the language's topic the
   device follows `announcements_<locale>_free` or `_premium` as the user's
   Premium entitlement says, leaving the other, and switches when it changes;
   while it is unknown the tier topics are left as they are. Everyone stays on
@@ -3027,8 +3031,8 @@ files, not here.
     lists) or the path. A hint line says the link sent, or what is missing.
     The confirmation and the history say where it opens (a fixed screen by
     name, an item's link as its path). After a send the choice goes back to
-    Today. The destinations are wired in `lib/admin/announcement_destinations.dart`,
-    the form is forge_admin's.
+    Today. The destinations are in `lib/admin/announcement_destinations.dart`
+    and wired in `admin_bootstrap.dart`; the form is forge_admin's.
 
 ### Analytics
 

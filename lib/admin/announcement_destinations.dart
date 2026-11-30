@@ -1,29 +1,32 @@
 import 'package:forge_admin/forge_admin.dart';
 import 'package:forge_core/forge_core.dart';
+import 'package:forge_firebase/forge_firebase.dart';
 
 import '../app/router.dart';
-import 'exercises/domain/exercise_admin_usecases.dart';
 import 'exercises/domain/exercise_draft.dart';
-import 'programs/domain/program_admin_usecases.dart';
 import 'programs/domain/program_draft.dart';
 
 /// The screens a pushed announcement can open besides Today (the form's
-/// default, sending no link); the form adds a custom path.
-const announcementDestinations = [
-  AnnouncementDestination('Programs', Routes.programs),
-  AnnouncementDestination('Program generator', Routes.programGenerator),
-  AnnouncementDestination('Premium (paywall)', Routes.paywall),
-  AnnouncementDestination('Progress', Routes.progress),
+/// default, sending no link); the form adds a custom path. [exercises] and
+/// [programs] find the items.
+List<AnnouncementDestination> announcementDestinations({
+  required AnnouncementItemSearch exercises,
+  required AnnouncementItemSearch programs,
+}) => [
+  const AnnouncementDestination('Programs', Routes.programs),
+  const AnnouncementDestination('Program generator', Routes.programGenerator),
+  const AnnouncementDestination('Premium (paywall)', Routes.paywall),
+  const AnnouncementDestination('Progress', Routes.progress),
   AnnouncementDestination.item(
     'An exercise',
     itemLabel: 'Exercise',
-    search: searchExercises,
+    search: exercises,
     path: Routes.exercise,
   ),
   AnnouncementDestination.item(
     'A catalogue program',
     itemLabel: 'Program',
-    search: searchCataloguePrograms,
+    search: programs,
     path: Routes.catalogueProgram,
   ),
 ];
@@ -47,20 +50,24 @@ List<AnnouncementItem> matchingItems(
   return matches.take(announcementSearchLimit).toList();
 }
 
-/// The library's exercises, of every status, as the panel holds them now.
-Future<Result<List<AnnouncementItem>>> searchExercises(String query) =>
-    _search(sl<WatchExerciseRecords>()(), exerciseItem, query);
+/// The [records] as they are now, as items ([item]) matching [query].
+Future<Result<List<AnnouncementItem>>> searchItems<T>(
+  Stream<List<T>> records,
+  AnnouncementItem Function(T) item,
+  String query,
+) => guard(() async {
+  final all = await records.first;
+  return matchingItems(all.map(item), query);
+}, mapper: mapFirebaseError);
 
-/// The catalogue's programs, of every status, as the panel holds them now.
-Future<Result<List<AnnouncementItem>>> searchCataloguePrograms(String query) =>
-    _search(sl<WatchProgramCards>()(), programItem, query);
-
+/// An exercise of every status, by name.
 AnnouncementItem exerciseItem(ExerciseRecord record) => AnnouncementItem(
   id: record.id,
   label: record.draft.name.isEmpty ? record.id : record.draft.name,
   detail: '${record.id} · ${record.draft.status.code}',
 );
 
+/// A catalogue program of every status, by its English name.
 AnnouncementItem programItem(ProgramRecord record) {
   final name = record.draft.textOf('en').name;
   return AnnouncementItem(
@@ -69,12 +76,3 @@ AnnouncementItem programItem(ProgramRecord record) {
     detail: '${record.id} · ${record.draft.status.code}',
   );
 }
-
-Future<Result<List<AnnouncementItem>>> _search<T>(
-  Stream<List<T>> records,
-  AnnouncementItem Function(T) item,
-  String query,
-) => guard(() async {
-  final all = await records.first;
-  return matchingItems(all.map(item), query);
-});
