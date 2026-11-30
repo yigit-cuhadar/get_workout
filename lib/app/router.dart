@@ -374,6 +374,23 @@ String? notificationDestination(NotificationTarget target, List<String> open) =>
         open.contains(Routes.bodyMeasureNew) ? null : Routes.bodyMeasureNew,
     };
 
+/// Where a tapped announcement's [link] ([NotificationPayloads.linkOf])
+/// leads among [routes]: the link when this version knows it, else Today
+/// (also without a link), and whether it is pushed. A page above the tabs
+/// (the paywall, the generator, the workout) is pushed onto the open pages,
+/// as the app opens it elsewhere, so closing it returns there; a page in
+/// the tabs is gone to, with the pages above it in its tab.
+({String to, bool push}) announcementDestination(
+  String? link,
+  RouteConfiguration routes,
+) {
+  const today = (to: Routes.today, push: false);
+  if (link == null) return today;
+  final match = routes.findMatch(Uri.parse(link));
+  if (match.isError || match.isEmpty) return today;
+  return (to: link, push: match.matches.first is! ShellRouteMatch);
+}
+
 /// Where a tap on the workout's lock-screen activity or notification leads
 /// with the [open] pages: the workout, pushed like from its bar so going
 /// back minimizes it, or null to stay: it is open already (also under a

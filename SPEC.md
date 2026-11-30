@@ -162,6 +162,10 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   camera with it and drop the copy and its `dependency_overrides` entry.
 - **Notifications**: local for rest end, workout reminders and measurement
   reminders; FCM topic push for announcements.
+- **Announcement links** (2026-11-30, the owner): a pushed announcement may
+  open any route of the app, so the panel can point at any screen without an
+  app release; only a same-app path is taken, and anything else, or a route
+  this version does not know, opens Today.
 - **Google Play Console** (2026-11-29): a personal developer account, so a
   closed test with 12 or more testers for 14 days comes before production.
   It blocks Play billing, Play Integrity, the prod signing SHA and the Health
@@ -237,9 +241,12 @@ behaviour and traps are under Feature notes.
   second `tap_band.dart`), the admin App settings and Dashboard pages into
   forge_admin, per-arm paywall A/B statistics in the admin dashboard from
   the existing BigQuery pipeline (the test itself stays a Firebase A/B
-  Testing experiment), and push deep links: a pushed announcement carries a
-  `link` that opens an allowed route (forge_messaging passes it as the tap
-  payload; the panel picks the screen).
+  Testing experiment). Push deep links are built (branch
+  `feat/push-deep-link` in both repos, Forge not yet tagged; Feature notes ›
+  Notifications): before the app PR, tag Forge, pin it in the app, its
+  `widgetbook/` and `functions/package.json` (now a `file:` path with
+  `install-links=true` in `functions/.npmrc`, to drop), then deploy the
+  functions before the panel offers links.
 - **Band leg curl text**: its catalogue `setup` says to anchor the band
   "low in front of you", but a band anchored at the head assists the curl;
   the recipe anchors it past the feet (2026-11-29). Correct the line in
@@ -629,6 +636,7 @@ redelivery). Written only by the RevenueCat webhook (and
 
 **`announcements/{requestId}`**: `locale`, `title`, `body`, `audience`
 (`everyone` \| `free` \| `premium`; absent on older rows: everyone),
+`link?` (the app path a tap opens; absent: Today),
 `status` (`scheduled`, `sending`, `sent`, `failed`, `cancelled`),
 `sentBy` (uid), `senderEmail?` (older rows have none and the history shows
 the uid), `requestedAt`, `scheduledFor?`, once sent `sentAt` and
@@ -692,7 +700,11 @@ Every admin function needs the `admin` custom claim, set by
   `sendScheduledAnnouncement` (Cloud Tasks queue function): a push to the
   audience's FCM topic (`announcements_<locale>`, with `_free` or
   `_premium` for those audiences; 2026-11-24), recorded in
-  `announcements/{requestId}`. Idempotent per request id: one already sent
+  `announcements/{requestId}`. An optional `link` (2026-11-30) must be a
+  path in the app (one leading `/`, not `//` or `/\`, no whitespace,
+  control character or backslash, at most 256 characters; forge's
+  `isAppLink`) and goes as FCM `data.link`, on immediate, scheduled and test
+  sends; a request id sent again with another link is refused as reused. Idempotent per request id: one already sent
   is not sent again. Only an FCM error that certainly means it was not
   accepted records it `failed`, which a retry of the same id may send
   again; any other error leaves it `sending` and it is never sent again;
@@ -2937,8 +2949,9 @@ files, not here.
     not ask for exact alarms on Android (they may fire up to an hour late).
   - Taps: a workout reminder opens Today (tapped while the workout in progress
     is in front it stays there), a measurement reminder a new measurement day
-    (unless one is already open), an announcement Today. A tap at launch waits
-    until the app is past splash and onboarding.
+    (unless one is already open), an announcement its link, else Today. A
+    tap at launch waits until the app is past splash, onboarding and email
+    verification.
   - Permission: turning a reminder, or the rest notification in the settings,
     on asks in the app first (unless the device already allows), then the
     system; after a refusal the wish is stored on anyway and the app's
@@ -2954,7 +2967,14 @@ files, not here.
   language, leaving the other languages' topics. Notification messages: the
   system shows them in the background (Android: channel `workout`, icon
   `ic_notification`); in front the app shows them as a local notification. A
-  tap opens Today; no deep links in v1. Besides the language's topic the
+  tap opens the message's `data.link` (2026-11-30; forge_messaging passes it
+  as the tap payload, for the shown-in-front notification too), else Today.
+  The app takes any payload that is not a reminder's or the workout's as an
+  announcement's; it opens the link only when it is a path in the app
+  (`isAppLink`) that this version's router matches, else Today. A link to a
+  page above the tabs (paywall, generator, workout) is pushed onto the open
+  pages so closing it returns there; a page in the tabs is gone to. App
+  versions before links ignore it and open Today. Besides the language's topic the
   device follows `announcements_<locale>_free` or `_premium` as the user's
   Premium entitlement says, leaving the other, and switches when it changes;
   while it is unknown the tier topics are left as they are. Everyone stays on
@@ -2997,7 +3017,18 @@ files, not here.
     and goes back to Now. Scheduled rows sort soonest first and can be
     cancelled after a confirmation; a cancelled one stays in the history.
   - A test send goes to the admin's own devices; its result shows apart from
-    the send's and it is not recorded.
+    the send's and it is not recorded. It carries the link too.
+  - Opens (2026-11-30, layout C of the owner's pick,
+    https://claude.ai/artifact/NPkxZ34rm7zdjnJRpdt6V3): below Body, a choice
+    of Today (the default, no link), Programs, Program generator, Premium
+    (paywall), Progress, An exercise, A catalogue program and Custom path…;
+    beside it a search for the exercise or program (by name or id, every
+    status, the first 20 by name, from the panel's own exercise and program
+    lists) or the path. A hint line says the link sent, or what is missing.
+    The confirmation and the history say where it opens (a fixed screen by
+    name, an item's link as its path). After a send the choice goes back to
+    Today. The destinations are wired in `lib/admin/announcement_destinations.dart`,
+    the form is forge_admin's.
 
 ### Analytics
 

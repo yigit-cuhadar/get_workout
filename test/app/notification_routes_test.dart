@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_workout/app/router.dart';
+import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/notifications/data/notification_payloads.dart';
+import 'package:get_workout/features/notifications/domain/reminder_plan.dart';
 import 'package:go_router/go_router.dart';
 
 void main() {
@@ -151,6 +153,65 @@ void main() {
     expect(
       notificationDestination(NotificationTarget.announcement, [Routes.steps]),
       Routes.today,
+    );
+  });
+
+  testWidgets('an announcement opens a link this version knows', (
+    tester,
+  ) async {
+    final routes = (await pumpRouter(tester)).configuration;
+
+    expect(announcementDestination('${Routes.progress}/body', routes), (
+      to: '${Routes.progress}/body',
+      push: false,
+    ));
+    // Above the tabs: pushed, so closing it returns.
+    expect(announcementDestination(Routes.paywall, routes), (
+      to: Routes.paywall,
+      push: true,
+    ));
+    expect(
+      announcementDestination(Routes.workoutExercise('ex_squat'), routes),
+      (to: Routes.workoutExercise('ex_squat'), push: true),
+    );
+    for (final link in [null, '/no-such-page', '${Routes.progress}/x/y']) {
+      expect(announcementDestination(link, routes), (
+        to: Routes.today,
+        push: false,
+      ), reason: link);
+    }
+  });
+
+  test('an announcement payload is its link when it is a path in the app', () {
+    for (final payload in [
+      Routes.programs,
+      Routes.catalogueProgram('p1'),
+      Routes.exerciseListOf(Muscle.pec),
+    ]) {
+      expect(
+        NotificationPayloads.targetOf(payload),
+        NotificationTarget.announcement,
+      );
+      expect(NotificationPayloads.linkOf(payload), payload);
+    }
+    for (final payload in [
+      NotificationPayloads.announcement,
+      '//evil.com/programs',
+      'https://evil.com',
+      'programs',
+    ]) {
+      expect(
+        NotificationPayloads.targetOf(payload),
+        NotificationTarget.announcement,
+        reason: payload,
+      );
+      expect(NotificationPayloads.linkOf(payload), isNull, reason: payload);
+    }
+    expect(
+      NotificationPayloads.linkOf(
+        NotificationPayloads.reminder(ReminderKind.workout),
+      ),
+      isNull,
     );
   });
 }

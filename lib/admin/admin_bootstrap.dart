@@ -7,6 +7,7 @@ import 'package:forge_core/forge_core.dart';
 import '../app/functions_region.dart';
 import '../features/exercises/domain/content_rules.dart';
 import 'admin_functions.dart';
+import 'announcement_destinations.dart';
 import 'admin_router.dart';
 import 'app_settings/app_settings_admin_module.dart';
 import 'dashboard/dashboard_admin_module.dart';
@@ -34,6 +35,7 @@ const announcementsSetup = AnnouncementsSetup(
   cancelFunction: AdminFunctions.cancelAnnouncement,
   languages: languages,
   opens: 'Today',
+  destinations: announcementDestinations,
 );
 
 /// Composition root of the admin panel; the mobile app's is

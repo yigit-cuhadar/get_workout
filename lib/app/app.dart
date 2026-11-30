@@ -114,7 +114,7 @@ class _AppState extends State<App> {
             NotificationTarget.announcement => NotificationKind.announcement,
           }),
         );
-        _openNotification(target);
+        _openNotification(target, payload);
       }
     });
     _lockScreenTaps = sl<WatchLockScreenTaps>()().listen((_) {
@@ -157,11 +157,20 @@ class _AppState extends State<App> {
     unawaited(_analytics.screen(screen.name));
   }
 
-  void _openNotification(NotificationTarget target) {
-    _tapped = (
-      to: (open) => notificationDestination(target, open),
-      push: false,
-    );
+  /// An announcement opens the link of its [payload], if any.
+  void _openNotification(NotificationTarget target, String? payload) {
+    if (target == NotificationTarget.announcement) {
+      final destination = announcementDestination(
+        NotificationPayloads.linkOf(payload),
+        _router.configuration,
+      );
+      _tapped = (to: (_) => destination.to, push: destination.push);
+    } else {
+      _tapped = (
+        to: (open) => notificationDestination(target, open),
+        push: false,
+      );
+    }
     _openTapped();
   }
 
