@@ -60,4 +60,3 @@ functions/lib/
 lib/l10n/app_localizations*.dart
 
 # Decision drawings made outside Claude (the forge's workflow/design.md).
-/design/canvas/

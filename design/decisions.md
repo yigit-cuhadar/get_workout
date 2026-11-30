@@ -3,7 +3,8 @@
 What was offered and picked in each design batch, one row per batch; a pick
 a later row replaces leaves the row. Looks live in `studio.html`; rules that
 bind behaviour are in `SPEC.md` › Design and Feature notes. Read this only
-when a design question touches an earlier pick.
+when a design question touches an earlier pick. A canvas is a file in
+`design/canvas/`; older rows link to claude.ai artifacts instead.
 
 | Topic | Picks | Canvas |
 |---|---|---|
