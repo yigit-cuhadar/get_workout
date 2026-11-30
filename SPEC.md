@@ -22,7 +22,8 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   and changes to five other packages); `functions/` uses forge_functions'
   release asset. Round 2 (2026-11-30, Forge v0.68.0): the `lib/core` helpers,
   the admin App settings and Dashboard with its Paywall test card, and push
-  deep links. Nothing is deployed from either round yet.
+  deep links. Both rounds' functions and the admin panel are deployed to dev
+  and prod (2026-11-30); the dev dashboard refresh filled the Paywall test card.
 - **Next**:
   1. The last 16 animations: write the recipes (Open › Animations that
      need `forge_motion`).
@@ -237,10 +238,9 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Deploy the functions** (waits on the owner): the Paywall test card shows
-  only once the functions with `dashboardConfig.paywallTest` are deployed and
-  a dashboard refresh has run, and the panel's Opens choice only reaches
-  phones once `sendAnnouncement` carries the link.
+- **Prod dashboard refresh**: the Paywall test card on prod fills at the
+  next `dashboardNightly` run, or at a Refresh in the prod panel; its query
+  ran on dev on 2026-11-30 (Feature notes › Analytics › Dashboard page).
 - **Band leg curl text**: its catalogue `setup` says to anchor the band
   "low in front of you", but a band anchored at the head assists the curl;
   the recipe anchors it past the feet (2026-11-29). Correct the line in
