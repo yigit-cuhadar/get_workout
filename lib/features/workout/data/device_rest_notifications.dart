@@ -44,6 +44,8 @@ class DeviceRestNotifications implements RestNotifications {
     importance: Importance.high,
     sound: alert.chimes ? chime : NotificationSound.silent,
     vibrate: alert.vibrates,
+    // Scheduled as a rest starts on iOS, so never shown over the app.
+    inFront: false,
   );
 
   /// The rest notification's id; other notifications use others.

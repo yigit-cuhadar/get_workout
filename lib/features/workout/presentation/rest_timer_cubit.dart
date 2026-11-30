@@ -109,10 +109,14 @@ typedef LockScreenText =
 /// the device clock, and emits only that, so nothing else rebuilds every
 /// second.
 ///
-/// A notification for the end is scheduled only while the app is hidden
+/// A notification for the end is scheduled while the app is hidden
 /// ([hidden]), moved with the rest meanwhile (+15 s from the lock screen),
 /// and cancelled when the app shows again ([shown]) or the rest ends
-/// (which includes a user change), so it never appears over the app. It needs the user's yes (`settings.restTimer.notify`); the device's
+/// (which includes a user change), so it never appears over the app. With
+/// `scheduleInFront` (iOS, whose notification stays out of sight while the
+/// app is in front) it is scheduled as the rest starts instead, so the app
+/// being suspended as it hides cannot leave none, and is cancelled only
+/// when the rest ends. It needs the user's yes (`settings.restTimer.notify`); the device's
 /// permission is asked only after they say yes in the app, at most once
 /// per device.
 ///
@@ -139,6 +143,7 @@ class RestTimerCubit extends Cubit<RestTimerState> {
     required this._clearLockScreen,
     required this._lockScreenText,
     required WatchLockScreenRestActions watchRestActions,
+    this._scheduleInFront = false,
     DateTime Function()? clock,
   }) : _workout = workout,
        _clock = clock ?? DateTime.now,
@@ -166,6 +171,7 @@ class RestTimerCubit extends Cubit<RestTimerState> {
   final ClearWorkoutFromLockScreen _clearLockScreen;
   final LockScreenText _lockScreenText;
   final DateTime Function() _clock;
+  final bool _scheduleInFront;
   late final StreamSubscription<ActiveWorkoutState> _subscription;
   late final StreamSubscription<SettingsState> _settingsSubscription;
   late final StreamSubscription<LockScreenRestPress> _restActions;
@@ -261,6 +267,9 @@ class RestTimerCubit extends Cubit<RestTimerState> {
         rest != null &&
         !now.isBefore(rest.endsAt) &&
         now.difference(rest.endsAt) <= overLate;
+    // One scheduled in front was delivered out of sight: take it out of the
+    // Notification Center. While hidden it is the alert the user gets.
+    if (state.phase == RestPhase.running && !_hidden) _settleNotification();
     emit(
       state.copyWith(
         phase: over ? RestPhase.over : RestPhase.none,
@@ -504,7 +513,7 @@ class RestTimerCubit extends Cubit<RestTimerState> {
     final workout = _workout.state.workout;
     final settings = _settings.state.settings.restTimer;
     if (isClosed ||
-        !_hidden ||
+        !(_hidden || _scheduleInFront) ||
         rest == null ||
         workout == null ||
         !rest.runsAt(_clock()) ||

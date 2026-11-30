@@ -148,44 +148,47 @@ void main() {
   );
 
   /// Runs [body] with a cubit on a fake clock starting at [start].
-  void run(void Function(FakeAsync async, RestTimerCubit cubit) body) =>
-      fakeAsync((async) {
-        final cubit = RestTimerCubit(
-          workout: workoutCubit,
-          settings: settings,
-          shouldAsk: ShouldAskRestNotifications(notifications),
-          allow: AllowRestNotifications(notifications),
-          decline: DeclineRestNotifications(notifications),
-          schedule: ScheduleRestNotification(notifications),
-          cancel: CancelRestNotification(notifications),
-          text: (workout, next) => (
-            title: 'Rest over',
-            body: next == null
-                ? 'Done'
-                : '${workout.exercises[next.exercise].name} ${next.set + 1}',
-          ),
-          showOnLockScreen: ShowWorkoutOnLockScreen(lockScreen),
-          clearLockScreen: ClearWorkoutFromLockScreen(lockScreen),
-          lockScreenText: (active, next, unit) => (
-            current: next == null
-                ? null
-                : '${active.workout!.exercises[next.exercise].name} now '
-                      '${next.set + 1}',
-            set: next == null ? null : setText?.call(active, next, unit),
-            rest: 'Rest',
-            afterRest: next == null
-                ? null
-                : '${active.workout!.exercises[next.exercise].name} '
-                      '${next.set + 1}',
-          ),
-          watchRestActions: WatchLockScreenRestActions(lockScreen),
-          clock: async.getClock(start).now,
-        );
-        async.flushMicrotasks();
-        body(async, cubit);
-        unawaited(cubit.close());
-        async.flushMicrotasks();
-      });
+  void run(
+    void Function(FakeAsync async, RestTimerCubit cubit) body, {
+    bool scheduleInFront = false,
+  }) => fakeAsync((async) {
+    final cubit = RestTimerCubit(
+      scheduleInFront: scheduleInFront,
+      workout: workoutCubit,
+      settings: settings,
+      shouldAsk: ShouldAskRestNotifications(notifications),
+      allow: AllowRestNotifications(notifications),
+      decline: DeclineRestNotifications(notifications),
+      schedule: ScheduleRestNotification(notifications),
+      cancel: CancelRestNotification(notifications),
+      text: (workout, next) => (
+        title: 'Rest over',
+        body: next == null
+            ? 'Done'
+            : '${workout.exercises[next.exercise].name} ${next.set + 1}',
+      ),
+      showOnLockScreen: ShowWorkoutOnLockScreen(lockScreen),
+      clearLockScreen: ClearWorkoutFromLockScreen(lockScreen),
+      lockScreenText: (active, next, unit) => (
+        current: next == null
+            ? null
+            : '${active.workout!.exercises[next.exercise].name} now '
+                  '${next.set + 1}',
+        set: next == null ? null : setText?.call(active, next, unit),
+        rest: 'Rest',
+        afterRest: next == null
+            ? null
+            : '${active.workout!.exercises[next.exercise].name} '
+                  '${next.set + 1}',
+      ),
+      watchRestActions: WatchLockScreenRestActions(lockScreen),
+      clock: async.getClock(start).now,
+    );
+    async.flushMicrotasks();
+    body(async, cubit);
+    unawaited(cubit.close());
+    async.flushMicrotasks();
+  });
 
   RestTimerState running(int seconds, {int? of}) => RestTimerState(
     phase: RestPhase.running,
@@ -528,6 +531,52 @@ void main() {
         cubit.hidden();
         async.flushMicrotasks();
         expect(cubit.state, running(90));
+      });
+    });
+
+    group('scheduled in front (iOS)', () {
+      test('as the rest starts, kept when the app hides and shows', () {
+        run((async, cubit) {
+          emitRest(Rest(endsAt: end, after: first));
+          async.flushMicrotasks();
+          verifyScheduled(end);
+          clearInteractions(notifications);
+          cubit.hidden();
+          cubit.shown();
+          async.flushMicrotasks();
+          verifyNothingScheduled();
+          verifyNever(notifications.cancel);
+        }, scheduleInFront: true);
+      });
+
+      test('taken away when the rest ends in front', () {
+        run((async, cubit) {
+          emitRest(Rest(endsAt: end, after: first));
+          async.flushMicrotasks();
+          clearInteractions(notifications);
+          async.elapse(const Duration(seconds: 90));
+          verify(notifications.cancel).called(1);
+        }, scheduleInFront: true);
+      });
+
+      test('left alone when the rest ends while hidden', () {
+        run((async, cubit) {
+          emitRest(Rest(endsAt: end, after: first));
+          cubit.hidden();
+          async.flushMicrotasks();
+          clearInteractions(notifications);
+          async.elapse(const Duration(seconds: 90));
+          verifyNever(notifications.cancel);
+        }, scheduleInFront: true);
+      });
+
+      test('not without the user\'s yes', () {
+        setWish(false);
+        run((async, cubit) {
+          emitRest(Rest(endsAt: end, after: first));
+          async.flushMicrotasks();
+          verifyNothingScheduled();
+        }, scheduleInFront: true);
       });
     });
 

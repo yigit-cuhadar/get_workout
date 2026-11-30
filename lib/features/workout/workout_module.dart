@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:forge_core/forge_core.dart';
@@ -174,6 +176,7 @@ class WorkoutModule implements FeatureModule {
                     ),
             );
           },
+          scheduleInFront: Platform.isIOS,
           showOnLockScreen: sl(),
           clearLockScreen: sl(),
           lockScreenText: (active, next, unit) {
