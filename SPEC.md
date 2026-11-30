@@ -11,10 +11,9 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   main, the exercise page redesign included (#303, #309, #311). iOS 1.0.0
   (build 7) was submitted to App Review on 2026-11-24; its result is not
   known here. TestFlight builds 8-15 followed (2026-11-25 to 2026-11-27).
-  403 of 419 live exercises have an approved animation; the format the
-  other 16 need is built in the tools and in `forge_motion` (Forge
-  v0.67.1, pinned 2026-11-30; the thumb opening and aimed points in
-  v0.68.0, not pinned yet), and their recipes are still to write. Android builds and
+  403 of 419 live exercises have an approved animation; the other 16 are
+  written and reviewed (2026-12-01) on the format added in Forge v0.67.1
+  and v0.68.0 (pinned), and wait at `review` for an app build with it. Android builds and
   runs (2026-11-29, emulator against dev), release bundles are signed with
   the upload key, and the Play service account exists; the Play Console
   account is in verification. Generic code moved to Forge v0.66.0
@@ -25,8 +24,8 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   deep links. Both rounds' functions and the admin panel are deployed to dev
   and prod (2026-11-30); the dev dashboard refresh filled the Paywall test card.
 - **Next**:
-  1. The last 16 animations: write the recipes (Open › Animations that
-     need `forge_motion`).
+  1. The last 16 animations: once an app build with Forge v0.68.0 is
+     out, approve and import them (Open › Animations waiting for a build).
   2. The App Review result, then what waits on it (Open › Waits outside).
   3. Google Play, once the owner has created the app there (Open › Waits
      outside › Google Play).
@@ -251,25 +250,29 @@ behaviour and traps are under Feature notes.
   "low in front of you", but a band anchored at the head assists the curl;
   the recipe anchors it past the feet (2026-11-29). Correct the line in
   every language.
-- **Animations that need `forge_motion`** (2026-11-29, the owner: held
-  until one change brings them together). The format they need is built
-  in `tool/animation` and in `forge_motion` (2026-11-30: Feature notes ›
-  Exercise animations › Format additions), released in Forge v0.67.1
-  (pinned, floor marks drawn) and v0.68.0 (thumb opening and aimed
-  points). v0.68.0 also carries Forge #129, so the app takes it with
-  that integration (`integration/round2`), not alone. What remains:
-  write the 16 recipes, which reach prod only after an app build with
-  the new `forge_motion` is out: `ex_jump_rope` (an arc that turns round
-  the body), `ex_kettlebell_snatch` and `ex_kettlebell_clean` (the bell
-  turns onto the forearm by a value set per pose; the same for
-  `ex_ring_muscle_up`'s ring), `ex_plate_pinch_hold` and
-  `ex_plate_pinch_carry` (the thumb), `ex_wrist_roller` (a turning
-  roller), `ex_banded_glute_bridge`, `ex_banded_clamshell`,
-  `ex_seated_band_abduction` and `ex_spanish_squat` (bone points on the
-  thighs), `ex_sled_push`, `ex_forward_sled_drag`, `ex_backward_sled_drag`
-  and `ex_sled_rope_pull` (travel), `ex_weighted_plank` (a bone point on
-  the back, and gear per mistake), and the battle rope's "using only the
-  hands" mistake (a mover `from` a pose), `shown: false` until then.
+- **Animations waiting for a build** (2026-12-01): the 16 recipes the
+  owner held for one `forge_motion` change are written and reviewed, and
+  stay at `review` (admins see them as drafts) because installed builds
+  cannot draw their new fields. Once an app build with Forge v0.68.0 or
+  later is out: set them and their 13 draft kits to `approved`, merge
+  branch `content/battle-rope-flicks` (the battle rope's "using only the
+  hands" mistake on its own gear, measured `from` a flick pose, which
+  installed builds would draw wrong), then import to dev and prod. The
+  recipes: `ex_jump_rope`, `ex_kettlebell_snatch`, `ex_kettlebell_clean`,
+  `ex_ring_muscle_up`, `ex_plate_pinch_hold`, `ex_plate_pinch_carry`,
+  `ex_wrist_roller`, `ex_banded_glute_bridge`, `ex_banded_clamshell`,
+  `ex_seated_band_abduction`, `ex_spanish_squat`, `ex_weighted_plank`,
+  `ex_sled_push`, `ex_forward_sled_drag`, `ex_backward_sled_drag`,
+  `ex_sled_rope_pull`. Accepted on review: the muscle-up's ring and strap
+  rest on the arm up to the tube's radius; the pinch thumb hooks over the
+  plate's rim.
+- **Animations, travelling loops ease at their ends** (2026-12-01): the
+  clip eases in and out at its first and last key while the floor moves
+  evenly, so the feet and the floor drift apart by up to about 12 cm
+  mid-loop, and pre-warping the keys breaks the recorded-ankle check. A
+  travelling clip should not ease at its seam (pose.py and `forge_motion`
+  together). Until then a walk keeps slightly bent knees
+  (`ex_plate_pinch_carry`, as the walk fixture).
 - **Exercise page parts** (2026-11-26, 2026-11-27): studio component cards and Widgetbook
   use cases are owed for the stage (its Widgetbook use cases exist), the playing-mistake strip, the page's tab bar (Material's TabBar in Forge's theme, no Forge component yet), the
   motion view, the playback buttons, the workout card's play button and the

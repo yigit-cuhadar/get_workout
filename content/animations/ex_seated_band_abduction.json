@@ -1,0 +1,255 @@
+{
+  "status": "review",
+  "view": [
+    30,
+    15
+  ],
+  "poses": {
+    "closed": {
+      "pelvis": [
+        0,
+        0,
+        0.584
+      ],
+      "pelvis_rot": [
+        -4,
+        0,
+        0
+      ],
+      "lumbar": 2,
+      "chest": 2,
+      "neck": -4,
+      "clavicle": [
+        -14,
+        0
+      ],
+      "hand": {
+        "pos": [
+          0.3,
+          0.03,
+          0.447
+        ],
+        "fingers": [
+          0.406,
+          -0.914,
+          0
+        ],
+        "palm": [
+          0,
+          0,
+          -1
+        ],
+        "curl": 5,
+        "hold": [
+          0.05,
+          0
+        ]
+      },
+      "elbow": [
+        0.3,
+        1,
+        0
+      ],
+      "foot": {
+        "at": [
+          0.15,
+          -0.43
+        ],
+        "floor": 0,
+        "yaw": 12
+      },
+      "knee": [
+        0.12,
+        -1,
+        0
+      ]
+    },
+    "mid": {
+      "extends": "closed",
+      "knee": [
+        0.326,
+        -0.946,
+        0
+      ],
+      "pelvis": [
+        0,
+        0,
+        0.578
+      ]
+    },
+    "open": {
+      "extends": "closed",
+      "knee": [
+        0.616,
+        -0.788,
+        0
+      ],
+      "pelvis": [
+        0,
+        0,
+        0.571
+      ]
+    }
+  },
+  "keys": [
+    [
+      0,
+      "closed"
+    ],
+    [
+      0.5,
+      "mid"
+    ],
+    [
+      1.0,
+      "open"
+    ],
+    [
+      1.4,
+      "open"
+    ],
+    [
+      2.1,
+      "mid"
+    ],
+    [
+      2.8,
+      "closed"
+    ],
+    [
+      3.2,
+      "closed"
+    ]
+  ],
+  "gear": [
+    {
+      "kit": "flat_bench",
+      "at": [
+        0,
+        0.04,
+        0
+      ],
+      "turn": 90
+    },
+    {
+      "kit": "hip_band_thighs"
+    }
+  ],
+  "mistakes": [
+    {
+      "line": 0,
+      "status": "review",
+      "ring": [
+        "lumbar",
+        "chest"
+      ],
+      "poses": {
+        "lean": {
+          "extends": "open",
+          "pelvis_rot": [
+            -14,
+            0,
+            0
+          ],
+          "lumbar": -4,
+          "chest": -4,
+          "neck": 6
+        },
+        "tip": {
+          "extends": "mid",
+          "pelvis_rot": [
+            1,
+            0,
+            0
+          ],
+          "lumbar": 4,
+          "chest": 4,
+          "neck": -8
+        }
+      },
+      "keys": [
+        [
+          0,
+          "closed"
+        ],
+        [
+          0.5,
+          "mid"
+        ],
+        [
+          1.0,
+          "lean"
+        ],
+        [
+          1.4,
+          "lean"
+        ],
+        [
+          2.1,
+          "tip"
+        ],
+        [
+          2.8,
+          "closed"
+        ],
+        [
+          3.2,
+          "closed"
+        ]
+      ]
+    },
+    {
+      "line": 1,
+      "status": "review",
+      "ring": [
+        "knee_L",
+        "knee_R"
+      ],
+      "poses": {
+        "snap": {
+          "extends": "closed",
+          "knee": [
+            0.017,
+            -1.0,
+            0
+          ],
+          "pelvis": [
+            0,
+            0,
+            0.59
+          ]
+        }
+      },
+      "keys": [
+        [
+          0,
+          "closed"
+        ],
+        [
+          0.5,
+          "mid"
+        ],
+        [
+          1.0,
+          "open"
+        ],
+        [
+          1.4,
+          "open"
+        ],
+        [
+          1.68,
+          "snap"
+        ],
+        [
+          1.9,
+          "closed"
+        ],
+        [
+          2.5,
+          "closed"
+        ]
+      ]
+    }
+  ]
+}
