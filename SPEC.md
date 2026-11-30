@@ -238,6 +238,10 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
+- **Next Forge upgrade** (from v0.69.0): forge_account's `AccountModule`,
+  `ConsentCubit` and `ConsentState` require `collectUnanswered`; GetWorkout is
+  opt-out, so it passes `true` (`AppAccountModule`, and the tests that build
+  consent state: `test/app/answered_consent.dart`, `router_test.dart`).
 - **Prod dashboard refresh**: the Paywall test card on prod fills at the
   next `dashboardNightly` run, or at a Refresh in the prod panel; its query
   ran on dev on 2026-11-30 (Feature notes › Analytics › Dashboard page).
