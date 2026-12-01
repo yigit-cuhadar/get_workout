@@ -20,7 +20,7 @@ Updated 2026-12-01. Keep this block and Open true with every change.
   dismissal, rest notification scheduled at rest start, set-first rest card,
   weekly sets by training days, supersets as one block, no workout volume in
   kg) are checked on the simulator, not on the phone. Group 16 is on main
-  in full (Forge v0.76.0), checked on the simulator 2026-12-01; build 313
+  in full (Forge v0.77.0), checked on the simulator 2026-12-01; build 313
   (its release part only) is on TestFlight for the owner to try. 1.0.0 is
   not released before Group 16 (owner, 2026-12-01).
 - **Next**:
@@ -245,18 +245,6 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Recipe validator lets a non-trunk `rel` pass** (2026-12-01): forge_motion's
-  Python solver and `validate.py` accept `rel: clavicle_*`, which the Dart
-  solver in the app refuses; `ex_forward_sled_drag` was approved that way
-  and could not play. Make the Python side refuse what the Dart side
-  refuses (a Forge change).
-- **Forge, unused `MultiSeriesChart.range`** (2026-12-01): the Body page now
-  draws its range control above the chart (so a locked chart can blur
-  without it); the widget's own range control is used by no app. Remove it
-  in Forge under the no-unused-parameters rule.
-- **Prod dashboard refresh**: the prod Paywall test card fills at the next
-  `dashboardNightly` run or a Refresh in the prod panel; the query ran on
-  dev 2026-11-30 (Feature notes › Analytics › Dashboard page).
 - **Animations, travelling loops ease at their ends** (2026-11-30): the clip
   eases at its first and last key while the floor moves evenly, so feet and
   floor drift apart up to ~12 cm mid-loop; pre-warping the keys breaks the
@@ -290,7 +278,6 @@ behaviour and traps are under Feature notes.
   metrics per product, then enforce per product and add
   `enforceAppCheck: true` to the app's callables (Feature notes › Account
   and privacy › App Check).
-
 
 ### Waits on the owner
 
