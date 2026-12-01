@@ -258,10 +258,6 @@ behaviour and traps are under Feature notes.
 - **Prod dashboard refresh**: the prod Paywall test card fills at the next
   `dashboardNightly` run or a Refresh in the prod panel; the query ran on
   dev 2026-11-30 (Feature notes › Analytics › Dashboard page).
-- **Band leg curl text**: its catalogue `setup` says anchor the band "low in
-  front of you", but a head-side anchor assists the curl; the recipe
-  anchors it past the feet (2026-11-29). Correct the line in every
-  language.
 - **Animations, travelling loops ease at their ends** (2026-11-30): the clip
   eases at its first and last key while the floor moves evenly, so feet and
   floor drift apart up to ~12 cm mid-loop; pre-warping the keys breaks the
