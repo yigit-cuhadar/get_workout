@@ -1,5 +1,6 @@
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_workout/features/exercises/domain/muscle_volume.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/programs/domain/calendar_date.dart';
 import 'package:get_workout/features/volume/domain/volume_usecases.dart';
@@ -121,6 +122,32 @@ void main() {
         Muscle.frontDelt: 1.5,
       });
       expect(volume.setsOf(Muscle.lat), 0);
+    });
+
+    test('keeps main and assisting sets apart under the same totals', () {
+      final volume = week([
+        at('w1', DateTime(2026, 11, 10, 18), [
+          worked(
+            'bench',
+            [lift(60, 8), lift(60, 8), lift(60, 8)],
+            main: [Muscle.pec],
+            secondary: [Muscle.triceps, Muscle.frontDelt],
+          ),
+          worked('dip', [lift(0, 10)], main: [Muscle.triceps]),
+        ]),
+      ]);
+      expect(
+        volume.splitOf(Muscle.triceps),
+        const MuscleSets(main: 1, assisting: 3),
+      );
+      expect(volume.splitOf(Muscle.pec), const MuscleSets(main: 3));
+      expect(volume.splitOf(Muscle.lat), const MuscleSets());
+      for (final muscle in volume.sets.keys) {
+        expect(
+          volume.setsOf(muscle),
+          volume.splitOf(muscle).main + volume.splitOf(muscle).assisting * 0.5,
+        );
+      }
     });
 
     test('warm-ups and sets not done do not count; a drop set is one', () {

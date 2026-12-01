@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/core/widgets/volume_band.dart';
+import 'package:get_workout/features/exercises/domain/muscle_volume.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
@@ -17,17 +18,33 @@ Widget volumeBands(BuildContext context) => Padding(
     children: [
       VolumeBand(
         muscle: Muscle.pec,
-        sets: context.knobs.double.slider(
-          label: 'Chest sets',
-          initialValue: 14,
-          max: _scale,
-          divisions: 50,
+        sets: MuscleSets(
+          main: context.knobs.double.slider(
+            label: 'Chest main sets',
+            initialValue: 10,
+            max: _scale,
+            divisions: 25,
+          ),
+          assisting: context.knobs.double.slider(
+            label: 'Chest assisting sets',
+            initialValue: 8,
+            max: _scale,
+            divisions: 25,
+          ),
         ),
         scale: _scale,
       ),
-      const VolumeBand(muscle: Muscle.frontDelt, sets: 22, scale: _scale),
-      const VolumeBand(muscle: Muscle.hamstring, sets: 8, scale: _scale),
-      const VolumeBand(muscle: Muscle.calf, sets: 0, scale: _scale),
+      const VolumeBand(
+        muscle: Muscle.frontDelt,
+        sets: MuscleSets(main: 18, assisting: 8),
+        scale: _scale,
+      ),
+      const VolumeBand(
+        muscle: Muscle.hamstring,
+        sets: MuscleSets(main: 8),
+        scale: _scale,
+      ),
+      const VolumeBand(muscle: Muscle.calf, sets: MuscleSets(), scale: _scale),
     ],
   ),
 );

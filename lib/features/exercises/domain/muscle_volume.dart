@@ -1,28 +1,68 @@
+import 'package:forge_core/forge_core.dart';
+
 import 'vocabulary.dart';
 
-/// The sets [sets] working sets of one exercise give each of its muscles
-/// (SPEC.md, "Volume"): 1 per set for every main muscle, 0.5 for every
-/// secondary one. Programs and done workouts count with this alike.
-Map<Muscle, double> muscleSets({
+/// What working sets gave one muscle: [main] sets where it is a main muscle
+/// and [assisting] sets where it is a secondary one. The [total] counts
+/// the first whole and the second at half (SPEC.md, "Volume").
+class MuscleSets extends Equatable {
+  const MuscleSets({this.main = 0, this.assisting = 0});
+
+  /// How much of an assisting set counts.
+  static const assistingShare = 0.5;
+
+  final double main;
+  final double assisting;
+
+  /// The counted sets: [main] plus half of [assisting].
+  double get total => main + assisting * assistingShare;
+
+  MuscleSets operator +(MuscleSets other) => MuscleSets(
+    main: main + other.main,
+    assisting: assisting + other.assisting,
+  );
+
+  @override
+  List<Object?> get props => [main, assisting];
+}
+
+/// The sets [sets] working sets of one exercise give each of its muscles:
+/// as main sets for every main muscle, as assisting sets for every
+/// secondary one (SPEC.md, "Volume"). Programs and done workouts count
+/// with this alike.
+Map<Muscle, MuscleSets> muscleSets({
   required Iterable<Muscle> main,
   required Iterable<Muscle> secondary,
   required num sets,
 }) {
-  final result = <Muscle, double>{};
-  for (final (muscles, share) in [(main, 1.0), (secondary, 0.5)]) {
-    for (final muscle in muscles) {
-      result[muscle] = (result[muscle] ?? 0) + sets * share;
-    }
+  final result = <Muscle, MuscleSets>{};
+  for (final muscle in main) {
+    result[muscle] =
+        (result[muscle] ?? const MuscleSets()) +
+        MuscleSets(main: sets.toDouble());
+  }
+  for (final muscle in secondary) {
+    result[muscle] =
+        (result[muscle] ?? const MuscleSets()) +
+        MuscleSets(assisting: sets.toDouble());
   }
   return result;
 }
 
 /// Adds [more] to [total], muscle by muscle.
-void addMuscleSets(Map<Muscle, double> total, Map<Muscle, double> more) {
+void addMuscleSets(
+  Map<Muscle, MuscleSets> total,
+  Map<Muscle, MuscleSets> more,
+) {
   for (final MapEntry(key: muscle, value: sets) in more.entries) {
-    total[muscle] = (total[muscle] ?? 0) + sets;
+    total[muscle] = (total[muscle] ?? const MuscleSets()) + sets;
   }
 }
+
+/// The [MuscleSets.total] of each muscle of [sets].
+Map<Muscle, double> countedSets(Map<Muscle, MuscleSets> sets) => {
+  for (final MapEntry(:key, :value) in sets.entries) key: value.total,
+};
 
 /// How many muscles a free user sees the sets of.
 const freeMuscleCount = 3;

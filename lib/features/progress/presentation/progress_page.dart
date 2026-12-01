@@ -19,6 +19,7 @@ import '../../body/presentation/weight_sheet.dart';
 import '../../cardio/domain/cardio_week.dart';
 import '../../cardio/presentation/cardio_list_cubit.dart';
 import '../../cardio/presentation/cardio_text.dart';
+import '../../exercises/domain/muscle_volume.dart';
 import '../../exercises/presentation/vocabulary_labels.dart';
 import '../../programs/presentation/program_list_cubit.dart';
 import '../../programs/presentation/program_text.dart';
@@ -351,7 +352,8 @@ class _VolumeCard extends StatelessWidget {
               if (week.setsOf(muscle) > 0)
                 VolumeBand(
                   muscle: muscle,
-                  sets: week.setsOf(muscle),
+                  // One tone: the card has no room for the key.
+                  sets: MuscleSets(main: week.setsOf(muscle)),
                   scale: volumeScale(week.sets.values),
                 ),
             const Divider(height: 1),

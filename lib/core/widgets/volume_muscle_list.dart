@@ -24,7 +24,7 @@ class VolumeMuscleList extends StatelessWidget {
     this.onUnlock,
   });
 
-  final List<({Muscle muscle, double sets})> muscles;
+  final List<({Muscle muscle, MuscleSets sets})> muscles;
   final int total;
   final ValueChanged<Muscle>? onOpen;
   final VoidCallback? onUnlock;
@@ -32,13 +32,13 @@ class VolumeMuscleList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final scale = volumeScale(muscles.map((m) => m.sets));
+    final scale = volumeScale(muscles.map((m) => m.sets.total));
     final onOpen = this.onOpen;
     final onUnlock = this.onUnlock;
     final split = onUnlock == null
-        ? (open: muscles, locked: const <({Muscle muscle, double sets})>[])
-        : splitFreeMuscles(muscles, (muscle) => muscle.sets);
-    Widget band(({Muscle muscle, double sets}) m) => InkWell(
+        ? (open: muscles, locked: const <({Muscle muscle, MuscleSets sets})>[])
+        : splitFreeMuscles(muscles, (muscle) => muscle.sets.total);
+    Widget band(({Muscle muscle, MuscleSets sets}) m) => InkWell(
       onTap: onOpen == null ? null : () => onOpen(m.muscle),
       child: VolumeBand(muscle: m.muscle, sets: m.sets, scale: scale),
     );
@@ -64,6 +64,7 @@ class VolumeMuscleList extends StatelessWidget {
                 children: [for (final muscle in split.locked) band(muscle)],
               ),
             ),
+          if (muscles.any((m) => m.sets.assisting > 0)) const SetsKey(),
           Text(
             onOpen == null
                 ? l10n.volumeTarget(VolumeRange.min, VolumeRange.max)

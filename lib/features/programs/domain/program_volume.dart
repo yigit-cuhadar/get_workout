@@ -7,27 +7,31 @@ import 'program.dart';
 
 /// What a week of a program gives each muscle.
 class ProgramVolume extends Equatable {
-  const ProgramVolume({required this.sets, required this.total});
+  const ProgramVolume({required this.splits, required this.total});
 
-  /// Per muscle, counted as done workouts are (see [muscleSets]).
-  final Map<Muscle, double> sets;
+  /// Per muscle, counted as done workouts are (see [muscleSets]), main and
+  /// assisting sets apart.
+  final Map<Muscle, MuscleSets> splits;
+
+  /// Per muscle, the counted sets.
+  Map<Muscle, double> get sets => countedSets(splits);
 
   /// The program's working sets of a week.
   final int total;
 
   /// Every muscle with its weekly sets, the busiest first, ties and the
   /// untrained ones (0) in vocabulary order.
-  List<({Muscle muscle, double sets})> get ranked =>
+  List<({Muscle muscle, MuscleSets sets})> get ranked =>
       [
         for (final muscle in Muscle.values)
-          (muscle: muscle, sets: sets[muscle] ?? 0),
+          (muscle: muscle, sets: splits[muscle] ?? const MuscleSets()),
       ]..sort((a, b) {
-        final bySets = b.sets.compareTo(a.sets);
+        final bySets = b.sets.total.compareTo(a.sets.total);
         return bySets != 0 ? bySets : a.muscle.index.compareTo(b.muscle.index);
       });
 
   @override
-  List<Object?> get props => [sets, total];
+  List<Object?> get props => [splits, total];
 }
 
 /// [program]'s weekly volume, its exercises looked up in [exercises] by id;
@@ -39,7 +43,7 @@ ProgramVolume programVolume(
   Map<String, Exercise> exercises, {
   Map<int, int>? timesAWeek,
 }) {
-  final sets = <Muscle, double>{};
+  final sets = <Muscle, MuscleSets>{};
   var total = 0;
   for (final (index, day) in program.days.indexed) {
     final times = timesAWeek == null ? 1 : timesAWeek[index] ?? 0;
@@ -58,7 +62,7 @@ ProgramVolume programVolume(
       );
     }
   }
-  return ProgramVolume(sets: sets, total: total);
+  return ProgramVolume(splits: sets, total: total);
 }
 
 /// How many times a week each of a program's [dayCount] days is done by

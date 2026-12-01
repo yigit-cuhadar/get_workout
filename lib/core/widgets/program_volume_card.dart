@@ -26,7 +26,7 @@ class ProgramVolumeCard extends StatelessWidget {
     this.onUnlock,
   });
 
-  final Map<Muscle, double> sets;
+  final Map<Muscle, MuscleSets> sets;
 
   /// The working sets of a week of the program.
   final int total;
@@ -56,14 +56,15 @@ class ProgramVolumeCard extends StatelessWidget {
     final style = ForgeStyle.of(context);
     final text = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context);
-    final scale = volumeScale(sets.values);
+    final counted = countedSets(sets);
+    final scale = volumeScale(counted.values);
     final onUnlock = this.onUnlock;
     final busiest =
         ([
               for (final muscle in _majors)
-                if ((sets[muscle] ?? 0) > 0) MapEntry(muscle, sets[muscle]!),
+                if ((counted[muscle] ?? 0) > 0) MapEntry(muscle, sets[muscle]!),
             ]..sort((a, b) {
-              final bySets = b.value.compareTo(a.value);
+              final bySets = b.value.total.compareTo(a.value.total);
               return bySets != 0
                   ? bySets
                   : _majors.indexOf(a.key).compareTo(_majors.indexOf(b.key));
@@ -73,7 +74,7 @@ class ProgramVolumeCard extends StatelessWidget {
           ..sort(
             (a, b) => _majors.indexOf(a.key).compareTo(_majors.indexOf(b.key)),
           );
-    final locked = onUnlock == null ? const <Muscle>{} : lockedMuscles(sets);
+    final locked = onUnlock == null ? const <Muscle>{} : lockedMuscles(counted);
     final split = (
       open: [
         for (final entry in busiest)
@@ -84,7 +85,7 @@ class ProgramVolumeCard extends StatelessWidget {
           if (locked.contains(entry.key)) entry,
       ],
     );
-    Widget band(MapEntry<Muscle, double> entry) =>
+    Widget band(MapEntry<Muscle, MuscleSets> entry) =>
         VolumeBand(muscle: entry.key, sets: entry.value, scale: scale);
     return Material(
       color: style.colors.surface,
@@ -146,6 +147,8 @@ class ProgramVolumeCard extends StatelessWidget {
                     children: [for (final entry in split.locked) band(entry)],
                   ),
                 ),
+              if (busiest.any((entry) => entry.value.assisting > 0))
+                const SetsKey(),
             ],
           ),
         ),

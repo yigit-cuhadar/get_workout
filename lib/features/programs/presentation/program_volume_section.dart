@@ -47,7 +47,7 @@ class ProgramVolumeSection extends StatelessWidget {
           for (final exercise in exercises) exercise.id: exercise,
         }, timesAWeek: daysAWeek);
         return ProgramVolumeCard(
-          sets: volume.sets,
+          sets: volume.splits,
           total: volume.total,
           basis: l10n.volumeBasis(program, daysAWeek),
           onTap: open,

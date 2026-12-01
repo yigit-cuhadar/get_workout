@@ -145,7 +145,7 @@ void main() {
     final bands = tester.widgetList<VolumeBand>(find.byType(VolumeBand));
     expect(bands.length, Muscle.values.length);
     expect(bands.first.muscle, Muscle.pec);
-    expect(bands.last.sets, 0);
+    expect(bands.last.sets.total, 0);
     final bars = tester.widgetList<BandBar>(find.byType(BandBar)).toList();
     expect(bars.first.muted, isFalse);
     expect(bars.last.muted, isTrue);
@@ -300,6 +300,38 @@ void main() {
             .isEmpty)
           band,
     ];
+
+    testWidgets('the locks follow counted sets, not main sets', (tester) async {
+      VolumeEntry entry(int i, int sets, List<Muscle> main, List<Muscle> sec) =>
+          VolumeEntry(
+            workoutId: 'w$i',
+            workoutName: 'Push',
+            startedAt: DateTime(2026, 11, 13, 18),
+            exerciseId: 'e$i',
+            exerciseName: 'Exercise $i',
+            sets: sets,
+            muscles: (main: main, secondary: sec),
+          );
+      final m = Muscle.values;
+      // Main sets: 10, 9, 8 and 7; the fourth also gets 28 assisting sets,
+      // 14 counted, which puts it first (21 counted in all).
+      final week = WeekVolume(monday, [
+        entry(0, 10, [m[0]], const []),
+        entry(1, 9, [m[1]], const []),
+        entry(2, 8, [m[2]], const []),
+        entry(3, 7, [m[3]], const []),
+        entry(4, 28, const [], [m[3]]),
+      ]);
+      await pump(tester, ready([week]), entitlement: free);
+
+      expect(openBands(tester).map((band) => band.muscle), [m[3], m[0], m[1]]);
+      expect(find.byType(SetsKey), findsOneWidget);
+    });
+
+    testWidgets('no key without assisting sets', (tester) async {
+      await pump(tester, ready([trainedWeek(2)]), entitlement: free);
+      expect(find.byType(SetsKey), findsNothing);
+    });
 
     testWidgets('the three most trained muscles stay open, the rest locked', (
       tester,

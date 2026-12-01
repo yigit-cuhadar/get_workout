@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_workout/features/programs/data/firestore_program_repository.dart';
+import 'package:get_workout/features/exercises/domain/muscle_volume.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/programs/domain/program_volume.dart';
 
@@ -26,6 +27,25 @@ void main() {
     });
   });
 
+  test('keeps main and assisting sets apart, the counted ones unchanged', () {
+    final volume = programVolume(program(id: 'p1'), {
+      'a': exercise('a', main: [Muscle.pec], secondary: [Muscle.triceps]),
+      'b': exercise('b', main: [Muscle.triceps], secondary: [Muscle.pec]),
+      'c': exercise('c', main: [Muscle.quads]),
+      'd': exercise('d', main: [Muscle.quads]),
+    });
+    expect(volume.splits, {
+      Muscle.pec: const MuscleSets(main: 3, assisting: 3),
+      Muscle.triceps: const MuscleSets(main: 3, assisting: 3),
+      Muscle.quads: const MuscleSets(main: 6),
+    });
+    expect(volume.sets, {
+      Muscle.pec: 4.5,
+      Muscle.triceps: 4.5,
+      Muscle.quads: 6,
+    });
+  });
+
   test('an exercise no longer in the library counts in the total only', () {
     final volume = programVolume(program(id: 'p1'), {
       'a': exercise('a', main: [Muscle.pec]),
@@ -43,11 +63,11 @@ void main() {
     final ranked = volume.ranked;
     expect(ranked.length, Muscle.values.length);
     expect(ranked.take(2), [
-      (muscle: Muscle.quads, sets: 6.0),
-      (muscle: Muscle.pec, sets: 3.0),
+      (muscle: Muscle.quads, sets: const MuscleSets(main: 6)),
+      (muscle: Muscle.pec, sets: const MuscleSets(main: 3)),
     ]);
     // Untrained, in vocabulary order.
-    expect(ranked[2], (muscle: Muscle.lat, sets: 0.0));
+    expect(ranked[2], (muscle: Muscle.lat, sets: const MuscleSets()));
   });
 
   group('timesAWeek', () {
