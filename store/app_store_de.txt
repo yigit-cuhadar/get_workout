@@ -15,7 +15,7 @@ PROMOTIONAL TEXT
 Workout-Tracker fürs Gym: 420+ Übungen, 29 fertige Trainingspläne oder dein eigener Plan und ein Log, das bei jedem Satz deine Werte vom letzten Mal zeigt.
 
 SUBSCRIPTION DESCRIPTION
-Plangenerator + 29 fertige Trainingspläne
+Pläne, ganzer Fortschritt, Scheiben und Rechner
 
 DESCRIPTION
 Finde die richtige Übung, folge einem Trainingsplan, der zu deiner Woche passt, und logge jeden Satz.
@@ -33,11 +33,15 @@ FORTSCHRITT
 Persönliche Rekorde, geschätzter 1RM, Wochensätze pro Muskel, Körpergewicht, Maße und Fortschrittsfotos, die über dein letztes Foto gelegt werden. Schritte und Cardio kommen aus Apple Health.
 
 GRATIS
-Logging, Verlauf, alle Diagramme, die Übungsbibliothek, 6 fertige Trainingspläne, Körper-Tracking, Fortschrittsfotos, Cardio, Schritte und Rechner.
+Logging, Verlauf und Kalender, die Übungsbibliothek mit 3D-Animationen, 6 fertige Trainingspläne und bis zu 3 gespeicherte Pläne, Rekorde, die letzten 2 Wochen der Kraft- und Körperdiagramme, deine 3 meisttrainierten Muskeln, Gewicht und Körperfett, Maße und Fortschrittsfotos im Vergleich zum vorherigen Tag, Cardio, Schritte sowie Training und Pausentimer auf dem Sperrbildschirm.
 
 PREMIUM
-- Plangenerator
-- 23 weitere fertige Trainingspläne
+- Plangenerator und 23 weitere fertige Trainingspläne
+- Unbegrenzt viele Pläne
+- Dein ganzer Fortschritt: jeder Diagrammzeitraum, jeder Muskel, der 12-Wochen-Volumentrend und jede Körperreihe
+- Fotos und Maße mit jedem beliebigen Tag vergleichen
+- Scheibenaufteilung und Rechner
+- Erweiterte Aufwärmsätze, smarte Progression und die Erholungskarte
 
 GetWorkout Premium ist ein sich automatisch verlängerndes Abo mit Monats- und Jahresabo; das Jahresabo beginnt mit einer 7-tägigen Gratis-Testphase. Die Zahlung wird deiner Apple-ID belastet, wenn du den Kauf bestätigst oder die Testphase endet. Das Abo verlängert sich automatisch, sofern es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt wird, und die Verlängerung wird deinem Konto innerhalb von 24 Stunden vor Ende des Zeitraums belastet. Kündige die Testphase mindestens 24 Stunden vor ihrem Ende, damit dir nichts berechnet wird. Verwalte oder kündige dein Abo jederzeit unter Apple-ID › Abonnements. Mit dem Abschluss eines Abos verfällt ein ungenutzter Teil der Gratis-Testphase.
 

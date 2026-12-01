@@ -15,7 +15,7 @@ PROMOTIONAL TEXT
 Spor salonu için antrenman takibi: 420+ egzersiz, 29 hazır antrenman programı ya da kendi planın ve her sette geçen seferki değerleri gösteren kayıt.
 
 SUBSCRIPTION DESCRIPTION
-Antrenman programı oluşturucu + 29 hazır program
+Programlar, tüm ilerleme, plakalar ve hesaplayıcılar
 
 DESCRIPTION
 Doğru egzersizi bul, haftana uyan bir antrenman programını takip et ve her seti kaydet.
@@ -33,11 +33,15 @@ Her sette geçen sefer ne kaldırdığını görürsün. Ağırlık ve tekrar i�
 Kişisel rekorlar, tahmini 1RM, kas başına haftalık set, vücut ağırlığı, ölçüler ve önceki fotoğrafın üstüne bindirmeli ilerleme fotoğrafları. Adım ve kardiyo Apple Sağlık'tan gelir.
 
 ÜCRETSİZ
-Kayıt, geçmiş, bütün grafikler, egzersiz kütüphanesi, 6 hazır antrenman programı, vücut takibi, ilerleme fotoğrafları, kardiyo, adım ve hesaplayıcılar.
+Kayıt, geçmiş ve takvim, 3D animasyonlu egzersiz kütüphanesi, 6 hazır antrenman programı ve en fazla 3 kayıtlı antrenman programı, rekorlar, kuvvet ve vücut grafiklerinin son 2 haftası, en çok çalıştırdığın 3 kas, kilo ve yağ oranı, bir önceki günle karşılaştırılan ölçüler ve ilerleme fotoğrafları, kardiyo, adım, kilit ekranında antrenman ve dinlenme sayacı.
 
 PREMIUM
-- Antrenman programı oluşturucu
-- 23 hazır antrenman programı daha
+- Antrenman programı oluşturucu ve 23 hazır antrenman programı daha
+- Sınırsız antrenman programı
+- Tüm ilerlemen: her grafik aralığı, her kas, 12 haftalık hacim trendi ve her vücut serisi
+- Fotoğraf ve ölçüleri istediğin günle karşılaştırma
+- Plaka dağılımı ve hesaplayıcılar
+- Gelişmiş ısınma setleri, akıllı ilerleme ve toparlanma haritası
 
 GetWorkout Premium, Aylık ve Yıllık planı olan, otomatik yenilenen bir aboneliktir; Yıllık plan 7 günlük ücretsiz denemeyle başlar. Ödeme, satın almayı onayladığında ya da deneme bittiğinde Apple Kimliğinden alınır. Abonelik, geçerli dönemin bitiminden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir ve yenileme ücreti dönemin bitiminden önceki 24 saat içinde hesabından alınır. Ücret ödememek için denemeyi bitiminden en az 24 saat önce iptal et. Aboneliğini istediğin zaman Apple Kimliği › Abonelikler'den yönetebilir ya da iptal edebilirsin. Abone olduğunda ücretsiz denemenin kullanılmayan kısmı geçersiz olur.
 

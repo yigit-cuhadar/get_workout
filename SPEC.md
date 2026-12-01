@@ -10,7 +10,9 @@ Updated 2026-12-01. Keep this block and Open true with every change.
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
   1.0.0 is in App Review with build 326 (Forge v0.80.0, all of Group 16
   and the owner's 2026-12-01 findings), resubmitted 2026-12-01 in place of
-  build 298 after the owner tried 326 on TestFlight and approved it. All 419 live exercises have an approved animation, on dev and
+  build 298 after the owner tried 326 on TestFlight and approved it, and
+  resubmitted again the same day with the description, review notes and
+  subscription descriptions brought to Group 16's Premium scope. All 419 live exercises have an approved animation, on dev and
   prod (2026-11-30). Google Play
   (2026-12-01): version code 326 is on Internal testing, and its Closed
   testing (alpha) rollout went to Google's review 2026-12-01 together with
@@ -27,11 +29,12 @@ Updated 2026-12-01. Keep this block and Open true with every change.
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
   2. Google Play: the review of the closed test (Open › Waits outside),
-     then 12 or more testers for 14 days (Open › Waits on the owner ›
-     Google Play).
+     then its opt-in link to the 12 testers for 14 days (Open › Waits on
+     the owner › Google Play).
 - **Waits on the owner**: rest alert and rest card on the phone; Apple trader
   status for the EU; two playback details to draw and ask; real-device
-  checks; 12 Android testers for the closed test (all under Open).
+  checks; the closed test's testers joining once it is approved (all under
+  Open).
 - **Waits outside**: App Review of 1.0.0; Google's review of the Play
   closed test (Open).
 
@@ -357,10 +360,11 @@ behaviour and traps are under Feature notes.
 - **App Check, DeviceCheck** for iOS below 14, per project:
   `deviceCheckConfig` needs a DeviceCheck key (.p8) of team A8J42TV74R,
   stored with `tools/secret.sh`.
-- **Google Play** (Decisions › Google Play Console): 12 or more testers'
-  Google emails for the closed test, added to the email list "GetWorkout
-  testers" (the owner's Gmail is in it and is the license tester); after 14
-  days the owner applies for production access. A purchase, a renewal and a
+- **Google Play** (Decisions › Google Play Console): the 12 testers of the
+  email list "GetWorkout testers" (13 with the owner; all are license
+  testers, so their purchases are test purchases) join the closed test from
+  its opt-in link once Google approves it; after 14 days the owner applies
+  for production access. A purchase, a renewal and a
   restore are tried on an Android phone with a license tester, as on iOS.
 
 ### Waits outside
@@ -974,13 +978,18 @@ Looks and screen text are in the studio and ARB files.
   https://claude.ai/artifact/EbzyhQps5J6xmubwaEjA48): name "GetWorkout: Gym &
   Fitness Log", subtitle "Workout tracker & programs", keywords
   "fitness,workout,exercise,lifting,training,bodybuilding,muscle,body,plan,
-  strength,weight,planner,log", description led by exercises and programs;
+  strength,weight,planner,log", description led by exercises and programs,
+  its Free and Premium lists following Feature notes › Premium scope;
   Health & Fitness, Lifestyle; age 13+; copyright "2026 Yiğit Çuhadar".
   Seven 1320x2868 screenshots (Exercises model, Workout logger, Programs,
   Weekly volume, Body, Today, Strength) from the dev app over
   `tool/seed_demo.dart` data; the paywall capture is both subscriptions'
   review screenshot. App Privacy: 16 types, all linked, none tracking;
-  custom EULA = the Terms; review notes: guest sign-in, no demo account.
+  custom EULA = the Terms; review notes: guest sign-in, every Premium
+  entry point, and the store review account of LOCAL.md as an optional way
+  to see Premium; subscriptions' description "Programs, full progress,
+  plates and calculators"; App Store Server Notifications (V2, production
+  and sandbox) go to RevenueCat.
   Sold in US, UK, Canada, Australia, New Zealand, Ireland only until the
   countries of Decisions › Countries are entered; iPhone only.
 - **App Store submission**: 1.0.0 with both subscriptions, manual release;

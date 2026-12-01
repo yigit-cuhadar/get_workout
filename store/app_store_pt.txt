@@ -17,7 +17,7 @@ PROMOTIONAL TEXT
 Para treinar na academia: 420+ exercícios, 29 programas prontos ou seu próprio plano, e um registro que mostra em cada set o que você fez da última vez.
 
 SUBSCRIPTION DESCRIPTION
-Gerador de programas + 29 programas prontos
+Programas, progresso completo, anilhas e calculadoras
 
 DESCRIPTION
 Encontre o exercício certo, siga um programa de treino que cabe na sua semana e registre cada set.
@@ -35,11 +35,15 @@ PROGRESSO
 Recordes pessoais, 1RM estimado, sets semanais por músculo, peso corporal, medidas e fotos de progresso sobrepostas à foto anterior. Passos e cardio vêm do app Saúde.
 
 GRÁTIS
-Registro, histórico, todos os gráficos, biblioteca de exercícios, 6 programas prontos, acompanhamento corporal, fotos de progresso, cardio, passos e calculadoras.
+Registro, histórico e calendário, a biblioteca de exercícios com animações 3D, 6 programas prontos e até 3 programas salvos, recordes, as últimas 2 semanas dos gráficos de força e corpo, seus 3 músculos mais treinados, peso e gordura corporal, medidas e fotos de progresso comparadas com o seu dia anterior, cardio, passos, e o treino e o cronômetro de descanso na tela de bloqueio.
 
 PREMIUM
-- Gerador de programas
-- Mais 23 programas prontos
+- Gerador de programas e mais 23 programas prontos
+- Programas ilimitados
+- Todo o seu progresso: todos os períodos dos gráficos, todos os músculos, a tendência de volume de 12 semanas e todas as séries do corpo
+- Comparação de fotos e medidas com qualquer dia
+- Divisão das anilhas e calculadoras
+- Aquecimentos avançados, progressão inteligente e o mapa de recuperação
 
 O GetWorkout Premium é uma assinatura com renovação automática, com planos Mensal e Anual; o plano Anual começa com um teste grátis de 7 dias. O pagamento é cobrado no seu Apple ID quando você confirma a compra ou quando o teste termina. A assinatura é renovada automaticamente, a menos que seja cancelada pelo menos 24 horas antes do fim do período atual, e a renovação é cobrada na sua conta nas 24 horas antes do fim do período. Para não ser cobrado, cancele o teste pelo menos 24 horas antes do fim. Gerencie ou cancele sua assinatura quando quiser em Apple ID › Assinaturas. Ao assinar, a parte não usada do teste grátis é perdida.
 

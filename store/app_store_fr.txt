@@ -16,7 +16,7 @@ PROMOTIONAL TEXT
 Le suivi d'entraînement pour la salle : 420+ exercices, 29 programmes prêts ou ton propre plan, et un carnet qui affiche tes valeurs de la dernière fois à chaque série.
 
 SUBSCRIPTION DESCRIPTION
-Générateur de programmes + 29 programmes tout prêts
+Programmes, progrès complets, disques et calculateurs
 
 DESCRIPTION
 Trouve le bon exercice, suis un programme adapté à ta semaine et note chaque série.
@@ -34,11 +34,15 @@ PROGRÈS
 Records personnels, 1RM estimé, séries hebdo par muscle, poids du corps, mensurations et photos de progrès superposées à la précédente. Les pas et le cardio viennent d'Apple Santé.
 
 GRATUIT
-Suivi, historique, tous les graphiques, la bibliothèque d'exercices, 6 programmes tout prêts, suivi corporel, photos de progrès, cardio, pas et calculateurs.
+Suivi, historique et calendrier, la bibliothèque d'exercices avec animations 3D, 6 programmes tout prêts et jusqu'à 3 programmes enregistrés, records, les 2 dernières semaines des graphiques de force et du corps, tes 3 muscles les plus travaillés, poids et masse grasse, mensurations et photos de progrès comparées à ton jour précédent, cardio, pas, ainsi que la séance et le minuteur de repos sur l'écran verrouillé.
 
 PREMIUM
-- Générateur de programmes
-- 23 programmes tout prêts en plus
+- Générateur de programmes et 23 programmes tout prêts en plus
+- Programmes illimités
+- Tous tes progrès : chaque période des graphiques, chaque muscle, la tendance du volume sur 12 semaines et chaque série corporelle
+- Comparaison des photos et mensurations avec n'importe quel jour
+- Répartition des disques et calculateurs
+- Échauffements avancés, progression intelligente et carte de récupération
 
 GetWorkout Premium est un abonnement à renouvellement automatique, avec une formule mensuelle et une formule annuelle ; la formule annuelle commence par un essai gratuit de 7 jours. Le paiement est débité sur ton identifiant Apple quand tu confirmes l'achat ou à la fin de l'essai. L'abonnement se renouvelle automatiquement sauf s'il est résilié au moins 24 heures avant la fin de la période en cours, et le renouvellement est débité sur ton compte dans les 24 heures précédant la fin de la période. Pour ne pas être débité, résilie l'essai au moins 24 heures avant sa fin. Tu peux gérer ou résilier ton abonnement à tout moment dans Identifiant Apple › Abonnements. Toute partie inutilisée de l'essai gratuit est perdue lorsque tu t'abonnes.
 
