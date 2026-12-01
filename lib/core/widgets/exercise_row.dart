@@ -7,7 +7,7 @@ import '../../l10n/app_localizations.dart';
 /// a Custom tag when [custom], its [detail] ("muscle · equipment") under
 /// it, a [relation] tag (Alternative, Variation) and a chevron. [onTap]
 /// opens it. With [onFavorite] a star at its end, filled when a
-/// [favorite], toggles the favourite.
+/// [favorite], toggles the favourite. A [thumbnail] sits at its start.
 class ExerciseRow extends StatelessWidget {
   const ExerciseRow({
     super.key,
@@ -17,6 +17,7 @@ class ExerciseRow extends StatelessWidget {
     this.onFavorite,
     this.custom = false,
     this.relation,
+    this.thumbnail,
     required this.onTap,
   }) : selected = null,
        enabled = true;
@@ -31,6 +32,7 @@ class ExerciseRow extends StatelessWidget {
     this.custom = false,
     required bool this.selected,
     this.enabled = true,
+    this.thumbnail,
     required this.onTap,
   }) : relation = null,
        favorite = false,
@@ -44,6 +46,10 @@ class ExerciseRow extends StatelessWidget {
   final String? relation;
   final bool? selected;
   final bool enabled;
+
+  /// A square picture of the exercise, at the row's start (after the
+  /// picker's checkbox).
+  final Widget? thumbnail;
   final VoidCallback onTap;
 
   static const double _minHeight = 60;
@@ -67,6 +73,7 @@ class ExerciseRow extends StatelessWidget {
               child: ForgeCheckbox(value: on, onChanged: (_) => onTap?.call()),
             ),
           ),
+        ?thumbnail,
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

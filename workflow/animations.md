@@ -37,6 +37,14 @@ Python and the tools that check and render recipes.
   (the Python and Dart solvers, a fixture recipe using it, `golden.json`
   written again), tagged, and pinned here before a recipe uses it. A
   fixture is previewed by its path in place of an exercise id.
+- **List thumbnails**: every exercise row shows a still of the recipe's
+  far end (the middle of its loop), drawn on both bodies by
+  `RENDER_THUMBNAILS=1 flutter test tool/thumbnails/render_thumbnails_test.dart`
+  into `assets/exercise_thumbnails/<id>.<male|female>.png`, which are
+  committed. A recipe approved or changed, a kit or a body changed: run it
+  again, commit the files, and they reach users with the next app release;
+  until then that exercise shows the dumbbell. A test fails when an approved
+  live exercise has no files.
 - **Status**: only `approved` recipes are imported. The count in
   `SPEC.md`'s Where it stands is the only state kept.
 - **Order** (popular first): whole families, the family whose most

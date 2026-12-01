@@ -8,9 +8,10 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/exercise.dart';
 import '../favorites_cubit.dart';
 import '../vocabulary_labels.dart';
+import 'exercise_thumbnail.dart';
 
 /// An exercise as an [ExerciseRow] opening its detail page at [route]:
-/// name, main muscles and equipment, a Custom tag when custom, a star
+/// its thumbnail, name, main muscles and equipment, a Custom tag when custom, a star
 /// toggling the favourite when [showFavorite], else [tag] at its end;
 /// [onOpen] in place of opening the page (the picker's Swap form). With
 /// [onSelect] it is the picker's row for [selected] and selects instead,
@@ -68,6 +69,7 @@ class ExerciseTile extends StatelessWidget {
                 : null,
             custom: exercise.isCustom,
             relation: tag,
+            thumbnail: ExerciseThumbnail(exercise),
             onTap: onOpen ?? () => context.push(route(exercise.id)),
           )
         : ExerciseRow.pick(
@@ -76,6 +78,7 @@ class ExerciseTile extends StatelessWidget {
             custom: exercise.isCustom,
             selected: selected,
             enabled: enabled,
+            thumbnail: ExerciseThumbnail(exercise),
             onTap: onSelect,
           );
   }
