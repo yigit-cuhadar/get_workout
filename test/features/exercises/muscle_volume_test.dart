@@ -25,7 +25,6 @@ void main() {
       'the assisting ones', () {
     const sets = MuscleSets(main: 3, assisting: 8);
     expect(sets.total, 7);
-    expect(sets.assistingTotal, 4);
     expect(const MuscleSets().total, 0);
   });
 

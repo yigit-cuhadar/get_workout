@@ -59,15 +59,15 @@ class VolumeBand extends StatelessWidget {
   }
 }
 
-/// What the two tones of a [VolumeBand] mean: main sets in the full
-/// colour, assisting ones in the light one.
+/// What the two tones of a [VolumeBand] mean: main sets dark, assisting
+/// ones light, whatever band the bars are in.
 class SetsKey extends StatelessWidget {
   const SetsKey({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final color = GwColors.of(context).bandIn;
+    final color = ForgeStyle.of(context).colors.inkMuted;
     return ColorKey(
       entries: [
         ColorKeyEntry(color, l10n.volumeKeyMain),

@@ -17,9 +17,6 @@ class MuscleSets extends Equatable {
   /// The counted sets: [main] plus half of [assisting].
   double get total => main + assisting * assistingShare;
 
-  /// The part of [total] the assisting sets gave.
-  double get assistingTotal => assisting * assistingShare;
-
   MuscleSets operator +(MuscleSets other) => MuscleSets(
     main: main + other.main,
     assisting: assisting + other.assisting,

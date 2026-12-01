@@ -63,6 +63,22 @@ void main() {
     );
   });
 
+  testWidgets('the key shows with assisting sets only', (tester) async {
+    await show(tester);
+    expect(find.byType(SetsKey), findsNothing);
+
+    await pumpComponent(
+      tester,
+      ProgramVolumeCard(
+        sets: const {Muscle.pec: MuscleSets(main: 6, assisting: 4)},
+        total: 10,
+        basis: 'Each day once a week',
+        onTap: () {},
+      ),
+    );
+    expect(find.byType(SetsKey), findsOneWidget);
+  });
+
   testWidgets('a tap opens the full list', (tester) async {
     taps = 0;
     await show(tester);
@@ -126,6 +142,35 @@ void main() {
       await tester.tap(find.text('Get Premium'));
       expect(unlocks, 1);
       expect(taps, 0);
+    });
+
+    testWidgets('the locks follow the counted sets, not the main ones', (
+      tester,
+    ) async {
+      // Counted: lat 12, quads 10, front delts 9, chest 8, glutes 2. By
+      // main sets alone the chest would be open instead of the lats.
+      await showFree(tester, const {
+        Muscle.pec: MuscleSets(main: 8),
+        Muscle.lat: MuscleSets(main: 2, assisting: 20),
+        Muscle.frontDelt: MuscleSets(main: 9),
+        Muscle.quads: MuscleSets(main: 10),
+        Muscle.glute: MuscleSets(main: 1, assisting: 2),
+      }, onUnlock: () {});
+
+      final open = tester
+          .widgetList<VolumeBand>(find.byType(VolumeBand))
+          .where(
+            (band) => find
+                .ancestor(
+                  of: find.byWidget(band),
+                  matching: find.byType(LockedContent),
+                )
+                .evaluate()
+                .isEmpty,
+          )
+          .map((band) => band.muscle);
+      expect(open, [Muscle.lat, Muscle.frontDelt, Muscle.quads]);
+      expect(find.byType(SetsKey), findsOneWidget);
     });
 
     testWidgets('the open three are the program\'s, not the card\'s', (
