@@ -186,14 +186,37 @@ void main() {
         onLog: () {},
       ),
     );
-    final bottom = tester.getBottomLeft(find.byType(StepperField).first).dy;
+    final top = tester.getTopLeft(find.byKey(const Key('plates'))).dy;
     expect(
-      tester.getTopLeft(find.byKey(const Key('plates'))).dy,
-      greaterThan(bottom),
-    );
-    expect(
-      tester.getTopLeft(find.byKey(const Key('plates'))).dy,
+      top,
       greaterThan(tester.getBottomLeft(find.byType(StepperFieldError)).dy),
+    );
+  });
+
+  testWidgets('the plates scroll in a capped panel instead of overflowing', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      SetPanel(
+        title: 'Bench Press · set 3 of 4',
+        details: const ['Last time: 80 kg × 8'],
+        labels: _labels,
+        values: [_value(82.5, 'kg'), _value(8, 'reps')],
+        error: 'Enter the values first.',
+        plates: const SizedBox(key: Key('plates'), height: 60),
+        onOptions: () {},
+        onLog: () {},
+      ),
+      height: 300,
+    );
+    expect(tester.takeException(), isNull);
+    expect(
+      find.descendant(
+        of: find.byType(SingleChildScrollView),
+        matching: find.byKey(const Key('plates')),
+      ),
+      findsOneWidget,
     );
   });
 

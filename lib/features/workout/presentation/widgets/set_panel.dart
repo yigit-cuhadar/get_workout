@@ -73,7 +73,7 @@ class SetPanelLabels {
 /// [drops] right under them with Add drop, a done set's [effort], and Log
 /// set, or Done once the set is done. An [error] says under the values
 /// what to do about the [SetPanelValue.invalid] ones, and the [plates]
-/// strip comes under them.
+/// strip comes under them, scrolling with the drops and effort.
 ///
 /// A set picked while a rest runs has the [rest]'s thin line on top.
 ///
@@ -191,6 +191,7 @@ class SetPanel extends StatelessWidget {
           ),
         ),
       ],
+      ?plates,
       ?effort,
     ];
     return Column(
@@ -246,7 +247,6 @@ class SetPanel extends StatelessWidget {
         ),
         _values(context, values),
         if (error case final error?) StepperFieldError(error),
-        ?plates,
         if (middle.isNotEmpty)
           Flexible(
             child: SingleChildScrollView(

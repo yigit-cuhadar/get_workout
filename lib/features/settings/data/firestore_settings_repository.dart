@@ -139,9 +139,9 @@ class FirestoreSettingsRepository implements SettingsRepository {
     );
   }
 
-  /// The week start, language, the plates switch and fold, bars, plates and tracked measurements are
-  /// written only while chosen or customised; deleting them returns the
-  /// user to the default. Seen tips are only ever added, by [markTipSeen].
+  /// The week start, language, the plates switch and fold, bars, plates and
+  /// tracked measurements are written only while chosen or customised;
+  /// deleting them returns the user to the default. Seen tips are only ever added, by [markTipSeen].
   @override
   Future<Result<void>> markTipSeen(String uid, Tip tip) => guard(
     () => _user(uid).set({

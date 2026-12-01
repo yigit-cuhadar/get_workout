@@ -147,7 +147,7 @@ class PlatesStrip extends StatelessWidget {
         children: [
           Expanded(
             child: Semantics(
-              button: true,
+              button: onOpen != null,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: onOpen,
