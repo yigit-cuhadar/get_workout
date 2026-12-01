@@ -528,7 +528,7 @@ WorkoutSummary summarizeWorkout(
   final totals = workoutTotals(workout);
   final records = <SummaryRecord>[];
   ClosestRecord? closest;
-  final muscles = <Muscle, double>{};
+  final muscles = <Muscle, MuscleSets>{};
   for (final exercise in workout.exercises) {
     addMuscleSets(
       muscles,
@@ -595,6 +595,6 @@ WorkoutSummary summarizeWorkout(
           (id) => before.containsKey(id) && before[id] == null,
         ),
     programUnknown: programUnknown,
-    muscleSets: muscles,
+    muscleSets: countedSets(muscles),
   );
 }

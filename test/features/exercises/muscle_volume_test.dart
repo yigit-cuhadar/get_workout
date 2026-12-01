@@ -4,27 +4,57 @@ import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 
 void main() {
   test('a set counts 1 for each main and 0.5 for each secondary muscle', () {
-    expect(
-      muscleSets(
-        main: [Muscle.pec],
-        secondary: [Muscle.triceps, Muscle.frontDelt],
-        sets: 3,
-      ),
-      {Muscle.pec: 3.0, Muscle.triceps: 1.5, Muscle.frontDelt: 1.5},
+    final sets = muscleSets(
+      main: [Muscle.pec],
+      secondary: [Muscle.triceps, Muscle.frontDelt],
+      sets: 3,
     );
+    expect(sets, {
+      Muscle.pec: const MuscleSets(main: 3),
+      Muscle.triceps: const MuscleSets(assisting: 3),
+      Muscle.frontDelt: const MuscleSets(assisting: 3),
+    });
+    expect(countedSets(sets), {
+      Muscle.pec: 3.0,
+      Muscle.triceps: 1.5,
+      Muscle.frontDelt: 1.5,
+    });
+  });
+
+  test('main and assisting sets stay apart; the total counts half of '
+      'the assisting ones', () {
+    const sets = MuscleSets(main: 3, assisting: 8);
+    expect(sets.total, 7);
+    expect(sets.assistingTotal, 4);
+    expect(const MuscleSets().total, 0);
+  });
+
+  test('a muscle both main and secondary counts both', () {
+    expect(muscleSets(main: [Muscle.pec], secondary: [Muscle.pec], sets: 2), {
+      Muscle.pec: const MuscleSets(main: 2, assisting: 2),
+    });
   });
 
   test('no sets give every muscle none', () {
     expect(
-      muscleSets(main: [Muscle.lat], secondary: [Muscle.biceps], sets: 0),
+      countedSets(
+        muscleSets(main: [Muscle.lat], secondary: [Muscle.biceps], sets: 0),
+      ),
       {Muscle.lat: 0.0, Muscle.biceps: 0.0},
     );
   });
 
   test('adds muscle by muscle', () {
-    final total = {Muscle.pec: 2.0};
-    addMuscleSets(total, {Muscle.pec: 1.5, Muscle.lat: 1.0});
-    expect(total, {Muscle.pec: 3.5, Muscle.lat: 1.0});
+    final total = {Muscle.pec: const MuscleSets(main: 2)};
+    addMuscleSets(total, {
+      Muscle.pec: const MuscleSets(assisting: 3),
+      Muscle.lat: const MuscleSets(main: 1),
+    });
+    expect(total, {
+      Muscle.pec: const MuscleSets(main: 2, assisting: 3),
+      Muscle.lat: const MuscleSets(main: 1),
+    });
+    expect(countedSets(total), {Muscle.pec: 3.5, Muscle.lat: 1.0});
   });
 
   group('splitFreeMuscles', () {

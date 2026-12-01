@@ -504,7 +504,7 @@ ProgramSummary summarizeProgram(
   Map<String, ExerciseEntry> library,
 ) {
   final days = program.program.days;
-  final sets = <Muscle, double>{};
+  final sets = <Muscle, MuscleSets>{};
   for (final day in days) {
     for (final item in day.items) {
       final exercise = library[item.exerciseId];
@@ -526,7 +526,7 @@ ProgramSummary summarizeProgram(
     minutesPerDay: [
       for (final day in days) (estimateDay(day).inSeconds / 60).round(),
     ],
-    weeklySets: sets,
+    weeklySets: countedSets(sets),
   );
 }
 

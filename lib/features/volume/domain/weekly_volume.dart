@@ -53,9 +53,12 @@ class VolumeEntry extends Equatable {
   final int sets;
   final ExerciseMuscles muscles;
 
-  /// What [sets] give each muscle.
-  Map<Muscle, double> get perMuscle =>
+  /// What [sets] give each muscle, main and assisting apart.
+  Map<Muscle, MuscleSets> get split =>
       muscleSets(main: muscles.main, secondary: muscles.secondary, sets: sets);
+
+  /// What [sets] give each muscle, counted.
+  Map<Muscle, double> get perMuscle => countedSets(split);
 
   @override
   List<Object?> get props => [
@@ -76,9 +79,9 @@ typedef VolumeContribution = ({VolumeEntry entry, double sets});
 /// The working sets of one week, which starts on local date [start].
 class WeekVolume extends Equatable {
   WeekVolume(this.start, this.entries)
-    : sets = {
+    : splits = {
         for (final MapEntry(:key, :value) in _total(entries).entries)
-          if (value > 0) key: value,
+          if (value.total > 0) key: value,
       };
 
   final CalendarDate start;
@@ -86,13 +89,20 @@ class WeekVolume extends Equatable {
   /// Oldest first.
   final List<VolumeEntry> entries;
 
-  /// Weekly sets per muscle; a muscle without any is missing.
-  final Map<Muscle, double> sets;
+  /// Weekly sets per muscle, main and assisting apart; a muscle without
+  /// any is missing.
+  final Map<Muscle, MuscleSets> splits;
+
+  /// Weekly counted sets per muscle; a muscle without any is missing.
+  Map<Muscle, double> get sets => countedSets(splits);
+
+  /// What [muscle] got, main and assisting apart.
+  MuscleSets splitOf(Muscle muscle) => splits[muscle] ?? const MuscleSets();
 
   /// The week's last day.
   CalendarDate get end => start.addDays(DateTime.daysPerWeek - 1);
 
-  double setsOf(Muscle muscle) => sets[muscle] ?? 0;
+  double setsOf(Muscle muscle) => splitOf(muscle).total;
 
   /// The working sets done, each once, whatever muscles it gave sets.
   int get totalSets => entries.fold(0, (total, entry) => total + entry.sets);
@@ -118,10 +128,10 @@ class WeekVolume extends Equatable {
         (entry: entry, sets: sets),
   ];
 
-  static Map<Muscle, double> _total(List<VolumeEntry> entries) {
-    final total = <Muscle, double>{};
+  static Map<Muscle, MuscleSets> _total(List<VolumeEntry> entries) {
+    final total = <Muscle, MuscleSets>{};
     for (final entry in entries) {
-      addMuscleSets(total, entry.perMuscle);
+      addMuscleSets(total, entry.split);
     }
     return total;
   }

@@ -302,9 +302,9 @@ class _WeeklySets extends StatelessWidget {
     if (volume == null) return const SizedBox.shrink();
     final sets = [
       for (final entry in volume.ranked)
-        if (entry.sets > 0) entry,
+        if (entry.sets.total > 0) entry,
     ];
-    final scale = volumeScale([for (final entry in sets) entry.sets]);
+    final scale = volumeScale([for (final entry in sets) entry.sets.total]);
     return SectionCard(
       title: l10n.generatorWeeklySets,
       detail: l10n.generatorSetsTotal(volume.total),
@@ -315,6 +315,7 @@ class _WeeklySets extends StatelessWidget {
         children: [
           for (final entry in sets)
             VolumeBand(muscle: entry.muscle, sets: entry.sets, scale: scale),
+          if (sets.any((entry) => entry.sets.assisting > 0)) const SetsKey(),
         ],
       ),
     );

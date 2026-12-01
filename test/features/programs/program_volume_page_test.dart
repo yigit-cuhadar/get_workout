@@ -112,7 +112,7 @@ void main() {
     final bands = tester.widgetList<VolumeBand>(find.byType(VolumeBand));
     expect(bands.length, Muscle.values.length);
     expect(bands.first.muscle, Muscle.quads);
-    expect(bands.first.sets, 9);
+    expect(bands.first.sets.total, 9);
   });
 
   group('sets per muscle', () {

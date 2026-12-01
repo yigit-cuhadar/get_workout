@@ -97,7 +97,7 @@ class _VolumeView extends StatelessWidget {
                 VolumeMuscleList(
                   muscles: [
                     for (final muscle in shown.musclesBySets)
-                      (muscle: muscle, sets: shown.setsOf(muscle)),
+                      (muscle: muscle, sets: shown.splitOf(muscle)),
                   ],
                   total: shown.totalSets,
                   onOpen: (muscle) => _showMuscle(context, muscle),

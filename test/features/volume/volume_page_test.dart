@@ -145,7 +145,7 @@ void main() {
     final bands = tester.widgetList<VolumeBand>(find.byType(VolumeBand));
     expect(bands.length, Muscle.values.length);
     expect(bands.first.muscle, Muscle.pec);
-    expect(bands.last.sets, 0);
+    expect(bands.last.sets.total, 0);
     final bars = tester.widgetList<BandBar>(find.byType(BandBar)).toList();
     expect(bars.first.muted, isFalse);
     expect(bars.last.muted, isTrue);
