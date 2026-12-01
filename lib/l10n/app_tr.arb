@@ -1956,6 +1956,7 @@
   "recoveryTitle": "Toparlanma",
   "recoveryLockedTitle": "Toparlanma haritan",
   "recoveryLockedDetail": "Hangi kasların antrenmana hazır olduğunu Premium ile gör.",
+  "recoveryLockedLine": "Bugün hangi kasların antrenmana hazır olduğu",
   "recoveryAllReady": "Her şey hazır",
   "recoveryLoadFailed": "Toparlanma yüklenemedi",
   "recoveryModelLabel": "Vücudun önü ve arkası, her kas hazırlık durumuna göre renklendirilmiş",

@@ -99,6 +99,7 @@ import 'package:get_workout/features/strength/presentation/exercise_strength_cub
 import 'package:get_workout/features/strength/presentation/exercise_strength_page.dart';
 import 'package:get_workout/features/strength/presentation/strength_list_cubit.dart';
 import 'package:get_workout/features/strength/presentation/strength_list_page.dart';
+import 'package:get_workout/features/recovery/presentation/recovery_page.dart';
 import 'package:get_workout/features/today/presentation/today_page.dart';
 import 'package:get_workout/features/workout/domain/exercise_stats.dart';
 import 'package:get_workout/features/workout/domain/history_usecases.dart';
@@ -1278,6 +1279,9 @@ void main() {
       router.go(Routes.catalogue);
       await tester.pumpAndSettle();
       expect(screen(), 'catalogue');
+      router.go(Routes.recovery);
+      await tester.pumpAndSettle();
+      expect(screen(), 'recovery');
     });
 
     testWidgets('deep locations open inside their tab', (tester) async {
@@ -1287,6 +1291,7 @@ void main() {
         Routes.exerciseList: (LibraryPage, 2),
         Routes.customExerciseNew: (CustomExerciseNewPage, 2),
         Routes.exerciseProgramNew: (ProgramBuilderPage, 2),
+        Routes.recovery: (RecoveryPage, 0),
         Routes.catalogue: (CataloguePage, 1),
         Routes.programNew: (ProgramBuilderPage, 1),
       };

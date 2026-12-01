@@ -1956,6 +1956,7 @@
   "recoveryTitle": "회복",
   "recoveryLockedTitle": "나의 회복 지도",
   "recoveryLockedDetail": "Premium으로 어떤 근육이 훈련할 준비가 됐는지 확인하세요.",
+  "recoveryLockedLine": "오늘 운동할 준비가 된 근육",
   "recoveryAllReady": "모두 준비됨",
   "recoveryLoadFailed": "회복 정보를 불러오지 못했어요",
   "recoveryModelLabel": "몸의 앞면과 뒷면, 근육마다 회복 상태에 따라 색칠",

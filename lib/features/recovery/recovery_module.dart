@@ -14,7 +14,7 @@ class RecoveryModule implements FeatureModule {
     sl
       ..registerFactory(() => WatchRecoveryWorkouts(sl()))
       ..registerFactory(() => const GetRecovery())
-      // One per Today page.
+      // One per Today page and per Recovery page.
       ..registerFactory(
         () => RecoveryCubit(
           watchAuthUser: sl(),
