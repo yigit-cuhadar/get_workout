@@ -291,7 +291,7 @@ class _VolumeCard extends StatelessWidget {
   const _VolumeCard();
 
   /// The most trained muscles shown.
-  static const _topMuscles = 4;
+  static const _topMuscles = 3;
 
   @override
   Widget build(BuildContext context) {
