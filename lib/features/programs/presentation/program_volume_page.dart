@@ -1,15 +1,19 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_ui/forge_ui.dart';
 
+import '../../../core/widgets/volume_model.dart';
+import '../../../core/widgets/volume_muscle_list.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../exercises/presentation/exercise_catalogue_cubit.dart';
-import '../../volume/presentation/volume_page.dart';
 import '../../volume/presentation/volume_text.dart';
 import '../domain/program_volume.dart';
 import 'catalogue_detail_cubit.dart';
-import 'muscle_volume_lock.dart';
+import 'premium_prompt.dart';
+import 'program_catalogue_cubit.dart';
 import 'program_list_cubit.dart';
 
 /// Program [id]'s weekly sets per muscle as the weekly volume page shows a
@@ -51,6 +55,11 @@ class ProgramVolumePage extends StatelessWidget {
               (ProgramListStatus.ready, CatalogueReady(:final exercises)) =>
                 _Volume(
                   name: program!.name,
+                  onUnlock: list.premium == false
+                      ? () => unawaited(
+                          sl<PremiumPrompt>().showMuscleVolume(context),
+                        )
+                      : null,
                   volume: programVolume(program, {
                     for (final exercise in exercises) exercise.id: exercise,
                   }, timesAWeek: list.daysAWeek(program)),
@@ -75,14 +84,23 @@ class CatalogueVolumePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final language = Localizations.localeOf(context).languageCode;
-    return BlocProvider(
-      create: (_) => sl<CatalogueDetailCubit>(param1: id, param2: language),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: sl<ProgramCatalogueCubit>()),
+        BlocProvider(
+          create: (_) => sl<CatalogueDetailCubit>(param1: id, param2: language),
+        ),
+      ],
       child: Scaffold(
         appBar: ForgeAppBar(title: l10n.programVolumePageTitle),
         body: BlocBuilder<CatalogueDetailCubit, CatalogueDetailState>(
           builder: (context, state) {
             final catalogue = context.watch<ExerciseCatalogueCubit>();
             final program = state.program;
+            final premium = context
+                .watch<ProgramCatalogueCubit>()
+                .state
+                .premium;
             return switch ((state.status, catalogue.state)) {
               (CatalogueDetailStatus.notFound, _) => EmptyView(
                 message: l10n.catalogueNotFound,
@@ -107,6 +125,11 @@ class CatalogueVolumePage extends StatelessWidget {
                   when program != null =>
                 _Volume(
                   name: program.text(language).name,
+                  onUnlock: premium == false
+                      ? () => unawaited(
+                          sl<PremiumPrompt>().showMuscleVolume(context),
+                        )
+                      : null,
                   volume: programVolume(program.copy(state.days, language), {
                     for (final exercise in exercises) exercise.id: exercise,
                   }),
@@ -124,9 +147,14 @@ class CatalogueVolumePage extends StatelessWidget {
 }
 
 class _Volume extends StatelessWidget {
-  const _Volume({required this.name, required this.volume});
+  const _Volume({
+    required this.name,
+    required this.volume,
+    required this.onUnlock,
+  });
 
   final String name;
+  final VoidCallback? onUnlock;
   final ProgramVolume volume;
 
   @override
@@ -160,12 +188,10 @@ class _Volume extends StatelessWidget {
           semanticLabel: l10n.programVolumeModelLabel(name),
         ),
         const SizedBox(height: 10),
-        MuscleVolumeLock(
-          builder: (context, onUnlock) => VolumeMuscleList(
-            muscles: volume.ranked,
-            total: volume.total,
-            onUnlock: onUnlock,
-          ),
+        VolumeMuscleList(
+          muscles: volume.ranked,
+          total: volume.total,
+          onUnlock: onUnlock,
         ),
       ],
     );

@@ -14,6 +14,7 @@ import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/exercises/presentation/body_model_cubit.dart';
 import 'package:get_workout/features/exercises/presentation/exercise_catalogue_cubit.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';
+import 'package:get_workout/features/programs/presentation/premium_prompt.dart';
 import 'package:get_workout/features/programs/presentation/program_list_cubit.dart';
 import 'package:get_workout/features/programs/presentation/program_volume_page.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
@@ -52,12 +53,21 @@ void main() {
     bool? premium = true,
     List<void>? paywalls,
   }) async {
-    registerMuscleVolumeLock(premium: premium, opened: paywalls);
+    sl.registerSingleton(
+      PremiumPrompt(
+        (_) async => false,
+        showMuscleVolume: (_) async {
+          paywalls?.add(null);
+          return false;
+        },
+      ),
+    );
     tester.view
       ..physicalSize = const Size(1200, 6000)
       ..devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    when(() => list.state).thenReturn(programs);
+    when(() => list.state)
+        .thenReturn(programs.copyWith(premium: () => premium));
     when(() => catalogue.state).thenReturn(exercises);
     final model = _ModelCubit();
     when(() => model.state).thenReturn(body);

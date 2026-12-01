@@ -127,6 +127,45 @@ void main() {
       expect(taps, 0);
     });
 
+    testWidgets('the open three are the program\'s, not the card\'s', (
+      tester,
+    ) async {
+      await showFree(tester, const {
+        Muscle.pec: 14,
+        Muscle.triceps: 13,
+        Muscle.biceps: 13,
+        Muscle.lat: 12,
+        Muscle.frontDelt: 10,
+        Muscle.quads: 8,
+      }, onUnlock: () {});
+
+      // Triceps and biceps are open in the full list but not on the card.
+      final open = tester
+          .widgetList<VolumeBand>(find.byType(VolumeBand))
+          .where(
+            (band) => find
+                .ancestor(
+                  of: find.byWidget(band),
+                  matching: find.byType(LockedContent),
+                )
+                .evaluate()
+                .isEmpty,
+          )
+          .map((band) => band.muscle);
+      expect(open, [Muscle.pec]);
+      expect(
+        tester
+            .widgetList<VolumeBand>(
+              find.descendant(
+                of: find.byType(LockedContent),
+                matching: find.byType(VolumeBand),
+              ),
+            )
+            .map((band) => band.muscle),
+        [Muscle.lat, Muscle.frontDelt, Muscle.quads],
+      );
+    });
+
     testWidgets('fewer than four muscles lock nothing', (tester) async {
       await showFree(tester, const {
         Muscle.pec: 12,

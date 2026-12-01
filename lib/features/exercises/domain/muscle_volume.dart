@@ -55,3 +55,14 @@ const freeMuscleCount = 3;
     ],
   );
 }
+
+/// The muscles of [sets] a free user cannot see, by the same rule as
+/// [splitFreeMuscles] over every muscle in vocabulary order, so a card, a
+/// list and a sheet agree on which ones.
+Set<Muscle> lockedMuscles(Map<Muscle, double> sets) => {
+  for (final muscle in splitFreeMuscles(
+    Muscle.values,
+    (muscle) => sets[muscle] ?? 0,
+  ).locked)
+    muscle,
+};

@@ -7,12 +7,12 @@ import '../../../l10n/app_localizations.dart';
 import '../../exercises/presentation/exercise_catalogue_cubit.dart';
 import '../domain/program.dart';
 import '../domain/program_volume.dart';
-import 'muscle_volume_lock.dart';
 import 'program_text.dart';
 
 /// A program's weekly sets as a [ProgramVolumeCard] once its exercises are
 /// known, the card's loading and error forms before; a tap opens the full
-/// list through [onOpen]. Each day counts [daysAWeek] of its index times
+/// list through [onOpen]. [onUnlock], for a free user, locks the muscles
+/// beyond the three busiest. Each day counts [daysAWeek] of its index times
 /// (see `ProgramListState.daysAWeek`), or once without it.
 class ProgramVolumeSection extends StatelessWidget {
   const ProgramVolumeSection({
@@ -20,11 +20,13 @@ class ProgramVolumeSection extends StatelessWidget {
     required this.program,
     this.daysAWeek,
     required this.onOpen,
+    this.onUnlock,
   });
 
   final Program program;
   final Map<int, int>? daysAWeek;
   final VoidCallback onOpen;
+  final VoidCallback? onUnlock;
 
   @override
   Widget build(BuildContext context) {
@@ -44,14 +46,12 @@ class ProgramVolumeSection extends StatelessWidget {
         final volume = programVolume(program, {
           for (final exercise in exercises) exercise.id: exercise,
         }, timesAWeek: daysAWeek);
-        return MuscleVolumeLock(
-          builder: (context, onUnlock) => ProgramVolumeCard(
-            sets: volume.sets,
-            total: volume.total,
-            basis: l10n.volumeBasis(program, daysAWeek),
-            onTap: open,
-            onUnlock: onUnlock,
-          ),
+        return ProgramVolumeCard(
+          sets: volume.sets,
+          total: volume.total,
+          basis: l10n.volumeBasis(program, daysAWeek),
+          onTap: open,
+          onUnlock: onUnlock,
         );
       }(),
       _ => SectionCard.loading(title: l10n.programVolumeTitle, onTap: open),

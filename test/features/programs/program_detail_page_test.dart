@@ -6,6 +6,7 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_purchases/forge_purchases.dart';
 import 'package:get_workout/app/theme.dart';
+import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/exercises/presentation/body_model_cubit.dart';
 import 'package:get_workout/features/exercises/presentation/exercise_catalogue_cubit.dart';
 import 'package:get_workout/features/programs/domain/active_program.dart';
@@ -24,6 +25,7 @@ import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../exercises/fixtures.dart';
 import 'fixtures.dart';
 
 class _ListCubit extends MockCubit<ProgramListState>
@@ -61,6 +63,7 @@ void main() {
   late _ListCubit list;
   late _DetailCubit detail;
   late int paywalls;
+  late int volumePaywalls;
 
   setUpAll(() {
     registerFallbackValue(MissedDayChoice.skip);
@@ -92,6 +95,7 @@ void main() {
 
   setUp(() {
     paywalls = 0;
+    volumePaywalls = 0;
     list = _ListCubit();
     detail = _DetailCubit();
     when(() => detail.state).thenReturn(const ProgramDetailState());
@@ -104,10 +108,16 @@ void main() {
     sl
       ..registerSingleton<ProgramListCubit>(list)
       ..registerSingleton(
-        PremiumPrompt((_) async {
-          paywalls++;
-          return false;
-        }),
+        PremiumPrompt(
+          (_) async {
+            paywalls++;
+            return false;
+          },
+          showMuscleVolume: (_) async {
+            volumePaywalls++;
+            return false;
+          },
+        ),
       )
       ..registerFactoryParam<ProgramDetailCubit, String, void>(
         (_, _) => detail,
@@ -116,14 +126,18 @@ void main() {
 
   tearDown(sl.reset);
 
-  Future<void> pump(WidgetTester tester, ProgramListState state) async {
+  Future<void> pump(
+    WidgetTester tester,
+    ProgramListState state, {
+    ExerciseCatalogueState exercises = const CatalogueLoading(),
+  }) async {
     tester.view
       ..physicalSize = const Size(1200, 4800)
       ..devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     when(() => list.state).thenReturn(state);
     final catalogue = _CatalogueCubit();
-    when(() => catalogue.state).thenReturn(const CatalogueLoading());
+    when(() => catalogue.state).thenReturn(exercises);
     final model = _ModelCubit();
     when(() => model.state).thenReturn(const BodyModelLoading());
     when(model.load).thenAnswer((_) async {});
@@ -183,6 +197,39 @@ void main() {
   // The weekly sets card shimmers while it loads, which never settles.
   Future<void> settle(WidgetTester tester) =>
       tester.pump(const Duration(seconds: 1));
+
+  testWidgets('the weekly sets card locks the muscles beyond the busiest '
+      'three for a free user, and its lock opens the paywall', (tester) async {
+    final exercises = CatalogueReady([
+      exercise('a', main: [Muscle.quads]),
+      exercise('b', main: [Muscle.pec]),
+      exercise('c', main: [Muscle.lat]),
+      exercise('d', main: [Muscle.frontDelt]),
+    ]);
+    await pump(tester, ready(premium: false), exercises: exercises);
+
+    // Locked on the first frame, not after the status settles.
+    expect(find.text('Get Premium'), findsOneWidget);
+    await tester.tap(find.text('Get Premium'));
+    expect(volumePaywalls, 1);
+    expect(paywalls, 0);
+  });
+
+  testWidgets('Premium and an unknown status leave the card open', (
+    tester,
+  ) async {
+    final exercises = CatalogueReady([
+      exercise('a', main: [Muscle.quads]),
+      exercise('b', main: [Muscle.pec]),
+      exercise('c', main: [Muscle.lat]),
+      exercise('d', main: [Muscle.frontDelt]),
+    ]);
+    for (final premium in [true, null]) {
+      await pump(tester, ready(premium: premium), exercises: exercises);
+      expect(find.text('Get Premium'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
 
   Finder options() => find.bySemanticsLabel('Program options');
 

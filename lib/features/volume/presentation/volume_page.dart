@@ -6,24 +6,18 @@ import 'package:forge_core/forge_core.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:intl/intl.dart';
 
-import '../../../app/theme.dart';
-import '../../../core/widgets/muscle_heat.dart';
-import '../../../core/widgets/muscle_model.dart';
-import '../../../core/widgets/volume_band.dart';
+import '../../../core/widgets/volume_model.dart';
+import '../../../core/widgets/volume_muscle_list.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../exercises/domain/muscle_volume.dart';
 import '../../exercises/domain/vocabulary.dart';
-import '../../exercises/presentation/body_model_cubit.dart';
 import '../../exercises/presentation/exercise_catalogue_cubit.dart';
 import '../../exercises/presentation/vocabulary_labels.dart';
 import '../../programs/domain/calendar_date.dart';
-import '../../settings/domain/user_settings.dart';
 import '../../settings/presentation/first_weekday.dart';
-import '../../settings/presentation/once_tip.dart';
 import '../../analytics/domain/analytics.dart';
 import '../../subscription/presentation/premium.dart';
 import '../domain/weekly_volume.dart';
-import 'volume_charts.dart';
 import 'volume_cubit.dart';
 import 'volume_text.dart';
 
@@ -213,151 +207,6 @@ class _TrendLock extends StatelessWidget {
   }
 }
 
-/// Each muscle's weekly [muscles] sets as a band against the reference,
-/// in the order given, in the Sets per muscle card with their [total] and
-/// what the band means; a band opens its muscle through [onOpen], when
-/// given, and the line says so. With [onUnlock] (a free user) only the three
-/// most trained muscles stay open and the rest sit behind a lock whose
-/// action calls it.
-class VolumeMuscleList extends StatelessWidget {
-  const VolumeMuscleList({
-    super.key,
-    required this.muscles,
-    required this.total,
-    this.onOpen,
-    this.onUnlock,
-  });
-
-  final List<({Muscle muscle, double sets})> muscles;
-  final int total;
-  final ValueChanged<Muscle>? onOpen;
-  final VoidCallback? onUnlock;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final scale = volumeScale(muscles.map((m) => m.sets));
-    final onOpen = this.onOpen;
-    final onUnlock = this.onUnlock;
-    final split = onUnlock == null
-        ? (open: muscles, locked: const <({Muscle muscle, double sets})>[])
-        : splitFreeMuscles(muscles, (muscle) => muscle.sets);
-    Widget band(({Muscle muscle, double sets}) m) => InkWell(
-      onTap: onOpen == null ? null : () => onOpen(m.muscle),
-      child: VolumeBand(muscle: m.muscle, sets: m.sets, scale: scale),
-    );
-    return SectionCard(
-      title: l10n.volumeSetsPerMuscle,
-      detail: l10n.volumeTotal(l10n.wholeNumber(total)),
-      onTap: null,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 10,
-        children: [
-          for (final muscle in split.open) band(muscle),
-          if (onUnlock != null && split.locked.isNotEmpty)
-            LockedContent(
-              locked: true,
-              title: l10n.volumeLockedMusclesTitle,
-              detail: l10n.volumeLockedMusclesDetail,
-              actionLabel: l10n.premiumGet,
-              onAction: onUnlock,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 10,
-                children: [for (final muscle in split.locked) band(muscle)],
-              ),
-            ),
-          Text(
-            onOpen == null
-                ? l10n.volumeTarget(VolumeRange.min, VolumeRange.max)
-                : l10n.volumeFootnote(VolumeRange.min, VolumeRange.max),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// The model in its card with each trained muscle of [sets] in the heat
-/// scale's colour (an untrained one keeps the body's colour), what it does
-/// and the scale under it. Tapping a muscle calls [onOpen]; without it the
-/// model only turns, and its hint says so. Before the body model loads,
-/// and while [sets] are unknown (no [semanticLabel]), it shimmers.
-class VolumeModel extends StatefulWidget {
-  const VolumeModel({
-    super.key,
-    required this.sets,
-    this.semanticLabel,
-    this.onOpen,
-  });
-
-  final Map<Muscle, double> sets;
-  final String? semanticLabel;
-  final ValueChanged<Muscle>? onOpen;
-
-  @override
-  State<VolumeModel> createState() => _VolumeModelState();
-}
-
-class _VolumeModelState extends State<VolumeModel> {
-  /// Share of the screen height the card takes, leaving the bars in view.
-  static const _heightRatio = 0.45;
-
-  @override
-  void initState() {
-    super.initState();
-    context.read<BodyModelCubit>().load();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final sets = widget.sets;
-    final label = widget.semanticLabel;
-    final model = context.watch<BodyModelCubit>().state;
-    // One model, turned by dragging, shows the front and the back.
-    final turn = SizedBox(
-      height: MediaQuery.sizeOf(context).height * _heightRatio,
-      child: switch (model) {
-        BodyModelFailed() => MuscleModel.failed(
-          message: l10n.muscleModelTryAgain,
-          onRetry: context.read<BodyModelCubit>().load,
-        ),
-        BodyModelReady(:final model) when label != null => MuscleModel(
-          model: model,
-          colors: muscleHeatColors(GwColors.of(context), sets),
-          sides: false,
-          onOpen: widget.onOpen,
-          semanticLabel: label,
-          footer: const MuscleHeatLegend(),
-        ),
-        _ => const MuscleModel.loading(
-          sides: false,
-          footer: SkeletonBar(widthFactor: 0.6, height: 8),
-        ),
-      },
-    );
-    // How the model turns, and what a tap does, once.
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Gap.sm,
-      children: [
-        if (model is BodyModelReady && label != null)
-          OnceTip(
-            Tip.volumeModel,
-            widget.onOpen == null
-                ? l10n.volumeModelTurnHint
-                : l10n.tipVolumeModel,
-          ),
-        turn,
-      ],
-    );
-  }
-}
-
 Future<void> _showMuscle(BuildContext context, Muscle muscle) =>
     showForgeBottomSheet<void>(
       context: context,
@@ -384,42 +233,62 @@ class _MuscleSheet extends StatelessWidget {
     final free = context.watchPremium() == PremiumStatus.free;
     final sets = week.setsOf(muscle);
     final contributions = week.contributionsTo(muscle);
+    final locked = free && lockedMuscles(week.sets).contains(muscle);
+    final summary = l10n.volumeMuscleSummary(
+      l10n.setsText(sets),
+      l10n.zoneLabel(VolumeZone.of(sets)),
+    );
     return ForgeBottomSheet(
       title: l10n.muscleName(muscle),
-      subtitle: l10n.volumeMuscleSummary(
-        l10n.setsText(sets),
-        l10n.zoneLabel(VolumeZone.of(sets)),
-      ),
+      // A locked muscle's sets and zone are part of what the lock covers.
+      subtitle: locked ? null : summary,
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 10,
           children: [
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.volumeContributionsTitle,
-                style: text.titleMedium,
-              ),
-            ),
-            if (contributions.isEmpty)
-              Text(l10n.volumeNoContributions, style: text.bodySmall)
-            else
-              Column(
+            LockedContent(
+              locked: locked,
+              title: l10n.volumeLockedMusclesTitle,
+              detail: l10n.volumeLockedMusclesDetail,
+              actionLabel: l10n.premiumGet,
+              onAction: () =>
+                  unawaited(context.unlockPremium(PremiumFeature.muscleVolume)),
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 10,
                 children: [
-                  for (final (:entry, sets: given) in contributions)
-                    ListRow(
-                      title: _exerciseName(context, entry),
-                      detail: l10n.volumeContribution(
-                        entry.workoutName,
-                        dates.formatShortMonthDay(entry.startedAt.toLocal()),
-                      ),
-                      value: l10n.setsText(given),
+                  if (locked) Text(summary, style: text.bodySmall),
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.volumeContributionsTitle,
+                      style: text.titleMedium,
+                    ),
+                  ),
+                  if (contributions.isEmpty)
+                    Text(l10n.volumeNoContributions, style: text.bodySmall)
+                  else
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final (:entry, sets: given) in contributions)
+                          ListRow(
+                            title: _exerciseName(context, entry),
+                            detail: l10n.volumeContribution(
+                              entry.workoutName,
+                              dates.formatShortMonthDay(
+                                entry.startedAt.toLocal(),
+                              ),
+                            ),
+                            value: l10n.setsText(given),
+                          ),
+                      ],
                     ),
                 ],
               ),
+            ),
             _Trend(muscle: muscle, state: state, free: free),
           ],
         ),

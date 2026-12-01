@@ -8,6 +8,7 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/router.dart';
 import 'package:get_workout/app/theme.dart';
 import 'package:get_workout/core/widgets/volume_band.dart';
+import 'package:get_workout/core/widgets/volume_model.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/exercises/presentation/body_model_cubit.dart';
 import 'package:get_workout/features/exercises/presentation/exercise_catalogue_cubit.dart';
@@ -354,6 +355,83 @@ void main() {
           {'feature': 'volume_trend'},
         ],
       ]);
+    });
+
+    /// Five muscles trained in the shown week, each with fewer sets than the
+    /// one before, after weeks without sets.
+    List<WeekVolume> fiveTrained() => [
+      ...trendTo(monday, 0).take(trendWeeks - 1),
+      trainedWeek(5),
+    ];
+
+    testWidgets(
+      'a locked muscle\'s sheet keeps its sets and exercises locked',
+      (tester) async {
+        final week = trainedWeek(5);
+        await pump(tester, ready(fiveTrained()), entitlement: free);
+        final muscle = week.musclesBySets[4];
+
+        tester.widget<VolumeModel>(find.byType(VolumeModel)).onOpen!(muscle);
+        await tester.pumpAndSettle();
+
+        final sheet = find.byType(ForgeBottomSheet);
+        expect(sheet, findsOneWidget);
+        expect(tester.widget<ForgeBottomSheet>(sheet).subtitle, isNull);
+        for (final text in [
+          '16 sets · 10–20 sets',
+          'Exercise 4',
+          'Contributing exercises',
+        ]) {
+          final shown = find.descendant(of: sheet, matching: find.text(text));
+          if (shown.evaluate().isEmpty) continue;
+          expect(
+            find.ancestor(of: shown.first, matching: lockedContent),
+            findsOneWidget,
+            reason: text,
+          );
+        }
+        expect(
+          find.descendant(
+            of: sheet,
+            matching: find.text('16 sets · 10–20 sets'),
+          ),
+          findsOneWidget,
+        );
+
+        await tester.tap(
+          find.descendant(of: sheet, matching: find.text('Get Premium')).first,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Paywall'), findsOneWidget);
+        expect(telemetry.logged, [
+          [
+            'premium_lock_tap',
+            {'feature': 'muscle_volume'},
+          ],
+        ]);
+      },
+    );
+
+    testWidgets('an open muscle\'s sheet is not locked', (tester) async {
+      final week = trainedWeek(5);
+      await pump(tester, ready(fiveTrained()), entitlement: free);
+
+      tester.widget<VolumeModel>(find.byType(VolumeModel)).onOpen!(
+        week.musclesBySets.first,
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<ForgeBottomSheet>(find.byType(ForgeBottomSheet)).subtitle,
+        '20 sets · 10–20 sets',
+      );
+      expect(
+        find.descendant(
+          of: find.byType(ForgeBottomSheet),
+          matching: lockedContent,
+        ),
+        findsOneWidget, // only its history
+      );
     });
 
     testWidgets('a muscle still opens its sheet, with its history locked', (

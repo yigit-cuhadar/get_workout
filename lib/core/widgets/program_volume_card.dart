@@ -14,8 +14,8 @@ import 'volume_band.dart';
 /// full list), under the title with the program's [total] sets and a
 /// chevron, and a muted line saying how the days were counted, [basis]. A
 /// tap opens the full list, with the body model, through [onTap]. With
-/// [onUnlock] (a free user) only the three busiest stay open and the rest sit
-/// behind a lock whose action calls it.
+/// [onUnlock] (a free user) the muscles the full list locks (all but the
+/// three busiest of the program) sit behind a lock whose action calls it.
 class ProgramVolumeCard extends StatelessWidget {
   const ProgramVolumeCard({
     super.key,
@@ -73,9 +73,17 @@ class ProgramVolumeCard extends StatelessWidget {
           ..sort(
             (a, b) => _majors.indexOf(a.key).compareTo(_majors.indexOf(b.key)),
           );
-    final split = onUnlock == null
-        ? (open: busiest, locked: const <MapEntry<Muscle, double>>[])
-        : splitFreeMuscles(busiest, (entry) => entry.value);
+    final locked = onUnlock == null ? const <Muscle>{} : lockedMuscles(sets);
+    final split = (
+      open: [
+        for (final entry in busiest)
+          if (!locked.contains(entry.key)) entry,
+      ],
+      locked: [
+        for (final entry in busiest)
+          if (locked.contains(entry.key)) entry,
+      ],
+    );
     Widget band(MapEntry<Muscle, double> entry) =>
         VolumeBand(muscle: entry.key, sets: entry.value, scale: scale);
     return Material(
