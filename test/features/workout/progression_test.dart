@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
-import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/workout/domain/exercise_stats.dart';
 import 'package:get_workout/features/workout/domain/progression.dart';
 import 'package:get_workout/features/workout/domain/workout.dart';
