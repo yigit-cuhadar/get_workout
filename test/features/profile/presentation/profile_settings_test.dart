@@ -344,7 +344,8 @@ void main() {
       expect(find.widgetWithText(ForgeTag, '7 days free'), findsOneWidget);
       expect(tester.widget<BenefitList>(find.byType(BenefitList)).lines, [
         'Program generator',
-        '23 more ready-made programs',
+        'Your full progress',
+        'Unlimited programs',
       ]);
       expect(find.widgetWithText(ForgeButton, 'Get Premium'), findsOneWidget);
     });

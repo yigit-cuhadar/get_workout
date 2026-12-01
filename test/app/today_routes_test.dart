@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_purchases/forge_purchases.dart';
+import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/router.dart';
 import 'package:get_workout/app/theme.dart';
 import 'package:get_workout/features/programs/domain/active_program.dart';
@@ -355,12 +356,37 @@ void main() {
     expectAt(Routes.workout);
   });
 
-  testWidgets('the calculators row opens the calculators', (tester) async {
-    await start(tester, programs: planned);
+  group('the calculators row', () {
+    testWidgets('opens the calculators for Premium', (tester) async {
+      await start(
+        tester,
+        programs: planned,
+        premium: const EntitlementActive(Entitlement(isActive: true)),
+      );
+      await reveal(tester, find.text('Calculators'));
+      expect(find.text('Premium'), findsNothing);
 
-    await tap(tester, find.text('Calculators'));
+      await tap(tester, find.text('Calculators'));
 
-    expectAt(Routes.calculators);
+      expectAt(Routes.calculators);
+    });
+
+    testWidgets('is tagged Premium for a free user; the pages ask', (
+      tester,
+    ) async {
+      await start(
+        tester,
+        programs: planned,
+        premium: const EntitlementInactive(),
+      );
+      await reveal(tester, find.text('Calculators'));
+      expect(find.widgetWithText(ForgeTag, 'Premium'), findsOneWidget);
+
+      await tap(tester, find.text('Calculators'));
+
+      expectAt(Routes.calculators);
+      expect(find.text('at ${Routes.paywall}'), findsNothing);
+    });
   });
 
   testWidgets('a rest day reads the steps for its walk', (tester) async {

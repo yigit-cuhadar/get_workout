@@ -66,6 +66,7 @@ import '../features/strength/presentation/strength_list_page.dart';
 import '../features/subscription/domain/paywall_moment.dart';
 import '../features/subscription/presentation/paywall_page.dart';
 import '../features/subscription/presentation/premium.dart';
+import '../features/subscription/presentation/premium_page_gate.dart';
 import '../features/today/presentation/today_page.dart';
 import '../features/volume/presentation/volume_page.dart';
 import '../features/workout/domain/workout.dart';
@@ -666,22 +667,38 @@ GoRouter buildRouter(
                 'calculators',
                 path: 'calculators',
                 pageBuilder: (_, state) =>
-                    _pushed(state, const CalculatorsPage()),
+                    _pushed(state, _calculator(const CalculatorsPage())),
                 routes: [
-                  _page('calories', 'calories', const CaloriesPage()),
-                  _page('body_fat', 'body-fat', const BodyFatPage()),
-                  _page('one_rep_max', 'one-rep-max', const OneRepMaxPage()),
+                  _page(
+                    'calories',
+                    'calories',
+                    _calculator(const CaloriesPage()),
+                  ),
+                  _page(
+                    'body_fat',
+                    'body-fat',
+                    _calculator(const BodyFatPage()),
+                  ),
+                  _page(
+                    'one_rep_max',
+                    'one-rep-max',
+                    _calculator(const OneRepMaxPage()),
+                  ),
                   _route(
                     'plates',
                     path: 'plates',
                     pageBuilder: (_, state) =>
-                        _pushed(state, const PlatesPage()),
+                        _pushed(state, _calculator(const PlatesPage())),
                     routes: [
                       _page('bar_plates', 'bar-plates', const BarPlatesPage()),
                     ],
                   ),
-                  _page('macros', 'macros', const MacrosPage()),
-                  _page('body_indices', 'bmi-ffmi', const BodyIndicesPage()),
+                  _page('macros', 'macros', _calculator(const MacrosPage())),
+                  _page(
+                    'body_indices',
+                    'bmi-ffmi',
+                    _calculator(const BodyIndicesPage()),
+                  ),
                 ],
               ),
               _feedback(FeedbackSource.rating),
@@ -1211,6 +1228,10 @@ Page<void> _overFlow(BuildContext context, GoRouterState state, Widget page) =>
     Theme.of(context).platform == TargetPlatform.iOS
     ? SheetPage(key: state.pageKey, child: page)
     : AppPage(key: state.pageKey, fullscreenDialog: true, child: page);
+
+/// A calculators page, Premium however it is reached.
+Widget _calculator(Widget page) =>
+    PremiumPageGate(feature: PremiumFeature.calculators, child: page);
 
 GoRoute _page(String screen, String path, Widget page) =>
     _route(screen, path: path, pageBuilder: (_, state) => _pushed(state, page));
