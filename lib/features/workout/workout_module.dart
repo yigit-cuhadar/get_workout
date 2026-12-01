@@ -131,6 +131,8 @@ class WorkoutModule implements FeatureModule {
           programs: sl(),
           catalogue: sl(),
           watchSettings: sl(),
+          saveStep: sl(),
+          watchPremium: sl(),
           loadPlates: sl(),
           scheduleEndNotice: sl(),
           cancelEndNotice: sl(),

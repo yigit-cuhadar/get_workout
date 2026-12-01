@@ -179,6 +179,33 @@ void main() {
       expect(saved.effortScale, EffortScale.rir);
     });
 
+    testWidgets('progression is a described choice, Suggest the default', (
+      tester,
+    ) async {
+      await pump(tester, const WorkoutSettingsGroups());
+      expect(find.text('Suggest (default)'), findsOneWidget);
+      await tester.tap(find.text('Progression'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Shows today\'s target and why; Use fills your sets.'),
+        findsOneWidget,
+      );
+      expect(
+        tester
+            .widget<ChoiceGrid>(find.byType(ChoiceGrid))
+            .options
+            .map((option) => option.label),
+        ['Off', 'Suggest (default)', 'Auto-fill'],
+      );
+      await tester.tap(find.text('Auto-fill'));
+      await tester.pumpAndSettle();
+
+      final saved =
+          verify(() => settings.update(captureAny())).captured.single
+              as UserSettings;
+      expect(saved.progression, ProgressionMode.autofill);
+    });
+
     testWidgets('the rest sound is picked in a choice sheet', (tester) async {
       await pump(tester, const RestTimerSettingsPage());
       await tester.tap(find.text('Rest sound and vibration'));

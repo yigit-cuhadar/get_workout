@@ -1,9 +1,11 @@
 import 'dart:math' as math;
 
+import 'package:forge_core/forge_core.dart';
+
 import '../../exercises/domain/vocabulary.dart';
 import '../../programs/domain/program.dart';
-import '../../settings/domain/user_settings.dart';
 import 'exercise_stats.dart';
+import 'set_logging.dart';
 import 'workout.dart';
 
 /// The best of [sets]' working sets for [type], or null without one: the
@@ -29,64 +31,289 @@ int _compare(WorkoutSet a, WorkoutSet b, LoggingType type) {
   return (a.durationS ?? 0).compareTo(b.durationS ?? 0);
 }
 
-/// A heavier load for [exercise] when [last] time every working set
-/// reached the top of its program rep range: the heaviest of them one step
-/// up, in kg, with the [reps] they hit. The step is the exercise's
-/// [incrementKg] (in lb rounded to 2.5 lb, at least 2.5), else [unit]'s
-/// weight step. Only for exercises lifting a load for reps with a rep
-/// range; null otherwise.
-({double kg, int reps})? progression(
-  WorkoutExercise exercise,
-  LastSession? last,
-  WeightUnit unit, {
-  double? incrementKg,
-}) {
-  final top = exercise.goal?.repMax;
-  if (exercise.loggingType != LoggingType.weightReps ||
-      top == null ||
-      last == null) {
-    return null;
+/// Why today's target is what it is.
+enum ProgressionReason {
+  /// Every set reached the top of the range without Max or Failed effort:
+  /// one step up, reps back to the bottom.
+  stepUp,
+
+  /// Some sets fell short of the top: the same load, one more rep on them.
+  addRep,
+
+  /// Every set reached the top but one was at Max or Failed: repeat it.
+  heldAtLimit,
+
+  /// Below the range or Failed two workouts in a row: the same again.
+  hold,
+
+  /// Three in a row: 10 % lighter.
+  deload,
+
+  /// A timed set: 5 s longer.
+  addTime,
+
+  /// Reps without a load to add: one more rep.
+  addBodyweightRep,
+
+  /// No rep range to progress through: last time's values.
+  repeatLast,
+}
+
+/// Today's target for an exercise, derived from its last workout; see
+/// [progressionTarget].
+class ProgressionTarget extends Equatable {
+  const ProgressionTarget({
+    required this.sets,
+    required this.reason,
+    this.setsDone = 0,
+    this.topReps,
+    this.range,
+  });
+
+  /// The values for each non-warm-up set of last time in order, as the
+  /// suggestion of the working set at that position (a drop set keeps its
+  /// values).
+  final List<SetValues> sets;
+  final ProgressionReason reason;
+
+  /// How many working sets last time had and the top of the rep range:
+  /// what the reason is told with.
+  final int setsDone;
+  final int? topReps;
+
+  /// The program's rep range, shown as the reps of a step up.
+  final ({int low, int high})? range;
+
+  /// The heaviest weight asked, null when no set has one.
+  double? get weightKg {
+    final weights = [
+      for (final set in sets)
+        if (set.weightKg != null && set.weightKg! > 0) set.weightKg!,
+    ];
+    return weights.isEmpty ? null : weights.reduce(math.max);
   }
-  final working = [
+
+  /// The reps asked: the range a step up goes back to, else the lowest
+  /// and highest of the sets; null for timed sets.
+  ({int low, int high})? get reps {
+    if (reason == ProgressionReason.stepUp && range != null) return range;
+    final reps = [
+      for (final set in sets)
+        if (set.reps != null) set.reps!,
+    ];
+    return reps.isEmpty
+        ? null
+        : (low: reps.reduce(math.min), high: reps.reduce(math.max));
+  }
+
+  /// The longest duration asked, null for rep sets.
+  int? get durationS {
+    final durations = [
+      for (final set in sets)
+        if (set.durationS != null) set.durationS!,
+    ];
+    return durations.isEmpty ? null : durations.reduce(math.max);
+  }
+
+  @override
+  List<Object?> get props => [sets, reason, setsDone, topReps, range];
+}
+
+/// How much sooner a target is a deload than a hold: workouts in a row
+/// that missed.
+const _holdAfter = 2;
+const _deloadAfter = 3;
+
+/// Today's target for an exercise of [type] from its [stats]: null without a
+/// last workout or without a working set to base it on. [repMin] and
+/// [repMax] are the program item's rep range (a free workout has none) and
+/// [stepKg] the weight step (see [progressionStep]).
+///
+/// Per working set of last time: every set at the top of the range and none
+/// at Max or Failed effort goes one step up with reps back at the bottom;
+/// otherwise the same weight with one more rep on the sets below the top.
+/// Workouts in a row at that weight that ended below the range or Failed
+/// hold it from the second, and from the third make it 10 % lighter,
+/// rounded to the step. Timed sets add 5 s, reps without a load one rep,
+/// and without a range the target is last time's.
+///
+/// The latest workout is judged on its sets; the ones before it only on
+/// their best set from [ExerciseStats.history], which has no effort, so
+/// they miss only by falling below the range.
+ProgressionTarget? progressionTarget({
+  required LoggingType type,
+  required ExerciseStats? stats,
+  required double stepKg,
+  int? repMin,
+  int? repMax,
+}) {
+  final last = stats?.last;
+  if (stats == null || last == null) return null;
+  final sets = [
     for (final set in last.sets)
       if (!set.isWarmup) set,
   ];
-  if (working.isEmpty ||
-      working.any(
-        (set) =>
-            (set.reps ?? 0) < top || set.weightKg == null || set.weightKg! <= 0,
-      )) {
-    return null;
+  if (sets.isEmpty) return null;
+  SetValues same(WorkoutSet set) =>
+      (weightKg: set.weightKg, reps: set.reps, durationS: set.durationS);
+  ProgressionTarget target(
+    ProgressionReason reason,
+    SetValues Function(WorkoutSet set) change, {
+    int? top,
+  }) => ProgressionTarget(
+    sets: [
+      for (final set in sets)
+        set.type == SetType.drop ? same(set) : change(set),
+    ],
+    reason: reason,
+    setsDone: sets.length,
+    topReps: top,
+  );
+
+  if (type.isDurationBased) {
+    return target(
+      ProgressionReason.addTime,
+      (set) => (
+        weightKg: set.weightKg,
+        reps: null,
+        durationS: set.durationS == null
+            ? null
+            : math.min(
+                set.durationS! + _extraSeconds,
+                WorkoutLimits.maxDurationS,
+              ),
+      ),
+    );
   }
-  final heaviest = working
-      .map((set) => set.weightKg!)
-      .reduce((a, b) => a > b ? a : b);
-  return (
-    kg: unit.toKg(unit.shownFromKg(heaviest) + _step(unit, incrementKg)),
-    reps: top,
+  final lifted =
+      type.logsLoad &&
+      sets.any((set) => set.weightKg != null && set.weightKg! > 0);
+  if (!lifted) {
+    return target(
+      ProgressionReason.addBodyweightRep,
+      (set) => (
+        weightKg: set.weightKg,
+        reps: set.reps == null
+            ? null
+            : math.min(set.reps! + 1, WorkoutLimits.maxReps),
+        durationS: null,
+      ),
+    );
+  }
+
+  final core = [
+    for (final set in sets)
+      if (set.type == SetType.normal && set.reps != null) set,
+  ];
+  if (core.isEmpty) return null;
+  final range = repMin != null && repMax != null
+      ? (low: repMin, high: repMax)
+      : null;
+  final heaviest = core.map((set) => set.weightKg ?? 0).reduce(math.max);
+  final failed = core.any((set) => set.toFailure);
+  final misses = _missesInARow(
+    last,
+    stats.history,
+    heaviest: heaviest,
+    repMin: repMin,
+    latestMissed:
+        failed || (repMin != null && core.every((set) => set.reps! < repMin)),
+  );
+
+  if (misses >= _deloadAfter) {
+    return target(
+      ProgressionReason.deload,
+      (set) => (
+        weightKg: _deloaded(set.weightKg, stepKg),
+        reps: repMin ?? set.reps,
+        durationS: null,
+      ),
+      top: repMax,
+    );
+  }
+  if (misses >= _holdAfter) {
+    return target(ProgressionReason.hold, (set) => same(set), top: repMax);
+  }
+  if (repMax == null) {
+    return target(ProgressionReason.repeatLast, (set) => same(set));
+  }
+  if (core.every((set) => set.reps! >= repMax)) {
+    if (failed || core.any((set) => set.rir == 0)) {
+      return target(
+        ProgressionReason.heldAtLimit,
+        (set) => same(set),
+        top: repMax,
+      );
+    }
+    return ProgressionTarget(
+      sets: [
+        for (final set in sets)
+          set.type == SetType.drop
+              ? same(set)
+              : (
+                  weightKg: (set.weightKg ?? 0) + stepKg,
+                  reps: repMin ?? repMax,
+                  durationS: null,
+                ),
+      ],
+      reason: ProgressionReason.stepUp,
+      setsDone: sets.length,
+      topReps: repMax,
+      range: range,
+    );
+  }
+  return target(
+    ProgressionReason.addRep,
+    (set) => (
+      weightKg: set.weightKg,
+      reps: set.reps == null
+          ? null
+          : set.reps! < repMax
+          ? set.reps! + 1
+          : set.reps,
+      durationS: null,
+    ),
+    top: repMax,
   );
 }
 
-/// One progression step in [unit]: see [progression].
-double _step(WeightUnit unit, double? incrementKg) {
-  if (incrementKg == null || incrementKg <= 0) return unit.weightStep;
-  return switch (unit) {
-    WeightUnit.kg => incrementKg,
-    WeightUnit.lb => math.max(
-      2.5,
-      (unit.fromKg(incrementKg) / 2.5).round() * 2.5,
-    ),
-  };
+const _extraSeconds = 5;
+
+/// [kg] 10 % lighter rounded to a multiple of [stepKg], and at least one
+/// step lighter, never below 0.
+double? _deloaded(double? kg, double stepKg) {
+  if (kg == null || kg <= 0) return kg;
+  final rounded = (kg * 0.9 / stepKg).round() * stepKg;
+  return math.max(0, rounded < kg ? rounded : kg - stepKg);
 }
 
-/// Whether a working set of [exercise] not done yet lifts less than [kg]
-/// (or nothing yet), so the progression still has something to fill.
-bool progressionOpen(WorkoutExercise exercise, double kg) => exercise.sets.any(
-  (set) =>
-      !set.isWarmup &&
-      !set.done &&
-      (set.weightKg == null || set.weightKg! < kg - _epsilonKg),
-);
-
-/// Below any weight a field can show.
-const _epsilonKg = 1e-6;
+/// How many workouts in a row, the latest first, ended below the range or
+/// Failed at [heaviest]'s weight (the latest's [latestMissed], the ones
+/// before from their best set in [history]).
+int _missesInARow(
+  LastSession last,
+  List<HistoryPoint> history, {
+  required double heaviest,
+  required int? repMin,
+  required bool latestMissed,
+}) {
+  if (!latestMissed) return 0;
+  var misses = 1;
+  final before = [
+    for (final point in history)
+      if (point.workoutId != last.workoutId && point.date.isBefore(last.date))
+        point,
+  ];
+  for (final point in before.reversed) {
+    final best = point.bestSet;
+    if (repMin == null ||
+        best?.weightKg == null ||
+        best?.reps == null ||
+        (best!.weightKg! - heaviest).abs() > 0.01 ||
+        best.reps! >= repMin) {
+      break;
+    }
+    misses++;
+  }
+  return misses;
+}

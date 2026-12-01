@@ -34,6 +34,12 @@ class FirestoreSettingsRepository implements SettingsRepository {
   };
 
   /// [WeekStart.automatic] is stored as no value.
+  /// [ProgressionMode.suggest] is stored as no value.
+  static const _progressionCodes = {
+    ProgressionMode.off: 'off',
+    ProgressionMode.autofill: 'autofill',
+  };
+
   static const _weekStartCodes = {
     WeekStart.monday: 'monday',
     WeekStart.sunday: 'sunday',
@@ -74,20 +80,24 @@ class FirestoreSettingsRepository implements SettingsRepository {
   };
 
   @override
-  Stream<UserSettings> watchSettings(String uid) =>
-      _user(uid)
-          .snapshots()
-          .map((snap) => _fromMap(snap.data()?['settings']))
-          .transform(
-            StreamTransformer.fromHandlers(
-              handleError: (error, stack, sink) {
-                final failure =
-                    mapFirebaseError(error) ?? UnknownFailure('$error', error);
-                Log.e('settings', failure.message, error, stack);
-                sink.addError(failure, stack);
-              },
-            ),
-          );
+  Stream<UserSettings> watchSettings(String uid) => _user(uid)
+      .snapshots()
+      .map(
+        (snap) => _fromMap(
+          snap.data()?['settings'],
+          snap.data()?['progressionSteps'],
+        ),
+      )
+      .transform(
+        StreamTransformer.fromHandlers(
+          handleError: (error, stack, sink) {
+            final failure =
+                mapFirebaseError(error) ?? UnknownFailure('$error', error);
+            Log.e('settings', failure.message, error, stack);
+            sink.addError(failure, stack);
+          },
+        ),
+      );
 
   @override
   Future<Result<void>> saveSettings(String uid, UserSettings settings) => guard(
@@ -99,7 +109,7 @@ class FirestoreSettingsRepository implements SettingsRepository {
   DocumentReference<Map<String, dynamic>> _user(String uid) =>
       _firestore.collection('users').doc(uid);
 
-  UserSettings _fromMap(Object? raw) {
+  UserSettings _fromMap(Object? raw, Object? steps) {
     final map = raw is Map ? raw : const <String, Object?>{};
     return UserSettings(
       weightUnit: _decode(_weightCodes, map['weightUnit'], defaults.weightUnit),
@@ -117,6 +127,12 @@ class FirestoreSettingsRepository implements SettingsRepository {
         final bool ask => ask,
         _ => defaults.askEffort,
       },
+      progression: switch (map['progression']) {
+        'off' => ProgressionMode.off,
+        'autofill' => ProgressionMode.autofill,
+        _ => ProgressionMode.suggest,
+      },
+      progressionSteps: _steps(steps),
       weekStart: _decode(_weekStartCodes, map['weekStart'], defaults.weekStart),
       language: _decode(_languageCodes, map['language'], defaults.language),
       restTimer: _restTimer(map['restTimer']),
@@ -143,10 +159,32 @@ class FirestoreSettingsRepository implements SettingsRepository {
     );
   }
 
-  /// The week start, language, the plates switch and fold, bars, plates,
-  /// tracked measurements and the Strength card's exercise are written only
-  /// while chosen or customised; deleting them returns the user to the
-  /// default. Seen tips are only ever added, by [markTipSeen].
+  @override
+  Future<Result<void>> saveProgressionStep(
+    String uid,
+    String exerciseId,
+    double? kg,
+  ) => guard(
+    () => _user(uid).set({
+      'progressionSteps': {exerciseId: kg ?? FieldValue.delete()},
+    }, SetOptions(merge: true)),
+    mapper: mapFirebaseError,
+  );
+
+  /// Entries that are not a positive finite number are dropped.
+  static Map<String, double> _steps(Object? raw) => raw is Map
+      ? {
+          for (final MapEntry(:key, :value) in raw.entries)
+            if (key is String && value is num && value.isFinite && value > 0)
+              key: value.toDouble(),
+        }
+      : const {};
+
+  /// The progression mode, week start, language, the plates switch and
+  /// fold, bars, plates, tracked measurements and the Strength card's
+  /// exercise are written only while chosen or customised; deleting them
+  /// returns the user to the default. Seen tips are only ever added, by
+  /// [markTipSeen].
   @override
   Future<Result<void>> markTipSeen(String uid, Tip tip) => guard(
     () => _user(uid).set({
@@ -163,6 +201,8 @@ class FirestoreSettingsRepository implements SettingsRepository {
     'themeMode': _themeCodes[settings.themePreference],
     'effortScale': _effortCodes[settings.effortScale],
     'askEffort': settings.askEffort,
+    'progression':
+        _progressionCodes[settings.progression] ?? FieldValue.delete(),
     'weekStart': _weekStartCodes[settings.weekStart] ?? FieldValue.delete(),
     'language': _languageCodes[settings.language] ?? FieldValue.delete(),
     'restTimer': {

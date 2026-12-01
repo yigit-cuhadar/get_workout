@@ -20,6 +20,9 @@ import 'package:get_workout/features/settings/domain/settings_usecases.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/workout/domain/effort.dart';
 import 'package:get_workout/features/workout/domain/exercise_stats.dart';
+import 'package:get_workout/features/workout/domain/progression.dart';
+import 'package:get_workout/features/workout/domain/progression_card.dart';
+import 'package:get_workout/features/workout/domain/progression_step.dart';
 import 'package:get_workout/features/workout/domain/rest.dart';
 import 'package:get_workout/features/workout/domain/workout.dart';
 import 'package:get_workout/features/workout/domain/workout_repository.dart';
@@ -29,6 +32,7 @@ import 'package:get_workout/features/workout/presentation/active_workout_cubit.d
 import 'package:get_workout/features/workout/presentation/workout_editor.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../features/programs/fixtures.dart' show FixedPremium;
 import '../../fake_time.dart';
 import 'fixtures.dart';
 import '../../fake_analytics.dart';
@@ -99,6 +103,8 @@ void main() {
   late MockEndNotice endNotice;
   late RecordingTelemetry telemetry;
   var clock = now;
+  bool? premium = true;
+  late List<(String, double?)> pickedSteps;
   const retryDelay = Duration(milliseconds: 10);
 
   setUpAll(() {
@@ -112,6 +118,8 @@ void main() {
 
   setUp(() {
     clock = now;
+    premium = true;
+    pickedSteps = [];
     telemetry = RecordingTelemetry();
     users = StreamController<AuthUser?>();
     store = MockStore();
@@ -190,6 +198,14 @@ void main() {
     final settingsRepository = MockSettingsRepository();
     when(() => settingsRepository.watchSettings(any()))
         .thenAnswer((_) => settings.stream);
+    when(() => settingsRepository.saveProgressionStep(any(), any(), any()))
+        .thenAnswer((call) async {
+          pickedSteps.add((
+            call.positionalArguments[1] as String,
+            call.positionalArguments[2] as double?,
+          ));
+          return const Ok(null);
+        });
     return ActiveWorkoutCubit(
       analytics: fakeAnalytics(telemetry),
       watchAuthUser: WatchAuthUser(auth),
@@ -211,6 +227,8 @@ void main() {
       programs: programs,
       catalogue: catalogue,
       watchSettings: WatchSettings(settingsRepository),
+      saveStep: SaveProgressionStep(settingsRepository),
+      watchPremium: WatchPremium(FixedPremium(premium)),
       loadPlates: const LoadPlates(),
       clock: () => clock,
       retryDelay: retryDelay,
@@ -227,6 +245,8 @@ void main() {
     bool warmups = false,
     WarmupSettings warmupSettings = const WarmupSettings(),
     WeightUnit unit = WeightUnit.kg,
+    ProgressionMode progression = ProgressionMode.suggest,
+    Map<String, double> steps = const {},
     bool settingsArrive = true,
   }) async {
     when(() => store.load(user.id))
@@ -239,6 +259,8 @@ void main() {
       UserSettings(
         weightUnit: unit,
         lengthUnit: LengthUnit.cm,
+        progression: progression,
+        progressionSteps: steps,
         warmups: warmups
             ? warmupSettings
             : const WarmupSettings(scheme: WarmupScheme.off),
@@ -274,7 +296,7 @@ void main() {
       when(() => store.load('u2')).thenAnswer((_) => load.future);
       users.add(bob);
       await pumpEventQueue();
-      expect(cubit.state, const ActiveWorkoutState());
+      expect(cubit.state, const ActiveWorkoutState(premium: true));
       load.complete(const Ok(LocalWorkouts()));
       await pumpEventQueue();
       expect(cubit.state.status, WorkoutStatus.none);
@@ -2214,38 +2236,194 @@ void main() {
     }
 
     group('progression', () {
-      test('one step up once every set hit the top of the range', () async {
-        final cubit = await legsDay();
-        await lastTime([lift(100, 12), lift(97.5, 12)]);
-        expect(cubit.progressionFor(0), (kg: 102.5, reps: 12));
-        await cubit.close();
-      });
+      ProgressionCard? card(ActiveWorkoutCubit cubit) =>
+          cubit.progressionCard(0);
 
-      test('none while a set fell short', () async {
-        final cubit = await legsDay();
-        await lastTime([lift(100, 12), lift(100, 11)]);
-        expect(cubit.progressionFor(0), isNull);
-        await cubit.close();
-      });
+      test(
+        'offers one step up once every set hit the top of the range',
+        () async {
+          final cubit = await legsDay();
+          await lastTime([lift(100, 12), lift(97.5, 12)]);
+          final offer = cubit.state.offers['squat']!;
+          expect([for (final s in offer.target.sets) s.weightKg], [102.5, 100]);
+          expect(offer.target.reason, ProgressionReason.stepUp);
+          expect(offer.step, (kg: 2.5, source: StepSource.equipment));
+          expect(card(cubit)!.kind, ProgressionCardKind.suggest);
+          await cubit.close();
+        },
+      );
 
-      test('in pounds one 5 lb step', () async {
-        final cubit = await signedIn(unit: WeightUnit.lb);
+      test('uses the step the user picked for the exercise', () async {
+        final cubit = await signedIn(steps: const {'squat': 1.25});
         await cubit.startProgramDay(legs, 0, name: 'Legs', language: 'en');
-        await lastTime([lift(WeightUnit.lb.toKg(225), 12)]);
-        final kg = cubit.progressionFor(0)!.kg;
-        expect(WeightUnit.lb.fromKg(kg), closeTo(230, 1e-9));
+        await lastTime([lift(100, 12), lift(100, 12)]);
+        expect(cubit.state.offers['squat']!.step.kg, 1.25);
+        expect(cubit.state.offers['squat']!.automatic.kg, 2.5);
         await cubit.close();
       });
 
-      test('fills the working sets not done, then goes', () async {
+      test('saves a picked step, and Automatic removes it', () async {
+        final cubit = await legsDay();
+        await cubit.pickProgressionStep(0, 2);
+        await cubit.pickProgressionStep(0, null);
+        expect(pickedSteps, [('squat', 2.0), ('squat', null)]);
+        await cubit.close();
+      });
+
+      test('has no offer without a last workout', () async {
+        final cubit = await legsDay();
+        expect(cubit.state.offers, isEmpty);
+        expect(card(cubit), isNull);
+        await cubit.close();
+      });
+
+      test('has none while off', () async {
+        final cubit = await signedIn(progression: ProgressionMode.off);
+        await cubit.startProgramDay(legs, 0, name: 'Legs', language: 'en');
+        await lastTime([lift(100, 12), lift(100, 12)]);
+        expect(cubit.state.offers, isEmpty);
+        expect(card(cubit), isNull);
+        await cubit.close();
+      });
+
+      test('Use fills the working sets not done, then the card goes', () async {
         final cubit = await legsDay();
         await lastTime([lift(100, 12), lift(100, 12)]);
         cubit
           ..toggleDone(first)
-          ..applyProgression(0, 102.5);
+          ..useProgression(0);
         final sets = cubit.state.workout!.exercises[0].sets;
         expect([for (final s in sets) s.weightKg], [100, 102.5]);
-        expect(cubit.progressionFor(0), isNull);
+        expect([for (final s in sets) s.reps], [12, 5]);
+        expect(card(cubit), isNull);
+        await cubit.close();
+      });
+
+      test('Not today hides it for the exercise in this workout', () async {
+        final cubit = await legsDay();
+        await lastTime([lift(100, 12), lift(100, 12)]);
+        expect(card(cubit), isNotNull);
+        cubit.hideProgression(0);
+        expect(card(cubit), isNull);
+        await cubit.close();
+      });
+
+      test('the card goes once no working set is left to do', () async {
+        final cubit = await legsDay();
+        await lastTime([lift(100, 12), lift(100, 12)]);
+        cubit
+          ..toggleDone(first)
+          ..toggleDone(second);
+        expect(card(cubit), isNull);
+        await cubit.close();
+      });
+
+      test('Not today is forgotten with the workout', () async {
+        final cubit = await legsDay();
+        await lastTime([lift(100, 12), lift(100, 12)]);
+        cubit.hideProgression(0);
+        await cubit.discard();
+        await cubit.startProgramDay(legs, 0, name: 'Legs', language: 'en');
+        expect(card(cubit)!.kind, ProgressionCardKind.suggest);
+        await cubit.close();
+      });
+
+      group('auto-fill', () {
+        Future<ActiveWorkoutCubit> autofill() async {
+          final cubit = await signedIn(progression: ProgressionMode.autofill);
+          await cubit.startProgramDay(legs, 0, name: 'Legs', language: 'en');
+          await lastTime([lift(100, 12), lift(100, 12)]);
+          return cubit;
+        }
+
+        test('suggests the target and says so', () async {
+          final cubit = await autofill();
+          expect(card(cubit)!.kind, ProgressionCardKind.autofilled);
+          expect(cubit.state.suggestion(first).weightKg, 102.5);
+          expect(cubit.state.suggestion(first).reps, 5);
+          expect(cubit.state.lastTime(first)!.weightKg, 100);
+          await cubit.close();
+        });
+
+        test('Undo gives last time\'s suggestion back', () async {
+          final cubit = await autofill();
+          cubit.undoProgression(0);
+          expect(card(cubit), isNull);
+          expect(cubit.state.suggestion(first).weightKg, 100);
+          await cubit.close();
+        });
+      });
+
+      group('for a free user', () {
+        Future<ActiveWorkoutCubit> free() async {
+          premium = false;
+          final cubit = await signedIn();
+          await cubit.startProgramDay(legs, 0, name: 'Legs', language: 'en');
+          await lastTime([lift(100, 12), lift(100, 12)]);
+          return cubit;
+        }
+
+        test('is the locked card and never fills', () async {
+          final cubit = await free();
+          expect(card(cubit)!.kind, ProgressionCardKind.locked);
+          expect(cubit.state.suggestion(first).weightKg, 100);
+          await cubit.close();
+        });
+
+        test('even with auto-fill chosen', () async {
+          premium = false;
+          final cubit = await signedIn(progression: ProgressionMode.autofill);
+          await cubit.startProgramDay(legs, 0, name: 'Legs', language: 'en');
+          await lastTime([lift(100, 12), lift(100, 12)]);
+          expect(card(cubit)!.kind, ProgressionCardKind.locked);
+          expect(cubit.state.suggestion(first).weightKg, 100);
+          await cubit.close();
+        });
+
+        test(
+          'closing it hides it on every exercise until the next workout',
+          () async {
+            premium = false;
+            final cubit = await signedIn();
+            final both = Program(
+              id: 'p2',
+              name: 'Both',
+              days: [
+                ProgramDay(items: [item('squat', sets: 2), item('bench')]),
+              ],
+            );
+            await cubit.startProgramDay(both, 0, name: 'Both', language: 'en');
+            for (final id in ['squat', 'bench']) {
+              stats.putIfAbsent(id, StreamController<ExerciseStats?>.broadcast);
+              stats[id]!.add(
+                applyWorkout(
+                  null,
+                  workout('w0', [
+                    exercise(id, [lift(100, 12)]),
+                  ]),
+                  id,
+                ),
+              );
+            }
+            await pumpEventQueue();
+            expect(card(cubit)!.kind, ProgressionCardKind.locked);
+            expect(cubit.progressionCard(1)!.kind, ProgressionCardKind.locked);
+            cubit.dismissProgressionLock();
+            expect(card(cubit), isNull);
+            expect(cubit.progressionCard(1), isNull);
+            await cubit.discard();
+            await cubit.startProgramDay(both, 0, name: 'Both', language: 'en');
+            expect(card(cubit)!.kind, ProgressionCardKind.locked);
+            await cubit.close();
+          },
+        );
+      });
+
+      test('while Premium is unknown nothing is locked', () async {
+        premium = null;
+        final cubit = await legsDay();
+        await lastTime([lift(100, 12), lift(100, 12)]);
+        expect(card(cubit)!.kind, ProgressionCardKind.suggest);
         await cubit.close();
       });
     });

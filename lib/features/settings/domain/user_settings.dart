@@ -14,6 +14,10 @@ enum ThemePreference { system, light, dark }
 /// (RIR) whichever is shown; see `EffortScaleSteps`.
 enum EffortScale { byFeel, rir, rpe }
 
+/// What the workout does with today's progression target (Premium): nothing
+/// beyond last time's values, offer it on the exercise card, or fill it in.
+enum ProgressionMode { off, suggest, autofill }
+
 /// The first day of the week everywhere in the app (`settings.weekStart`).
 enum WeekStart {
   /// The phone's, from its region (which may give Friday too).
@@ -460,6 +464,8 @@ class UserSettings extends Equatable {
     this.themePreference = ThemePreference.system,
     this.effortScale = EffortScale.byFeel,
     this.askEffort = true,
+    this.progression = ProgressionMode.suggest,
+    this.progressionSteps = const {},
     this.weekStart = WeekStart.automatic,
     this.language = AppLanguage.automatic,
     this.restTimer = const RestTimerSettings(),
@@ -498,6 +504,15 @@ class UserSettings extends Equatable {
   /// Whether ticking a working set asks its effort; off, efforts are still
   /// shown and picked in [effortScale].
   final bool askEffort;
+
+  /// `settings.progression`; absent reads as [ProgressionMode.suggest].
+  final ProgressionMode progression;
+
+  /// The weight step in kg the user picked per exercise id for its
+  /// progression. Kept as `progressionSteps` on the user document beside
+  /// `settings`, so [UpdateSettings] never writes it (see
+  /// `SaveProgressionStep`).
+  final Map<String, double> progressionSteps;
   final WeekStart weekStart;
   final AppLanguage language;
   final RestTimerSettings restTimer;
@@ -607,6 +622,8 @@ class UserSettings extends Equatable {
     ThemePreference? themePreference,
     EffortScale? effortScale,
     bool? askEffort,
+    ProgressionMode? progression,
+    Map<String, double>? progressionSteps,
     WeekStart? weekStart,
     AppLanguage? language,
     RestTimerSettings? restTimer,
@@ -631,6 +648,8 @@ class UserSettings extends Equatable {
     themePreference: themePreference ?? this.themePreference,
     effortScale: effortScale ?? this.effortScale,
     askEffort: askEffort ?? this.askEffort,
+    progression: progression ?? this.progression,
+    progressionSteps: progressionSteps ?? this.progressionSteps,
     weekStart: weekStart ?? this.weekStart,
     language: language ?? this.language,
     restTimer: restTimer ?? this.restTimer,
@@ -672,6 +691,8 @@ class UserSettings extends Equatable {
     themePreference: themePreference,
     effortScale: effortScale,
     askEffort: askEffort,
+    progression: progression,
+    progressionSteps: progressionSteps,
     weekStart: weekStart,
     language: language,
     restTimer: restTimer,
@@ -694,6 +715,8 @@ class UserSettings extends Equatable {
     themePreference,
     effortScale,
     askEffort,
+    progression,
+    progressionSteps,
     weekStart,
     language,
     restTimer,

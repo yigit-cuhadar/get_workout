@@ -8,8 +8,6 @@ import 'package:get_workout/features/workout/domain/workout.dart';
 import 'fixtures.dart';
 
 void main() {
-  const kg = WeightUnit.kg;
-
   group('the best set', () {
     test('is the heaviest, then the one with most reps', () {
       final best = bestSet([
@@ -45,75 +43,236 @@ void main() {
     });
   });
 
-  group('the progression', () {
-    final squat = exercise('squat', const [
-      WorkoutSet(),
-    ]).copyWith(goal: () => item('squat', repMin: 6, repMax: 8));
-
+  group('the target', () {
     LastSession last(List<WorkoutSet> sets) =>
-        LastSession(date: DateTime(2026, 11, 6), workoutId: 'w0', sets: sets);
+        LastSession(date: DateTime(2026, 11, 6), workoutId: 'w3', sets: sets);
 
-    test('needs every working set at the top of the range', () {
-      expect(progression(squat, last([lift(80, 8), lift(80, 8)]), kg), (
-        kg: 82.5,
-        reps: 8,
-      ));
-      expect(progression(squat, last([lift(80, 8), lift(80, 7)]), kg), isNull);
-    });
+    HistoryPoint point(String id, int day, double kg, int reps) => HistoryPoint(
+      date: DateTime(2026, 11, day),
+      workoutId: id,
+      bestSet: (weightKg: kg, reps: reps, durationS: null),
+    );
 
-    test("steps by the exercise's increment when it has one", () {
-      final sets = last([lift(20, 8)]);
-      expect(progression(squat, sets, kg, incrementKg: 1.25), (
-        kg: 21.25,
-        reps: 8,
-      ));
-      expect(progression(squat, sets, kg, incrementKg: 5), (kg: 25.0, reps: 8));
-      expect(progression(squat, sets, kg, incrementKg: 0), (kg: 22.5, reps: 8));
-    });
+    /// Squat 6-8 unless said otherwise.
+    ProgressionTarget? target(
+      List<WorkoutSet> sets, {
+      List<HistoryPoint> history = const [],
+      LoggingType type = LoggingType.weightReps,
+      int? repMin = 6,
+      int? repMax = 8,
+      double step = 2.5,
+    }) => progressionTarget(
+      type: type,
+      stats: ExerciseStats(last: last(sets), history: history),
+      stepKg: step,
+      repMin: repMin,
+      repMax: repMax,
+    );
 
-    test('in lb the increment rounds to 2.5 lb, at least 2.5', () {
-      // 100 lb lifted, typed in lb.
-      final sets = last([lift(WeightUnit.lb.toKg(100), 8)]);
-      double lbOf(({double kg, int reps})? p) =>
-          WeightUnit.lb.shownFromKg(p!.kg);
+    List<double?> weights(ProgressionTarget? target) => [
+      for (final set in target!.sets) set.weightKg,
+    ];
+    List<int?> reps(ProgressionTarget? target) => [
+      for (final set in target!.sets) set.reps,
+    ];
+
+    test('is none without a last workout or a working set', () {
       expect(
-        lbOf(progression(squat, sets, WeightUnit.lb, incrementKg: 2.5)),
-        105,
-      );
-      expect(
-        lbOf(progression(squat, sets, WeightUnit.lb, incrementKg: 1.25)),
-        102.5,
-      );
-      expect(lbOf(progression(squat, sets, WeightUnit.lb)), 105);
-    });
-
-    test('ignores warm-ups', () {
-      expect(
-        progression(
-          squat,
-          last([lift(40, 5, type: SetType.warmup), lift(80, 8)]),
-          kg,
+        progressionTarget(
+          type: LoggingType.weightReps,
+          stats: null,
+          stepKg: 2.5,
         ),
-        (kg: 82.5, reps: 8),
+        isNull,
       );
+      expect(
+        progressionTarget(
+          type: LoggingType.weightReps,
+          stats: const ExerciseStats(),
+          stepKg: 2.5,
+        ),
+        isNull,
+      );
+      expect(target([lift(40, 8, type: SetType.warmup)]), isNull);
     });
 
-    test('needs a rep range and a load lifted for reps', () {
-      final free = squat.copyWith(goal: () => null);
-      expect(progression(free, last([lift(80, 8)]), kg), isNull);
-      final pullUp = exercise('pull', const [
-        WorkoutSet(),
-      ], type: LoggingType.weightedBodyweight).copyWith(goal: () => squat.goal);
-      expect(progression(pullUp, last([lift(10, 8)]), kg), isNull);
-      expect(progression(squat, null, kg), isNull);
+    test('goes one step up with reps back at the bottom at the top', () {
+      final result = target([lift(80, 8), lift(80, 8), lift(77.5, 9)]);
+      expect(result!.reason, ProgressionReason.stepUp);
+      expect(weights(result), [82.5, 82.5, 80]);
+      expect(reps(result), [6, 6, 6]);
+      expect(result.weightKg, 82.5);
+      expect(result.reps, (low: 6, high: 8));
+      expect(result.topReps, 8);
+      expect(result.setsDone, 3);
     });
 
-    test('stays open while a working set to do lifts less', () {
-      expect(progressionOpen(squat, 82.5), isTrue);
-      final filled = squat.copyWith(
-        sets: [lift(82.5, 0, done: false), lift(80, 8)],
+    test('adds a rep to the sets below the top, same weight', () {
+      final result = target([lift(80, 8), lift(80, 7), lift(80, 6)]);
+      expect(result!.reason, ProgressionReason.addRep);
+      expect(weights(result), [80, 80, 80]);
+      expect(reps(result), [8, 8, 7]);
+      expect(result.reps, (low: 7, high: 8));
+    });
+
+    test('repeats it when the top was reached at Max effort', () {
+      final result = target([lift(80, 8), lift(80, 8).copyWith(rir: () => 0)]);
+      expect(result!.reason, ProgressionReason.heldAtLimit);
+      expect(weights(result), [80, 80]);
+      expect(reps(result), [8, 8]);
+    });
+
+    test('repeats it when the top was reached but Failed', () {
+      final result = target([
+        lift(80, 8),
+        lift(80, 8).copyWith(toFailure: true, rir: () => 0),
+      ]);
+      expect(result!.reason, ProgressionReason.heldAtLimit);
+    });
+
+    test('Hard effort still goes up', () {
+      final result = target([lift(80, 8).copyWith(rir: () => 1)]);
+      expect(result!.reason, ProgressionReason.stepUp);
+    });
+
+    test('holds after two workouts in a row below the range', () {
+      final result = target(
+        [lift(80, 5), lift(80, 4)],
+        history: [point('w2', 4, 80, 5), point('w3', 6, 80, 5)],
       );
-      expect(progressionOpen(filled, 82.5), isFalse);
+      expect(result!.reason, ProgressionReason.hold);
+      expect(weights(result), [80, 80]);
+      expect(reps(result), [5, 4]);
+    });
+
+    test('holds after a Failed one then one below the range', () {
+      final result = target(
+        [lift(80, 7).copyWith(toFailure: true, rir: () => 0)],
+        history: [point('w2', 4, 80, 5), point('w3', 6, 80, 7)],
+      );
+      expect(result!.reason, ProgressionReason.hold);
+    });
+
+    test('takes 10 % off, rounded to the step, the third time', () {
+      final result = target(
+        [lift(80, 5), lift(60, 5)],
+        history: [
+          point('w1', 2, 80, 4),
+          point('w2', 4, 80, 5),
+          point('w3', 6, 80, 5),
+        ],
+      );
+      expect(result!.reason, ProgressionReason.deload);
+      expect(weights(result), [72.5, 55]);
+      expect(reps(result), [6, 6]);
+    });
+
+    test('a deload is always lighter, also for a small load', () {
+      final result = target(
+        [lift(5, 5)],
+        history: [
+          point('w1', 2, 5, 4),
+          point('w2', 4, 5, 5),
+          point('w3', 6, 5, 5),
+        ],
+      );
+      expect(weights(result), [2.5]);
+    });
+
+    test('a miss at another weight does not count', () {
+      final result = target(
+        [lift(80, 5)],
+        history: [point('w2', 4, 77.5, 5), point('w3', 6, 80, 5)],
+      );
+      expect(result!.reason, ProgressionReason.addRep);
+    });
+
+    test('a workout in range ends the run', () {
+      final result = target(
+        [lift(80, 5)],
+        history: [
+          point('w1', 2, 80, 4),
+          point('w2', 4, 80, 7),
+          point('w3', 6, 80, 5),
+        ],
+      );
+      expect(result!.reason, ProgressionReason.addRep);
+    });
+
+    test('history without a best set counts as no miss', () {
+      final result = target(
+        [lift(80, 5)],
+        history: [
+          HistoryPoint(date: DateTime(2026, 11, 4), workoutId: 'w2'),
+          point('w3', 6, 80, 5),
+        ],
+      );
+      expect(result!.reason, ProgressionReason.addRep);
+    });
+
+    test('with no range is last time\'s', () {
+      final result = target(
+        [lift(80, 9), lift(80, 7)],
+        repMin: null,
+        repMax: null,
+      );
+      expect(result!.reason, ProgressionReason.repeatLast);
+      expect(weights(result), [80, 80]);
+      expect(reps(result), [9, 7]);
+    });
+
+    test('adds 5 s to timed sets', () {
+      final result = target(
+        const [WorkoutSet(durationS: 40), WorkoutSet(durationS: 35)],
+        type: LoggingType.duration,
+        repMin: null,
+        repMax: null,
+      );
+      expect(result!.reason, ProgressionReason.addTime);
+      expect([for (final s in result.sets) s.durationS], [45, 40]);
+      expect(result.durationS, 45);
+      expect(result.reps, isNull);
+    });
+
+    test('keeps the weight of a weighted timed set', () {
+      final result = target(
+        const [WorkoutSet(weightKg: 20, durationS: 30)],
+        type: LoggingType.weightDuration,
+        repMin: null,
+        repMax: null,
+      );
+      expect(result!.sets.single, (weightKg: 20.0, reps: null, durationS: 35));
+    });
+
+    test('adds a rep to bodyweight reps, whatever the range', () {
+      final result = target(const [
+        WorkoutSet(reps: 12),
+        WorkoutSet(reps: 10),
+      ], type: LoggingType.reps);
+      expect(result!.reason, ProgressionReason.addBodyweightRep);
+      expect(reps(result), [13, 11]);
+    });
+
+    test('treats a weighted bodyweight exercise with no added weight so', () {
+      final result = target(const [
+        WorkoutSet(reps: 8),
+      ], type: LoggingType.weightedBodyweight);
+      expect(result!.reason, ProgressionReason.addBodyweightRep);
+    });
+
+    test('steps up the added weight of a weighted bodyweight exercise', () {
+      final result = target([
+        lift(10, 8),
+      ], type: LoggingType.weightedBodyweight);
+      expect(result!.reason, ProgressionReason.stepUp);
+      expect(weights(result), [12.5]);
+    });
+
+    test('leaves a drop set as it was', () {
+      final result = target([lift(80, 8), lift(60, 15, type: SetType.drop)]);
+      expect(result!.reason, ProgressionReason.stepUp);
+      expect(weights(result), [82.5, 60]);
+      expect(reps(result), [6, 15]);
     });
   });
 }

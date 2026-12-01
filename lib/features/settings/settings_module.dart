@@ -29,6 +29,7 @@ class SettingsModule implements FeatureModule {
       ..registerFactory(() => WatchSettings(sl()))
       ..registerFactory(() => UpdateSettings(sl()))
       ..registerFactory(() => MarkTipSeen(sl()))
+      ..registerFactory(() => SaveProgressionStep(sl()))
       ..registerLazySingleton(
         () => SettingsCubit(
           watchAuthUser: sl(),

@@ -14,4 +14,13 @@ abstract interface class SettingsRepository {
   /// Adds [tip] to the tips user [uid] has seen, keeping every other one,
   /// also those set elsewhere meanwhile or unknown to this app version.
   Future<Result<void>> markTipSeen(String uid, Tip tip);
+
+  /// Stores [kg] as the weight step user [uid] picked for [exerciseId]'s
+  /// progression, or with null removes the pick (Automatic), leaving every
+  /// other exercise's.
+  Future<Result<void>> saveProgressionStep(
+    String uid,
+    String exerciseId,
+    double? kg,
+  );
 }

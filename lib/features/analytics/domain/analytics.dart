@@ -61,7 +61,8 @@ enum PremiumFeature {
   chartRange('chart_range'),
   bodySeries('body_series'),
   compare('compare'),
-  recovery('recovery');
+  recovery('recovery'),
+  progression('progression');
 
   const PremiumFeature(this.code);
   final String code;
