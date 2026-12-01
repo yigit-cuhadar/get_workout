@@ -392,7 +392,7 @@
   "progressVolumeWithin": "{min}–{max} · {count}",
   "progressVolumeOver": "Mais de {max} · {count}",
   "progressVolumeEmpty": "Nenhum set nesta semana.",
-  "progressStrengthDetail": "e1RM de {exercise}",
+  "progressStrengthChangeExercise": "Mudar exercício, {exercise}",
   "progressStrengthFirst": "Primeira estimativa",
   "progressStrengthChange": "{change} em {weeks}",
   "progressWeeks": "{count, plural, =1{1 semana} other{{count} semanas}}",

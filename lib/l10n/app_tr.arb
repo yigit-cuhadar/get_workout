@@ -392,7 +392,7 @@
   "progressVolumeWithin": "{min}–{max} · {count}",
   "progressVolumeOver": "{max} üstü · {count}",
   "progressVolumeEmpty": "Bu hafta set yok.",
-  "progressStrengthDetail": "{exercise} e1RM",
+  "progressStrengthChangeExercise": "Egzersizi değiştir, {exercise}",
   "progressStrengthFirst": "İlk tahmin",
   "progressStrengthChange": "{weeks} içinde {change}",
   "progressWeeks": "{count, plural, =1{1 hafta} other{{count} hafta}}",

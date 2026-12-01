@@ -392,7 +392,7 @@
   "progressVolumeWithin": "{min}〜{max}・{count}",
   "progressVolumeOver": "{max}超・{count}",
   "progressVolumeEmpty": "今週のセットはありません。",
-  "progressStrengthDetail": "{exercise}のe1RM",
+  "progressStrengthChangeExercise": "種目を変更、{exercise}",
   "progressStrengthFirst": "初回の推定値",
   "progressStrengthChange": "{weeks}で{change}",
   "progressWeeks": "{count, plural, =1{1週間} other{{count}週間}}",

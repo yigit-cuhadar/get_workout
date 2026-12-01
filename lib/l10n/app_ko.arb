@@ -392,7 +392,7 @@
   "progressVolumeWithin": "{min}–{max} · {count}",
   "progressVolumeOver": "{max} 초과 · {count}",
   "progressVolumeEmpty": "이번 주 세트가 없어요.",
-  "progressStrengthDetail": "{exercise} e1RM",
+  "progressStrengthChangeExercise": "운동 변경, {exercise}",
   "progressStrengthFirst": "첫 추정치",
   "progressStrengthChange": "{weeks} 동안 {change}",
   "progressWeeks": "{count, plural, =1{1주} other{{count}주}}",

@@ -267,7 +267,7 @@ void main() {
     expect(find.text('10–20 · 1'), findsOneWidget);
     expect(find.text('Over 20 · 0'), findsOneWidget);
     // Strength and Cardio as StatTiles: the figure, its unit apart.
-    expect(find.text('Bench Press e1RM'), findsOneWidget);
+    expect(find.text('Bench Press'), findsOneWidget);
     expect(find.widgetWithText(StatTile, '104'), findsOneWidget);
     // A stronger lift is good: the change line in success.
     expect(
@@ -437,6 +437,58 @@ void main() {
       find.text('Log a set with weight and reps to see your e1RM.'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('the exercise line opens the pick sheet, the rest the list', (
+    tester,
+  ) async {
+    when(() => strength.state).thenReturn(
+      ProgressStrengthState(
+        status: ProgressStrengthStatus.ready,
+        highlight: const StrengthHighlight(
+          exerciseId: 'bench',
+          e1rmKg: 104,
+          change: (kg: 3, weeks: 8),
+        ),
+        exercise: bench,
+        trained: true,
+        choices: [StrengthChoice(exercise: bench, sessions: 3)],
+      ),
+    );
+    await pumpProgress(tester);
+
+    expect(
+      find.bySemanticsLabel(RegExp('Change exercise, Bench Press')),
+      findsOneWidget,
+    );
+    expect(
+      tester
+          .getSize(
+            find
+                .ancestor(
+                  of: find.text('Bench Press'),
+                  matching: find.byType(InkWell),
+                )
+                .first,
+          )
+          .height,
+      greaterThanOrEqualTo(44),
+    );
+    await tester.tap(find.text('Bench Press'));
+    await tester.pumpAndSettle();
+    expect(find.text('Show on Strength card'), findsOneWidget);
+    expect(find.text('at /progress/strength'), findsNothing);
+  });
+
+  testWidgets('with no choices the exercise is a plain, untappable line', (
+    tester,
+  ) async {
+    await pumpProgress(tester);
+
+    expect(find.bySemanticsLabel(RegExp('Change exercise')), findsNothing);
+    await tester.tap(find.text('Bench Press'));
+    await tester.pumpAndSettle();
+    expect(find.text('at /progress/strength'), findsOneWidget);
   });
 
   testWidgets('no sessions this week, though some before', (tester) async {
