@@ -17,6 +17,10 @@ import 'package:mocktail/mocktail.dart';
 
 import 'body_fakes.dart';
 
+import 'package:get_workout/features/programs/domain/program_usecases.dart';
+
+import '../programs/fixtures.dart' show FakePremium;
+
 class MockAuthRepository extends Mock implements AuthRepository {}
 
 class MockBodyRepository extends Mock implements BodyRepository {}
@@ -35,6 +39,7 @@ void main() {
     photos: const {PhotoPose.front: frontPath},
   );
 
+  late FakePremium premium;
   late MockAuthRepository auth;
   late MockBodyRepository repository;
   late FakePhotoStore store;
@@ -53,6 +58,7 @@ void main() {
   });
 
   setUp(() {
+    premium = FakePremium();
     auth = MockAuthRepository();
     repository = MockBodyRepository();
     store = FakePhotoStore();
@@ -82,6 +88,7 @@ void main() {
       watchEntries: WatchBodyEntries(repository),
       watchRejectedWrites: WatchRejectedBodyWrites(repository),
       watchProfile: WatchProfile(profileRepository),
+      watchPremium: WatchPremium(premium),
       findPhotos: FindBodyPhotos(store),
       restorePhoto: RestoreBodyPhoto(sync),
       reconcilePhotos: ReconcileBodyPhotos(sync),
@@ -125,6 +132,43 @@ void main() {
     cubit.selectRange(StrengthRange.all);
     expect(cubit.state.range, StrengthRange.all);
     expect(cubit.state.hasOlder, isTrue);
+  });
+
+  group('Premium', () {
+    Future<void> as_(bool? status) async {
+      await signIn();
+      await receive([recent, old]);
+      premium.controller.add(status);
+      await pumpEventQueue();
+      cubit.selectRange(StrengthRange.year1);
+    }
+
+    test('a free user has a longer range locked, not dropped', () async {
+      await as_(false);
+      expect(cubit.state.range, StrengthRange.year1);
+      expect(cubit.state.rangeLocked, isTrue);
+      cubit.selectRange(StrengthRange.weeks2);
+      expect(cubit.state.rangeLocked, isFalse);
+    });
+
+    test('Premium and an unknown status lock nothing', () async {
+      await as_(true);
+      expect(cubit.state.rangeLocked, isFalse);
+      premium.controller.add(null);
+      await pumpEventQueue();
+      expect(cubit.state.premium, isNull);
+      expect(cubit.state.rangeLocked, isFalse);
+    });
+
+    test('the status follows while loading too', () async {
+      premium.controller.add(false);
+      await pumpEventQueue();
+      expect(cubit.state.status, BodyListStatus.loading);
+      expect(cubit.state.premium, isFalse);
+      await signIn();
+      await receive([recent, old]);
+      expect(cubit.state.premium, isFalse);
+    });
   });
 
   group('body fat', () {

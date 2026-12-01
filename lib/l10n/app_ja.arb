@@ -1172,6 +1172,8 @@
   "premiumRowBillingIssue": "支払いに問題があります。お支払い方法を更新してください",
   "premiumCardPitch": "プログラムジェネレーター、すべての進捗、無制限のプログラム。",
   "premiumGet": "Premiumに登録",
+  "chartLockedTitle": "2週間より前の進捗",
+  "chartLockedDetail": "2週間より前のグラフはPremiumに含まれます。",
   "premiumManage": "サブスクリプションを管理",
   "premiumManageFailed": "サブスクリプション設定を開けませんでした。",
   "linkOpenFailed": "リンクを開けませんでした。",

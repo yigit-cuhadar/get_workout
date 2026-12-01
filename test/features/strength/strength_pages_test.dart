@@ -232,6 +232,76 @@ void main() {
       expect(row('Heaviest').dataValue, isTrue);
     });
 
+    testWidgets('a free user\'s longer range shows its chart locked', (
+      tester,
+    ) async {
+      for (final (premium, range) in [
+        (false, StrengthRange.months6),
+        (false, StrengthRange.weeks2),
+        (true, StrengthRange.all),
+        (null, StrengthRange.all),
+      ]) {
+        when(() => strength.state).thenReturn(
+          ExerciseStrengthState(
+            status: ExerciseStrengthStatus.ready,
+            trained: true,
+            charted: true,
+            records: ready.records,
+            points: ready.points,
+            sessions: ready.sessions,
+            rangeStart: ready.rangeStart,
+            loggingType: ready.loggingType,
+            range: range,
+            premium: premium,
+          ),
+        );
+        await pump(tester, '/progress/strength/bench');
+        final locked = tester
+            .widget<LockedContent>(find.byType(LockedContent))
+            .locked;
+        expect(locked, premium == false && range != StrengthRange.weeks2);
+        final control = tester.widget<ForgeSegmentedControl<StrengthRange>>(
+          find.byType(ForgeSegmentedControl<StrengthRange>),
+        );
+        expect(
+          [for (final segment in control.segments) segment.locked],
+          [false, premium == false, premium == false, premium == false],
+        );
+        // Records and sessions are never behind the lock.
+        expect(find.text('Best e1RM'), findsOneWidget);
+        expect(find.text('Sessions'), findsOneWidget);
+      }
+      expect(find.text('Your progress beyond 2 weeks'), findsNothing);
+    });
+
+    testWidgets('the lock says what is behind it and how to get it', (
+      tester,
+    ) async {
+      when(() => strength.state).thenReturn(
+        ExerciseStrengthState(
+          status: ExerciseStrengthStatus.ready,
+          trained: true,
+          charted: true,
+          points: ready.points,
+          sessions: ready.sessions,
+          rangeStart: ready.rangeStart,
+          loggingType: ready.loggingType,
+          range: StrengthRange.year1,
+          premium: false,
+        ),
+      );
+      await pump(tester, '/progress/strength/bench');
+
+      expect(find.text('Your progress beyond 2 weeks'), findsOneWidget);
+      expect(
+        find.text('Charts beyond 2 weeks are part of Premium.'),
+        findsOneWidget,
+      );
+      expect(find.text('Get Premium'), findsOneWidget);
+      await tester.tap(find.text('All'));
+      verify(() => strength.selectRange(StrengthRange.all)).called(1);
+    });
+
     testWidgets('only a session opens its workout', (tester) async {
       when(() => strength.state).thenReturn(ready);
       final router = await pump(tester, '/progress/strength/bench');

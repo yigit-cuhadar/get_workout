@@ -16,6 +16,10 @@ import 'package:mocktail/mocktail.dart';
 
 import 'body_fakes.dart';
 
+import 'package:get_workout/features/programs/domain/program_usecases.dart';
+
+import '../programs/fixtures.dart' show FakePremium;
+
 class MockAuthRepository extends Mock implements AuthRepository {}
 
 class MockBodyRepository extends Mock implements BodyRepository {}
@@ -57,9 +61,11 @@ void main() {
   late FakeBackup backup;
   late BodyPhotoSync sync;
   late MeasurementSummaryCubit Function(String? afterId) build;
+  late FakePremium premium;
   late MeasurementSummaryCubit cubit;
 
   setUp(() {
+    premium = FakePremium();
     auth = MockAuthRepository();
     users = StreamController<AuthUser?>.broadcast();
     entries = StreamController<List<BodyEntry>>.broadcast();
@@ -84,6 +90,7 @@ void main() {
       watchAuthUser: WatchAuthUser(auth),
       watchEntries: WatchBodyEntries(repository),
       watchProfile: WatchProfile(profileRepository),
+      watchPremium: WatchPremium(premium),
       findBaseline: const FindBaseline(),
       restorePhoto: RestoreBodyPhoto(sync),
       clock: () => now,
@@ -149,6 +156,45 @@ void main() {
 
     cubit.chooseBaseline(const PreviousDay());
     expect(cubit.state.summary!.before, middle);
+  });
+
+  group('Premium', () {
+    Future<void> as_(bool? status) async {
+      await load([newest, log, middle, oldest]);
+      premium.controller.add(status);
+      await pumpEventQueue();
+    }
+
+    test(
+      'a free user keeps the previous day; another baseline is refused',
+      () async {
+        await as_(false);
+        cubit.chooseBaseline(const FirstDay());
+        cubit.chooseBaseline(const ChosenDay('d2'));
+        expect(cubit.state.baseline, const PreviousDay());
+        expect(cubit.state.summary!.before, middle);
+        expect(cubit.state.premium, isFalse);
+      },
+    );
+
+    test('Premium and an unknown status choose any baseline', () async {
+      await as_(true);
+      cubit.chooseBaseline(const FirstDay());
+      expect(cubit.state.summary!.before, oldest);
+      premium.controller.add(null);
+      await pumpEventQueue();
+      cubit.chooseBaseline(const ChosenDay('d2'));
+      expect(cubit.state.baseline, const ChosenDay('d2'));
+    });
+
+    test('a lapse goes back to the previous day', () async {
+      await as_(true);
+      cubit.chooseBaseline(const FirstDay());
+      premium.controller.add(false);
+      await pumpEventQueue();
+      expect(cubit.state.baseline, const PreviousDay());
+      expect(cubit.state.summary!.before, middle);
+    });
   });
 
   test('a day with nothing earlier shows alone', () async {

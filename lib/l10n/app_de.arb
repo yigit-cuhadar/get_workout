@@ -1172,6 +1172,8 @@
   "premiumRowBillingIssue": "Zahlungsproblem. Aktualisiere deine Zahlungsmethode",
   "premiumCardPitch": "Plangenerator, dein kompletter Fortschritt und unbegrenzte Pläne.",
   "premiumGet": "Premium holen",
+  "chartLockedTitle": "Dein Fortschritt über 2 Wochen hinaus",
+  "chartLockedDetail": "Diagramme über 2 Wochen hinaus gehören zu Premium.",
   "premiumManage": "Abo verwalten",
   "premiumManageFailed": "Deine Abo-Einstellungen konnten nicht geöffnet werden.",
   "linkOpenFailed": "Der Link konnte nicht geöffnet werden.",

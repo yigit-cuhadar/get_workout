@@ -1172,6 +1172,8 @@
   "premiumRowBillingIssue": "Problema no pagamento. Atualize sua forma de pagamento",
   "premiumCardPitch": "Gerador de programas, todo o seu progresso e programas ilimitados.",
   "premiumGet": "Assinar o Premium",
+  "chartLockedTitle": "Seu progresso além de 2 semanas",
+  "chartLockedDetail": "Os gráficos além de 2 semanas fazem parte do Premium.",
   "premiumManage": "Gerenciar assinatura",
   "premiumManageFailed": "Não foi possível abrir as configurações da sua assinatura.",
   "linkOpenFailed": "Não foi possível abrir o link.",

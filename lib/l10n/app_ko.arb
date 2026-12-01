@@ -1172,6 +1172,8 @@
   "premiumRowBillingIssue": "결제 문제가 있어요. 결제 수단을 업데이트하세요",
   "premiumCardPitch": "프로그램 생성기, 전체 진행 상황, 무제한 프로그램.",
   "premiumGet": "Premium 시작하기",
+  "chartLockedTitle": "2주보다 오래된 진행 상황",
+  "chartLockedDetail": "2주보다 오래된 차트는 Premium에 포함돼요.",
   "premiumManage": "구독 관리",
   "premiumManageFailed": "구독 설정을 열 수 없어요.",
   "linkOpenFailed": "링크를 열 수 없어요.",

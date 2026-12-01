@@ -6,12 +6,14 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../analytics/domain/analytics.dart';
 import '../../exercises/domain/exercise.dart';
 import '../../exercises/presentation/exercise_catalogue_cubit.dart';
 import '../../exercises/presentation/vocabulary_labels.dart';
 import '../../programs/presentation/program_text.dart';
 import '../../settings/domain/user_settings.dart';
 import '../../settings/presentation/settings_cubit.dart';
+import '../../subscription/presentation/premium.dart';
 import '../domain/strength.dart';
 import 'exercise_strength_cubit.dart';
 import 'strength_list_cubit.dart';
@@ -140,8 +142,16 @@ class _StrengthView extends StatelessWidget {
     final type = exercise?.loggingType ?? state.loggingType!;
     return [
       if (state.charted) ...[
-        _RangePicker(state.range),
-        _E1rmChart(state, unit: unit, name: name),
+        _RangePicker(state.range, premium: state.premium),
+        LockedContent(
+          // An empty range has nothing to lock.
+          locked: state.locked && state.points.isNotEmpty,
+          title: l10n.chartLockedTitle,
+          detail: l10n.chartLockedDetail,
+          actionLabel: l10n.premiumGet,
+          onAction: () => context.unlockPremium(PremiumFeature.chartRange),
+          child: _E1rmChart(state, unit: unit, name: name),
+        ),
       ],
       ListRowCard(
         children: [
@@ -202,21 +212,29 @@ class _StrengthView extends StatelessWidget {
   }
 }
 
-/// The chart's ranges.
+/// The chart's ranges; a Premium one is marked locked for a free user but
+/// still picked, to show its chart locked.
 class _RangePicker extends StatelessWidget {
-  const _RangePicker(this.range);
+  const _RangePicker(this.range, {required this.premium});
   final StrengthRange range;
+  final bool? premium;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final select = context.read<ExerciseStrengthCubit>().selectRange;
     return ForgeSegmentedControl<StrengthRange>(
       segments: [
         for (final option in StrengthRange.values)
-          ForgeSegment(value: option, label: l10n.rangeName(option)),
+          ForgeSegment(
+            value: option,
+            label: l10n.rangeName(option),
+            locked: option.lockedFor(premium),
+          ),
       ],
       selected: range,
-      onChanged: context.read<ExerciseStrengthCubit>().selectRange,
+      onChanged: select,
+      onLocked: select,
     );
   }
 }

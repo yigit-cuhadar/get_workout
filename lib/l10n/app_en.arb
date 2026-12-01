@@ -1459,6 +1459,8 @@
   "premiumRowBillingIssue": "Payment problem. Update your payment method",
   "premiumCardPitch": "Program generator, your full progress and unlimited programs.",
   "premiumGet": "Get Premium",
+  "chartLockedTitle": "Your progress beyond 2 weeks",
+  "chartLockedDetail": "Charts beyond 2 weeks are part of Premium.",
   "premiumManage": "Manage subscription",
   "premiumManageFailed": "Couldn't open your subscription settings.",
   "linkOpenFailed": "Couldn't open the link.",

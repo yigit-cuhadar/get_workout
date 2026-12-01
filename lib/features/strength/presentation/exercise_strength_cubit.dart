@@ -5,6 +5,7 @@ import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 
 import '../../exercises/domain/vocabulary.dart';
+import '../../programs/domain/program_usecases.dart';
 import '../../settings/domain/user_settings.dart';
 import '../../workout/domain/exercise_stats.dart';
 import '../../workout/domain/workout_usecases.dart';
@@ -22,6 +23,7 @@ class ExerciseStrengthState extends Equatable {
     this.charted = false,
     this.range = StrengthRange.weeks2,
     this.rangeStart,
+    this.premium,
     this.loggingType,
   });
 
@@ -47,6 +49,13 @@ class ExerciseStrengthState extends Equatable {
   /// The first day of [range]; for all of it, the first workout's date.
   final DateTime? rangeStart;
 
+  /// Whether the user has Premium; null while not known.
+  final bool? premium;
+
+  /// [range] is Premium and the user is known not to have it: its chart
+  /// shows locked.
+  bool get locked => range.lockedFor(premium);
+
   /// How the stats were kept, guessed from them (see [loggingTypeOf]) for
   /// an exercise no longer in the library; null without stats.
   final LoggingType? loggingType;
@@ -61,12 +70,15 @@ class ExerciseStrengthState extends Equatable {
     charted,
     range,
     rangeStart,
+    premium,
     loggingType,
   ];
 }
 
 /// The records, e1RM chart and sessions of exercise [exerciseId] for
-/// whoever is signed in, followed live. Stats stored before records kept
+/// whoever is signed in, followed live. A range beyond [StrengthRange.weeks2]
+/// shows its chart, but its sessions only while the user is not known to be
+/// free: a free user's list stays the 2 weeks'. Stats stored before records kept
 /// their set and sessions their best set ([ExerciseStats.outdated]) show at
 /// once and are rebuilt from the workouts, once per page.
 class ExerciseStrengthCubit extends Cubit<ExerciseStrengthState> {
@@ -74,6 +86,7 @@ class ExerciseStrengthCubit extends Cubit<ExerciseStrengthState> {
     required this.exerciseId,
     required WatchAuthUser watchAuthUser,
     required WatchExerciseStats watchStats,
+    required WatchPremium watchPremium,
     required this._rebuildStats,
     required this._unit,
     DateTime Function()? clock,
@@ -88,7 +101,7 @@ class ExerciseStrengthCubit extends Cubit<ExerciseStrengthState> {
         _stats = null;
         _rebuilt = false;
         _chosen = StrengthRange.weeks2;
-        emit(const ExerciseStrengthState());
+        emit(ExerciseStrengthState(premium: _premium));
       },
       onData: (stats) {
         _loaded = true;
@@ -99,17 +112,26 @@ class ExerciseStrengthCubit extends Cubit<ExerciseStrengthState> {
       onError: (_) {
         _loaded = false;
         emit(
-          const ExerciseStrengthState(status: ExerciseStrengthStatus.failure),
+          ExerciseStrengthState(
+            status: ExerciseStrengthStatus.failure,
+            premium: _premium,
+          ),
         );
       },
       logTag: 'strength',
     );
+    _premiumSubscription = watchPremium().listen((premium) {
+      _premium = premium;
+      _publish();
+    });
   }
 
   final String exerciseId;
   final RebuildExerciseStats _rebuildStats;
   final DateTime Function() _clock;
   late final UserStreamFollower<ExerciseStats?> _follower;
+  late final StreamSubscription<bool?> _premiumSubscription;
+  bool? _premium;
   WeightUnit _unit;
   String? _uid;
   bool _loaded = false;
@@ -152,6 +174,7 @@ class ExerciseStrengthCubit extends Cubit<ExerciseStrengthState> {
         ExerciseStrengthState(
           status: ExerciseStrengthStatus.ready,
           range: range,
+          premium: _premium,
         ),
       );
       return;
@@ -164,11 +187,15 @@ class ExerciseStrengthCubit extends Cubit<ExerciseStrengthState> {
         status: ExerciseStrengthStatus.ready,
         records: orderedRecords(stats),
         points: e1rmSeries(stats.history, range: range, now: now, unit: _unit),
-        sessions: sessionsFrom(stats.history, start),
+        sessions: sessionsFrom(
+          stats.history,
+          range.lockedFor(_premium) ? StrengthRange.weeks2.start(now) : start,
+        ),
         trained: true,
         charted: charted,
         range: range,
         rangeStart: start ?? stats.history.firstOrNull?.date,
+        premium: _premium,
         loggingType: loggingTypeOf(stats),
       ),
     );
@@ -177,6 +204,7 @@ class ExerciseStrengthCubit extends Cubit<ExerciseStrengthState> {
   @override
   Future<void> close() async {
     await _follower.cancel();
+    await _premiumSubscription.cancel();
     return super.close();
   }
 }

@@ -18,6 +18,7 @@ class BodyChartState extends Equatable {
     this.shown = const [BodySeries.weight],
     this.targetLine = true,
     this.stepsReadable = false,
+    this.premium,
     this.from,
     this.to,
     this.points = const {},
@@ -35,6 +36,13 @@ class BodyChartState extends Equatable {
 
   /// Whether daily steps can be read here, so offered.
   final bool stepsReadable;
+
+  /// Whether the user has Premium, which every series but weight and body
+  /// fat need; null while not known, when none is locked.
+  final bool? premium;
+
+  /// Whether picking [series] needs Premium first.
+  bool locked(BodySeries series) => series.lockedFor(premium);
 
   /// The time the chart spans: from its first day (see [chartStart]) to
   /// now, widened to whole weeks while bars show. Null while there is
@@ -69,6 +77,7 @@ class BodyChartState extends Equatable {
     shown,
     targetLine,
     stepsReadable,
+    premium,
     from,
     to,
     points,
@@ -83,6 +92,9 @@ class BodyChartState extends Equatable {
 /// kept on this device, over the range of the shared [BodyListCubit].
 /// Lines come from the body entries; weekly sets follow the user's workouts
 /// and daily steps are read from the health store, each only while shown.
+/// Series beyond weight and body fat are Premium: toggling one is ignored
+/// for a user known to be free, and one stored from when they had Premium is
+/// not drawn (the default shows when none of the choice is).
 /// Steps are offered only where the store can be read; this never asks for
 /// access. Weeks start on ISO weekday [firstWeekday].
 class BodyChartCubit extends Cubit<BodyChartState> {
@@ -143,7 +155,7 @@ class BodyChartCubit extends Cubit<BodyChartState> {
 
   /// Shows [series] too, or no longer; see [toggleSeries].
   Future<void> toggle(BodySeries series) async {
-    if (!_loaded) return;
+    if (!_loaded || series.lockedFor(_body.state.premium)) return;
     final chosen = _chosen();
     final next = toggleSeries(chosen, series, visible: _visible);
     if (identical(next, chosen)) return;
@@ -197,8 +209,10 @@ class BodyChartCubit extends Cubit<BodyChartState> {
     _publish();
   }
 
+  /// A locked series of the stored choice is kept, but not drawn.
   bool _visible(BodySeries series) =>
-      series != BodySeries.dailySteps || _stepsReadable;
+      (series != BodySeries.dailySteps || _stepsReadable) &&
+      !series.lockedFor(_body.state.premium);
 
   List<BodySeries> _defaultSeries() => shownSeries(
     null,
@@ -305,6 +319,7 @@ class BodyChartCubit extends Cubit<BodyChartState> {
         shown: shown,
         targetLine: _choice?.targetLine ?? true,
         stepsReadable: _stepsReadable,
+        premium: body.premium,
         from: from,
         to: start == null
             ? null

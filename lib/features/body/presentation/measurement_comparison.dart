@@ -8,8 +8,10 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 import '../../../core/widgets/featured_card.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../analytics/domain/analytics.dart';
 import '../../settings/domain/user_settings.dart';
 import '../../settings/presentation/settings_cubit.dart';
+import '../../subscription/presentation/premium.dart';
 import '../domain/body_entry.dart';
 import '../domain/entry_body_fat.dart';
 import '../domain/measurement_summary.dart';
@@ -367,7 +369,8 @@ class _Summary extends StatelessWidget {
 }
 
 /// Previous / First / Other date; Other date opens the list of earlier
-/// days, also when it is already chosen.
+/// days, also when it is already chosen. Only Previous is free: the others
+/// show a lock for a free user and open the paywall.
 class _BaselinePicker extends StatelessWidget {
   const _BaselinePicker(this.state);
   final MeasurementSummaryState state;
@@ -376,17 +379,27 @@ class _BaselinePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final cubit = context.read<MeasurementSummaryCubit>();
+    final locked = const FirstDay().lockedFor(state.premium);
     return ForgeSegmentedControl<_Choice>(
       segments: [
         ForgeSegment(value: _Choice.previous, label: l10n.bodyBaselinePrevious),
-        ForgeSegment(value: _Choice.first, label: l10n.bodyBaselineFirst),
-        ForgeSegment(value: _Choice.other, label: l10n.bodyBaselineOther),
+        ForgeSegment(
+          value: _Choice.first,
+          label: l10n.bodyBaselineFirst,
+          locked: locked,
+        ),
+        ForgeSegment(
+          value: _Choice.other,
+          label: l10n.bodyBaselineOther,
+          locked: locked,
+        ),
       ],
       selected: switch (state.baseline) {
         PreviousDay() => _Choice.previous,
         FirstDay() => _Choice.first,
         ChosenDay() => _Choice.other,
       },
+      onLocked: (_) => context.unlockPremium(PremiumFeature.compare),
       onChanged: (choice) async {
         switch (choice) {
           case _Choice.previous:

@@ -2726,6 +2726,7 @@ void main() {
             exerciseId: id,
             watchAuthUser: WatchAuthUser(strengthAuth),
             watchStats: WatchExerciseStats(workouts),
+            watchPremium: const WatchPremium(FixedPremium(true)),
             rebuildStats: RebuildExerciseStats(workouts),
             unit: unit,
           ),

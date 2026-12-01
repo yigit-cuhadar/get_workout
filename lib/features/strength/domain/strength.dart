@@ -12,6 +12,10 @@ enum StrengthRange {
   year1,
   all;
 
+  /// Whether this range is locked for a user who has Premium or not
+  /// ([premium], null while unknown, never locks): only [weeks2] is free.
+  bool lockedFor(bool? premium) => this != weeks2 && premium == false;
+
   /// The first day shown, from its local midnight; null for [all].
   DateTime? start(DateTime now) => switch (this) {
     weeks2 => DateTime(now.year, now.month, now.day - 14),

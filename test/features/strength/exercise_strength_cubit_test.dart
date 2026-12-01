@@ -13,6 +13,9 @@ import 'package:get_workout/features/workout/domain/workout.dart';
 import 'package:get_workout/features/workout/domain/workout_repository.dart';
 import 'package:get_workout/features/workout/domain/workout_usecases.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:get_workout/features/programs/domain/program_usecases.dart';
+
+import '../programs/fixtures.dart' show FakePremium;
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
@@ -56,11 +59,13 @@ void main() {
     history: [oldPoint, recentPoint],
   );
 
+  late FakePremium premium;
   late StreamController<AuthUser?> users;
   late StreamController<ExerciseStats?> stats;
   late MockWorkoutRepository repository;
 
   setUp(() {
+    premium = FakePremium();
     users = StreamController<AuthUser?>.broadcast();
     stats = StreamController<ExerciseStats?>.broadcast();
     repository = MockWorkoutRepository();
@@ -83,6 +88,7 @@ void main() {
       exerciseId: 'squat',
       watchAuthUser: WatchAuthUser(auth),
       watchStats: WatchExerciseStats(repository),
+      watchPremium: WatchPremium(premium),
       rebuildStats: RebuildExerciseStats(repository),
       unit: unit,
       clock: () => now,
@@ -124,7 +130,7 @@ void main() {
     await cubit.close();
   });
 
-  test('a longer range shows everything, without Premium', () async {
+  test('a longer range shows everything while Premium is not known', () async {
     final cubit = await opened(value: squat);
     cubit.selectRange(StrengthRange.all);
     expect(cubit.state.range, StrengthRange.all);
@@ -132,6 +138,54 @@ void main() {
     expect(cubit.state.sessions, [recentPoint, oldPoint]);
     expect(cubit.state.rangeStart, old);
     await cubit.close();
+  });
+
+  group('Premium', () {
+    Future<ExerciseStrengthCubit> openedAs(bool? status) async {
+      final cubit = await opened(value: squat);
+      premium.controller.add(status);
+      await pumpEventQueue();
+      cubit.selectRange(StrengthRange.all);
+      return cubit;
+    }
+
+    test(
+      'a free user sees the longer range locked, its sessions not',
+      () async {
+        final cubit = await openedAs(false);
+        expect(cubit.state.locked, isTrue);
+        expect(values(cubit.state), [90, 116.5]);
+        expect(cubit.state.sessions, [recentPoint]);
+        cubit.selectRange(StrengthRange.weeks2);
+        expect(cubit.state.locked, isFalse);
+        await cubit.close();
+      },
+    );
+
+    test('Premium shows the range and its sessions open', () async {
+      final cubit = await openedAs(true);
+      expect(cubit.state.locked, isFalse);
+      expect(cubit.state.sessions, [recentPoint, oldPoint]);
+      await cubit.close();
+    });
+
+    test('an unknown status never locks', () async {
+      final cubit = await openedAs(null);
+      expect(cubit.state.locked, isFalse);
+      expect(cubit.state.sessions, [recentPoint, oldPoint]);
+      await cubit.close();
+    });
+
+    test('a lapse locks the range at once, a purchase opens it', () async {
+      final cubit = await openedAs(true);
+      premium.controller.add(false);
+      await pumpEventQueue();
+      expect(cubit.state.locked, isTrue);
+      premium.controller.add(true);
+      await pumpEventQueue();
+      expect(cubit.state.locked, isFalse);
+      await cubit.close();
+    });
   });
 
   test('values in the user unit, changed live', () async {
