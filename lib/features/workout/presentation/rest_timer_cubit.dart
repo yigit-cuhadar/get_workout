@@ -341,11 +341,11 @@ class RestTimerCubit extends Cubit<RestTimerState> {
         case LockScreenRestAction.skip:
           _workout.skipRest();
         case LockScreenRestAction.pause:
-          _workout.pauseStopwatch();
+          _workout.pauseStopwatch(at: press.at);
         case LockScreenRestAction.resume:
-          _workout.resumeStopwatch();
+          _workout.resumeStopwatch(at: press.at);
         case LockScreenRestAction.stop:
-          _workout.stopStopwatch();
+          _workout.stopStopwatch(at: press.at);
       }
       // The moved rest reaches [_onWorkout] after this turn.
       await Future<void>.delayed(Duration.zero);

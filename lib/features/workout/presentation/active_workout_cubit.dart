@@ -799,6 +799,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       state.copyWith(
         stopwatch: () => SetStopwatch(
           set: ref,
+          exerciseId: exercise.exerciseId,
           begunAt: _clock(),
           unilateral:
               knownExercises[exercise.exerciseId]?.laterality ==
@@ -814,29 +815,38 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     _keep();
   }
 
-  void pauseStopwatch() {
+  /// The time of a button pressed at [at], which may have waited for the
+  /// app: never later than now.
+  DateTime _pressedAt(DateTime? at) {
+    final now = _clock();
+    return at == null || at.isAfter(now) ? now : at;
+  }
+
+  /// Pauses the stopwatch at [at] (now by default), the time a button on the
+  /// lock screen was pressed.
+  void pauseStopwatch({DateTime? at}) {
     final stopwatch = state.stopwatch;
     if (!canEdit || stopwatch == null || stopwatch.isPaused) return;
-    emit(state.copyWith(stopwatch: () => stopwatch.pause(_clock())));
+    emit(state.copyWith(stopwatch: () => stopwatch.pause(_pressedAt(at))));
     _keep();
   }
 
-  void resumeStopwatch() {
+  void resumeStopwatch({DateTime? at}) {
     final stopwatch = state.stopwatch;
     if (!canEdit || stopwatch == null || !stopwatch.isPaused) return;
-    emit(state.copyWith(stopwatch: () => stopwatch.resume(_clock())));
+    emit(state.copyWith(stopwatch: () => stopwatch.resume(_pressedAt(at))));
     _keep();
   }
 
-  /// Stops the stopwatch: the right side of a one-sided exercise goes on
+  /// Stops the stopwatch at [at] (now by default): the right side of a one-sided exercise goes on
   /// to the left; otherwise the counted seconds are written to the set and
   /// it is ticked as Log set does, so its rest follows. Nothing counted yet
   /// ends it without a trace. A set that cannot be ticked (no weight) keeps
   /// the seconds and is marked as invalid.
-  void stopStopwatch() {
+  void stopStopwatch({DateTime? at}) {
     final stopwatch = state.stopwatch;
     if (!canEdit || stopwatch == null) return;
-    final stopped = stopwatch.stop(_clock());
+    final stopped = stopwatch.stop(_pressedAt(at));
     emit(state.copyWith(stopwatch: () => stopped.next));
     final seconds = stopped.loggedS;
     if (seconds == null) {

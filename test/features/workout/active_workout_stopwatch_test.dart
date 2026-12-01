@@ -186,7 +186,7 @@ void main() {
       cubit.startStopwatch(first);
       expect(
         cubit.state.stopwatch,
-        SetStopwatch(set: first, begunAt: now, goalS: 60),
+        SetStopwatch(exerciseId: 'plank', set: first, begunAt: now, goalS: 60),
       );
       await pumpEventQueue();
       expect(keptLocal().stopwatch, cubit.state.stopwatch);
@@ -258,6 +258,58 @@ void main() {
       );
       await pumpEventQueue();
       expect(keptLocal().stopwatch, cubit.state.stopwatch);
+      await cubit.close();
+    });
+  });
+
+  group('a press that waited for the app', () {
+    test('applies at the time it was pressed', () async {
+      final cubit = await start([timed(plank)], [plank]);
+      cubit.startStopwatch(first);
+      // Pause at 3 + 10 s, resume 20 s later, stop 15 s after that, all
+      // heard of only at 3 + 200 s.
+      after(3 + 200);
+      cubit.pauseStopwatch(at: now.add(const Duration(seconds: 13)));
+      cubit.resumeStopwatch(at: now.add(const Duration(seconds: 33)));
+      cubit.stopStopwatch(at: now.add(const Duration(seconds: 48)));
+
+      final set = cubit.state.workout!.exercises.single.sets.first;
+      expect(set.durationS, 25);
+      expect(set.done, isTrue);
+      await cubit.close();
+    });
+
+    test('one from the future counts as now', () async {
+      final cubit = await start([timed(plank)], [plank]);
+      cubit.startStopwatch(first);
+      after(3 + 30);
+      cubit.stopStopwatch(at: now.add(const Duration(hours: 1)));
+      expect(cubit.state.workout!.exercises.single.sets.first.durationS, 30);
+      await cubit.close();
+    });
+
+    test('a stop older than a day still logs, at the longest set', () async {
+      final cubit = await start([timed(plank)], [plank]);
+      cubit.startStopwatch(first);
+      after(3 + 2 * 86400);
+      cubit.stopStopwatch(at: clock);
+      final set = cubit.state.workout!.exercises.single.sets.first;
+      expect(set.durationS, 86400);
+      expect(set.done, isTrue);
+      await cubit.close();
+    });
+  });
+
+  group('swapping the exercise', () {
+    test('ends it', () async {
+      final cubit = await start([timed(plank)], [plank]);
+      cubit.startStopwatch(first);
+      cubit.edit(
+        (workout) => workout.copyWith(
+          exercises: [workout.exercises.single.copyWith(exerciseId: 'other')],
+        ),
+      );
+      expect(cubit.state.stopwatch, isNull);
       await cubit.close();
     });
   });
@@ -369,6 +421,7 @@ void main() {
     test('is restored after a restart, as kept', () async {
       final draft = workout('w1', [timed(plank)], startedAt: now);
       final running = SetStopwatch(
+        exerciseId: 'plank',
         set: first,
         begunAt: now.subtract(const Duration(seconds: 20)),
         goalS: 60,

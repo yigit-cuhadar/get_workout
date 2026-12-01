@@ -1294,7 +1294,12 @@ void main() {
   group('a timed set', () {
     const second = (exercise: 0, set: 1);
     final begun = start.add(const Duration(seconds: 10));
-    final stopwatch = SetStopwatch(set: second, begunAt: begun, goalS: 60);
+    final stopwatch = SetStopwatch(
+      exerciseId: 'squat',
+      set: second,
+      begunAt: begun,
+      goalS: 60,
+    );
 
     void emitStopwatch(SetStopwatch? stopwatch, {Rest? rest}) => emitWorkout(
       ActiveWorkoutState(
@@ -1371,7 +1376,11 @@ void main() {
         run((async, cubit) {
           clearInteractions(lockScreen);
           emitStopwatch(
-            SetStopwatch(set: (exercise: 0, set: 5), begunAt: begun),
+            SetStopwatch(
+              exerciseId: 'squat',
+              set: (exercise: 0, set: 5),
+              begunAt: begun,
+            ),
           );
           async.flushMicrotasks();
           verifyNever(
@@ -1383,6 +1392,20 @@ void main() {
       });
     });
 
+    test('its buttons act at the time they were pressed', () {
+      run((async, cubit) {
+        final at = start.subtract(const Duration(minutes: 3));
+        restActions.add(
+          LockScreenRestPress(LockScreenRestAction.pause, at: at),
+        );
+        async.flushMicrotasks();
+        verify(() => workoutCubit.pauseStopwatch(at: at)).called(1);
+        restActions.add(LockScreenRestPress(LockScreenRestAction.stop, at: at));
+        async.flushMicrotasks();
+        verify(() => workoutCubit.stopStopwatch(at: at)).called(1);
+      });
+    });
+
     test('its buttons pause, resume and stop it', () {
       run((async, cubit) {
         restActions
@@ -1391,9 +1414,9 @@ void main() {
           ..add(LockScreenRestPress(LockScreenRestAction.stop));
         async.flushMicrotasks();
         verifyInOrder([
-          workoutCubit.pauseStopwatch,
-          workoutCubit.resumeStopwatch,
-          workoutCubit.stopStopwatch,
+          () => workoutCubit.pauseStopwatch(at: any(named: 'at')),
+          () => workoutCubit.resumeStopwatch(at: any(named: 'at')),
+          () => workoutCubit.stopStopwatch(at: any(named: 'at')),
         ]);
       });
     });
@@ -1451,7 +1474,9 @@ void main() {
       test('is not notified without one, once reached, or without a yes', () {
         run((async, cubit) {
           cubit.hidden();
-          emitStopwatch(SetStopwatch(set: second, begunAt: begun));
+          emitStopwatch(
+            SetStopwatch(exerciseId: 'squat', set: second, begunAt: begun),
+          );
           async.flushMicrotasks();
           verifyNothingScheduled();
 

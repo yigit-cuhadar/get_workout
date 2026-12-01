@@ -64,6 +64,10 @@ class StopwatchCubit extends Cubit<StopwatchState> {
         .listen(_follow);
   }
 
+  /// A goal reached longer ago than this, e.g. while the app was in the
+  /// background, is not signalled.
+  static const overLate = Duration(seconds: 2);
+
   final ActiveWorkoutCubit _workout;
   final DateTime Function() _clock;
   late final StreamSubscription<SetStopwatch?> _subscription;
@@ -106,7 +110,8 @@ class StopwatchCubit extends Cubit<StopwatchState> {
         _signalled != _side &&
         stopwatch.elapsed(now) >= _goal(goal)) {
       _signalled = _side;
-      signals++;
+      // One reached while the app was away was the notification's to tell.
+      if (stopwatch.elapsed(now) - _goal(goal) <= overLate) signals++;
     }
     final Duration shown;
     final Duration untilChange;

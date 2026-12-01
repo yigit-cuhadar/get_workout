@@ -1,5 +1,6 @@
 import 'package:forge_core/forge_core.dart';
 
+import '../../programs/domain/program.dart';
 import 'workout.dart';
 
 /// The wait between Start and the first count.
@@ -34,6 +35,7 @@ typedef StopwatchStop = ({SetStopwatch? next, int? loggedS});
 class SetStopwatch extends Equatable {
   const SetStopwatch({
     required this.set,
+    required this.exerciseId,
     required this.begunAt,
     this.unilateral = false,
     this.side = StopwatchSide.right,
@@ -44,6 +46,9 @@ class SetStopwatch extends Equatable {
   });
 
   final SetRef set;
+
+  /// The exercise at [set] when it began, so a swap ends it.
+  final String exerciseId;
 
   /// When the current side's wait began.
   final DateTime begunAt;
@@ -67,8 +72,14 @@ class SetStopwatch extends Equatable {
 
   bool get isPaused => pausedAt != null;
 
-  Duration _into(DateTime now) =>
-      (pausedAt ?? now).difference(begunAt) - pausedFor;
+  /// The time since [begunAt] less the pauses; never below zero, which a
+  /// clock set back would make.
+  Duration _into(DateTime now) {
+    final into = (pausedAt ?? now).difference(begunAt) - pausedFor;
+    return into.isNegative ? Duration.zero : into;
+  }
+
+  static const _longest = Duration(seconds: WorkoutLimits.maxDurationS);
 
   StopwatchPhase phaseAt(DateTime now) {
     if (isPaused) return StopwatchPhase.paused;
@@ -81,10 +92,12 @@ class SetStopwatch extends Equatable {
     return left.isNegative ? Duration.zero : left;
   }
 
-  /// The time counted on the current side; zero during the wait.
+  /// The time counted on the current side; zero during the wait, and no
+  /// more than a set can be logged with, where it stops.
   Duration elapsed(DateTime now) {
     final counted = _into(now) - _wait;
-    return counted.isNegative ? Duration.zero : counted;
+    if (counted.isNegative) return Duration.zero;
+    return counted > _longest ? _longest : counted;
   }
 
   /// The moment [elapsed] counts from while it runs: the system counts
@@ -93,7 +106,10 @@ class SetStopwatch extends Equatable {
 
   /// While paused, [elapsed] as the time counted from [countsFrom]: below
   /// zero during the wait.
-  Duration get frozen => _into(pausedAt!) - _wait;
+  Duration get frozen {
+    final counted = _into(pausedAt!) - _wait;
+    return counted > _longest ? _longest : counted;
+  }
 
   /// When the goal is reached on the current side, while it counts; null
   /// with no goal or while paused.
@@ -108,11 +124,12 @@ class SetStopwatch extends Equatable {
       ? this
       : SetStopwatch(
           set: set,
+          exerciseId: exerciseId,
           begunAt: begunAt,
           unilateral: unilateral,
           side: side,
           rightS: rightS,
-          pausedAt: now,
+          pausedAt: now.isBefore(begunAt) ? begunAt : now,
           pausedFor: pausedFor,
           goalS: goalS,
         );
@@ -122,14 +139,18 @@ class SetStopwatch extends Equatable {
     if (since == null) return this;
     return SetStopwatch(
       set: set,
+      exerciseId: exerciseId,
       begunAt: begunAt,
       unilateral: unilateral,
       side: side,
       rightS: rightS,
-      pausedFor: pausedFor + now.difference(since),
+      pausedFor: pausedFor + _unlessNegative(now.difference(since)),
       goalS: goalS,
     );
   }
+
+  static Duration _unlessNegative(Duration gap) =>
+      gap.isNegative ? Duration.zero : gap;
 
   /// Stop pressed at [now]. During a wait, or with less than a second
   /// counted, nothing is kept: no time to log. The right side of a
@@ -138,18 +159,16 @@ class SetStopwatch extends Equatable {
   StopwatchStop stop(DateTime now) {
     final seconds = elapsed(now).inSeconds;
     if (seconds < 1) return (next: null, loggedS: null);
-    final capped = seconds > WorkoutLimits.maxDurationS
-        ? WorkoutLimits.maxDurationS
-        : seconds;
     final right = rightS;
     if (unilateral && side == StopwatchSide.right) {
       return (
         next: SetStopwatch(
           set: set,
+          exerciseId: exerciseId,
           begunAt: now,
           unilateral: true,
           side: StopwatchSide.left,
-          rightS: capped,
+          rightS: seconds,
           goalS: goalS,
         ),
         loggedS: null,
@@ -157,25 +176,29 @@ class SetStopwatch extends Equatable {
     }
     return (
       next: null,
-      loggedS: right != null && right < capped ? right : capped,
+      loggedS: right != null && right < seconds ? right : seconds,
     );
   }
 
   /// This stopwatch once an edit made [after]: ended when the edit
-  /// [movesSets] (its set may now be elsewhere), or its set is gone or
-  /// done.
+  /// [movesSets] (its set may now be elsewhere), its set is gone or done,
+  /// or its exercise was swapped for another or one that is not timed.
   SetStopwatch? followEdit(Workout after, {required bool movesSets}) {
     if (movesSets) return null;
-    final target = after.exercises
-        .elementAtOrNull(set.exercise)
-        ?.sets
-        .elementAtOrNull(set.set);
-    return target != null && !target.done ? this : null;
+    final exercise = after.exercises.elementAtOrNull(set.exercise);
+    final target = exercise?.sets.elementAtOrNull(set.set);
+    return target != null &&
+            !target.done &&
+            exercise!.exerciseId == exerciseId &&
+            exercise.loggingType.isDurationBased
+        ? this
+        : null;
   }
 
   @override
   List<Object?> get props => [
     set,
+    exerciseId,
     begunAt,
     unilateral,
     side,

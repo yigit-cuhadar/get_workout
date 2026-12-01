@@ -32,7 +32,11 @@ void main() {
     test('say the set and its goal on the lock screen', () {
       final texts = l10n.stopwatchTexts(
         session,
-        SetStopwatch(set: (exercise: 0, set: 1), begunAt: begun),
+        SetStopwatch(
+          exerciseId: 'plank',
+          set: (exercise: 0, set: 1),
+          begunAt: begun,
+        ),
       );
       expect(texts.exercise, 'plank');
       expect(texts.line, 'Set 2 of 3 · goal 60 s');
@@ -40,6 +44,7 @@ void main() {
 
     test('name the side of a one-sided exercise', () {
       final right = SetStopwatch(
+        exerciseId: 'plank',
         set: (exercise: 0, set: 1),
         begunAt: begun,
         unilateral: true,
@@ -63,7 +68,11 @@ void main() {
       final free = workout('w', [plank.copyWith(goal: () => null)]);
       final texts = l10n.stopwatchTexts(
         free,
-        SetStopwatch(set: (exercise: 0, set: 0), begunAt: begun),
+        SetStopwatch(
+          exerciseId: 'plank',
+          set: (exercise: 0, set: 0),
+          begunAt: begun,
+        ),
       );
       expect(texts.line, 'Set 1 of 3');
       expect(texts.goalTitle, 'Goal reached');

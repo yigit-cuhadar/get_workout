@@ -87,6 +87,8 @@ class IosWorkoutLockScreen implements WorkoutLockScreen {
           press.handled();
           return const [];
         }
-        return [LockScreenRestPress(action, onHandled: press.handled)];
+        return [
+          LockScreenRestPress(action, at: press.at, onHandled: press.handled),
+        ];
       });
 }

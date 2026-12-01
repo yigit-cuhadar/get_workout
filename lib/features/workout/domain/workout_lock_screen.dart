@@ -121,9 +121,14 @@ enum LockScreenRestAction {
 /// [handled] is called once it is applied and what follows from it (the
 /// rest notification moved) is done.
 final class LockScreenRestPress {
-  LockScreenRestPress(this.action, {this._onHandled});
+  LockScreenRestPress(this.action, {DateTime? at, this._onHandled})
+    : at = at ?? DateTime.now();
 
   final LockScreenRestAction action;
+
+  /// When the button was pressed, which is before the app heard of it when
+  /// it did not run.
+  final DateTime at;
   final void Function()? _onHandled;
 
   void handled() => _onHandled?.call();

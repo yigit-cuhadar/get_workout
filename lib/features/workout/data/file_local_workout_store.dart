@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:forge_core/forge_core.dart';
 
+import '../../programs/domain/program.dart';
 import '../domain/progression_card.dart';
 import '../domain/rest.dart';
 import '../domain/set_selection.dart';
@@ -233,6 +234,7 @@ class FileLocalWorkoutStore implements LocalWorkoutStore {
   static Map<String, Object?> _stopwatchToJson(SetStopwatch stopwatch) => {
     'exercise': stopwatch.set.exercise,
     'set': stopwatch.set.set,
+    'exerciseId': stopwatch.exerciseId,
     'begunAt': stopwatch.begunAt.millisecondsSinceEpoch,
     'unilateral': stopwatch.unilateral,
     'side': stopwatch.side.name,
@@ -242,10 +244,11 @@ class FileLocalWorkoutStore implements LocalWorkoutStore {
     'goalS': ?stopwatch.goalS,
   };
 
-  /// Null for anything that is not a stopwatch of a set of [draft] still to
-  /// do, begun after [now] or counting for longer than a set can be logged:
-  /// the device clock was set back, or it is a leftover. Never throws, as a
-  /// stopwatch is never worth losing a workout over.
+  /// Null for anything that is not a believable stopwatch of a timed set of
+  /// [draft] still to do: begun after [now] (the device clock was set
+  /// back), paused before it began or after [now], a left side without
+  /// the right one's time, or a time beyond what a set can hold. Never
+  /// throws, as a stopwatch is never worth losing a workout over.
   static SetStopwatch? _stopwatchFromJson(
     Object? json,
     Workout draft,
@@ -257,42 +260,54 @@ class FileLocalWorkoutStore implements LocalWorkoutStore {
     final begun = json['begunAt'];
     final pausedMs = json['pausedAt'];
     final pausedForMs = WorkoutMaps.whole(json['pausedForMs']);
-    final sides = StopwatchSide.values.asNameMap();
-    final side = sides[json['side']];
-    final target = exercise == null || set == null || exercise < 0 || set < 0
+    final side = StopwatchSide.values.asNameMap()[json['side']];
+    final unilateral = json['unilateral'];
+    final rightS = WorkoutMaps.whole(json['rightS']);
+    final goalS = WorkoutMaps.whole(json['goalS']);
+    final owner = exercise == null || exercise < 0
         ? null
-        : draft.exercises.elementAtOrNull(exercise)?.sets.elementAtOrNull(set);
-    if (target == null ||
+        : draft.exercises.elementAtOrNull(exercise);
+    final target = set == null || set < 0
+        ? null
+        : owner?.sets.elementAtOrNull(set);
+    if (owner == null ||
+        target == null ||
         target.done ||
+        !owner.loggingType.isDurationBased ||
+        json['exerciseId'] != owner.exerciseId ||
         side == null ||
+        unilateral is! bool ||
         begun is! int ||
         begun.abs() > _maxEpochMs ||
         pausedForMs == null ||
         pausedForMs < 0 ||
-        json['unilateral'] is! bool ||
         (pausedMs != null &&
-            (pausedMs is! int || pausedMs.abs() > _maxEpochMs))) {
+            (pausedMs is! int || pausedMs.abs() > _maxEpochMs)) ||
+        (rightS != null &&
+            (rightS < 0 || rightS > WorkoutLimits.maxDurationS)) ||
+        (side == StopwatchSide.left && (!unilateral || rightS == null))) {
       return null;
     }
-    final rightS = WorkoutMaps.whole(json['rightS']);
-    final goalS = WorkoutMaps.whole(json['goalS']);
-    final stopwatch = SetStopwatch(
+    final begunAt = DateTime.fromMillisecondsSinceEpoch(begun);
+    final pausedAt = pausedMs == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(pausedMs as int);
+    if (begunAt.isAfter(now.add(const Duration(minutes: 1))) ||
+        (pausedAt != null &&
+            (pausedAt.isBefore(begunAt) || pausedAt.isAfter(now)))) {
+      return null;
+    }
+    return SetStopwatch(
       set: (exercise: exercise!, set: set!),
-      begunAt: DateTime.fromMillisecondsSinceEpoch(begun),
-      unilateral: json['unilateral'] as bool,
+      exerciseId: owner.exerciseId,
+      begunAt: begunAt,
+      unilateral: unilateral,
       side: side,
       rightS: rightS,
-      pausedAt: pausedMs == null
-          ? null
-          : DateTime.fromMillisecondsSinceEpoch(pausedMs as int),
+      pausedAt: pausedAt,
       pausedFor: Duration(milliseconds: pausedForMs),
       goalS: goalS,
     );
-    const longest = Duration(seconds: WorkoutLimits.maxDurationS);
-    final future = stopwatch.begunAt.isAfter(
-      now.add(const Duration(minutes: 1)),
-    );
-    return future || stopwatch.elapsed(now) > longest ? null : stopwatch;
   }
 
   /// Null for anything that does not point into [draft]: an exercise of

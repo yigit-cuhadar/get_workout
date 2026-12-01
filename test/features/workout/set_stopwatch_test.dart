@@ -9,8 +9,18 @@ void main() {
   final start = DateTime(2026, 12, 1, 9);
   DateTime after(int seconds) => start.add(Duration(seconds: seconds));
   const ref = (exercise: 0, set: 1);
-  final watch = SetStopwatch(set: ref, begunAt: start, goalS: 60);
-  final sides = SetStopwatch(set: ref, begunAt: start, unilateral: true);
+  final watch = SetStopwatch(
+    exerciseId: 'plank',
+    set: ref,
+    begunAt: start,
+    goalS: 60,
+  );
+  final sides = SetStopwatch(
+    exerciseId: 'plank',
+    set: ref,
+    begunAt: start,
+    unilateral: true,
+  );
 
   group('the wait before the count', () {
     test('lasts 3 s, then it counts from zero', () {
@@ -112,6 +122,7 @@ void main() {
 
     test('keeps its goal on both sides', () {
       final both = SetStopwatch(
+        exerciseId: 'plank',
         set: ref,
         begunAt: start,
         unilateral: true,
@@ -125,12 +136,42 @@ void main() {
     test('is reached when the count reaches it, not while paused', () {
       expect(watch.goalAt, after(63));
       expect(watch.pause(after(10)).goalAt, isNull);
-      expect(SetStopwatch(set: ref, begunAt: start).goalAt, isNull);
+      expect(
+        SetStopwatch(exerciseId: 'plank', set: ref, begunAt: start).goalAt,
+        isNull,
+      );
     });
 
     test('moves with a pause', () {
       final resumed = watch.pause(after(13)).resume(after(23));
       expect(resumed.goalAt, after(73));
+    });
+  });
+
+  group('a clock set back', () {
+    test('shows the whole wait and no time counted', () {
+      final back = start.subtract(const Duration(seconds: 30));
+      expect(watch.phaseAt(back), StopwatchPhase.leadIn);
+      expect(watch.waitLeft(back), stopwatchLeadIn);
+      expect(watch.elapsed(back), Duration.zero);
+      expect(watch.stop(back), (next: null, loggedS: null));
+    });
+
+    test('pausing before it began pauses at its start; a resume before '
+        'the pause adds no time', () {
+      final back = start.subtract(const Duration(seconds: 30));
+      final paused = watch.pause(back);
+      expect(paused.pausedAt, start);
+      expect(paused.resume(back).pausedFor, Duration.zero);
+    });
+  });
+
+  group('past the longest set', () {
+    test('the time stops at what a set can hold, counting or paused', () {
+      final long = after(3 + 90000);
+      expect(watch.elapsed(long), const Duration(seconds: 86400));
+      expect(watch.stop(long).loggedS, 86400);
+      expect(watch.pause(long).frozen, const Duration(seconds: 86400));
     });
   });
 
@@ -146,11 +187,33 @@ void main() {
       expect(watch.followEdit(plank, movesSets: false), watch);
     });
 
+    test('ends it when its exercise is swapped or no longer timed', () {
+      final swapped = workout('w', [
+        exercise('side-plank', [
+          const WorkoutSet(durationS: 30, done: true),
+          const WorkoutSet(),
+        ], type: LoggingType.duration),
+      ]);
+      expect(watch.followEdit(swapped, movesSets: false), isNull);
+      final counted = workout('w', [
+        exercise('plank', [const WorkoutSet(), const WorkoutSet()]),
+      ]);
+      expect(watch.followEdit(counted, movesSets: false), isNull);
+    });
+
     test('ends it when sets move, or its set is done or gone', () {
       expect(watch.followEdit(plank, movesSets: true), isNull);
-      final done = SetStopwatch(set: (exercise: 0, set: 0), begunAt: start);
+      final done = SetStopwatch(
+        exerciseId: 'plank',
+        set: (exercise: 0, set: 0),
+        begunAt: start,
+      );
       expect(done.followEdit(plank, movesSets: false), isNull);
-      final gone = SetStopwatch(set: (exercise: 3, set: 0), begunAt: start);
+      final gone = SetStopwatch(
+        exerciseId: 'plank',
+        set: (exercise: 3, set: 0),
+        begunAt: start,
+      );
       expect(gone.followEdit(plank, movesSets: false), isNull);
     });
   });

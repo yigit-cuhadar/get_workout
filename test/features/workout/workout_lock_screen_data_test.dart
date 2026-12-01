@@ -390,7 +390,10 @@ void main() {
       when(activity.presses).thenAnswer(
         (_) => Stream.fromIterable([
           for (final action in ['pause', 'resume', 'stop'])
-            LiveActivityPress(action),
+            LiveActivityPress(
+              action,
+              at: DateTime.fromMillisecondsSinceEpoch(7000),
+            ),
         ]),
       );
       final presses = await ios.restActions().toList();

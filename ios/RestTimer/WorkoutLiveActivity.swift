@@ -226,6 +226,8 @@ struct TimerCard: View {
           .font(.system(size: 36, weight: .medium).monospacedDigit())
           .multilineTextAlignment(.trailing)
           .lineLimit(1)
+          // Past an hour (1:00:00) it scales down to fit.
+          .minimumScaleFactor(0.5)
           .frame(width: 104, alignment: .trailing)
       }
       if #available(iOS 17.0, *) {

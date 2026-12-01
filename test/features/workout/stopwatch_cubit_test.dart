@@ -19,6 +19,9 @@ void main() {
   late StreamController<ActiveWorkoutState> states;
   late ActiveWorkoutState state;
 
+  /// Time that passed with the app suspended, so no timer ran.
+  var skew = Duration.zero;
+
   setUp(() {
     workout = _WorkoutCubit();
     states = StreamController.broadcast(sync: true);
@@ -40,9 +43,10 @@ void main() {
     SetStopwatch? before,
   }) => fakeAsync((async) {
     state = ActiveWorkoutState(stopwatch: before);
+    skew = Duration.zero;
     final cubit = StopwatchCubit(
       workout: workout,
-      clock: async.getClock(start).now,
+      clock: () => async.getClock(start).now().add(skew),
     );
     body(async, cubit);
     unawaited(cubit.close());
@@ -69,7 +73,7 @@ void main() {
 
   test('counts the wait down, then the time up, by the second', () {
     run((async, cubit) {
-      emit(SetStopwatch(set: ref, begunAt: start));
+      emit(SetStopwatch(exerciseId: 'plank', set: ref, begunAt: start));
       expect(cubit.state, showing(StopwatchPhase.leadIn, 3));
       async.elapse(const Duration(milliseconds: 1100));
       expect(cubit.state, showing(StopwatchPhase.leadIn, 2));
@@ -81,7 +85,7 @@ void main() {
   });
 
   test('stands still while paused and goes on from there', () {
-    final watch = SetStopwatch(set: ref, begunAt: start);
+    final watch = SetStopwatch(exerciseId: 'plank', set: ref, begunAt: start);
     run((async, cubit) {
       emit(watch);
       async.elapse(const Duration(seconds: 13));
@@ -98,7 +102,7 @@ void main() {
   });
 
   test('a pause in the wait shows what is left of it', () {
-    final watch = SetStopwatch(set: ref, begunAt: start);
+    final watch = SetStopwatch(exerciseId: 'plank', set: ref, begunAt: start);
     run((async, cubit) {
       emit(watch.pause(start.add(const Duration(seconds: 1))));
       expect(cubit.state, showing(StopwatchPhase.paused, 2));
@@ -106,7 +110,12 @@ void main() {
   });
 
   test('says which side of a one-sided exercise it is on', () {
-    final watch = SetStopwatch(set: ref, begunAt: start, unilateral: true);
+    final watch = SetStopwatch(
+      exerciseId: 'plank',
+      set: ref,
+      begunAt: start,
+      unilateral: true,
+    );
     run((async, cubit) {
       emit(watch);
       async.elapse(const Duration(seconds: 23));
@@ -129,7 +138,7 @@ void main() {
 
   test('is gone with the stopwatch', () {
     run((async, cubit) {
-      emit(SetStopwatch(set: ref, begunAt: start));
+      emit(SetStopwatch(exerciseId: 'plank', set: ref, begunAt: start));
       emit(null);
       expect(cubit.state.phase, isNull);
       async.elapse(const Duration(seconds: 10));
@@ -138,7 +147,12 @@ void main() {
   });
 
   group('the goal', () {
-    final watch = SetStopwatch(set: ref, begunAt: start, goalS: 10);
+    final watch = SetStopwatch(
+      exerciseId: 'plank',
+      set: ref,
+      begunAt: start,
+      goalS: 10,
+    );
 
     test('is signalled once, as the count reaches it, and counting goes '
         'on', () {
@@ -167,6 +181,7 @@ void main() {
 
     test('is signalled on each side of a one-sided exercise', () {
       final both = SetStopwatch(
+        exerciseId: 'plank',
         set: ref,
         begunAt: start,
         unilateral: true,
@@ -189,6 +204,7 @@ void main() {
           expect(cubit.state.goalSignals, 0);
         },
         before: SetStopwatch(
+          exerciseId: 'plank',
           set: ref,
           begunAt: start.subtract(const Duration(seconds: 60)),
           goalS: 10,
@@ -196,9 +212,22 @@ void main() {
       );
     });
 
+    test('not when it was reached while the app was away, once it is back', () {
+      run((async, cubit) {
+        emit(watch);
+        async.elapse(const Duration(seconds: 5));
+        // Suspended: the timers did not run, then the app shows again.
+        skew = const Duration(seconds: 60);
+        async.elapse(const Duration(seconds: 1));
+        expect(cubit.state, showing(StopwatchPhase.running, 63, signals: 0));
+        async.elapse(const Duration(seconds: 30));
+        expect(cubit.state.goalSignals, 0);
+      });
+    });
+
     test('never without one', () {
       run((async, cubit) {
-        emit(SetStopwatch(set: ref, begunAt: start));
+        emit(SetStopwatch(exerciseId: 'plank', set: ref, begunAt: start));
         async.elapse(const Duration(minutes: 5));
         expect(cubit.state.goalSignals, 0);
       });
