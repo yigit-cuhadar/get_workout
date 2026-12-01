@@ -291,6 +291,56 @@ void main() {
     });
   });
 
+  group('plates in the workout', () {
+    test('are stored only when off or folded, and read back', () async {
+      final settings = defaults.copyWith(
+        platesInWorkout: false,
+        platesCollapsed: true,
+      );
+
+      await repository.saveSettings('u1', settings);
+
+      final stored = (await user().get()).data()!['settings'] as Map;
+      expect(stored['platesInWorkout'], false);
+      expect(stored['platesCollapsed'], true);
+      expect(await repository.watchSettings('u1').first, settings);
+    });
+
+    test(
+      'are absent when on and open, which clears an earlier write',
+      () async {
+        await repository.saveSettings(
+          'u1',
+          defaults.copyWith(platesInWorkout: false, platesCollapsed: true),
+        );
+
+        await repository.saveSettings(
+          'u1',
+          defaults.copyWith(platesInWorkout: true, platesCollapsed: false),
+        );
+
+        final stored = (await user().get()).data()!['settings'] as Map;
+        expect(stored.containsKey('platesInWorkout'), isFalse);
+        expect(stored.containsKey('platesCollapsed'), isFalse);
+        final read = await repository.watchSettings('u1').first;
+        expect(read.platesInWorkout, true);
+        expect(read.platesCollapsed, false);
+      },
+    );
+
+    test(
+      'anything but false reads as shown, anything but true as open',
+      () async {
+        await user().set({
+          'settings': {'platesInWorkout': 'no', 'platesCollapsed': 1},
+        });
+        final read = await repository.watchSettings('u1').first;
+        expect(read.platesInWorkout, true);
+        expect(read.platesCollapsed, false);
+      },
+    );
+  });
+
   group('rest timer', () {
     test('is stored and read back', () async {
       final settings = defaults.copyWith(

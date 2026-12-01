@@ -10,7 +10,6 @@ const _labels = SetPanelLabels(
   options: 'Set options',
   addDrop: 'Add drop',
   removeDrop: 'Remove drop',
-  plates: 'Plates',
 );
 
 /// [height] caps the panel, as the workout screen gives it a share of the
@@ -173,44 +172,29 @@ void main() {
     expect(find.text('6'), findsOneWidget);
   });
 
-  testWidgets('the plate button opens the breakdown; none without it', (
-    tester,
-  ) async {
-    BuildContext? at;
-    Future<void> pump({required bool plates}) => _pump(
+  testWidgets('the plates come under the values and the error', (tester) async {
+    await _pump(
       tester,
       SetPanel(
         title: 'Bench Press · set 3 of 4',
         details: const [],
         labels: _labels,
         values: [_value(82.5, 'kg'), _value(8, 'reps')],
-        onPlates: plates ? (button) => at = button : null,
+        error: 'Enter the values first.',
+        plates: const SizedBox(key: Key('plates'), height: 44),
         onOptions: () {},
         onLog: () {},
       ),
     );
-    await pump(plates: false);
-    expect(find.bySemanticsLabel('Plates'), findsNothing);
-    await pump(plates: true);
-    final button = find.bySemanticsLabel('Plates');
-    expect(tester.getSize(button), const Size.square(44));
+    final bottom = tester.getBottomLeft(find.byType(StepperField).first).dy;
     expect(
-      find.byWidgetPredicate(
-        (widget) => widget is ForgeIconButton && widget.label == 'Plates',
-      ),
-      findsOneWidget,
-    );
-    // Between the weight and the reps.
-    expect(
-      tester.getCenter(button).dx,
-      greaterThan(tester.getCenter(find.byType(StepperField).first).dx),
+      tester.getTopLeft(find.byKey(const Key('plates'))).dy,
+      greaterThan(bottom),
     );
     expect(
-      tester.getCenter(button).dx,
-      lessThan(tester.getCenter(find.byType(StepperField).last).dx),
+      tester.getTopLeft(find.byKey(const Key('plates'))).dy,
+      greaterThan(tester.getBottomLeft(find.byType(StepperFieldError)).dy),
     );
-    await tester.tap(button);
-    expect(at, isNotNull);
   });
 
   testWidgets(

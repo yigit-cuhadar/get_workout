@@ -3,14 +3,18 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_ui/forge_ui.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../analytics/domain/analytics.dart';
 import '../../calculators/domain/calculation.dart';
 import '../../calculators/domain/plates.dart';
+import '../../calculators/presentation/calculator_format.dart';
+import '../../calculators/presentation/plates_sheet.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../exercises/presentation/exercise_catalogue_cubit.dart';
 import '../../programs/domain/program.dart';
 import '../../programs/presentation/program_text.dart';
 import '../../settings/domain/user_settings.dart';
 import '../../settings/presentation/settings_cubit.dart';
+import '../../subscription/presentation/premium.dart';
 import '../domain/effort.dart';
 import '../domain/set_logging.dart';
 import '../domain/workout.dart';
@@ -20,6 +24,7 @@ import 'rest_timer_cubit.dart';
 import 'widgets/effort_question.dart';
 import 'workout_editor.dart';
 import 'workout_help.dart';
+import 'widgets/plates_strip.dart';
 import 'widgets/set_panel.dart';
 import 'widgets/set_type_menu.dart';
 import 'workout_editor_view.dart';
@@ -97,9 +102,9 @@ class SetBarLayout extends StatelessWidget {
 /// neither rings the empty fields and says so under them until the set
 /// can be ticked. With [loadPlates], the weight of a
 /// set (weight × reps or time) of an exercise on a barbell, trap bar or EZ
-/// bar has a plate button showing its breakdown on the user's bar of that
-/// kind and plates; the workout keeps no equipment, so the exercise is
-/// looked up in the catalogue.
+/// bar has the plates strip under the values (see [_plates]) on the user's
+/// bar of that kind and plates; the workout keeps no equipment, so the
+/// exercise is looked up in the catalogue.
 class SetBar extends StatelessWidget {
   const SetBar({
     super.key,
@@ -218,7 +223,6 @@ class SetBar extends StatelessWidget {
         options: l10n.workoutSetOptions,
         addDrop: l10n.workoutAddDrop,
         removeDrop: l10n.workoutRemoveDrop,
-        plates: l10n.setPanelPlates,
       ),
       onOptions: () => showForgeBottomSheet<void>(
         context: context,
@@ -274,58 +278,92 @@ class SetBar extends StatelessWidget {
         unit: unit,
       ),
       rest: rest,
-      onPlates: switch ((loadPlates, bar, set.weightKg ?? hint.weightKg)) {
+      plates: switch ((loadPlates, bar, set.weightKg ?? hint.weightKg)) {
         (final loadPlates?, final bar?, final kg?)
-            when type == LoggingType.weightReps ||
-                type == LoggingType.weightDuration =>
-          (button) => _showPlates(button, loadPlates, kg, bar, settings),
+            when settings.platesInWorkout &&
+                (type == LoggingType.weightReps ||
+                    type == LoggingType.weightDuration) =>
+          _plates(context, loadPlates, kg, bar, settings),
         _ => null,
       },
     );
   }
 
-  /// The plate breakdown of [kg] under the plate [button]: the weight, the
-  /// user's [bar] of that kind, the plates on each side ("No plates" at the
-  /// bar's weight) and the closest load when the plates can't make it;
-  /// below the bar, that it is lighter.
-  void _showPlates(
-    BuildContext button,
+  /// The plates of [kg] on the user's [bar] of that kind: the strip for a
+  /// Premium user, a placeholder row for a free one, the folded row for
+  /// both when the user folded it, and nothing while Premium is unknown.
+  Widget? _plates(
+    BuildContext context,
     PlateLoader loadPlates,
     double kg,
     Equipment bar,
     UserSettings settings,
   ) {
-    final l10n = AppLocalizations.of(button);
-    final unit = settings.weightUnit;
-    final barKg = settings.barWeightKgFor(bar);
-    final barText = l10n.liftedWeightText(barKg, unit);
-    final facts = switch (loadPlates(
-      kg,
-      barKg: barKg,
-      plates: settings.plates,
-    )) {
-      Calculated(:final value) => [
-        (l10n.calcBar, barText),
-        (
-          l10n.plateCalculatorEachSide,
-          value.perSide.isEmpty
-              ? l10n.platesNone
-              : l10n.platesEachSideText(value.perSide, unit),
-        ),
-        if (!value.exact)
-          (
-            l10n.plateCalculatorClosest,
-            l10n.liftedWeightText(value.totalKg, unit),
-          ),
-      ],
-      _ => null,
-    };
-    showForgeInfo(
-      context: button,
-      title: l10n.liftedWeightText(kg, unit),
-      facts: facts ?? [(l10n.calcBar, barText)],
-      note: facts == null ? l10n.platesLighterThanBar(barText) : null,
+    final status = context.watchPremium();
+    if (status == PremiumStatus.unknown) return null;
+    final settingsCubit = context.read<SettingsCubit>();
+    void toggle() => settingsCubit.update(
+      settings.copyWith(platesCollapsed: !settings.platesCollapsed),
     );
+    if (settings.platesCollapsed) {
+      return PlatesStrip.collapsed(onToggle: toggle);
+    }
+    if (status == PremiumStatus.free) {
+      return PlatesStrip.locked(
+        onOpen: () => context.unlockPremium(PremiumFeature.plates),
+        onToggle: toggle,
+      );
+    }
+    final l10n = AppLocalizations.of(context);
+    final format = CalculatorFormat(
+      l10n,
+      weightUnit: settings.weightUnit,
+      lengthUnit: settings.lengthUnit,
+    );
+    final barKg = settings.barWeightKgFor(bar);
+    final barText = format.weight(barKg, maxDecimals: 2);
+    final result = loadPlates(kg, barKg: barKg, plates: settings.plates);
+    switch (result) {
+      case Calculated(:final value):
+        final stacks = format.plateStacks(value);
+        final plates = [
+          for (final stack in stacks)
+            for (var i = 0; i < stack.count; i++) stack.short,
+        ].join(' + ');
+        return PlatesStrip(
+          plates: stacks,
+          title: stacks.isEmpty
+              ? l10n.platesNone
+              : l10n.platesStripTitle(
+                  format.weight((value.totalKg - barKg) / 2, maxDecimals: 2),
+                ),
+          summary: switch ((stacks.isEmpty, value.exact)) {
+            (true, _) => l10n.platesStripBarOnly(barText),
+            (false, true) => l10n.platesStripSummary(plates, barText),
+            (false, false) => l10n.platesStripSummaryClosest(
+              plates,
+              barText,
+              format.weight(value.totalKg, maxDecimals: 2),
+            ),
+          },
+          onOpen: () => showPlatesSheet(
+            context,
+            load: value,
+            targetKg: kg,
+            barKg: barKg,
+            settings: settings,
+          ),
+          onToggle: toggle,
+        );
+      case Rejected(problem: CalculatorProblem.targetBelowBar):
+        return PlatesStrip(
+          plates: const [],
+          title: l10n.platesLighterThanBar(barText),
+          onToggle: toggle,
+        );
+      case _:
+        return null;
+    }
   }
 
   /// A weight of [type] for a field: stored as kg, typed and stepped as

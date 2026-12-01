@@ -194,6 +194,7 @@ void main() {
       PremiumFeature.warmupAdvanced,
       PremiumFeature.muscleVolume,
       PremiumFeature.volumeTrend,
+      PremiumFeature.plates,
     ]) {
       await analytics.premiumLockTap(feature);
     }
@@ -226,6 +227,7 @@ void main() {
         'warmup_advanced',
         'muscle_volume',
         'volume_trend',
+        'plates',
       ])
         [
           'premium_lock_tap',

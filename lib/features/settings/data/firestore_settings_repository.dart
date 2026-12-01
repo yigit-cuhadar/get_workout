@@ -124,6 +124,8 @@ class FirestoreSettingsRepository implements SettingsRepository {
         final bool on => on,
         _ => defaults.keepScreenOn,
       },
+      platesInWorkout: map['platesInWorkout'] != false,
+      platesCollapsed: map['platesCollapsed'] == true,
       warmups: _warmups(map['warmups'], map['autoWarmups']),
       seenTips: _tips(map['seenTips']),
       stepGoal: _stepGoal(map['stepGoal']),
@@ -137,7 +139,7 @@ class FirestoreSettingsRepository implements SettingsRepository {
     );
   }
 
-  /// The week start, language, bars, plates and tracked measurements are
+  /// The week start, language, the plates switch and fold, bars, plates and tracked measurements are
   /// written only while chosen or customised; deleting them returns the
   /// user to the default. Seen tips are only ever added, by [markTipSeen].
   @override
@@ -165,6 +167,8 @@ class FirestoreSettingsRepository implements SettingsRepository {
       'alert': _alertCodes[settings.restTimer.alert],
     },
     'keepScreenOn': settings.keepScreenOn,
+    'platesInWorkout': settings.platesInWorkout ? FieldValue.delete() : false,
+    'platesCollapsed': settings.platesCollapsed ? true : FieldValue.delete(),
     'warmups': {
       'scheme': _schemeCodes[settings.warmups.scheme],
       'custom': [

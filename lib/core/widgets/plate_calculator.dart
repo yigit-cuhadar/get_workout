@@ -208,6 +208,32 @@ class PlateCalculator extends StatelessWidget {
   }
 }
 
+/// One side of the bar with its [plates] (heaviest first), drawn as the
+/// calculator draws it but without the weights under the plates: the
+/// strip of the workout's set panel. Its height follows its width.
+class PlateBar extends StatelessWidget {
+  const PlateBar({super.key, required this.plates});
+
+  final List<PlateStack> plates;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = ForgeStyle.of(context);
+    return AspectRatio(
+      aspectRatio: _BarPainter.width / _BarPainter.bareHeight,
+      child: CustomPaint(
+        painter: _BarPainter(
+          plates: plates,
+          colors: style.colors,
+          plateColors: GwColors.of(context),
+          label: style.data,
+          labelled: false,
+        ),
+      ),
+    );
+  }
+}
+
 /// How a plate is drawn: each kilo plate its own size (w × h) and muted
 /// competition colour. Any other plate, pound plates included, is drawn
 /// as the kilo plate nearest its weight (55 lb as 25, 45 lb as 20, 35 lb
@@ -355,15 +381,24 @@ class _BarPainter extends CustomPainter {
     required this.colors,
     required this.plateColors,
     required this.label,
+    this.labelled = true,
   });
 
   final List<PlateStack> plates;
+
+  /// Whether each plate's weight is written under it; without, only the
+  /// bar and plates are drawn, cropped to the tallest plate.
+  final bool labelled;
   final ForgePalette colors;
   final GwColors plateColors;
   final TextStyle label;
 
   static const width = 280.0;
   static const height = 174.0;
+
+  /// The plates' own span, from the top of the 25 kg plate on.
+  static const bareHeight = 120.0;
+  static const _bareTop = 10.0;
   static const _axis = 70.0;
   static const _gap = 3.0;
   static const _sleeveStart = 44.0;
@@ -375,6 +410,7 @@ class _BarPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / width);
+    if (!labelled) canvas.translate(0, -_bareTop);
     void rect(
       double x,
       double y,
@@ -435,6 +471,10 @@ class _BarPainter extends CustomPainter {
           look.color(plateColors),
           edge: look.edge(colors),
         );
+        if (!labelled) {
+          x += plateWidth + gap;
+          continue;
+        }
         final centre = x + plateWidth / 2;
         final painter = TextPainter(
           text: TextSpan(text: plate.short, style: label),
@@ -468,5 +508,6 @@ class _BarPainter extends CustomPainter {
       oldDelegate.plates != plates ||
       oldDelegate.colors != colors ||
       oldDelegate.plateColors != plateColors ||
-      oldDelegate.label != label;
+      oldDelegate.label != label ||
+      oldDelegate.labelled != labelled;
 }

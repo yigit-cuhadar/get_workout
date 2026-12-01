@@ -12,7 +12,8 @@ import 'bar_plates_cubit.dart';
 import 'calculator_format.dart';
 
 /// The user's bars (barbell, EZ bar, trap bar) and plates, used by the
-/// Plates calculator and the workout's plate breakdown. Every change is
+/// Plates calculator and the workout's plates strip, which a switch here
+/// hides. Every change is
 /// saved at once. Needs [SettingsCubit] above it.
 class BarPlatesPage extends StatelessWidget {
   const BarPlatesPage({super.key});
@@ -116,6 +117,20 @@ class _Equipment extends StatelessWidget {
       children: [
         SettingsColumn(
           children: [
+            ListRowCard(
+              children: [
+                ListRow(
+                  title: l10n.settingsPlatesInWorkout,
+                  detail: l10n.settingsPlatesInWorkoutInfo,
+                  trailing: ForgeSwitch(
+                    value: settings.platesInWorkout,
+                    onChanged: (on) => settingsCubit.update(
+                      settings.copyWith(platesInWorkout: on),
+                    ),
+                  ),
+                ),
+              ],
+            ),
             SettingsGroup(
               title: l10n.barPlatesBars,
               rows: [

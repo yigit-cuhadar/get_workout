@@ -2,8 +2,11 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forge_purchases/forge_purchases.dart';
 import 'package:forge_ui/forge_ui.dart';
+import 'package:get_workout/app/router.dart';
 import 'package:get_workout/app/theme.dart';
+import 'package:get_workout/core/widgets/plate_calculator.dart';
 import 'package:get_workout/features/calculators/domain/calculation.dart';
 import 'package:get_workout/features/calculators/domain/calculators_usecases.dart';
 import 'package:get_workout/features/calculators/domain/plates.dart';
@@ -16,14 +19,20 @@ import 'package:get_workout/features/workout/domain/workout.dart';
 import 'package:get_workout/features/workout/presentation/active_workout_cubit.dart';
 import 'package:get_workout/features/workout/presentation/set_bar.dart';
 import 'package:get_workout/features/workout/presentation/workout_editor.dart';
+import 'package:get_workout/features/workout/presentation/widgets/plates_strip.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../fake_analytics.dart';
 import '../../exercises/fixtures.dart' as catalogue;
 import '../fixtures.dart';
 
 class _MockSettingsCubit extends MockCubit<SettingsState>
     implements SettingsCubit {}
+
+class _MockEntitlementCubit extends MockCubit<EntitlementState>
+    implements EntitlementCubit {}
 
 class _MockCatalogueCubit extends MockCubit<ExerciseCatalogueState>
     implements ExerciseCatalogueCubit {}
@@ -37,9 +46,13 @@ Calculation<PlateLoad> _loadPlates(
 }) => const LoadPlates()(targetKg: targetKg, barKg: barKg, plates: plates);
 
 void main() {
-  setUpAll(() => registerFallbackValue((exercise: 0, set: 0)));
+  setUpAll(() {
+    registerFallbackValue((exercise: 0, set: 0));
+    registerFallbackValue(UserSettings.defaultsFor(null));
+  });
 
   late _MockEditor editor;
+  late _MockSettingsCubit settings;
 
   Future<void> pump(
     WidgetTester tester, {
@@ -51,109 +64,116 @@ void main() {
     List<Equipment> equipment = const [Equipment.barbell],
     bool known = true,
     bool refused = false,
+    bool platesOn = true,
+    bool collapsed = false,
+    EntitlementState entitlement = const EntitlementActive(
+      Entitlement(isActive: true),
+    ),
   }) {
     editor = _MockEditor();
     when(() => editor.toggledSet(any())).thenReturn(null);
-    final settings = _MockSettingsCubit();
+    settings = _MockSettingsCubit();
     when(() => settings.state).thenReturn(
       SettingsState(
-        UserSettings(weightUnit: unit, lengthUnit: LengthUnit.cm),
+        UserSettings(
+          weightUnit: unit,
+          lengthUnit: LengthUnit.cm,
+          platesInWorkout: platesOn,
+          platesCollapsed: collapsed,
+        ),
         loaded: true,
       ),
     );
+    when(() => settings.update(any())).thenAnswer((_) async {});
+    final premium = _MockEntitlementCubit();
+    when(() => premium.state).thenReturn(entitlement);
     final exercises = _MockCatalogueCubit();
     when(() => exercises.state).thenReturn(
       CatalogueReady([
         if (known) catalogue.exercise('Bench Press', equipment: equipment),
       ]),
     );
-    return tester.pumpWidget(
-      MaterialApp(
-        theme: AppPreset.shipped.lightTheme(),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          body: MultiBlocProvider(
-            providers: [
-              BlocProvider<SettingsCubit>.value(value: settings),
-              BlocProvider<ExerciseCatalogueCubit>.value(value: exercises),
-            ],
-            child: Align(
-              alignment: Alignment.bottomCenter,
-              child: SetBar(
-                state: ActiveWorkoutState(
-                  status: WorkoutStatus.active,
-                  workout: workout('w', [
-                    exercise('Bench Press', [...before, set], type: type),
-                  ]),
-                  picked: (exercise: 0, set: before.length),
-                  invalidSet: refused
-                      ? (exercise: 0, set: before.length)
-                      : null,
+    final router = GoRouter(
+      routes: [
+        GoRoute(path: Routes.paywall, builder: (_, _) => const Text('Paywall')),
+        GoRoute(
+          path: '/',
+          builder: (_, _) => Scaffold(
+            body: MultiBlocProvider(
+              providers: [
+                RepositoryProvider.value(value: fakeAnalytics()),
+                BlocProvider<EntitlementCubit>.value(value: premium),
+                BlocProvider<SettingsCubit>.value(value: settings),
+                BlocProvider<ExerciseCatalogueCubit>.value(value: exercises),
+              ],
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: SetBar(
+                  state: ActiveWorkoutState(
+                    status: WorkoutStatus.active,
+                    workout: workout('w', [
+                      exercise('Bench Press', [...before, set], type: type),
+                    ]),
+                    picked: (exercise: 0, set: before.length),
+                    invalidSet: refused
+                        ? (exercise: 0, set: before.length)
+                        : null,
+                  ),
+                  editor: editor,
+                  loadPlates: plates ? _loadPlates : null,
                 ),
-                editor: editor,
-                loadPlates: plates ? _loadPlates : null,
               ),
             ),
           ),
         ),
+      ],
+    );
+    addTearDown(router.dispose);
+    return tester.pumpWidget(
+      MaterialApp.router(
+        theme: AppPreset.shipped.lightTheme(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: router,
       ),
     );
   }
 
-  Finder platesButton() => find.bySemanticsLabel('Plates');
+  Finder strip() => find.byType(PlatesStrip);
 
-  /// Opens the breakdown and reads it. The test font's wide glyphs overflow
-  /// ForgeInfoCard's fixed 240px rows, which real fonts fit; only that is
-  /// let pass.
-  Future<ForgeInfoCard> openPlates(WidgetTester tester) async {
-    final onError = FlutterError.onError;
-    FlutterError.onError = (details) {
-      if (!details.toString().contains('overflowed')) onError?.call(details);
-    };
-    await tester.tap(platesButton());
-    await tester.pumpAndSettle();
-    FlutterError.onError = onError;
-    return tester.widget<ForgeInfoCard>(find.byType(ForgeInfoCard));
-  }
+  String texts() => [
+    for (final text
+        in find.descendant(of: strip(), matching: find.byType(Text)).evaluate())
+      (text.widget as Text).data,
+  ].join('|');
 
-  testWidgets('the plate button shows the weight on the bar and plates', (
+  testWidgets('the strip shows the load of one side and the plates', (
     tester,
   ) async {
     await pump(tester, set: lift(82.5, 8, done: false));
 
-    final card = await openPlates(tester);
-    expect(card.title, '82.5 kg');
-    expect(card.facts, [('Bar', '20 kg'), ('Each side', '25 + 5 + 1.25 kg')]);
+    expect(texts(), '31.25 kg / side|25 + 5 + 1.25 · 20 kg bar');
+    expect(find.byType(PlateBar), findsOneWidget);
   });
 
-  testWidgets('a weight the plates cannot make adds the closest load', (
+  testWidgets('a weight the plates cannot make says the closest load', (
     tester,
   ) async {
     await pump(tester, set: lift(63.7, 8, done: false));
 
-    expect((await openPlates(tester)).facts, [
-      ('Bar', '20 kg'),
-      ('Each side', '20 + 1.25 kg'),
-      ('Closest', '62.5 kg'),
-    ]);
+    expect(texts(), '21.25 kg / side|20 + 1.25 · 20 kg bar · closest 62.5 kg');
   });
 
   testWidgets('the bar alone takes no plates', (tester) async {
     await pump(tester, set: lift(20, 8, done: false));
 
-    expect((await openPlates(tester)).facts, [
-      ('Bar', '20 kg'),
-      ('Each side', 'No plates'),
-    ]);
+    expect(texts(), 'No plates|20 kg bar');
   });
 
   testWidgets('a weight below the bar says so', (tester) async {
     await pump(tester, set: lift(15, 8, done: false));
 
-    final card = await openPlates(tester);
-    expect(card.facts, [('Bar', '20 kg')]);
-    expect(card.note, 'Lighter than the 20 kg bar.');
+    expect(texts(), 'Lighter than the 20 kg bar.');
   });
 
   testWidgets('pound plates are listed in pounds', (tester) async {
@@ -163,36 +183,110 @@ void main() {
       unit: WeightUnit.lb,
     );
 
-    final card = await openPlates(tester);
-    expect(card.title, '225 lb');
-    expect(card.facts, [('Bar', '45 lb'), ('Each side', '45 + 45 lb')]);
+    expect(texts(), '90 lb / side|45 + 45 · 45 lb bar');
   });
 
-  testWidgets('no plate button without a weight on a bar to break down', (
+  testWidgets('a tap on the strip opens the full plate view', (tester) async {
+    await pump(tester, set: lift(82.5, 8, done: false));
+
+    await tester.tap(find.text('31.25 kg / side'));
+    await tester.pumpAndSettle();
+
+    final card = tester.widget<PlateCalculator>(find.byType(PlateCalculator));
+    expect(card.target, '82.5 kg');
+    expect(card.perSide, '31.25 kg');
+    expect(card.plates.map((plate) => plate.short), ['25', '5', '1.25']);
+  });
+
+  testWidgets('the arrow folds the strip and the row opens it again', (
+    tester,
+  ) async {
+    await pump(tester, set: lift(82.5, 8, done: false));
+    await tester.tap(find.bySemanticsLabel('Hide plates'));
+    final folded =
+        verify(() => settings.update(captureAny())).captured.single
+            as UserSettings;
+    expect(folded.platesCollapsed, isTrue);
+
+    await pump(tester, set: lift(82.5, 8, done: false), collapsed: true);
+    expect(texts(), 'Plates');
+    await tester.tap(strip());
+    final shown =
+        verify(() => settings.update(captureAny())).captured.single
+            as UserSettings;
+    expect(shown.platesCollapsed, isFalse);
+  });
+
+  testWidgets('a free user has a row with the Premium tag, which opens the '
+      'paywall', (tester) async {
+    await pump(
+      tester,
+      set: lift(82.5, 8, done: false),
+      entitlement: const EntitlementInactive(),
+    );
+
+    expect(texts(), 'Plates per side|Premium');
+    expect(find.byType(PlateBar), findsNothing);
+    await tester.tap(find.text('Plates per side'));
+    await tester.pumpAndSettle();
+    expect(find.text('Paywall'), findsOneWidget);
+
+    await pump(
+      tester,
+      set: lift(82.5, 8, done: false),
+      entitlement: const EntitlementInactive(),
+      collapsed: true,
+    );
+    expect(texts(), 'Plates');
+  });
+
+  testWidgets('while Premium is unknown neither shows', (tester) async {
+    await pump(
+      tester,
+      set: lift(82.5, 8, done: false),
+      entitlement: const EntitlementUnknown(),
+    );
+    expect(strip(), findsNothing);
+  });
+
+  testWidgets('the setting off hides it for everyone', (tester) async {
+    await pump(tester, set: lift(82.5, 8, done: false), platesOn: false);
+    expect(strip(), findsNothing);
+
+    await pump(
+      tester,
+      set: lift(82.5, 8, done: false),
+      platesOn: false,
+      entitlement: const EntitlementInactive(),
+    );
+    expect(strip(), findsNothing);
+  });
+
+  testWidgets('no strip without a weight on a bar to break down', (
     tester,
   ) async {
     await pump(tester, set: lift(82.5, 8, done: false), plates: false);
-    expect(platesButton(), findsNothing);
+    expect(strip(), findsNothing);
 
     await pump(
       tester,
       set: lift(10, 6, done: false),
       type: LoggingType.weightedBodyweight,
     );
-    expect(platesButton(), findsNothing);
+    expect(strip(), findsNothing);
 
     await pump(tester, set: const WorkoutSet(type: SetType.normal, reps: 8));
-    expect(platesButton(), findsNothing);
+    expect(strip(), findsNothing);
 
     await pump(
       tester,
       set: lift(32, 40, done: false),
       type: LoggingType.weightDuration,
     );
-    expect(platesButton(), findsOneWidget);
+    expect(strip(), findsOneWidget);
   });
 
-  testWidgets('only an exercise on a plate-loaded bar has the button', (
+  testWidgets('only an exercise on a plate-loaded bar has the strip', (
     tester,
   ) async {
     for (final equipment in const [
@@ -200,7 +294,7 @@ void main() {
       [Equipment.smithMachine],
     ]) {
       await pump(tester, set: lift(32, 8, done: false), equipment: equipment);
-      expect(platesButton(), findsNothing);
+      expect(strip(), findsNothing);
     }
   });
 
@@ -209,21 +303,21 @@ void main() {
     ([Equipment.trapBar], 85.0, '25 kg'),
     ([Equipment.ezBar, Equipment.barbell], 60.0, '20 kg'),
   ]) {
-    testWidgets('$equipment breaks down on a $bar bar', (tester) async {
+    testWidgets('$equipment loads a $bar bar', (tester) async {
       await pump(
         tester,
         set: lift(weight, 5, done: false),
         equipment: equipment,
       );
-      expect((await openPlates(tester)).facts.first, ('Bar', bar));
+      expect(texts(), contains('$bar bar'));
     });
   }
 
-  testWidgets('an exercise the catalogue does not know has no plate button', (
+  testWidgets('an exercise the catalogue does not know has no strip', (
     tester,
   ) async {
     await pump(tester, set: lift(82.5, 8, done: false), known: false);
-    expect(platesButton(), findsNothing);
+    expect(strip(), findsNothing);
   });
 
   testWidgets('a refused tick rings the empty field and says why once', (
