@@ -1897,5 +1897,17 @@
   "similarHarder": "Daha zor",
   "tipModelTurn": "Modeli çevirmek için sürükle, yakınlaştırmak için iki parmakla aç.",
   "tipVolumeModel": "Modeli çevirmek için sürükle, setlerini görmek için bir kasa dokun.",
-  "motionBackToCorrect": "Doğru yapılışa dön"
+  "motionBackToCorrect": "Doğru yapılışa dön",
+  "recoveryTitle": "Toparlanma",
+  "recoveryLockedTitle": "Toparlanma haritan",
+  "recoveryLockedDetail": "Hangi kasların antrenmana hazır olduğunu Premium ile gör.",
+  "recoveryAllReady": "Her şey hazır",
+  "recoveryLoadFailed": "Toparlanma yüklenemedi",
+  "recoveryModelLabel": "Vücudun önü ve arkası, her kas hazırlık durumuna göre renklendirilmiş",
+  "recoveryReady": "Hazır",
+  "recoveryRecovering": "Toparlanıyor",
+  "recoveryTired": "Yorgun",
+  "recoveryLineTired": "{muscle} yorgun · yaklaşık {hours} sa sonra hazır",
+  "recoveryLineRecovering": "{muscle} toparlanıyor · yaklaşık {hours} sa sonra hazır",
+  "recoveryReadyIn": "Yaklaşık {hours} sa sonra hazır"
 }

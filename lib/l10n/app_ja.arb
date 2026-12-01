@@ -1897,5 +1897,17 @@
   "similarHarder": "より難しい",
   "tipModelTurn": "ドラッグでモデルを回転、2本指でピンチしてズームします。",
   "tipVolumeModel": "ドラッグでモデルを回転、筋肉をタップするとセット数が表示されます。",
-  "motionBackToCorrect": "正しいフォームに戻る"
+  "motionBackToCorrect": "正しいフォームに戻る",
+  "recoveryTitle": "回復",
+  "recoveryLockedTitle": "回復マップ",
+  "recoveryLockedDetail": "Premiumで、どの筋肉がトレーニングできる状態か確認できます。",
+  "recoveryAllReady": "すべて準備OK",
+  "recoveryLoadFailed": "回復を読み込めませんでした",
+  "recoveryModelLabel": "体の前面と背面。筋肉ごとに回復の状態で色分け",
+  "recoveryReady": "準備OK",
+  "recoveryRecovering": "回復中",
+  "recoveryTired": "疲労大",
+  "recoveryLineTired": "{muscle}は疲労大 · 約{hours}時間で準備OK",
+  "recoveryLineRecovering": "{muscle}は回復中 · 約{hours}時間で準備OK",
+  "recoveryReadyIn": "約{hours}時間で準備OK"
 }

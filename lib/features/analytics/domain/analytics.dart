@@ -60,7 +60,8 @@ enum PremiumFeature {
   plates('plates'),
   chartRange('chart_range'),
   bodySeries('body_series'),
-  compare('compare');
+  compare('compare'),
+  recovery('recovery');
 
   const PremiumFeature(this.code);
   final String code;

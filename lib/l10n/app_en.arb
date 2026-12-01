@@ -2395,5 +2395,20 @@
   "similarHarder": "Harder",
   "tipModelTurn": "Drag to turn the model; pinch with two fingers to zoom.",
   "tipVolumeModel": "Drag to turn the model; tap a muscle to see its sets.",
-  "motionBackToCorrect": "Back to the correct form"
+  "motionBackToCorrect": "Back to the correct form",
+  "recoveryTitle": "Recovery",
+  "recoveryLockedTitle": "Your recovery map",
+  "recoveryLockedDetail": "See which muscles are ready to train with Premium.",
+  "recoveryAllReady": "Everything is ready",
+  "recoveryLoadFailed": "Couldn't load your recovery",
+  "recoveryModelLabel": "Front and back of the body, each muscle coloured by how ready it is",
+  "recoveryReady": "Ready",
+  "recoveryRecovering": "Recovering",
+  "recoveryTired": "Tired",
+  "recoveryLineTired": "{muscle} tired · ready in about {hours} h",
+  "@recoveryLineTired": {"placeholders": {"muscle": {"type": "String"}, "hours": {"type": "int"}}},
+  "recoveryLineRecovering": "{muscle} recovering · ready in about {hours} h",
+  "@recoveryLineRecovering": {"placeholders": {"muscle": {"type": "String"}, "hours": {"type": "int"}}},
+  "recoveryReadyIn": "Ready in about {hours} h",
+  "@recoveryReadyIn": {"placeholders": {"hours": {"type": "int"}}}
 }

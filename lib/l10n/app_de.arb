@@ -1897,5 +1897,17 @@
   "similarHarder": "Schwerer",
   "tipModelTurn": "Zieh, um das Modell zu drehen; zoome mit zwei Fingern.",
   "tipVolumeModel": "Zieh, um das Modell zu drehen; tippe auf einen Muskel, um seine Sätze zu sehen.",
-  "motionBackToCorrect": "Zurück zur richtigen Technik"
+  "motionBackToCorrect": "Zurück zur richtigen Technik",
+  "recoveryTitle": "Erholung",
+  "recoveryLockedTitle": "Deine Erholungskarte",
+  "recoveryLockedDetail": "Sieh mit Premium, welche Muskeln bereit zum Training sind.",
+  "recoveryAllReady": "Alles ist bereit",
+  "recoveryLoadFailed": "Erholung konnte nicht geladen werden",
+  "recoveryModelLabel": "Körper von vorn und hinten, jeder Muskel nach Bereitschaft eingefärbt",
+  "recoveryReady": "Bereit",
+  "recoveryRecovering": "In Erholung",
+  "recoveryTired": "Müde",
+  "recoveryLineTired": "{muscle} müde · bereit in etwa {hours} h",
+  "recoveryLineRecovering": "{muscle} in Erholung · bereit in etwa {hours} h",
+  "recoveryReadyIn": "Bereit in etwa {hours} h"
 }
