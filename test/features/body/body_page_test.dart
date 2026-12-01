@@ -300,7 +300,8 @@ void main() {
       );
       expect(
         [for (final segment in control.segments) segment.locked],
-        [false, true, true, true],
+        // The picked range (1 year) drops its lock.
+        [false, true, false, true],
       );
       // Picking a locked range shows it; it does not open the paywall.
       await tester.tap(find.text('All'));

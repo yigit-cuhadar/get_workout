@@ -271,7 +271,13 @@ void main() {
         );
         expect(
           [for (final segment in control.segments) segment.locked],
-          [false, premium == false, premium == false, premium == false],
+          [
+            for (final option in StrengthRange.values)
+              // The picked range drops its lock.
+              option != StrengthRange.weeks2 &&
+                  option != range &&
+                  premium == false,
+          ],
         );
         // Records and sessions are never behind the lock.
         expect(find.text('Best e1RM'), findsOneWidget);

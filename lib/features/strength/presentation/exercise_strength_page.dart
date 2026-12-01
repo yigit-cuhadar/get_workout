@@ -229,7 +229,9 @@ class _RangePicker extends StatelessWidget {
           ForgeSegment(
             value: option,
             label: l10n.rangeName(option),
-            locked: option.lockedFor(premium),
+            // The picked one drops its lock: the chart under it says so,
+            // and the label keeps its room.
+            locked: option != range && option.lockedFor(premium),
           ),
       ],
       selected: range,
