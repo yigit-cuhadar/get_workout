@@ -1904,10 +1904,10 @@
   "recoveryAllReady": "Tutto è pronto",
   "recoveryLoadFailed": "Impossibile caricare il recupero",
   "recoveryModelLabel": "Corpo davanti e dietro, ogni muscolo colorato in base al recupero",
-  "recoveryReady": "Pronto",
+  "recoveryReady": "Disponibile",
   "recoveryRecovering": "In recupero",
   "recoveryTired": "Affaticamento alto",
-  "recoveryLineTired": "{muscle}: affaticamento alto · pronto tra circa {hours} h",
-  "recoveryLineRecovering": "{muscle}: in recupero · pronto tra circa {hours} h",
-  "recoveryReadyIn": "Pronto tra circa {hours} h"
+  "recoveryLineTired": "{muscle}: affaticamento alto · disponibile tra circa {hours} h",
+  "recoveryLineRecovering": "{muscle}: in recupero · disponibile tra circa {hours} h",
+  "recoveryReadyIn": "Disponibile tra circa {hours} h"
 }

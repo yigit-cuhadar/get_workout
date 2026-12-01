@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 
+import '../../programs/domain/calendar_date.dart';
 import '../../workout/domain/workout.dart';
 import '../../workout/presentation/active_workout_cubit.dart';
 import '../domain/recovery.dart';
@@ -67,14 +68,21 @@ class RecoveryCubit extends Cubit<RecoveryState> {
   List<Workout>? _stored;
   String? _uid;
   int _generation = 0;
+  CalendarDate? _followedDay;
 
   static Workout? _activeOf(ActiveWorkoutState state) =>
       state.inProgress ? state.workout : null;
 
-  /// Reads the fatigue again, and the window of workouts once the day has
-  /// changed.
+  /// Reads the fatigue again with the clock, the window of workouts too
+  /// once the day has changed, and everything again after a failure.
   void refreshNow() {
-    if (state.status == RecoveryStatus.ready) _follow(keep: true);
+    if (state.status == RecoveryStatus.failure) {
+      _follow();
+    } else if (CalendarDate.of(_clock()) != _followedDay) {
+      _follow(keep: true);
+    } else {
+      _publish();
+    }
   }
 
   /// Follows the workouts again after a failure.
@@ -86,6 +94,7 @@ class RecoveryCubit extends Cubit<RecoveryState> {
     unawaited(_workoutsSubscription?.cancel());
     _workoutsSubscription = null;
     final generation = ++_generation;
+    _followedDay = CalendarDate.of(_clock());
     if (!keep) {
       _stored = null;
       if (state != const RecoveryState()) emit(const RecoveryState());

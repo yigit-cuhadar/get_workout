@@ -106,7 +106,7 @@ void main() {
   );
 
   StreamController<List<Workout>> window(String uid) =>
-      ranges['$uid ${d(2026, 11, 8)} ${d(2026, 11, 11)}']!;
+      ranges['$uid ${d(2026, 11, 8)} ${d(2026, 11, 12)}']!;
 
   Recovery recoveryOf(List<Workout> stored, [Workout? running]) =>
       const GetRecovery()(stored: stored, active: running, now: now);
@@ -116,7 +116,7 @@ void main() {
   });
 
   blocTest<RecoveryCubit, RecoveryState>(
-    'reads the workouts of the last three days and the day',
+    'reads the workouts of the last three days up to the end of tomorrow',
     build: build,
     act: (_) async {
       users.add(alice);
@@ -135,7 +135,7 @@ void main() {
         () => workouts.watchWorkoutsBetween(
           'u1',
           from: d(2026, 11, 8),
-          to: d(2026, 11, 11),
+          to: d(2026, 11, 12),
         ),
       ).called(1);
     },
@@ -271,7 +271,35 @@ void main() {
   );
 
   blocTest<RecoveryCubit, RecoveryState>(
-    'refreshNow reads the fatigue again as the clock moves on',
+    'refreshNow on the same day only recomputes with the new clock',
+    build: build,
+    act: (cubit) async {
+      users.add(alice);
+      await pumpEventQueue();
+      window('u1').add([workoutOf('a', sets: 4)]);
+      await pumpEventQueue();
+      now = DateTime(2026, 11, 11, 20);
+      cubit.refreshNow();
+    },
+    verify: (cubit) {
+      // 8 h of 72 h gone: 4 * (1 - 8 / 72).
+      expect(
+        cubit.state.recovery!.of(Muscle.pec).fatigue,
+        closeTo(4 * 64 / 72, 1e-9),
+      );
+      verify(
+        () => workouts.watchWorkoutsBetween(
+          any(),
+          from: any(named: 'from'),
+          to: any(named: 'to'),
+        ),
+      ).called(1);
+    },
+    expect: () => [isA<RecoveryState>(), isA<RecoveryState>()],
+  );
+
+  blocTest<RecoveryCubit, RecoveryState>(
+    'refreshNow on a new day reads the window again, keeping what is shown',
     build: build,
     act: (cubit) async {
       users.add(alice);
@@ -281,8 +309,7 @@ void main() {
       now = DateTime(2026, 11, 12, 6);
       cubit.refreshNow();
       await pumpEventQueue();
-      // The window moved a day, so the stored ones are read afresh.
-      ranges['u1 ${d(2026, 11, 9)} ${d(2026, 11, 12)}']!.add([
+      ranges['u1 ${d(2026, 11, 9)} ${d(2026, 11, 13)}']!.add([
         workoutOf('a', sets: 4, finishedAt: DateTime(2026, 11, 11, 12)),
       ]);
     },
@@ -291,5 +318,31 @@ void main() {
       expect(cubit.state.recovery!.of(Muscle.pec).fatigue, closeTo(3, 1e-9));
     },
     expect: () => [isA<RecoveryState>(), isA<RecoveryState>()],
+  );
+
+  blocTest<RecoveryCubit, RecoveryState>(
+    'refreshNow after a failure reads again',
+    build: build,
+    act: (cubit) async {
+      users.add(alice);
+      await pumpEventQueue();
+      window('u1').addError(const NetworkFailure('x'));
+      await pumpEventQueue();
+      cubit.refreshNow();
+      window('u1').add(const []);
+    },
+    expect: () => [
+      isA<RecoveryState>().having(
+        (s) => s.status,
+        'status',
+        RecoveryStatus.failure,
+      ),
+      const RecoveryState(),
+      isA<RecoveryState>().having(
+        (s) => s.status,
+        'status',
+        RecoveryStatus.ready,
+      ),
+    ],
   );
 }

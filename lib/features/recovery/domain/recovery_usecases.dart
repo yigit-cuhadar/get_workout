@@ -6,7 +6,8 @@ import 'recovery.dart';
 /// The stored workouts that started within [RecoveryRules.window] of
 /// [clock]'s now, again on every change: a range on one field, as the
 /// calendar reads, from the local midnight of the first day that can hold
-/// one.
+/// one to the end of tomorrow, so a workout started after midnight still
+/// arrives without the query being made again.
 class WatchRecoveryWorkouts {
   const WatchRecoveryWorkouts(this._watchWorkouts, {DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
@@ -18,7 +19,7 @@ class WatchRecoveryWorkouts {
     return _watchWorkouts((
       uid: uid,
       from: today.addDays(-RecoveryRules.window.inDays),
-      to: today,
+      to: today.addDays(1),
     ));
   }
 }

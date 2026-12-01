@@ -221,6 +221,24 @@ void main() {
     expect(find.text('at /programs/p1'), findsOneWidget);
   });
 
+  testWidgets('resuming the app reads the recovery again', (tester) async {
+    final recovery = recoveryStandIn();
+    await sl.unregister<RecoveryCubit>();
+    sl.registerFactory<RecoveryCubit>(() => recovery);
+    await pumpToday(tester);
+    verifyNever(recovery.refreshNow);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+
+    verify(recovery.refreshNow).called(1);
+  });
+
   testWidgets('opened on a third day, Today asks for a review; Not really '
       'leads to the feedback form', (tester) async {
     await sl.unregister<ReviewPromptCubit>();
