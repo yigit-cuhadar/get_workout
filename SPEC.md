@@ -19,14 +19,14 @@ Updated 2026-12-01. Keep this block and Open true with every change.
   (2026-11-30, Forge v0.70.0: picker's Add above the keyboard, keyboard
   dismissal, rest notification scheduled at rest start, set-first rest card,
   weekly sets by training days, supersets as one block, no workout volume in
-  kg) are checked on the simulator, not on the phone. Group 16's release
-  part (Premium locks, program limit, plates in the workout, rest Live
-  Activity; Forge v0.73.0) is on main, checked on the simulator
-  2026-12-01; 1.0.0 is not released before it (owner, 2026-12-01).
+  kg) are checked on the simulator, not on the phone. Group 16 is on main
+  in full (Forge v0.76.0), checked on the simulator 2026-12-01; build 313
+  (its release part only) is on TestFlight for the owner to try. 1.0.0 is
+  not released before Group 16 (owner, 2026-12-01).
 - **Next**:
-  1. A build with Group 16's release part to App Review in place of build
-     298 (Operations › TestFlight), then the rest of Group 16 after the
-     release.
+  1. A TestFlight build of all of Group 16 for the owner to try, then,
+     once the owner says so, to App Review in place of build 298
+     (Operations › TestFlight).
   2. The App Review result, then what waits on it (Open › Waits outside).
   3. Google Play: the closed test, once the owner has filled the Play
      Console forms and found its testers (Open › Waits on the owner ›
@@ -115,7 +115,7 @@ App-wide decisions only. How each feature behaves is under Feature notes.
     sets per muscle beyond the three most trained and the 12-week volume
     trend, Body chart series beyond weight and body fat, measurement
     comparison against any day but the previous, the Advanced (formerly
-    Custom) warm-up scheme, and later smart progression and the recovery map. Free:
+    Custom) warm-up scheme, smart progression and the recovery map. Free:
     logging, history, calendar, exercises and custom exercises, the 3D
     model and animations, the summary's comparison, records, the Cardio
     and Steps charts, body measurements and photos with the previous day's
@@ -222,12 +222,12 @@ looks: `design/canvas/premium-and-ideas.html`). Before release:
 - [x] Rest Live Activity under 160 pt — lock screen — next set left, countdown right, bar and buttons under (simulator 2026-12-01; the phone check waits under Open)
 
 After release:
-- [ ] Strength card pick — Progress — Automatic is the catalogue's most popular exercise with an e1RM trained in the last 8 weeks; a chip opens the list; the pick is saved to settings
-- [ ] Exercise thumbnails — every exercise list and picker — a still pose of the exercise's animation, drawn on the phone once and cached, the user's body
-- [ ] Smart progression (Premium) — workout card, Profile › Workout › Progression — rules, modes and steps as Premium scope says; free users see a closable card
-- [ ] Timed sets — set panel, Live Activity, Android notification — stopwatch with Pause and Stop for duration types
-- [ ] Two-toned sets per muscle — Weekly volume, a program's weekly sets, generator preview — main sets dark, half the assisting sets light; counting unchanged
-- [ ] Recovery map (Premium) — Today card — the model coloured ready, recovering, tired
+- [x] Strength card pick — Progress — Automatic is the catalogue's most popular exercise with an e1RM trained in the last 8 weeks; a chip opens the list; the pick is saved to settings
+- [x] Exercise thumbnails — every exercise list and picker — a still pose of the exercise's animation, rendered by a tool and bundled, the user's body
+- [x] Smart progression (Premium) — workout card, Profile › Workout › Progression — rules, modes and steps as Premium scope says; free users see a closable card
+- [x] Timed sets — set panel, Live Activity, Android notification — stopwatch with Pause and Stop for duration types
+- [x] Two-toned sets per muscle — Weekly volume, a program's weekly sets, generator preview — main sets dark, half the assisting sets light; counting unchanged
+- [x] Recovery map (Premium) — Today card — the model coloured ready, recovering, tired
 
 Later (owner's list):
 - Health improvements.
@@ -245,6 +245,12 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
+- **Sled drag recipe** (2026-12-01): `content/animations/ex_forward_sled_drag.json`
+  is approved but fails with the pinned forge_motion ("rel must name a
+  trunk bone: clavicle_L"), so the app cannot play it and it has no list
+  thumbnail (the coverage test lists it as the one exception). Fix the
+  recipe per `workflow/animations.md`, re-run the thumbnail tool, drop the
+  exception.
 - **Forge, unused `MultiSeriesChart.range`** (2026-12-01): the Body page now
   draws its range control above the chart (so a locked chart can blur
   without it); the widget's own range control is used by no app. Remove it
@@ -988,9 +994,7 @@ Looks and screen text are in the studio and ARB files.
 ### Premium scope
 
 Decided 2026-12-01 for Group 16; looks in
-`design/canvas/premium-and-ideas.html` (rows named in brackets). Built:
-the locks, the program limit, plates in the workout and the rest Live
-Activity; the rest is open under Features.
+`design/canvas/premium-and-ideas.html` (rows named in brackets). All built.
 
 - **Lock looks**: the plate breakdown's lock is a plain row, "Plates per
   side" with a lock and Premium (P2 C). Every other locked content is the
@@ -1011,8 +1015,10 @@ Activity; the rest is open under Features.
   muscle's sheet hides its sets and exercises. Fewer than four trained
   muscles lock nothing. The 12-week trend, on the page and in the muscle
   sheet, is locked. The model, the week switch and the Progress card stay
-  free. Later (not built): bars two-toned: main sets dark, half the assisting
-  sets light, so the length is still the counted total (I7 A).
+  free. Bars are two-toned: main sets dark, half the assisting sets light,
+  so the length is still the counted total (I7 A); the row says "7 sets ·
+  3 + 8 assisting" and a Main / Assisting key sits under the list. The
+  Progress card keeps single bars.
 - **Program limit**: every saved program counts (own, ready-made copy,
   saved from a workout, duplicate; P3 A). At 3, creating, starting a
   ready-made program not yet copied, Duplicate and Save as program open
@@ -1043,7 +1049,10 @@ Activity; the rest is open under Features.
   locked.
 - **Strength card**: "Automatic" (default) picks, among exercises with an
   e1RM trained in the last 8 weeks, the catalogue's most popular (F3 A);
-  a chip on the card opens the list to pick another, saved to settings.
+  none in 8 weeks → the most recently trained. A chip in the card's title
+  row opens the list to pick another (`settings.strengthCardExerciseId`,
+  absent = automatic); a pick not trained in 8 weeks shows Automatic until
+  trained again.
 - **Smart progression** (Premium): `settings` Progression Off / Suggest
   (default) / Auto-fill, a described sheet like Effort (D3). Suggest shows
   today's target, why, and a step chip; Use fills the undone working sets;
@@ -1056,21 +1065,39 @@ Activity; the rest is open under Features.
   reps one rep; no range → last time's reps are the target. Step, first
   found: the user's pick for that exercise (the chip's sheet, stored per
   exercise in Firestore, I3 A), the smallest weight change in the user's
-  own log of that exercise, its `incrementKg`, its equipment's default.
-  Free users: where a target would be ready, a "Today's target is ready"
+  own log of that exercise (on the 0.25 kg or half-pound grid), its
+  `incrementKg`, its equipment's default (kg: bars, Smith, cable 2.5,
+  dumbbell 2, machine 5, kettlebell 4; lb: 5, machine 10). Picks live in
+  `users/{uid}.progressionSteps.<exerciseId>` (kg), next to `settings`; a
+  stats history point carries `failed` when a working set was Failed, so
+  earlier workouts count as misses; a run counts only at the same weight.
+  Use, Not today, Undo and the free card's ✕ are kept in the local workout
+  file. Unknown Premium behaves as Premium. Free users: where a target would be ready, a "Today's target is ready"
   Premium card; ✕ hides it on every exercise for the rest of that
   workout, it returns in the next (I4b A). The old free hint goes.
 - **Recovery map** (Premium): a Today card with the front and back model
   coloured ready, recovering or tired (N1 A). Each working set adds
   fatigue 1 to each main and 0.5 to each assisting muscle, ×1.2 at Max or
   Failed and ×0.7 at Easy; large muscles (chest, lats, quads, hamstrings,
-  glutes) recover in 72 h, the rest in 48 h.
+  glutes) recover in 72 h, the rest in 48 h; tired at 4 or more,
+  recovering at 1 or more, ready below. A finished workout's sets count
+  at its end, the workout in progress at now. Free users see it locked;
+  unknown shows the title only. Lives in `lib/features/recovery/`.
 - **Timed sets** (free): duration types get a stopwatch in the set panel
   after a 3 s lead-in, with Pause and Stop; Stop writes the time and logs
   the set, then rest starts; goal and last time stay in the set's head.
   Unilateral: right, 5 s switch, left. The Live Activity shows it counting
-  with Pause and Stop (iOS 17+, as the rest buttons); Android's
-  notification shows the time without buttons (I5 B, I6 A, D4).
+  with Pause and Stop (iOS 17+, as the rest buttons); a press applies at
+  its press time (Forge `LiveActivityPress.at`), even when the app handles
+  it later. Android's notification shows the time without buttons (I5 B,
+  I6 A, D4). Unilateral logs the shorter side. The goal signals once per
+  side, never for a goal passed while hidden. The stopwatch is kept in
+  the local workout file, capped at the set's duration limit, and ends when
+  its exercise is swapped or moved.
+- **Exercise thumbnails** (free): `tool/thumbnails/render_thumbnails_test.dart`
+  renders every approved recipe on both bodies into
+  `assets/exercise_thumbnails/` (workflow/animations.md says when); the
+  row shows the profile body's file, the dumbbell square without one.
 - **Rest Live Activity** (built): the next set on the left, the countdown large on
   the right, the bar and −15 s / +15 s / Skip under, so the card stays
   under iOS's 160 pt (it was ~204 pt and was cut at top and bottom; F1 B).
