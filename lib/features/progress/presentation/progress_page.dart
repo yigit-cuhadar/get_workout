@@ -446,6 +446,7 @@ class _StrengthCard extends StatelessWidget {
         return StatTile(
           title: title,
           detail: chip == null ? l10n.progressStrengthDetail(name) : null,
+          titleTrailing: chip,
           onTap: open,
           figure: l10n.estimatedWeightNumber(highlight.e1rmKg, unit),
           unit: l10n.weightUnitLabel(unit),
@@ -464,16 +465,7 @@ class _StrengthCard extends StatelessWidget {
             _ => null,
           },
           // A single e1RM in the 2 weeks has no trend.
-          chart: switch ((chip, trend)) {
-            (null, _) => trend,
-            (final chip?, null) => chip,
-            (final chip?, final trend?) => Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              spacing: Gap.sm,
-              children: [chip, trend],
-            ),
-          },
+          chart: trend,
         );
       }(),
     };
