@@ -168,9 +168,10 @@ class _TotalTrend extends StatelessWidget {
     String start(WeekVolume week) =>
         dates.formatShortMonthDay(week.start.toLocalDateTime());
     final totals = [for (final week in weeks) week.totalSets.toDouble()];
-    final chart = Chart.line(
+    return Chart.line(
       title: title,
-      detail: l10n.setsText(totals.last),
+      // The figure would show what the lock hides.
+      detail: free ? null : l10n.setsText(totals.last),
       values: totals,
       pointLabel: (index) => l10n.volumeTrendPoint(
         l10n.setsText(totals[index]),
@@ -181,30 +182,26 @@ class _TotalTrend extends StatelessWidget {
       semanticLabel: l10n.volumeTotalTrendLabel(
         l10n.inlineList(totals.map(l10n.setsText)),
       ),
+      plotWrapper: _trendLock(context, free: free),
     );
-    return _TrendLock(free: free, child: chart);
   }
 }
 
-/// [child], a 12-week trend, behind the Premium lock while [free].
-class _TrendLock extends StatelessWidget {
-  const _TrendLock({required this.free, required this.child});
-  final bool free;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return LockedContent(
-      locked: free,
-      title: l10n.volumeLockedTrendTitle(trendWeeks),
-      detail: l10n.volumeLockedTrendDetail,
-      actionLabel: l10n.premiumGet,
-      onAction: () =>
-          unawaited(context.unlockPremium(PremiumFeature.volumeTrend)),
-      child: child,
-    );
-  }
+/// Locks a 12-week trend's plot for a [free] user; its title stays sharp.
+Widget Function(Widget plot) _trendLock(
+  BuildContext context, {
+  required bool free,
+}) {
+  final l10n = AppLocalizations.of(context);
+  return (plot) => LockedContent(
+    locked: free,
+    title: l10n.volumeLockedTrendTitle(trendWeeks),
+    detail: l10n.volumeLockedTrendDetail,
+    actionLabel: l10n.premiumGet,
+    onAction: () =>
+        unawaited(context.unlockPremium(PremiumFeature.volumeTrend)),
+    child: plot,
+  );
 }
 
 Future<void> _showMuscle(BuildContext context, Muscle muscle) =>
@@ -336,7 +333,7 @@ class _Trend extends StatelessWidget {
     if (state.hasTrend) {
       final numbers = NumberFormat.decimalPattern(l10n.localeName);
       final sets = [for (final week in weeks) week.setsOf(muscle)];
-      final chart = Chart.bar(
+      return Chart.bar(
         title: title,
         card: false,
         band: (
@@ -359,8 +356,8 @@ class _Trend extends StatelessWidget {
           l10n.muscleName(muscle),
           l10n.inlineList(sets.map(l10n.setsText)),
         ),
+        plotWrapper: _trendLock(context, free: free),
       );
-      return _TrendLock(free: free, child: chart);
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

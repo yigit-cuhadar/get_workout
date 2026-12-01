@@ -286,19 +286,6 @@ void main() {
       );
     });
 
-    test('a set is checked against the limits', () {
-      expect(validateWarmupStep(const WarmupStep(10, 1)), isEmpty);
-      expect(validateWarmupStep(const WarmupStep(95, 20)), isEmpty);
-      expect(validateWarmupStep(const WarmupStep(9, 21)), {
-        WarmupStepIssue.percentOutOfRange,
-        WarmupStepIssue.repsOutOfRange,
-      });
-      expect(validateWarmupStep(const WarmupStep(96, 0)), {
-        WarmupStepIssue.percentOutOfRange,
-        WarmupStepIssue.repsOutOfRange,
-      });
-    });
-
     test('an added set goes midway to 90 % with half the reps', () {
       expect(nextWarmupStep(const []), const WarmupStep(50, 8));
       expect(

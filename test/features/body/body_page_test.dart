@@ -295,6 +295,12 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Get Premium'), findsOneWidget);
+      // The title stays sharp; only the plot sits under the blur.
+      final blurred = find.descendant(
+        of: find.byType(ImageFiltered),
+        matching: find.text('1 year'),
+      );
+      expect(blurred, findsNothing);
       final control = tester.widget<ForgeSegmentedControl<StrengthRange>>(
         find.byType(ForgeSegmentedControl<StrengthRange>),
       );

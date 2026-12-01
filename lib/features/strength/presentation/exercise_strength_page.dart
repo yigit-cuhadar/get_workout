@@ -143,15 +143,7 @@ class _StrengthView extends StatelessWidget {
     return [
       if (state.charted) ...[
         _RangePicker(state.range, premium: state.premium),
-        LockedContent(
-          // An empty range has nothing to lock.
-          locked: state.locked && state.points.isNotEmpty,
-          title: l10n.chartLockedTitle,
-          detail: l10n.chartLockedDetail,
-          actionLabel: l10n.premiumGet,
-          onAction: () => context.unlockPremium(PremiumFeature.chartRange),
-          child: _E1rmChart(state, unit: unit, name: name),
-        ),
+        _E1rmChart(state, unit: unit, name: name),
       ],
       ListRowCard(
         children: [
@@ -241,8 +233,9 @@ class _RangePicker extends StatelessWidget {
   }
 }
 
-/// Each workout's best e1RM in the range, one dot per workout; the
-/// empty form when the range has none.
+/// Each workout's best e1RM in the range, one dot per workout, its plot
+/// locked behind Premium for a locked range; the empty form when the range
+/// has none.
 class _E1rmChart extends StatelessWidget {
   const _E1rmChart(this.state, {required this.unit, required this.name});
 
@@ -271,9 +264,19 @@ class _E1rmChart extends StatelessWidget {
     final start = state.rangeStart ?? points.first.date;
     return Chart.line(
       title: title,
-      detail: l10n.strengthDates(
-        l10n.shortDate(start),
-        l10n.shortDate(state.sessions.first.date),
+      detail: state.locked
+          ? null
+          : l10n.strengthDates(
+              l10n.shortDate(start),
+              l10n.shortDate(state.sessions.first.date),
+            ),
+      plotWrapper: (plot) => LockedContent(
+        locked: state.locked,
+        title: l10n.chartLockedTitle,
+        detail: l10n.chartLockedDetail,
+        actionLabel: l10n.premiumGet,
+        onAction: () => context.unlockPremium(PremiumFeature.chartRange),
+        child: plot,
       ),
       values: [for (final point in points) point.value],
       pointLabel: (index) => l10n.strengthPoint(

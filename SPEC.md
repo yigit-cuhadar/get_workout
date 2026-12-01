@@ -979,7 +979,11 @@ Decided 2026-12-01 for Group 16; looks in
   side" with a lock and Premium (P2 C). Every other locked content is the
   user's real content blurred, with a line saying what it is and Get
   Premium (P2 B). A tap opens the paywall. Locks follow the premium gate:
-  unknown never locks.
+  unknown never locks. What a locked thing is stays readable: a card's or
+  chart's title sits outside the blur, and every blur uses the one standard
+  overlay (LockedContent's title, detail and Get Premium button); a chart
+  blurs only its plot (`plotWrapper`), its figure left out while locked
+  (L1, L2); muscle rows keep their one blur (L3 B).
 - **Charts**: Strength and Body ranges beyond 2 weeks are locked; picking
   one shows that range's chart locked (P6 A); the picked segment drops its
   lock icon so its label fits. Cardio's 12-week chart and the Steps page's
@@ -1024,8 +1028,11 @@ Decided 2026-12-01 for Group 16; looks in
   the paywall over the page and goes to Today unless they bought or the
   page is no longer current.
 - **Warm-ups**: Advanced (stored code `custom`) shows the Premium tag at the
-  row's end; a lapsed user keeps their Advanced warm-ups, their sets card
-  locked.
+  row's end; a lapsed user keeps their Advanced warm-ups and sees their
+  sets blurred under a sharp "Advanced sets" title, "Editing your sets is
+  Premium" (W1). The page is one grouped card of the five schemes (name,
+  then what it adds), a preview of the chosen preset and, for Advanced, a
+  row per set with percent and reps steppers.
 - **Strength card**: "Automatic" (default) picks, among exercises with an
   e1RM trained in the last 8 weeks, the catalogue's most popular (F3 A);
   none in 8 weeks → the most recently trained. A chip in the card's title
