@@ -93,8 +93,9 @@ abstract interface class RunningWorkout {
   void dismissProgressionLock();
 
   /// Saves [kg] as the weight step of exercise [index]'s progression, or
-  /// with null goes back to the automatic one.
-  Future<void> pickProgressionStep(int index, double? kg);
+  /// with null goes back to the automatic one. False when it could not be
+  /// saved; the step in use stays what the account holds.
+  Future<bool> pickProgressionStep(int index, double? kg);
 }
 
 /// Editing a workout's exercises and sets, shared by the workout in

@@ -447,6 +447,7 @@ class FirestoreWorkoutRepository implements WorkoutRepository {
             'volumeKg': point.volumeKg,
             if (point.bestSet case final set?) 'set': _setValuesToMap(set),
             'workoutName': ?point.workoutName,
+            if (point.failed) 'failed': true,
           },
       ],
     };
@@ -529,6 +530,7 @@ class FirestoreWorkoutRepository implements WorkoutRepository {
       workoutName: raw['workoutName'] is String
           ? raw['workoutName'] as String
           : null,
+      failed: raw['failed'] == true,
     );
   }
 }

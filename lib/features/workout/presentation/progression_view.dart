@@ -109,12 +109,21 @@ class ProgressionView extends StatelessWidget {
     if (choice == null || !context.mounted) return;
     switch (choice.kind) {
       case _StepKind.automatic:
-        await running.pickProgressionStep(index, null);
+        await _save(context, null);
       case _StepKind.preset:
-        await running.pickProgressionStep(index, choice.kg);
+        await _save(context, choice.kg);
       case _StepKind.other:
         await _typeStep(context, picked);
     }
+  }
+
+  /// Saves the pick; the chip follows the account, so a failure only says so.
+  Future<void> _save(BuildContext context, double? kg) async {
+    final message = AppLocalizations.of(context).settingsSaveFailed;
+    if (await running.pickProgressionStep(index, kg) || !context.mounted) {
+      return;
+    }
+    showForgeSnackbar(context, message: message, error: true);
   }
 
   Future<void> _typeStep(BuildContext context, double? picked) async {
@@ -137,10 +146,8 @@ class ProgressionView extends StatelessWidget {
     );
     if (result == null) return;
     final value = result.value;
-    await running.pickProgressionStep(
-      index,
-      value == null ? null : unit.toKg(value),
-    );
+    if (!context.mounted) return;
+    await _save(context, value == null ? null : unit.toKg(value));
   }
 
   String _automaticText(AppLocalizations l10n, ProgressionStep step) {

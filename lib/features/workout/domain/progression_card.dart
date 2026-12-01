@@ -48,6 +48,9 @@ class ProgressionChoices extends Equatable {
   /// exercise.
   final bool lockDismissed;
 
+  bool get isNotEmpty =>
+      hidden.isNotEmpty || undone.isNotEmpty || lockDismissed;
+
   ProgressionChoices withHidden(String exerciseId) => ProgressionChoices(
     workoutId: workoutId,
     hidden: {...hidden, exerciseId},
@@ -69,8 +72,9 @@ class ProgressionChoices extends Equatable {
     lockDismissed: true,
   );
 
+  /// Without [workoutId], which only tells whose choices they are.
   @override
-  List<Object?> get props => [workoutId, hidden, undone, lockDismissed];
+  List<Object?> get props => [hidden, undone, lockDismissed];
 }
 
 /// What the card of an exercise shows.

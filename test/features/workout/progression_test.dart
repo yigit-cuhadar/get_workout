@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
+import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/workout/domain/exercise_stats.dart';
 import 'package:get_workout/features/workout/domain/progression.dart';
 import 'package:get_workout/features/workout/domain/workout.dart';
@@ -46,11 +47,21 @@ void main() {
     LastSession last(List<WorkoutSet> sets) =>
         LastSession(date: DateTime(2026, 11, 6), workoutId: 'w3', sets: sets);
 
-    HistoryPoint point(String id, int day, double kg, int reps) => HistoryPoint(
+    HistoryPoint point(
+      String id,
+      int day,
+      double kg,
+      int reps, {
+      bool failed = false,
+    }) => HistoryPoint(
       date: DateTime(2026, 11, day),
       workoutId: id,
       bestSet: (weightKg: kg, reps: reps, durationS: null),
+      failed: failed,
     );
+
+    WorkoutSet failedSet(double kg, int reps) =>
+        lift(kg, reps).copyWith(toFailure: true, rir: () => 0);
 
     /// Squat 6-8 unless said otherwise.
     ProgressionTarget? target(
@@ -151,6 +162,65 @@ void main() {
       );
       expect(result!.reason, ProgressionReason.hold);
     });
+
+    test('an earlier Failed workout in range counts as a miss', () {
+      final result = target(
+        [lift(80, 5)],
+        history: [point('w2', 4, 80, 7, failed: true), point('w3', 6, 80, 7)],
+      );
+      expect(result!.reason, ProgressionReason.hold);
+    });
+
+    test('Failed, below the range and Failed again deload', () {
+      final result = target(
+        [failedSet(80, 7)],
+        history: [
+          point('w1', 2, 80, 8, failed: true),
+          point('w2', 4, 80, 5),
+          point('w3', 6, 80, 7, failed: true),
+        ],
+      );
+      expect(result!.reason, ProgressionReason.deload);
+    });
+
+    test('with no range two Failed workouts hold and three deload', () {
+      final two = target(
+        [failedSet(80, 9)],
+        history: [point('w2', 4, 80, 9, failed: true)],
+        repMin: null,
+        repMax: null,
+      );
+      expect(two!.reason, ProgressionReason.hold);
+      final three = target(
+        [failedSet(80, 9)],
+        history: [
+          point('w1', 2, 80, 9, failed: true),
+          point('w2', 4, 80, 9, failed: true),
+        ],
+        repMin: null,
+        repMax: null,
+      );
+      expect(three!.reason, ProgressionReason.deload);
+      expect(weights(three), [72.5]);
+      expect(reps(three), [9]);
+    });
+
+    test(
+      'with no range one Failed workout repeats, and a clean one ends it',
+      () {
+        expect(
+          target([failedSet(80, 9)], repMin: null, repMax: null)!.reason,
+          ProgressionReason.repeatLast,
+        );
+        final result = target(
+          [failedSet(80, 9)],
+          history: [point('w1', 2, 80, 9, failed: true), point('w2', 4, 80, 9)],
+          repMin: null,
+          repMax: null,
+        );
+        expect(result!.reason, ProgressionReason.repeatLast);
+      },
+    );
 
     test('takes 10 % off, rounded to the step, the third time', () {
       final result = target(
@@ -265,6 +335,24 @@ void main() {
       ], type: LoggingType.weightedBodyweight);
       expect(result!.reason, ProgressionReason.stepUp);
       expect(weights(result), [12.5]);
+    });
+
+    test('lands a step up from 50 lb and a deload on shown pounds', () {
+      const lb = WeightUnit.lb;
+      final fifty = lb.toKg(50);
+      final up = target([lift(fifty, 8)], step: lb.toKg(5));
+      expect(lb.shownFromKg(up!.sets.single.weightKg!), 55);
+      final down = target(
+        [lift(fifty, 5)],
+        history: [
+          point('w1', 2, fifty, 4),
+          point('w2', 4, fifty, 5),
+          point('w3', 6, fifty, 5),
+        ],
+        step: lb.toKg(5),
+      );
+      expect(down!.reason, ProgressionReason.deload);
+      expect(lb.shownFromKg(down.sets.single.weightKg!), 45);
     });
 
     test('leaves a drop set as it was', () {

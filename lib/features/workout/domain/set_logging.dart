@@ -134,12 +134,15 @@ double? implausibleWeightReference(
 /// warm-up only follows the warm-up before it; with [ramp], a warm-up of
 /// an exercise that [takesWarmups] is instead [rampedWarmup] by its
 /// position from the first working set's weight (as entered, else as
-/// suggested), once that is known.
+/// suggested), once that is known. With [lastFirst] ([lastSets] are an
+/// auto-filled target) the set last time comes before the done set in this
+/// workout.
 SetValues suggestedValues(
   WorkoutExercise exercise,
   int index,
   List<WorkoutSet> lastSets, {
   WarmupRamp? ramp,
+  bool lastFirst = false,
 }) {
   final set = exercise.sets.elementAtOrNull(index);
   if (set == null) return (weightKg: null, reps: null, durationS: null);
@@ -150,7 +153,12 @@ SetValues suggestedValues(
       first >= 0) {
     final working =
         exercise.sets[first].weightKg ??
-        suggestedValues(exercise, first, lastSets).weightKg;
+        suggestedValues(
+          exercise,
+          first,
+          lastSets,
+          lastFirst: lastFirst,
+        ).weightKg;
     final position = exercise.sets.take(index).where((s) => s.isWarmup);
     final ramped = rampedWarmup(
       position.length,
@@ -167,10 +175,13 @@ SetValues suggestedValues(
       .lastWhere((s) => s.done && s.type == set.type, orElse: () => _none);
   final last = lastTimeSet(exercise, index, lastSets);
   final goal = set.isWarmup ? null : exercise.goal;
+  final (before, after) = lastFirst && last != null
+      ? (last, previous)
+      : (previous, last);
   return (
-    weightKg: previous.weightKg ?? last?.weightKg ?? goal?.targetKg,
-    reps: previous.reps ?? last?.reps ?? goal?.repMin,
-    durationS: previous.durationS ?? last?.durationS ?? goal?.durationS,
+    weightKg: before.weightKg ?? after?.weightKg ?? goal?.targetKg,
+    reps: before.reps ?? after?.reps ?? goal?.repMin,
+    durationS: before.durationS ?? after?.durationS ?? goal?.durationS,
   );
 }
 

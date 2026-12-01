@@ -105,6 +105,7 @@ void main() {
   var clock = now;
   bool? premium = true;
   late List<(String, double?)> pickedSteps;
+  var stepFails = false;
   const retryDelay = Duration(milliseconds: 10);
 
   setUpAll(() {
@@ -120,6 +121,7 @@ void main() {
     clock = now;
     premium = true;
     pickedSteps = [];
+    stepFails = false;
     telemetry = RecordingTelemetry();
     users = StreamController<AuthUser?>();
     store = MockStore();
@@ -204,7 +206,9 @@ void main() {
             call.positionalArguments[1] as String,
             call.positionalArguments[2] as double?,
           ));
-          return const Ok(null);
+          return stepFails
+              ? const Err<void>(UnknownFailure('refused'))
+              : const Ok<void>(null);
         });
     return ActiveWorkoutCubit(
       analytics: fakeAnalytics(telemetry),
@@ -2270,6 +2274,34 @@ void main() {
         await cubit.close();
       });
 
+      test('tells when a pick could not be saved', () async {
+        final cubit = await legsDay();
+        expect(await cubit.pickProgressionStep(0, 2), isTrue);
+        stepFails = true;
+        expect(await cubit.pickProgressionStep(0, 5), isFalse);
+        await cubit.close();
+      });
+
+      test(
+        'are made again when the catalogue changes, not for a tick',
+        () async {
+          final cubit = await legsDay();
+          await lastTime([lift(100, 12), lift(100, 12)]);
+          final offers = cubit.state.offers;
+          expect(offers['squat']!.step.kg, 2.5);
+          cubit.toggleDone(first);
+          expect(identical(cubit.state.offers, offers), isTrue);
+
+          catalogueState = CatalogueReady([
+            move('squat', equipment: const [Equipment.dumbbell]),
+          ]);
+          catalogueStates.add(catalogueState);
+          await pumpEventQueue();
+          expect(cubit.state.offers['squat']!.step.kg, 2);
+          await cubit.close();
+        },
+      );
+
       test('has no offer without a last workout', () async {
         final cubit = await legsDay();
         expect(cubit.state.offers, isEmpty);
@@ -2328,6 +2360,42 @@ void main() {
         await cubit.close();
       });
 
+      test('what the user did is kept with the workout', () async {
+        final cubit = await legsDay();
+        await lastTime([lift(100, 12), lift(100, 12)]);
+        cubit.hideProgression(0);
+        cubit.undoProgression(0);
+        cubit.dismissProgressionLock();
+        final choices = keptLocal().progression;
+        expect(choices.hidden, {'squat'});
+        expect(choices.undone, {'squat'});
+        expect(choices.lockDismissed, isTrue);
+        await cubit.close();
+      });
+
+      test('and brought back with it after a restart', () async {
+        final draft = Workout(
+          id: 'w9',
+          startedAt: now,
+          name: 'Legs',
+          exercises: [
+            exercise('squat', [
+              lift(100, 5, done: false),
+              lift(100, 5, done: false),
+            ]).copyWith(goal: () => item('squat', sets: 2, repMin: 5)),
+          ],
+        );
+        const choices = ProgressionChoices(workoutId: 'w9', hidden: {'squat'});
+        final cubit = await signedIn(
+          local: LocalWorkouts(draft: draft, progression: choices),
+        );
+        await lastTime([lift(100, 12), lift(100, 12)]);
+        expect(cubit.state.choices.hidden, {'squat'});
+        expect(cubit.state.offers['squat'], isNotNull);
+        expect(cubit.progressionCard(0), isNull);
+        await cubit.close();
+      });
+
       group('auto-fill', () {
         Future<ActiveWorkoutCubit> autofill() async {
           final cubit = await signedIn(progression: ProgressionMode.autofill);
@@ -2352,6 +2420,49 @@ void main() {
           expect(cubit.state.suggestion(first).weightKg, 100);
           await cubit.close();
         });
+      });
+
+      group('the same values by Use and by auto-fill', () {
+        final range = Program(
+          id: 'p3',
+          name: 'Range',
+          days: [
+            ProgramDay(items: [item('squat', sets: 3, repMin: 8, repMax: 10)]),
+          ],
+        );
+
+        Future<ActiveWorkoutCubit> start(ProgressionMode mode) async {
+          final cubit = await signedIn(progression: mode);
+          await cubit.startProgramDay(range, 0, name: 'Range', language: 'en');
+          await lastTime([lift(100, 10), lift(100, 9), lift(100, 7)]);
+          return cubit;
+        }
+
+        test('Use gives 10, 10 and 8 reps', () async {
+          final cubit = await start(ProgressionMode.suggest);
+          cubit.useProgression(0);
+          final sets = cubit.state.workout!.exercises[0].sets;
+          expect([for (final s in sets) s.reps], [10, 10, 8]);
+          await cubit.close();
+        });
+
+        test(
+          'auto-fill suggests them, also after earlier sets are done',
+          () async {
+            final cubit = await start(ProgressionMode.autofill);
+            const third = (exercise: 0, set: 2);
+            expect(cubit.state.suggestion(second).reps, 10);
+            cubit
+              ..toggleDone(first)
+              ..toggleDone(second);
+            expect(cubit.state.suggestion(third).reps, 8);
+            expect(
+              [for (final s in cubit.state.workout!.exercises[0].sets) s.reps],
+              [10, 10, null],
+            );
+            await cubit.close();
+          },
+        );
       });
 
       group('for a free user', () {

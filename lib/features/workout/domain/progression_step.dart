@@ -21,10 +21,6 @@ enum StepSource {
 
 typedef ProgressionStep = ({double kg, StepSource source});
 
-/// The smallest increase worth reading as a step; below it a change is a
-/// typo or a micro plate the user did not mean as progress.
-const _smallestLoggedStepKg = 0.25;
-
 /// The weight one progression step adds to [exercise], first found: the
 /// user's [picked] step, the smallest increase between consecutive
 /// workouts' best sets in [history], the exercise's [incrementKg] (in lb
@@ -40,7 +36,7 @@ ProgressionStep progressionStep({
   if (picked != null && picked > 0) {
     return (kg: picked, source: StepSource.picked);
   }
-  final logged = _loggedStep(history);
+  final logged = _loggedStep(history, unit);
   if (logged != null) return (kg: logged, source: StepSource.log);
   if (incrementKg != null && incrementKg > 0) {
     final kg = switch (unit) {
@@ -54,22 +50,28 @@ ProgressionStep progressionStep({
   return (kg: equipmentStep(equipment, unit), source: StepSource.equipment);
 }
 
-double? _loggedStep(List<HistoryPoint> history) {
+/// The smallest increase between consecutive workouts' best sets, rounded
+/// to the grid the user's weights show on: 0.25 kg, or half a pound. An
+/// increase that rounds to nothing is no step.
+double? _loggedStep(List<HistoryPoint> history, WeightUnit unit) {
+  final grid = switch (unit) {
+    WeightUnit.kg => 0.25,
+    WeightUnit.lb => 0.5,
+  };
   double? smallest;
   double? before;
   for (final point in history) {
     final kg = point.bestSet?.weightKg;
     if (kg == null || kg <= 0) continue;
     if (before != null) {
-      final change = kg - before;
-      if (change >= _smallestLoggedStepKg &&
-          (smallest == null || change < smallest)) {
-        smallest = change;
+      final shown = (unit.fromKg(kg - before) / grid).round() * grid;
+      if (shown > 0 && (smallest == null || shown < smallest)) {
+        smallest = shown;
       }
     }
     before = kg;
   }
-  return smallest == null ? null : (smallest * 100).round() / 100;
+  return smallest == null ? null : unit.toKg(smallest);
 }
 
 /// What the gym's plates and stacks usually jump by for the first of

@@ -137,9 +137,9 @@ const _deloadAfter = 3;
 /// rounded to the step. Timed sets add 5 s, reps without a load one rep,
 /// and without a range the target is last time's.
 ///
-/// The latest workout is judged on its sets; the ones before it only on
-/// their best set from [ExerciseStats.history], which has no effort, so
-/// they miss only by falling below the range.
+/// A workout misses when it ended below the range or had a Failed set
+/// ([HistoryPoint.failed] for the ones before the latest, whose best set
+/// tells the range; with no range only Failed misses).
 ProgressionTarget? progressionTarget({
   required LoggingType type,
   required ExerciseStats? stats,
@@ -210,7 +210,7 @@ ProgressionTarget? progressionTarget({
       ? (low: repMin, high: repMax)
       : null;
   final heaviest = core.map((set) => set.weightKg ?? 0).reduce(math.max);
-  final failed = core.any((set) => set.toFailure);
+  final failed = sets.any((set) => set.toFailure);
   final misses = _missesInARow(
     last,
     stats.history,
@@ -306,13 +306,11 @@ int _missesInARow(
   ];
   for (final point in before.reversed) {
     final best = point.bestSet;
-    if (repMin == null ||
-        best?.weightKg == null ||
-        best?.reps == null ||
-        (best!.weightKg! - heaviest).abs() > 0.01 ||
-        best.reps! >= repMin) {
-      break;
-    }
+    final sameWeight =
+        best?.weightKg != null && (best!.weightKg! - heaviest).abs() <= 0.01;
+    final belowRange =
+        repMin != null && best?.reps != null && best!.reps! < repMin;
+    if (!sameWeight || !(point.failed || belowRange)) break;
     misses++;
   }
   return misses;

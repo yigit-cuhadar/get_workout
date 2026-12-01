@@ -15,6 +15,7 @@ import 'package:get_workout/features/workout/data/workout_completed_days.dart';
 import 'package:get_workout/features/workout/domain/exercise_stats.dart';
 import 'package:get_workout/features/workout/domain/rest.dart';
 import 'package:get_workout/features/workout/domain/set_selection.dart';
+import 'package:get_workout/features/workout/domain/progression_card.dart';
 import 'package:get_workout/features/workout/domain/workout.dart';
 import 'package:get_workout/features/workout/domain/workout_repository.dart';
 
@@ -123,6 +124,45 @@ void main() {
       expect(point['set'], isA<Map<String, Object?>>());
       expect(point['workoutName'], full.name);
     });
+
+    test(
+      'a point notes a Failed set, stored only then, absent reads as not',
+      () {
+        final failed = Workout(
+          id: 'w2',
+          startedAt: start,
+          name: 'Hard',
+          exercises: [
+            exercise('squat', [lift(100, 5).copyWith(toFailure: true)]),
+          ],
+        );
+        final stats = applyWorkout(null, failed, 'squat')!;
+        expect(stats.history.single.failed, isTrue);
+        final map = FirestoreWorkoutRepository.statsToMap(stats);
+        expect(((map['history']! as List).single as Map)['failed'], isTrue);
+        expect(FirestoreWorkoutRepository.statsFromMap(map), stats);
+
+        final calm = Workout(
+          id: 'w3',
+          startedAt: start,
+          name: 'Calm',
+          exercises: [
+            exercise('squat', [lift(100, 5)]),
+          ],
+        );
+        final clean = FirestoreWorkoutRepository.statsToMap(
+          applyWorkout(null, calm, 'squat')!,
+        );
+        expect(
+          ((clean['history']! as List).single as Map).containsKey('failed'),
+          isFalse,
+        );
+        expect(
+          FirestoreWorkoutRepository.statsFromMap(clean)!.history.single.failed,
+          isFalse,
+        );
+      },
+    );
 
     test('stats stored before sets were kept read as outdated', () {
       final stats = FirestoreWorkoutRepository.statsFromMap({
@@ -391,6 +431,68 @@ service cloud.firestore {
         (await store.load('u1')).valueOrNull,
         LocalWorkouts(finished: [full]),
       );
+    });
+
+    group('the progression choices', () {
+      test('are kept with the draft, which they belong to', () async {
+        final choices = ProgressionChoices(
+          workoutId: kept.draft!.id,
+          hidden: const {'squat'},
+          undone: const {'bench'},
+          lockDismissed: true,
+        );
+        final withChoices = kept.copyWith(progression: choices);
+        await store.save('u1', withChoices);
+        expect((await store.load('u1')).valueOrNull, withChoices);
+      });
+
+      test(
+        'go with a workout that ended, and none are written empty',
+        () async {
+          await store.save(
+            'u1',
+            LocalWorkouts(
+              progression: const ProgressionChoices(
+                workoutId: 'w1',
+                lockDismissed: true,
+              ),
+              finished: [full],
+            ),
+          );
+          expect(
+            (await store.load('u1')).valueOrNull,
+            LocalWorkouts(finished: [full]),
+          );
+          await store.save('u1', kept);
+          final json = jsonDecode(file('workouts_u1.json').readAsStringSync());
+          expect((json as Map).containsKey('progression'), isFalse);
+        },
+      );
+
+      test('unreadable ones are left out, the workout kept', () async {
+        await store.save('u1', kept);
+        final path = file('workouts_u1.json');
+        final json = jsonDecode(path.readAsStringSync()) as Map;
+        path.writeAsStringSync(
+          jsonEncode({
+            ...json,
+            'progression': {
+              'hidden': ['squat', 4, null],
+              'undone': 'bench',
+              'lockDismissed': 'yes',
+            },
+          }),
+        );
+        final loaded = (await store.load('u1')).valueOrNull!;
+        expect(loaded.draft, kept.draft);
+        expect(
+          loaded.progression,
+          ProgressionChoices(
+            workoutId: kept.draft!.id,
+            hidden: const {'squat'},
+          ),
+        );
+      });
     });
 
     group('the pick', () {

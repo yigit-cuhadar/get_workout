@@ -60,6 +60,7 @@ void main() {
 
   late _MockWorkout cubit;
   late _MockRestTimer timer;
+  var stepSaves = true;
 
   final squat = exercise('Squat', [
     lift(100, 5),
@@ -115,7 +116,7 @@ void main() {
     when(() => cubit.undoProgression(any())).thenReturn(null);
     when(() => cubit.dismissProgressionLock()).thenReturn(null);
     when(() => cubit.pickProgressionStep(any(), any()))
-        .thenAnswer((_) async {});
+        .thenAnswer((_) async => stepSaves);
     when(() => cubit.roundRestS(any())).thenReturn(90);
     when(() => cubit.exerciseRestS(any())).thenReturn(90);
     when(() => cubit.warmupSettings).thenReturn(const WarmupSettings());
@@ -233,6 +234,8 @@ void main() {
   });
 
   group('the progression card', () {
+    setUp(() => stepSaves = true);
+
     const step = (kg: 2.5, source: StepSource.equipment);
     const target = ProgressionTarget(
       sets: [
@@ -284,6 +287,17 @@ void main() {
       await tester.tap(find.text('5 kg'));
       await tester.pumpAndSettle();
       verify(() => cubit.pickProgressionStep(0, 5)).called(1);
+    });
+
+    testWidgets('a step that could not be saved says so', (tester) async {
+      stepSaves = false;
+      await pump(tester, open, progression: card(ProgressionCardKind.suggest));
+      await tester.tap(find.text('+2.5 kg'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('5 kg'));
+      await tester.pumpAndSettle();
+      expect(find.text("Couldn't save settings. Try again"), findsOneWidget);
+      expect(find.text('+2.5 kg'), findsOneWidget);
     });
 
     testWidgets('Automatic takes the pick back', (tester) async {

@@ -78,6 +78,7 @@ class HistoryPoint extends Equatable {
     this.volumeKg = 0,
     this.bestSet,
     this.workoutName,
+    this.failed = false,
   });
 
   final DateTime date;
@@ -90,6 +91,12 @@ class HistoryPoint extends Equatable {
   final SetValues? bestSet;
   final String? workoutName;
 
+  /// Whether any done working set of the workout was Failed (`toFailure`:
+  /// the last rep attempted, not completed). Written when the stats are
+  /// built or rebuilt; absent in older points, which read as not failed
+  /// until their exercise's stats are rebuilt.
+  final bool failed;
+
   @override
   List<Object?> get props => [
     date,
@@ -98,6 +105,7 @@ class HistoryPoint extends Equatable {
     volumeKg,
     bestSet,
     workoutName,
+    failed,
   ];
 }
 
@@ -457,6 +465,7 @@ ExerciseStats? applyWorkout(
       volumeKg: sessionVolume(done, type),
       bestSet: setValues(bestSetOf(done, type)!),
       workoutName: workout.name,
+      failed: done.any((set) => set.toFailure),
     ),
   ]..sort((a, b) => a.date.compareTo(b.date));
   return ExerciseStats(

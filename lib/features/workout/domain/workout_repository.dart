@@ -3,6 +3,7 @@ import 'package:forge_core/forge_core.dart';
 import '../../programs/domain/active_program.dart';
 import '../../programs/domain/calendar_date.dart';
 import 'exercise_stats.dart';
+import 'progression_card.dart';
 import 'rest.dart';
 import 'set_selection.dart';
 import 'workout.dart';
@@ -146,6 +147,7 @@ class LocalWorkouts extends Equatable {
     this.rest,
     this.lastSetAt,
     this.picked,
+    this.progression = const ProgressionChoices(),
     this.finished = const [],
     this.staleStats = const {},
   });
@@ -162,6 +164,10 @@ class LocalWorkouts extends Equatable {
   /// What the user last picked in [draft], so the workout opens where they
   /// left it; never without it.
   final SetSelection? picked;
+
+  /// What the user did about today's progression targets in [draft]; empty
+  /// without it.
+  final ProgressionChoices progression;
   final List<Workout> finished;
 
   /// Exercise ids whose stats were computed from what the device knew, or
@@ -173,6 +179,7 @@ class LocalWorkouts extends Equatable {
     Rest? Function()? rest,
     DateTime? Function()? lastSetAt,
     SetSelection? Function()? picked,
+    ProgressionChoices? progression,
     List<Workout>? finished,
     Set<String>? staleStats,
   }) => LocalWorkouts(
@@ -180,6 +187,7 @@ class LocalWorkouts extends Equatable {
     rest: rest != null ? rest() : this.rest,
     lastSetAt: lastSetAt != null ? lastSetAt() : this.lastSetAt,
     picked: picked != null ? picked() : this.picked,
+    progression: progression ?? this.progression,
     finished: finished ?? this.finished,
     staleStats: staleStats ?? this.staleStats,
   );
@@ -190,6 +198,7 @@ class LocalWorkouts extends Equatable {
     rest,
     lastSetAt,
     picked,
+    progression,
     finished,
     staleStats,
   ];
