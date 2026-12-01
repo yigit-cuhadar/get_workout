@@ -58,6 +58,13 @@ enum BodySeries {
   /// The most series the chart shows at once.
   static const maxShown = 3;
 
+  /// Premium shows every series but [weight] and [bodyFat].
+  bool get premium => this != weight && this != bodyFat;
+
+  /// Locked for a user who has Premium or not ([premium], null while
+  /// unknown, never locks).
+  bool lockedFor(bool? premium) => this.premium && premium == false;
+
   /// One bar per week rather than a line through the entries.
   bool get isBar => group == BodySeriesGroup.training;
 

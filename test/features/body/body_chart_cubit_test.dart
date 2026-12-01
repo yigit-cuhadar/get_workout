@@ -354,6 +354,92 @@ void main() {
     });
   });
 
+  group('Premium', () {
+    BodyListState premiumIs(bool? premium) => BodyListState(
+      status: BodyListStatus.ready,
+      entries: [recent, old],
+      premium: premium,
+    );
+
+    test('weight and body fat are free, the rest locked', () async {
+      await start();
+      await bodyIs(premiumIs(false));
+      for (final series in BodySeries.values) {
+        expect(
+          cubit.state.locked(series),
+          series != BodySeries.weight && series != BodySeries.bodyFat,
+          reason: series.name,
+        );
+      }
+    });
+
+    test('Premium and an unknown status lock nothing', () async {
+      await start();
+      for (final status in [true, null]) {
+        await bodyIs(premiumIs(status));
+        expect(BodySeries.values.any(cubit.state.locked), isFalse);
+      }
+    });
+
+    test('a free user cannot add a locked series', () async {
+      await start();
+      await bodyIs(premiumIs(false));
+
+      await cubit.toggle(BodySeries.waist);
+
+      expect(cubit.state.shown, [BodySeries.weight]);
+      expect(stored.choices['u1'], isNull);
+    });
+
+    test('a lapsed user\'s stored locked series are not drawn', () async {
+      stored.choices['u1'] = const BodyChartChoice(
+        series: [BodySeries.weight, BodySeries.waist, BodySeries.weeklySets],
+      );
+      await start();
+      await bodyIs(premiumIs(true));
+      expect(cubit.state.shown, [
+        BodySeries.weight,
+        BodySeries.waist,
+        BodySeries.weeklySets,
+      ]);
+
+      await bodyIs(premiumIs(false));
+      expect(cubit.state.shown, [BodySeries.weight]);
+      expect(cubit.state.points.keys, [BodySeries.weight]);
+    });
+
+    test('a free user\'s change drops the locked series, so a purchase shows '
+        'what they picked', () async {
+      stored.choices['u1'] = const BodyChartChoice(
+        series: [BodySeries.weight, BodySeries.waist],
+      );
+      await start();
+      await bodyIs(premiumIs(false));
+      expect(cubit.state.shown, [BodySeries.weight]);
+
+      await cubit.toggle(BodySeries.bodyFat);
+      expect(stored.choices['u1']!.series, [
+        BodySeries.weight,
+        BodySeries.bodyFat,
+      ]);
+
+      await bodyIs(premiumIs(true));
+      expect(cubit.state.shown, [BodySeries.weight, BodySeries.bodyFat]);
+    });
+
+    test('with only locked series stored, the default shows', () async {
+      stored.choices['u1'] = const BodyChartChoice(
+        series: [BodySeries.fatMass, BodySeries.waist],
+      );
+      await start();
+      await bodyIs(premiumIs(false));
+      expect(cubit.state.shown, [BodySeries.weight]);
+
+      await bodyIs(premiumIs(true));
+      expect(cubit.state.shown, [BodySeries.fatMass, BodySeries.waist]);
+    });
+  });
+
   test('stored training series show and are read for everyone', () async {
     stored.choices['u1'] = const BodyChartChoice(
       series: [BodySeries.weeklySets, BodySeries.dailySteps, BodySeries.waist],

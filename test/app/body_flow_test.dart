@@ -31,6 +31,10 @@ import '../features/body/fake_camera.dart';
 import 'training_world.dart';
 import '../fake_analytics.dart';
 
+import 'package:get_workout/features/programs/domain/program_usecases.dart';
+
+import '../features/programs/fixtures.dart' show FixedPremium;
+
 /// Entries in memory whose stream follows every write.
 class _LiveBodyRepository extends FakeBodyRepository {
   final _live = LiveData();
@@ -93,6 +97,7 @@ void main() {
       watchEntries: WatchBodyEntries(entries),
       watchRejectedWrites: WatchRejectedBodyWrites(entries),
       watchProfile: WatchProfile(world.profiles),
+      watchPremium: const WatchPremium(FixedPremium(true)),
       findPhotos: FindBodyPhotos(store),
       restorePhoto: RestoreBodyPhoto(sync),
       reconcilePhotos: ReconcileBodyPhotos(sync),
@@ -157,6 +162,7 @@ void main() {
           watchAuthUser: world.watchUser,
           watchEntries: WatchBodyEntries(entries),
           watchProfile: WatchProfile(world.profiles),
+          watchPremium: const WatchPremium(FixedPremium(true)),
           findBaseline: const FindBaseline(),
           restorePhoto: RestoreBodyPhoto(sync),
         ),

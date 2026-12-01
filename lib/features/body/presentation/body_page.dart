@@ -7,12 +7,14 @@ import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../analytics/domain/analytics.dart';
 import '../../profile/presentation/profile_cubit.dart';
 import '../../settings/domain/user_settings.dart';
 import '../../settings/presentation/first_weekday.dart';
 import '../../settings/presentation/settings_cubit.dart';
 import '../../strength/domain/strength.dart';
 import '../../strength/presentation/strength_text.dart';
+import '../../subscription/presentation/premium.dart';
 import '../domain/body_chart.dart';
 import '../domain/body_entry.dart';
 import '../domain/body_stats.dart';
@@ -416,8 +418,8 @@ class _SeriesLook {
   ];
 }
 
-/// The chosen series over the chart's range, and the range control while
-/// there are older entries.
+/// The range control while there are older entries, and under it the chosen
+/// series over the chart's range, locked for a free user beyond 2 weeks.
 class _ChartCard extends StatefulWidget {
   const _ChartCard(this.state);
   final BodyListState state;
@@ -458,16 +460,34 @@ class _ChartCardState extends State<_ChartCard> {
         final from = chart.from;
         final to = chart.to;
         final waiting = chart.shown.every(chart.loading.contains);
-        final range = state.hasOlder ? _RangePicker(state.range) : null;
+        final range = state.hasOlder
+            ? _RangePicker(state.range, premium: state.premium)
+            : null;
+        Widget framed(Widget chart, {bool locked = false}) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 10,
+          children: [
+            ?range,
+            LockedContent(
+              locked: locked,
+              title: l10n.chartLockedTitle,
+              detail: l10n.chartLockedDetail,
+              actionLabel: l10n.premiumGet,
+              onAction: () => context.unlockPremium(PremiumFeature.chartRange),
+              child: chart,
+            ),
+          ],
+        );
         if (from == null || to == null || waiting) {
-          return waiting
-              ? MultiSeriesChart.loading(title: title)
-              : MultiSeriesChart.empty(
-                  title: title,
-                  emptyTitle: l10n.bodyChartEmptyTitle,
-                  message: l10n.bodyChartEmpty,
-                  range: range,
-                );
+          return framed(
+            waiting
+                ? MultiSeriesChart.loading(title: title)
+                : MultiSeriesChart.empty(
+                    title: title,
+                    emptyTitle: l10n.bodyChartEmptyTitle,
+                    message: l10n.bodyChartEmpty,
+                  ),
+          );
         }
         final target =
             chart.targetLine &&
@@ -516,25 +536,27 @@ class _ChartCardState extends State<_ChartCard> {
                 look: _SeriesLook.looks[line++],
               ),
         ];
-        return MultiSeriesChart(
-          title: title,
-          detail: target == null
-              ? null
-              : l10n.bodyChartTargetDetail(
-                  l10n.bodyWeight(target, look.settings.weightUnit),
-                ),
-          series: series,
-          from: from,
-          to: to,
-          dateLabel: l10n.bodyShortDate,
-          startLabel: l10n.bodyShortDate(from),
-          endLabel: l10n.bodyShortDate(to),
-          onSeriesTap: (_) => _add(),
-          addLabel: l10n.bodyChartAdd,
-          onAdd: _add,
-          adding: _adding,
-          range: range,
-          semanticLabel: l10n.bodyChartSemantics(title),
+        return framed(
+          locked: state.rangeLocked,
+          MultiSeriesChart(
+            title: title,
+            detail: target == null
+                ? null
+                : l10n.bodyChartTargetDetail(
+                    l10n.bodyWeight(target, look.settings.weightUnit),
+                  ),
+            series: series,
+            from: from,
+            to: to,
+            dateLabel: l10n.bodyShortDate,
+            startLabel: l10n.bodyShortDate(from),
+            endLabel: l10n.bodyShortDate(to),
+            onSeriesTap: (_) => _add(),
+            addLabel: l10n.bodyChartAdd,
+            onAdd: _add,
+            adding: _adding,
+            semanticLabel: l10n.bodyChartSemantics(title),
+          ),
         );
       },
     );
@@ -547,12 +569,18 @@ Future<void> _showAddSheet(BuildContext context) {
   final cubit = context.read<BodyChartCubit>();
   return showForgeBottomSheet<void>(
     context: context,
-    builder: (_) => BlocProvider.value(value: cubit, child: const _AddSheet()),
+    builder: (_) => BlocProvider.value(
+      value: cubit,
+      child: _AddSheet(gate: context),
+    ),
   );
 }
 
 class _AddSheet extends StatelessWidget {
-  const _AddSheet();
+  const _AddSheet({required this.gate});
+
+  /// Below the root navigator, where the paywall gate's providers are.
+  final BuildContext gate;
 
   @override
   Widget build(BuildContext context) {
@@ -569,6 +597,17 @@ class _AddSheet extends StatelessWidget {
             _ => null,
           };
           final picked = shown.contains(series);
+          if (state.locked(series)) {
+            return ListRow(
+              title: l10n.seriesName(series),
+              detail: detail,
+              trailing: ForgeTag(
+                l10n.cataloguePremium,
+                kind: ForgeTagKind.premium,
+              ),
+              onTap: () => gate.unlockPremium(PremiumFeature.bodySeries),
+            );
+          }
           return ListRow(
             title: l10n.seriesName(series),
             detail: detail,
@@ -617,21 +656,31 @@ class _AddSheet extends StatelessWidget {
   }
 }
 
-/// The chart's ranges.
+/// The chart's ranges; a Premium one is marked locked for a free user but
+/// still picked, to show its chart locked.
 class _RangePicker extends StatelessWidget {
-  const _RangePicker(this.range);
+  const _RangePicker(this.range, {required this.premium});
   final StrengthRange range;
+  final bool? premium;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final select = context.read<BodyListCubit>().selectRange;
     return ForgeSegmentedControl<StrengthRange>(
       segments: [
         for (final option in StrengthRange.values)
-          ForgeSegment(value: option, label: l10n.rangeName(option)),
+          ForgeSegment(
+            value: option,
+            label: l10n.rangeName(option),
+            // The picked one drops its lock: the chart under it says so,
+            // and the label keeps its room.
+            locked: option != range && option.lockedFor(premium),
+          ),
       ],
       selected: range,
-      onChanged: context.read<BodyListCubit>().selectRange,
+      onChanged: select,
+      onLocked: select,
     );
   }
 }

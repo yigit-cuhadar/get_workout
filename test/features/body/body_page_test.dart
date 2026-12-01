@@ -7,11 +7,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/theme.dart';
+import 'package:get_workout/features/analytics/domain/analytics.dart';
 import 'package:get_workout/core/widgets/featured_card.dart';
 import 'package:get_workout/features/body/domain/body_chart.dart';
 import 'package:get_workout/features/body/domain/body_entry.dart';
 import 'package:get_workout/features/body/domain/entry_body_fat.dart';
-import 'package:get_workout/features/body/domain/measurement_summary.dart';
+import 'package:get_workout/features/body/domain/measurement_summary.dart'
+    as ms;
+import 'package:get_workout/features/body/domain/measurement_summary.dart'
+    hide Baseline;
 import 'package:get_workout/features/body/presentation/body_chart_cubit.dart';
 import 'package:get_workout/features/body/presentation/body_list_cubit.dart';
 import 'package:get_workout/features/body/presentation/body_page.dart';
@@ -19,12 +23,15 @@ import 'package:get_workout/features/body/presentation/measurement_summary_cubit
 import 'package:get_workout/features/body/presentation/measurement_summary_page.dart';
 import 'package:get_workout/features/body/presentation/weight_form_cubit.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';
+import 'package:get_workout/features/strength/domain/strength.dart';
 import 'package:get_workout/features/profile/presentation/profile_cubit.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+
+import '../../fake_analytics.dart';
 
 class _BodyListCubit extends MockCubit<BodyListState>
     implements BodyListCubit {}
@@ -82,8 +89,10 @@ void main() {
   late _ChartCubit chart;
   late _SummaryCubit summary;
   late _ProfileCubit profile;
+  late RecordingTelemetry telemetry;
 
   setUp(() {
+    telemetry = RecordingTelemetry();
     list = _BodyListCubit();
     when(() => list.state).thenReturn(
       BodyListState(
@@ -176,6 +185,7 @@ void main() {
         providers: [
           BlocProvider<SettingsCubit>.value(value: settings),
           BlocProvider<ProfileCubit>.value(value: profile),
+          RepositoryProvider<Analytics>.value(value: Analytics(telemetry)),
         ],
         child: MaterialApp.router(
           theme: AppPreset.slate.lightTheme(),
@@ -222,7 +232,7 @@ void main() {
     expect(card.series!.single.formatPoint, isNull);
     expect(card.series!.single.targetLabel, 'Target');
     // No older entries: no range control.
-    expect(card.range, isNull);
+    expect(find.byType(ForgeSegmentedControl<StrengthRange>), findsNothing);
 
     expect(find.text('Log weight'), findsOneWidget);
     expect(find.text('Measurement day'), findsOneWidget);
@@ -254,8 +264,219 @@ void main() {
     );
     await pump(tester, const BodyPage());
 
-    final card = tester.widget<MultiSeriesChart>(find.byType(MultiSeriesChart));
-    expect(card.range, isNotNull);
+    expect(find.byType(ForgeSegmentedControl<StrengthRange>), findsOneWidget);
+  });
+
+  group('Premium', () {
+    void rangeIs(StrengthRange range, bool? premium) =>
+        when(() => list.state).thenReturn(
+          BodyListState(
+            status: BodyListStatus.ready,
+            entries: entries,
+            hasOlder: true,
+            range: range,
+            premium: premium,
+          ),
+        );
+
+    bool chartLocked(WidgetTester tester) =>
+        tester.widget<LockedContent>(find.byType(LockedContent)).locked;
+
+    testWidgets('a free user\'s longer range is locked over its chart', (
+      tester,
+    ) async {
+      rangeIs(StrengthRange.year1, false);
+      await pump(tester, const BodyPage());
+
+      expect(chartLocked(tester), isTrue);
+      expect(find.text('Your progress beyond 2 weeks'), findsOneWidget);
+      expect(
+        find.text('Charts beyond 2 weeks are part of Premium.'),
+        findsOneWidget,
+      );
+      expect(find.text('Get Premium'), findsOneWidget);
+      final control = tester.widget<ForgeSegmentedControl<StrengthRange>>(
+        find.byType(ForgeSegmentedControl<StrengthRange>),
+      );
+      expect(
+        [for (final segment in control.segments) segment.locked],
+        // The picked range (1 year) drops its lock.
+        [false, true, false, true],
+      );
+      // Picking a locked range shows it; it does not open the paywall.
+      await tester.tap(find.text('All'));
+      verify(() => list.selectRange(StrengthRange.all)).called(1);
+    });
+
+    testWidgets('the locked chart\'s button opens the paywall', (tester) async {
+      rangeIs(StrengthRange.year1, false);
+      await pump(tester, const BodyPage());
+
+      await tester.tap(find.text('Get Premium'));
+      await tester.pumpAndSettle();
+      expect(find.text('at /paywall'), findsOneWidget);
+      expect(telemetry.logged, [
+        [
+          'premium_lock_tap',
+          {'feature': 'chart_range'},
+        ],
+      ]);
+    });
+
+    testWidgets('2 weeks, Premium and an unknown status are not locked', (
+      tester,
+    ) async {
+      for (final (range, premium) in [
+        (StrengthRange.weeks2, false),
+        (StrengthRange.year1, true),
+        (StrengthRange.year1, null),
+      ]) {
+        rangeIs(range, premium);
+        await pump(tester, const BodyPage());
+        expect(chartLocked(tester), isFalse, reason: '$range $premium');
+        final control = tester.widget<ForgeSegmentedControl<StrengthRange>>(
+          find.byType(ForgeSegmentedControl<StrengthRange>),
+        );
+        expect(
+          control.segments.any((segment) => segment.locked),
+          premium == false,
+        );
+      }
+    });
+
+    testWidgets('the series sheet tags what is Premium', (tester) async {
+      when(() => chart.state).thenReturn(
+        BodyChartState(
+          from: DateTime(year, 8, 20),
+          to: DateTime(year, 11, 13),
+          premium: false,
+          points: {
+            BodySeries.weight: [SeriesPoint(nov13.date, 82.4)],
+          },
+        ),
+      );
+      await pump(tester, const BodyPage());
+      await tester.tap(find.text('Add'));
+      await tester.pumpAndSettle();
+
+      ListRow row(String title) =>
+          tester.widget<ListRow>(find.widgetWithText(ListRow, title));
+      expect(row('Weight').trailing, isNull);
+      expect(row('Body fat').trailing, isNull);
+      for (final title in ['Fat mass', 'Lean mass', 'Waist', 'Weekly sets']) {
+        expect(row(title).trailing, isA<ForgeTag>(), reason: title);
+        expect(row(title).checked, isNot(true));
+      }
+      // A locked row's tap goes to the paywall, never to the chart.
+      await tester.tap(find.text('Waist'));
+      await tester.pumpAndSettle();
+      verifyNever(() => chart.toggle(BodySeries.waist));
+      expect(find.text('at /paywall'), findsOneWidget);
+      expect(telemetry.logged, [
+        [
+          'premium_lock_tap',
+          {'feature': 'body_series'},
+        ],
+      ]);
+    });
+
+    MeasurementSummaryState compareWith(ms.Baseline baseline, bool? premium) =>
+        MeasurementSummaryState(
+          status: MeasurementSummaryStatus.ready,
+          summary: MeasurementSummary.of(
+            after: nov1,
+            before: oct18,
+            profile: const UserProfile(),
+            now: DateTime(year, 11, 13),
+          ),
+          baseline: baseline,
+          candidates: [oct18, nov10],
+          premium: premium,
+        );
+
+    Finder lockOf(String label) => find.ancestor(
+      of: find.text(label),
+      matching: find.byWidgetPredicate(
+        (widget) => widget is ForgeSegmentedControl,
+      ),
+    );
+
+    testWidgets('First and Other date are marked locked for a free user', (
+      tester,
+    ) async {
+      for (final premium in [false, true, null]) {
+        when(() => summary.state)
+            .thenReturn(compareWith(const PreviousDay(), premium));
+        await pump(tester, const BodyPage(compareAfter: 'nov1'));
+        final control = tester.widget(lockOf('First')) as dynamic;
+        expect(
+          [for (final segment in control.segments as List) segment.locked],
+          [false, premium == false, premium == false],
+          reason: '$premium',
+        );
+        expect(find.byType(LockedContent), findsNothing);
+      }
+    });
+
+    testWidgets('First selects and shows the comparison locked', (
+      tester,
+    ) async {
+      when(() => summary.state)
+          .thenReturn(compareWith(const PreviousDay(), false));
+      await pump(tester, const BodyPage(compareAfter: 'nov1'));
+      await tester.tap(find.text('First'));
+      verify(() => summary.chooseBaseline(const FirstDay())).called(1);
+
+      when(() => summary.state)
+          .thenReturn(compareWith(const FirstDay(), false));
+      await pump(tester, const BodyPage(compareAfter: 'nov1'));
+      expect(
+        tester.widget<LockedContent>(find.byType(LockedContent)).locked,
+        isTrue,
+      );
+      expect(find.text('Compare with any measurement day'), findsOneWidget);
+      // The picker stays outside the lock.
+      expect(
+        find.descendant(
+          of: find.byType(LockedContent),
+          matching: find.text('First'),
+        ),
+        findsNothing,
+      );
+      await tester.tap(find.text('Get Premium'));
+      await tester.pumpAndSettle();
+      expect(find.text('at /paywall'), findsOneWidget);
+      expect(telemetry.logged, [
+        [
+          'premium_lock_tap',
+          {'feature': 'compare'},
+        ],
+      ]);
+    });
+
+    testWidgets('Other date opens the paywall at once for a free user', (
+      tester,
+    ) async {
+      when(() => summary.state)
+          .thenReturn(compareWith(const PreviousDay(), false));
+      await pump(tester, const BodyPage(compareAfter: 'nov1'));
+      await tester.tap(find.text('Other date'));
+      await tester.pumpAndSettle();
+      expect(find.text('at /paywall'), findsOneWidget);
+      verifyNever(() => summary.chooseBaseline(const ChosenDay('oct18')));
+      expect(telemetry.logged, [
+        [
+          'premium_lock_tap',
+          {'feature': 'compare'},
+        ],
+      ]);
+    });
+
+    testWidgets('Premium shows any baseline open', (tester) async {
+      when(() => summary.state).thenReturn(compareWith(const FirstDay(), true));
+      await pump(tester, const BodyPage(compareAfter: 'nov1'));
+      expect(find.byType(LockedContent), findsNothing);
+    });
   });
 
   testWidgets('no entries: the empty view and both buttons under it', (
@@ -595,7 +816,7 @@ void main() {
 
     final card = tester.widget<MultiSeriesChart>(find.byType(MultiSeriesChart));
     expect(card.series, isNull);
-    expect(card.range, isNotNull);
+    expect(find.byType(ForgeSegmentedControl<StrengthRange>), findsOneWidget);
     expect(find.text('Nothing in this range'), findsOneWidget);
     expect(find.text('Nothing to show in this range yet.'), findsOneWidget);
   });

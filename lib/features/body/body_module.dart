@@ -28,7 +28,7 @@ import 'presentation/measurement_summary_cubit.dart';
 import 'presentation/weight_form_cubit.dart';
 
 /// Registers the weight log and measurement days. Needs `AuthModule` for
-/// the current user, `ProfileModule`, whose use cases keep the profile
+/// the current user, `ProgramsModule` for `WatchPremium`, `ProfileModule`, whose use cases keep the profile
 /// weight and give the sex and height for body fat, and for the chart
 /// `VolumeModule`, `StepsModule` and `HealthModule`.
 class BodyModule implements FeatureModule {
@@ -101,6 +101,7 @@ class BodyModule implements FeatureModule {
           watchEntries: sl(),
           watchRejectedWrites: sl(),
           watchProfile: sl(),
+          watchPremium: sl(),
           findPhotos: sl(),
           restorePhoto: sl(),
           reconcilePhotos: sl(),
@@ -140,6 +141,7 @@ class BodyModule implements FeatureModule {
           watchAuthUser: sl(),
           watchEntries: sl(),
           watchProfile: sl(),
+          watchPremium: sl(),
           findBaseline: sl(),
           restorePhoto: sl(),
         ),

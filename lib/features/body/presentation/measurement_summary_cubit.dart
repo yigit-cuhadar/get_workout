@@ -6,6 +6,7 @@ import 'package:forge_core/forge_core.dart';
 
 import '../../profile/domain/profile_usecases.dart';
 import '../../profile/domain/user_profile.dart';
+import '../../programs/domain/program_usecases.dart';
 import '../domain/body_entry.dart';
 import '../domain/body_usecases.dart';
 import '../domain/measurement_summary.dart';
@@ -31,6 +32,7 @@ class MeasurementSummaryState extends Equatable {
     this.laterCandidates = const [],
     this.photoFiles = const {},
     this.fetching = const {},
+    this.premium,
   });
 
   final MeasurementSummaryStatus status;
@@ -54,6 +56,14 @@ class MeasurementSummaryState extends Equatable {
   /// The photos being fetched from the backup, by storage path.
   final Set<String> fetching;
 
+  /// Whether the user has Premium, which every baseline but the previous
+  /// day needs; null while not known, when none is locked.
+  final bool? premium;
+
+  /// The comparison shows locked: [baseline] is Premium and the user is
+  /// known not to have it.
+  bool get locked => baseline.lockedFor(premium);
+
   @override
   List<Object?> get props => [
     status,
@@ -63,12 +73,15 @@ class MeasurementSummaryState extends Equatable {
     laterCandidates,
     photoFiles,
     fetching,
+    premium,
   ];
 }
 
 /// One measurement day of whoever is signed in compared with an earlier
 /// one, both followed live with the profile (body fat, target weight):
-/// the previous measurement day unless another [Baseline] is chosen. The
+/// the previous measurement day unless another [Baseline] is chosen. Any
+/// other needs Premium: the state says when the comparison is [locked]
+/// (the page asks for Premium before offering a date to pick). The
 /// later day is the entry `afterId`; without one it is the day a link
 /// shows ([showDay]; gone: not found) or the user picks ([chooseAfter];
 /// gone: the newest), else the newest of [comparableDays], else the only
@@ -80,6 +93,7 @@ class MeasurementSummaryCubit extends Cubit<MeasurementSummaryState> {
     required WatchAuthUser watchAuthUser,
     required WatchBodyEntries watchEntries,
     required WatchProfile watchProfile,
+    required WatchPremium watchPremium,
     required this._findBaseline,
     required this._restorePhoto,
     DateTime Function()? clock,
@@ -91,7 +105,7 @@ class MeasurementSummaryCubit extends Cubit<MeasurementSummaryState> {
       onUser: (_) {
         _entries = null;
         _photoFiles = const {};
-        emit(MeasurementSummaryState(baseline: _baseline));
+        emit(MeasurementSummaryState(baseline: _baseline, premium: _premium));
       },
       onData: (entries) {
         _entries = entries;
@@ -103,6 +117,7 @@ class MeasurementSummaryCubit extends Cubit<MeasurementSummaryState> {
           MeasurementSummaryState(
             status: MeasurementSummaryStatus.failure,
             baseline: _baseline,
+            premium: _premium,
           ),
         );
       },
@@ -123,6 +138,20 @@ class MeasurementSummaryCubit extends Cubit<MeasurementSummaryState> {
       },
       logTag: 'body',
     );
+    _premiumSubscription = watchPremium().listen((premium) {
+      _premium = premium;
+      _publish();
+      // Before the days are known, only the status changes.
+      if (_entries == null || _profile == null) {
+        emit(
+          MeasurementSummaryState(
+            status: state.status,
+            baseline: _baseline,
+            premium: premium,
+          ),
+        );
+      }
+    });
   }
 
   final String? _afterId;
@@ -131,6 +160,8 @@ class MeasurementSummaryCubit extends Cubit<MeasurementSummaryState> {
   final DateTime Function() _clock;
   late final UserStreamFollower<List<BodyEntry>> _entriesFollower;
   late final UserStreamFollower<UserProfile> _profileFollower;
+  late final StreamSubscription<bool?> _premiumSubscription;
+  bool? _premium;
   final _restoring = <String>{};
 
   /// Photos the backup did not give; not asked for again.
@@ -200,6 +231,7 @@ class MeasurementSummaryCubit extends Cubit<MeasurementSummaryState> {
               ? MeasurementSummaryStatus.noMeasurementDays
               : MeasurementSummaryStatus.notFound,
           baseline: _baseline,
+          premium: _premium,
         ),
       );
       return;
@@ -231,6 +263,7 @@ class MeasurementSummaryCubit extends Cubit<MeasurementSummaryState> {
               ],
         photoFiles: _photoFiles,
         fetching: _fetching(summary),
+        premium: _premium,
       ),
     );
     unawaited(_restore([...?before?.photos.values, ...after.photos.values]));
@@ -282,6 +315,7 @@ class MeasurementSummaryCubit extends Cubit<MeasurementSummaryState> {
         laterCandidates: state.laterCandidates,
         photoFiles: _photoFiles,
         fetching: _fetching(state.summary!),
+        premium: _premium,
       ),
     );
   }
@@ -290,6 +324,7 @@ class MeasurementSummaryCubit extends Cubit<MeasurementSummaryState> {
   Future<void> close() async {
     await _entriesFollower.cancel();
     await _profileFollower.cancel();
+    await _premiumSubscription.cancel();
     return super.close();
   }
 }

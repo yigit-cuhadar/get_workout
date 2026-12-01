@@ -32,6 +32,10 @@ List<BodyEntry> comparableDays(List<BodyEntry> entries) => [
 sealed class Baseline extends Equatable {
   const Baseline();
 
+  /// Every baseline but the [PreviousDay] is locked for a user who has
+  /// Premium or not ([premium], null while unknown, never locks).
+  bool lockedFor(bool? premium) => this is! PreviousDay && premium == false;
+
   @override
   List<Object?> get props => [];
 }

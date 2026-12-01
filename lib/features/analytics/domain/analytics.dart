@@ -57,7 +57,10 @@ enum PremiumFeature {
   warmupAdvanced('warmup_advanced'),
   muscleVolume('muscle_volume'),
   volumeTrend('volume_trend'),
-  plates('plates');
+  plates('plates'),
+  chartRange('chart_range'),
+  bodySeries('body_series'),
+  compare('compare');
 
   const PremiumFeature(this.code);
   final String code;

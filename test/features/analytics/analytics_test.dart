@@ -195,6 +195,9 @@ void main() {
       PremiumFeature.muscleVolume,
       PremiumFeature.volumeTrend,
       PremiumFeature.plates,
+      PremiumFeature.chartRange,
+      PremiumFeature.bodySeries,
+      PremiumFeature.compare,
     ]) {
       await analytics.premiumLockTap(feature);
     }
@@ -228,6 +231,9 @@ void main() {
         'muscle_volume',
         'volume_trend',
         'plates',
+        'chart_range',
+        'body_series',
+        'compare',
       ])
         [
           'premium_lock_tap',
