@@ -159,6 +159,7 @@
   "warmupExampleSet": "{weight} {unit} × {reps}",
   "warmupPercentOf": "{percent}%",
   "warmupCustomTitle": "アドバンストセット",
+  "warmupAdvancedLocked": "アドバンストセットはPremiumの機能です",
   "warmupCustomDetail": "メイン重量の%・回数",
   "warmupPercentUnit": "%",
   "warmupRepsUnit": "回",

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_ui/forge_ui.dart';
@@ -168,10 +170,18 @@ class WarmupSettingsPage extends StatelessWidget {
                     onSelected: (i) async {
                       final option = WarmupScheme.values[i];
                       if (option == WarmupScheme.custom) {
-                        if (option != scheme && !await _unlocked(context)) {
+                        if (option != scheme &&
+                            !(await _unlocked(context) && context.mounted)) {
                           return;
                         }
-                        set(warmups.toCustom());
+                        // The settings may have changed under the paywall.
+                        final fresh = cubit.state.settings;
+                        unawaited(
+                          cubit.update(
+                            fresh.copyWith(warmups: fresh.warmups.toCustom()),
+                          ),
+                        );
+                        unawaited(cubit.tipSeen(Tip.autoWarmups));
                       } else {
                         set(warmups.copyWith(scheme: option));
                       }
@@ -280,8 +290,8 @@ class _WarmupBubble extends StatelessWidget {
 }
 
 /// The advanced sets, each edited in its row, removed while another is left,
-/// and added up to [WarmupLimits.maxSets]. While [locked] a tap anywhere on
-/// them opens the paywall instead.
+/// and added up to [WarmupLimits.maxSets]. While [locked] they are blurred
+/// behind a Get Premium prompt.
 class _CustomSets extends StatelessWidget {
   const _CustomSets({
     required this.steps,
@@ -296,45 +306,45 @@ class _CustomSets extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final card = SectionCard.plain(
-      title: l10n.warmupCustomTitle,
-      note: l10n.warmupCustomDetail,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: Gap.xs,
-        children: [
-          for (final (i, step) in steps.indexed)
-            _StepRow(
-              // Rows are made anew when one is added or removed.
-              key: ValueKey((steps.length, i)),
-              step: step,
-              onChanged: (changed) => onChanged([
-                for (final (j, other) in steps.indexed)
-                  j == i ? changed : other,
-              ]),
-              onRemove: steps.length > 1
-                  ? () => onChanged([...steps]..removeAt(i))
-                  : null,
+    return LockedContent(
+      locked: locked,
+      title: l10n.warmupAdvancedLocked,
+      actionLabel: l10n.premiumGet,
+      onAction: () =>
+          unawaited(context.unlockPremium(PremiumFeature.warmupAdvanced)),
+      child: SectionCard.plain(
+        title: l10n.warmupCustomTitle,
+        note: l10n.warmupCustomDetail,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: Gap.xs,
+          children: [
+            for (final (i, step) in steps.indexed)
+              _StepRow(
+                // Rows are made anew when one is added or removed.
+                key: ValueKey((steps.length, i)),
+                step: step,
+                onChanged: (changed) => onChanged([
+                  for (final (j, other) in steps.indexed)
+                    j == i ? changed : other,
+                ]),
+                onRemove: steps.length > 1
+                    ? () => onChanged([...steps]..removeAt(i))
+                    : null,
+              ),
+            ForgeButton(
+              label: l10n.warmupAddSet,
+              variant: ForgeButtonVariant.text,
+              size: ForgeButtonSize.small,
+              leadingIcon: ForgeIcons.add,
+              onPressed: steps.length >= WarmupLimits.maxSets
+                  ? null
+                  : () => onChanged([...steps, nextWarmupStep(steps)]),
             ),
-          ForgeButton(
-            label: l10n.warmupAddSet,
-            variant: ForgeButtonVariant.text,
-            size: ForgeButtonSize.small,
-            leadingIcon: ForgeIcons.add,
-            onPressed: steps.length >= WarmupLimits.maxSets
-                ? null
-                : () => onChanged([...steps, nextWarmupStep(steps)]),
-          ),
-        ],
+          ],
+        ),
       ),
     );
-    return locked
-        ? GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => _unlocked(context),
-            child: AbsorbPointer(child: card),
-          )
-        : card;
   }
 }
 

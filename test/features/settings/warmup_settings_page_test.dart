@@ -113,6 +113,7 @@ void main() {
 
   group('page', () {
     late _SettingsCubit cubit;
+    late _EntitlementCubit premium;
 
     Future<void> pump(
       WidgetTester tester,
@@ -122,7 +123,7 @@ void main() {
       ),
     }) async {
       cubit = _SettingsCubit();
-      final premium = _EntitlementCubit();
+      premium = _EntitlementCubit();
       when(() => premium.state).thenReturn(entitlement);
       when(() => premium.isActive).thenReturn(entitlement is EntitlementActive);
       when(() => cubit.state).thenReturn(
@@ -159,7 +160,17 @@ void main() {
                 ),
                 GoRoute(
                   path: Routes.paywall,
-                  builder: (_, _) => const Scaffold(body: Text('Paywall')),
+                  builder: (context, _) => Scaffold(
+                    body: Column(
+                      children: [
+                        const Text('Paywall'),
+                        TextButton(
+                          onPressed: () => context.pop(true),
+                          child: const Text('Unlocked'),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -319,17 +330,65 @@ void main() {
         expect(find.text('Paywall'), findsNothing);
       });
 
-      testWidgets('a lapsed user keeps it, and editing its sets is locked', (
-        tester,
-      ) async {
+      testWidgets('a lapsed user keeps it, its sets are blurred behind Get '
+          'Premium and a tap opens the paywall', (tester) async {
         await pump(tester, advanced, entitlement: free);
-        expect(find.text('50 % × 8'), findsOneWidget);
+        expect(find.byType(LockedContent), findsOneWidget);
+        expect(find.text('Advanced sets are Premium'), findsOneWidget);
 
-        await tester.tap(find.text('Add warm-up set'), warnIfMissed: false);
+        await tester.tap(find.text('Get Premium'));
         await tester.pumpAndSettle();
 
         expect(find.text('Paywall'), findsOneWidget);
         verifyNever(() => cubit.update(any()));
+      });
+
+      testWidgets('nothing is locked or tagged while the status is unknown', (
+        tester,
+      ) async {
+        await pump(
+          tester,
+          const WarmupSettings(),
+          entitlement: const EntitlementUnknown(),
+        );
+        expect(find.byType(ForgeTag), findsNothing);
+
+        await tester.tap(find.text('Advanced'));
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text('Checking your subscription. Try again in a moment.'),
+          findsOneWidget,
+        );
+        verifyNever(() => cubit.update(any()));
+      });
+
+      testWidgets('unlocking from the paywall saves Advanced on the settings '
+          'as they are then', (tester) async {
+        await pump(tester, const WarmupSettings(), entitlement: free);
+        await tester.tap(find.text('Advanced'));
+        await tester.pumpAndSettle();
+        expect(find.text('Paywall'), findsOneWidget);
+
+        // The weight unit changed while the paywall was open.
+        when(() => cubit.state).thenReturn(
+          const SettingsState(
+            UserSettings(
+              weightUnit: WeightUnit.lb,
+              lengthUnit: LengthUnit.cm,
+              warmups: WarmupSettings(),
+            ),
+          ),
+        );
+        when(() => premium.isActive).thenReturn(true);
+        await tester.tap(find.text('Unlocked'));
+        await tester.pumpAndSettle();
+
+        final saved =
+            verify(() => cubit.update(captureAny())).captured.single
+                as UserSettings;
+        expect(saved.warmups.scheme, WarmupScheme.custom);
+        expect(saved.weightUnit, WeightUnit.lb);
       });
 
       testWidgets('a lapsed user can still leave it for a free scheme', (

@@ -159,6 +159,7 @@
   "warmupExampleSet": "{weight} {unit} × {reps}",
   "warmupPercentOf": "{percent} %",
   "warmupCustomTitle": "Sets avanzados",
+  "warmupAdvancedLocked": "Los sets avanzados son Premium",
   "warmupCustomDetail": "% del peso de trabajo · reps",
   "warmupPercentUnit": "%",
   "warmupRepsUnit": "reps",

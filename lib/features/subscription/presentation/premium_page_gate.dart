@@ -7,7 +7,7 @@ import 'premium.dart';
 
 /// A premium page reached any way but its own entry (a link): a free user
 /// gets the paywall over it, and leaves to Today unless they unlock it
-/// there. Shows [child] meanwhile, and always while the status is unknown.
+/// there or something else navigated away meanwhile. Shows [child] meanwhile, and always while the status is unknown.
 class PremiumPageGate extends StatefulWidget {
   const PremiumPageGate({
     super.key,
@@ -30,8 +30,13 @@ class _PremiumPageGateState extends State<PremiumPageGate> {
     // all or unlocks them all.
     if (_asked || !mounted || paywallOpen(GoRouter.of(context))) return;
     _asked = true;
+    final router = GoRouter.of(context);
+    final own = GoRouterState.of(context).matchedLocation;
     final unlocked = await context.unlockPremium(widget.feature);
-    if (!unlocked && mounted) context.go(Routes.today);
+    // Still here: the location is this page's or one stacked above it.
+    if (!unlocked && mounted && router.state.uri.path.startsWith(own)) {
+      router.go(Routes.today);
+    }
   }
 
   @override

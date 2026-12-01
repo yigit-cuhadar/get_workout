@@ -179,6 +179,7 @@
   "warmupPercentOf": "{percent} %",
   "@warmupPercentOf": {"placeholders": {"percent": {"type": "int"}}},
   "warmupCustomTitle": "Advanced sets",
+  "warmupAdvancedLocked": "Advanced sets are Premium",
   "warmupCustomDetail": "% of working weight · reps",
   "warmupPercentUnit": "%",
   "warmupRepsUnit": "reps",

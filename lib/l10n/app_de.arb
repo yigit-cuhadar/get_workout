@@ -159,6 +159,7 @@
   "warmupExampleSet": "{weight} {unit} × {reps}",
   "warmupPercentOf": "{percent} %",
   "warmupCustomTitle": "Erweiterte Sätze",
+  "warmupAdvancedLocked": "Erweiterte Sätze sind Premium",
   "warmupCustomDetail": "% des Arbeitsgewichts · Wdh.",
   "warmupPercentUnit": "%",
   "warmupRepsUnit": "Wdh.",

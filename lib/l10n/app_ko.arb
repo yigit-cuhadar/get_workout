@@ -159,6 +159,7 @@
   "warmupExampleSet": "{weight} {unit} × {reps}",
   "warmupPercentOf": "{percent} %",
   "warmupCustomTitle": "고급 세트",
+  "warmupAdvancedLocked": "고급 세트는 Premium 기능이에요",
   "warmupCustomDetail": "작업 중량 대비 % · 반복",
   "warmupPercentUnit": "%",
   "warmupRepsUnit": "회",

@@ -371,7 +371,7 @@ void main() {
       expectAt(Routes.calculators);
     });
 
-    testWidgets('is tagged Premium for a free user and opens the paywall', (
+    testWidgets('is tagged Premium for a free user; the pages ask', (
       tester,
     ) async {
       await start(
@@ -384,19 +384,7 @@ void main() {
 
       await tap(tester, find.text('Calculators'));
 
-      expectAt(Routes.paywall);
-    });
-
-    testWidgets('waits while the status is unknown', (tester) async {
-      await start(tester, programs: planned);
-
-      await tap(tester, find.text('Calculators'));
-
-      expect(
-        find.text('Checking your subscription. Try again in a moment.'),
-        findsOneWidget,
-      );
-      expect(find.text('at ${Routes.calculators}'), findsNothing);
+      expectAt(Routes.calculators);
       expect(find.text('at ${Routes.paywall}'), findsNothing);
     });
   });

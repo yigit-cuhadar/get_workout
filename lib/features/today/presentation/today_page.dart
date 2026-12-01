@@ -10,7 +10,6 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 import '../../../core/widgets/featured_card.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../analytics/domain/analytics.dart';
 import '../../feedback/presentation/review_prompt.dart';
 import '../../programs/domain/calendar_date.dart';
 import '../../programs/domain/program.dart';
@@ -497,12 +496,8 @@ class _CalculatorsRow extends StatelessWidget {
               ? ForgeTag(l10n.cataloguePremium, kind: ForgeTagKind.premium)
               : null,
           end: locked ? ListRowEnd.none : ListRowEnd.chevron,
-          onTap: () async {
-            if (await context.requirePremium(PremiumFeature.calculators) &&
-                context.mounted) {
-              context.go(Routes.calculators);
-            }
-          },
+          // The calculators' own pages ask a free user for Premium.
+          onTap: () => context.go(Routes.calculators),
         ),
       ],
     );
