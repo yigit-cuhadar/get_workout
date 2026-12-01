@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 import '../../../core/widgets/featured_card.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../analytics/domain/analytics.dart';
 import '../../feedback/presentation/review_prompt.dart';
 import '../../programs/domain/calendar_date.dart';
 import '../../programs/domain/program.dart';
@@ -20,6 +21,7 @@ import '../../programs/presentation/program_list_cubit.dart';
 import '../../programs/presentation/program_text.dart';
 import '../../settings/presentation/first_weekday.dart';
 import '../../settings/presentation/settings_cubit.dart';
+import '../../subscription/presentation/premium.dart';
 import '../../workout/domain/exercise_stats.dart';
 import '../../workout/domain/workout.dart';
 import '../../workout/presentation/active_workout_cubit.dart';
@@ -484,13 +486,23 @@ class _CalculatorsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final locked = context.watchPremium() == PremiumStatus.free;
     return ListRowCard(
       children: [
         ListRow(
           title: l10n.calculatorsTitle,
           detail: l10n.todayCalculatorsDetail,
-          end: ListRowEnd.chevron,
-          onTap: () => context.go(Routes.calculators),
+          // A locked row keeps full colour and opens the paywall.
+          trailing: locked
+              ? ForgeTag(l10n.cataloguePremium, kind: ForgeTagKind.premium)
+              : null,
+          end: locked ? ListRowEnd.none : ListRowEnd.chevron,
+          onTap: () async {
+            if (await context.requirePremium(PremiumFeature.calculators) &&
+                context.mounted) {
+              context.go(Routes.calculators);
+            }
+          },
         ),
       ],
     );

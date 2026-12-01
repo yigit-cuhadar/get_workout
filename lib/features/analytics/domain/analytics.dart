@@ -51,7 +51,9 @@ enum Calculator {
 /// What a free user tapped that needs Premium.
 enum PremiumFeature {
   generator('generator'),
-  premiumProgram('premium_program');
+  premiumProgram('premium_program'),
+  calculators('calculators'),
+  warmupAdvanced('warmup_advanced');
 
   const PremiumFeature(this.code);
   final String code;

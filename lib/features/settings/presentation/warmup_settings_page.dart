@@ -4,6 +4,8 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../analytics/domain/analytics.dart';
+import '../../subscription/presentation/premium.dart';
 import '../../workout/domain/warmups.dart';
 import '../../workout/presentation/widgets/set_bubble.dart';
 import '../domain/user_settings.dart';
@@ -117,8 +119,10 @@ List<WarmupExampleSet> warmupExample(List<WarmupStep> steps, WeightUnit unit) {
 String _weight(double value) => NumberFormat('0.#').format(value);
 
 /// The automatic warm-up sets: a scheme (a preset, whose example shows, or
-/// custom sets each edited, removed or added) and which exercises get
-/// them. Every change applies at once. Needs [SettingsCubit] above it.
+/// advanced sets each edited, removed or added) and which exercises get
+/// them. Every change applies at once. Advanced is Premium to choose or
+/// edit; a free user whose scheme it already is keeps it. Needs
+/// [SettingsCubit] and [EntitlementCubit] above it.
 class WarmupSettingsPage extends StatelessWidget {
   const WarmupSettingsPage({super.key});
 
@@ -139,6 +143,7 @@ class WarmupSettingsPage extends StatelessWidget {
           }
 
           final scheme = warmups.scheme;
+          final locked = context.watchPremium() == PremiumStatus.free;
           return ListView(
             padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
             children: [
@@ -151,22 +156,32 @@ class WarmupSettingsPage extends StatelessWidget {
                         ChoiceOption(
                           label: l10n.warmupSchemeLabel(option),
                           hint: l10n.warmupSchemeValue(option, warmups.custom),
+                          tag: locked && option == WarmupScheme.custom
+                              ? ForgeTag(
+                                  l10n.cataloguePremium,
+                                  kind: ForgeTagKind.premium,
+                                )
+                              : null,
                         ),
                     ],
                     selected: WarmupScheme.values.indexOf(scheme),
-                    onSelected: (i) {
+                    onSelected: (i) async {
                       final option = WarmupScheme.values[i];
-                      set(
-                        option == WarmupScheme.custom
-                            ? warmups.toCustom()
-                            : warmups.copyWith(scheme: option),
-                      );
+                      if (option == WarmupScheme.custom) {
+                        if (option != scheme && !await _unlocked(context)) {
+                          return;
+                        }
+                        set(warmups.toCustom());
+                      } else {
+                        set(warmups.copyWith(scheme: option));
+                      }
                     },
                   ),
                   switch (scheme) {
                     WarmupScheme.off => null,
                     WarmupScheme.custom => _CustomSets(
                       steps: warmups.custom,
+                      locked: locked,
                       onChanged: (custom) =>
                           set(warmups.copyWith(custom: custom)),
                     ),
@@ -199,6 +214,9 @@ class WarmupSettingsPage extends StatelessWidget {
     );
   }
 }
+
+Future<bool> _unlocked(BuildContext context) =>
+    context.requirePremium(PremiumFeature.warmupAdvanced);
 
 /// A preset's sets on the example lift.
 class _Example extends StatelessWidget {
@@ -261,18 +279,24 @@ class _WarmupBubble extends StatelessWidget {
   );
 }
 
-/// The custom sets, each edited in its row, removed while another is left,
-/// and added up to [WarmupLimits.maxSets].
+/// The advanced sets, each edited in its row, removed while another is left,
+/// and added up to [WarmupLimits.maxSets]. While [locked] a tap anywhere on
+/// them opens the paywall instead.
 class _CustomSets extends StatelessWidget {
-  const _CustomSets({required this.steps, required this.onChanged});
+  const _CustomSets({
+    required this.steps,
+    required this.locked,
+    required this.onChanged,
+  });
 
   final List<WarmupStep> steps;
+  final bool locked;
   final ValueChanged<List<WarmupStep>> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return SectionCard.plain(
+    final card = SectionCard.plain(
       title: l10n.warmupCustomTitle,
       note: l10n.warmupCustomDetail,
       child: Column(
@@ -304,6 +328,13 @@ class _CustomSets extends StatelessWidget {
         ],
       ),
     );
+    return locked
+        ? GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _unlocked(context),
+            child: AbsorbPointer(child: card),
+          )
+        : card;
   }
 }
 

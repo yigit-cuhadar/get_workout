@@ -115,4 +115,33 @@ void main() {
     );
     expect(button(tester, 'Start 7-day free trial').onPressed, isNotNull);
   });
+
+  for (final layout in ['a', 'b', 'c']) {
+    testWidgets('layout $layout lists the five benefits under the lead', (
+      tester,
+    ) async {
+      await openProfile(tester);
+      app.remoteConfig.values['paywall_layout'] = layout;
+      await tapText(tester, 'Get Premium');
+
+      expect(
+        find.text('Logging and your workout history stay free.'),
+        findsOneWidget,
+      );
+      expect(
+        [
+          for (final benefit
+              in tester.widget<BenefitList>(find.byType(BenefitList)).described)
+            benefit.title,
+        ],
+        [
+          'Program generator',
+          '23 more ready-made programs',
+          'Your full progress',
+          'Unlimited programs',
+          'Plates and calculators',
+        ],
+      );
+    });
+  }
 }

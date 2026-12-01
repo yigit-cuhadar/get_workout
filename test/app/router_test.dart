@@ -1566,6 +1566,9 @@ void main() {
 
   testWidgets('Today opens the calculators inside the tab', (tester) async {
     await startAsGuest(tester);
+    await entitlement.identify(guest.id);
+    await tester.runAsync(() => store.purchase(fakePlans.first));
+    await tester.pumpAndSettle();
     await tapTab(tester, 'Today');
 
     await tester.scrollUntilVisible(
@@ -2428,7 +2431,7 @@ void main() {
     testWidgets('a free user starts the yearly trial', (tester) async {
       await openProfileAsFreeGuest(tester);
       expect(find.text('7 days free'), findsOneWidget);
-      expect(find.text('23 more ready-made programs'), findsOneWidget);
+      expect(find.text('Your full progress'), findsOneWidget);
 
       await tapVisible(tester, 'Get Premium');
       expect(find.byType(PaywallPage), findsOneWidget);

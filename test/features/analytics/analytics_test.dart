@@ -188,6 +188,8 @@ void main() {
     await analytics.cardioLog(CardioType.outdoorRun);
     await analytics.calculatorUse(Calculator.oneRepMax);
     await analytics.premiumLockTap(PremiumFeature.premiumProgram);
+    await analytics.premiumLockTap(PremiumFeature.calculators);
+    await analytics.premiumLockTap(PremiumFeature.warmupAdvanced);
     await analytics.notificationOpen(NotificationKind.activeWorkout);
     expect(telemetry.logged, [
       [
@@ -213,6 +215,14 @@ void main() {
       [
         'premium_lock_tap',
         {'feature': 'premium_program'},
+      ],
+      [
+        'premium_lock_tap',
+        {'feature': 'calculators'},
+      ],
+      [
+        'premium_lock_tap',
+        {'feature': 'warmup_advanced'},
       ],
       [
         'notification_tap',

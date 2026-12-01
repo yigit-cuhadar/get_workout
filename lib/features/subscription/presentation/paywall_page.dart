@@ -174,6 +174,21 @@ class _PaywallViewState extends State<_PaywallView> {
           title: l10n.paywallBenefitPrograms,
           detail: l10n.paywallBenefitProgramsDetail,
         ),
+        (
+          icon: ForgeIcons.showChart,
+          title: l10n.paywallBenefitProgress,
+          detail: l10n.paywallBenefitProgressDetail,
+        ),
+        (
+          icon: ForgeIcons.list,
+          title: l10n.paywallBenefitUnlimited,
+          detail: l10n.paywallBenefitUnlimitedDetail,
+        ),
+        (
+          icon: ForgeIcons.fitnessCenter,
+          title: l10n.paywallBenefitCalculators,
+          detail: l10n.paywallBenefitCalculatorsDetail,
+        ),
       ],
       layout: switch (layout) {
         PaywallLayout.list => SubscriptionLayout.rows,

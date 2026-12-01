@@ -2,14 +2,22 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forge_purchases/forge_purchases.dart';
 import 'package:forge_ui/forge_ui.dart';
+import 'package:get_workout/app/router.dart';
 import 'package:get_workout/app/theme.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:get_workout/features/settings/presentation/warmup_settings_page.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:get_workout/l10n/app_localizations_en.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+
+import '../../fake_analytics.dart';
+
+class _EntitlementCubit extends MockCubit<EntitlementState>
+    implements EntitlementCubit {}
 
 class _SettingsCubit extends MockCubit<SettingsState>
     implements SettingsCubit {}
@@ -34,7 +42,11 @@ void main() {
       );
     });
 
-    test('Custom shows its sets once it has some', () {
+    test('the custom scheme is named Advanced', () {
+      expect(l10n.warmupSchemeLabel(WarmupScheme.custom), 'Advanced');
+    });
+
+    test('Advanced shows its sets once it has some', () {
       expect(
         l10n.warmupSchemeValue(WarmupScheme.custom, const [
           WarmupStep(50, 8),
@@ -102,8 +114,17 @@ void main() {
   group('page', () {
     late _SettingsCubit cubit;
 
-    Future<void> pump(WidgetTester tester, WarmupSettings warmups) async {
+    Future<void> pump(
+      WidgetTester tester,
+      WarmupSettings warmups, {
+      EntitlementState entitlement = const EntitlementActive(
+        Entitlement(isActive: true),
+      ),
+    }) async {
       cubit = _SettingsCubit();
+      final premium = _EntitlementCubit();
+      when(() => premium.state).thenReturn(entitlement);
+      when(() => premium.isActive).thenReturn(entitlement is EntitlementActive);
       when(() => cubit.state).thenReturn(
         SettingsState(
           UserSettings(
@@ -120,17 +141,35 @@ void main() {
         ..devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
-        MaterialApp(
-          theme: AppPreset.slate.lightTheme(),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: BlocProvider<SettingsCubit>.value(
-            value: cubit,
-            child: const WarmupSettingsPage(),
+        MultiBlocProvider(
+          providers: [
+            RepositoryProvider.value(value: fakeAnalytics()),
+            BlocProvider<SettingsCubit>.value(value: cubit),
+            BlocProvider<EntitlementCubit>.value(value: premium),
+          ],
+          child: MaterialApp.router(
+            theme: AppPreset.slate.lightTheme(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: GoRouter(
+              routes: [
+                GoRoute(
+                  path: '/',
+                  builder: (_, _) => const WarmupSettingsPage(),
+                ),
+                GoRoute(
+                  path: Routes.paywall,
+                  builder: (_, _) => const Scaffold(body: Text('Paywall')),
+                ),
+              ],
+            ),
           ),
         ),
       );
+      await tester.pumpAndSettle();
     }
+
+    const free = EntitlementInactive();
 
     setUpAll(() {
       registerFallbackValue(
@@ -227,6 +266,85 @@ void main() {
           verify(() => cubit.update(captureAny())).captured.single
               as UserSettings;
       expect(saved.warmups.scope, WarmupScope.firstPerMuscle);
+    });
+    group('Advanced is Premium', () {
+      const advanced = WarmupSettings(
+        scheme: WarmupScheme.custom,
+        custom: [WarmupStep(50, 8)],
+      );
+
+      testWidgets('its row is tagged for a free user only', (tester) async {
+        await pump(tester, const WarmupSettings(), entitlement: free);
+        expect(find.widgetWithText(ForgeTag, 'Premium'), findsOneWidget);
+
+        await pump(tester, const WarmupSettings());
+        expect(find.byType(ForgeTag), findsNothing);
+      });
+
+      testWidgets('a free user picking it gets the paywall and no change', (
+        tester,
+      ) async {
+        await pump(tester, const WarmupSettings(), entitlement: free);
+
+        await tester.tap(find.text('Advanced'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Paywall'), findsOneWidget);
+        verifyNever(() => cubit.update(any()));
+      });
+
+      testWidgets('the free schemes stay free', (tester) async {
+        await pump(tester, const WarmupSettings(), entitlement: free);
+
+        await tester.tap(find.text('Full'));
+        await tester.pumpAndSettle();
+
+        final saved =
+            verify(() => cubit.update(captureAny())).captured.single
+                as UserSettings;
+        expect(saved.warmups.scheme, WarmupScheme.full);
+        expect(find.text('Paywall'), findsNothing);
+      });
+
+      testWidgets('a Premium user picks it', (tester) async {
+        await pump(tester, const WarmupSettings());
+
+        await tester.tap(find.text('Advanced'));
+        await tester.pumpAndSettle();
+
+        final saved =
+            verify(() => cubit.update(captureAny())).captured.single
+                as UserSettings;
+        expect(saved.warmups.scheme, WarmupScheme.custom);
+        expect(find.text('Paywall'), findsNothing);
+      });
+
+      testWidgets('a lapsed user keeps it, and editing its sets is locked', (
+        tester,
+      ) async {
+        await pump(tester, advanced, entitlement: free);
+        expect(find.text('50 % × 8'), findsOneWidget);
+
+        await tester.tap(find.text('Add warm-up set'), warnIfMissed: false);
+        await tester.pumpAndSettle();
+
+        expect(find.text('Paywall'), findsOneWidget);
+        verifyNever(() => cubit.update(any()));
+      });
+
+      testWidgets('a lapsed user can still leave it for a free scheme', (
+        tester,
+      ) async {
+        await pump(tester, advanced, entitlement: free);
+
+        await tester.tap(find.text('Light'));
+        await tester.pumpAndSettle();
+
+        final saved =
+            verify(() => cubit.update(captureAny())).captured.single
+                as UserSettings;
+        expect(saved.warmups.scheme, WarmupScheme.light);
+      });
     });
   });
 }

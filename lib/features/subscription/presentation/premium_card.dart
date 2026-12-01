@@ -58,7 +58,11 @@ class _FreeCard extends StatelessWidget {
       tag: trial == null
           ? null
           : l10n.paywallCardTrial(l10n.offerPeriod(trial)),
-      benefits: [l10n.paywallBenefitGenerator, l10n.paywallBenefitPrograms],
+      benefits: [
+        l10n.paywallBenefitGenerator,
+        l10n.paywallBenefitProgress,
+        l10n.paywallBenefitUnlimited,
+      ],
       actionLabel: l10n.premiumGet,
       onAction: context.openPaywall,
     );

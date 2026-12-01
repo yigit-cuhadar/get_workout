@@ -1,7 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_ui/forge_ui.dart';
+import 'package:get_workout/app/router.dart';
+import 'package:get_workout/features/calculators/presentation/bar_plates_page.dart';
+import 'package:get_workout/features/calculators/presentation/body_fat_page.dart';
+import 'package:get_workout/features/calculators/presentation/calculators_page.dart';
 import 'package:get_workout/features/calculators/presentation/calories_page.dart';
+import 'package:get_workout/features/subscription/presentation/paywall_page.dart';
+import 'package:get_workout/features/subscription/subscription_module.dart';
+import 'package:get_workout/features/today/presentation/today_page.dart';
 
 import 'flow_harness.dart';
 
@@ -14,6 +21,15 @@ void main() {
 
   Future<void> tapText(WidgetTester tester, String text) =>
       app.tapText(tester, text);
+
+  /// Makes the signed-in guest a free user, or a Premium one.
+  Future<void> identify(WidgetTester tester, {bool premium = false}) async {
+    await app.entitlement.identify(guest.id);
+    if (premium) {
+      await tester.runAsync(() => app.store.purchase(fakePlans.first));
+    }
+    await tester.pumpAndSettle();
+  }
 
   /// The number sheet's field, which shows the unit inside its box.
   final field = find.byType(ForgeTextField);
@@ -31,6 +47,7 @@ void main() {
   testWidgets('Calories fills in row by row; the result replaces the missing '
       'card, which a cleared input brings back', (tester) async {
     await app.startAs(tester, guest);
+    await identify(tester, premium: true);
     await app.tapTab(tester, 'Today');
     await tapText(tester, 'Calculators');
     await tapText(tester, 'Calories');
@@ -95,5 +112,94 @@ void main() {
     await tapText(tester, 'Clear');
     expect(find.text('Add your age to see the result.'), findsOneWidget);
     expect(find.text('Keep weight'), findsNothing);
+  });
+  group('for a free user', () {
+    Future<void> openToday(WidgetTester tester) async {
+      await app.startAs(tester, guest);
+      await identify(tester);
+      await app.tapTab(tester, 'Today');
+    }
+
+    testWidgets('Today tags the calculators Premium and opens the paywall', (
+      tester,
+    ) async {
+      await openToday(tester);
+      expect(find.widgetWithText(ForgeTag, 'Premium'), findsOneWidget);
+
+      await tapText(tester, 'Calculators');
+      expect(find.byType(PaywallPage), findsOneWidget);
+      expect(find.byType(CalculatorsPage), findsNothing);
+
+      app.router.pop(false);
+      await tester.pumpAndSettle();
+      expect(find.byType(PaywallPage), findsNothing);
+      expect(find.byType(CalculatorsPage), findsNothing);
+      expect(find.byType(TodayPage), findsOneWidget);
+    });
+
+    testWidgets('buying on that paywall opens the calculators', (tester) async {
+      await openToday(tester);
+      await tapText(tester, 'Calculators');
+
+      await tapText(tester, 'Start 7-day free trial');
+
+      expect(find.byType(PaywallPage), findsNothing);
+      expect(find.byType(CalculatorsPage), findsOneWidget);
+    });
+
+    testWidgets('a link to a calculator shows the paywall over it and leaves '
+        'unless it is unlocked', (tester) async {
+      await openToday(tester);
+
+      app.router.go(Routes.bodyFat);
+      await tester.pumpAndSettle();
+      expect(find.byType(PaywallPage), findsOneWidget);
+
+      app.router.pop(false);
+      await tester.pumpAndSettle();
+      expect(find.byType(PaywallPage), findsNothing);
+      expect(find.byType(BodyFatPage), findsNothing);
+      expect(find.byType(CalculatorsPage), findsNothing);
+      expect(find.byType(TodayPage), findsOneWidget);
+
+      app.router.go(Routes.bodyFat);
+      await tester.pumpAndSettle();
+      await tapText(tester, 'Start 7-day free trial');
+      expect(find.byType(PaywallPage), findsNothing);
+      expect(find.byType(BodyFatPage), findsOneWidget);
+    });
+
+    testWidgets('a link to the calculators page is gated too', (tester) async {
+      await openToday(tester);
+
+      app.router.go(Routes.calculators);
+      await tester.pumpAndSettle();
+      expect(find.byType(PaywallPage), findsOneWidget);
+
+      app.router.pop(false);
+      await tester.pumpAndSettle();
+      expect(find.byType(CalculatorsPage), findsNothing);
+    });
+
+    testWidgets('Bar and plates in Profile stays free', (tester) async {
+      await openToday(tester);
+
+      app.router.go(Routes.barPlates);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(BarPlatesPage), findsOneWidget);
+      expect(find.byType(PaywallPage), findsNothing);
+    });
+  });
+
+  testWidgets('a link to a calculator opens it for Premium', (tester) async {
+    await app.startAs(tester, guest);
+    await identify(tester, premium: true);
+
+    app.router.go(Routes.bodyFat);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(BodyFatPage), findsOneWidget);
+    expect(find.byType(PaywallPage), findsNothing);
   });
 }
