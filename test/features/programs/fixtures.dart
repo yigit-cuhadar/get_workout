@@ -5,6 +5,8 @@ import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/programs/domain/catalogue_program.dart';
 import 'package:get_workout/features/programs/domain/premium_status.dart';
 import 'package:get_workout/features/programs/domain/program.dart';
+import 'package:get_workout/features/programs/presentation/premium_prompt.dart';
+import 'package:forge_core/forge_core.dart';
 
 /// An exercise with defaults for everything a program test does not care
 /// about.
@@ -119,4 +121,18 @@ class FixedPremium implements PremiumStatus {
 
   @override
   Stream<bool?> watch() => Stream.value(premium);
+}
+
+/// Registers what the lock over a program's muscles reads and calls: a
+/// [premium] status that never changes (null: unknown) and a paywall that
+/// counts into [opened].
+void registerMuscleVolumeLock({bool? premium = true, List<void>? opened}) {
+  sl
+    ..registerSingleton<PremiumStatus>(FixedPremium(premium))
+    ..registerSingleton(
+      MuscleVolumePrompt((_) async {
+        opened?.add(null);
+        return false;
+      }),
+    );
 }

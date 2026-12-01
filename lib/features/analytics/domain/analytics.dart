@@ -54,7 +54,9 @@ enum PremiumFeature {
   premiumProgram('premium_program'),
   programLimit('program_limit'),
   calculators('calculators'),
-  warmupAdvanced('warmup_advanced');
+  warmupAdvanced('warmup_advanced'),
+  muscleVolume('muscle_volume'),
+  volumeTrend('volume_trend');
 
   const PremiumFeature(this.code);
   final String code;

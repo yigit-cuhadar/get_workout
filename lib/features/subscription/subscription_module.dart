@@ -110,6 +110,11 @@ class SubscriptionModule implements FeatureModule {
   static Future<bool> showProgramLimitPaywall(BuildContext context) =>
       context.unlockPremium(PremiumFeature.programLimit);
 
+  /// The paywall for a free user's tap on the muscles locked beyond the
+  /// three busiest; whether the user has Premium afterwards.
+  static Future<bool> showMuscleVolumePaywall(BuildContext context) =>
+      context.unlockPremium(PremiumFeature.muscleVolume);
+
   @override
   void register(GetIt sl) {
     PurchasesModule(

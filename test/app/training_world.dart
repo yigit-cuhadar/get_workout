@@ -40,6 +40,7 @@ import 'package:get_workout/features/programs/domain/program_repository.dart';
 import 'package:get_workout/features/programs/domain/program_usecases.dart';
 import 'package:get_workout/features/programs/presentation/catalogue_detail_cubit.dart';
 import 'package:get_workout/features/programs/presentation/exercise_picker_cubit.dart';
+import 'package:get_workout/features/programs/domain/premium_status.dart';
 import 'package:get_workout/features/programs/presentation/premium_prompt.dart';
 import 'package:get_workout/features/programs/presentation/program_builder_cubit.dart';
 import 'package:get_workout/features/programs/presentation/program_catalogue_cubit.dart';
@@ -658,6 +659,8 @@ class TrainingWorld {
     sl
       ..registerSingleton<ProgramListCubit>(list)
       ..registerSingleton(PremiumPrompt((_) async => false))
+      ..registerSingleton<PremiumStatus>(const FixedPremium(true))
+      ..registerSingleton(MuscleVolumePrompt((_) async => false))
       ..registerLazySingleton(
         () => ProgramCatalogueCubit(
           watchAuthUser: watchUser,

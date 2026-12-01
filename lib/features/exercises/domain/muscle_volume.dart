@@ -23,3 +23,35 @@ void addMuscleSets(Map<Muscle, double> total, Map<Muscle, double> more) {
     total[muscle] = (total[muscle] ?? 0) + sets;
   }
 }
+
+/// How many muscles a free user sees the sets of.
+const freeMuscleCount = 3;
+
+/// Splits [muscles], in the order given, into those a free user sees (the
+/// [freeMuscleCount] with the most sets, the earlier of equal ones first)
+/// and the [locked] rest, each in the order given. Nothing is locked unless
+/// more than [freeMuscleCount] muscles have sets.
+({List<T> open, List<T> locked}) splitFreeMuscles<T>(
+  List<T> muscles,
+  double Function(T muscle) setsOf,
+) {
+  if (muscles.where((muscle) => setsOf(muscle) > 0).length <= freeMuscleCount) {
+    return (open: muscles, locked: const []);
+  }
+  final byIndex = [for (var i = 0; i < muscles.length; i++) i]
+    ..sort((a, b) {
+      final bySets = setsOf(muscles[b]).compareTo(setsOf(muscles[a]));
+      return bySets != 0 ? bySets : a.compareTo(b);
+    });
+  final open = byIndex.take(freeMuscleCount).toSet();
+  return (
+    open: [
+      for (var i = 0; i < muscles.length; i++)
+        if (open.contains(i)) muscles[i],
+    ],
+    locked: [
+      for (var i = 0; i < muscles.length; i++)
+        if (!open.contains(i)) muscles[i],
+    ],
+  );
+}

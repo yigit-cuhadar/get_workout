@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_core/forge_core.dart';
@@ -9,6 +11,7 @@ import '../../../core/widgets/muscle_heat.dart';
 import '../../../core/widgets/muscle_model.dart';
 import '../../../core/widgets/volume_band.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../exercises/domain/muscle_volume.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../exercises/presentation/body_model_cubit.dart';
 import '../../exercises/presentation/exercise_catalogue_cubit.dart';
@@ -17,6 +20,8 @@ import '../../programs/domain/calendar_date.dart';
 import '../../settings/domain/user_settings.dart';
 import '../../settings/presentation/first_weekday.dart';
 import '../../settings/presentation/once_tip.dart';
+import '../../analytics/domain/analytics.dart';
+import '../../subscription/presentation/premium.dart';
 import '../domain/weekly_volume.dart';
 import 'volume_charts.dart';
 import 'volume_cubit.dart';
@@ -52,6 +57,7 @@ class _VolumeView extends StatelessWidget {
     final cubit = context.read<VolumeCubit>();
     final state = context.watch<VolumeCubit>().state;
     final shown = state.shown;
+    final free = context.watchPremium() == PremiumStatus.free;
     return Scaffold(
       appBar: ForgeAppBar(title: l10n.volumeTitle),
       body: ListView(
@@ -84,7 +90,7 @@ class _VolumeView extends StatelessWidget {
                       : l10n.volumeNoSetsThatWeek,
                   message: l10n.volumeNoSetsDetail,
                 ),
-                _TotalTrend(state),
+                _TotalTrend(state, free: free),
               ],
               _ => [
                 VolumeModel(
@@ -101,8 +107,13 @@ class _VolumeView extends StatelessWidget {
                   ],
                   total: shown.totalSets,
                   onOpen: (muscle) => _showMuscle(context, muscle),
+                  onUnlock: free
+                      ? () => unawaited(
+                          context.unlockPremium(PremiumFeature.muscleVolume),
+                        )
+                      : null,
                 ),
-                _TotalTrend(state),
+                _TotalTrend(state, free: free),
               ],
             },
           ])
@@ -147,10 +158,11 @@ class _WeekSelector extends StatelessWidget {
 }
 
 /// The total sets of each of the [trendWeeks] weeks ending with the one
-/// shown.
+/// shown; locked for a [free] user.
 class _TotalTrend extends StatelessWidget {
-  const _TotalTrend(this.state);
+  const _TotalTrend(this.state, {required this.free});
   final VolumeState state;
+  final bool free;
 
   @override
   Widget build(BuildContext context) {
@@ -162,7 +174,7 @@ class _TotalTrend extends StatelessWidget {
     String start(WeekVolume week) =>
         dates.formatShortMonthDay(week.start.toLocalDateTime());
     final totals = [for (final week in weeks) week.totalSets.toDouble()];
-    return Chart.line(
+    final chart = Chart.line(
       title: title,
       detail: l10n.setsText(totals.last),
       values: totals,
@@ -176,30 +188,64 @@ class _TotalTrend extends StatelessWidget {
         l10n.inlineList(totals.map(l10n.setsText)),
       ),
     );
+    return _TrendLock(free: free, child: chart);
+  }
+}
+
+/// [child], a 12-week trend, behind the Premium lock while [free].
+class _TrendLock extends StatelessWidget {
+  const _TrendLock({required this.free, required this.child});
+  final bool free;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return LockedContent(
+      locked: free,
+      title: l10n.volumeLockedTrendTitle(trendWeeks),
+      detail: l10n.volumeLockedTrendDetail,
+      actionLabel: l10n.premiumGet,
+      onAction: () =>
+          unawaited(context.unlockPremium(PremiumFeature.volumeTrend)),
+      child: child,
+    );
   }
 }
 
 /// Each muscle's weekly [muscles] sets as a band against the reference,
 /// in the order given, in the Sets per muscle card with their [total] and
 /// what the band means; a band opens its muscle through [onOpen], when
-/// given, and the line says so.
+/// given, and the line says so. With [onUnlock] (a free user) only the three
+/// most trained muscles stay open and the rest sit behind a lock whose
+/// action calls it.
 class VolumeMuscleList extends StatelessWidget {
   const VolumeMuscleList({
     super.key,
     required this.muscles,
     required this.total,
     this.onOpen,
+    this.onUnlock,
   });
 
   final List<({Muscle muscle, double sets})> muscles;
   final int total;
   final ValueChanged<Muscle>? onOpen;
+  final VoidCallback? onUnlock;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final scale = volumeScale(muscles.map((m) => m.sets));
     final onOpen = this.onOpen;
+    final onUnlock = this.onUnlock;
+    final split = onUnlock == null
+        ? (open: muscles, locked: const <({Muscle muscle, double sets})>[])
+        : splitFreeMuscles(muscles, (muscle) => muscle.sets);
+    Widget band(({Muscle muscle, double sets}) m) => InkWell(
+      onTap: onOpen == null ? null : () => onOpen(m.muscle),
+      child: VolumeBand(muscle: m.muscle, sets: m.sets, scale: scale),
+    );
     return SectionCard(
       title: l10n.volumeSetsPerMuscle,
       detail: l10n.volumeTotal(l10n.wholeNumber(total)),
@@ -208,10 +254,19 @@ class VolumeMuscleList extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 10,
         children: [
-          for (final (:muscle, :sets) in muscles)
-            InkWell(
-              onTap: onOpen == null ? null : () => onOpen(muscle),
-              child: VolumeBand(muscle: muscle, sets: sets, scale: scale),
+          for (final muscle in split.open) band(muscle),
+          if (onUnlock != null && split.locked.isNotEmpty)
+            LockedContent(
+              locked: true,
+              title: l10n.volumeLockedMusclesTitle,
+              detail: l10n.volumeLockedMusclesDetail,
+              actionLabel: l10n.premiumGet,
+              onAction: onUnlock,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 10,
+                children: [for (final muscle in split.locked) band(muscle)],
+              ),
             ),
           Text(
             onOpen == null
@@ -326,6 +381,7 @@ class _MuscleSheet extends StatelessWidget {
     final state = context.watch<VolumeCubit>().state;
     final week = state.shown;
     if (week == null) return const SizedBox.shrink();
+    final free = context.watchPremium() == PremiumStatus.free;
     final sets = week.setsOf(muscle);
     final contributions = week.contributionsTo(muscle);
     return ForgeBottomSheet(
@@ -364,7 +420,7 @@ class _MuscleSheet extends StatelessWidget {
                     ),
                 ],
               ),
-            _Trend(muscle: muscle, state: state),
+            _Trend(muscle: muscle, state: state, free: free),
           ],
         ),
       ),
@@ -385,10 +441,11 @@ class _MuscleSheet extends StatelessWidget {
 /// The muscle's sets per week; their title over a stand-in while they
 /// load.
 class _Trend extends StatelessWidget {
-  const _Trend({required this.muscle, required this.state});
+  const _Trend({required this.muscle, required this.state, required this.free});
 
   final Muscle muscle;
   final VolumeState state;
+  final bool free;
 
   /// The stand-in's height while the weeks load.
   static const _height = 110.0;
@@ -410,7 +467,7 @@ class _Trend extends StatelessWidget {
     if (state.hasTrend) {
       final numbers = NumberFormat.decimalPattern(l10n.localeName);
       final sets = [for (final week in weeks) week.setsOf(muscle)];
-      return Chart.bar(
+      final chart = Chart.bar(
         title: title,
         card: false,
         band: (
@@ -434,6 +491,7 @@ class _Trend extends StatelessWidget {
           l10n.inlineList(sets.map(l10n.setsText)),
         ),
       );
+      return _TrendLock(free: free, child: chart);
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

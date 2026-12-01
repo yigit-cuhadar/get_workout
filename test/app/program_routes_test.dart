@@ -29,6 +29,7 @@ import 'package:get_workout/features/programs/data/no_completed_days.dart';
 import 'package:get_workout/features/programs/domain/program.dart';
 import 'package:get_workout/features/programs/domain/program_repository.dart';
 import 'package:get_workout/features/programs/domain/program_usecases.dart';
+import 'package:get_workout/features/programs/domain/premium_status.dart';
 import 'package:get_workout/features/programs/presentation/premium_prompt.dart';
 import 'package:get_workout/features/programs/presentation/exercise_picker_cubit.dart';
 import 'package:get_workout/features/programs/presentation/exercise_picker_page.dart';
@@ -188,6 +189,8 @@ void main() {
         .thenAnswer((_) async => Ok(stored));
     sl
       ..registerSingleton(PremiumPrompt((_) async => false))
+      ..registerSingleton<PremiumStatus>(const FixedPremium(true))
+      ..registerSingleton(MuscleVolumePrompt((_) async => false))
       ..registerLazySingleton(
         () => ProgramListCubit(
           firstWeekday: DateTime.monday,

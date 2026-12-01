@@ -80,6 +80,7 @@ Future<void> bootstrap(AppEnv env, FirebaseOptions options) async {
       premium: SubscriptionModule.premiumStatus,
       showPremium: SubscriptionModule.showPaywall,
       showProgramLimit: SubscriptionModule.showProgramLimitPaywall,
+      showMuscleVolume: SubscriptionModule.showMuscleVolumePaywall,
     ),
     const GeneratorModule(),
     const WorkoutModule(),

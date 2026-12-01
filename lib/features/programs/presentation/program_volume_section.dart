@@ -7,6 +7,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../exercises/presentation/exercise_catalogue_cubit.dart';
 import '../domain/program.dart';
 import '../domain/program_volume.dart';
+import 'muscle_volume_lock.dart';
 import 'program_text.dart';
 
 /// A program's weekly sets as a [ProgramVolumeCard] once its exercises are
@@ -43,11 +44,14 @@ class ProgramVolumeSection extends StatelessWidget {
         final volume = programVolume(program, {
           for (final exercise in exercises) exercise.id: exercise,
         }, timesAWeek: daysAWeek);
-        return ProgramVolumeCard(
-          sets: volume.sets,
-          total: volume.total,
-          basis: l10n.volumeBasis(program, daysAWeek),
-          onTap: open,
+        return MuscleVolumeLock(
+          builder: (context, onUnlock) => ProgramVolumeCard(
+            sets: volume.sets,
+            total: volume.total,
+            basis: l10n.volumeBasis(program, daysAWeek),
+            onTap: open,
+            onUnlock: onUnlock,
+          ),
         );
       }(),
       _ => SectionCard.loading(title: l10n.programVolumeTitle, onTap: open),

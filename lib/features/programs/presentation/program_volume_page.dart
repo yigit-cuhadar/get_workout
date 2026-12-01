@@ -9,6 +9,7 @@ import '../../volume/presentation/volume_page.dart';
 import '../../volume/presentation/volume_text.dart';
 import '../domain/program_volume.dart';
 import 'catalogue_detail_cubit.dart';
+import 'muscle_volume_lock.dart';
 import 'program_list_cubit.dart';
 
 /// Program [id]'s weekly sets per muscle as the weekly volume page shows a
@@ -159,7 +160,13 @@ class _Volume extends StatelessWidget {
           semanticLabel: l10n.programVolumeModelLabel(name),
         ),
         const SizedBox(height: 10),
-        VolumeMuscleList(muscles: volume.ranked, total: volume.total),
+        MuscleVolumeLock(
+          builder: (context, onUnlock) => VolumeMuscleList(
+            muscles: volume.ranked,
+            total: volume.total,
+            onUnlock: onUnlock,
+          ),
+        ),
       ],
     );
   }
