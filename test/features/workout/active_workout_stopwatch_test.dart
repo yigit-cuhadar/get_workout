@@ -24,6 +24,7 @@ import 'package:get_workout/features/workout/presentation/active_workout_cubit.d
 import 'package:mocktail/mocktail.dart';
 
 import '../../fake_analytics.dart';
+import '../../features/programs/fixtures.dart' show FixedPremium;
 import 'fixtures.dart';
 
 class _Auth extends Mock implements AuthRepository {}
@@ -157,6 +158,8 @@ void main() {
       programs: programs,
       catalogue: cubitCatalogue,
       watchSettings: WatchSettings(settingsRepository),
+      saveStep: SaveProgressionStep(settingsRepository),
+      watchPremium: const WatchPremium(FixedPremium(true)),
       loadPlates: const LoadPlates(),
       clock: () => clock,
     );
