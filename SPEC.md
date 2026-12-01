@@ -20,7 +20,7 @@ Updated 2026-12-01. Keep this block and Open true with every change.
   dismissal, rest notification scheduled at rest start, set-first rest card,
   weekly sets by training days, supersets as one block, no workout volume in
   kg) are checked on the simulator, not on the phone. Group 16 is on main
-  in full (Forge v0.77.0), checked on the simulator 2026-12-01; build 313
+  in full (Forge v0.80.0), checked on the simulator 2026-12-01; build 313
   (its release part only) is on TestFlight for the owner to try. 1.0.0 is
   not released before Group 16 (owner, 2026-12-01).
 - **Next**:
