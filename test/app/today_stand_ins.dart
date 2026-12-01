@@ -4,6 +4,7 @@ import 'package:forge_purchases/forge_purchases.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:get_workout/features/programs/domain/calendar_date.dart';
 import 'package:get_workout/features/programs/presentation/program_list_cubit.dart';
+import 'package:get_workout/features/recovery/presentation/recovery_cubit.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:get_workout/features/today/presentation/today_steps_cubit.dart';
@@ -26,6 +27,9 @@ class _VolumeCubit extends MockCubit<TodayVolumeState>
 class _StepsCubit extends MockCubit<TodayStepsState>
     implements TodayStepsCubit {}
 
+class _RecoveryCubit extends MockCubit<RecoveryState>
+    implements RecoveryCubit {}
+
 class _EntitlementCubit extends MockCubit<EntitlementState>
     implements EntitlementCubit {}
 
@@ -34,6 +38,16 @@ class _SettingsCubit extends MockCubit<SettingsState>
 
 class _ProgramListCubit extends MockCubit<ProgramListState>
     implements ProgramListCubit {}
+
+/// The Recovery card's cubit as a stand-in that failed to read: a failed
+/// card draws nothing that shimmers or needs the body model.
+RecoveryCubit recoveryStandIn() {
+  final cubit = _RecoveryCubit();
+  when(() => cubit.state)
+      .thenReturn(const RecoveryState(status: RecoveryStatus.failure));
+  when(cubit.refreshNow).thenReturn(null);
+  return cubit;
+}
 
 /// Registers the Today tab's cubits as stand-ins, for tests that land on
 /// Today without testing it: the week is ready and empty (its loading
@@ -66,6 +80,7 @@ void registerTodayStandIns() {
       );
       return cubit;
     })
+    ..registerFactory<RecoveryCubit>(recoveryStandIn)
     ..registerFactory<TodayStepsCubit>(() {
       final cubit = _StepsCubit();
       when(

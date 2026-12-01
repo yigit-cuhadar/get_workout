@@ -27,6 +27,7 @@ import '../features/progress/progress_module.dart';
 import '../features/settings/settings_module.dart';
 import '../features/today/today_module.dart';
 import '../features/steps/steps_module.dart';
+import '../features/recovery/recovery_module.dart';
 import '../features/volume/volume_module.dart';
 import '../features/strength/strength_module.dart';
 import '../features/workout/workout_module.dart';
@@ -87,6 +88,7 @@ Future<void> bootstrap(AppEnv env, FirebaseOptions options) async {
     AppAccountModule(telemetry: telemetry),
     const AnalyticsModule(),
     const VolumeModule(),
+    const RecoveryModule(),
     const StrengthModule(),
     const CalendarModule(),
     const TodayModule(),

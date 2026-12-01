@@ -17,6 +17,7 @@ import 'package:get_workout/features/programs/presentation/program_list_cubit.da
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:get_workout/features/steps/domain/steps.dart';
+import 'package:get_workout/features/recovery/presentation/recovery_cubit.dart';
 import 'package:get_workout/features/today/presentation/today_page.dart';
 import 'package:get_workout/features/today/presentation/today_steps_cubit.dart';
 import 'package:get_workout/features/today/presentation/today_week_cubit.dart';
@@ -28,6 +29,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../app/review_prompt_stand_in.dart';
+import '../../app/today_stand_ins.dart' show recoveryStandIn;
 import '../programs/fixtures.dart';
 import '../../fake_analytics.dart';
 
@@ -127,6 +129,7 @@ void main() {
         .thenReturn(const ActiveWorkoutState(status: WorkoutStatus.none));
     sl
       ..registerFactoryParam<TodayWeekCubit, int, void>((_, _) => week)
+      ..registerFactory<RecoveryCubit>(recoveryStandIn)
       ..registerFactory<TodayStepsCubit>(() => steps)
       ..registerSingleton<ProgramListCubit>(programs);
     review = registerReviewPrompt();
@@ -216,6 +219,24 @@ void main() {
     await tester.tap(find.text('Upper Lower'));
     await tester.pumpAndSettle();
     expect(find.text('at /programs/p1'), findsOneWidget);
+  });
+
+  testWidgets('resuming the app reads the recovery again', (tester) async {
+    final recovery = recoveryStandIn();
+    await sl.unregister<RecoveryCubit>();
+    sl.registerFactory<RecoveryCubit>(() => recovery);
+    await pumpToday(tester);
+    verifyNever(recovery.refreshNow);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+
+    verify(recovery.refreshNow).called(1);
   });
 
   testWidgets('opened on a third day, Today asks for a review; Not really '

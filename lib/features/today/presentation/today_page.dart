@@ -18,6 +18,8 @@ import '../../programs/domain/program_usecases.dart';
 import '../../programs/presentation/resolve_missed_day.dart';
 import '../../programs/presentation/program_list_cubit.dart';
 import '../../programs/presentation/program_text.dart';
+import '../../recovery/presentation/recovery_card.dart';
+import '../../recovery/presentation/recovery_cubit.dart';
 import '../../settings/presentation/first_weekday.dart';
 import '../../settings/presentation/settings_cubit.dart';
 import '../../subscription/presentation/premium.dart';
@@ -47,6 +49,7 @@ class TodayPage extends StatelessWidget {
         BlocProvider.value(value: sl<ProgramListCubit>()),
         BlocProvider(create: (_) => sl<TodayWeekCubit>(param1: firstWeekday)),
         BlocProvider(create: (_) => sl<TodayStepsCubit>()),
+        BlocProvider(create: (_) => sl<RecoveryCubit>()),
         BlocProvider(create: (_) => sl<ReviewPromptCubit>()),
       ],
       child: FirstWeekdayListener(
@@ -70,7 +73,12 @@ class _TodayViewState extends State<_TodayView> {
   late final AppLifecycleListener _lifecycle;
 
   /// Independent cards, in order.
-  static const _cards = [_WorkoutCard(), _StartEmptyRow(), _CalculatorsRow()];
+  static const _cards = [
+    _WorkoutCard(),
+    RecoveryCard(),
+    _StartEmptyRow(),
+    _CalculatorsRow(),
+  ];
 
   /// Today moves on while the app sleeps, without a new snapshot to
   /// recompute it. Launching and resuming count as opening the app for
@@ -87,6 +95,7 @@ class _TodayViewState extends State<_TodayView> {
   void _refreshNow() {
     context.read<ProgramListCubit>().refreshNow();
     context.read<TodayWeekCubit>().refreshNow();
+    context.read<RecoveryCubit>().refreshNow();
     // The rest day's walk; steps are read, never followed, and may change in the health store.
     _loadSteps();
     _opened();

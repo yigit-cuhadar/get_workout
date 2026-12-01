@@ -1897,5 +1897,17 @@
   "similarHarder": "Mais difícil",
   "tipModelTurn": "Arraste para girar o modelo; faça pinça com dois dedos para ampliar.",
   "tipVolumeModel": "Arraste para girar o modelo; toque em um músculo para ver os sets dele.",
-  "motionBackToCorrect": "Voltar para a execução correta"
+  "motionBackToCorrect": "Voltar para a execução correta",
+  "recoveryTitle": "Recuperação",
+  "recoveryLockedTitle": "Seu mapa de recuperação",
+  "recoveryLockedDetail": "Veja com o Premium quais músculos estão prontos para treinar.",
+  "recoveryAllReady": "Tudo pronto",
+  "recoveryLoadFailed": "Não foi possível carregar sua recuperação",
+  "recoveryModelLabel": "Corpo de frente e de costas, cada músculo colorido pela recuperação",
+  "recoveryReady": "Disponível",
+  "recoveryRecovering": "Recuperando",
+  "recoveryTired": "Cansaço alto",
+  "recoveryLineTired": "{muscle}: cansaço alto · disponível em cerca de {hours} h",
+  "recoveryLineRecovering": "{muscle}: recuperando · disponível em cerca de {hours} h",
+  "recoveryReadyIn": "Disponível em cerca de {hours} h"
 }

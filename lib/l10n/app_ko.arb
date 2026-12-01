@@ -1897,5 +1897,17 @@
   "similarHarder": "더 어려움",
   "tipModelTurn": "드래그해서 모델을 돌리고, 두 손가락으로 핀치해 확대하세요.",
   "tipVolumeModel": "드래그해서 모델을 돌리고, 근육을 탭해 세트를 확인하세요.",
-  "motionBackToCorrect": "올바른 자세로 돌아가기"
+  "motionBackToCorrect": "올바른 자세로 돌아가기",
+  "recoveryTitle": "회복",
+  "recoveryLockedTitle": "나의 회복 지도",
+  "recoveryLockedDetail": "Premium으로 어떤 근육이 훈련할 준비가 됐는지 확인하세요.",
+  "recoveryAllReady": "모두 준비됨",
+  "recoveryLoadFailed": "회복 정보를 불러오지 못했어요",
+  "recoveryModelLabel": "몸의 앞면과 뒷면, 근육마다 회복 상태에 따라 색칠",
+  "recoveryReady": "준비됨",
+  "recoveryRecovering": "회복 중",
+  "recoveryTired": "피로 높음",
+  "recoveryLineTired": "{muscle} 피로 높음 · 약 {hours}시간 후 준비됨",
+  "recoveryLineRecovering": "{muscle} 회복 중 · 약 {hours}시간 후 준비됨",
+  "recoveryReadyIn": "약 {hours}시간 후 준비됨"
 }

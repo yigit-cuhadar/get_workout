@@ -198,6 +198,7 @@ void main() {
       PremiumFeature.chartRange,
       PremiumFeature.bodySeries,
       PremiumFeature.compare,
+      PremiumFeature.recovery,
     ]) {
       await analytics.premiumLockTap(feature);
     }
@@ -234,6 +235,7 @@ void main() {
         'chart_range',
         'body_series',
         'compare',
+        'recovery',
       ])
         [
           'premium_lock_tap',

@@ -44,8 +44,8 @@ enum AppPreset {
 /// The app's own colour roles: the muscle heat scale (weekly sets on the
 /// body model, heat-low toward 0 to heat-high at 20 and over; heat-high and
 /// muscle-secondary also colour every other model), the weekly
-/// volume band (below 10 sets, 10–20, above 20) and the plates, each in
-/// its muted competition colour.
+/// volume band (below 10 sets, 10–20, above 20), the plates, each in
+/// its muted competition colour, and the recovery map's amber.
 /// Read with [GwColors.of].
 class GwColors extends ThemeExtension<GwColors> {
   const GwColors({
@@ -62,6 +62,7 @@ class GwColors extends ThemeExtension<GwColors> {
     required this.plate5,
     required this.plate2p5,
     required this.plate1p25,
+    required this.recovering,
   });
 
   const GwColors.light({
@@ -85,6 +86,7 @@ class GwColors extends ThemeExtension<GwColors> {
          plate5: const Color(0xFFD9DCE1),
          plate2p5: const Color(0xFFA6473C),
          plate1p25: const Color(0xFF8B94A3),
+         recovering: const Color(0xFFB8963E),
        );
 
   const GwColors.dark({
@@ -108,6 +110,7 @@ class GwColors extends ThemeExtension<GwColors> {
          plate5: const Color(0xFFEEF1F5),
          plate2p5: const Color(0xFFE0907F),
          plate1p25: const Color(0xFF6B7689),
+         recovering: const Color(0xFFD8BD72),
        );
 
   final Color heatLow;
@@ -130,6 +133,10 @@ class GwColors extends ThemeExtension<GwColors> {
   final Color plate2p5;
   final Color plate1p25;
 
+  /// A muscle between ready (success) and tired (danger) on the recovery
+  /// map: a muted amber.
+  final Color recovering;
+
   static GwColors of(BuildContext context) =>
       Theme.of(context).extension<GwColors>()!;
 
@@ -148,6 +155,7 @@ class GwColors extends ThemeExtension<GwColors> {
     Color? plate5,
     Color? plate2p5,
     Color? plate1p25,
+    Color? recovering,
   }) => GwColors(
     heatLow: heatLow ?? this.heatLow,
     heatHigh: heatHigh ?? this.heatHigh,
@@ -162,6 +170,7 @@ class GwColors extends ThemeExtension<GwColors> {
     plate5: plate5 ?? this.plate5,
     plate2p5: plate2p5 ?? this.plate2p5,
     plate1p25: plate1p25 ?? this.plate1p25,
+    recovering: recovering ?? this.recovering,
   );
 
   @override
@@ -182,6 +191,7 @@ class GwColors extends ThemeExtension<GwColors> {
       plate5: mix(plate5, other.plate5),
       plate2p5: mix(plate2p5, other.plate2p5),
       plate1p25: mix(plate1p25, other.plate1p25),
+      recovering: mix(recovering, other.recovering),
     );
   }
 }

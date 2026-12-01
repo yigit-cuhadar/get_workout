@@ -57,6 +57,10 @@ import 'package:get_workout/features/subscription/subscription_module.dart';
 import 'package:get_workout/features/today/presentation/today_steps_cubit.dart';
 import 'package:get_workout/features/today/presentation/today_volume_cubit.dart';
 import 'package:get_workout/features/today/presentation/today_week_cubit.dart';
+
+import 'today_stand_ins.dart' show recoveryStandIn;
+
+import 'package:get_workout/features/recovery/presentation/recovery_cubit.dart';
 import 'package:get_workout/features/workout/data/workout_completed_days.dart';
 import 'package:get_workout/features/workout/domain/exercise_stats.dart';
 import 'package:get_workout/features/workout/domain/history_usecases.dart';
@@ -774,6 +778,7 @@ class TrainingWorld {
             .thenReturn(TodayVolumeState(weekStart: CalendarDate.of(now)));
         return cubit;
       })
+      ..registerFactory<RecoveryCubit>(recoveryStandIn)
       ..registerFactory<TodayStepsCubit>(() {
         final cubit = _StepsStandIn();
         when(() => cubit.state).thenReturn(

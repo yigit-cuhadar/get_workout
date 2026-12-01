@@ -1897,5 +1897,17 @@
   "similarHarder": "Plus difficile",
   "tipModelTurn": "Fais glisser pour tourner le modèle ; pince avec deux doigts pour zoomer.",
   "tipVolumeModel": "Fais glisser pour tourner le modèle ; touche un muscle pour voir ses séries.",
-  "motionBackToCorrect": "Revenir à la bonne exécution"
+  "motionBackToCorrect": "Revenir à la bonne exécution",
+  "recoveryTitle": "Récupération",
+  "recoveryLockedTitle": "Ta carte de récupération",
+  "recoveryLockedDetail": "Vois avec Premium quels muscles sont prêts à s'entraîner.",
+  "recoveryAllReady": "Tout est prêt",
+  "recoveryLoadFailed": "Impossible de charger ta récupération",
+  "recoveryModelLabel": "Corps de face et de dos, chaque muscle coloré selon sa récupération",
+  "recoveryReady": "Disponible",
+  "recoveryRecovering": "En récupération",
+  "recoveryTired": "Fatigue élevée",
+  "recoveryLineTired": "{muscle} : fatigue élevée · à nouveau disponible dans environ {hours} h",
+  "recoveryLineRecovering": "{muscle} : en récupération · à nouveau disponible dans environ {hours} h",
+  "recoveryReadyIn": "Disponible dans environ {hours} h"
 }

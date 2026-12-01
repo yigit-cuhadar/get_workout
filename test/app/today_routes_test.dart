@@ -16,6 +16,7 @@ import 'package:get_workout/features/programs/presentation/program_list_cubit.da
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:get_workout/features/steps/domain/steps.dart';
+import 'package:get_workout/features/recovery/presentation/recovery_cubit.dart';
 import 'package:get_workout/features/today/presentation/today_page.dart';
 import 'package:get_workout/features/today/presentation/today_steps_cubit.dart';
 import 'package:get_workout/features/today/presentation/today_week_cubit.dart';
@@ -28,7 +29,8 @@ import '../features/programs/fixtures.dart';
 import '../features/workout/fixtures.dart' as fixtures show workout;
 import '../features/workout/fixtures.dart' show exercise, lift;
 import 'review_prompt_stand_in.dart';
-import 'today_stand_ins.dart' show askedRestAlerts;
+import 'today_stand_ins.dart' show askedRestAlerts, recoveryStandIn;
+
 import '../fake_analytics.dart';
 
 class MockProgramListCubit extends MockCubit<ProgramListState>
@@ -162,6 +164,7 @@ void main() {
         when(() => cubit.state).thenReturn(week);
         return cubit;
       })
+      ..registerFactory<RecoveryCubit>(recoveryStandIn)
       ..registerFactory<TodayStepsCubit>(() => steps);
     registerReviewPrompt();
     router = GoRouter(
