@@ -194,6 +194,9 @@ class _ProgramDetailView extends StatelessWidget {
                   program: program,
                   daysAWeek: list.daysAWeek(program),
                   onOpen: () => context.go(Routes.programVolume(program.id!)),
+                  onUnlock: list.premium == false
+                      ? () => unawaited(premium.showMuscleVolume(context))
+                      : null,
                 ),
               ],
               ProgramDaysHeader(l10n.programDays),

@@ -48,6 +48,7 @@ void main() {
         premium: (_) => const FixedPremium(false),
         showPremium: (_) async => false,
         showProgramLimit: (_) async => false,
+        showMuscleVolume: (_) async => false,
       ),
       const VolumeModule(),
       HealthModule.fake(FakeHealthSteps()),

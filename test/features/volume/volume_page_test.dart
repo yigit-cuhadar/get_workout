@@ -3,9 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_core/forge_core.dart';
+import 'package:forge_purchases/forge_purchases.dart';
 import 'package:forge_ui/forge_ui.dart';
+import 'package:get_workout/app/router.dart';
 import 'package:get_workout/app/theme.dart';
 import 'package:get_workout/core/widgets/volume_band.dart';
+import 'package:get_workout/core/widgets/volume_model.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/exercises/presentation/body_model_cubit.dart';
 import 'package:get_workout/features/exercises/presentation/exercise_catalogue_cubit.dart';
@@ -16,7 +19,10 @@ import 'package:get_workout/features/volume/domain/weekly_volume.dart';
 import 'package:get_workout/features/volume/presentation/volume_cubit.dart';
 import 'package:get_workout/features/volume/presentation/volume_page.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+
+import '../../fake_analytics.dart';
 
 class _VolumeCubit extends MockCubit<VolumeState> implements VolumeCubit {}
 
@@ -24,6 +30,9 @@ class _CatalogueCubit extends MockCubit<ExerciseCatalogueState>
     implements ExerciseCatalogueCubit {}
 
 class _ModelCubit extends MockCubit<BodyModelState> implements BodyModelCubit {}
+
+class _EntitlementCubit extends MockCubit<EntitlementState>
+    implements EntitlementCubit {}
 
 class _SettingsCubit extends MockCubit<SettingsState>
     implements SettingsCubit {}
@@ -55,14 +64,27 @@ void main() {
 
   late _VolumeCubit volume;
 
+  /// What is behind a lock; an unlocked [LockedContent] is its child alone.
+  final lockedContent = find.byWidgetPredicate(
+    (widget) => widget is LockedContent && widget.locked,
+  );
+  late RecordingTelemetry telemetry;
+
   setUp(() {
     volume = _VolumeCubit();
+    telemetry = RecordingTelemetry();
     sl.registerFactoryParam<VolumeCubit, int, void>((_, _) => volume);
   });
 
   tearDown(sl.reset);
 
-  Future<void> pump(WidgetTester tester, VolumeState state) async {
+  Future<void> pump(
+    WidgetTester tester,
+    VolumeState state, {
+    EntitlementState entitlement = const EntitlementActive(
+      Entitlement(isActive: true),
+    ),
+  }) async {
     tester.view
       ..physicalSize = const Size(1200, 12000)
       ..devicePixelRatio = 3;
@@ -76,18 +98,29 @@ void main() {
     final model = _ModelCubit();
     when(() => model.state).thenReturn(const BodyModelFailed());
     when(model.load).thenAnswer((_) async {});
+    final premium = _EntitlementCubit();
+    when(() => premium.state).thenReturn(entitlement);
+    final router = GoRouter(
+      routes: [
+        GoRoute(path: '/', builder: (_, _) => const VolumePage()),
+        GoRoute(path: Routes.paywall, builder: (_, _) => const Text('Paywall')),
+      ],
+    );
+    addTearDown(router.dispose);
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: [
+          RepositoryProvider.value(value: fakeAnalytics(telemetry)),
+          BlocProvider<EntitlementCubit>.value(value: premium),
           BlocProvider<SettingsCubit>.value(value: settings),
           BlocProvider<ExerciseCatalogueCubit>.value(value: catalogue),
           BlocProvider<BodyModelCubit>.value(value: model),
         ],
-        child: MaterialApp(
+        child: MaterialApp.router(
           theme: AppPreset.slate.lightTheme(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const VolumePage(),
+          routerConfig: router,
         ),
       ),
     );
@@ -240,5 +273,200 @@ void main() {
     expect(find.text('Couldn\'t load your workouts'), findsOneWidget);
     await tester.tap(find.text('Retry'));
     verify(volume.retry).called(1);
+  });
+
+  group('for a free user', () {
+    const free = EntitlementInactive();
+
+    /// [muscles] muscles, each with fewer sets than the one before.
+    WeekVolume trainedWeek(int muscles) => WeekVolume(monday, [
+      for (var i = 0; i < muscles; i++)
+        VolumeEntry(
+          workoutId: 'w$i',
+          workoutName: 'Push',
+          startedAt: DateTime(2026, 11, 13, 18),
+          exerciseId: 'e$i',
+          exerciseName: 'Exercise $i',
+          sets: 20 - i,
+          muscles: (main: [Muscle.values[i]], secondary: const []),
+        ),
+    ]);
+
+    List<VolumeBand> openBands(WidgetTester tester) => [
+      for (final band in tester.widgetList<VolumeBand>(find.byType(VolumeBand)))
+        if (find
+            .ancestor(of: find.byWidget(band), matching: lockedContent)
+            .evaluate()
+            .isEmpty)
+          band,
+    ];
+
+    testWidgets('the three most trained muscles stay open, the rest locked', (
+      tester,
+    ) async {
+      final week = trainedWeek(5);
+      await pump(tester, ready([week]), entitlement: free);
+
+      expect(openBands(tester).map((band) => band.muscle), [
+        for (final muscle in week.musclesBySets.take(3)) muscle,
+      ]);
+      expect(find.text('Every muscle\'s sets'), findsOneWidget);
+      expect(find.text('See all your muscles with Premium.'), findsOneWidget);
+      expect(find.text('Sets per muscle'), findsOneWidget);
+      expect(find.text('Chest'), findsWidgets);
+    });
+
+    testWidgets('fewer than four trained muscles lock nothing', (tester) async {
+      await pump(tester, ready([trainedWeek(3)]), entitlement: free);
+
+      expect(find.text('Every muscle\'s sets'), findsNothing);
+      expect(openBands(tester).length, Muscle.values.length);
+    });
+
+    testWidgets('the lock opens the paywall and logs the feature', (
+      tester,
+    ) async {
+      await pump(tester, ready([trainedWeek(5)]), entitlement: free);
+
+      await tester.tap(find.text('Get Premium').first);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Paywall'), findsOneWidget);
+      expect(telemetry.logged, [
+        [
+          'premium_lock_tap',
+          {'feature': 'muscle_volume'},
+        ],
+      ]);
+    });
+
+    testWidgets('the 12-week trend is locked, and logs its own feature', (
+      tester,
+    ) async {
+      await pump(tester, ready(trendTo(monday, 14)), entitlement: free);
+
+      expect(find.text('Your 12-week trend'), findsOneWidget);
+      await tester.tap(find.text('Get Premium'));
+      await tester.pumpAndSettle();
+
+      expect(telemetry.logged, [
+        [
+          'premium_lock_tap',
+          {'feature': 'volume_trend'},
+        ],
+      ]);
+    });
+
+    /// Five muscles trained in the shown week, each with fewer sets than the
+    /// one before, after weeks without sets.
+    List<WeekVolume> fiveTrained() => [
+      ...trendTo(monday, 0).take(trendWeeks - 1),
+      trainedWeek(5),
+    ];
+
+    testWidgets(
+      'a locked muscle\'s sheet keeps its sets and exercises locked',
+      (tester) async {
+        final week = trainedWeek(5);
+        await pump(tester, ready(fiveTrained()), entitlement: free);
+        final muscle = week.musclesBySets[4];
+
+        tester.widget<VolumeModel>(find.byType(VolumeModel)).onOpen!(muscle);
+        await tester.pumpAndSettle();
+
+        final sheet = find.byType(ForgeBottomSheet);
+        expect(sheet, findsOneWidget);
+        expect(tester.widget<ForgeBottomSheet>(sheet).subtitle, isNull);
+        for (final text in [
+          '16 sets · 10–20 sets',
+          'Exercise 4',
+          'Contributing exercises',
+        ]) {
+          final shown = find.descendant(of: sheet, matching: find.text(text));
+          if (shown.evaluate().isEmpty) continue;
+          expect(
+            find.ancestor(of: shown.first, matching: lockedContent),
+            findsOneWidget,
+            reason: text,
+          );
+        }
+        expect(
+          find.descendant(
+            of: sheet,
+            matching: find.text('16 sets · 10–20 sets'),
+          ),
+          findsOneWidget,
+        );
+
+        await tester.tap(
+          find.descendant(of: sheet, matching: find.text('Get Premium')).first,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Paywall'), findsOneWidget);
+        expect(telemetry.logged, [
+          [
+            'premium_lock_tap',
+            {'feature': 'muscle_volume'},
+          ],
+        ]);
+      },
+    );
+
+    testWidgets('an open muscle\'s sheet is not locked', (tester) async {
+      final week = trainedWeek(5);
+      await pump(tester, ready(fiveTrained()), entitlement: free);
+
+      tester.widget<VolumeModel>(find.byType(VolumeModel)).onOpen!(
+        week.musclesBySets.first,
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<ForgeBottomSheet>(find.byType(ForgeBottomSheet)).subtitle,
+        '20 sets · 10–20 sets',
+      );
+      expect(
+        find.descendant(
+          of: find.byType(ForgeBottomSheet),
+          matching: lockedContent,
+        ),
+        findsOneWidget, // only its history
+      );
+    });
+
+    testWidgets('a muscle still opens its sheet, with its history locked', (
+      tester,
+    ) async {
+      await pump(tester, ready(trendTo(monday, 14)), entitlement: free);
+
+      await tester.tap(find.text('Chest'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ForgeBottomSheet), findsOneWidget);
+      expect(find.text('Push · Nov 13'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(ForgeBottomSheet),
+          matching: find.text('Your 12-week trend'),
+        ),
+        findsOneWidget,
+      );
+    });
+  });
+
+  testWidgets('an unknown status locks nothing', (tester) async {
+    await pump(
+      tester,
+      ready(trendTo(monday, 14)),
+      entitlement: const EntitlementUnknown(),
+    );
+
+    expect(lockedContent, findsNothing);
+  });
+
+  testWidgets('Premium locks nothing', (tester) async {
+    await pump(tester, ready(trendTo(monday, 14)));
+
+    expect(lockedContent, findsNothing);
   });
 }

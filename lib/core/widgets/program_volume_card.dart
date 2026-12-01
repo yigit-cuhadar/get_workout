@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:forge_ui/forge_ui.dart';
 
+import '../../features/exercises/domain/muscle_volume.dart';
 import '../../features/exercises/domain/vocabulary.dart';
 import '../../features/volume/presentation/volume_charts.dart';
 import '../../features/volume/presentation/volume_text.dart';
@@ -12,7 +13,9 @@ import 'volume_band.dart';
 /// muscles such as traps, which indirect sets can put on top, stay on the
 /// full list), under the title with the program's [total] sets and a
 /// chevron, and a muted line saying how the days were counted, [basis]. A
-/// tap opens the full list, with the body model, through [onTap].
+/// tap opens the full list, with the body model, through [onTap]. With
+/// [onUnlock] (a free user) the muscles the full list locks (all but the
+/// three busiest of the program) sit behind a lock whose action calls it.
 class ProgramVolumeCard extends StatelessWidget {
   const ProgramVolumeCard({
     super.key,
@@ -20,6 +23,7 @@ class ProgramVolumeCard extends StatelessWidget {
     required this.total,
     required this.basis,
     required this.onTap,
+    this.onUnlock,
   });
 
   final Map<Muscle, double> sets;
@@ -30,6 +34,7 @@ class ProgramVolumeCard extends StatelessWidget {
   /// How the days of a week were counted, such as "Each day once a week".
   final String basis;
   final VoidCallback onTap;
+  final VoidCallback? onUnlock;
 
   /// The busiest major muscles shown.
   static const _shown = 5;
@@ -52,6 +57,7 @@ class ProgramVolumeCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context);
     final scale = volumeScale(sets.values);
+    final onUnlock = this.onUnlock;
     final busiest =
         ([
               for (final muscle in _majors)
@@ -67,6 +73,19 @@ class ProgramVolumeCard extends StatelessWidget {
           ..sort(
             (a, b) => _majors.indexOf(a.key).compareTo(_majors.indexOf(b.key)),
           );
+    final locked = onUnlock == null ? const <Muscle>{} : lockedMuscles(sets);
+    final split = (
+      open: [
+        for (final entry in busiest)
+          if (!locked.contains(entry.key)) entry,
+      ],
+      locked: [
+        for (final entry in busiest)
+          if (locked.contains(entry.key)) entry,
+      ],
+    );
+    Widget band(MapEntry<Muscle, double> entry) =>
+        VolumeBand(muscle: entry.key, sets: entry.value, scale: scale);
     return Material(
       color: style.colors.surface,
       clipBehavior: Clip.antiAlias,
@@ -113,10 +132,20 @@ class ProgramVolumeCard extends StatelessWidget {
                   Text(basis, style: text.bodySmall),
                 ],
               ),
-              for (final MapEntry(key: muscle, value: count) in busiest.take(
-                _shown,
-              ))
-                VolumeBand(muscle: muscle, sets: count, scale: scale),
+              for (final entry in split.open) band(entry),
+              if (onUnlock != null && split.locked.isNotEmpty)
+                LockedContent(
+                  locked: true,
+                  title: l10n.volumeLockedMusclesTitle,
+                  detail: l10n.volumeLockedMusclesDetail,
+                  actionLabel: l10n.premiumGet,
+                  onAction: onUnlock,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: Gap.sm,
+                    children: [for (final entry in split.locked) band(entry)],
+                  ),
+                ),
             ],
           ),
         ),

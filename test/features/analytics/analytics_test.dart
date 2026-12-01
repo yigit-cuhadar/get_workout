@@ -187,10 +187,16 @@ void main() {
     await analytics.exerciseView('ex_squat', ExerciseViewSource.catalogue);
     await analytics.cardioLog(CardioType.outdoorRun);
     await analytics.calculatorUse(Calculator.oneRepMax);
-    await analytics.premiumLockTap(PremiumFeature.premiumProgram);
-    await analytics.premiumLockTap(PremiumFeature.programLimit);
-    await analytics.premiumLockTap(PremiumFeature.calculators);
-    await analytics.premiumLockTap(PremiumFeature.warmupAdvanced);
+    for (final feature in [
+      PremiumFeature.premiumProgram,
+      PremiumFeature.programLimit,
+      PremiumFeature.calculators,
+      PremiumFeature.warmupAdvanced,
+      PremiumFeature.muscleVolume,
+      PremiumFeature.volumeTrend,
+    ]) {
+      await analytics.premiumLockTap(feature);
+    }
     await analytics.notificationOpen(NotificationKind.activeWorkout);
     expect(telemetry.logged, [
       [
@@ -213,11 +219,14 @@ void main() {
         'calculator_use',
         {'calculator': 'one_rep_max'},
       ],
-      [
-        'premium_lock_tap',
-        {'feature': 'premium_program'},
-      ],
-      for (final code in ['program_limit', 'calculators', 'warmup_advanced'])
+      for (final code in [
+        'premium_program',
+        'program_limit',
+        'calculators',
+        'warmup_advanced',
+        'muscle_volume',
+        'volume_trend',
+      ])
         [
           'premium_lock_tap',
           {'feature': code},

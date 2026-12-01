@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_core/forge_core.dart';
@@ -143,7 +145,9 @@ class _CatalogueDetailView extends StatelessWidget {
                 ),
             ],
           ),
-          body: body ?? _Program(program: program!, state: state),
+          body:
+              body ??
+              _Program(program: program!, state: state, premium: premium),
           bottomNavigationBar: body == null
               ? _Action(state: state, premium: premium)
               : null,
@@ -173,8 +177,13 @@ extension on CatalogueDetailStatus {
 }
 
 class _Program extends StatefulWidget {
-  const _Program({required this.program, required this.state});
+  const _Program({
+    required this.program,
+    required this.state,
+    required this.premium,
+  });
 
+  final PremiumPrompt premium;
   final CatalogueProgram program;
   final CatalogueDetailState state;
 
@@ -272,6 +281,9 @@ class _ProgramState extends State<_Program> {
           ProgramVolumeSection(
             program: program.copy(state.days, language),
             onOpen: () => context.go(Routes.catalogueVolume(program.id)),
+            onUnlock: catalogue.premium == false
+                ? () => unawaited(widget.premium.showMuscleVolume(context))
+                : null,
           ),
         ],
         if (ready || (locked && program.dayList != null))

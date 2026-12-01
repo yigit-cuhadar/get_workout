@@ -7,12 +7,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_model_viewer/forge_model_viewer.dart';
+import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/theme.dart';
 import 'package:get_workout/core/widgets/volume_band.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/exercises/presentation/body_model_cubit.dart';
 import 'package:get_workout/features/exercises/presentation/exercise_catalogue_cubit.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';
+import 'package:get_workout/features/programs/presentation/premium_prompt.dart';
 import 'package:get_workout/features/programs/presentation/program_list_cubit.dart';
 import 'package:get_workout/features/programs/presentation/program_volume_page.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
@@ -48,12 +50,24 @@ void main() {
     required ProgramListState programs,
     required ExerciseCatalogueState exercises,
     BodyModelState body = const BodyModelFailed(),
+    bool? premium = true,
+    List<void>? paywalls,
   }) async {
+    sl.registerSingleton(
+      PremiumPrompt(
+        (_) async => false,
+        showMuscleVolume: (_) async {
+          paywalls?.add(null);
+          return false;
+        },
+      ),
+    );
     tester.view
       ..physicalSize = const Size(1200, 6000)
       ..devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    when(() => list.state).thenReturn(programs);
+    when(() => list.state)
+        .thenReturn(programs.copyWith(premium: () => premium));
     when(() => catalogue.state).thenReturn(exercises);
     final model = _ModelCubit();
     when(() => model.state).thenReturn(body);
@@ -99,6 +113,74 @@ void main() {
     expect(bands.length, Muscle.values.length);
     expect(bands.first.muscle, Muscle.quads);
     expect(bands.first.sets, 9);
+  });
+
+  group('sets per muscle', () {
+    final programs = ProgramListState(
+      status: ProgramListStatus.ready,
+      programs: [program(id: 'p1')],
+    );
+    final exercises = CatalogueReady([
+      exercise('a', main: [Muscle.quads]),
+      exercise('b', main: [Muscle.pec]),
+      exercise('c', main: [Muscle.lat]),
+      exercise('d', main: [Muscle.biceps]),
+    ]);
+
+    testWidgets('a free user sees the busiest three, the rest locked', (
+      tester,
+    ) async {
+      final paywalls = <void>[];
+      await pump(
+        tester,
+        programs: programs,
+        exercises: exercises,
+        premium: false,
+        paywalls: paywalls,
+      );
+
+      final locked = find.ancestor(
+        of: find.byType(VolumeBand),
+        matching: find.byType(LockedContent),
+      );
+      expect(find.text('Every muscle\'s sets'), findsOneWidget);
+      expect(
+        find.byType(VolumeBand).evaluate().length - locked.evaluate().length,
+        3,
+      );
+      expect(locked, findsNWidgets(Muscle.values.length - 3));
+
+      await tester.tap(find.text('Get Premium'));
+      expect(paywalls.length, 1);
+    });
+
+    for (final premium in [true, null]) {
+      testWidgets('${premium == null ? 'an unknown status' : 'Premium'} '
+          'locks nothing', (tester) async {
+        await pump(
+          tester,
+          programs: programs,
+          exercises: exercises,
+          premium: premium,
+        );
+
+        expect(find.text('Every muscle\'s sets'), findsNothing);
+      });
+    }
+
+    testWidgets('fewer than four trained muscles lock nothing', (tester) async {
+      await pump(
+        tester,
+        programs: programs,
+        exercises: CatalogueReady([
+          exercise('a', main: [Muscle.quads]),
+          exercise('b', main: [Muscle.pec]),
+        ]),
+        premium: false,
+      );
+
+      expect(find.text('Get Premium'), findsNothing);
+    });
   });
 
   testWidgets('nothing opens a muscle: the model only turns', (tester) async {
