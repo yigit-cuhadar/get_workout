@@ -234,20 +234,96 @@ void main() {
     },
   );
 
-  test('loading until the settings arrive', () async {
+  test(
+    'settings not loaded yet: automatic, the pick applies once loaded',
+    () async {
+      whenListen(
+        settings,
+        settingsStates.stream,
+        initialState: settingsWith(null, loaded: false),
+      );
+      final cubit = build();
+      await signIn(alice);
+      await show({
+        'squat': best(120, DateTime(2026, 11, 10)),
+        'bench': best(90, DateTime(2026, 11, 1)),
+      });
+      expect(cubit.state.status, ProgressStrengthStatus.ready);
+      expect(cubit.state.highlight?.exerciseId, 'bench');
+
+      settingsStates.add(settingsWith('squat'));
+      await pumpEventQueue();
+      expect(cubit.state.highlight?.exerciseId, 'squat');
+      await cubit.close();
+    },
+  );
+
+  group('select', () {
+    setUpAll(() => registerFallbackValue(UserSettings.defaultsFor(null)));
+
+    test('saves a pick; Automatic clears even a stale one', () async {
+      whenListen(
+        settings,
+        settingsStates.stream,
+        initialState: settingsWith('gone'),
+      );
+      when(() => settings.update(any())).thenAnswer((_) async {});
+      final cubit = build();
+      await signIn(alice);
+      await show({'bench': best(90, DateTime(2026, 11, 1))});
+      // The stale pick is not among the choices, yet Automatic clears it.
+      expect(cubit.state.picked, isNull);
+
+      await cubit.select(null);
+      await cubit.select('bench');
+      final saved = verify(() => settings.update(captureAny())).captured;
+      expect(
+        [for (final s in saved.cast<UserSettings>()) s.strengthCardExerciseId],
+        [null, 'bench'],
+      );
+      await cubit.close();
+    });
+
+    test('does nothing when it is the stored pick already', () async {
+      final cubit = build();
+      await cubit.select(null);
+      verifyNever(() => settings.update(any()));
+      await cubit.close();
+    });
+  });
+
+  test('waits until every candidate is named', () async {
     whenListen(
-      settings,
-      settingsStates.stream,
-      initialState: settingsWith(null, loaded: false),
+      catalogue,
+      catalogueStates.stream,
+      initialState: CatalogueReady([squat], customLoaded: false),
     );
     final cubit = build();
     await signIn(alice);
-    await show({'squat': best(120, DateTime(2026, 11, 1))});
+    await show({
+      'squat': best(120, DateTime(2026, 11, 10)),
+      'custom_abc': best(70, DateTime(2026, 11, 12)),
+    });
     expect(cubit.state.status, ProgressStrengthStatus.loading);
 
-    settingsStates.add(settingsWith(null));
+    catalogueStates.add(
+      CatalogueReady([squat, move('custom_abc', name: 'Mine')]),
+    );
     await pumpEventQueue();
     expect(cubit.state.status, ProgressStrengthStatus.ready);
+    expect(cubit.state.choices, hasLength(2));
+    await cubit.close();
+  });
+
+  test('a retired exercise drops from the choices', () async {
+    final cubit = build();
+    await signIn(alice);
+    await show({
+      'squat': best(120, DateTime(2026, 11, 10)),
+      'retired': best(70, DateTime(2026, 11, 12)),
+    });
+    expect([for (final c in cubit.state.choices) c.exercise.id], ['squat']);
+    expect(cubit.state.highlight?.exerciseId, 'squat');
     await cubit.close();
   });
 

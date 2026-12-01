@@ -77,8 +77,9 @@ class ProgressStrengthState extends Equatable {
 }
 
 /// The Strength card of whoever is signed in, named from the catalogue,
-/// for the Progress tab. Loading until the settings arrive and its
-/// exercises are named or known to be gone; a user change starts over. A failed stream shows
+/// for the Progress tab. Loading until its exercises are named or known to
+/// be gone; a user change starts over. Until the settings arrive (or if
+/// they never do) the card is automatic; the pick applies once loaded. A failed stream shows
 /// as a failure until it delivers again, by itself or at once on [retry].
 class ProgressStrengthCubit extends Cubit<ProgressStrengthState> {
   ProgressStrengthCubit({
@@ -124,6 +125,15 @@ class ProgressStrengthCubit extends Cubit<ProgressStrengthState> {
     if (_catalogue.state is CatalogueFailed) unawaited(_catalogue.retry());
   }
 
+  /// Sets the card to exercise [id], or to automatic with null, saved to
+  /// the settings. Compared with the stored pick, so Automatic also clears
+  /// one the choices no longer hold.
+  Future<void> select(String? id) async {
+    final settings = _settings.state.settings;
+    if (id == settings.strengthCardExerciseId) return;
+    await _settings.update(settings.withStrengthCardExercise(id));
+  }
+
   void _publish() {
     final highlights = _highlights;
     final catalogue = _catalogue.state;
@@ -133,9 +143,7 @@ class ProgressStrengthCubit extends Cubit<ProgressStrengthState> {
         const ProgressStrengthState(status: ProgressStrengthStatus.failure),
       );
     }
-    if (highlights == null ||
-        catalogue is! CatalogueReady ||
-        !settings.loaded) {
+    if (highlights == null || catalogue is! CatalogueReady) {
       return emit(const ProgressStrengthState());
     }
     final byId = {for (final e in catalogue.exercises) e.id: e};

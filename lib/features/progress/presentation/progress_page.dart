@@ -478,7 +478,7 @@ class _StrengthCard extends StatelessWidget {
     ProgressStrengthState state,
   ) async {
     final l10n = AppLocalizations.of(context);
-    final settings = context.read<SettingsCubit>();
+    final cubit = context.read<ProgressStrengthCubit>();
     final names = {
       for (final choice in state.choices)
         choice.exercise.id: choice.exercise.localized(context).name,
@@ -498,12 +498,8 @@ class _StrengthCard extends StatelessWidget {
           ? l10n.progressStrengthMostPopular
           : l10n.cardioSessions(choices[id]!.sessions),
     );
-    if (picked == null || picked == (state.picked ?? automatic)) return;
-    await settings.update(
-      settings.state.settings.withStrengthCardExercise(
-        picked == automatic ? null : picked,
-      ),
-    );
+    if (picked == null || !context.mounted) return;
+    await cubit.select(picked == automatic ? null : picked);
   }
 }
 
