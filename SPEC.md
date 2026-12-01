@@ -12,8 +12,9 @@ Updated 2026-12-01. Keep this block and Open true with every change.
   and the owner's 2026-12-01 findings), resubmitted 2026-12-01 in place of
   build 298 after the owner tried 326 on TestFlight and approved it. All 419 live exercises have an approved animation, on dev and
   prod (2026-11-30). Google Play
-  (2026-12-01): version code 326 is on Internal testing and, as a draft
-  (the app is unpublished, so only drafts), on Closed testing;
+  (2026-12-01): version code 326 is on Internal testing, and its Closed
+  testing (alpha) rollout went to Google's review 2026-12-01 together with
+  every App content declaration, the store listing and the store settings;
   Play billing is set up; nothing of it is tried on an Android device yet. `functions/` uses forge_functions' release asset. Forge
   v0.68.0's functions and admin panel are deployed to dev and prod
   (2026-11-30); the dev Paywall test card is filled. Second gym test fixes
@@ -25,15 +26,14 @@ Updated 2026-12-01. Keep this block and Open true with every change.
   the owner on TestFlight (build 326).
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
-  2. Google Play: the closed test (326 is its draft release), once the
-     owner has filled the Play Console forms, added its testers and rolled
-     the draft out (Open › Waits on the owner ›
+  2. Google Play: the review of the closed test (Open › Waits outside),
+     then 12 or more testers for 14 days (Open › Waits on the owner ›
      Google Play).
 - **Waits on the owner**: rest alert and rest card on the phone; Apple trader
   status for the EU; two playback details to draw and ask; real-device
-  checks; in Play Console, license testers, the app content forms and 12
-  Android testers for the closed test (all under Open).
-- **Waits outside**: App Review of 1.0.0 (Open).
+  checks; 12 Android testers for the closed test (all under Open).
+- **Waits outside**: App Review of 1.0.0; Google's review of the Play
+  closed test (Open).
 
 ## Product
 
@@ -341,18 +341,17 @@ behaviour and traps are under Feature notes.
 - **App Check, DeviceCheck** for iOS below 14, per project:
   `deviceCheckConfig` needs a DeviceCheck key (.p8) of team A8J42TV74R,
   stored with `tools/secret.sh`.
-- **Google Play** (Decisions › Google Play Console), in Play Console, in
-  order: the owner's Gmail under Setup › License testing; the app content
-  forms: content rating, target audience, the Health apps declaration
-  (steps, exercise, distance, total calories burned, heart rate) and Data
-  safety (App activity, and App info and performance › Crash logs,
-  collected and linked to the user); then 12 or more testers for the closed
-  test. An agent then sends a build to `alpha`; after 14 days the owner
-  applies for production access. A purchase, a renewal and a restore are
-  tried on an Android phone with a license tester, as on iOS.
+- **Google Play** (Decisions › Google Play Console): 12 or more testers'
+  Google emails for the closed test, added to the email list "GetWorkout
+  testers" (the owner's Gmail is in it and is the license tester); after 14
+  days the owner applies for production access. A purchase, a renewal and a
+  restore are tried on an Android phone with a license tester, as on iOS.
 
 ### Waits outside
 
+- **Google's review of the Play closed test** (sent 2026-12-01): the alpha
+  rollout of 326 and the first App content declarations, store listing
+  and store settings. Record the result here and in Now.
 - **App Review of 1.0.0 (build 326)**: resubmitted 2026-12-01 with both
   subscriptions, manual release, through the API (the version, the
   subscription group version and both subscription versions as review
