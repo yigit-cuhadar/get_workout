@@ -7,6 +7,7 @@ import 'package:forge_core/forge_core.dart';
 import '../domain/progression_card.dart';
 import '../domain/rest.dart';
 import '../domain/set_selection.dart';
+import '../domain/set_stopwatch.dart';
 import '../domain/workout.dart';
 import '../domain/workout_repository.dart';
 import 'workout_maps.dart';
@@ -123,6 +124,12 @@ class FileLocalWorkoutStore implements LocalWorkoutStore {
       final rest? when workouts.draft != null => _restToJson(rest),
       _ => null,
     },
+    'stopwatch': ?switch (workouts.stopwatch) {
+      final stopwatch? when workouts.draft != null => _stopwatchToJson(
+        stopwatch,
+      ),
+      _ => null,
+    },
     'lastSetAt': ?switch (workouts.lastSetAt) {
       final at? when workouts.draft != null => at.millisecondsSinceEpoch,
       _ => null,
@@ -168,6 +175,9 @@ class FileLocalWorkoutStore implements LocalWorkoutStore {
       rest: parsedDraft == null
           ? null
           : _restFromJson(json['rest'], parsedDraft, now),
+      stopwatch: parsedDraft == null
+          ? null
+          : _stopwatchFromJson(json['stopwatch'], parsedDraft, now),
       lastSetAt: switch (json['lastSetAt']) {
         final int ms when parsedDraft != null && ms.abs() <= _maxEpochMs =>
           DateTime.fromMillisecondsSinceEpoch(ms),
@@ -218,6 +228,71 @@ class FileLocalWorkoutStore implements LocalWorkoutStore {
       endsAt: end,
       after: known ? (exercise: exercise, set: set) : null,
     );
+  }
+
+  static Map<String, Object?> _stopwatchToJson(SetStopwatch stopwatch) => {
+    'exercise': stopwatch.set.exercise,
+    'set': stopwatch.set.set,
+    'begunAt': stopwatch.begunAt.millisecondsSinceEpoch,
+    'unilateral': stopwatch.unilateral,
+    'side': stopwatch.side.name,
+    'rightS': ?stopwatch.rightS,
+    'pausedAt': ?stopwatch.pausedAt?.millisecondsSinceEpoch,
+    'pausedForMs': stopwatch.pausedFor.inMilliseconds,
+    'goalS': ?stopwatch.goalS,
+  };
+
+  /// Null for anything that is not a stopwatch of a set of [draft] still to
+  /// do, begun after [now] or counting for longer than a set can be logged:
+  /// the device clock was set back, or it is a leftover. Never throws, as a
+  /// stopwatch is never worth losing a workout over.
+  static SetStopwatch? _stopwatchFromJson(
+    Object? json,
+    Workout draft,
+    DateTime now,
+  ) {
+    if (json is! Map) return null;
+    final exercise = WorkoutMaps.whole(json['exercise']);
+    final set = WorkoutMaps.whole(json['set']);
+    final begun = json['begunAt'];
+    final pausedMs = json['pausedAt'];
+    final pausedForMs = WorkoutMaps.whole(json['pausedForMs']);
+    final sides = StopwatchSide.values.asNameMap();
+    final side = sides[json['side']];
+    final target = exercise == null || set == null || exercise < 0 || set < 0
+        ? null
+        : draft.exercises.elementAtOrNull(exercise)?.sets.elementAtOrNull(set);
+    if (target == null ||
+        target.done ||
+        side == null ||
+        begun is! int ||
+        begun.abs() > _maxEpochMs ||
+        pausedForMs == null ||
+        pausedForMs < 0 ||
+        json['unilateral'] is! bool ||
+        (pausedMs != null &&
+            (pausedMs is! int || pausedMs.abs() > _maxEpochMs))) {
+      return null;
+    }
+    final rightS = WorkoutMaps.whole(json['rightS']);
+    final goalS = WorkoutMaps.whole(json['goalS']);
+    final stopwatch = SetStopwatch(
+      set: (exercise: exercise!, set: set!),
+      begunAt: DateTime.fromMillisecondsSinceEpoch(begun),
+      unilateral: json['unilateral'] as bool,
+      side: side,
+      rightS: rightS,
+      pausedAt: pausedMs == null
+          ? null
+          : DateTime.fromMillisecondsSinceEpoch(pausedMs as int),
+      pausedFor: Duration(milliseconds: pausedForMs),
+      goalS: goalS,
+    );
+    const longest = Duration(seconds: WorkoutLimits.maxDurationS);
+    final future = stopwatch.begunAt.isAfter(
+      now.add(const Duration(minutes: 1)),
+    );
+    return future || stopwatch.elapsed(now) > longest ? null : stopwatch;
   }
 
   /// Null for anything that does not point into [draft]: an exercise of

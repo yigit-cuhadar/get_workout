@@ -566,6 +566,13 @@ class _Panel extends StatelessWidget {
             state: state,
             editor: cubit,
             loadPlates: cubit.loadPlates,
+            stopwatch: (
+              running: state.stopwatch,
+              onStart: cubit.startStopwatch,
+              onPause: cubit.pauseStopwatch,
+              onResume: cubit.resumeStopwatch,
+              onStop: cubit.stopStopwatch,
+            ),
             rest: rest.phase == RestPhase.running
                 ? EffortRest(
                     time: l10n.elapsedText(Duration(seconds: rest.remainingS)),

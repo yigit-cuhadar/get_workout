@@ -5,6 +5,7 @@ import '../../programs/domain/calendar_date.dart';
 import 'exercise_stats.dart';
 import 'progression_card.dart';
 import 'rest.dart';
+import 'set_stopwatch.dart';
 import 'set_selection.dart';
 import 'workout.dart';
 import 'workout_end_notice.dart';
@@ -145,6 +146,7 @@ class LocalWorkouts extends Equatable {
   const LocalWorkouts({
     this.draft,
     this.rest,
+    this.stopwatch,
     this.lastSetAt,
     this.picked,
     this.progression = const ProgressionChoices(),
@@ -156,6 +158,9 @@ class LocalWorkouts extends Equatable {
 
   /// The rest of [draft]; never without it.
   final Rest? rest;
+
+  /// The stopwatch of a duration set of [draft]; never without it.
+  final SetStopwatch? stopwatch;
 
   /// When a set of [draft] was last ticked done, by this device's clock;
   /// never without it, and never stored anywhere else. See [idleEnd].
@@ -177,6 +182,7 @@ class LocalWorkouts extends Equatable {
   LocalWorkouts copyWith({
     Workout? Function()? draft,
     Rest? Function()? rest,
+    SetStopwatch? Function()? stopwatch,
     DateTime? Function()? lastSetAt,
     SetSelection? Function()? picked,
     ProgressionChoices? progression,
@@ -185,6 +191,7 @@ class LocalWorkouts extends Equatable {
   }) => LocalWorkouts(
     draft: draft != null ? draft() : this.draft,
     rest: rest != null ? rest() : this.rest,
+    stopwatch: stopwatch != null ? stopwatch() : this.stopwatch,
     lastSetAt: lastSetAt != null ? lastSetAt() : this.lastSetAt,
     picked: picked != null ? picked() : this.picked,
     progression: progression ?? this.progression,
@@ -196,6 +203,7 @@ class LocalWorkouts extends Equatable {
   List<Object?> get props => [
     draft,
     rest,
+    stopwatch,
     lastSetAt,
     picked,
     progression,

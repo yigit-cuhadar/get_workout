@@ -2,3 +2,6 @@
 "Shorten rest" = "レストを短縮";
 "Extend rest" = "レストを延長";
 "Skip rest" = "レストをスキップ";
+"Pause timed set" = "時間制セットを一時停止";
+"Resume timed set" = "時間制セットを再開";
+"Stop timed set" = "時間制セットを停止";

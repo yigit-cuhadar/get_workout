@@ -2,3 +2,6 @@
 "Shorten rest" = "Dinlenmeyi kısalt";
 "Extend rest" = "Dinlenmeyi uzat";
 "Skip rest" = "Dinlenmeyi atla";
+"Pause timed set" = "Süreli seti duraklat";
+"Resume timed set" = "Süreli seti sürdür";
+"Stop timed set" = "Süreli seti durdur";

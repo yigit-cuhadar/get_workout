@@ -2,3 +2,6 @@
 "Shorten rest" = "휴식 줄이기";
 "Extend rest" = "휴식 늘리기";
 "Skip rest" = "휴식 건너뛰기";
+"Pause timed set" = "시간 세트 일시정지";
+"Resume timed set" = "시간 세트 이어서 하기";
+"Stop timed set" = "시간 세트 정지";

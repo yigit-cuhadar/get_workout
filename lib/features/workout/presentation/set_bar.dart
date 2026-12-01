@@ -17,15 +17,18 @@ import '../../settings/presentation/settings_cubit.dart';
 import '../../subscription/presentation/premium.dart';
 import '../domain/effort.dart';
 import '../domain/set_logging.dart';
+import '../domain/set_stopwatch.dart';
 import '../domain/workout.dart';
 import '../domain/workout_tips.dart';
 import 'active_workout_cubit.dart';
 import 'rest_timer_cubit.dart';
+import 'stopwatch_cubit.dart';
 import 'widgets/effort_question.dart';
 import 'workout_editor.dart';
 import 'workout_help.dart';
 import 'widgets/plates_strip.dart';
 import 'widgets/set_panel.dart';
+import 'widgets/stopwatch_panel.dart';
 import 'widgets/set_type_menu.dart';
 import 'workout_editor_view.dart';
 import 'workout_text.dart';
@@ -36,6 +39,17 @@ typedef PlateLoader = Calculation<PlateLoad> Function(
   double targetKg, {
   required double barKg,
   required List<Plate> plates,
+});
+
+/// What the set bar does with a timed set's stopwatch: the [running] one,
+/// which replaces the bar while it runs, and starting, pausing or resuming,
+/// and stopping it.
+typedef StopwatchControls = ({
+  SetStopwatch? running,
+  ValueChanged<SetRef> onStart,
+  VoidCallback onPause,
+  VoidCallback onResume,
+  VoidCallback onStop,
 });
 
 /// A page logging a workout: [content] above, and at the bottom the
@@ -104,7 +118,9 @@ class SetBarLayout extends StatelessWidget {
 /// set (weight × reps or time) of an exercise on a barbell, trap bar or EZ
 /// bar has the plates strip under the values (see [_plates]) on the user's
 /// bar of that kind and plates; the workout keeps no equipment, so the
-/// exercise is looked up in the catalogue.
+/// exercise is looked up in the catalogue. With [stopwatch], a set of a
+/// duration exercise has Start under its values, and the stopwatch running
+/// takes the bar over (see [_Stopwatch]).
 class SetBar extends StatelessWidget {
   const SetBar({
     super.key,
@@ -112,12 +128,14 @@ class SetBar extends StatelessWidget {
     required this.editor,
     this.loadPlates,
     this.rest,
+    this.stopwatch,
   });
 
   final EditedWorkout state;
   final WorkoutEditor<EditedWorkout> editor;
   final PlateLoader? loadPlates;
   final EffortRest? rest;
+  final StopwatchControls? stopwatch;
 
   @override
   Widget build(BuildContext context) {
@@ -126,6 +144,29 @@ class SetBar extends StatelessWidget {
     final settings = settingsState.settings;
     final seen = settingsState.loaded ? settings.seenTips : null;
     final unit = settings.weightUnit;
+    final controls = stopwatch;
+    if (controls?.running case final running? when editor.canEdit) {
+      final ref = running.set;
+      final exercise = state.workout!.exercises[ref.exercise];
+      return SetPanel.showing(
+        child: _Stopwatch(
+          running: running,
+          title: l10n.setToDo(exercise, ref.set),
+          details: _details(
+            l10n,
+            ref,
+            exercise,
+            exercise.sets[ref.set],
+            unit,
+          ).join(' · '),
+          controls: controls!,
+          onOptions: () => showForgeBottomSheet<void>(
+            context: context,
+            builder: (_) => _SetOptions(editor: editor),
+          ),
+        ),
+      );
+    }
     // Not while edits are refused (finishing): an answer would be lost.
     if (state.questionRef case final asked? when editor.canEdit) {
       return SetPanel.showing(
@@ -158,11 +199,7 @@ class SetBar extends StatelessWidget {
     );
     final hint = state.suggestion(ref);
     final previous = state.lastTime(ref);
-    final details = [
-      if (previous != null)
-        l10n.workoutLastTimeSet(l10n.setWithDropsText(previous, type, unit)),
-      ?set.note,
-    ];
+    final details = _details(l10n, ref, exercise, set, unit);
     final blocked =
         !set.done && state.invalidSet == ref && editor.toggledSet(ref) == null;
     // Each empty field without a hint is ringed; with none such, the first.
@@ -278,6 +315,17 @@ class SetBar extends StatelessWidget {
         unit: unit,
       ),
       rest: rest,
+      start: controls != null && type.isDurationBased && !set.done
+          ? ForgeButton(
+              label: l10n.stopwatchStart,
+              onPressed: () {
+                FocusScope.of(context).unfocus();
+                controls.onStart(ref);
+              },
+              variant: ForgeButtonVariant.secondary,
+              leadingIcon: ForgeIcons.playArrow,
+            )
+          : null,
       plates: switch ((loadPlates, bar, set.weightKg ?? hint.weightKg)) {
         (final loadPlates?, final bar?, final kg?)
             when settings.platesInWorkout &&
@@ -287,6 +335,27 @@ class SetBar extends StatelessWidget {
         _ => null,
       },
     );
+  }
+
+  /// What the set's head says under its title: last time, a timed set's
+  /// goal, its note.
+  List<String> _details(
+    AppLocalizations l10n,
+    SetRef ref,
+    WorkoutExercise exercise,
+    WorkoutSet set,
+    WeightUnit unit,
+  ) {
+    final previous = state.lastTime(ref);
+    return [
+      if (previous != null)
+        l10n.workoutLastTimeSet(
+          l10n.setWithDropsText(previous, exercise.loggingType, unit),
+        ),
+      if (exercise.loggingType.isDurationBased && !set.isWarmup)
+        ?l10n.stopwatchGoalText(exercise),
+      ?set.note,
+    ];
   }
 
   /// The plates of [kg] on the user's [bar] of that kind: the strip for a
@@ -466,6 +535,58 @@ class SetBar extends StatelessWidget {
       ),
     );
     return confirmed ?? false;
+  }
+}
+
+/// The bar while [running] counts, as a [StopwatchPanel] that follows the
+/// [StopwatchCubit] by the second.
+class _Stopwatch extends StatelessWidget {
+  const _Stopwatch({
+    required this.running,
+    required this.title,
+    required this.details,
+    required this.controls,
+    required this.onOptions,
+  });
+
+  final SetStopwatch running;
+  final String title;
+  final String details;
+  final StopwatchControls controls;
+  final VoidCallback onOptions;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return BlocBuilder<StopwatchCubit, StopwatchState>(
+      builder: (context, timing) {
+        final paused = timing.phase == StopwatchPhase.paused;
+        return StopwatchPanel(
+          title: title,
+          details: details.isEmpty ? null : details,
+          time: l10n.elapsedText(Duration(seconds: timing.seconds)),
+          status: switch (timing.phase) {
+            StopwatchPhase.paused => l10n.stopwatchPaused,
+            StopwatchPhase.leadIn =>
+              timing.side == StopwatchSide.left
+                  ? l10n.stopwatchSwitchSides
+                  : l10n.stopwatchGetReady,
+            _ =>
+              timing.unilateral
+                  ? l10n.stopwatchSideText(timing.side)
+                  : l10n.stopwatchRunning,
+          },
+          paused: paused,
+          pauseLabel: l10n.stopwatchPause,
+          resumeLabel: l10n.stopwatchResume,
+          stopLabel: l10n.stopwatchStop,
+          optionsLabel: l10n.workoutSetOptions,
+          onPauseResume: paused ? controls.onResume : controls.onPause,
+          onStop: controls.onStop,
+          onOptions: onOptions,
+        );
+      },
+    );
   }
 }
 

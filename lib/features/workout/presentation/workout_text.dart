@@ -12,6 +12,7 @@ import '../domain/exercise_stats.dart';
 import '../domain/progression.dart';
 import '../domain/set_logging.dart';
 import '../domain/set_selection.dart';
+import '../domain/set_stopwatch.dart';
 import '../domain/workout.dart';
 import '../domain/workout_lock_screen.dart';
 import '../domain/workout_editing.dart' as editing;
@@ -68,20 +69,7 @@ extension WorkoutText on AppLocalizations {
     final exercise = workout.exercises[next.exercise];
     final sets = exercise.sets;
     final set = sets[next.set];
-    final before = sets.take(next.set + 1);
-    final String name;
-    if (set.isWarmup) {
-      final warmups = sets.where((s) => s.isWarmup).length;
-      name = warmups == 1
-          ? lockScreenWarmup
-          : lockScreenWarmupOf(before.where((s) => s.isWarmup).length, warmups);
-    } else {
-      final number = before.where((s) => !s.isWarmup).length;
-      final working = sets.where((s) => !s.isWarmup).length;
-      name = set.type == SetType.drop
-          ? lockScreenDropSetOf(number, working)
-          : lockScreenSetOf(number, working);
-    }
+    final name = _lockScreenSetName(sets, next.set);
     final values = setWithUnitText(
       WorkoutSet(
         weightKg: set.weightKg ?? suggestion.weightKg,
@@ -96,6 +84,51 @@ extension WorkoutText on AppLocalizations {
       position: lockScreenExercise(next.exercise + 1, workout.exercises.length),
       line: values.isEmpty ? name : lockScreenSetValues(name, values),
       done: [for (final s in sets) s.done],
+    );
+  }
+
+  String _lockScreenSetName(List<WorkoutSet> sets, int index) {
+    final before = sets.take(index + 1);
+    if (sets[index].isWarmup) {
+      final warmups = sets.where((s) => s.isWarmup).length;
+      return warmups == 1
+          ? lockScreenWarmup
+          : lockScreenWarmupOf(before.where((s) => s.isWarmup).length, warmups);
+    }
+    final number = before.where((s) => !s.isWarmup).length;
+    final working = sets.where((s) => !s.isWarmup).length;
+    return sets[index].type == SetType.drop
+        ? lockScreenDropSetOf(number, working)
+        : lockScreenSetOf(number, working);
+  }
+
+  /// The goal of a timed set, e.g. `goal 60 s`; null without one.
+  String? stopwatchGoalText(WorkoutExercise exercise) {
+    final goal = exercise.goal?.durationS;
+    return goal == null ? null : stopwatchGoal(programSeconds(goal));
+  }
+
+  /// The side's name, for a one-sided exercise's stopwatch.
+  String stopwatchSideText(StopwatchSide side) => switch (side) {
+    StopwatchSide.right => stopwatchRightSide,
+    StopwatchSide.left => stopwatchLeftSide,
+  };
+
+  /// The texts of [stopwatch] of [workout]: on the lock screen the
+  /// exercise and `Set 2 of 3 · Right side · goal 60 s`, and the
+  /// notification of its goal.
+  ({String exercise, String line, String goalTitle, String goalBody})
+  stopwatchTexts(Workout workout, SetStopwatch stopwatch) {
+    final exercise = workout.exercises[stopwatch.set.exercise];
+    return (
+      exercise: exercise.name,
+      line: [
+        _lockScreenSetName(exercise.sets, stopwatch.set.set),
+        if (stopwatch.unilateral) stopwatchSideText(stopwatch.side),
+        ?stopwatchGoalText(exercise),
+      ].join(' · '),
+      goalTitle: stopwatchGoalReached,
+      goalBody: setToDo(exercise, stopwatch.set.set),
     );
   }
 

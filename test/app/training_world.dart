@@ -73,6 +73,7 @@ import 'package:get_workout/features/workout/domain/workout_end_notice.dart';
 import 'package:get_workout/features/workout/domain/workout_usecases.dart';
 import 'package:get_workout/features/workout/presentation/active_workout_cubit.dart';
 import 'package:get_workout/features/workout/presentation/rest_timer_cubit.dart';
+import 'package:get_workout/features/workout/presentation/stopwatch_cubit.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
@@ -640,9 +641,12 @@ class TrainingWorld {
       clearLockScreen: ClearWorkoutFromLockScreen(lockScreen),
       lockScreenText: (_, _, _) =>
           (current: null, set: null, rest: 'Rest', afterRest: null),
+      stopwatchText: (_, _) =>
+          (exercise: '', line: '', goalTitle: '', goalBody: ''),
       watchRestActions: WatchLockScreenRestActions(lockScreen),
       clock: _clock,
     );
+    final stopwatch = StopwatchCubit(workout: workout, clock: _clock);
     final cardio = _MockCardioRepository();
     when(
       () => cardio.watchSessionsBetween(
@@ -791,6 +795,7 @@ class TrainingWorld {
       });
     _cubits.addAll([
       rest,
+      stopwatch,
       workout,
       list,
       auth,
@@ -817,6 +822,7 @@ class TrainingWorld {
           BlocProvider.value(value: bodyModel),
           BlocProvider.value(value: workout),
           BlocProvider.value(value: rest),
+          BlocProvider.value(value: stopwatch),
           BlocProvider<EntitlementCubit>.value(value: entitlement),
           BlocProvider.value(value: list),
         ],

@@ -2,3 +2,6 @@
 "Shorten rest" = "Accorcia il recupero";
 "Extend rest" = "Allunga il recupero";
 "Skip rest" = "Salta il recupero";
+"Pause timed set" = "Metti in pausa il set a tempo";
+"Resume timed set" = "Riprendi il set a tempo";
+"Stop timed set" = "Interrompi il set a tempo";

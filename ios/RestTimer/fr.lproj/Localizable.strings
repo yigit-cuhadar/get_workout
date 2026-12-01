@@ -2,3 +2,6 @@
 "Shorten rest" = "Raccourcir le repos";
 "Extend rest" = "Prolonger le repos";
 "Skip rest" = "Passer le repos";
+"Pause timed set" = "Mettre la série chronométrée en pause";
+"Resume timed set" = "Reprendre la série chronométrée";
+"Stop timed set" = "Arrêter la série chronométrée";
