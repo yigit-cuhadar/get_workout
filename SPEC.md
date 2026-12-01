@@ -353,7 +353,13 @@ behaviour and traps are under Feature notes.
   lands on a device.
 - **Legal pages** are not reviewed by a lawyer.
 - **Apple trader status** (EU DSA), before the EU countries of Decisions ›
-  Countries: declared by the owner in App Store Connect › Business.
+  Countries: App Store Connect › Business › Complete Compliance
+  Requirements, as a trader with the Apple account's address (Altınay Cad.,
+  Seyran Apt. No:90/12, 34418 İstanbul; the legal pages give the same),
+  the owner's phone and getworkout.support@gmail.com. An agent fills the
+  form; the owner enters the email and SMS codes and uploads the
+  identification documents of its last step, without which nothing is
+  saved (2026-12-01: codes done, documents not yet).
 - **Native check of the new languages** (optional): a native speaker's pass
   over the ARB file, store text and a sample of exercises for es, de, fr,
   pt, it, ja, ko.
