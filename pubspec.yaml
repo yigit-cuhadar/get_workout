@@ -38,97 +38,97 @@ dependencies:
   forge_core:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_core
   forge_camera:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_camera
   forge_model_viewer:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_model_viewer
   forge_ui:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_ui
   forge_firebase:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_firebase
   forge_auth:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_auth
   forge_admin:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_admin
   forge_account:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_account
   forge_purchases:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_purchases
   forge_notifications:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_notifications
   forge_health:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_health
   forge_remote_config:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_remote_config
   forge_app_gate:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_app_gate
   forge_motion:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_motion
   forge_review:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_review
   forge_live_activity:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_live_activity
   forge_messaging:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_messaging
   forge_support:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_support
   forge_device:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 8e6e4cf895fa47574cab31940b5452855c13e6ea
+      ref: 38e8527bbad9e35e79da189ef046fce70a62e708
       path: packages/forge_device
   cloud_firestore: ^7.1.0
   firebase_auth: ^7.0.1
