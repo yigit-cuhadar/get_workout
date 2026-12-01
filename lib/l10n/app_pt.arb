@@ -676,6 +676,8 @@
   "programsLoadFailed": "Não foi possível carregar seus programas",
   "programsMine": "Seus programas",
   "programsOther": "Outros programas",
+  "programsLimitCount": "{count} de {limit}",
+  "programsOverLimit": "O plano grátis inclui {limit} programas. Você tem {count}: todos continuam, e você pode adicionar novos quando tiver menos de {limit}, ou com o Premium.",
   "programWritesRejected": "Não foi possível salvar uma alteração nos seus programas.",
   "programsEmptyTitle": "Nenhum programa ainda",
   "programsEmptyDetail": "Comece com um pronto ou monte o seu.",

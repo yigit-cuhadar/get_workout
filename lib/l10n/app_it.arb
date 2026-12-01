@@ -676,6 +676,8 @@
   "programsLoadFailed": "Impossibile caricare i tuoi programmi",
   "programsMine": "I tuoi programmi",
   "programsOther": "Altri programmi",
+  "programsLimitCount": "{count} di {limit}",
+  "programsOverLimit": "Gratis include {limit} programmi. Ne hai {count}: restano tutti, e potrai aggiungerne di nuovi quando ne avrai meno di {limit}, o con Premium.",
   "programWritesRejected": "Non è stato possibile salvare una modifica ai tuoi programmi.",
   "programsEmptyTitle": "Ancora nessun programma",
   "programsEmptyDetail": "Inizia con uno già pronto o crea il tuo.",

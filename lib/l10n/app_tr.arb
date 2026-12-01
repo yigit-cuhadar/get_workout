@@ -676,6 +676,8 @@
   "programsLoadFailed": "Programların yüklenemedi",
   "programsMine": "Programların",
   "programsOther": "Diğer programlar",
+  "programsLimitCount": "{count} / {limit}",
+  "programsOverLimit": "Ücretsiz sürüm {limit} program içerir. {count} programın var: hepsi kalır, {limit} programdan az olunca ya da Premium ile yenilerini ekleyebilirsin.",
   "programWritesRejected": "Programlarındaki bir değişiklik kaydedilemedi.",
   "programsEmptyTitle": "Henüz program yok",
   "programsEmptyDetail": "Hazır bir programla başla ya da kendininkini oluştur.",

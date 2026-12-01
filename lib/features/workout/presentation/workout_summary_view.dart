@@ -16,6 +16,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../feedback/presentation/review_prompt.dart';
 import '../../exercises/presentation/body_model_cubit.dart';
 import '../../programs/domain/program.dart';
+import '../../programs/presentation/program_limit_gate.dart';
 import '../../programs/presentation/program_list_cubit.dart';
 import '../../programs/presentation/program_text.dart';
 import '../../settings/domain/user_settings.dart';
@@ -342,6 +343,8 @@ class _WorkoutSummaryViewState extends State<WorkoutSummaryView> {
   Future<void> _saveAsProgram(BuildContext context, String name) async {
     final l10n = AppLocalizations.of(context);
     final cubit = context.read<ActiveWorkoutCubit>();
+    final count = context.read<ProgramListCubit>().state.programs.length;
+    if (!await context.requireProgramSlot(count) || !context.mounted) return;
     final controller = TextEditingController(
       text: cutToLength(name, ProgramLimits.maxNameLength),
     );

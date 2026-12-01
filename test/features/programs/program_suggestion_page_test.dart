@@ -70,6 +70,7 @@ void main() {
     detail = _DetailCubit();
     details = StreamController.broadcast();
     when(() => detail.existingCopyId).thenReturn(null);
+    when(() => detail.programCount).thenReturn(0);
     when(() => detail.copyOnceReady(any())).thenReturn(null);
     when(detail.copyHandled).thenReturn(null);
     sl

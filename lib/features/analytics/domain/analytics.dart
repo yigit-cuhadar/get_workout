@@ -52,6 +52,7 @@ enum Calculator {
 enum PremiumFeature {
   generator('generator'),
   premiumProgram('premium_program'),
+  programLimit('program_limit'),
   calculators('calculators'),
   warmupAdvanced('warmup_advanced');
 

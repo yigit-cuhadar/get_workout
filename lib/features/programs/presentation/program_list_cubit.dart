@@ -8,6 +8,7 @@ import '../domain/active_program.dart';
 import '../domain/calendar_date.dart';
 import '../domain/completed_days.dart';
 import '../domain/program.dart';
+import '../domain/program_limit.dart';
 import '../domain/program_schedule.dart';
 import '../domain/program_usecases.dart';
 import '../domain/program_volume.dart';
@@ -140,6 +141,14 @@ class ProgramListState extends Equatable {
     if (days == 0 || finished) return null;
     return active!.nextDayIndex % days;
   }
+
+  /// A free user has met the limit: adding a program needs Premium.
+  bool get atProgramLimit =>
+      programLimited(count: programs.length, premium: premium);
+
+  /// A free user has more programs than the limit (Premium lapsed).
+  bool get overProgramLimit =>
+      premium == false && programs.length > freeProgramLimit;
 
   List<Program> get otherPrograms => [
     for (final program in programs)

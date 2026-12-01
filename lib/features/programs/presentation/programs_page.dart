@@ -13,9 +13,11 @@ import '../../generator/presentation/generator_entry.dart';
 import '../../workout/presentation/active_workout_cubit.dart';
 import '../../workout/presentation/elapsed_text.dart';
 import '../domain/program.dart';
+import '../domain/program_limit.dart';
 import '../domain/program_schedule.dart';
 import 'premium_prompt.dart';
 import 'program_detail_cubit.dart';
+import 'program_limit_gate.dart';
 import 'program_list_cubit.dart';
 import 'program_text.dart';
 import 'stop_program_dialog.dart';
@@ -97,6 +99,14 @@ class _Loading extends StatelessWidget {
   );
 }
 
+/// Opens the builder for a new program, after the paywall when the user is
+/// at the free limit.
+Future<void> _newProgram(BuildContext context, int count) async {
+  if (await context.requireProgramSlot(count) && context.mounted) {
+    context.go(Routes.programNew);
+  }
+}
+
 class _Programs extends StatelessWidget {
   const _Programs(this.state, {required this.premium});
 
@@ -154,11 +164,25 @@ class _Programs extends StatelessWidget {
             ListRow(
               title: l10n.programNew,
               detail: l10n.programNewInfo,
-              end: ListRowEnd.chevron,
-              onTap: () => context.go(Routes.programNew),
+              // A row at the limit keeps full colour and opens the paywall.
+              trailing: state.atProgramLimit
+                  ? ForgeTag(l10n.cataloguePremium, kind: ForgeTagKind.premium)
+                  : null,
+              end: state.atProgramLimit ? ListRowEnd.none : ListRowEnd.chevron,
+              onTap: () => _newProgram(context, state.programs.length),
             ),
           ],
         ),
+        if (state.overProgramLimit) ...[
+          const SizedBox(height: Gap.sm),
+          NoticeBanner.line(
+            icon: ForgeIcons.info,
+            message: l10n.programsOverLimit(
+              state.programs.length,
+              freeProgramLimit,
+            ),
+          ),
+        ],
         if (state.programs.isEmpty) ...[
           const SizedBox(height: Gap.sm),
           // The rows above lead to the catalogue.
@@ -171,7 +195,26 @@ class _Programs extends StatelessWidget {
         ],
         if (others.isNotEmpty) ...[
           const SizedBox(height: Gap.sm),
-          SectionLabel(active == null ? l10n.programsMine : l10n.programsOther),
+          Row(
+            children: [
+              Expanded(
+                child: SectionLabel(
+                  active == null ? l10n.programsMine : l10n.programsOther,
+                ),
+              ),
+              if (state.premium == false)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: Gap.xs),
+                  child: Text(
+                    l10n.programsLimitCount(
+                      state.programs.length,
+                      freeProgramLimit,
+                    ),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+            ],
+          ),
           ListRowCard(
             children: [
               for (final program in others)
@@ -275,7 +318,7 @@ class _ActiveProgram extends StatelessWidget {
           if (state.finished)
             FeaturedAction(
               l10n.programNew,
-              () => context.go(Routes.programNew),
+              () => _newProgram(context, state.programs.length),
             ),
         ],
         rows: state.finished || locked
@@ -343,9 +386,7 @@ class _ProgramActions {
         ForgeMenuItem(
           label: l10n.programDuplicate,
           icon: ForgeIcons.contentCopy,
-          onTap: () {
-            _cubit.duplicate(l10n.programCopyName);
-          },
+          onTap: duplicate,
         ),
         ForgeMenuItem(
           label: l10n.programStopConfirm,
@@ -355,6 +396,13 @@ class _ProgramActions {
         ),
       ],
     );
+  }
+
+  Future<void> duplicate() async {
+    final cubit = _cubit;
+    final copyName = AppLocalizations.of(context).programCopyName;
+    if (!await context.requireProgramSlot(state.programs.length)) return;
+    await cubit.duplicate(copyName);
   }
 
   Future<void> changeDays() async {

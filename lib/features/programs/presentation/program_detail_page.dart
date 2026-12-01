@@ -19,6 +19,7 @@ import 'resolve_missed_day.dart';
 import 'premium_prompt.dart';
 import 'program_day_section.dart';
 import 'program_detail_cubit.dart';
+import 'program_limit_gate.dart';
 import 'program_list_cubit.dart';
 import 'program_text.dart';
 import 'program_volume_section.dart';
@@ -264,9 +265,7 @@ class _DetailActions {
         ForgeMenuItem(
           label: l10n.programDuplicate,
           icon: ForgeIcons.contentCopy,
-          onTap: () {
-            _cubit.duplicate(l10n.programCopyName);
-          },
+          onTap: duplicate,
         ),
         if (running)
           ForgeMenuItem(
@@ -283,6 +282,13 @@ class _DetailActions {
         ),
       ],
     );
+  }
+
+  Future<void> duplicate() async {
+    final cubit = _cubit;
+    final copyName = AppLocalizations.of(context).programCopyName;
+    if (!await context.requireProgramSlot(list.programs.length)) return;
+    await cubit.duplicate(copyName);
   }
 
   /// Starts the program on the weekdays picked, after confirming that it
@@ -454,7 +460,12 @@ class _Band extends StatelessWidget {
           loading: busy || waiting,
         ),
         moreActions: [
-          FeaturedAction(l10n.programNew, () => context.go(Routes.programNew)),
+          FeaturedAction(l10n.programNew, () async {
+            if (await context.requireProgramSlot(list.programs.length) &&
+                context.mounted) {
+              context.go(Routes.programNew);
+            }
+          }),
         ],
       );
     }

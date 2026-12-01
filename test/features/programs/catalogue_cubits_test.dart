@@ -896,6 +896,20 @@ void main() {
       expect(own.existingCopyId, isNull);
     });
 
+    test(
+      'counts every program the user has, copies of others included',
+      () async {
+        final cubit = await open(
+          free.id,
+          mine: [
+            program(id: 'p1'),
+            program(id: 'p2', name: 'Other'),
+          ],
+        );
+        expect(cubit.programCount, 2);
+      },
+    );
+
     test('a program using an exercise no longer available is not '
         'copied', () async {
       when(() => catalogueRepository.getDays(free.id)).thenAnswer(

@@ -75,6 +75,7 @@ void main() {
     when(() => detail.copy(any(), schedule: any(named: 'schedule')))
         .thenAnswer((_) async {});
     when(() => detail.existingCopyId).thenReturn(null);
+    when(() => detail.programCount).thenReturn(0);
     when(() => detail.activeProgramName).thenReturn(null);
     sl
       ..registerFactoryParam<CatalogueDetailCubit, String, String>(

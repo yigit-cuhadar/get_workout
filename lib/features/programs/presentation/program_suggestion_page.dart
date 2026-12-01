@@ -16,6 +16,7 @@ import '../domain/program_schedule.dart';
 import 'catalogue_detail_cubit.dart';
 import 'catalogue_text.dart';
 import 'premium_prompt.dart';
+import 'program_limit_gate.dart';
 import 'program_catalogue_cubit.dart';
 import 'program_text.dart';
 
@@ -216,13 +217,13 @@ class _SuggestionState extends State<_Suggestion> {
     final unlocked = await widget.premium.show(context);
     if (!mounted) return;
     if (!unlocked) return _Leave.to(context, Routes.today, paywall: false);
-    _start(context);
+    await _start(context);
   }
 
   /// Saves a copy among the user's programs without starting it, once the
   /// days can be copied (a program just bought waits for the server to
   /// unlock it); the program page it opens starts it.
-  void _start(BuildContext context) {
+  Future<void> _start(BuildContext context) async {
     final cubit = context.read<CatalogueDetailCubit>();
     // The user's copy opens rather than another one.
     if (cubit.existingCopyId case final id?) {
@@ -233,6 +234,11 @@ class _SuggestionState extends State<_Suggestion> {
           programId: suggestion.program.id,
         ),
       );
+    }
+    // Past the limit the suggestion stays until Premium is bought.
+    if (!await context.requireProgramSlot(cubit.programCount) ||
+        !context.mounted) {
+      return;
     }
     cubit.copyOnceReady(CopyIntent.keep);
   }
