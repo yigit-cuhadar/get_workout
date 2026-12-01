@@ -31,12 +31,11 @@ Updated 2026-12-01. Keep this block and Open true with every change.
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
      the owner › Google Play).
-- **Waits on the owner**: rest alert and rest card on the phone; Apple trader
-  status for the EU; two playback details to draw and ask; real-device
+- **Waits on the owner**: rest alert and rest card on the phone; two playback details to draw and ask; real-device
   checks; the closed test's testers joining once it is approved (all under
   Open).
 - **Waits outside**: App Review of 1.0.0; Google's review of the Play
-  closed test (Open).
+  closed test; Apple's verification of the trader status (Open).
 
 ## Product
 
@@ -352,8 +351,6 @@ behaviour and traps are under Feature notes.
   platform; where the iOS steps hint's "Open Settings" (`app-settings:`)
   lands on a device.
 - **Legal pages** are not reviewed by a lawyer.
-- **Apple trader status** (EU DSA), before the EU countries of Decisions ›
-  Countries: declared by the owner in App Store Connect › Business.
 - **Native check of the new languages** (optional): a native speaker's pass
   over the ARB file, store text and a sample of exercises for es, de, fr,
   pt, it, ja, ko.
@@ -369,6 +366,14 @@ behaviour and traps are under Feature notes.
 
 ### Waits outside
 
+- **Apple's verification of the trader status** (EU DSA), sent by the
+  owner 2026-12-01, before the EU countries of Decisions › Countries: App Store Connect › Business › Complete Compliance
+  Requirements, as a trader with the Apple account's address (Altınay Cad.,
+  Seyran Apt. No:90/12, 34418 İstanbul; the legal pages give the same),
+  the owner's phone and getworkout.support@gmail.com. An agent fills the
+  form; the owner enters the email and SMS codes and uploads the
+  identification documents of its last step, without which nothing is
+  saved.
 - **Google's review of the Play closed test** (sent 2026-12-01): the alpha
   rollout of 326 and the first App content declarations, store listing
   and store settings. Record the result here and in Now.
