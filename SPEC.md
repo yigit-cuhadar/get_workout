@@ -245,6 +245,11 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
+- **Recipe validator lets a non-trunk `rel` pass** (2026-12-01): forge_motion's
+  Python solver and `validate.py` accept `rel: clavicle_*`, which the Dart
+  solver in the app refuses; `ex_forward_sled_drag` was approved that way
+  and could not play. Make the Python side refuse what the Dart side
+  refuses (a Forge change).
 - **Forge, unused `MultiSeriesChart.range`** (2026-12-01): the Body page now
   draws its range control above the chart (so a locked chart can blur
   without it); the widget's own range control is used by no app. Remove it
