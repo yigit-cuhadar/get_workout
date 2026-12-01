@@ -97,6 +97,7 @@ class SetPanel extends StatelessWidget {
     this.effort,
     this.plates,
     this.rest,
+    this.start,
   }) : child = null;
 
   const SetPanel.showing({super.key, required Widget this.child})
@@ -113,7 +114,8 @@ class SetPanel extends StatelessWidget {
       onAddDrop = null,
       effort = null,
       plates = null,
-      rest = null;
+      rest = null,
+      start = null;
 
   final String? title;
   final List<String>? details;
@@ -143,6 +145,10 @@ class SetPanel extends StatelessWidget {
   /// The rest running while a set is picked during it, as a [RestLine] on
   /// top.
   final EffortRest? rest;
+
+  /// A button under the values that does the set by itself, e.g. Start of a
+  /// timed set; null for none.
+  final Widget? start;
 
   /// [child] brings its own padding.
   final Widget? child;
@@ -247,6 +253,7 @@ class SetPanel extends StatelessWidget {
         ),
         _values(context, values),
         if (error case final error?) StepperFieldError(error),
+        ?start,
         if (middle.isNotEmpty)
           Flexible(
             child: SingleChildScrollView(

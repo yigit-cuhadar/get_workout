@@ -11,7 +11,9 @@ import '../domain/workout_lock_screen.dart';
 /// removes it at the end). The workout is scheduled to come back at the
 /// rest's end, so it does even with the app suspended; under its own id,
 /// since a notification replaced as the countdown times out could be
-/// removed with it. Shown only where the device lets the app notify; it
+/// removed with it. While a timed set's stopwatch runs, the workout's
+/// notification counts that instead (no buttons; paused, it is the workout
+/// again, as a chronometer cannot stand still). Shown only where the device lets the app notify; it
 /// never asks. A tap opens the app with [payload].
 class AndroidWorkoutLockScreen implements WorkoutLockScreen {
   AndroidWorkoutLockScreen(this._notifications, {required this.payload});
@@ -35,8 +37,9 @@ class AndroidWorkoutLockScreen implements WorkoutLockScreen {
     final wasResting = _resting;
     _resting = null;
     final rest = workout.rest;
+    final timer = workout.timer?.frozen == null ? workout.timer : null;
     final Result<void> result;
-    if (rest != null) {
+    if (rest != null && timer == null) {
       result = await _all([
         () => notifications.showCountdown(
           countdownId,
@@ -63,15 +66,15 @@ class AndroidWorkoutLockScreen implements WorkoutLockScreen {
         if (wasResting != false) () => notifications.cancel(workoutId),
         () => notifications.showStopwatch(
           workoutId,
-          since: workout.startedAt,
-          title: workout.name,
-          body: workout.current,
+          since: timer?.since ?? workout.startedAt,
+          title: timer?.exercise ?? workout.name,
+          body: timer?.line ?? workout.current,
           payload: payload,
         ),
         () => notifications.cancel(countdownId),
       ]);
     }
-    if (result.isOk) _resting = rest != null;
+    if (result.isOk) _resting = rest != null && timer == null;
     return result;
   }
 

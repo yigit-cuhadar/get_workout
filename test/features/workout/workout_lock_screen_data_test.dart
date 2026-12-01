@@ -39,6 +39,29 @@ void main() {
     set: squat,
     rest: rest,
   );
+  final timer = LockScreenTimer(
+    exercise: 'Plank',
+    line: 'Set 2 of 3 · goal 60 s',
+    since: DateTime.utc(2026, 11, 11, 18, 5, 3),
+  );
+  final timing = LockScreenWorkout(
+    name: 'Legs',
+    startedAt: startedAt,
+    current: 'Plank · set 2 of 3',
+    set: squat,
+    timer: timer,
+  );
+  final paused = LockScreenWorkout(
+    name: 'Legs',
+    startedAt: startedAt,
+    current: 'Plank · set 2 of 3',
+    timer: LockScreenTimer(
+      exercise: 'Plank',
+      line: 'Set 2 of 3 · goal 60 s',
+      since: timer.since,
+      frozen: const Duration(milliseconds: -1500),
+    ),
+  );
   setUpAll(() {
     registerFallbackValue(DateTime(2000));
     registerFallbackValue(<String, Object?>{});
@@ -152,6 +175,39 @@ void main() {
       ]);
     });
 
+    test('a running stopwatch makes the workout notification count it, '
+        'over a rest', () async {
+      expect((await lockScreen.show(timing)).isOk, isTrue);
+
+      verifyInOrder([
+        () => notifications.cancel(3),
+        () => notifications.showStopwatch(
+          3,
+          since: timer.since,
+          title: 'Plank',
+          body: 'Set 2 of 3 · goal 60 s',
+          payload: 'open',
+        ),
+        () => notifications.cancel(2),
+      ]);
+      verifyNever(
+        () => notifications.showCountdown(
+          any(),
+          endsAt: any(named: 'endsAt'),
+          title: any(named: 'title'),
+          body: any(named: 'body'),
+          payload: any(named: 'payload'),
+        ),
+      );
+    });
+
+    test('paused, it is the workout again: a chronometer cannot stand '
+        'still', () async {
+      await lockScreen.show(paused);
+
+      verify(() => showsWorkout(paused)).called(1);
+    });
+
     test('a change of the workout replaces it in place', () async {
       await lockScreen.show(training);
       clearInteractions(notifications);
@@ -221,6 +277,7 @@ void main() {
       activity = MockLiveActivity();
       ios = IosWorkoutLockScreen(
         restButtons: () => (shorten: '−15 s', extend: '+15 s', skip: 'Skip'),
+        timerButtons: () => (pause: 'Pause', resume: 'Resume', stop: 'Stop'),
         activity: activity,
       );
       when(() => activity.show(any(), staleAt: any(named: 'staleAt')))
@@ -242,6 +299,7 @@ void main() {
           'startedAt': startedAt.millisecondsSinceEpoch,
           'set': set,
           'rest': null,
+          'timer': null,
         }),
       ).called(1);
     });
@@ -262,8 +320,42 @@ void main() {
             'extend': '+15 s',
             'skip': 'Skip',
           },
+          'timer': null,
         }, staleAt: rest.endsAt),
       ).called(1);
+    });
+
+    test(
+      'a stopwatch with its buttons, counted from where its wait ends',
+      () async {
+        await ios.show(timing);
+        verify(
+          () => activity.show({
+            'name': 'Legs',
+            'startedAt': startedAt.millisecondsSinceEpoch,
+            'set': set,
+            'rest': null,
+            'timer': {
+              'exercise': 'Plank',
+              'line': 'Set 2 of 3 · goal 60 s',
+              'since': timer.since.millisecondsSinceEpoch,
+              'pause': 'Pause',
+              'resume': 'Resume',
+              'stop': 'Stop',
+            },
+          }),
+        ).called(1);
+      },
+    );
+
+    test('paused, with the time it stopped at, in milliseconds', () async {
+      await ios.show(paused);
+      final content =
+          verify(() => activity.show(captureAny(), staleAt: null))
+                  .captured
+                  .single
+              as Map;
+      expect((content['timer'] as Map)['frozen'], -1500);
     });
 
     test('without a set left it sends none', () async {
@@ -292,6 +384,27 @@ void main() {
     test('taps are the activity\'s', () async {
       when(activity.taps).thenAnswer((_) => Stream.value(null));
       expect(await ios.taps().length, 1);
+    });
+
+    test('stopwatch presses become actions too', () async {
+      when(activity.presses).thenAnswer(
+        (_) => Stream.fromIterable([
+          for (final action in ['pause', 'resume', 'stop'])
+            LiveActivityPress(
+              action,
+              at: DateTime.fromMillisecondsSinceEpoch(7000),
+            ),
+        ]),
+      );
+      final presses = await ios.restActions().toList();
+      expect(
+        [for (final press in presses) press.action],
+        [
+          LockScreenRestAction.pause,
+          LockScreenRestAction.resume,
+          LockScreenRestAction.stop,
+        ],
+      );
     });
 
     test('rest presses become rest actions, answered when handled; '

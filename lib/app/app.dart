@@ -34,6 +34,7 @@ import '../features/workout/domain/workout_usecases.dart';
 import '../features/workout/presentation/active_workout_cubit.dart';
 import '../features/workout/presentation/keep_screen_on.dart';
 import '../features/workout/presentation/rest_timer_cubit.dart';
+import '../features/workout/presentation/stopwatch_cubit.dart';
 import '../features/subscription/presentation/hard_paywall_gate.dart';
 import '../features/subscription/presentation/purchaser_session.dart';
 import '../features/subscription/subscription_module.dart';
@@ -229,6 +230,13 @@ class _AppState extends State<App> {
     super.dispose();
   }
 
+  /// The sound and vibration the user chose for a rest's end.
+  static void _signal(BuildContext context) {
+    final alert = context.read<SettingsCubit>().state.settings.restTimer.alert;
+    if (alert.chimes) unawaited(sl<PlayRestChime>()(const NoParams()));
+    if (alert.vibrates) unawaited(HapticFeedback.heavyImpact());
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -246,6 +254,7 @@ class _AppState extends State<App> {
         BlocProvider.value(value: sl<BodyModelCubit>()),
         BlocProvider.value(value: sl<ActiveWorkoutCubit>()),
         BlocProvider.value(value: sl<RestTimerCubit>()),
+        BlocProvider.value(value: sl<StopwatchCubit>()),
         BlocProvider.value(value: sl<NotificationsCubit>()),
         BlocProvider.value(value: sl<EntitlementCubit>()),
         // For the shell's ProgramWritesNotice; the workout cubit already
@@ -259,22 +268,21 @@ class _AppState extends State<App> {
             onChanged: (context, firstWeekday) => context
                 .read<ProgramListCubit>()
                 .changeFirstWeekday(firstWeekday),
-            child: BlocListener<RestTimerCubit, RestTimerState>(
-              listenWhen: (previous, current) =>
-                  current.phase == RestPhase.over &&
-                  previous.phase != current.phase,
-              listener: (context, _) {
-                final alert = context
-                    .read<SettingsCubit>()
-                    .state
-                    .settings
-                    .restTimer
-                    .alert;
-                if (alert.chimes) {
-                  unawaited(sl<PlayRestChime>()(const NoParams()));
-                }
-                if (alert.vibrates) unawaited(HapticFeedback.heavyImpact());
-              },
+            // A rest's end and a timed set's goal are signalled alike.
+            child: MultiBlocListener(
+              listeners: [
+                BlocListener<RestTimerCubit, RestTimerState>(
+                  listenWhen: (previous, current) =>
+                      current.phase == RestPhase.over &&
+                      previous.phase != current.phase,
+                  listener: (context, _) => _signal(context),
+                ),
+                BlocListener<StopwatchCubit, StopwatchState>(
+                  listenWhen: (previous, current) =>
+                      current.goalSignals > previous.goalSignals,
+                  listener: (context, _) => _signal(context),
+                ),
+              ],
               child:
                   BlocSelector<
                     SettingsCubit,

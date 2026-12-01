@@ -2,3 +2,6 @@
 "Shorten rest" = "Encurtar descanso";
 "Extend rest" = "Estender descanso";
 "Skip rest" = "Pular descanso";
+"Pause timed set" = "Pausar set cronometrado";
+"Resume timed set" = "Retomar set cronometrado";
+"Stop timed set" = "Parar set cronometrado";

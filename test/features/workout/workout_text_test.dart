@@ -7,6 +7,7 @@ import 'package:get_workout/features/programs/presentation/program_text.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/workout/domain/effort.dart';
 import 'package:get_workout/features/workout/domain/exercise_stats.dart';
+import 'package:get_workout/features/workout/domain/set_stopwatch.dart';
 import 'package:get_workout/features/workout/domain/workout.dart';
 import 'package:get_workout/features/workout/domain/workout_lock_screen.dart';
 import 'package:get_workout/features/workout/presentation/workout_text.dart';
@@ -18,6 +19,66 @@ void main() {
   final l10n = lookupAppLocalizations(const Locale('en'));
 
   setUpAll(() => initializeDateFormatting('en'));
+
+  group('a timed set\'s texts', () {
+    final plank = exercise(
+      'plank',
+      [const WorkoutSet(), const WorkoutSet(), const WorkoutSet()],
+      type: LoggingType.duration,
+    ).copyWith(goal: () => item('plank', durationS: 60));
+    final session = workout('w', [plank]);
+    final begun = DateTime(2026, 12, 1);
+
+    test('say the set and its goal on the lock screen', () {
+      final texts = l10n.stopwatchTexts(
+        session,
+        SetStopwatch(
+          exerciseId: 'plank',
+          set: (exercise: 0, set: 1),
+          begunAt: begun,
+        ),
+      );
+      expect(texts.exercise, 'plank');
+      expect(texts.line, 'Set 2 of 3 · goal 60 s');
+    });
+
+    test('name the side of a one-sided exercise', () {
+      final right = SetStopwatch(
+        exerciseId: 'plank',
+        set: (exercise: 0, set: 1),
+        begunAt: begun,
+        unilateral: true,
+      );
+      expect(
+        l10n.stopwatchTexts(session, right).line,
+        'Set 2 of 3 · Right side · goal 60 s',
+      );
+      expect(
+        l10n
+            .stopwatchTexts(
+              session,
+              right.stop(begun.add(const Duration(seconds: 9))).next!,
+            )
+            .line,
+        'Set 2 of 3 · Left side · goal 60 s',
+      );
+    });
+
+    test('leave the goal out without one, and tell the goal reached', () {
+      final free = workout('w', [plank.copyWith(goal: () => null)]);
+      final texts = l10n.stopwatchTexts(
+        free,
+        SetStopwatch(
+          exerciseId: 'plank',
+          set: (exercise: 0, set: 0),
+          begunAt: begun,
+        ),
+      );
+      expect(texts.line, 'Set 1 of 3');
+      expect(texts.goalTitle, 'Goal reached');
+      expect(texts.goalBody, 'plank · set 1 of 3');
+    });
+  });
 
   test('durations under a minute do not read as 0 min', () {
     expect(l10n.durationMinutes(const Duration(seconds: 24)), '< 1 min');

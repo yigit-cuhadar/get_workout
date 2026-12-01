@@ -15,7 +15,8 @@ struct RestTimerBundle: WidgetBundle {
 /// done) with the elapsed time, or, while a rest runs, the rest's
 /// countdown, a bar emptying over it and the next set, with −15 s, +15 s
 /// and Skip on the lock screen (iOS 17+; they work without opening the
-/// app, see WorkoutActivityIntents.swift). Times and bars are drawn by the
+/// app, see WorkoutActivityIntents.swift), or, while a timed set's
+/// stopwatch runs, that set with its time and Pause (Resume) and Stop. Times and bars are drawn by the
 /// system, so they run without the app. A rest's end is the activity's
 /// stale date, so one that ends while the app is suspended turns back
 /// into the workout by itself. A tap elsewhere opens the app on the
@@ -25,7 +26,9 @@ struct WorkoutLiveActivity: Widget {
     ActivityConfiguration(for: ForgeLiveActivityAttributes.self) { context in
       let state = context.state.workout
       Group {
-        if let rest = state.runningRest(isStale: context.isStale) {
+        if let timer = state.timer {
+          TimerCard(timer: timer)
+        } else if let rest = state.runningRest(isStale: context.isStale) {
           RestCard(state: state, rest: rest)
         } else {
           SetCard(state: state)
@@ -39,23 +42,33 @@ struct WorkoutLiveActivity: Widget {
       .widgetURL(WorkoutActivityLink.url)
     } dynamicIsland: { context in
       let state = context.state.workout
-      let rest = state.runningRest(isStale: context.isStale)
+      let timer = state.timer
+      let rest = timer == nil ? state.runningRest(isStale: context.isStale) : nil
       return DynamicIsland {
         // Beside the camera the region is too narrow for an exercise's
         // name, which therefore heads the bottom region.
         DynamicIslandExpandedRegion(.leading) {
-          if let rest {
+          if timer != nil {
+            Image(systemName: "timer")
+          } else if let rest {
             Label(rest.title, systemImage: "timer").lineLimit(1)
           } else {
             Image(systemName: "dumbbell")
           }
         }
         DynamicIslandExpandedRegion(.trailing) {
-          WorkoutClock(state: state, rest: rest, width: 96)
-            .font(rest == nil ? .body.monospacedDigit() : .title2.monospacedDigit())
+          WorkoutClock(state: state, rest: rest, timer: timer, width: 96)
+            .font(rest == nil && timer == nil ? .body.monospacedDigit() : .title2.monospacedDigit())
         }
         DynamicIslandExpandedRegion(.bottom) {
-          if let rest {
+          if let timer {
+            VStack(alignment: .leading, spacing: 4) {
+              Text(timer.exercise).font(.headline).lineLimit(1)
+              Text(timer.line).font(.subheadline).lineLimit(1).foregroundStyle(.secondary)
+            }
+            // Clear of the island's rounded lower corners.
+            .padding(.horizontal, 8)
+          } else if let rest {
             VStack(alignment: .leading, spacing: 8) {
               RestBar(rest: rest)
               if let detail = rest.detail {
@@ -80,7 +93,7 @@ struct WorkoutLiveActivity: Widget {
       } compactLeading: {
         IslandMark(rest: rest)
       } compactTrailing: {
-        WorkoutClock(state: state, rest: rest, width: 64).monospacedDigit()
+        WorkoutClock(state: state, rest: rest, timer: timer, width: 64).monospacedDigit()
       } minimal: {
         IslandMark(rest: rest)
       }
@@ -184,14 +197,71 @@ struct RestButtons: View {
 
   var body: some View {
     HStack(spacing: 8) {
-      Button(intent: ShortenRestIntent()) { label(rest.shorten, main: false) }
-      Button(intent: ExtendRestIntent()) { label(rest.extend, main: false) }
-      Button(intent: SkipRestIntent()) { label(rest.skip, main: true) }
+      Button(intent: ShortenRestIntent()) { ActivityButtonLabel(text: rest.shorten, main: false) }
+      Button(intent: ExtendRestIntent()) { ActivityButtonLabel(text: rest.extend, main: false) }
+      Button(intent: SkipRestIntent()) { ActivityButtonLabel(text: rest.skip, main: true) }
     }
     .buttonStyle(.plain)
   }
+}
 
-  private func label(_ text: String, main: Bool) -> some View {
+/// A timed set's stopwatch: the set and its goal over the exercise on the
+/// left, the time large on the right (the system counts it, so it runs
+/// without the app; the same skeleton as [RestCard], which sets the height
+/// that fits iOS's 160 pt), then Pause (Resume) and Stop (iOS 17+). Paused,
+/// the time stands still. The wait before the count shows as the time
+/// counting down to zero, from where it counts up.
+struct TimerCard: View {
+  let timer: WorkoutActivityContent.SetTimer
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      HStack(alignment: .top, spacing: 12) {
+        VStack(alignment: .leading, spacing: 2) {
+          Text(timer.line).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+          Text(timer.exercise).font(.headline).lineLimit(1)
+        }
+        Spacer(minLength: 0)
+        TimerClock(timer: timer)
+          .font(.system(size: 36, weight: .medium).monospacedDigit())
+          .multilineTextAlignment(.trailing)
+          .lineLimit(1)
+          // Past an hour (1:00:00) it scales down to fit.
+          .minimumScaleFactor(0.5)
+          .frame(width: 104, alignment: .trailing)
+      }
+      if #available(iOS 17.0, *) {
+        TimerButtons(timer: timer)
+      }
+    }
+    .dynamicTypeSize(...DynamicTypeSize.large)
+  }
+}
+
+@available(iOS 17.0, *)
+struct TimerButtons: View {
+  let timer: WorkoutActivityContent.SetTimer
+
+  var body: some View {
+    HStack(spacing: 8) {
+      if timer.frozen == nil {
+        Button(intent: PauseTimerIntent()) { ActivityButtonLabel(text: timer.pause, main: false) }
+      } else {
+        Button(intent: ResumeTimerIntent()) { ActivityButtonLabel(text: timer.resume, main: false) }
+      }
+      Button(intent: StopTimerIntent()) { ActivityButtonLabel(text: timer.stop, main: true) }
+    }
+    .buttonStyle(.plain)
+  }
+}
+
+/// A button of the activity: a capsule across its share of the row, white
+/// for the main one.
+struct ActivityButtonLabel: View {
+  let text: String
+  let main: Bool
+
+  var body: some View {
     Text(text)
       .font(.subheadline.weight(.semibold))
       .lineLimit(1)
@@ -199,6 +269,29 @@ struct RestButtons: View {
       .foregroundStyle(main ? Color.black : Color.white)
       .frame(maxWidth: .infinity, minHeight: 36)
       .background(Capsule().fill(main ? Color.white : ActivityColors.button))
+  }
+}
+
+/// The stopwatch's time: counted up by the system from its `since`, or,
+/// paused, the time it stopped at.
+struct TimerClock: View {
+  let timer: WorkoutActivityContent.SetTimer
+
+  var body: some View {
+    if let frozen = timer.frozen {
+      Text(Self.text(milliseconds: frozen))
+    } else {
+      Text(timer.since, style: .timer)
+    }
+  }
+
+  /// "0:38", "1:02:03"; never below zero.
+  static func text(milliseconds: Int) -> String {
+    let seconds = max(0, milliseconds) / 1000
+    let (hours, minutes, rest) = (seconds / 3600, seconds / 60 % 60, seconds % 60)
+    return hours > 0
+      ? String(format: "%d:%02d:%02d", hours, minutes, rest)
+      : String(format: "%d:%02d", minutes, rest)
   }
 }
 
@@ -302,13 +395,14 @@ struct RestClock: View {
   }
 }
 
-/// The rest's time left, counted down, or else the workout's elapsed time,
-/// counted up; both by the system. A timer text takes all the width it is
+/// The stopwatch's time, or else the rest's time left, counted down, or
+/// else the workout's elapsed time, counted up; all by the system. A timer text takes all the width it is
 /// offered, so it gets a fixed `width`, wide enough for 1:00:00, and scales
 /// down beyond.
 struct WorkoutClock: View {
   let state: WorkoutActivityContent
   let rest: WorkoutActivityContent.Rest?
+  var timer: WorkoutActivityContent.SetTimer?
   let width: CGFloat
 
   var body: some View {
@@ -320,7 +414,9 @@ struct WorkoutClock: View {
   }
 
   @ViewBuilder private var time: some View {
-    if let rest {
+    if let timer {
+      TimerClock(timer: timer)
+    } else if let rest {
       RestClock(rest: rest)
     } else {
       Text(state.startedAt, style: .timer)

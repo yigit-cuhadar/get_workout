@@ -9,6 +9,7 @@ import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:get_workout/features/workout/domain/rest.dart';
 import 'package:get_workout/features/workout/domain/rest_notifications.dart';
 import 'package:get_workout/features/workout/domain/rest_usecases.dart';
+import 'package:get_workout/features/workout/domain/set_stopwatch.dart';
 import 'package:get_workout/features/workout/domain/workout.dart';
 import 'package:get_workout/features/workout/domain/workout_lock_screen.dart';
 import 'package:get_workout/features/workout/domain/workout_usecases.dart';
@@ -180,6 +181,12 @@ void main() {
             ? null
             : '${active.workout!.exercises[next.exercise].name} '
                   '${next.set + 1}',
+      ),
+      stopwatchText: (workout, stopwatch) => (
+        exercise: workout.exercises[stopwatch.set.exercise].name,
+        line: 'Set ${stopwatch.set.set + 1}',
+        goalTitle: 'Goal reached',
+        goalBody: 'Plank',
       ),
       watchRestActions: WatchLockScreenRestActions(lockScreen),
       clock: async.getClock(start).now,
@@ -1280,6 +1287,221 @@ void main() {
         emitRest(Rest(endsAt: start.add(const Duration(seconds: 60))));
         async.flushMicrotasks();
         verify(workoutCubit.extendRest).called(1);
+      });
+    });
+  });
+
+  group('a timed set', () {
+    const second = (exercise: 0, set: 1);
+    final begun = start.add(const Duration(seconds: 10));
+    final stopwatch = SetStopwatch(
+      exerciseId: 'squat',
+      set: second,
+      begunAt: begun,
+      goalS: 60,
+    );
+
+    void emitStopwatch(SetStopwatch? stopwatch, {Rest? rest}) => emitWorkout(
+      ActiveWorkoutState(
+        status: WorkoutStatus.active,
+        workout: squats,
+        rest: rest,
+        stopwatch: stopwatch,
+      ),
+    );
+
+    LockScreenWorkout shown({Duration? frozen, SetStopwatch? of}) =>
+        LockScreenWorkout(
+          name: 'Workout w1',
+          startedAt: start,
+          current: 'squat now 2',
+          timer: LockScreenTimer(
+            exercise: 'squat',
+            line: 'Set 2',
+            since: (of ?? stopwatch).countsFrom,
+            frozen: frozen,
+          ),
+        );
+
+    group('on the lock screen', () {
+      test('counts from where its wait ends, over a rest', () {
+        run((async, cubit) {
+          clearInteractions(lockScreen);
+          emitStopwatch(
+            stopwatch,
+            rest: Rest(endsAt: start.add(const Duration(seconds: 60))),
+          );
+          async.flushMicrotasks();
+          verify(() => lockScreen.show(shown())).called(1);
+          expect(stopwatch.countsFrom, begun.add(stopwatchLeadIn));
+        });
+      });
+
+      test('stands still, with its time, while paused', () {
+        run((async, cubit) {
+          emitStopwatch(stopwatch);
+          clearInteractions(lockScreen);
+          final paused = stopwatch.pause(
+            begun.add(const Duration(seconds: 13)),
+          );
+          emitStopwatch(paused);
+          async.flushMicrotasks();
+          verify(
+            () => lockScreen.show(
+              shown(frozen: const Duration(seconds: 10), of: paused),
+            ),
+          ).called(1);
+        });
+      });
+
+      test('gives way to the workout when it ends', () {
+        run((async, cubit) {
+          emitStopwatch(stopwatch);
+          clearInteractions(lockScreen);
+          emitStopwatch(null);
+          async.flushMicrotasks();
+          verify(
+            () => lockScreen.show(
+              LockScreenWorkout(
+                name: 'Workout w1',
+                startedAt: start,
+                current: 'squat now 2',
+              ),
+            ),
+          ).called(1);
+        });
+      });
+
+      test('one for a set that is gone is not shown', () {
+        run((async, cubit) {
+          clearInteractions(lockScreen);
+          emitStopwatch(
+            SetStopwatch(
+              exerciseId: 'squat',
+              set: (exercise: 0, set: 5),
+              begunAt: begun,
+            ),
+          );
+          async.flushMicrotasks();
+          verifyNever(
+            () => lockScreen.show(
+              any(that: predicate<LockScreenWorkout>((w) => w.timer != null)),
+            ),
+          );
+        });
+      });
+    });
+
+    test('its buttons act at the time they were pressed', () {
+      run((async, cubit) {
+        final at = start.subtract(const Duration(minutes: 3));
+        restActions.add(
+          LockScreenRestPress(LockScreenRestAction.pause, at: at),
+        );
+        async.flushMicrotasks();
+        verify(() => workoutCubit.pauseStopwatch(at: at)).called(1);
+        restActions.add(LockScreenRestPress(LockScreenRestAction.stop, at: at));
+        async.flushMicrotasks();
+        verify(() => workoutCubit.stopStopwatch(at: at)).called(1);
+      });
+    });
+
+    test('its buttons pause, resume and stop it', () {
+      run((async, cubit) {
+        restActions
+          ..add(LockScreenRestPress(LockScreenRestAction.pause))
+          ..add(LockScreenRestPress(LockScreenRestAction.resume))
+          ..add(LockScreenRestPress(LockScreenRestAction.stop));
+        async.flushMicrotasks();
+        verifyInOrder([
+          () => workoutCubit.pauseStopwatch(at: any(named: 'at')),
+          () => workoutCubit.resumeStopwatch(at: any(named: 'at')),
+          () => workoutCubit.stopStopwatch(at: any(named: 'at')),
+        ]);
+      });
+    });
+
+    group('its goal', () {
+      final goal = begun.add(const Duration(seconds: 63));
+
+      void verifyGoalScheduled(DateTime at) => verify(
+        () => notifications.schedule(
+          at,
+          title: 'Goal reached',
+          body: 'Plank',
+          alert: RestAlert.chimeVibrate,
+        ),
+      ).called(1);
+
+      test('is notified while the app is hidden, like a rest\'s end', () {
+        run((async, cubit) {
+          emitStopwatch(stopwatch);
+          async.flushMicrotasks();
+          verifyNothingScheduled();
+          cubit.hidden();
+          async.flushMicrotasks();
+          verifyGoalScheduled(goal);
+          clearInteractions(notifications);
+          cubit.shown();
+          async.flushMicrotasks();
+          verify(notifications.cancel).called(1);
+        });
+      });
+
+      test('moves with a pause and is dropped while paused or stopped', () {
+        run((async, cubit) {
+          cubit.hidden();
+          emitStopwatch(stopwatch);
+          async.flushMicrotasks();
+          clearInteractions(notifications);
+
+          emitStopwatch(
+            stopwatch.pause(begun.add(const Duration(seconds: 13))),
+          );
+          async.flushMicrotasks();
+          verify(notifications.cancel).called(1);
+
+          emitStopwatch(
+            stopwatch
+                .pause(begun.add(const Duration(seconds: 13)))
+                .resume(begun.add(const Duration(seconds: 23))),
+          );
+          async.flushMicrotasks();
+          verifyGoalScheduled(goal.add(const Duration(seconds: 10)));
+        });
+      });
+
+      test('is not notified without one, once reached, or without a yes', () {
+        run((async, cubit) {
+          cubit.hidden();
+          emitStopwatch(
+            SetStopwatch(exerciseId: 'squat', set: second, begunAt: begun),
+          );
+          async.flushMicrotasks();
+          verifyNothingScheduled();
+
+          async.elapse(const Duration(minutes: 5));
+          emitStopwatch(stopwatch);
+          async.flushMicrotasks();
+          verifyNothingScheduled();
+        });
+        setWish(null);
+        run((async, cubit) {
+          cubit.hidden();
+          emitStopwatch(stopwatch);
+          async.flushMicrotasks();
+          verifyNothingScheduled();
+        });
+      });
+
+      test('a rest running comes first', () {
+        run((async, cubit) {
+          cubit.hidden();
+          final rest = Rest(endsAt: start.add(const Duration(seconds: 30)));
+          emitStopwatch(stopwatch, rest: rest);
+          async.flushMicrotasks();
+          verifyScheduled(rest.endsAt);
+        });
       });
     });
   });

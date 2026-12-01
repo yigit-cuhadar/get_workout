@@ -33,6 +33,7 @@ import 'domain/workout_repository.dart';
 import 'domain/workout_usecases.dart';
 import 'presentation/active_workout_cubit.dart';
 import 'presentation/rest_timer_cubit.dart';
+import 'presentation/stopwatch_cubit.dart';
 import 'presentation/workout_text.dart';
 import 'presentation/workout_detail_cubit.dart';
 import 'presentation/workout_edit_cubit.dart';
@@ -81,6 +82,14 @@ class WorkoutModule implements FeatureModule {
                     shorten: l10n.lockScreenRestShorten(seconds),
                     extend: l10n.restAdd(seconds),
                     skip: l10n.lockScreenRestSkip,
+                  );
+                },
+                timerButtons: () {
+                  final l10n = currentLocalizations(sl<SettingsCubit>());
+                  return (
+                    pause: l10n.stopwatchPause,
+                    resume: l10n.stopwatchResume,
+                    stop: l10n.stopwatchStop,
                   );
                 },
               )
@@ -206,9 +215,13 @@ class WorkoutModule implements FeatureModule {
               afterRest: l10n.restNextText(exercise, next.set),
             );
           },
+          stopwatchText: (workout, stopwatch) =>
+              currentLocalizations(sl<SettingsCubit>())
+                  .stopwatchTexts(workout, stopwatch),
           watchRestActions: sl(),
         ),
       )
+      ..registerLazySingleton(() => StopwatchCubit(workout: sl()))
       ..registerFactory(() => WatchWorkoutsBetween(sl()))
       ..registerFactory(() => WatchStoredWorkout(sl()))
       ..registerFactory(() => WatchRejectedWorkoutEdits(sl()))

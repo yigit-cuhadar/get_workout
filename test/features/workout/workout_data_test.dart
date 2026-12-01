@@ -14,6 +14,7 @@ import 'package:get_workout/features/workout/data/firestore_workout_repository.d
 import 'package:get_workout/features/workout/data/workout_completed_days.dart';
 import 'package:get_workout/features/workout/domain/exercise_stats.dart';
 import 'package:get_workout/features/workout/domain/rest.dart';
+import 'package:get_workout/features/workout/domain/set_stopwatch.dart';
 import 'package:get_workout/features/workout/domain/set_selection.dart';
 import 'package:get_workout/features/workout/domain/progression_card.dart';
 import 'package:get_workout/features/workout/domain/workout.dart';
@@ -629,6 +630,152 @@ service cloud.firestore {
           );
         }
       });
+    });
+
+    group('the stopwatch', () {
+      // The store's clock reads 42 ms; the draft's third set is to do.
+      final begun = DateTime.fromMillisecondsSinceEpoch(42 - 20000);
+      // The plank's second set is to do.
+      final timed = kept.copyWith(
+        draft: () => inProgress.copyWith(
+          exercises: [
+            inProgress.exercises.first,
+            inProgress.exercises.last.copyWith(
+              sets: [...inProgress.exercises.last.sets, const WorkoutSet()],
+            ),
+          ],
+        ),
+      );
+      final running = SetStopwatch(
+        exerciseId: 'plank',
+        set: (exercise: 1, set: 1),
+        begunAt: begun,
+        goalS: 60,
+      );
+
+      /// What loads after the timed file's stopwatch is replaced by [json].
+      Future<LocalWorkouts?> loadWith(Object? json) async {
+        await store.save('u1', timed);
+        final path = file('workouts_u1.json');
+        final content = jsonDecode(path.readAsStringSync()) as Map;
+        path.writeAsStringSync(jsonEncode({...content, 'stopwatch': json}));
+        return (await store.load('u1')).valueOrNull;
+      }
+
+      Map<String, Object?> written(SetStopwatch stopwatch) {
+        final json = FileLocalWorkoutStore.toJson(
+          'u1',
+          timed.copyWith(stopwatch: () => stopwatch),
+        );
+        return {...(json['stopwatch']! as Map<String, Object?>)};
+      }
+
+      test('is timed with the draft, running, paused or on its left', () async {
+        final left = SetStopwatch(
+          exerciseId: 'plank',
+          set: (exercise: 1, set: 1),
+          begunAt: begun,
+          unilateral: true,
+          side: StopwatchSide.left,
+          rightS: 31,
+          pausedAt: begun.add(const Duration(seconds: 12)),
+          pausedFor: const Duration(milliseconds: 2500),
+        );
+        for (final stopwatch in [running, running.pause(begun), left]) {
+          final withStopwatch = timed.copyWith(stopwatch: () => stopwatch);
+          await store.save('u1', withStopwatch);
+          expect((await store.load('u1')).valueOrNull, withStopwatch);
+        }
+      });
+
+      test('is never timed without a draft', () async {
+        await store.save(
+          'u1',
+          LocalWorkouts(stopwatch: running, finished: [full]),
+        );
+        expect(
+          (await store.load('u1')).valueOrNull,
+          LocalWorkouts(finished: [full]),
+        );
+      });
+
+      test('a file without one, as older versions wrote it, reads', () async {
+        await store.save('u1', timed);
+        final json = jsonDecode(file('workouts_u1.json').readAsStringSync());
+        expect((json as Map).containsKey('stopwatch'), isFalse);
+        expect((await store.load('u1')).valueOrNull?.stopwatch, isNull);
+      });
+
+      test('a malformed one is dropped, the workout timed', () async {
+        final good = written(running);
+        for (final json in [
+          'stopwatch',
+          {...good, 'begunAt': 'now'},
+          {...good, 'begunAt': 9007199254740991},
+          {...good, 'side': 'middle'},
+          {...good, 'unilateral': 'yes'},
+          {...good, 'pausedForMs': -1},
+          {...good, 'pausedAt': 'soon'},
+          {...good}..remove('set'),
+        ]) {
+          expect(await loadWith(json), timed, reason: '$json');
+        }
+      });
+
+      test('one that cannot be believed is dropped', () async {
+        final good = written(running);
+        final ms = begun.millisecondsSinceEpoch;
+        for (final json in [
+          {...good, 'exerciseId': 'bench'},
+          {...good, 'exercise': 0, 'set': 2},
+          {...good, 'pausedAt': ms - 1},
+          {...good, 'pausedAt': 42 + 1},
+          {...good, 'rightS': -1},
+          {...good, 'rightS': 86401},
+          {...good, 'side': 'left', 'unilateral': true},
+          {...good, 'side': 'left', 'unilateral': false, 'rightS': 5},
+        ]) {
+          expect(await loadWith(json), timed, reason: '$json');
+        }
+        expect(
+          (await loadWith({...good, 'pausedAt': ms}))?.stopwatch?.isPaused,
+          isTrue,
+        );
+      });
+
+      test('one for a set that is done or not there is dropped', () async {
+        final good = written(running);
+        for (final (exercise, set) in [
+          (0, 0),
+          (0, 3),
+          (2, 0),
+          (1, 0),
+          (-1, 0),
+        ]) {
+          expect(
+            await loadWith({...good, 'exercise': exercise, 'set': set}),
+            timed,
+            reason: '($exercise, $set)',
+          );
+        }
+      });
+
+      test(
+        'one begun in the future is dropped, a very long one kept to cap',
+        () async {
+          final good = written(running);
+          expect(await loadWith({...good, 'begunAt': 42 + 61000}), timed);
+          expect(
+            (await loadWith({...good, 'begunAt': 42 - 90000000}))?.stopwatch
+                ?.elapsed(DateTime.fromMillisecondsSinceEpoch(42)),
+            const Duration(seconds: 86400),
+          );
+          expect(
+            (await loadWith({...good, 'begunAt': 42 + 30000}))?.stopwatch,
+            isNotNull,
+          );
+        },
+      );
     });
 
     test('nothing kept reads as empty', () async {

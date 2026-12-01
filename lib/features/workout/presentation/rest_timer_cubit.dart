@@ -7,6 +7,7 @@ import '../../settings/domain/user_settings.dart';
 import '../../settings/presentation/settings_cubit.dart';
 import '../domain/rest.dart';
 import '../domain/rest_usecases.dart';
+import '../domain/set_stopwatch.dart';
 import '../domain/workout.dart';
 import '../domain/workout_lock_screen.dart';
 import '../domain/workout_usecases.dart';
@@ -105,6 +106,13 @@ typedef LockScreenText =
     ({String? current, LockScreenSet? set, String rest, String? afterRest})
     Function(ActiveWorkoutState active, SetRef? next, WeightUnit unit);
 
+/// The texts of the stopwatch of a timed set in [workout]: on the lock
+/// screen its [exercise] and [line] ("Set 2 of 3 · goal 60 s"), and the
+/// notification that says its goal is reached.
+typedef StopwatchText =
+    ({String exercise, String line, String goalTitle, String goalBody})
+    Function(Workout workout, SetStopwatch stopwatch);
+
 /// Counts down the rest of the workout in progress, from its end time on
 /// the device clock, and emits only that, so nothing else rebuilds every
 /// second.
@@ -128,7 +136,10 @@ typedef LockScreenText =
 /// once the workout is loaded, so one left from an earlier run is shown
 /// again or removed at start. It never alerts: a rest's end is the
 /// notification's. Its rest buttons (−15 s, +15 s, Skip) change the rest
-/// of the workout in progress, once it is loaded.
+/// of the workout in progress, once it is loaded. While a timed set's
+/// stopwatch runs the lock screen shows it instead, with Pause (Resume) and
+/// Stop, and, if the set has a goal, the notification of the rest tells
+/// when it is reached, as it does for a rest's end.
 class RestTimerCubit extends Cubit<RestTimerState> {
   RestTimerCubit({
     required ActiveWorkoutCubit workout,
@@ -142,6 +153,7 @@ class RestTimerCubit extends Cubit<RestTimerState> {
     required this._showOnLockScreen,
     required this._clearLockScreen,
     required this._lockScreenText,
+    required this._stopwatchText,
     required WatchLockScreenRestActions watchRestActions,
     this._scheduleInFront = false,
     DateTime Function()? clock,
@@ -149,6 +161,7 @@ class RestTimerCubit extends Cubit<RestTimerState> {
        _clock = clock ?? DateTime.now,
        super(const RestTimerState()) {
     _rest = workout.state.rest;
+    _stopwatch = workout.state.stopwatch;
     _seen = workout.state.workout;
     _subscription = workout.stream.listen(_onWorkout);
     _settingsSubscription = _settings.stream.listen((_) => _syncLockScreen());
@@ -170,12 +183,14 @@ class RestTimerCubit extends Cubit<RestTimerState> {
   final ShowWorkoutOnLockScreen _showOnLockScreen;
   final ClearWorkoutFromLockScreen _clearLockScreen;
   final LockScreenText _lockScreenText;
+  final StopwatchText _stopwatchText;
   final DateTime Function() _clock;
   final bool _scheduleInFront;
   late final StreamSubscription<ActiveWorkoutState> _subscription;
   late final StreamSubscription<SettingsState> _settingsSubscription;
   late final StreamSubscription<LockScreenRestPress> _restActions;
   Rest? _rest;
+  SetStopwatch? _stopwatch;
 
   /// [RestTimerState.totalS] of the running rest; null until its first
   /// tick.
@@ -232,6 +247,10 @@ class RestTimerCubit extends Cubit<RestTimerState> {
 
   void _onWorkout(ActiveWorkoutState workout) {
     _followTicks(workout.workout);
+    if (workout.stopwatch != _stopwatch) {
+      _stopwatch = workout.stopwatch;
+      _settleNotification();
+    }
     if (workout.rest == _rest) {
       _syncLockScreen();
       return;
@@ -321,6 +340,12 @@ class RestTimerCubit extends Cubit<RestTimerState> {
           _workout.extendRest();
         case LockScreenRestAction.skip:
           _workout.skipRest();
+        case LockScreenRestAction.pause:
+          _workout.pauseStopwatch(at: press.at);
+        case LockScreenRestAction.resume:
+          _workout.resumeStopwatch(at: press.at);
+        case LockScreenRestAction.stop:
+          _workout.stopStopwatch(at: press.at);
       }
       // The moved rest reaches [_onWorkout] after this turn.
       await Future<void>.delayed(Duration.zero);
@@ -370,8 +395,16 @@ class RestTimerCubit extends Cubit<RestTimerState> {
       nextSet(workout, _lastTicked ?? rest?.after),
       settings.weightUnit,
     );
+    final stopwatch = _stopwatch;
+    final timing = stopwatch != null && _hasSet(workout, stopwatch.set)
+        ? stopwatch
+        : null;
+    final timerText = timing == null ? null : _stopwatchText(workout, timing);
     final resting =
-        rest != null && rest.runsAt(_clock()) && settings.restTimer.enabled;
+        timing == null &&
+        rest != null &&
+        rest.runsAt(_clock()) &&
+        settings.restTimer.enabled;
     // Before its first tick a rest is whole: it starts now.
     final total = _restTotalS;
     return LockScreenWorkout(
@@ -389,8 +422,23 @@ class RestTimerCubit extends Cubit<RestTimerState> {
               detail: text.afterRest,
             )
           : null,
+      timer: timing == null || timerText == null
+          ? null
+          : LockScreenTimer(
+              exercise: timerText.exercise,
+              line: timerText.line,
+              since: timing.countsFrom,
+              frozen: timing.isPaused ? timing.frozen : null,
+            ),
     );
   }
+
+  static bool _hasSet(Workout workout, SetRef ref) =>
+      workout.exercises
+          .elementAtOrNull(ref.exercise)
+          ?.sets
+          .elementAtOrNull(ref.set) !=
+      null;
 
   void _followTicks(Workout? now) {
     final before = _seen;
@@ -509,15 +557,16 @@ class RestTimerCubit extends Cubit<RestTimerState> {
   }
 
   Future<void> _applyNotification() async {
-    final rest = _rest;
     final workout = _workout.state.workout;
     final settings = _settings.state.settings.restTimer;
-    if (isClosed ||
-        !(_hidden || _scheduleInFront) ||
-        rest == null ||
-        workout == null ||
-        !rest.runsAt(_clock()) ||
-        settings.notify != true) {
+    final notice =
+        isClosed ||
+            !(_hidden || _scheduleInFront) ||
+            workout == null ||
+            settings.notify != true
+        ? null
+        : _notice(workout, settings.alert);
+    if (notice == null) {
       if (!_mayBePending) return;
       _mayBePending = false;
       _scheduled = null;
@@ -528,13 +577,6 @@ class RestTimerCubit extends Cubit<RestTimerState> {
       }
       return;
     }
-    final text = _text(workout, nextSet(workout, rest.after));
-    final notice = (
-      at: rest.endsAt,
-      title: text.title,
-      body: text.body,
-      alert: settings.alert,
-    );
     if (notice == _scheduled) return;
     // Replaces the one pending: cancelling it first could leave none if
     // the app is suspended in between, as after a lock-screen press.
@@ -546,6 +588,37 @@ class RestTimerCubit extends Cubit<RestTimerState> {
       return;
     }
     _scheduled = notice;
+  }
+
+  /// What to notify of: the end of the running rest, else the goal of the
+  /// running stopwatch still ahead; null for neither.
+  RestNotice? _notice(Workout workout, RestAlert alert) {
+    final now = _clock();
+    final rest = _rest;
+    if (rest != null && rest.runsAt(now)) {
+      final text = _text(workout, nextSet(workout, rest.after));
+      return (
+        at: rest.endsAt,
+        title: text.title,
+        body: text.body,
+        alert: alert,
+      );
+    }
+    final stopwatch = _stopwatch;
+    final goalAt = stopwatch?.goalAt;
+    if (stopwatch == null ||
+        goalAt == null ||
+        !goalAt.isAfter(now) ||
+        !_hasSet(workout, stopwatch.set)) {
+      return null;
+    }
+    final text = _stopwatchText(workout, stopwatch);
+    return (
+      at: goalAt,
+      title: text.goalTitle,
+      body: text.goalBody,
+      alert: alert,
+    );
   }
 
   @override

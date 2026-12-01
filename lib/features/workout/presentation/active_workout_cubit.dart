@@ -9,6 +9,7 @@ import '../../calculators/domain/calculation.dart';
 import '../../calculators/domain/calculators_usecases.dart';
 import '../../calculators/domain/plates.dart';
 import '../../exercises/domain/exercise.dart';
+import '../../exercises/domain/vocabulary.dart';
 import '../../exercises/presentation/exercise_catalogue_cubit.dart';
 import '../../programs/domain/program.dart';
 import '../../programs/domain/program_usecases.dart' show WatchPremium;
@@ -19,6 +20,7 @@ import '../domain/exercise_stats.dart';
 import '../domain/rest.dart';
 import '../domain/set_logging.dart';
 import '../domain/set_selection.dart';
+import '../domain/set_stopwatch.dart';
 import '../domain/warmups.dart';
 import '../domain/workout.dart';
 import '../domain/workout_editing.dart' as editing;
@@ -55,6 +57,7 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     this.status = WorkoutStatus.loading,
     this.workout,
     this.rest,
+    this.stopwatch,
     this.stats = const {},
     this.invalidSet,
     this.summary,
@@ -91,6 +94,9 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
   /// The rest of the workout in progress, also once it is over (until the
   /// next one replaces it).
   final Rest? rest;
+
+  /// The stopwatch timing a duration set of the workout in progress.
+  final SetStopwatch? stopwatch;
 
   /// The stats of the workout's exercises that have arrived; null when an
   /// exercise has none yet.
@@ -231,6 +237,7 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     WorkoutStatus? status,
     Workout? Function()? workout,
     Rest? Function()? rest,
+    SetStopwatch? Function()? stopwatch,
     Map<String, ExerciseStats?>? stats,
     SetRef? Function()? invalidSet,
     WorkoutSummary? Function()? summary,
@@ -260,6 +267,7 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     status: status ?? this.status,
     workout: workout != null ? workout() : this.workout,
     rest: rest != null ? rest() : this.rest,
+    stopwatch: stopwatch != null ? stopwatch() : this.stopwatch,
     stats: stats ?? this.stats,
     invalidSet: invalidSet != null ? invalidSet() : this.invalidSet,
     summary: summary != null ? summary() : this.summary,
@@ -294,6 +302,7 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     status,
     workout,
     rest,
+    stopwatch,
     stats,
     invalidSet,
     summary,
@@ -539,6 +548,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       local.draft,
       status: local.draft == null ? WorkoutStatus.none : WorkoutStatus.active,
       rest: () => local.rest,
+      stopwatch: () => local.stopwatch,
       picked: local.picked,
       choices: local.progression,
     );
@@ -770,6 +780,95 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     _keep();
   }
 
+  /// Starts timing duration set [ref] after a wait, ending a running rest:
+  /// the next set has begun. A one-sided exercise is timed right, then
+  /// left.
+  void startStopwatch(SetRef ref) {
+    final workout = state.workout;
+    if (!canEdit ||
+        workout == null ||
+        state.stopwatch != null ||
+        !hasSet(ref)) {
+      return;
+    }
+    final exercise = workout.exercises[ref.exercise];
+    if (!exercise.loggingType.isDurationBased || exercise.sets[ref.set].done) {
+      return;
+    }
+    emit(
+      state.copyWith(
+        stopwatch: () => SetStopwatch(
+          set: ref,
+          exerciseId: exercise.exerciseId,
+          begunAt: _clock(),
+          unilateral:
+              knownExercises[exercise.exerciseId]?.laterality ==
+              Laterality.unilateral,
+          goalS: exercise.goal?.durationS,
+        ),
+        rest: () => null,
+        asking: () => null,
+        invalidSet: () => null,
+        entryWaitsForRest: false,
+      ),
+    );
+    _keep();
+  }
+
+  /// The time of a button pressed at [at], which may have waited for the
+  /// app: never later than now.
+  DateTime _pressedAt(DateTime? at) {
+    final now = _clock();
+    return at == null || at.isAfter(now) ? now : at;
+  }
+
+  /// Pauses the stopwatch at [at] (now by default), the time a button on the
+  /// lock screen was pressed.
+  void pauseStopwatch({DateTime? at}) {
+    final stopwatch = state.stopwatch;
+    if (!canEdit || stopwatch == null || stopwatch.isPaused) return;
+    emit(state.copyWith(stopwatch: () => stopwatch.pause(_pressedAt(at))));
+    _keep();
+  }
+
+  void resumeStopwatch({DateTime? at}) {
+    final stopwatch = state.stopwatch;
+    if (!canEdit || stopwatch == null || !stopwatch.isPaused) return;
+    emit(state.copyWith(stopwatch: () => stopwatch.resume(_pressedAt(at))));
+    _keep();
+  }
+
+  /// Stops the stopwatch at [at] (now by default): the right side of a one-sided exercise goes on
+  /// to the left; otherwise the counted seconds are written to the set and
+  /// it is ticked as Log set does, so its rest follows. Nothing counted yet
+  /// ends it without a trace. A set that cannot be ticked (no weight) keeps
+  /// the seconds and is marked as invalid.
+  void stopStopwatch({DateTime? at}) {
+    final stopwatch = state.stopwatch;
+    if (!canEdit || stopwatch == null) return;
+    final stopped = stopwatch.stop(_pressedAt(at));
+    emit(state.copyWith(stopwatch: () => stopped.next));
+    final seconds = stopped.loggedS;
+    if (seconds == null) {
+      _keep();
+      return;
+    }
+    final ref = stopwatch.set;
+    final exercise = state.workout!.exercises[ref.exercise];
+    final timed = exercise.sets[ref.set].copyWith(durationS: () => seconds);
+    final done = completeSet(
+      timed,
+      exercise.loggingType,
+      state.suggestion(ref),
+    );
+    if (done == null) {
+      setDuration(ref, '$seconds');
+      emit(state.copyWith(invalidSet: () => ref));
+      return;
+    }
+    applyToggled(ref, done);
+  }
+
   /// Ends the rest now.
   void skipRest() {
     if (state.status != WorkoutStatus.active || state.rest == null) return;
@@ -833,6 +932,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
           state.copyWith(
             status: WorkoutStatus.finished,
             rest: () => null,
+            stopwatch: () => null,
             workout: () => value.workout,
             summary: () => value.summary,
             dayChanges: () => dayChanges,
@@ -1125,6 +1225,8 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       changed,
       status: WorkoutStatus.active,
       rest: () => rest,
+      stopwatch: () =>
+          state.stopwatch?.followEdit(changed, movesSets: movesSets),
       picked: select == null ? state.picked : select(changed),
       keepQuestion: !movesSets,
       entryWaitsForRest: started
@@ -1409,6 +1511,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     Workout? workout, {
     required WorkoutStatus status,
     Rest? Function()? rest,
+    SetStopwatch? Function()? stopwatch,
     SetSelection? picked,
     bool keepQuestion = false,
     bool entryWaitsForRest = false,
@@ -1422,6 +1525,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
         choices: choices,
         workout: () => workout,
         rest: rest,
+        stopwatch: stopwatch ?? (workout == null ? () => null : null),
         invalidSet: () => null,
         picked: () => picked,
         asking: keepQuestion ? null : () => null,
@@ -1495,6 +1599,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     final kept = local.copyWith(
       draft: () => draft,
       rest: () => draft == null ? null : state.rest,
+      stopwatch: () => draft == null ? null : state.stopwatch,
       lastSetAt: () => draft == null ? null : _lastSetAt,
       picked: () => draft == null ? null : state.picked,
       progression: draft == null ? const ProgressionChoices() : state.choices,

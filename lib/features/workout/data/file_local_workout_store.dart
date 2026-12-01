@@ -4,9 +4,11 @@ import 'dart:io';
 
 import 'package:forge_core/forge_core.dart';
 
+import '../../programs/domain/program.dart';
 import '../domain/progression_card.dart';
 import '../domain/rest.dart';
 import '../domain/set_selection.dart';
+import '../domain/set_stopwatch.dart';
 import '../domain/workout.dart';
 import '../domain/workout_repository.dart';
 import 'workout_maps.dart';
@@ -123,6 +125,12 @@ class FileLocalWorkoutStore implements LocalWorkoutStore {
       final rest? when workouts.draft != null => _restToJson(rest),
       _ => null,
     },
+    'stopwatch': ?switch (workouts.stopwatch) {
+      final stopwatch? when workouts.draft != null => _stopwatchToJson(
+        stopwatch,
+      ),
+      _ => null,
+    },
     'lastSetAt': ?switch (workouts.lastSetAt) {
       final at? when workouts.draft != null => at.millisecondsSinceEpoch,
       _ => null,
@@ -168,6 +176,9 @@ class FileLocalWorkoutStore implements LocalWorkoutStore {
       rest: parsedDraft == null
           ? null
           : _restFromJson(json['rest'], parsedDraft, now),
+      stopwatch: parsedDraft == null
+          ? null
+          : _stopwatchFromJson(json['stopwatch'], parsedDraft, now),
       lastSetAt: switch (json['lastSetAt']) {
         final int ms when parsedDraft != null && ms.abs() <= _maxEpochMs =>
           DateTime.fromMillisecondsSinceEpoch(ms),
@@ -217,6 +228,85 @@ class FileLocalWorkoutStore implements LocalWorkoutStore {
     return Rest(
       endsAt: end,
       after: known ? (exercise: exercise, set: set) : null,
+    );
+  }
+
+  static Map<String, Object?> _stopwatchToJson(SetStopwatch stopwatch) => {
+    'exercise': stopwatch.set.exercise,
+    'set': stopwatch.set.set,
+    'exerciseId': stopwatch.exerciseId,
+    'begunAt': stopwatch.begunAt.millisecondsSinceEpoch,
+    'unilateral': stopwatch.unilateral,
+    'side': stopwatch.side.name,
+    'rightS': ?stopwatch.rightS,
+    'pausedAt': ?stopwatch.pausedAt?.millisecondsSinceEpoch,
+    'pausedForMs': stopwatch.pausedFor.inMilliseconds,
+    'goalS': ?stopwatch.goalS,
+  };
+
+  /// Null for anything that is not a believable stopwatch of a timed set of
+  /// [draft] still to do: begun after [now] (the device clock was set
+  /// back), paused before it began or after [now], a left side without
+  /// the right one's time, or a time beyond what a set can hold. Never
+  /// throws, as a stopwatch is never worth losing a workout over.
+  static SetStopwatch? _stopwatchFromJson(
+    Object? json,
+    Workout draft,
+    DateTime now,
+  ) {
+    if (json is! Map) return null;
+    final exercise = WorkoutMaps.whole(json['exercise']);
+    final set = WorkoutMaps.whole(json['set']);
+    final begun = json['begunAt'];
+    final pausedMs = json['pausedAt'];
+    final pausedForMs = WorkoutMaps.whole(json['pausedForMs']);
+    final side = StopwatchSide.values.asNameMap()[json['side']];
+    final unilateral = json['unilateral'];
+    final rightS = WorkoutMaps.whole(json['rightS']);
+    final goalS = WorkoutMaps.whole(json['goalS']);
+    final owner = exercise == null || exercise < 0
+        ? null
+        : draft.exercises.elementAtOrNull(exercise);
+    final target = set == null || set < 0
+        ? null
+        : owner?.sets.elementAtOrNull(set);
+    if (owner == null ||
+        target == null ||
+        target.done ||
+        !owner.loggingType.isDurationBased ||
+        json['exerciseId'] != owner.exerciseId ||
+        side == null ||
+        unilateral is! bool ||
+        begun is! int ||
+        begun.abs() > _maxEpochMs ||
+        pausedForMs == null ||
+        pausedForMs < 0 ||
+        (pausedMs != null &&
+            (pausedMs is! int || pausedMs.abs() > _maxEpochMs)) ||
+        (rightS != null &&
+            (rightS < 0 || rightS > WorkoutLimits.maxDurationS)) ||
+        (side == StopwatchSide.left && (!unilateral || rightS == null))) {
+      return null;
+    }
+    final begunAt = DateTime.fromMillisecondsSinceEpoch(begun);
+    final pausedAt = pausedMs == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(pausedMs as int);
+    if (begunAt.isAfter(now.add(const Duration(minutes: 1))) ||
+        (pausedAt != null &&
+            (pausedAt.isBefore(begunAt) || pausedAt.isAfter(now)))) {
+      return null;
+    }
+    return SetStopwatch(
+      set: (exercise: exercise!, set: set!),
+      exerciseId: owner.exerciseId,
+      begunAt: begunAt,
+      unilateral: unilateral,
+      side: side,
+      rightS: rightS,
+      pausedAt: pausedAt,
+      pausedFor: Duration(milliseconds: pausedForMs),
+      goalS: goalS,
     );
   }
 

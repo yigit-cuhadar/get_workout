@@ -11,25 +11,30 @@ import '../domain/workout_lock_screen.dart';
 /// while the app is suspended needs no update. Below iOS 16.2 nothing
 /// shows and nothing fails; with Live Activities turned off, or while the
 /// app may not start one (not active), a show fails, so it is tried again.
-/// During a rest it has −15 s, +15 s and Skip (iOS 17+), labelled with
-/// [restButtons], which work without opening the app: the Runner moves the
-/// rest shown at once (`AppDelegate.swift`) and the package hands the
-/// press to [restActions], keeping it until taken when the app does not
-/// run.
+/// During a rest it has −15 s, +15 s and Skip, and while a timed set's
+/// stopwatch runs Pause (Resume) and Stop (iOS 17+), labelled with
+/// [restButtons] and [timerButtons], which work without opening the app: the
+/// Runner moves what is shown at once (`AppDelegate.swift`) and the package
+/// hands the press to [restActions], keeping it until taken when the app
+/// does not run.
 class IosWorkoutLockScreen implements WorkoutLockScreen {
   const IosWorkoutLockScreen({
     required this.restButtons,
+    required this.timerButtons,
     this._activity = const LiveActivity(),
   });
 
   final ({String shorten, String extend, String skip}) Function() restButtons;
+  final ({String pause, String resume, String stop}) Function() timerButtons;
   final LiveActivity _activity;
 
   @override
   Future<Result<void>> show(LockScreenWorkout workout) {
     final set = workout.set;
     final rest = workout.rest;
+    final timer = workout.timer;
     final buttons = rest == null ? null : restButtons();
+    final timerLabels = timer == null ? null : timerButtons();
     return _activity.show({
       'name': workout.name,
       'startedAt': workout.startedAt.millisecondsSinceEpoch,
@@ -52,6 +57,17 @@ class IosWorkoutLockScreen implements WorkoutLockScreen {
               'extend': buttons.extend,
               'skip': buttons.skip,
             },
+      'timer': timer == null || timerLabels == null
+          ? null
+          : {
+              'exercise': timer.exercise,
+              'line': timer.line,
+              'since': timer.since.millisecondsSinceEpoch,
+              'frozen': ?timer.frozen?.inMilliseconds,
+              'pause': timerLabels.pause,
+              'resume': timerLabels.resume,
+              'stop': timerLabels.stop,
+            },
     }, staleAt: rest?.endsAt);
   }
 
@@ -71,6 +87,8 @@ class IosWorkoutLockScreen implements WorkoutLockScreen {
           press.handled();
           return const [];
         }
-        return [LockScreenRestPress(action, onHandled: press.handled)];
+        return [
+          LockScreenRestPress(action, at: press.at, onHandled: press.handled),
+        ];
       });
 }

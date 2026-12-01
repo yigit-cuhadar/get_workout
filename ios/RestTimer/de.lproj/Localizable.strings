@@ -2,3 +2,6 @@
 "Shorten rest" = "Pause verkürzen";
 "Extend rest" = "Pause verlängern";
 "Skip rest" = "Pause überspringen";
+"Pause timed set" = "Zeitsatz pausieren";
+"Resume timed set" = "Zeitsatz fortsetzen";
+"Stop timed set" = "Zeitsatz beenden";

@@ -9,6 +9,7 @@ class LockScreenWorkout extends Equatable {
     this.current,
     this.set,
     this.rest,
+    this.timer,
   });
 
   final String name;
@@ -27,8 +28,12 @@ class LockScreenWorkout extends Equatable {
   /// The running rest, shown instead of the workout until it ends.
   final RestCountdown? rest;
 
+  /// The running stopwatch of a timed set, shown instead of the rest and
+  /// the workout until it stops.
+  final LockScreenTimer? timer;
+
   @override
-  List<Object?> get props => [name, startedAt, current, set, rest];
+  List<Object?> get props => [name, startedAt, current, set, rest, timer];
 }
 
 /// The set to do now in parts: its [exercise] large, the exercise's place
@@ -74,7 +79,31 @@ class RestCountdown extends Equatable {
   List<Object?> get props => [startsAt, endsAt, title, detail];
 }
 
-/// What a button on the lock screen does to the running rest.
+/// The stopwatch of a timed set: [exercise] large, the set and its goal in
+/// [line] ("Set 2 of 3 · goal 60 s"), and the time counted by the system
+/// from [since], which is in the future during the wait before the count.
+/// While paused, [frozen] is the time it stopped at (below zero during the
+/// wait) and nothing counts.
+class LockScreenTimer extends Equatable {
+  const LockScreenTimer({
+    required this.exercise,
+    required this.line,
+    required this.since,
+    this.frozen,
+  });
+
+  final String exercise;
+  final String line;
+  final DateTime since;
+  final Duration? frozen;
+
+  @override
+  List<Object?> get props => [exercise, line, since, frozen];
+}
+
+/// What a button on the lock screen does: to the running rest, or to the
+/// stopwatch of a timed set (names are `RestAction`'s in
+/// `WorkoutActivityIntents.swift`).
 enum LockScreenRestAction {
   /// −15 s.
   shorten,
@@ -82,16 +111,24 @@ enum LockScreenRestAction {
   /// +15 s.
   extend,
   skip,
+  pause,
+  resume,
+  stop,
 }
 
-/// A rest button pressed on the lock screen. The app may have been woken
+/// A button pressed on the lock screen. The app may have been woken
 /// for it alone and be put back to sleep once it is answered, so
 /// [handled] is called once it is applied and what follows from it (the
 /// rest notification moved) is done.
 final class LockScreenRestPress {
-  LockScreenRestPress(this.action, {this._onHandled});
+  LockScreenRestPress(this.action, {DateTime? at, this._onHandled})
+    : at = at ?? DateTime.now();
 
   final LockScreenRestAction action;
+
+  /// When the button was pressed, which is before the app heard of it when
+  /// it did not run.
+  final DateTime at;
   final void Function()? _onHandled;
 
   void handled() => _onHandled?.call();
