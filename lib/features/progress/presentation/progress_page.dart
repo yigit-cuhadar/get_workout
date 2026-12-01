@@ -399,8 +399,8 @@ TextStyle _quiet(BuildContext context) =>
     Theme.of(context).textTheme.bodySmall!;
 
 /// The shown exercise's latest estimated 1RM, its change over the last 2
-/// weeks and those weeks as a line; opens the strength list. A chip names
-/// the exercise and opens the sheet to pick another.
+/// weeks and those weeks as a line; opens the strength list. A line under
+/// the title names the exercise and opens the sheet to pick another.
 class _StrengthCard extends StatelessWidget {
   const _StrengthCard();
 
@@ -439,16 +439,14 @@ class _StrengthCard extends StatelessWidget {
         final trend = highlight.trend.length > 1
             ? TrendLine(values: highlight.trend)
             : null;
-        final chip = state.choices.isEmpty
-            ? null
-            : ForgeChip.menu(
-                label: name,
-                onPressed: () => _pickExercise(context, state),
-              );
         return StatTile(
           title: title,
-          detail: chip == null ? l10n.progressStrengthDetail(name) : null,
-          titleTrailing: chip,
+          subtitle: _StrengthPick(
+            name: name,
+            onPressed: state.choices.isEmpty
+                ? null
+                : () => _pickExercise(context, state),
+          ),
           onTap: open,
           figure: l10n.estimatedWeightNumber(highlight.e1rmKg, unit),
           unit: l10n.weightUnitLabel(unit),
@@ -502,6 +500,47 @@ class _StrengthCard extends StatelessWidget {
     );
     if (picked == null || !context.mounted) return;
     await cubit.select(picked == automatic ? null : picked);
+  }
+}
+
+/// The shown exercise as a plain line with a small chevron; tapping it
+/// opens the pick. Without [onPressed] it is the name alone.
+class _StrengthPick extends StatelessWidget {
+  const _StrengthPick({required this.name, required this.onPressed});
+
+  final String name;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = ForgeStyle.of(context).colors;
+    final label = Text(
+      name,
+      style: Theme.of(context).textTheme.bodyMedium!
+          .copyWith(fontWeight: FontWeight.w500),
+    );
+    final onPressed = this.onPressed;
+    if (onPressed == null) return label;
+    return Semantics(
+      button: true,
+      label: l10n.progressStrengthChangeExercise(name),
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: onPressed,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: Gap.xs,
+            children: [
+              Flexible(child: label),
+              ForgeIcon(ForgeIcons.expandMore, size: 16, color: colors.ink),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 

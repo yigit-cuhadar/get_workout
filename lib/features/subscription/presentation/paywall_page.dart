@@ -167,27 +167,27 @@ class _PaywallViewState extends State<_PaywallView> {
         (
           icon: ForgeIcons.autoAwesome,
           title: l10n.paywallBenefitGenerator,
-          detail: l10n.paywallBenefitGeneratorDetail,
+          detail: null,
         ),
         (
           icon: ForgeIcons.description,
           title: l10n.paywallBenefitPrograms,
-          detail: l10n.paywallBenefitProgramsDetail,
+          detail: null,
         ),
         (
           icon: ForgeIcons.showChart,
           title: l10n.paywallBenefitProgress,
-          detail: l10n.paywallBenefitProgressDetail,
+          detail: null,
         ),
         (
           icon: ForgeIcons.list,
           title: l10n.paywallBenefitUnlimited,
-          detail: l10n.paywallBenefitUnlimitedDetail,
+          detail: null,
         ),
         (
           icon: ForgeIcons.fitnessCenter,
           title: l10n.paywallBenefitCalculators,
-          detail: l10n.paywallBenefitCalculatorsDetail,
+          detail: null,
         ),
       ],
       layout: switch (layout) {

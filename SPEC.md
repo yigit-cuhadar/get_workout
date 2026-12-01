@@ -20,7 +20,7 @@ Updated 2026-12-01. Keep this block and Open true with every change.
   dismissal, rest notification scheduled at rest start, set-first rest card,
   weekly sets by training days, supersets as one block, no workout volume in
   kg) are checked on the simulator, not on the phone. Group 16 is on main
-  in full (Forge v0.77.0), checked on the simulator 2026-12-01; build 313
+  in full (Forge v0.80.0), checked on the simulator 2026-12-01; build 313
   (its release part only) is on TestFlight for the owner to try. 1.0.0 is
   not released before Group 16 (owner, 2026-12-01).
 - **Next**:
@@ -807,6 +807,12 @@ Looks and screen text are in the studio and ARB files.
     deleted account, e.g. a restore by the new guest after deleting the
     account, grants the server nothing until the next renewal; two
     concurrent subscriptions are tracked as one `productId`).
+- **Paywall terms and fit**: the terms under the button are one or two
+  short sentences (price, period, trial length, auto-renew, where to
+  cancel); the lifetime plan says it does not renew. With the compact
+  benefit rows both plans sit above the pinned footer on a 393×852 phone
+  (59/34 insets) in all three layouts, without scrolling; it needs the
+  forge_ui change that tightens them (pin bump after it merges).
 - **Paywall moments**: besides `requirePremium` and Profile's card, the app
   offers the paywall at two moments.
   - `onboarding`, once per user: when the program suggestion is left, any
@@ -979,7 +985,11 @@ Decided 2026-12-01 for Group 16; looks in
   side" with a lock and Premium (P2 C). Every other locked content is the
   user's real content blurred, with a line saying what it is and Get
   Premium (P2 B). A tap opens the paywall. Locks follow the premium gate:
-  unknown never locks.
+  unknown never locks. What a locked thing is stays readable: a card's or
+  chart's title sits outside the blur, and every blur uses the one standard
+  overlay (LockedContent's title, detail and Get Premium button); a chart
+  blurs only its plot (`plotWrapper`), its figure left out while locked
+  (L1, L2); muscle rows keep their one blur (L3 B).
 - **Charts**: Strength and Body ranges beyond 2 weeks are locked; picking
   one shows that range's chart locked (P6 A); the picked segment drops its
   lock icon so its label fits. Cardio's 12-week chart and the Steps page's
@@ -1024,8 +1034,11 @@ Decided 2026-12-01 for Group 16; looks in
   the paywall over the page and goes to Today unless they bought or the
   page is no longer current.
 - **Warm-ups**: Advanced (stored code `custom`) shows the Premium tag at the
-  row's end; a lapsed user keeps their Advanced warm-ups, their sets card
-  locked.
+  row's end; a lapsed user keeps their Advanced warm-ups and sees their
+  sets blurred under a sharp "Advanced sets" title, "Editing your sets is
+  Premium" (W1). The page is one grouped card of the five schemes (name,
+  then what it adds), a preview of the chosen preset and, for Advanced, a
+  row per set with percent and reps steppers.
 - **Strength card**: "Automatic" (default) picks, among exercises with an
   e1RM trained in the last 8 weeks, the catalogue's most popular (F3 A);
   none in 8 weeks → the most recently trained. A chip in the card's title
@@ -1055,13 +1068,18 @@ Decided 2026-12-01 for Group 16; looks in
   Premium card; ✕ hides it on every exercise for the rest of that
   workout, it returns in the next (I4b A). The old free hint goes.
 - **Recovery map** (Premium): a Today card with the front and back model
-  coloured ready, recovering or tired (N1 A). Each working set adds
+  coloured ready, recovering or tired (N1 A); a tap opens Today ›
+  Recovery (`/today/recovery`): the rotatable model with Front / Back and
+  the key, then every muscle by state with its ready-in; a tap on a muscle
+  opens nothing. Each working set adds
   fatigue 1 to each main and 0.5 to each assisting muscle, ×1.2 at Max or
   Failed and ×0.7 at Easy; large muscles (chest, lats, quads, hamstrings,
   glutes) recover in 72 h, the rest in 48 h; tired at 4 or more,
   recovering at 1 or more, ready below. A finished workout's sets count
-  at its end, the workout in progress at now. Free users see it locked;
-  unknown shows the title only. Lives in `lib/features/recovery/`.
+  at its end, the workout in progress at now. Free users see the models
+  blurred behind the lock, the key and a line naming no muscle on the card,
+  and the model alone on the page (no list); the card opens the page for
+  everyone. Unknown shows the title only. Lives in `lib/features/recovery/`.
 - **Timed sets** (free): duration types get a stopwatch in the set panel
   after a 3 s lead-in, with Pause and Stop; Stop writes the time and logs
   the set, then rest starts; goal and last time stay in the set's head.

@@ -67,6 +67,7 @@ import '../features/subscription/domain/paywall_moment.dart';
 import '../features/subscription/presentation/paywall_page.dart';
 import '../features/subscription/presentation/premium.dart';
 import '../features/subscription/presentation/premium_page_gate.dart';
+import '../features/recovery/presentation/recovery_page.dart';
 import '../features/today/presentation/today_page.dart';
 import '../features/volume/presentation/volume_page.dart';
 import '../features/workout/domain/workout.dart';
@@ -98,6 +99,9 @@ abstract final class Routes {
   static const afterOnboarding = '/suggested-program';
 
   static const today = '/today';
+
+  /// Every muscle's recovery, from Today's Recovery card.
+  static const recovery = '$today/recovery';
 
   /// A finished workout above Today, so Back returns there.
   static String todayWorkout(String id) =>
@@ -663,6 +667,7 @@ GoRouter buildRouter(
                   ),
                 ],
               ),
+              _page('recovery', 'recovery', const RecoveryPage()),
               _route(
                 'calculators',
                 path: 'calculators',

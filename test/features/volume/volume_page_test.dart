@@ -378,6 +378,13 @@ void main() {
       await pump(tester, ready(trendTo(monday, 14)), entitlement: free);
 
       expect(find.text('Your 12-week trend'), findsOneWidget);
+      // The title stays sharp; only the plot sits under the blur.
+      final blurred = find.descendant(
+        of: find.byType(ImageFiltered),
+        matching: find.text('12-week trend'),
+      );
+      expect(blurred, findsNothing);
+      expect(find.text('12-week trend'), findsOneWidget);
       await tester.tap(find.text('Get Premium'));
       await tester.pumpAndSettle();
 

@@ -116,7 +116,7 @@ void main() {
       expect(row.detail, r'$3.33 a month');
       // Alone, a yearly row compares with nothing.
       expect(l10n.paywallPlan(yearly, PaywallLayout.list).tag, isNull);
-      expect(row.terms, l10n.purchaseTerms(yearly).join(' '));
+      expect(row.terms, l10n.purchaseTerms(yearly));
     });
 
     test('a tile has the price, then the trial or the billing', () {
@@ -156,10 +156,14 @@ void main() {
     });
 
     test('discloses the trial and the auto-renewal', () {
-      final terms = l10n.purchaseTerms(yearly);
-      expect(terms.first, contains(r'Free for 7 days, then $39.99 per year'));
-      expect(terms.last, contains(r'renews automatically at $39.99 per year'));
-      expect(l10n.purchaseTerms(monthly).first, l10n.paywallChargeTerms);
+      expect(
+        l10n.purchaseTerms(yearly),
+        contains(r'7 days free, then $39.99 per year. Renews automatically'),
+      );
+      expect(
+        l10n.purchaseTerms(monthly),
+        startsWith(r'$7.99 per month, renews automatically'),
+      );
     });
 
     group('a win-back offer (W2)', () {
@@ -192,8 +196,8 @@ void main() {
         expect(single.name, 'Yearly · 1 month free');
         expect(single.offer, row.offer);
         expect(
-          l10n.purchaseTerms(lapsed).first,
-          contains(r'Free for 1 month, then $39.99 per year'),
+          l10n.purchaseTerms(lapsed),
+          contains(r'1 month free, then $39.99 per year'),
         );
       });
 
@@ -249,12 +253,11 @@ void main() {
           r'$0.99 per month for 3 months',
         );
         final terms = l10n.purchaseTerms(intro);
-        expect(terms.first, contains(r'Introductory price: $0.99 per month'));
-        expect(terms.first, contains(r'costs $4.99 per month'));
         expect(
-          terms.last,
-          contains(r'renews automatically at $4.99 per month'),
+          terms,
+          startsWith(r'$0.99 per month for 3 months, then $4.99 per month.'),
         );
+        expect(terms, contains('Renews automatically'));
       });
 
       test('a single period reads as a length', () {
@@ -284,9 +287,9 @@ void main() {
         );
         expect(l10n.purchaseButton(both), 'Start 7-day free trial');
         expect(
-          l10n.purchaseTerms(both).first,
+          l10n.purchaseTerms(both),
           startsWith(
-            r'Free for 7 days, then $0.99 per month for 3 months, '
+            r'7 days free, then $0.99 per month for 3 months, '
             r'then $4.99 per month.',
           ),
         );

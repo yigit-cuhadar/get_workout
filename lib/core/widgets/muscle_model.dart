@@ -41,6 +41,7 @@ class MuscleModel extends StatefulWidget {
     this.colors = const {},
     this.sides = true,
     this.footer,
+    this.frame,
   }) : onRetry = null,
        message = null;
 
@@ -51,6 +52,7 @@ class MuscleModel extends StatefulWidget {
       semanticLabel = null,
       colors = const {},
       onRetry = null,
+      frame = null,
       message = null;
 
   /// The model could not load: the error, [message] on what still works,
@@ -61,6 +63,7 @@ class MuscleModel extends StatefulWidget {
     required VoidCallback this.onRetry,
   }) : sides = false,
        footer = null,
+       frame = null,
        model = null,
        onOpen = null,
        semanticLabel = null,
@@ -74,6 +77,10 @@ class MuscleModel extends StatefulWidget {
   final VoidCallback? onRetry;
   final bool sides;
   final Widget? footer;
+
+  /// Wraps the viewer alone, the Front / Back control and [footer] staying
+  /// as they are (the Premium lock over the model).
+  final Widget Function(Widget viewer)? frame;
 
   @override
   State<MuscleModel> createState() => _MuscleModelState();
@@ -160,26 +167,25 @@ class _MuscleModelState extends State<MuscleModel> {
     final scrubbed = _scrubbed;
     final Widget content;
     if (model != null) {
+      final viewer = ModelViewer(
+        model: model,
+        controller: _camera,
+        baseColor: muscleModelBase(p),
+        partColors: {
+          ...muscleMeshColors(widget.colors),
+          ...muscleMeshColors({?scrubbed: GwColors.of(context).heatHigh}),
+        },
+        outlinedParts: {...?scrubbed?.meshNames},
+        outlineColor: p.ink,
+        selectable: opens ? (part) => muscleOfMesh(part) != null : null,
+        onPartTap: opens ? _open : null,
+        onScrub: opens ? _onScrub : null,
+        onScrubEnd: opens ? _onScrubEnd : null,
+        semanticLabel: widget.semanticLabel,
+      );
       content = Stack(
         children: [
-          Positioned.fill(
-            child: ModelViewer(
-              model: model,
-              controller: _camera,
-              baseColor: muscleModelBase(p),
-              partColors: {
-                ...muscleMeshColors(widget.colors),
-                ...muscleMeshColors({?scrubbed: GwColors.of(context).heatHigh}),
-              },
-              outlinedParts: {...?scrubbed?.meshNames},
-              outlineColor: p.ink,
-              selectable: opens ? (part) => muscleOfMesh(part) != null : null,
-              onPartTap: opens ? _open : null,
-              onScrub: opens ? _onScrub : null,
-              onScrubEnd: opens ? _onScrubEnd : null,
-              semanticLabel: widget.semanticLabel,
-            ),
-          ),
+          Positioned.fill(child: widget.frame?.call(viewer) ?? viewer),
           if (widget.sides) Positioned(top: 10, right: 10, child: segments),
           if (scrubbed != null)
             Positioned(
@@ -419,12 +425,12 @@ class MuscleFigures extends StatelessWidget {
   final List<Muscle> secondary;
 
   /// The model's height to width, as its figure stands.
-  static const double _aspect = 330 / 170;
+  static const double aspect = 330 / 170;
 
   /// The zoom at which the figure fills its width: at zoom 1 the model's
   /// bounding sphere fits it, and the body model's sphere is 2.1 times as
   /// wide as the figure; a little under, as nearer parts look larger.
-  static const double _fill = 2;
+  static const double fill = 2;
 
   @override
   Widget build(BuildContext context) {
@@ -440,14 +446,14 @@ class MuscleFigures extends StatelessWidget {
       spacing: 6,
       children: [
         AspectRatio(
-          aspectRatio: 1 / _aspect,
+          aspectRatio: 1 / aspect,
           child: switch (model) {
             final model? => StillMuscleModel(
               model: model,
               back: back,
               base: Color.lerp(p.surface, p.lineStrong, 0.25)!,
               colors: colors,
-              zoom: _fill,
+              zoom: fill,
             ),
             null => const FittedBox(child: _SkeletonFigure()),
           },

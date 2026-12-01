@@ -26,7 +26,7 @@ void main() {
   final l10n = AppLocalizationsEn();
 
   group('texts', () {
-    test('each scheme says what it adds; the default says so', () {
+    test('each scheme says what it adds', () {
       expect(
         [
           for (final scheme in WarmupScheme.values)
@@ -34,11 +34,21 @@ void main() {
         ],
         [
           'No warm-up sets',
-          '1 set',
-          '2 sets · default',
+          '1 set · 60 % × 6',
+          '2 sets · 50 % × 8, 75 % × 4',
           '3 sets',
           'Your own sets',
         ],
+      );
+    });
+
+    test('the default scheme says so in its name', () {
+      expect(
+        [
+          for (final scheme in WarmupScheme.values)
+            l10n.warmupSchemeName(scheme),
+        ],
+        ['Off', 'Light', 'Standard (default)', 'Full', 'Advanced'],
       );
     });
 
@@ -52,35 +62,13 @@ void main() {
           WarmupStep(50, 8),
           WarmupStep(70, 5),
         ]),
-        '50 % × 8 · 70 % × 5',
-      );
-    });
-
-    test('the error names only the fields out of range', () {
-      expect(l10n.warmupStepError(const {}), isNull);
-      expect(
-        l10n.warmupStepError({WarmupStepIssue.percentOutOfRange}),
-        'Enter a percent from 10 to 95',
-      );
-      expect(
-        l10n.warmupStepError({WarmupStepIssue.repsOutOfRange}),
-        'Enter reps from 1 to 20',
-      );
-      expect(
-        l10n.warmupStepError({
-          WarmupStepIssue.percentOutOfRange,
-          WarmupStepIssue.repsOutOfRange,
-        }),
-        'Enter a percent from 10 to 95 and reps from 1 to 20',
+        'Your own sets · 50 % × 8, 70 % × 5',
       );
     });
 
     test('the example lifts 80 kg, or 175 lb rounded to 5 lb', () {
       final steps = WarmupScheme.standard.presetSteps;
-      expect(
-        l10n.warmupExampleText(WarmupScheme.standard, WeightUnit.kg),
-        'Standard · Bench Press at 80 kg',
-      );
+      expect(l10n.warmupExampleText(WeightUnit.kg), 'Bench Press at 80 kg');
       expect(
         [
           for (final set in warmupExample(steps, WeightUnit.kg))
@@ -88,10 +76,7 @@ void main() {
         ],
         ['40 kg × 8', '60 kg × 4'],
       );
-      expect(
-        l10n.warmupExampleText(WarmupScheme.standard, WeightUnit.lb),
-        'Standard · Bench Press at 175 lb',
-      );
+      expect(l10n.warmupExampleText(WeightUnit.lb), 'Bench Press at 175 lb');
       expect(
         [
           for (final set in warmupExample(steps, WeightUnit.lb))
@@ -194,7 +179,7 @@ void main() {
 
     testWidgets('a preset shows its example; Off shows none', (tester) async {
       await pump(tester, const WarmupSettings());
-      expect(find.text('Standard · Bench Press at 80 kg'), findsOneWidget);
+      expect(find.text('Bench Press at 80 kg'), findsOneWidget);
       expect(find.text('40 kg × 8'), findsOneWidget);
       expect(find.text('50 %'), findsOneWidget);
 
@@ -238,36 +223,83 @@ void main() {
       );
     });
 
-    testWidgets('an invalid value shows one line and is not saved', (
+    testWidgets('the schemes are one grouped card of two-line options', (
       tester,
     ) async {
-      await pump(
-        tester,
-        const WarmupSettings(
-          scheme: WarmupScheme.custom,
-          custom: [WarmupStep(50, 8)],
-        ),
-      );
-      await tester.enterText(find.byType(TextField).first, '98');
-      await tester.pump();
-      expect(find.text('Enter a percent from 10 to 95'), findsOneWidget);
-      expect(
-        [
-          for (final box in tester.widgetList<ForgeNumberField>(
-            find.byType(ForgeNumberField),
-          ))
-            box.invalid,
-        ],
-        [true, false],
-      );
-      verifyNever(() => cubit.update(any()));
+      await pump(tester, const WarmupSettings(), entitlement: free);
 
-      await tester.enterText(find.byType(TextField).last, '25');
-      await tester.pump();
-      expect(
-        find.text('Enter a percent from 10 to 95 and reps from 1 to 20'),
-        findsOneWidget,
+      expect(find.byType(ListRowCard), findsOneWidget);
+      expect(find.byType(ListRow), findsNWidgets(WarmupScheme.values.length));
+      expect(find.text('Standard (default)'), findsOneWidget);
+      expect(find.text('2 sets · 50 % × 8, 75 % × 4'), findsOneWidget);
+      expect(find.text('Your own sets'), findsOneWidget);
+      final selected = [
+        for (final radio in tester.widgetList<RadioMark>(
+          find.byType(RadioMark),
+        ))
+          radio.selected,
+      ];
+      expect(selected, [false, false, true, false, false]);
+    });
+
+    group('the advanced sets', () {
+      const own = WarmupSettings(
+        scheme: WarmupScheme.custom,
+        custom: [WarmupStep(50, 8), WarmupStep(75, 4)],
       );
+
+      List<WarmupStep> saved() =>
+          (verify(() => cubit.update(captureAny())).captured.single
+                  as UserSettings)
+              .warmups
+              .custom;
+
+      testWidgets('each set is a row with steppers for percent and reps', (
+        tester,
+      ) async {
+        await pump(tester, own);
+
+        expect(find.text('Advanced sets'), findsOneWidget);
+        expect(find.text('of your first working set'), findsOneWidget);
+        expect(find.text('Set 1'), findsOneWidget);
+        expect(find.text('Set 2'), findsOneWidget);
+        expect(find.byType(StepperField), findsNWidgets(4));
+        expect(find.byType(TextField), findsNWidgets(4));
+        final fields = tester.widgetList<StepperField>(
+          find.byType(StepperField),
+        );
+        expect([for (final field in fields) field.value], [50, 8, 75, 4]);
+      });
+
+      testWidgets('a stepped value is saved in its set', (tester) async {
+        await pump(tester, own);
+
+        tester
+            .widget<StepperField>(find.byType(StepperField).first)
+            .onChanged(55);
+        expect(saved(), const [WarmupStep(55, 8), WarmupStep(75, 4)]);
+      });
+
+      testWidgets('a value outside its limits is not saved', (tester) async {
+        await pump(tester, own);
+
+        final percent = tester.widget<StepperField>(
+          find.byType(StepperField).first,
+        );
+        percent.onChanged(98);
+        percent.onChanged(null);
+        tester
+            .widget<StepperField>(find.byType(StepperField).at(1))
+            .onChanged(21);
+        verifyNever(() => cubit.update(any()));
+      });
+
+      testWidgets('adding a set appends the next one', (tester) async {
+        await pump(tester, own);
+
+        await tester.tap(find.text('Add warm-up set'));
+        expect(saved(), [...own.custom, nextWarmupStep(own.custom)]);
+      });
     });
 
     testWidgets('a scope is chosen with the segmented control', (tester) async {
@@ -334,7 +366,18 @@ void main() {
           'Premium and a tap opens the paywall', (tester) async {
         await pump(tester, advanced, entitlement: free);
         expect(find.byType(LockedContent), findsOneWidget);
-        expect(find.text('Advanced sets are Premium'), findsOneWidget);
+        expect(find.text('Editing your sets is Premium'), findsOneWidget);
+        expect(find.text('Your sets stay in use.'), findsOneWidget);
+
+        // The title stays sharp; only the sets sit under the blur.
+        Finder blurred(String text) => find.descendant(
+          of: find.byType(ImageFiltered),
+          matching: find.text(text),
+        );
+        expect(find.text('Advanced sets'), findsOneWidget);
+        expect(blurred('Advanced sets'), findsNothing);
+        expect(blurred('Set 1'), findsOneWidget);
+        expect(blurred('Editing your sets is Premium'), findsNothing);
 
         await tester.tap(find.text('Get Premium'));
         await tester.pumpAndSettle();

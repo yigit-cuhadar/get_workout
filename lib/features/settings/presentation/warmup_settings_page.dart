@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../analytics/domain/analytics.dart';
+import '../../exercises/presentation/vocabulary_labels.dart';
 import '../../subscription/presentation/premium.dart';
 import '../../workout/domain/warmups.dart';
 import '../../workout/presentation/widgets/set_bubble.dart';
@@ -26,21 +27,31 @@ extension WarmupText on AppLocalizations {
     WarmupScheme.custom => warmupSchemeCustom,
   };
 
-  /// What [scheme] adds, after its name: `2 sets · default`, or the
-  /// [custom] sets once there are some.
-  String warmupSchemeValue(WarmupScheme scheme, List<WarmupStep> custom) {
-    if (scheme == WarmupScheme.off) return warmupSchemeOffHint;
-    if (scheme == WarmupScheme.custom) {
-      return custom.isEmpty ? warmupSchemeCustomHint : warmupStepsText(custom);
-    }
-    final sets = warmupSets(scheme.presetSteps.length);
-    return scheme == const WarmupSettings().scheme ? warmupDefault(sets) : sets;
-  }
+  /// An option's name; the default one says so.
+  String warmupSchemeName(WarmupScheme scheme) =>
+      scheme == const WarmupSettings().scheme
+      ? warmupSchemeDefault(warmupSchemeLabel(scheme))
+      : warmupSchemeLabel(scheme);
 
-  /// `50 % × 8 · 75 % × 4`.
-  String warmupStepsText(List<WarmupStep> steps) =>
-      [for (final step in steps) warmupStep(step.percent, step.reps)]
-          .join(' · ');
+  /// What [scheme] adds, under its name: its sets, listed while there are
+  /// at most two, or the [custom] sets once there are some.
+  String warmupSchemeValue(WarmupScheme scheme, List<WarmupStep> custom) {
+    String steps(List<WarmupStep> steps) => inlineList([
+      for (final step in steps) warmupStep(step.percent, step.reps),
+    ]);
+    switch (scheme) {
+      case WarmupScheme.off:
+        return warmupSchemeOffHint;
+      case WarmupScheme.custom:
+        return custom.isEmpty
+            ? warmupSchemeCustomHint
+            : warmupHintWith(warmupSchemeCustomHint, steps(custom));
+      default:
+        final preset = scheme.presetSteps;
+        final sets = warmupSets(preset.length);
+        return preset.length > 2 ? sets : warmupHintWith(sets, steps(preset));
+    }
+  }
 
   String warmupScopeLabel(WarmupScope scope) => switch (scope) {
     WarmupScope.every => warmupScopeEvery,
@@ -56,37 +67,11 @@ extension WarmupText on AppLocalizations {
           warmupScopeLabel(settings.scope),
         );
 
-  /// The line under a custom set, naming only what is out of range; null
-  /// when nothing is.
-  String? warmupStepError(Set<WarmupStepIssue> issues) {
-    final percent = issues.contains(WarmupStepIssue.percentOutOfRange);
-    final reps = issues.contains(WarmupStepIssue.repsOutOfRange);
-    return switch ((percent, reps)) {
-      (true, true) => warmupBothError(
-        WarmupLimits.minPercent,
-        WarmupLimits.maxPercent,
-        WarmupLimits.minReps,
-        WarmupLimits.maxReps,
-      ),
-      (true, false) => warmupPercentError(
-        WarmupLimits.minPercent,
-        WarmupLimits.maxPercent,
-      ),
-      (false, true) => warmupRepsError(
-        WarmupLimits.minReps,
-        WarmupLimits.maxReps,
-      ),
-      (false, false) => null,
-    };
-  }
-
-  /// The example of a preset [scheme]: `Standard · Bench Press at 80 kg`.
-  String warmupExampleText(WarmupScheme scheme, WeightUnit unit) =>
-      warmupExampleTitle(
-        warmupSchemeLabel(scheme),
-        _weight(warmupExampleWorking(unit)),
-        unit == WeightUnit.kg ? unitKg : unitLb,
-      );
+  /// The example's title: `Bench Press at 80 kg`.
+  String warmupExampleText(WeightUnit unit) => warmupExampleTitle(
+    _weight(warmupExampleWorking(unit)),
+    unit == WeightUnit.kg ? unitKg : unitLb,
+  );
 
   /// `40 kg × 8`.
   String warmupExampleSetText(WarmupExampleSet set, WeightUnit unit) =>
@@ -146,47 +131,52 @@ class WarmupSettingsPage extends StatelessWidget {
 
           final scheme = warmups.scheme;
           final locked = context.watchPremium() == PremiumStatus.free;
+
+          Future<void> select(WarmupScheme option) async {
+            if (option != WarmupScheme.custom) {
+              set(warmups.copyWith(scheme: option));
+              return;
+            }
+            if (option != scheme &&
+                !(await _unlocked(context) && context.mounted)) {
+              return;
+            }
+            // The settings may have changed under the paywall.
+            final fresh = cubit.state.settings;
+            unawaited(
+              cubit.update(fresh.copyWith(warmups: fresh.warmups.toCustom())),
+            );
+            unawaited(cubit.tipSeen(Tip.autoWarmups));
+          }
+
           return ListView(
             padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
             children: [
               SettingsColumn(
                 children: [
-                  ChoiceGrid.list(
-                    form: ChoiceListForm.inline,
-                    options: [
+                  ListRowCard(
+                    children: [
                       for (final option in WarmupScheme.values)
-                        ChoiceOption(
-                          label: l10n.warmupSchemeLabel(option),
-                          hint: l10n.warmupSchemeValue(option, warmups.custom),
-                          // At the row's end, so it never wraps under the label.
-                          trailing: locked && option == WarmupScheme.custom
-                              ? ForgeTag(
-                                  l10n.cataloguePremium,
-                                  kind: ForgeTagKind.premium,
-                                )
-                              : null,
+                        Semantics(
+                          inMutuallyExclusiveGroup: true,
+                          checked: option == scheme,
+                          child: ListRow(
+                            leading: RadioMark(selected: option == scheme),
+                            title: l10n.warmupSchemeName(option),
+                            detail: l10n.warmupSchemeValue(
+                              option,
+                              warmups.custom,
+                            ),
+                            trailing: locked && option == WarmupScheme.custom
+                                ? ForgeTag(
+                                    l10n.cataloguePremium,
+                                    kind: ForgeTagKind.premium,
+                                  )
+                                : null,
+                            onTap: () => select(option),
+                          ),
                         ),
                     ],
-                    selected: WarmupScheme.values.indexOf(scheme),
-                    onSelected: (i) async {
-                      final option = WarmupScheme.values[i];
-                      if (option == WarmupScheme.custom) {
-                        if (option != scheme &&
-                            !(await _unlocked(context) && context.mounted)) {
-                          return;
-                        }
-                        // The settings may have changed under the paywall.
-                        final fresh = cubit.state.settings;
-                        unawaited(
-                          cubit.update(
-                            fresh.copyWith(warmups: fresh.warmups.toCustom()),
-                          ),
-                        );
-                        unawaited(cubit.tipSeen(Tip.autoWarmups));
-                      } else {
-                        set(warmups.copyWith(scheme: option));
-                      }
-                    },
                   ),
                   switch (scheme) {
                     WarmupScheme.off => null,
@@ -241,7 +231,7 @@ class _Example extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final style = ForgeStyle.of(context);
     return SectionCard.plain(
-      title: l10n.warmupExampleText(scheme, unit),
+      title: l10n.warmupExampleText(unit),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Gap.sm,
@@ -291,8 +281,8 @@ class _WarmupBubble extends StatelessWidget {
 }
 
 /// The advanced sets, each edited in its row, removed while another is left,
-/// and added up to [WarmupLimits.maxSets]. While [locked] they are blurred
-/// behind a Get Premium prompt.
+/// and added up to [WarmupLimits.maxSets]. While [locked] the rows are
+/// blurred behind a Get Premium prompt, under their sharp title.
 class _CustomSets extends StatelessWidget {
   const _CustomSets({
     required this.steps,
@@ -307,23 +297,23 @@ class _CustomSets extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return LockedContent(
-      locked: locked,
-      title: l10n.warmupAdvancedLocked,
-      actionLabel: l10n.premiumGet,
-      onAction: () =>
-          unawaited(context.unlockPremium(PremiumFeature.warmupAdvanced)),
-      child: SectionCard.plain(
-        title: l10n.warmupCustomTitle,
-        note: l10n.warmupCustomDetail,
+    return SectionCard.plain(
+      title: l10n.warmupCustomTitle,
+      note: l10n.warmupCustomDetail,
+      child: LockedContent(
+        locked: locked,
+        title: l10n.warmupAdvancedLocked,
+        detail: l10n.warmupAdvancedLockedDetail,
+        actionLabel: l10n.premiumGet,
+        onAction: () =>
+            unawaited(context.unlockPremium(PremiumFeature.warmupAdvanced)),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: Gap.xs,
           children: [
             for (final (i, step) in steps.indexed)
               _StepRow(
-                // Rows are made anew when one is added or removed.
-                key: ValueKey((steps.length, i)),
+                number: i + 1,
                 step: step,
                 onChanged: (changed) => onChanged([
                   for (final (j, other) in steps.indexed)
@@ -349,17 +339,17 @@ class _CustomSets extends StatelessWidget {
   }
 }
 
-/// One custom warm-up set: its percentage and reps, each checked against
-/// [WarmupLimits] as typed; [onChanged] gets it only while valid, and one
-/// line under the row names what is out of range.
-class _StepRow extends StatefulWidget {
+/// One advanced set: `Set 1  [− 50 % +]  ×  [− 8 reps +]  ✕`. A typed value
+/// outside [WarmupLimits] is not kept.
+class _StepRow extends StatelessWidget {
   const _StepRow({
-    super.key,
+    required this.number,
     required this.step,
     required this.onChanged,
     required this.onRemove,
   });
 
+  final int number;
   final WarmupStep step;
   final ValueChanged<WarmupStep> onChanged;
 
@@ -367,91 +357,65 @@ class _StepRow extends StatefulWidget {
   final VoidCallback? onRemove;
 
   @override
-  State<_StepRow> createState() => _StepRowState();
-}
-
-class _StepRowState extends State<_StepRow> {
-  late final _percent = TextEditingController(text: '${widget.step.percent}');
-  late final _reps = TextEditingController(text: '${widget.step.reps}');
-  Set<WarmupStepIssue> _issues = const {};
-
-  @override
-  void dispose() {
-    _percent.dispose();
-    _reps.dispose();
-    super.dispose();
-  }
-
-  void _changed() {
-    // Unreadable text is out of range.
-    final step = WarmupStep(
-      int.tryParse(_percent.text) ?? 0,
-      int.tryParse(_reps.text) ?? 0,
-    );
-    final issues = validateWarmupStep(step);
-    setState(() => _issues = issues);
-    if (issues.isEmpty) widget.onChanged(step);
-  }
-
-  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final style = ForgeStyle.of(context);
-    final colors = style.colors;
-    final unitStyle = Theme.of(context).textTheme.labelMedium!
-        .copyWith(fontWeight: FontWeight.w400, color: colors.inkMuted);
-    Widget field(
-      TextEditingController controller,
-      String label,
-      WarmupStepIssue issue,
-    ) => Expanded(
-      child: LayoutBuilder(
-        builder: (context, constraints) => ForgeNumberField.tall(
-          label: label,
-          width: constraints.maxWidth,
-          controller: controller,
-          invalid: _issues.contains(issue),
-          onChanged: (_) => _changed(),
-        ),
+    final muted = Theme.of(context).textTheme.bodySmall!
+        .copyWith(color: ForgeStyle.of(context).colors.inkMuted);
+    Widget field({
+      required int value,
+      required String unit,
+      required int min,
+      required int max,
+      required int increment,
+      required ValueChanged<int> onValue,
+    }) => Expanded(
+      child: StepperField(
+        compact: true,
+        value: value.toDouble(),
+        unit: unit,
+        step: increment.toDouble(),
+        min: min.toDouble(),
+        max: max.toDouble(),
+        onChanged: (typed) {
+          final next = typed?.round();
+          if (next != null && next >= min && next <= max) onValue(next);
+        },
       ),
     );
-    final error = l10n.warmupStepError(_issues);
-    final remove = widget.onRemove;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Row(
       spacing: Gap.xs,
       children: [
-        Row(
-          spacing: Gap.sm,
-          children: [
-            _WarmupBubble(l10n),
-            field(
-              _percent,
-              l10n.warmupPercent,
-              WarmupStepIssue.percentOutOfRange,
-            ),
-            Text(l10n.warmupPercentUnit, style: unitStyle),
-            field(_reps, l10n.warmupReps, WarmupStepIssue.repsOutOfRange),
-            Text(l10n.warmupRepsUnit, style: unitStyle),
-            ForgeIconButton(
-              icon: ForgeIcons.close,
-              label: l10n.warmupRemoveSet,
-              onPressed: remove,
-            ),
-          ],
-        ),
-        if (error != null)
-          Padding(
-            // Under the fields, past the bubble.
-            padding: const EdgeInsetsDirectional.only(
-              start: SetBubble.smallDiameter + Gap.sm,
-            ),
-            child: Text(
-              error,
-              style: Theme.of(context).textTheme.labelMedium!
-                  .copyWith(fontWeight: FontWeight.w400, color: colors.danger),
-            ),
+        // A fixed width keeps the steppers of every row aligned.
+        SizedBox(
+          width: 40,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(l10n.warmupSetNumber(number), style: muted),
           ),
+        ),
+        field(
+          value: step.percent,
+          unit: l10n.warmupPercentUnit,
+          min: WarmupLimits.minPercent,
+          max: WarmupLimits.maxPercent,
+          increment: 5,
+          onValue: (percent) => onChanged(WarmupStep(percent, step.reps)),
+        ),
+        Text('×', style: muted),
+        field(
+          value: step.reps,
+          unit: l10n.warmupRepsUnit,
+          min: WarmupLimits.minReps,
+          max: WarmupLimits.maxReps,
+          increment: 1,
+          onValue: (reps) => onChanged(WarmupStep(step.percent, reps)),
+        ),
+        ForgeIconButton(
+          icon: ForgeIcons.close,
+          label: l10n.warmupRemoveSet,
+          onPressed: onRemove,
+        ),
       ],
     );
   }

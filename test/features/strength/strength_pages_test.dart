@@ -310,6 +310,13 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Get Premium'), findsOneWidget);
+      // The title stays sharp; only the plot sits under the blur.
+      final blurred = find.descendant(
+        of: find.byType(ImageFiltered),
+        matching: find.text('Estimated 1RM'),
+      );
+      expect(blurred, findsNothing);
+      expect(find.text('Estimated 1RM'), findsOneWidget);
       await tester.tap(find.text('All'));
       verify(() => strength.selectRange(StrengthRange.all)).called(1);
     });

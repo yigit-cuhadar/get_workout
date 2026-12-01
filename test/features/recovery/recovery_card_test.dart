@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_purchases/forge_purchases.dart';
 import 'package:forge_ui/forge_ui.dart';
+import 'package:get_workout/app/router.dart';
 import 'package:get_workout/app/theme.dart';
 import 'package:get_workout/features/analytics/domain/analytics.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
@@ -84,6 +85,10 @@ void main() {
           builder: (_, _) => const Scaffold(body: RecoveryCard()),
         ),
         GoRoute(path: '/paywall', builder: (_, _) => const Text('at /paywall')),
+        GoRoute(
+          path: Routes.recovery,
+          builder: (_, _) => const Text('at the recovery page'),
+        ),
       ],
     );
     addTearDown(router.dispose);
@@ -134,41 +139,30 @@ void main() {
     expect(find.text('Everything is ready'), findsOneWidget);
   });
 
-  testWidgets('a tap lists the muscles by state with their time', (
-    tester,
-  ) async {
+  testWidgets('a tap opens the recovery page', (tester) async {
     show(ready(4));
     await pump(tester);
 
     await tester.tap(find.text('Chest tired · ready in about 54 h'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(ForgeBottomSheet), findsOneWidget);
-    final sheet = find.byType(ForgeBottomSheet);
-    Finder inSheet(String text) =>
-        find.descendant(of: sheet, matching: find.text(text));
-    expect(inSheet('Recovery'), findsOneWidget);
-    expect(inSheet('Tired'), findsOneWidget);
-    expect(inSheet('Recovering'), findsOneWidget);
-    expect(inSheet('Ready'), findsOneWidget);
-    expect(inSheet('Chest'), findsOneWidget);
-    expect(inSheet('Ready in about 54 h'), findsOneWidget);
-    expect(inSheet('Triceps'), findsOneWidget);
-    expect(inSheet('Ready in about 24 h'), findsOneWidget);
-    expect(inSheet('Lats'), findsOneWidget);
+    expect(find.text('at the recovery page'), findsOneWidget);
   });
 
-  testWidgets('a free user sees the real card blurred behind the lock, and '
-      'its button opens the paywall', (tester) async {
+  testWidgets('a free user sees the models behind the lock, the key and a '
+      'line naming no muscle; Get Premium opens the paywall', (tester) async {
     show(ready(4));
     await pump(tester, premium: const EntitlementInactive());
 
+    expect(find.text('Recovery'), findsOneWidget);
     expect(find.text('Your recovery map'), findsOneWidget);
     expect(
       find.text('See which muscles are ready to train with Premium.'),
       findsOneWidget,
     );
-    expect(find.text('Chest tired · ready in about 54 h'), findsOneWidget);
+    expect(find.text('Tired'), findsOneWidget);
+    expect(find.text('Which muscles are ready to train today'), findsOneWidget);
+    expect(find.textContaining('ready in about'), findsNothing);
 
     await tester.tap(find.text('Get Premium'));
     await tester.pumpAndSettle();
@@ -180,6 +174,18 @@ void main() {
         {'feature': 'recovery'},
       ],
     ]);
+  });
+
+  testWidgets('a free user can still open the page from the card', (
+    tester,
+  ) async {
+    show(ready(4));
+    await pump(tester, premium: const EntitlementInactive());
+
+    await tester.tap(find.text('Which muscles are ready to train today'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('at the recovery page'), findsOneWidget);
   });
 
   testWidgets('an unknown status shows the title only, no lock', (
