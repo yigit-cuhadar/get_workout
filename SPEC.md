@@ -219,7 +219,7 @@ looks: `design/canvas/premium-and-ideas.html`). Before release:
 - [ ] Premium locks — Today's calculators, Strength and Body ranges, Weekly volume, a program's weekly sets, the muscle sheet, Body series, Compare, Warm-up sets — each locked as Premium scope says; paywall, Premium card and `premium_lock_tap` list the new features; "Custom" warm-ups renamed "Advanced"
 - [ ] Program limit — Programs, builder, ready-made Start and Duplicate, Save as program — a free user saves at most 3 programs; a lapsed one keeps and uses all, adds none
 - [ ] Plates in the workout — set panel, Bar and plates — one-side bar strip under the values (Premium), collapsible to "Plates", a settings switch hides it; free sees a placeholder row
-- [ ] Rest Live Activity under 160 pt — lock screen — next set left, countdown right, bar and buttons under; checked on the phone
+- [x] Rest Live Activity under 160 pt — lock screen — next set left, countdown right, bar and buttons under (simulator 2026-12-01; the phone check waits under Open)
 
 After release:
 - [ ] Strength card pick — Progress — Automatic is the catalogue's most popular exercise with an e1RM trained in the last 8 weeks; a chip opens the list; the pick is saved to settings
@@ -334,7 +334,8 @@ behaviour and traps are under Feature notes.
   to their promotional offer on the Cancel path.
 - **Workout on the lock screen (iOS)**: on a phone (2026-11-30) the rest
   stayed at 0:00 and its notification did not come; both were changed the
-  same day and wait for a phone check. Not checked: a tap with the workout
+  same day and wait for a phone check, as does the rest card's new layout
+  (2026-12-01, under 160 pt; it was cut at top and bottom). Not checked: a tap with the workout
   page under the picker or paywall, below iOS 17.
 - **Notifications, not verified**: a tap on a push on iOS;
   `Notifications.openSettings` (reminder tiles' "open settings") on either

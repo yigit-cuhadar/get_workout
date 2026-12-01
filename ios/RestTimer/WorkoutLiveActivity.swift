@@ -136,50 +136,45 @@ struct SetCard: View {
   }
 }
 
-/// During a rest: the set that follows it laid out as on the SetCard, so
-/// the card already reads as that set when the countdown reaches zero
-/// with the app suspended (iOS redraws it on the stale date only when it
-/// gets to it); under it the rest's title, a bar emptying over it and the
-/// countdown, then −15 s, +15 s and Skip (iOS 17+). With no set left, the
-/// rest's detail ("Back to your workout") stands in for it.
+/// During a rest: the rest's title over the set that follows it on the
+/// left, so the card already reads as that set when the countdown reaches
+/// zero with the app suspended (iOS redraws it on the stale date only when
+/// it gets to it); the countdown large on the right; under them a bar
+/// emptying over the rest, then −15 s, +15 s and Skip (iOS 17+). With no
+/// set left, the rest's detail ("Back to your workout") stands in for it.
+/// iOS gives a lock-screen activity at most 160 pt and cuts the rest off at
+/// top and bottom, so this card stays near 150 pt and its text does not
+/// grow past the large size.
 struct RestCard: View {
   let state: WorkoutActivityContent
   let rest: WorkoutActivityContent.Rest
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 10) {
-      HStack(spacing: 10) {
-        AppMark()
-        Text(state.set?.position ?? "").lineLimit(1).foregroundStyle(.secondary)
-        Spacer(minLength: 8)
-      }
-      .font(.subheadline)
-      VStack(alignment: .leading, spacing: 4) {
-        Text(state.set?.exercise ?? rest.detail ?? state.name)
-          .font(.title3.weight(.semibold)).lineLimit(1)
-        if let set = state.set {
-          HStack(spacing: 12) {
+    VStack(alignment: .leading, spacing: 8) {
+      HStack(alignment: .top, spacing: 12) {
+        VStack(alignment: .leading, spacing: 2) {
+          Text(rest.title).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+          Text(state.set?.exercise ?? rest.detail ?? state.name)
+            .font(.headline).lineLimit(1)
+          if let set = state.set {
             Text(set.line).font(.subheadline).monospacedDigit().lineLimit(1)
               .foregroundStyle(.secondary)
-            Spacer(minLength: 0)
-            SetDots(done: set.done).fixedSize()
           }
         }
-      }
-      HStack(spacing: 10) {
-        Text(rest.title).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
-        RestBar(rest: rest)
+        Spacer(minLength: 0)
         // Not RestClock: its scaling down shrank the digits here.
         let now = Date()
         Text(timerInterval: now...max(now, rest.endsAt), countsDown: true, showsHours: false)
-          .font(.title3.monospacedDigit())
+          .font(.system(size: 36, weight: .medium).monospacedDigit())
           .multilineTextAlignment(.trailing)
-          .frame(width: 84, alignment: .trailing)
+          .frame(width: 104, alignment: .trailing)
       }
+      RestBar(rest: rest)
       if #available(iOS 17.0, *) {
         RestButtons(rest: rest)
       }
     }
+    .dynamicTypeSize(...DynamicTypeSize.large)
   }
 }
 
@@ -202,7 +197,7 @@ struct RestButtons: View {
       .lineLimit(1)
       .minimumScaleFactor(0.7)
       .foregroundStyle(main ? Color.black : Color.white)
-      .frame(maxWidth: .infinity, minHeight: 40)
+      .frame(maxWidth: .infinity, minHeight: 36)
       .background(Capsule().fill(main ? Color.white : ActivityColors.button))
   }
 }
