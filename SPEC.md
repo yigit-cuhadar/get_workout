@@ -169,6 +169,22 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   SHA-1 are on the prod Firebase Android app; App Check's Play Integrity is
   registered on prod, its Cloud project linked in Play Console. Apple
   Developer team A8J42TV74R.
+- **Play Console set-up** (2026-12-01): no ads, no advertising ID (the
+  manifest removes AD_ID); sign-in details give reviewers a prod email
+  account with promotional Premium (LOCAL.md); Health apps: Activity and
+  fitness, Nutrition and weight management, each Health Connect read
+  permission explained as shown only, never stored; target age 13+; IARC
+  "all other apps" with digital purchases; trader status confirmed with
+  the Terms URL; account deletion link is the policy's `#delete`. Data
+  safety declares, all collected, none shared, encrypted in transit:
+  approximate location, name, email, user IDs, purchase history, health
+  and fitness info, photos, in-app messages (support), app interactions,
+  other user content, crash logs, diagnostics and device IDs; only user
+  IDs, purchase history, fitness info and device IDs are required. The
+  listing (title, short and full description, icon, feature graphic, the
+  App Store screenshots padded to 2:1) is set through the Play API;
+  category Health & Fitness; contact getworkout.support@gmail.com and the
+  `/support` page.
 - **Exercise animations**: every exercise is a skeletal animation on the
   app's own body model, not video; Claude writes them all. How recipes are
   written and checked: `workflow/animations.md`. One recipe file per
