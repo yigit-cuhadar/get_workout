@@ -8,11 +8,12 @@ the sections they point to.
 Updated 2026-12-01. Keep this block and Open true with every change.
 
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
-  1.0.0 is in App Review with build 298 (Forge v0.70.0), resubmitted
-  2026-11-30 in place of build 7, which could not draw the last 16
-  animations. All 419 live exercises have an approved animation, on dev and
+  1.0.0 is in App Review with build 326 (Forge v0.80.0, all of Group 16
+  and the owner's 2026-12-01 findings), resubmitted 2026-12-01 in place of
+  build 298 after the owner tried 326 on TestFlight and approved it. All 419 live exercises have an approved animation, on dev and
   prod (2026-11-30). Google Play
-  (2026-11-30): the app exists, version code 297 is on Internal testing and
+  (2026-12-01): version code 326 is on Internal testing and, as a draft
+  (the app is unpublished, so only drafts), on Closed testing;
   Play billing is set up; nothing of it is tried on an Android device yet. `functions/` uses forge_functions' release asset. Forge
   v0.68.0's functions and admin panel are deployed to dev and prod
   (2026-11-30); the dev Paywall test card is filled. Second gym test fixes
@@ -20,16 +21,13 @@ Updated 2026-12-01. Keep this block and Open true with every change.
   dismissal, rest notification scheduled at rest start, set-first rest card,
   weekly sets by training days, supersets as one block, no workout volume in
   kg) are checked on the simulator, not on the phone. Group 16 is on main
-  in full (Forge v0.80.0), checked on the simulator 2026-12-01; build 313
-  (its release part only) is on TestFlight for the owner to try. 1.0.0 is
-  not released before Group 16 (owner, 2026-12-01).
+  in full (Forge v0.80.0), checked on the simulator 2026-12-01 and tried by
+  the owner on TestFlight (build 326).
 - **Next**:
-  1. A TestFlight build of all of Group 16 for the owner to try, then,
-     once the owner says so, to App Review in place of build 298
-     (Operations › TestFlight).
-  2. The App Review result, then what waits on it (Open › Waits outside).
-  3. Google Play: the closed test, once the owner has filled the Play
-     Console forms and found its testers (Open › Waits on the owner ›
+  1. The App Review result, then what waits on it (Open › Waits outside).
+  2. Google Play: the closed test (326 is its draft release), once the
+     owner has filled the Play Console forms, added its testers and rolled
+     the draft out (Open › Waits on the owner ›
      Google Play).
 - **Waits on the owner**: rest alert and rest card on the phone; Apple trader
   status for the EU; two playback details to draw and ask; real-device
@@ -355,7 +353,7 @@ behaviour and traps are under Feature notes.
 
 ### Waits outside
 
-- **App Review of 1.0.0 (build 298)**: resubmitted 2026-11-30 with both
+- **App Review of 1.0.0 (build 326)**: resubmitted 2026-12-01 with both
   subscriptions, manual release, through the API (the version, the
   subscription group version and both subscription versions as review
   submission items). Record the result here and in Now.
