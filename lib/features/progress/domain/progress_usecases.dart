@@ -85,8 +85,91 @@ StrengthHighlight? strengthHighlight(
   );
 }
 
-/// A user's [strengthHighlight], and whether they have trained at all.
-typedef StrengthHighlights = ({StrengthHighlight? highlight, bool trained});
+/// How many weeks back the Strength card's choices reach.
+const strengthCardWeeks = 8;
+
+/// An exercise the Strength card can show: it has an estimated one-rep max
+/// and was trained, with one, in the last [strengthCardWeeks] weeks, in
+/// [sessions] workouts, the latest on [last].
+class StrengthCandidate extends Equatable {
+  const StrengthCandidate({
+    required this.exerciseId,
+    required this.sessions,
+    required this.last,
+  });
+
+  final String exerciseId;
+  final int sessions;
+  final DateTime last;
+
+  @override
+  List<Object?> get props => [exerciseId, sessions, last];
+}
+
+/// The [StrengthCandidate]s of [stats] as of [now], in no set order.
+List<StrengthCandidate> strengthCandidates(
+  Map<String, ExerciseStats> stats, {
+  required DateTime now,
+}) {
+  final start = DateTime(now.year, now.month, now.day - 7 * strengthCardWeeks);
+  return [
+    for (final MapEntry(key: id, value: stats) in stats.entries)
+      if ([
+            for (final point in stats.history)
+              if (point.bestE1rmKg != null && !point.date.isBefore(start))
+                point,
+          ]
+          case [..., final latest] && final recent)
+        StrengthCandidate(
+          exerciseId: id,
+          sessions: recent.length,
+          last: latest.date,
+        ),
+  ];
+}
+
+/// [candidates] in the order "Automatic" prefers them: the lowest
+/// catalogue popularity first, exercises without one (custom, retired)
+/// after, then the one trained last, then by id.
+List<StrengthCandidate> strengthCandidatesByPopularity(
+  Iterable<StrengthCandidate> candidates, {
+  required int? Function(String exerciseId) popularityOf,
+}) => [...candidates]
+  ..sort((a, b) {
+    final (pa, pb) = (popularityOf(a.exerciseId), popularityOf(b.exerciseId));
+    final byPopularity = switch ((pa, pb)) {
+      (null, null) => 0,
+      (null, _) => 1,
+      (_, null) => -1,
+      (final pa?, final pb?) => pa.compareTo(pb),
+    };
+    if (byPopularity != 0) return byPopularity;
+    final byDate = b.last.compareTo(a.last);
+    return byDate != 0 ? byDate : a.exerciseId.compareTo(b.exerciseId);
+  });
+
+/// A user's exercise stats as of [now], for the Strength card.
+class StrengthHighlights extends Equatable {
+  const StrengthHighlights(this.stats, {required this.now});
+
+  final Map<String, ExerciseStats> stats;
+  final DateTime now;
+
+  /// Whether the user has finished a workout.
+  bool get trained => stats.isNotEmpty;
+
+  List<StrengthCandidate> get candidates => strengthCandidates(stats, now: now);
+
+  /// The most recently trained exercise's [StrengthHighlight].
+  StrengthHighlight? get latest => strengthHighlight(stats, now: now);
+
+  /// [exerciseId]'s [StrengthHighlight]; null without an e1RM.
+  StrengthHighlight? of(String exerciseId) =>
+      strengthHighlight({exerciseId: ?stats[exerciseId]}, now: now);
+
+  @override
+  List<Object?> get props => [stats, now];
+}
 
 /// [StrengthHighlights] of user [String], again on every change.
 class WatchStrengthHighlights {
@@ -97,10 +180,5 @@ class WatchStrengthHighlights {
 
   Stream<StrengthHighlights> call(String uid) => _repository
       .watchAllStats(uid)
-      .map(
-        (stats) => (
-          highlight: strengthHighlight(stats, now: _clock()),
-          trained: stats.isNotEmpty,
-        ),
-      );
+      .map((stats) => StrengthHighlights(stats, now: _clock()));
 }

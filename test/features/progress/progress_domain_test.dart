@@ -94,15 +94,85 @@ void main() {
       }),
     );
 
-    final (:highlight, :trained) = await WatchStrengthHighlights(
+    final highlights = await WatchStrengthHighlights(
       repository,
       clock: () => DateTime(2026, 11, 13),
     )('u1').first;
     expect(
-      highlight,
+      highlights.latest,
       const StrengthHighlight(exerciseId: 'squat', e1rmKg: 100, trend: [100]),
     );
-    expect(trained, isTrue);
+    expect(highlights.of('squat'), highlights.latest);
+    expect(highlights.of('bench'), isNull);
+    expect(highlights.trained, isTrue);
+  });
+
+  group('strengthCandidates', () {
+    final now = DateTime(2026, 11, 13, 12);
+    ExerciseStats stats(List<(DateTime, double?)> points) => ExerciseStats(
+      history: [
+        for (final (date, kg) in points)
+          HistoryPoint(date: date, workoutId: 'w', bestE1rmKg: kg),
+      ],
+    );
+
+    test('e1RM exercises trained in the last 8 weeks, with their sessions', () {
+      final candidates = strengthCandidates({
+        // Midnight of September 18 is the first moment of the 8 weeks.
+        'squat': stats([
+          (DateTime(2026, 9, 17, 23), 100),
+          (DateTime(2026, 9, 18), 105),
+          (DateTime(2026, 11, 2), 110),
+        ]),
+        'bench': stats([(DateTime(2026, 11, 10), 90)]),
+        // Last trained before the 8 weeks, no e1RM at all.
+        'old': stats([(DateTime(2026, 9, 17), 80)]),
+        'plank': stats([(DateTime(2026, 11, 12), null)]),
+      }, now: now);
+
+      expect(
+        {for (final c in candidates) c.exerciseId: (c.sessions, c.last)},
+        {
+          'squat': (2, DateTime(2026, 11, 2)),
+          'bench': (1, DateTime(2026, 11, 10)),
+        },
+      );
+    });
+
+    test('none for no stats', () {
+      expect(strengthCandidates(const {}, now: now), isEmpty);
+    });
+  });
+
+  group('strengthCandidatesByPopularity', () {
+    StrengthCandidate candidate(String id, int day) => StrengthCandidate(
+      exerciseId: id,
+      sessions: 1,
+      last: DateTime(2026, 11, day),
+    );
+    final popularity = {'squat': 2, 'bench': 1, 'curl': 40, 'row': 40};
+
+    test('the lowest popularity first, custom after the catalogue', () {
+      final sorted = strengthCandidatesByPopularity([
+        candidate('custom_mine', 12),
+        candidate('curl', 3),
+        candidate('squat', 1),
+        candidate('bench', 2),
+      ], popularityOf: (id) => popularity[id]);
+      expect(
+        [for (final c in sorted) c.exerciseId],
+        ['bench', 'squat', 'curl', 'custom_mine'],
+      );
+    });
+
+    test('equal popularity goes to the one trained last, then by id', () {
+      final sorted = strengthCandidatesByPopularity([
+        candidate('row', 5),
+        candidate('curl', 5),
+        candidate('lat', 9),
+      ], popularityOf: (id) => id == 'lat' ? 40 : popularity[id]);
+      expect([for (final c in sorted) c.exerciseId], ['lat', 'curl', 'row']);
+    });
   });
 
   group('bodySnapshot', () {

@@ -136,12 +136,17 @@ class FirestoreSettingsRepository implements SettingsRepository {
       customTrapBarWeightKg: _barWeight(map['trapBarWeightKg']),
       customPlates: _plates(map['plates']),
       customTrackedMeasurements: _measurements(map['trackedMeasurements']),
+      strengthCardExerciseId: switch (map['strengthCardExerciseId']) {
+        final String id when id.isNotEmpty => id,
+        _ => null,
+      },
     );
   }
 
-  /// The week start, language, the plates switch and fold, bars, plates and
-  /// tracked measurements are written only while chosen or customised;
-  /// deleting them returns the user to the default. Seen tips are only ever added, by [markTipSeen].
+  /// The week start, language, the plates switch and fold, bars, plates,
+  /// tracked measurements and the Strength card's exercise are written only
+  /// while chosen or customised; deleting them returns the user to the
+  /// default. Seen tips are only ever added, by [markTipSeen].
   @override
   Future<Result<void>> markTipSeen(String uid, Tip tip) => guard(
     () => _user(uid).set({
@@ -205,6 +210,8 @@ class FirestoreSettingsRepository implements SettingsRepository {
             ?.map((measurement) => measurement.code)
             .toList() ??
         FieldValue.delete(),
+    'strengthCardExerciseId':
+        settings.strengthCardExerciseId ?? FieldValue.delete(),
   };
 
   /// Unknown codes are dropped; anything but a list reads as not chosen.

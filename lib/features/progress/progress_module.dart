@@ -29,6 +29,7 @@ class ProgressModule implements FeatureModule {
           watchAuthUser: sl(),
           watchHighlights: sl(),
           catalogue: sl(),
+          settings: sl(),
         ),
       )
       ..registerFactory(() => ProgressBodyCubit(bodyList: sl()))

@@ -341,6 +341,45 @@ void main() {
     );
   });
 
+  group('Strength card exercise', () {
+    test('is stored only when picked, and read back', () async {
+      final picked = defaults.withStrengthCardExercise('bench_press');
+
+      await repository.saveSettings('u1', picked);
+
+      final stored = (await user().get()).data()!['settings'] as Map;
+      expect(stored['strengthCardExerciseId'], 'bench_press');
+      expect(await repository.watchSettings('u1').first, picked);
+    });
+
+    test('automatic is absent, which clears an earlier pick', () async {
+      await repository.saveSettings(
+        'u1',
+        defaults.withStrengthCardExercise('bench_press'),
+      );
+
+      await repository.saveSettings(
+        'u1',
+        defaults.withStrengthCardExercise(null),
+      );
+
+      final stored = (await user().get()).data()!['settings'] as Map;
+      expect(stored.containsKey('strengthCardExerciseId'), isFalse);
+      final read = await repository.watchSettings('u1').first;
+      expect(read.strengthCardExerciseId, isNull);
+    });
+
+    test('anything but a name reads as automatic', () async {
+      for (final value in <Object>[1, '', true]) {
+        await user().set({
+          'settings': {'strengthCardExerciseId': value},
+        });
+        final read = await repository.watchSettings('u1').first;
+        expect(read.strengthCardExerciseId, isNull);
+      }
+    });
+  });
+
   group('rest timer', () {
     test('is stored and read back', () async {
       final settings = defaults.copyWith(
