@@ -158,7 +158,8 @@ class WarmupSettingsPage extends StatelessWidget {
                         ChoiceOption(
                           label: l10n.warmupSchemeLabel(option),
                           hint: l10n.warmupSchemeValue(option, warmups.custom),
-                          tag: locked && option == WarmupScheme.custom
+                          // At the row's end, so it never wraps under the label.
+                          trailing: locked && option == WarmupScheme.custom
                               ? ForgeTag(
                                   l10n.cataloguePremium,
                                   kind: ForgeTagKind.premium,

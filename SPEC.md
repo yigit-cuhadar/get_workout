@@ -5,7 +5,7 @@ the sections they point to.
 
 ## Now
 
-Updated 2026-11-30. Keep this block and Open true with every change.
+Updated 2026-12-01. Keep this block and Open true with every change.
 
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
   1.0.0 is in App Review with build 298 (Forge v0.70.0), resubmitted
@@ -19,12 +19,13 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   (2026-11-30, Forge v0.70.0: picker's Add above the keyboard, keyboard
   dismissal, rest notification scheduled at rest start, set-first rest card,
   weekly sets by training days, supersets as one block, no workout volume in
-  kg) are checked on the simulator, not on the phone.
+  kg) are checked on the simulator, not on the phone. Group 16's release
+  part (Premium locks, program limit, plates in the workout, rest Live
+  Activity; Forge v0.73.0) is on main, checked on the simulator
+  2026-12-01; 1.0.0 is not released before it (owner, 2026-12-01).
 - **Next**:
-  1. Group 16's release part (Features): Premium locks, the program limit,
-     the paywall's benefits and the rest Live Activity. 1.0.0 is not
-     released before them (owner, 2026-12-01): a build with them goes to
-     App Review in place of build 298. The rest of Group 16 follows the
+  1. A build with Group 16's release part to App Review in place of build
+     298 (Operations › TestFlight), then the rest of Group 16 after the
      release.
   2. The App Review result, then what waits on it (Open › Waits outside).
   3. Google Play: the closed test, once the owner has filled the Play
@@ -109,13 +110,12 @@ App-wide decisions only. How each feature behaves is under Feature notes.
     (entitlement or offering loading, offline, error) lets the user in until
     known or the next open.
   - Premium = program generator, 23 of 29 ready-made programs, and from
-    Group 16 (decided 2026-12-01, not built yet; until then the code gates
-    only the first two): calculators, the workout's plate breakdown, more
+    Group 16 (2026-12-01): calculators, the workout's plate breakdown, more
     than 3 saved programs, Strength and Body chart ranges beyond 2 weeks,
     sets per muscle beyond the three most trained and the 12-week volume
     trend, Body chart series beyond weight and body fat, measurement
     comparison against any day but the previous, the Advanced (formerly
-    Custom) warm-up scheme, smart progression and the recovery map. Free:
+    Custom) warm-up scheme, and later smart progression and the recovery map. Free:
     logging, history, calendar, exercises and custom exercises, the 3D
     model and animations, the summary's comparison, records, the Cardio
     and Steps charts, body measurements and photos with the previous day's
@@ -216,9 +216,9 @@ Group 15, exercise animations (Feature notes › Exercise animations, whose
 
 Group 16, Premium scope and new features (Feature notes › Premium scope;
 looks: `design/canvas/premium-and-ideas.html`). Before release:
-- [ ] Premium locks — Today's calculators, Strength and Body ranges, Weekly volume, a program's weekly sets, the muscle sheet, Body series, Compare, Warm-up sets — each locked as Premium scope says; paywall, Premium card and `premium_lock_tap` list the new features; "Custom" warm-ups renamed "Advanced"
-- [ ] Program limit — Programs, builder, ready-made Start and Duplicate, Save as program — a free user saves at most 3 programs; a lapsed one keeps and uses all, adds none
-- [ ] Plates in the workout — set panel, Bar and plates — one-side bar strip under the values (Premium), collapsible to "Plates", a settings switch hides it; free sees a placeholder row
+- [x] Premium locks — Today's calculators, Strength and Body ranges, Weekly volume, a program's weekly sets, the muscle sheet, Body series, Compare, Warm-up sets — each locked as Premium scope says; paywall, Premium card and `premium_lock_tap` list the new features; "Custom" warm-ups renamed "Advanced"
+- [x] Program limit — Programs, builder, ready-made Start and Duplicate, Save as program — a free user saves at most 3 programs; a lapsed one keeps and uses all, adds none
+- [x] Plates in the workout — set panel, Bar and plates — one-side bar strip under the values (Premium), collapsible to "Plates", a settings switch hides it; free sees a placeholder row
 - [x] Rest Live Activity under 160 pt — lock screen — next set left, countdown right, bar and buttons under (simulator 2026-12-01; the phone check waits under Open)
 
 After release:
@@ -245,6 +245,10 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
+- **Forge, unused `MultiSeriesChart.range`** (2026-12-01): the Body page now
+  draws its range control above the chart (so a locked chart can blur
+  without it); the widget's own range control is used by no app. Remove it
+  in Forge under the no-unused-parameters rule.
 - **Prod dashboard refresh**: the prod Paywall test card fills at the next
   `dashboardNightly` run or a Refresh in the prod panel; the query ran on
   dev 2026-11-30 (Feature notes › Analytics › Dashboard page).
@@ -289,6 +293,10 @@ behaviour and traps are under Feature notes.
 
 ### Waits on the owner
 
+- **Progress card shows four muscles** (2026-12-01): Weekly volume's page
+  opens only the three most trained to a free user, while the Progress
+  card (free) lists the four most trained, so one locked muscle shows
+  there. Keep it, or show three on the card.
 - **Set panel and effort** (2026-12-01): the panel changes shape three
   times after a tick (values, effort list, rest countdown) and feels
   unsettled; none of the three drawn variants was picked
@@ -513,7 +521,8 @@ active entitlement.
 birthYear, heightCm, weightKg, targetWeightKg), `settings` (units,
 effortScale, askEffort (absent = true), weekStart and language (absent or
 unknown = automatic), restTimer, warmups, seenTips[], keepScreenOn, bar and
-plates (only while customised), stepGoal, reminder times,
+plates (only while customised), platesInWorkout (only when off),
+platesCollapsed (only when collapsed), stepGoal, reminder times,
 trackedMeasurements[], analyticsConsent), `favoriteExerciseIds[]`,
 `activeProgram` (`programId`, `schedule` (ISO weekday `"1"`-`"7"` → program
 day index; 1-7 entries, a day may be on several weekdays or none),
@@ -978,8 +987,10 @@ Looks and screen text are in the studio and ARB files.
 
 ### Premium scope
 
-Decided 2026-12-01 for Group 16, not built yet; looks in
-`design/canvas/premium-and-ideas.html` (rows named in brackets).
+Decided 2026-12-01 for Group 16; looks in
+`design/canvas/premium-and-ideas.html` (rows named in brackets). Built:
+the locks, the program limit, plates in the workout and the rest Live
+Activity; the rest is open under Features.
 
 - **Lock looks**: the plate breakdown's lock is a plain row, "Plates per
   side" with a lock and Premium (P2 C). Every other locked content is the
@@ -987,30 +998,49 @@ Decided 2026-12-01 for Group 16, not built yet; looks in
   Premium (P2 B). A tap opens the paywall. Locks follow the premium gate:
   unknown never locks.
 - **Charts**: Strength and Body ranges beyond 2 weeks are locked; picking
-  one shows that range's chart locked (P6 A). Cardio's 12-week chart and
-  the Steps page's 30 days stay free (P5), as do records and every
-  history list.
+  one shows that range's chart locked (P6 A); the picked segment drops its
+  lock icon so its label fits. Cardio's 12-week chart and the Steps page's
+  30 days stay free (P5), as do records and every history list (Strength's
+  sessions follow the picked range for everyone). Body series other than
+  weight and body fat show the Premium tag and open the paywall; a lapsed
+  user's locked choice is not drawn, and toggling while free drops it.
 - **Sets per muscle**: wherever they are listed (Weekly volume, a program's
   weekly sets, the muscle sheet) the three most trained muscles are open,
-  the rest locked (P7 A); the 12-week trend, on the page and in the
-  muscle sheet, is locked. The model, the week switch and the Progress
-  card stay free. Bars are two-toned: main sets dark, half the assisting
+  the rest locked (P7 A), counted over every muscle (a program card shows
+  its major muscles, locking those outside the open three); a locked
+  muscle's sheet hides its sets and exercises. Fewer than four trained
+  muscles lock nothing. The 12-week trend, on the page and in the muscle
+  sheet, is locked. The model, the week switch and the Progress card stay
+  free. Later (not built): bars two-toned: main sets dark, half the assisting
   sets light, so the length is still the counted total (I7 A).
 - **Program limit**: every saved program counts (own, ready-made copy,
   saved from a workout, duplicate; P3 A). At 3, creating, starting a
   ready-made program not yet copied, Duplicate and Save as program open
-  the paywall. A user over 3 (Premium lapsed) keeps and trains them all
-  and adds none until under 3 (P4 A). Rules cannot count, so the app
-  checks, counting Firestore's cache, as for custom exercises.
-- **Compare**: against the previous measurement day is free; First and
-  Pick date are locked, values and photos alike (P8 A). The summary after
-  a new measurement day stays free.
+  the paywall (`programLimited` in `programs/domain/program_limit.dart`).
+  A free user's New program row says "{n} of 3 programs". A user over 3
+  (Premium lapsed) keeps and trains them all, sees a notice, and adds none
+  until under 3 (P4 A). Rules cannot count, so the app checks, counting
+  Firestore's cache, as for custom exercises.
+- **Compare**: against the previous measurement day is free (P8 A). First
+  stays selectable and shows the whole comparison (values, photos, target)
+  locked; Other date opens the paywall at once. The measurement summary's
+  picker does the same; its default comparison with the previous day stays
+  free. While locked, the picker sits above the comparison so it stays
+  outside the blur.
 - **Plates in the workout** (Premium): for barbell, EZ and trap bar
   exercises a one-side bar strip with "per side" and the plates sits under
   the set panel's values (P1 A); its arrow collapses it to a "Plates" row
   (P1b B), kept in settings so it follows the account; Bar and plates has
   a "Plates in the workout" switch that hides it, the free placeholder
-  too.
+  too. A tap opens a plates sheet for that weight; below the bar it says
+  so; when the plates cannot make it, the closest. Unknown shows neither.
+- **Calculators**: one page gate over the hub and every calculator
+  (Today's row only navigates and keeps its Premium tag): a free user gets
+  the paywall over the page and goes to Today unless they bought or the
+  page is no longer current.
+- **Warm-ups**: Advanced (stored code `custom`) shows the Premium tag at the
+  row's end; a lapsed user keeps their Advanced warm-ups, their sets card
+  locked.
 - **Strength card**: "Automatic" (default) picks, among exercises with an
   e1RM trained in the last 8 weeks, the catalogue's most popular (F3 A);
   a chip on the card opens the list to pick another, saved to settings.
@@ -1041,7 +1071,7 @@ Decided 2026-12-01 for Group 16, not built yet; looks in
   Unilateral: right, 5 s switch, left. The Live Activity shows it counting
   with Pause and Stop (iOS 17+, as the rest buttons); Android's
   notification shows the time without buttons (I5 B, I6 A, D4).
-- **Rest Live Activity**: the next set on the left, the countdown large on
+- **Rest Live Activity** (built): the next set on the left, the countdown large on
   the right, the bar and −15 s / +15 s / Skip under, so the card stays
   under iOS's 160 pt (it was ~204 pt and was cut at top and bottom; F1 B).
 
@@ -1890,7 +1920,8 @@ Decided 2026-12-01 for Group 16, not built yet; looks in
   share, scrolling only when taller than the page.
 - **Automatic warm-up sets** (Settings, `/profile/warmups`):
   - Scheme (sets in `user_settings.dart`): Off, Light, Standard (default,
-    also for users who never chose), Full, or Custom: 1-5 sets of percent (10-95) and reps (1-20),
+    also for users who never chose), Full, or Advanced (Premium; Feature
+    notes › Premium scope › Warm-ups; stored as `custom`): 1-5 sets of percent (10-95) and reps (1-20),
     in entered order. A set added to Custom starts midway from the last to
     90 % (on 5 %) with half its reps. Custom first starts from the scheme
     chosen then (Standard's sets from Off) and keeps its sets while
@@ -2228,8 +2259,9 @@ Decided 2026-12-01 for Group 16, not built yet; looks in
   DST never moves it. The model is painted on the heat scale topping at
   20; a muscle with no sets keeps the body colour. Tapping a muscle lists
   the exercises and workouts that gave it sets. The 12-week trend (the
-  week shown and 11 before, total sets each) is free, so the page always
-  reads those 12 weeks. Changing week keeps the previous on screen until
+  week shown and 11 before, total sets each) is read for everyone and
+  shown locked to a free user (Feature notes › Premium scope › Sets per
+  muscle). Changing week keeps the previous on screen until
   the next arrives, so the model keeps its camera. The Progress card uses
   the same use case with one week, never the trend.
 - **Strength**: Progress → Strength lists exercises with stats (the whole
@@ -2245,7 +2277,8 @@ Decided 2026-12-01 for Group 16, not built yet; looks in
   heavier, then more reps) for a load, least assistance (then more reps),
   most reps, longest time, or heaviest timed (then longer); a record's set
   among equal values is the heavier (heaviest weight: more reps). Ranges:
-  2 weeks (default), 6 months, 1 year, all, all free; a range starts at
+  2 weeks (default), 6 months, 1 year, all (beyond 2 weeks Premium:
+  Feature notes › Premium scope › Charts); a range starts at
   local midnight of the same day that many months back, or that month's
   last day when shorter. Records are all-time.
 - **Charts**: all Forge's (`Chart.line`, `Chart.bar`, `MultiSeriesChart`);
@@ -2304,8 +2337,9 @@ Decided 2026-12-01 for Group 16, not built yet; looks in
   out) as bars; plus the target weight line while weight shows. Weight carries
   a rolling 7-day average (mean of weigh-ins in the 7 days ending on each,
   within the range). Each series has its own scale; tapping a day shows that
-  date's values (a pair as the mean of its sides). All series and ranges are
-  free; ranges are Strength's, the range control shows only with entries older
+  date's values (a pair as the mean of its sides). Series and ranges beyond
+  weight, body fat and 2 weeks are Premium (Feature notes › Premium scope ›
+  Charts); ranges are Strength's, the range control shows only with entries older
   than 2 weeks. Daily steps only where the health store can be read; under
   "All" they go back to the oldest body entry or one year, whichever is older.
   The series choice is device-only (one JSON file per user in app support), so
@@ -2605,8 +2639,8 @@ Dashboard rather than a separate tool.
     left out when the store gives none.
   - `notification_tap`, not `notification_open`: Analytics reserves that for
     FCM and refuses it. `app_exception` is Crashlytics' own.
-  - `premium_lock_tap` has two features, `generator` and `premium_program`;
-    nothing else is locked.
+  - `premium_lock_tap`'s features are `PremiumFeature` in the analytics
+    catalog, one per lock of Feature notes › Premium scope.
   - Only new entries are logged: `weight_log`, `measurement_day_save`,
     `cardio_log` not on edits; `program_create` / `program_edit` only on the
     builder's save (Save as program after a workout logs none).
