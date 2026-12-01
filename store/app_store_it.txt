@@ -16,7 +16,7 @@ PROMOTIONAL TEXT
 Il tracker di allenamento per la palestra: 420+ esercizi, 29 programmi pronti o il tuo piano, e un diario che a ogni set ti mostra i valori dell'ultima volta.
 
 SUBSCRIPTION DESCRIPTION
-Generatore di programmi + 29 programmi pronti
+Programmi, progressi completi, dischi e calcolatori
 
 DESCRIPTION
 Trova l'esercizio giusto, segui un programma adatto alla tua settimana e registra ogni set.
@@ -34,11 +34,15 @@ PROGRESSI
 Record personali, 1RM stimato, set settimanali per muscolo, peso corporeo, misure e foto dei progressi sovrapposte alla precedente. Passi e cardio arrivano da Apple Salute.
 
 GRATIS
-Registrazione, storico, tutti i grafici, la libreria di esercizi, 6 programmi già pronti, monitoraggio del corpo, foto dei progressi, cardio, passi e calcolatori.
+Registrazione, storico e calendario, la libreria di esercizi con animazioni 3D, 6 programmi già pronti e fino a 3 programmi salvati, record, le ultime 2 settimane dei grafici di forza e del corpo, i tuoi 3 muscoli più allenati, peso e massa grassa, misure e foto dei progressi confrontate con il giorno precedente, cardio, passi, e l'allenamento e il timer di recupero sulla schermata di blocco.
 
 PREMIUM
-- Generatore di programmi
-- Altri 23 programmi già pronti
+- Generatore di programmi e altri 23 programmi già pronti
+- Programmi illimitati
+- Tutti i tuoi progressi: ogni intervallo dei grafici, ogni muscolo, l'andamento del volume su 12 settimane e ogni serie del corpo
+- Confronto di foto e misure con qualsiasi giorno
+- Suddivisione dei dischi e calcolatori
+- Riscaldamenti avanzati, progressione intelligente e mappa del recupero
 
 GetWorkout Premium è un abbonamento a rinnovo automatico, con un piano mensile e uno annuale; il piano annuale inizia con una prova gratuita di 7 giorni. Il pagamento viene addebitato sul tuo ID Apple quando confermi l'acquisto o alla fine della prova. L'abbonamento si rinnova automaticamente a meno che non venga annullato almeno 24 ore prima della fine del periodo in corso, e il rinnovo viene addebitato sul tuo account nelle 24 ore precedenti la fine del periodo. Per non ricevere addebiti, annulla la prova almeno 24 ore prima che finisca. Puoi gestire o annullare l'abbonamento in qualsiasi momento in ID Apple › Abbonamenti. Qualsiasi parte inutilizzata della prova gratuita va persa quando ti abboni.
 

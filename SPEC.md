@@ -10,10 +10,13 @@ Updated 2026-12-01. Keep this block and Open true with every change.
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
   1.0.0 is in App Review with build 326 (Forge v0.80.0, all of Group 16
   and the owner's 2026-12-01 findings), resubmitted 2026-12-01 in place of
-  build 298 after the owner tried 326 on TestFlight and approved it. All 419 live exercises have an approved animation, on dev and
+  build 298 after the owner tried 326 on TestFlight and approved it, and
+  resubmitted again the same day with the description, review notes and
+  subscription descriptions brought to Group 16's Premium scope. All 419 live exercises have an approved animation, on dev and
   prod (2026-11-30). Google Play
-  (2026-12-01): version code 326 is on Internal testing and, as a draft
-  (the app is unpublished, so only drafts), on Closed testing;
+  (2026-12-01): version code 326 is on Internal testing, and its Closed
+  testing (alpha) rollout went to Google's review 2026-12-01 together with
+  every App content declaration, the store listing and the store settings;
   Play billing is set up; nothing of it is tried on an Android device yet. `functions/` uses forge_functions' release asset. Forge
   v0.68.0's functions and admin panel are deployed to dev and prod
   (2026-11-30); the dev Paywall test card is filled. Second gym test fixes
@@ -25,15 +28,15 @@ Updated 2026-12-01. Keep this block and Open true with every change.
   the owner on TestFlight (build 326).
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
-  2. Google Play: the closed test (326 is its draft release), once the
-     owner has filled the Play Console forms, added its testers and rolled
-     the draft out (Open › Waits on the owner ›
-     Google Play).
+  2. Google Play: the review of the closed test (Open › Waits outside),
+     then its opt-in link to the 12 testers for 14 days (Open › Waits on
+     the owner › Google Play).
 - **Waits on the owner**: rest alert and rest card on the phone; Apple trader
   status for the EU; two playback details to draw and ask; real-device
-  checks; in Play Console, license testers, the app content forms and 12
-  Android testers for the closed test (all under Open).
-- **Waits outside**: App Review of 1.0.0 (Open).
+  checks; the closed test's testers joining once it is approved (all under
+  Open).
+- **Waits outside**: App Review of 1.0.0; Google's review of the Play
+  closed test (Open).
 
 ## Product
 
@@ -169,6 +172,22 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   SHA-1 are on the prod Firebase Android app; App Check's Play Integrity is
   registered on prod, its Cloud project linked in Play Console. Apple
   Developer team A8J42TV74R.
+- **Play Console set-up** (2026-12-01): no ads, no advertising ID (the
+  manifest removes AD_ID); sign-in details give reviewers a prod email
+  account with promotional Premium (LOCAL.md); Health apps: Activity and
+  fitness, Nutrition and weight management, each Health Connect read
+  permission explained as shown only, never stored; target age 13+; IARC
+  "all other apps" with digital purchases; trader status confirmed with
+  the Terms URL; account deletion link is the policy's `#delete`. Data
+  safety declares, all collected, none shared, encrypted in transit:
+  approximate location, name, email, user IDs, purchase history, health
+  and fitness info, photos, in-app messages (support), app interactions,
+  other user content, crash logs, diagnostics and device IDs; only user
+  IDs, purchase history, fitness info and device IDs are required. The
+  listing (title, short and full description, icon, feature graphic, the
+  App Store screenshots padded to 2:1) is set through the Play API;
+  category Health & Fitness; contact getworkout.support@gmail.com and the
+  `/support` page.
 - **Exercise animations**: every exercise is a skeletal animation on the
   app's own body model, not video; Claude writes them all. How recipes are
   written and checked: `workflow/animations.md`. One recipe file per
@@ -341,18 +360,18 @@ behaviour and traps are under Feature notes.
 - **App Check, DeviceCheck** for iOS below 14, per project:
   `deviceCheckConfig` needs a DeviceCheck key (.p8) of team A8J42TV74R,
   stored with `tools/secret.sh`.
-- **Google Play** (Decisions › Google Play Console), in Play Console, in
-  order: the owner's Gmail under Setup › License testing; the app content
-  forms: content rating, target audience, the Health apps declaration
-  (steps, exercise, distance, total calories burned, heart rate) and Data
-  safety (App activity, and App info and performance › Crash logs,
-  collected and linked to the user); then 12 or more testers for the closed
-  test. An agent then sends a build to `alpha`; after 14 days the owner
-  applies for production access. A purchase, a renewal and a restore are
-  tried on an Android phone with a license tester, as on iOS.
+- **Google Play** (Decisions › Google Play Console): the 12 testers of the
+  email list "GetWorkout testers" (13 with the owner; all are license
+  testers, so their purchases are test purchases) join the closed test from
+  its opt-in link once Google approves it; after 14 days the owner applies
+  for production access. A purchase, a renewal and a
+  restore are tried on an Android phone with a license tester, as on iOS.
 
 ### Waits outside
 
+- **Google's review of the Play closed test** (sent 2026-12-01): the alpha
+  rollout of 326 and the first App content declarations, store listing
+  and store settings. Record the result here and in Now.
 - **App Review of 1.0.0 (build 326)**: resubmitted 2026-12-01 with both
   subscriptions, manual release, through the API (the version, the
   subscription group version and both subscription versions as review
@@ -959,13 +978,18 @@ Looks and screen text are in the studio and ARB files.
   https://claude.ai/artifact/EbzyhQps5J6xmubwaEjA48): name "GetWorkout: Gym &
   Fitness Log", subtitle "Workout tracker & programs", keywords
   "fitness,workout,exercise,lifting,training,bodybuilding,muscle,body,plan,
-  strength,weight,planner,log", description led by exercises and programs;
+  strength,weight,planner,log", description led by exercises and programs,
+  its Free and Premium lists following Feature notes › Premium scope;
   Health & Fitness, Lifestyle; age 13+; copyright "2026 Yiğit Çuhadar".
   Seven 1320x2868 screenshots (Exercises model, Workout logger, Programs,
   Weekly volume, Body, Today, Strength) from the dev app over
   `tool/seed_demo.dart` data; the paywall capture is both subscriptions'
   review screenshot. App Privacy: 16 types, all linked, none tracking;
-  custom EULA = the Terms; review notes: guest sign-in, no demo account.
+  custom EULA = the Terms; review notes: guest sign-in, every Premium
+  entry point, and the store review account of LOCAL.md as an optional way
+  to see Premium; subscriptions' description "Programs, full progress,
+  plates and calculators"; App Store Server Notifications (V2, production
+  and sandbox) go to RevenueCat.
   Sold in US, UK, Canada, Australia, New Zealand, Ireland only until the
   countries of Decisions › Countries are entered; iPhone only.
 - **App Store submission**: 1.0.0 with both subscriptions, manual release;
