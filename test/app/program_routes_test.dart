@@ -263,6 +263,7 @@ void main() {
           noWorkout(),
           BlocProvider.value(value: catalogue),
           BlocProvider.value(value: favorites),
+          BlocProvider.value(value: silentThumbnails()),
           BlocProvider.value(value: equipment),
           BlocProvider.value(value: entitlement),
           BlocProvider.value(value: profile),

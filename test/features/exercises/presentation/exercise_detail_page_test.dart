@@ -142,6 +142,7 @@ void main() {
         providers: [
           BlocProvider<ExerciseCatalogueCubit>.value(value: catalogue),
           BlocProvider<FavoritesCubit>.value(value: favorites),
+          BlocProvider.value(value: silentThumbnails()),
           BlocProvider<BodyModelCubit>.value(value: model),
           BlocProvider<SettingsCubit>.value(value: settings),
         ],

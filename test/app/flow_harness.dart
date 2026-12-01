@@ -501,6 +501,7 @@ class FlowApp {
         BlocProvider.value(value: profile),
         BlocProvider.value(value: catalogue),
         BlocProvider.value(value: favorites),
+        BlocProvider.value(value: silentThumbnails()),
         BlocProvider.value(value: equipment),
         BlocProvider.value(value: bodyModel),
         BlocProvider.value(value: entitlement),

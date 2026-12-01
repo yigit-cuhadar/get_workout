@@ -29,6 +29,7 @@ const animation = ExerciseAnimation(
   kits: {
     'barbell': {'pieces': <Object?>[]},
   },
+  contentHash: 'hash.kitsHash',
 );
 
 void main() {
@@ -44,7 +45,10 @@ void main() {
         FirestoreExerciseSource(firestore),
         seesDrafts: () async => admin,
       );
-      await firestore.doc('animationKits/main').set({'kits': kitsText});
+      await firestore.doc('animationKits/main').set({
+        'kits': kitsText,
+        'contentHash': 'kitsHash',
+      });
     });
 
     Future<void> storeRecipe(Object? recipe) => firestore
@@ -142,16 +146,18 @@ void main() {
         source,
         seesDrafts: () async => false,
       );
-      when(() => source.animationKits(any(), draft: false))
-          .thenAnswer((_) async => {'kits': kitsText});
+      when(
+        () => source.animationKits(any(), draft: false),
+      ).thenAnswer((_) async => {'kits': kitsText, 'contentHash': 'kitsHash'});
     });
 
     setUpAll(() => registerFallbackValue(Source.cache));
 
     test('reads the server when the cache never loaded it', () async {
       when(() => source.animation('ex_a', Source.cache)).thenThrow(notCached);
-      when(() => source.animation('ex_a', Source.server))
-          .thenAnswer((_) async => {'recipe': recipeText});
+      when(
+        () => source.animation('ex_a', Source.server),
+      ).thenAnswer((_) async => {'recipe': recipeText, 'contentHash': 'hash'});
 
       final result = await repository.getAnimation('ex_a');
 
@@ -159,8 +165,9 @@ void main() {
     });
 
     test('answers from the cache and refreshes it from the server', () async {
-      when(() => source.animation('ex_a', Source.cache))
-          .thenAnswer((_) async => {'recipe': recipeText});
+      when(
+        () => source.animation('ex_a', Source.cache),
+      ).thenAnswer((_) async => {'recipe': recipeText, 'contentHash': 'hash'});
       when(() => source.animation('ex_a', Source.server))
           .thenThrow(FirebaseException(plugin: 'cloud_firestore', code: 'x'));
 
@@ -181,6 +188,29 @@ void main() {
 
       expect(result.isOk, isTrue);
       expect(result.valueOrNull, isNull);
+    });
+
+    test('stored: answers from the cache and never asks the server', () async {
+      when(
+        () => source.animation('ex_a', Source.cache),
+      ).thenAnswer((_) async => {'recipe': recipeText, 'contentHash': 'hash'});
+
+      final result = await repository.getStoredAnimation('ex_a');
+      await pumpEventQueue();
+
+      expect(result.valueOrNull, animation);
+      verifyNever(() => source.animation('ex_a', Source.server));
+    });
+
+    test('stored: reads the server when the cache never loaded it', () async {
+      when(() => source.animation('ex_a', Source.cache)).thenThrow(notCached);
+      when(
+        () => source.animation('ex_a', Source.server),
+      ).thenAnswer((_) async => {'recipe': recipeText, 'contentHash': 'hash'});
+
+      final result = await repository.getStoredAnimation('ex_a');
+
+      expect(result.valueOrNull, animation);
     });
 
     test('is a network failure offline with nothing cached', () async {

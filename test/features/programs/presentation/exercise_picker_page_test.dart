@@ -16,6 +16,7 @@ import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../fake_body_model.dart';
 import '../../exercises/fixtures.dart';
 
 class _CatalogueCubit extends MockCubit<ExerciseCatalogueState>
@@ -83,8 +84,11 @@ void main() {
     );
     addTearDown(router.dispose);
     await tester.pumpWidget(
-      BlocProvider<ExerciseCatalogueCubit>.value(
-        value: catalogue,
+      MultiBlocProvider(
+        providers: [
+          BlocProvider<ExerciseCatalogueCubit>.value(value: catalogue),
+          BlocProvider.value(value: silentThumbnails()),
+        ],
         child: MaterialApp.router(
           theme: AppPreset.slate.lightTheme(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
