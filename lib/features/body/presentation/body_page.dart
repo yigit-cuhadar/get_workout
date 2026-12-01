@@ -463,20 +463,10 @@ class _ChartCardState extends State<_ChartCard> {
         final range = state.hasOlder
             ? _RangePicker(state.range, premium: state.premium)
             : null;
-        Widget framed(Widget chart, {bool locked = false}) => Column(
+        Widget framed(Widget chart) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 10,
-          children: [
-            ?range,
-            LockedContent(
-              locked: locked,
-              title: l10n.chartLockedTitle,
-              detail: l10n.chartLockedDetail,
-              actionLabel: l10n.premiumGet,
-              onAction: () => context.unlockPremium(PremiumFeature.chartRange),
-              child: chart,
-            ),
-          ],
+          children: [?range, chart],
         );
         if (from == null || to == null || waiting) {
           return framed(
@@ -537,10 +527,9 @@ class _ChartCardState extends State<_ChartCard> {
               ),
         ];
         return framed(
-          locked: state.rangeLocked,
           MultiSeriesChart(
             title: title,
-            detail: target == null
+            detail: target == null || state.rangeLocked
                 ? null
                 : l10n.bodyChartTargetDetail(
                     l10n.bodyWeight(target, look.settings.weightUnit),
@@ -555,6 +544,14 @@ class _ChartCardState extends State<_ChartCard> {
             addLabel: l10n.bodyChartAdd,
             onAdd: _add,
             adding: _adding,
+            plotWrapper: (plot) => LockedContent(
+              locked: state.rangeLocked,
+              title: l10n.chartLockedTitle,
+              detail: l10n.chartLockedDetail,
+              actionLabel: l10n.premiumGet,
+              onAction: () => context.unlockPremium(PremiumFeature.chartRange),
+              child: plot,
+            ),
             semanticLabel: l10n.bodyChartSemantics(title),
           ),
         );

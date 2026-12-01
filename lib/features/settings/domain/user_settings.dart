@@ -277,18 +277,6 @@ abstract final class WarmupLimits {
   static const maxReps = 20;
 }
 
-/// What keeps a warm-up step from being kept.
-enum WarmupStepIssue { percentOutOfRange, repsOutOfRange }
-
-/// Why [step] is not within [WarmupLimits]; empty when it is.
-Set<WarmupStepIssue> validateWarmupStep(WarmupStep step) => {
-  if (step.percent < WarmupLimits.minPercent ||
-      step.percent > WarmupLimits.maxPercent)
-    WarmupStepIssue.percentOutOfRange,
-  if (step.reps < WarmupLimits.minReps || step.reps > WarmupLimits.maxReps)
-    WarmupStepIssue.repsOutOfRange,
-};
-
 /// Which warm-up sets exercises start with (`settings.warmups.scheme`).
 enum WarmupScheme {
   off([]),
