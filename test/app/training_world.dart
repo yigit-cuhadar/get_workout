@@ -598,6 +598,8 @@ class TrainingWorld {
       programs: list,
       catalogue: exerciseCatalogue,
       watchSettings: WatchSettings(settingsRepository),
+      saveStep: SaveProgressionStep(settingsRepository),
+      watchPremium: WatchPremium(FixedPremium(premium)),
       loadPlates: const LoadPlates(),
       clock: _clock,
     );

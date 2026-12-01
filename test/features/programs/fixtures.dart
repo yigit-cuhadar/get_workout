@@ -14,6 +14,7 @@ Exercise move(
   int rest = 90,
   String? name,
   List<Muscle> muscles = const [Muscle.quads],
+  List<Equipment> equipment = const [Equipment.barbell],
   int popularity = 1,
 }) => Exercise(
   id: id,
@@ -24,7 +25,7 @@ Exercise move(
   force: Force.push,
   movementPattern: MovementPattern.squat,
   position: Position.standing,
-  equipment: const [Equipment.barbell],
+  equipment: equipment,
   mainMuscles: muscles,
   family: id,
   familyRank: 1,

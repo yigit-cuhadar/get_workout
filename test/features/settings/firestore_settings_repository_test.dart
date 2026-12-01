@@ -119,6 +119,113 @@ void main() {
     expect((await repository.watchSettings('u1').first).askEffort, isTrue);
   });
 
+  group('progression', () {
+    test('reads as suggest when absent or unknown', () async {
+      expect(
+        (await repository.watchSettings('u1').first).progression,
+        ProgressionMode.suggest,
+      );
+      await user().set({
+        'settings': {'progression': 'later'},
+      });
+      expect(
+        (await repository.watchSettings('u1').first).progression,
+        ProgressionMode.suggest,
+      );
+    });
+
+    test('is stored as a code and read back, suggest as no value', () async {
+      for (final (mode, code) in [
+        (ProgressionMode.off, 'off'),
+        (ProgressionMode.autofill, 'autofill'),
+      ]) {
+        await repository.saveSettings(
+          'u1',
+          UserSettings(
+            weightUnit: WeightUnit.kg,
+            lengthUnit: LengthUnit.cm,
+            progression: mode,
+          ),
+        );
+        final settings = (await user().get()).data()!['settings'] as Map;
+        expect(settings['progression'], code);
+        expect((await repository.watchSettings('u1').first).progression, mode);
+      }
+      await repository.saveSettings(
+        'u1',
+        const UserSettings(
+          weightUnit: WeightUnit.kg,
+          lengthUnit: LengthUnit.cm,
+        ),
+      );
+      final settings = (await user().get()).data()!['settings'] as Map;
+      expect(settings.containsKey('progression'), isFalse);
+    });
+
+    test(
+      'a step is written per exercise beside the settings, and removed',
+      () async {
+        await repository.saveSettings(
+          'u1',
+          const UserSettings(
+            weightUnit: WeightUnit.kg,
+            lengthUnit: LengthUnit.cm,
+          ),
+        );
+        expect(
+          (await repository.saveProgressionStep('u1', 'squat', 2)).isOk,
+          isTrue,
+        );
+        await repository.saveProgressionStep('u1', 'bench', 1.25);
+        expect((await user().get()).data()!['progressionSteps'], {
+          'squat': 2,
+          'bench': 1.25,
+        });
+        expect((await repository.watchSettings('u1').first).progressionSteps, {
+          'squat': 2.0,
+          'bench': 1.25,
+        });
+
+        await repository.saveProgressionStep('u1', 'squat', null);
+        expect((await user().get()).data()!['progressionSteps'], {
+          'bench': 1.25,
+        });
+      },
+    );
+
+    test('saving the settings keeps the steps', () async {
+      await repository.saveProgressionStep('u1', 'squat', 2);
+      await repository.saveSettings(
+        'u1',
+        const UserSettings(
+          weightUnit: WeightUnit.lb,
+          lengthUnit: LengthUnit.cm,
+        ),
+      );
+      expect((await user().get()).data()!['progressionSteps'], {'squat': 2});
+    });
+
+    test('unusable steps are dropped', () async {
+      await user().set({
+        'progressionSteps': {
+          'squat': 2.5,
+          'bad': -1,
+          'zero': 0,
+          'text': '5',
+          'nan': double.nan,
+        },
+      });
+      expect((await repository.watchSettings('u1').first).progressionSteps, {
+        'squat': 2.5,
+      });
+      await user().set({'progressionSteps': 'x'});
+      expect(
+        (await repository.watchSettings('u1').first).progressionSteps,
+        isEmpty,
+      );
+    });
+  });
+
   group('week start', () {
     test('is stored as a code and read back', () async {
       for (final start in [

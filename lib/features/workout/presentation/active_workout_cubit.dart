@@ -11,6 +11,7 @@ import '../../calculators/domain/plates.dart';
 import '../../exercises/domain/exercise.dart';
 import '../../exercises/presentation/exercise_catalogue_cubit.dart';
 import '../../programs/domain/program.dart';
+import '../../programs/domain/program_usecases.dart' show WatchPremium;
 import '../../programs/presentation/program_list_cubit.dart';
 import '../../settings/domain/settings_usecases.dart';
 import '../../settings/domain/user_settings.dart';
@@ -25,6 +26,8 @@ import '../domain/workout_end_notice.dart';
 import '../domain/workout_repository.dart';
 import '../domain/workout_usecases.dart';
 import '../domain/progression.dart';
+import '../domain/progression_card.dart';
+import '../domain/progression_step.dart';
 import 'workout_editor.dart';
 
 enum WorkoutStatus {
@@ -73,6 +76,10 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     this.warmupSteps = const [],
     this.selfEnded = false,
     this.workoutCount,
+    this.progressionMode = ProgressionMode.suggest,
+    this.premium,
+    this.offers = const {},
+    this.choices = const ProgressionChoices(),
   });
 
   final WorkoutStatus status;
@@ -156,6 +163,18 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
   /// none is or when the server could not count them.
   final int? workoutCount;
 
+  /// The user's progression setting and whether they have Premium (null
+  /// while unknown), as the cubit last saw them.
+  final ProgressionMode progressionMode;
+  final bool? premium;
+
+  /// Today's target and step for each exercise of the workout, by exercise
+  /// id, that has one; none while progression is off.
+  final Map<String, ProgressionOffer> offers;
+
+  /// What the user did about the offers in this workout.
+  final ProgressionChoices choices;
+
   /// A workout is in progress (or being finished), so another cannot start.
   /// An empty one is not ([Workout.isEmpty]): it is not kept, shows nowhere
   /// and another simply replaces it.
@@ -169,6 +188,23 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     return stats[id]?.last?.sets ?? const [];
   }
 
+  /// The target auto-fill puts in the place of last time's sets for
+  /// [exercise], null while it does not apply.
+  ProgressionTarget? _autoTarget(int exercise) {
+    final id = workout?.exercises.elementAtOrNull(exercise)?.exerciseId;
+    final offer = offers[id];
+    return id != null &&
+            autoFills(
+              mode: progressionMode,
+              premium: premium,
+              exerciseId: id,
+              offer: offer,
+              choices: choices,
+            )
+        ? offer!.target
+        : null;
+  }
+
   @override
   WorkoutSet? lastTime(SetRef ref) => lastTimeSet(
     workout!.exercises[ref.exercise],
@@ -180,11 +216,15 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
   SetValues suggestion(SetRef ref) => suggestedValues(
     workout!.exercises[ref.exercise],
     ref.set,
-    _lastSets(ref.exercise),
+    switch (_autoTarget(ref.exercise)) {
+      final target? => targetSets(target),
+      null => _lastSets(ref.exercise),
+    },
     ramp: switch (weightUnit) {
       final unit? => (unit: unit, steps: warmupSteps),
       null => null,
     },
+    lastFirst: _autoTarget(ref.exercise) != null,
   );
 
   ActiveWorkoutState copyWith({
@@ -212,6 +252,10 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     List<WarmupStep>? warmupSteps,
     bool? selfEnded,
     int? Function()? workoutCount,
+    ProgressionMode? progressionMode,
+    bool? Function()? premium,
+    Map<String, ProgressionOffer>? offers,
+    ProgressionChoices? choices,
   }) => ActiveWorkoutState(
     status: status ?? this.status,
     workout: workout != null ? workout() : this.workout,
@@ -239,6 +283,10 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     warmupSteps: warmupSteps ?? this.warmupSteps,
     selfEnded: selfEnded ?? this.selfEnded,
     workoutCount: workoutCount != null ? workoutCount() : this.workoutCount,
+    progressionMode: progressionMode ?? this.progressionMode,
+    premium: premium != null ? premium() : this.premium,
+    offers: offers ?? this.offers,
+    choices: choices ?? this.choices,
   );
 
   @override
@@ -267,6 +315,10 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     warmupSteps,
     selfEnded,
     workoutCount,
+    progressionMode,
+    premium,
+    offers,
+    choices,
   ];
 }
 
@@ -306,6 +358,8 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     required this._programs,
     required this._catalogue,
     required this._watchSettings,
+    required this._saveStep,
+    required WatchPremium watchPremium,
     required this._loadPlates,
     required this._scheduleEndNotice,
     required this._cancelEndNotice,
@@ -319,6 +373,14 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
         .map((user) => user?.id)
         .distinct()
         .listen(_onUser);
+    _catalogueSubscription = _catalogue.stream.listen((_) {
+      _catalogueChanged = true;
+      if (!isClosed) emit(state);
+    });
+    _premiumSubscription = watchPremium().listen((premium) {
+      _premium = premium;
+      if (!isClosed) emit(state);
+    });
   }
 
   final LoadLocalWorkouts _loadLocal;
@@ -333,6 +395,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   final ProgramListCubit _programs;
   final ExerciseCatalogueCubit _catalogue;
   final WatchSettings _watchSettings;
+  final SaveProgressionStep _saveStep;
   final LoadPlates _loadPlates;
   final ScheduleWorkoutEndNotice _scheduleEndNotice;
   final CancelWorkoutEndNotice _cancelEndNotice;
@@ -364,6 +427,11 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     required List<Plate> plates,
   }) => _loadPlates(targetKg: targetKg, barKg: barKg, plates: plates);
   late final StreamSubscription<String?> _userSubscription;
+  late final StreamSubscription<bool?> _premiumSubscription;
+  late final StreamSubscription<ExerciseCatalogueState> _catalogueSubscription;
+
+  /// Whether the user has Premium; null while unknown.
+  bool? _premium;
   StreamSubscription<UserSettings>? _settingsSubscription;
 
   /// The signed-in user's, as they arrive.
@@ -429,16 +497,12 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
               _settings = settings;
               _restTimer = settings.restTimer;
               if (!ready.isCompleted) ready.complete(settings);
-              final steps = settings.warmups.rampSteps;
-              if (settings.weightUnit != state.weightUnit ||
-                  steps != state.warmupSteps) {
-                emit(
-                  state.copyWith(
-                    weightUnit: () => settings.weightUnit,
-                    warmupSteps: steps,
-                  ),
-                );
-              }
+              emit(
+                state.copyWith(
+                  weightUnit: () => settings.weightUnit,
+                  warmupSteps: settings.warmups.rampSteps,
+                ),
+              );
             },
             // The settings feature logs it; the last known ones stay, and
             // without any no warm-up is added.
@@ -476,6 +540,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       status: local.draft == null ? WorkoutStatus.none : WorkoutStatus.active,
       rest: () => local.rest,
       picked: local.picked,
+      choices: local.progression,
     );
     _followIdle();
     unawaited(_sync(uid));
@@ -1153,19 +1218,160 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   }
 
   @override
-  ({double kg, int reps})? progressionFor(int index) {
-    final exercise = state.workout?.exercises.elementAtOrNull(index);
-    final unit = state.weightUnit;
-    if (exercise == null || unit == null) return null;
-    final suggested = progression(
-      exercise,
-      state.stats[exercise.exerciseId]?.last,
-      unit,
-      incrementKg: knownExercises[exercise.exerciseId]?.incrementKg,
+  void emit(ActiveWorkoutState state) => super.emit(_withProgression(state));
+
+  /// [state] with the progression offers of its workout, and the choices
+  /// of another workout forgotten.
+  ActiveWorkoutState _withProgression(ActiveWorkoutState state) {
+    final workout = state.workout;
+    return state.copyWith(
+      progressionMode: _settings?.progression ?? ProgressionMode.suggest,
+      premium: () => _premium,
+      offers: _offersFor(state),
+      choices: state.choices.workoutId == workout?.id
+          ? state.choices
+          : ProgressionChoices(workoutId: workout?.id),
     );
-    return suggested != null && progressionOpen(exercise, suggested.kg)
-        ? suggested
-        : null;
+  }
+
+  /// What [_offers] was made from: offers change only with these, so a
+  /// state that changes none of them (a tick, a typed value) keeps them.
+  Map<String, ExerciseStats?>? _offersStats;
+  UserSettings? _offersSettings;
+  String? _offersExercises;
+  var _catalogueChanged = true;
+  Map<String, ProgressionOffer> _offers = const {};
+
+  /// Today's target and step for each exercise of [state]'s workout that
+  /// has one, as the user's settings, the stats and the catalogue (for
+  /// its equipment and increment) give them; none while progression is off.
+  Map<String, ProgressionOffer> _offersFor(ActiveWorkoutState state) {
+    final settings = _settings;
+    final workout = state.workout;
+    final exercises = workout == null
+        ? ''
+        : [
+            for (final e in workout.exercises)
+              '${e.exerciseId}|${e.loggingType.code}|${e.goal?.repMin}|'
+                  '${e.goal?.repMax}',
+          ].join(',');
+    if (!_catalogueChanged &&
+        identical(state.stats, _offersStats) &&
+        identical(settings, _offersSettings) &&
+        exercises == _offersExercises) {
+      return _offers;
+    }
+    _catalogueChanged = false;
+    _offersStats = state.stats;
+    _offersSettings = settings;
+    _offersExercises = exercises;
+    final offers = <String, ProgressionOffer>{};
+    if (settings != null &&
+        workout != null &&
+        settings.progression != ProgressionMode.off) {
+      final catalogue = state.stats.values.any((stats) => stats?.last != null)
+          ? knownExercises
+          : const <String, Exercise>{};
+      for (final exercise in workout.exercises) {
+        final stats = state.stats[exercise.exerciseId];
+        if (stats == null || offers.containsKey(exercise.exerciseId)) continue;
+        final known = catalogue[exercise.exerciseId];
+        final picked = settings.progressionSteps[exercise.exerciseId];
+        ProgressionStep step({double? picked}) => progressionStep(
+          unit: settings.weightUnit,
+          picked: picked,
+          history: stats.history,
+          incrementKg: known?.incrementKg,
+          equipment: known?.equipment ?? const [],
+        );
+        final automatic = step();
+        final used = picked == null ? automatic : step(picked: picked);
+        final target = progressionTarget(
+          type: exercise.loggingType,
+          stats: stats,
+          stepKg: used.kg,
+          repMin: exercise.goal?.repMin,
+          repMax: exercise.goal?.repMax,
+        );
+        if (target != null) {
+          offers[exercise.exerciseId] = ProgressionOffer(
+            target: target,
+            step: used,
+            automatic: automatic,
+          );
+        }
+      }
+    }
+    return _offers = offers;
+  }
+
+  @override
+  ProgressionCard? progressionCard(int index) {
+    final exercise = state.workout?.exercises.elementAtOrNull(index);
+    if (exercise == null) return null;
+    return progressionCardOf(
+      mode: state.progressionMode,
+      premium: state.premium,
+      exercise: exercise,
+      offer: state.offers[exercise.exerciseId],
+      choices: state.choices,
+    );
+  }
+
+  @override
+  void useProgression(int index) {
+    final exercise = state.workout?.exercises.elementAtOrNull(index);
+    final offer = state.offers[exercise?.exerciseId];
+    if (exercise == null || offer == null || !canEdit) return;
+    edit(
+      (workout) => workout.copyWith(
+        exercises: [
+          for (final (i, e) in workout.exercises.indexed)
+            i == index ? withTarget(e, offer.target) : e,
+        ],
+      ),
+    );
+    emit(
+      state.copyWith(choices: state.choices.withHidden(exercise.exerciseId)),
+    );
+    _keep();
+  }
+
+  @override
+  void hideProgression(int index) {
+    final id = state.workout?.exercises.elementAtOrNull(index)?.exerciseId;
+    if (id != null) {
+      emit(state.copyWith(choices: state.choices.withHidden(id)));
+      _keep();
+    }
+  }
+
+  @override
+  void undoProgression(int index) {
+    final id = state.workout?.exercises.elementAtOrNull(index)?.exerciseId;
+    if (id != null) {
+      emit(state.copyWith(choices: state.choices.withUndone(id)));
+      _keep();
+    }
+  }
+
+  @override
+  void dismissProgressionLock() {
+    emit(state.copyWith(choices: state.choices.withLockDismissed()));
+    _keep();
+  }
+
+  @override
+  Future<bool> pickProgressionStep(int index, double? kg) async {
+    final uid = _uid;
+    final id = state.workout?.exercises.elementAtOrNull(index)?.exerciseId;
+    if (uid == null || id == null) return false;
+    final result = await _saveStep((uid: uid, exerciseId: id, kg: kg));
+    if (result.failureOrNull case final failure?) {
+      Log.e('workout', 'progression step not saved: ${failure.message}');
+      return false;
+    }
+    return true;
   }
 
   /// The rest once an edit made [after] of [before], and whether the edit
@@ -1208,10 +1414,12 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     bool entryWaitsForRest = false,
     bool doneSetPicked = false,
     bool? warmupsAdded,
+    ProgressionChoices? choices,
   }) {
     emit(
       state.copyWith(
         status: status,
+        choices: choices,
         workout: () => workout,
         rest: rest,
         invalidSet: () => null,
@@ -1289,6 +1497,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       rest: () => draft == null ? null : state.rest,
       lastSetAt: () => draft == null ? null : _lastSetAt,
       picked: () => draft == null ? null : state.picked,
+      progression: draft == null ? const ProgressionChoices() : state.choices,
     );
     _local = kept;
     unawaited(
@@ -1339,6 +1548,8 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     _retry?.cancel();
     _idleTimer?.cancel();
     await _userSubscription.cancel();
+    await _premiumSubscription.cancel();
+    await _catalogueSubscription.cancel();
     await _settingsSubscription?.cancel();
     _stopStats();
     return super.close();

@@ -199,6 +199,7 @@ void main() {
       PremiumFeature.bodySeries,
       PremiumFeature.compare,
       PremiumFeature.recovery,
+      PremiumFeature.progression,
     ]) {
       await analytics.premiumLockTap(feature);
     }
@@ -236,6 +237,7 @@ void main() {
         'body_series',
         'compare',
         'recovery',
+        'progression',
       ])
         [
           'premium_lock_tap',

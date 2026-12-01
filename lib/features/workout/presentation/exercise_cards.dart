@@ -18,7 +18,7 @@ import '../domain/workout.dart';
 import '../domain/warmups.dart';
 import 'set_bubbles.dart';
 import '../../programs/presentation/exercise_picker_page.dart';
-import 'widgets/progression_hint.dart';
+import 'progression_view.dart';
 import 'widgets/exercise_card.dart';
 import 'workout_editor.dart';
 import 'workout_editor_view.dart';
@@ -422,7 +422,7 @@ class _Card extends StatelessWidget {
     final suggested = open ? (grouped ? selected : start) : null;
     final progression = suggested == null
         ? null
-        : running?.progressionFor(suggested);
+        : running?.progressionCard(suggested);
     return Padding(
       padding: const EdgeInsets.all(Gap.sm),
       child: Column(
@@ -445,12 +445,12 @@ class _Card extends StatelessWidget {
             ],
           ),
           if (progression != null)
-            ProgressionHint(
-              text: l10n.progressionHintText(
-                progression.reps,
-                l10n.liftedWeightText(progression.kg, unit),
-              ),
-              onTap: () => editor.applyProgression(suggested!, progression.kg),
+            ProgressionView(
+              card: progression,
+              exercise: exercises[suggested!],
+              index: suggested,
+              running: running!,
+              unit: unit,
             ),
         ],
       ),

@@ -7,6 +7,7 @@ import '../../exercises/domain/vocabulary.dart';
 import '../../settings/domain/retyped_weights.dart';
 import '../../settings/domain/user_settings.dart';
 import '../domain/effort.dart';
+import '../domain/progression_card.dart';
 import '../domain/exercise_stats.dart';
 import '../domain/set_logging.dart';
 import '../domain/set_selection.dart';
@@ -60,8 +61,8 @@ extension EditedSelection on EditedWorkout {
 }
 
 /// What only the workout in progress offers beside editing: the rest
-/// after each exercise, which the user can change there, and heavier loads
-/// suggested from last time.
+/// after each exercise, which the user can change there, and today's
+/// progression targets.
 abstract interface class RunningWorkout {
   /// The rest in seconds after a set of exercise [index], or after each
   /// round of its group; see `groupRestS`.
@@ -74,9 +75,27 @@ abstract interface class RunningWorkout {
   /// workout, from the next rest on.
   void setExerciseRest(int index, int seconds);
 
-  /// The heavier load suggested for exercise [index] while it still has
-  /// a working set to fill; see `progression`.
-  ({double kg, int reps})? progressionFor(int index);
+  /// What the card of exercise [index] shows about today's target, null for
+  /// none.
+  ProgressionCard? progressionCard(int index);
+
+  /// Fills the working sets of exercise [index] not done yet with its
+  /// target and closes the card.
+  void useProgression(int index);
+
+  /// Closes the card of exercise [index] for this workout (Not today).
+  void hideProgression(int index);
+
+  /// Takes back the targets auto-fill put into exercise [index].
+  void undoProgression(int index);
+
+  /// Closes the free user's locked card for every exercise of this workout.
+  void dismissProgressionLock();
+
+  /// Saves [kg] as the weight step of exercise [index]'s progression, or
+  /// with null goes back to the automatic one. False when it could not be
+  /// saved; the step in use stays what the account holds.
+  Future<bool> pickProgressionStep(int index, double? kg);
 }
 
 /// Editing a workout's exercises and sets, shared by the workout in
@@ -289,18 +308,6 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
 
   void setExerciseNote(int index, String text) =>
       _editExercise(index, (e) => e.copyWith(note: () => _note(text)));
-
-  /// Puts [kg] into every working set of exercise [index] not done yet;
-  /// warm-ups and done sets stay. See `progression`.
-  void applyProgression(int index, double kg) => _editExercise(
-    index,
-    (e) => e.copyWith(
-      sets: [
-        for (final set in e.sets)
-          set.isWarmup || set.done ? set : set.copyWith(weightKg: () => kg),
-      ],
-    ),
-  );
 
   /// Removes the untouched warm-ups (nothing entered, not done) of
   /// exercise [index] when it has any warm-up; otherwise puts one empty

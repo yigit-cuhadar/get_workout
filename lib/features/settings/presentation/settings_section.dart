@@ -84,6 +84,26 @@ class WorkoutSettingsGroups extends StatelessWidget {
                       ),
               ),
             ),
+            ChoiceSettingRow(
+              title: l10n.settingsProgression,
+              subtitle: l10n.settingsProgressionInfo,
+              values: ProgressionMode.values,
+              selected: settings.progression,
+              labelOf: (mode) => switch (mode) {
+                ProgressionMode.off => l10n.progressionOff,
+                ProgressionMode.suggest => l10n.settingDefault(
+                  l10n.progressionSuggest,
+                ),
+                ProgressionMode.autofill => l10n.progressionAutofill,
+              },
+              detailOf: (mode) => switch (mode) {
+                ProgressionMode.off => l10n.progressionOffInfo,
+                ProgressionMode.suggest => l10n.progressionSuggestInfo,
+                ProgressionMode.autofill => l10n.progressionAutofillInfo,
+              },
+              onChanged: (mode) =>
+                  cubit.update(settings.copyWith(progression: mode)),
+            ),
             ListRow(
               title: l10n.settingsAutoWarmups,
               detail: l10n.warmupSettingsSummary(settings.warmups),

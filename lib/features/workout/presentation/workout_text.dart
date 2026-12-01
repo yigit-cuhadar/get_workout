@@ -518,6 +518,45 @@ extension WorkoutText on AppLocalizations {
   String setRemark(WorkoutSet set, EffortScale scale) =>
       [?effortText(set, scale), ?set.note].join(' · ');
 
+  /// Today's target of an exercise of [type], e.g. `Today: 85 kg × 6–8`,
+  /// `Today: 9 reps` or `Today: 50 s`.
+  String progressionTodayText(
+    ProgressionTarget target,
+    LoggingType type,
+    WeightUnit unit,
+  ) {
+    final seconds = target.durationS;
+    final reps = target.reps;
+    final work = seconds != null
+        ? programSeconds(seconds)
+        : reps == null
+        ? ''
+        : reps.low == reps.high
+        ? '${reps.low}'
+        : '${reps.low}–${reps.high}';
+    final weight = target.weightKg;
+    if (type.logsWeight && weight != null) {
+      return progressionTodayLoad(liftedWeightText(weight, unit), work);
+    }
+    return seconds != null
+        ? progressionTodayTime(work)
+        : progressionTodayReps(work);
+  }
+
+  /// Why [target] is what it is, in a line.
+  String progressionReasonText(
+    ProgressionTarget target,
+  ) => switch (target.reason) {
+    ProgressionReason.stepUp => progressionReasonStepUp(target.topReps ?? 0),
+    ProgressionReason.addRep => progressionReasonAddRep(target.topReps ?? 0),
+    ProgressionReason.heldAtLimit => progressionReasonHeldAtLimit,
+    ProgressionReason.hold => progressionReasonHold,
+    ProgressionReason.deload => progressionReasonDeload,
+    ProgressionReason.addTime => progressionReasonAddTime,
+    ProgressionReason.addBodyweightRep => progressionReasonAddBodyweightRep,
+    ProgressionReason.repeatLast => progressionReasonRepeatLast,
+  };
+
   String lastTimeText(DateTime date) =>
       workoutLastTime(DateFormat.MMMEd(localeName).format(date));
 }

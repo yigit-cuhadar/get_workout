@@ -68,8 +68,8 @@ rules_version = '2';
 // must not also match a broader rule that allows it.
 //
 // users/{uid}, as the signed-in user `uid` (anyone else: deny). Only
-// activeProgram.schedule is checked; older documents have weekdays[]
-// instead and stay valid.
+// activeProgram.schedule and progressionSteps are checked; older documents
+// have weekdays[] instead and stay valid.
 // | Request                                                        | Result |
 // |----------------------------------------------------------------|--------|
 // | read, delete own document                                      | allow  |
@@ -78,6 +78,8 @@ rules_version = '2';
 // | value an int 0-6                                               |        |
 // | schedule empty, not a map, a key outside "1"-"7", a value not  | deny   |
 // | an int or outside 0-6                                          |        |
+// | progressionSteps absent, or a map of at most 1000 entries      | allow  |
+// | progressionSteps not a map, or with more than 1000 entries     | deny   |
 // | any request for another user's document, or signed out         | deny   |
 //
 // users/{uid}/cardio/{id}, as the signed-in user `uid` (anyone else: deny):
@@ -291,10 +293,18 @@ service cloud.firestore {
         && isScheduleDay(schedule, '7');
     }
 
+    // Weight step in kg per exercise id; the values cannot be checked
+    // as rules do not loop over a map.
+    function isProgressionSteps(steps) {
+      return steps is map && steps.size() <= 1000;
+    }
+
     function isUser(data) {
-      return !('activeProgram' in data)
+      return (!('activeProgram' in data)
         || !('schedule' in data.activeProgram)
-        || isSchedule(data.activeProgram.schedule);
+        || isSchedule(data.activeProgram.schedule))
+        && (!('progressionSteps' in data)
+          || isProgressionSteps(data.progressionSteps));
     }
 
     // Updates write only name, length, days and updatedAt; origin stays as

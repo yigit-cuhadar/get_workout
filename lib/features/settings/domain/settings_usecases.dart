@@ -31,3 +31,14 @@ class MarkTipSeen implements UseCase<void, TipSeen> {
   Future<Result<void>> call(TipSeen params) =>
       _repository.markTipSeen(params.uid, params.tip);
 }
+
+typedef ProgressionStepPick = ({String uid, String exerciseId, double? kg});
+
+class SaveProgressionStep implements UseCase<void, ProgressionStepPick> {
+  const SaveProgressionStep(this._repository);
+  final SettingsRepository _repository;
+
+  @override
+  Future<Result<void>> call(ProgressionStepPick params) =>
+      _repository.saveProgressionStep(params.uid, params.exerciseId, params.kg);
+}

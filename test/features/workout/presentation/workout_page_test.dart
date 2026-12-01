@@ -17,10 +17,12 @@ import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:get_workout/features/workout/domain/exercise_stats.dart';
 import 'package:get_workout/features/workout/domain/rest.dart';
+import 'package:get_workout/features/workout/domain/progression.dart';
+import 'package:get_workout/features/workout/domain/progression_card.dart';
+import 'package:get_workout/features/workout/domain/progression_step.dart';
 import 'package:get_workout/features/workout/domain/workout.dart';
 import 'package:get_workout/features/workout/presentation/active_workout_cubit.dart';
 import 'package:get_workout/features/workout/presentation/rest_timer_cubit.dart';
-import 'package:get_workout/features/workout/presentation/widgets/progression_hint.dart';
 import 'package:get_workout/features/workout/presentation/widgets/rest_panel.dart';
 import 'package:get_workout/features/workout/presentation/workout_page.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
@@ -58,6 +60,7 @@ void main() {
 
   late _MockWorkout cubit;
   late _MockRestTimer timer;
+  var stepSaves = true;
 
   final squat = exercise('Squat', [
     lift(100, 5),
@@ -89,7 +92,7 @@ void main() {
     WidgetTester tester,
     ActiveWorkoutState state, {
     RestTimerState rest = const RestTimerState(),
-    ({double kg, int reps})? progression,
+    ProgressionCard? progression,
     List<Program> programs = const [],
     ReviewHistory reviews = askedThisVersion,
   }) async {
@@ -107,8 +110,13 @@ void main() {
     );
     when(() => cubit.canEdit).thenReturn(true);
     when(() => cubit.pageOpened()).thenReturn(null);
-    when(() => cubit.progressionFor(any())).thenReturn(progression);
-    when(() => cubit.applyProgression(any(), any())).thenReturn(null);
+    when(() => cubit.progressionCard(any())).thenReturn(progression);
+    when(() => cubit.useProgression(any())).thenReturn(null);
+    when(() => cubit.hideProgression(any())).thenReturn(null);
+    when(() => cubit.undoProgression(any())).thenReturn(null);
+    when(() => cubit.dismissProgressionLock()).thenReturn(null);
+    when(() => cubit.pickProgressionStep(any(), any()))
+        .thenAnswer((_) async => stepSaves);
     when(() => cubit.roundRestS(any())).thenReturn(90);
     when(() => cubit.exerciseRestS(any())).thenReturn(90);
     when(() => cubit.warmupSettings).thenReturn(const WarmupSettings());
@@ -225,20 +233,111 @@ void main() {
     expect(find.text('Legs'), findsOneWidget);
   });
 
-  testWidgets('the progression hint fills the load when tapped', (
-    tester,
-  ) async {
-    await pump(
+  group('the progression card', () {
+    setUp(() => stepSaves = true);
+
+    const step = (kg: 2.5, source: StepSource.equipment);
+    const target = ProgressionTarget(
+      sets: [
+        (weightKg: 102.5, reps: 5, durationS: null),
+        (weightKg: 102.5, reps: 5, durationS: null),
+      ],
+      reason: ProgressionReason.stepUp,
+      setsDone: 2,
+      topReps: 8,
+      range: (low: 5, high: 8),
+    );
+
+    ProgressionCard card(ProgressionCardKind kind) => (
+      kind: kind,
+      offer: const ProgressionOffer(
+        target: target,
+        step: step,
+        automatic: step,
+      ),
+    );
+
+    final open = active([squat], picked: (exercise: 0, set: 1));
+
+    testWidgets('says today\'s target, why and the step', (tester) async {
+      await pump(tester, open, progression: card(ProgressionCardKind.suggest));
+      expect(find.text('Today: 102.5 kg × 5–8'), findsOneWidget);
+      expect(find.text('Every set reached 8 reps last time.'), findsOneWidget);
+      expect(find.text('+2.5 kg'), findsOneWidget);
+    });
+
+    testWidgets('Use and Not today go to the workout', (tester) async {
+      await pump(tester, open, progression: card(ProgressionCardKind.suggest));
+      await tester.tap(find.text('Use'));
+      verify(() => cubit.useProgression(0)).called(1);
+      await tester.tap(find.text('Not today'));
+      verify(() => cubit.hideProgression(0)).called(1);
+    });
+
+    testWidgets('the step chip opens the sheet and saves a pick', (
       tester,
-      active([squat], picked: (exercise: 0, set: 1)),
-      progression: (kg: 102.5, reps: 8),
-    );
-    expect(
-      find.text('You hit 8 reps last time. Try 102.5 kg.'),
-      findsOneWidget,
-    );
-    await tester.tap(find.byType(ProgressionHint));
-    verify(() => cubit.applyProgression(0, 102.5)).called(1);
+    ) async {
+      await pump(tester, open, progression: card(ProgressionCardKind.suggest));
+      await tester.tap(find.text('+2.5 kg'));
+      await tester.pumpAndSettle();
+      expect(find.text('Weight step · Squat'), findsOneWidget);
+      expect(find.text('Automatic'), findsOneWidget);
+      expect(find.text('2.5 kg, usual for this equipment'), findsOneWidget);
+      expect(find.text('Other…'), findsOneWidget);
+      await tester.tap(find.text('5 kg'));
+      await tester.pumpAndSettle();
+      verify(() => cubit.pickProgressionStep(0, 5)).called(1);
+    });
+
+    testWidgets('a step that could not be saved says so', (tester) async {
+      stepSaves = false;
+      await pump(tester, open, progression: card(ProgressionCardKind.suggest));
+      await tester.tap(find.text('+2.5 kg'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('5 kg'));
+      await tester.pumpAndSettle();
+      expect(find.text("Couldn't save settings. Try again"), findsOneWidget);
+      expect(find.text('+2.5 kg'), findsOneWidget);
+    });
+
+    testWidgets('Automatic takes the pick back', (tester) async {
+      final picked = (
+        kind: ProgressionCardKind.suggest,
+        offer: const ProgressionOffer(
+          target: target,
+          step: (kg: 1.0, source: StepSource.picked),
+          automatic: step,
+        ),
+      );
+      await pump(tester, open, progression: picked);
+      await tester.tap(find.text('+1 kg'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Automatic'));
+      await tester.pumpAndSettle();
+      verify(() => cubit.pickProgressionStep(0, null)).called(1);
+    });
+
+    testWidgets('auto-filled targets offer Undo', (tester) async {
+      await pump(
+        tester,
+        open,
+        progression: card(ProgressionCardKind.autofilled),
+      );
+      expect(find.text('Targets raised from last time'), findsOneWidget);
+      await tester.tap(find.text('Undo'));
+      verify(() => cubit.undoProgression(0)).called(1);
+    });
+
+    testWidgets('a free user sees the locked card and can close it', (
+      tester,
+    ) async {
+      await pump(tester, open, progression: card(ProgressionCardKind.locked));
+      expect(find.text('Today\'s target is ready'), findsOneWidget);
+      expect(find.text('Today: 102.5 kg × 5–8'), findsNothing);
+      expect(find.text('See Premium'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Close'));
+      verify(() => cubit.dismissProgressionLock()).called(1);
+    });
   });
 
   testWidgets('a group says its rest after each round', (tester) async {

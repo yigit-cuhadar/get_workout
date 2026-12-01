@@ -383,6 +383,22 @@ describe('users/{uid}', () => {
     await assertFails(update(db.alice, path, withSchedule({ 1: 7 })));
   });
 
+  test('progressionSteps absent or a map of at most 1000 entries: allow', async () => {
+    await assertSucceeds(set(db.alice, path, { ...user, progressionSteps: {} }));
+    await assertSucceeds(set(db.alice, path, { ...user, progressionSteps: { ex_bench: 2.5 } }));
+    await assertSucceeds(update(db.alice, path, { 'progressionSteps.ex_squat': 5 }));
+    const steps = Object.fromEntries(Array.from({ length: 1000 }, (_, i) => [`ex_${i}`, 2.5]));
+    await assertSucceeds(set(db.alice, path, { ...user, progressionSteps: steps }));
+  });
+
+  test('progressionSteps not a map or with more than 1000 entries: deny', async () => {
+    for (const steps of [2.5, 'ex_bench', [2.5], null]) {
+      await assertFails(set(db.alice, path, { ...user, progressionSteps: steps }));
+    }
+    const steps = Object.fromEntries(Array.from({ length: 1001 }, (_, i) => [`ex_${i}`, 2.5]));
+    await assertFails(set(db.alice, path, { ...user, progressionSteps: steps }));
+  });
+
   test("any request for another user's document, or signed out: deny", async () => {
     await seed(env, { [path]: user });
     for (const client of [db.bob, db.admin, db.signedOut]) {

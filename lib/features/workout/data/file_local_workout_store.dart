@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:forge_core/forge_core.dart';
 
+import '../domain/progression_card.dart';
 import '../domain/rest.dart';
 import '../domain/set_selection.dart';
 import '../domain/workout.dart';
@@ -133,6 +134,14 @@ class FileLocalWorkoutStore implements LocalWorkoutStore {
       },
       _ => null,
     },
+    'progression': ?switch (workouts.progression) {
+      final choices when workouts.draft != null && choices.isNotEmpty => {
+        'hidden': [...choices.hidden],
+        'undone': [...choices.undone],
+        if (choices.lockDismissed) 'lockDismissed': true,
+      },
+      _ => null,
+    },
     'finished': [for (final w in workouts.finished) _workoutToJson(w)],
     'staleStats': [...workouts.staleStats],
   };
@@ -167,6 +176,9 @@ class FileLocalWorkoutStore implements LocalWorkoutStore {
       picked: parsedDraft == null
           ? null
           : _pickedFromJson(json['picked'], parsedDraft),
+      progression: parsedDraft == null
+          ? const ProgressionChoices()
+          : _progressionFromJson(json['progression'], parsedDraft),
       finished: [for (final w in parsedFinished) w!],
       staleStats: {
         for (final id in stale)
@@ -226,6 +238,24 @@ class FileLocalWorkoutStore implements LocalWorkoutStore {
     return set >= 0 && set < sets.length
         ? (exercise: exercise, set: set)
         : null;
+  }
+
+  /// The choices kept for [draft]; whatever is not a list of ids or a
+  /// switch is left out. Never throws.
+  static ProgressionChoices _progressionFromJson(Object? json, Workout draft) {
+    if (json is! Map) return ProgressionChoices(workoutId: draft.id);
+    Set<String> ids(Object? raw) => raw is List
+        ? {
+            for (final id in raw)
+              if (id is String) id,
+          }
+        : const {};
+    return ProgressionChoices(
+      workoutId: draft.id,
+      hidden: ids(json['hidden']),
+      undone: ids(json['undone']),
+      lockDismissed: json['lockDismissed'] == true,
+    );
   }
 
   static const _maxEpochMs = 8640000000000000;
