@@ -1,0 +1,39 @@
+Google Play listing, English (en-US). Live in Play Console since 2026-12-01, set
+through the Play API. Screenshots are the App Store ones padded to 2:1.
+
+TITLE
+GetWorkout: Gym & Fitness Log
+
+SHORT DESCRIPTION
+Workout tracker with 420+ exercises, 29 programs and progress charts.
+
+FULL DESCRIPTION
+Find the right exercise, follow a program that fits your week, and track every set.
+
+420+ EXERCISES
+422 exercises with equipment, level, setup, how-to steps, common mistakes and cues, with 3D animations. Search, filter, save favorites, add your own, or find exercises by muscle on a 3D body model that matches you.
+
+29 PROGRAMS, OR YOUR OWN
+Answer nine short questions and get a program to start today. Pick from 29 ready-made programs for gym, home, dumbbells, kettlebells, bands and bodyweight, let the generator build one, or create your own with supersets and circuits.
+
+WORKOUT TRACKER
+Every set shows what you lifted last time. Steppers for weight and reps, effort in one tap, warm-up sets, a stopwatch for timed sets and a rest timer in your notifications.
+
+PROGRESS
+Personal records, estimated one-rep max, weekly sets per muscle, body weight, measurements and progress photos with a ghost overlay. Steps and cardio come in from Health Connect.
+
+FREE
+Logging, history and calendar, the exercise library with 3D animations, 6 ready-made programs and up to 3 saved programs, records, the last 2 weeks of strength and body charts, your 3 most trained muscles, weight and body fat, measurements and progress photos compared with your previous day, cardio and steps.
+
+PREMIUM
+- Program generator and 23 more ready-made programs
+- Unlimited programs
+- Your full progress: every chart range, every muscle, the 12-week volume trend and every body series
+- Photo and measurement comparison against any day
+- Plate breakdown and calculators
+- Advanced warm-ups, smart progression and the recovery map
+
+GetWorkout Premium is an auto-renewing subscription with a Monthly and a Yearly plan; the Yearly plan starts with a 7-day free trial. Payment is charged to your Google Play account at confirmation of purchase, or when the trial ends. It renews automatically unless cancelled before the current period ends. Manage or cancel anytime in Google Play's Subscriptions.
+
+Privacy Policy: https://getworkout-prod.web.app/privacy
+Terms of Use: https://getworkout-prod.web.app/terms
