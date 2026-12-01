@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -8,20 +7,15 @@ import 'package:forge_core/forge_core.dart';
 import 'package:forge_model_viewer/forge_model_viewer.dart';
 import 'package:forge_motion/forge_motion.dart';
 import 'package:get_it/get_it.dart';
-import 'package:path_provider/path_provider.dart';
 
 import '../analytics/domain/analytics.dart';
-import 'data/exercise_thumbnail_renderer.dart';
-import 'data/exercise_thumbnail_repository.dart';
 import 'data/firestore_custom_exercise_repository.dart';
 import 'data/firestore_exercise_repository.dart';
 import 'data/firestore_exercise_source.dart';
 import 'data/firestore_user_library_repository.dart';
-import 'data/thumbnail_cache.dart';
 import 'domain/custom_exercise.dart';
 import 'domain/custom_exercise_repository.dart';
 import 'domain/exercise_repository.dart';
-import 'domain/exercise_thumbnail.dart';
 import 'domain/exercise_usecases.dart';
 import '../profile/domain/user_profile.dart';
 import 'domain/user_library_repository.dart';
@@ -32,7 +26,6 @@ import 'presentation/equipment_cubit.dart';
 import 'presentation/exercise_catalogue_cubit.dart';
 import 'presentation/exercise_detail_cubit.dart';
 import 'presentation/exercise_motion_cubit.dart';
-import 'presentation/exercise_thumbnail_cubit.dart';
 import 'presentation/favorites_cubit.dart';
 import 'presentation/library_cubit.dart';
 
@@ -84,22 +77,6 @@ class ExercisesModule implements FeatureModule {
       ..registerFactory(() => WatchExercises(sl()))
       ..registerFactory(() => SyncExercises(sl()))
       ..registerFactory(() => GetExerciseAnimation(sl()))
-      ..registerLazySingleton<ExerciseThumbnailRepository>(
-        () => ExerciseThumbnailRepositoryImpl(
-          exercises: sl(),
-          cache: ThumbnailCache(
-            () async => Directory(
-              '${(await getApplicationSupportDirectory()).path}/'
-              'exercise_thumbnails',
-            ),
-          ),
-          renderer: MotionThumbnailRenderer(
-            loadBody: (sex) => sl<BodyModelCubit>().modelFor(sex),
-            loadRig: _loadRig,
-          ),
-        ),
-      )
-      ..registerFactory(() => GetExerciseThumbnail(sl()))
       ..registerFactory(() => WatchOwnedEquipment(sl()))
       ..registerFactory(() => SaveOwnedEquipment(sl()))
       ..registerFactory(() => WatchFavorites(sl()))
@@ -146,13 +123,6 @@ class ExercisesModule implements FeatureModule {
           favorites: sl(),
           equipment: sl(),
           analytics: sl(),
-        ),
-      )
-      ..registerLazySingleton(
-        () => ExerciseThumbnailCubit(
-          getThumbnail: sl(),
-          body: sl(),
-          pause: () => Future<void>.delayed(const Duration(milliseconds: 16)),
         ),
       )
       ..registerLazySingleton(() => CustomWriteRejectionsCubit(sl()))

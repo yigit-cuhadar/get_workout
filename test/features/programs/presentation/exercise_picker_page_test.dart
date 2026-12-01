@@ -1,4 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
+
+import '../../../fake_profile.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,7 +19,6 @@ import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
-import '../../../fake_body_model.dart';
 import '../../exercises/fixtures.dart';
 
 class _CatalogueCubit extends MockCubit<ExerciseCatalogueState>
@@ -87,7 +89,7 @@ void main() {
       MultiBlocProvider(
         providers: [
           BlocProvider<ExerciseCatalogueCubit>.value(value: catalogue),
-          BlocProvider.value(value: silentThumbnails()),
+          BlocProvider.value(value: fakeProfile()),
         ],
         child: MaterialApp.router(
           theme: AppPreset.slate.lightTheme(),

@@ -107,17 +107,6 @@ class FirestoreExerciseRepository implements ExerciseRepository {
         return cached.animation;
       }, mapper: mapFirebaseError);
 
-  /// The cached animation when the cache holds one (or knows there is
-  /// none), else the server's; never refreshed, so a list of many exercises
-  /// reads each document at most once.
-  @override
-  Future<Result<ExerciseAnimation?>> getStoredAnimation(String exerciseId) =>
-      guard(() async {
-        final cached = await _cachedAnimation(exerciseId);
-        if (cached != null) return cached.animation;
-        return _readAnimation(exerciseId, Source.server);
-      }, mapper: mapFirebaseError);
-
   /// Null when the cache cannot answer: never loaded, or unreadable.
   Future<({ExerciseAnimation? animation})?> _cachedAnimation(
     String exerciseId,
@@ -148,7 +137,6 @@ class FirestoreExerciseRepository implements ExerciseRepository {
     return ExerciseAnimation(
       recipe: _jsonObject(animation['recipe']),
       kits: _jsonObject(kits['kits']),
-      contentHash: '${animation['contentHash']}.${kits['contentHash']}',
     );
   }
 

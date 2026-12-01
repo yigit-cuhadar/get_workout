@@ -4,20 +4,12 @@ import 'package:forge_core/forge_core.dart';
 /// (poses, keys, gear, mistakes) and every approved gear kit, in
 /// forge_motion's format. The phone's solver reads them.
 class ExerciseAnimation extends Equatable {
-  const ExerciseAnimation({
-    required this.recipe,
-    required this.kits,
-    required this.contentHash,
-  });
+  const ExerciseAnimation({required this.recipe, required this.kits});
 
   final Map<String, Object?> recipe;
 
   /// Kit name to kit.
   final Map<String, Object?> kits;
-
-  /// Changes with the recipe or the kits: what a picture drawn from them is
-  /// stored under.
-  final String contentHash;
 
   /// What it plays: the correct form, then each mistake a pose shows, in the
   /// order of the catalogue's `mistakes`. Throws when the recipe's
@@ -36,7 +28,7 @@ class ExerciseAnimation extends Equatable {
   }
 
   @override
-  List<Object?> get props => [recipe, kits, contentHash];
+  List<Object?> get props => [recipe, kits];
 }
 
 /// One clip of an [ExerciseAnimation]: the correct form, or entry [mistake]

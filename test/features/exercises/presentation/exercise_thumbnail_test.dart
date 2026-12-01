@@ -1,166 +1,107 @@
-import 'dart:async';
-import 'dart:typed_data';
-import 'dart:ui' as ui;
-
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forge_core/forge_core.dart';
-import 'package:forge_model_viewer/forge_model_viewer.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/theme.dart';
-import 'package:get_workout/features/exercises/domain/exercise_thumbnail.dart';
-import 'package:get_workout/features/exercises/domain/exercise_usecases.dart';
-import 'package:get_workout/features/exercises/presentation/body_model_cubit.dart';
-import 'package:get_workout/features/exercises/presentation/exercise_thumbnail_cubit.dart';
 import 'package:get_workout/features/exercises/presentation/widgets/exercise_thumbnail.dart';
 import 'package:get_workout/features/exercises/presentation/widgets/exercise_tile.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';
+import 'package:get_workout/features/profile/presentation/profile_cubit.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mocktail/mocktail.dart';
 
 import '../fixtures.dart';
 
-class MockBodyModelCubit extends MockCubit<BodyModelState>
-    implements BodyModelCubit {}
-
-class FakeThumbnails extends GetExerciseThumbnail {
-  FakeThumbnails() : super(_Unused());
-
-  final requests = <String, Completer<Result<Uint8List?>>>{};
-
-  @override
-  Future<Result<Uint8List?>> call(ThumbnailRequest params) =>
-      (requests[params.exercise.id] = Completer()).future;
-}
-
-class _Unused implements ExerciseThumbnailRepository {
-  @override
-  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
-}
+class MockProfileCubit extends MockCubit<ProfileState>
+    implements ProfileCubit {}
 
 bool _isDumbbell(Widget widget) =>
     widget is ForgeIcon && widget.icon == ForgeIcons.fitnessCenter;
 
 void main() {
-  late FakeThumbnails thumbnails;
-  late ExerciseThumbnailCubit cubit;
+  // An approved recipe whose files `render_thumbnails_test.dart` wrote.
+  const known = 'ex_barbell_back_squat';
 
-  setUp(() {
-    thumbnails = FakeThumbnails();
-    final bodyModel = MockBodyModelCubit();
-    when(bodyModel.load).thenAnswer((_) async {});
+  Future<void> pumpRows(WidgetTester tester, {Sex? sex}) async {
+    final profile = MockProfileCubit();
     whenListen(
-      bodyModel,
-      const Stream<BodyModelState>.empty(),
-      initialState: BodyModelReady(
-        Model3D.fromMesh(
-          partNames: ['body'],
-          positions: Float32List.fromList([0, 0, 0, 1, 0, 0, 0, 1, 0]),
-          normals: Float32List.fromList([0, 0, 1, 0, 0, 1, 0, 0, 1]),
-          vertexParts: Uint16List(3),
-          indices: Uint16List.fromList([0, 1, 2]),
-        ),
-        Sex.male,
-      ),
+      profile,
+      const Stream<ProfileState>.empty(),
+      initialState: ProfileState(profile: UserProfile(sex: sex)),
     );
-    cubit = ExerciseThumbnailCubit(
-      getThumbnail: thumbnails,
-      body: bodyModel,
-      pause: () async {},
-    );
-    addTearDown(cubit.close);
-  });
-
-  Future<void> pumpRows(WidgetTester tester) => tester.pumpWidget(
-    BlocProvider.value(
-      value: cubit,
-      child: MaterialApp(
-        theme: AppPreset.slate.lightTheme(),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          body: Column(
-            children: [
-              ExerciseTile(exercise('ex_a', name: 'Bench Press')),
-              ExerciseTile(
-                exercise('ex_b', name: 'Pull-up'),
-                selected: false,
-                onSelect: () {},
-              ),
-            ],
+    await tester.pumpWidget(
+      BlocProvider<ProfileCubit>.value(
+        value: profile,
+        child: MaterialApp(
+          theme: AppPreset.slate.lightTheme(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Column(
+              children: [
+                ExerciseTile(exercise(known, name: 'Back Squat')),
+                ExerciseTile(
+                  exercise('ex_unknown', name: 'Unknown'),
+                  selected: false,
+                  onSelect: () {},
+                ),
+                ExerciseTile(exercise('custom_abc', name: 'Mine')),
+              ],
+            ),
           ),
         ),
       ),
-    ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Finder thumbnail(int index) => find.byType(ExerciseThumbnail).at(index);
+
+  String? assetOf(WidgetTester tester, int index) {
+    final images = find.descendant(
+      of: thumbnail(index),
+      matching: find.byType(Image),
+    );
+    if (images.evaluate().isEmpty) return null;
+    var provider = tester.widget<Image>(images).image;
+    if (provider is ResizeImage) provider = provider.imageProvider;
+    return (provider as AssetImage).assetName;
+  }
+
+  Finder dumbbell(int index) => find.descendant(
+    of: thumbnail(index),
+    matching: find.byWidgetPredicate(_isDumbbell),
   );
 
-  Future<Uint8List> png(WidgetTester tester) async =>
-      (await tester.runAsync(() async {
-        final recorder = ui.PictureRecorder();
-        ui.Canvas(recorder).drawRect(
-          const ui.Rect.fromLTWH(0, 0, 52, 52),
-          ui.Paint()..color = const ui.Color(0xFF2E9E6B),
-        );
-        final image = await recorder.endRecording().toImage(52, 52);
-        final data = await image.toByteData(format: ui.ImageByteFormat.png);
-        image.dispose();
-        return data!.buffer.asUint8List();
-      }))!;
-
-  testWidgets('a row shows an empty square at its start, then the picture', (
+  testWidgets('a row shows its bundled picture at its start, 52 square', (
     tester,
   ) async {
     await pumpRows(tester);
 
-    expect(find.byType(ExerciseThumbnail), findsNWidgets(2));
+    expect(tester.getSize(thumbnail(0)), const Size(52, 52));
+    expect(assetOf(tester, 0), 'assets/exercise_thumbnails/$known.male.png');
+    expect(dumbbell(0), findsNothing);
     expect(
-      tester.getSize(find.byType(ExerciseThumbnail).first),
-      const Size(52, 52),
-    );
-    expect(find.byType(Image), findsNothing);
-    expect(find.byWidgetPredicate(_isDumbbell), findsNothing);
-    // Before the name, in both the library row and the picker's.
-    expect(
-      tester.getTopLeft(find.byType(ExerciseThumbnail).first).dx,
-      lessThan(tester.getTopLeft(find.text('Bench Press')).dx),
-    );
-
-    thumbnails.requests['ex_a']!.complete(Ok(await png(tester)));
-    await tester.pump();
-
-    expect(find.byType(Image), findsOneWidget);
-    expect(
-      find.descendant(
-        of: find.byType(ExerciseThumbnail).first,
-        matching: find.byType(Image),
-      ),
-      findsOneWidget,
+      tester.getTopLeft(thumbnail(0)).dx,
+      lessThan(tester.getTopLeft(find.text('Back Squat')).dx),
     );
   });
 
-  testWidgets('an exercise without an animation keeps a dumbbell', (
+  testWidgets('the picture is of the profile\'s body', (tester) async {
+    await pumpRows(tester, sex: Sex.female);
+
+    expect(assetOf(tester, 0), 'assets/exercise_thumbnails/$known.female.png');
+  });
+
+  testWidgets('without a file, or when custom, a row keeps the dumbbell', (
     tester,
   ) async {
     await pumpRows(tester);
 
-    thumbnails.requests['ex_b']!.complete(const Ok(null));
-    await tester.pump();
-
-    expect(find.byType(Image), findsNothing);
+    expect(dumbbell(1), findsOneWidget);
+    expect(dumbbell(2), findsOneWidget);
     expect(
-      find.descendant(
-        of: find.byType(ExerciseThumbnail).last,
-        matching: find.byWidgetPredicate(_isDumbbell),
-      ),
-      findsOneWidget,
-    );
-    expect(
-      find.descendant(
-        of: find.byType(ExerciseThumbnail).first,
-        matching: find.byWidgetPredicate(_isDumbbell),
-      ),
+      find.descendant(of: thumbnail(2), matching: find.byType(Image)),
       findsNothing,
     );
   });

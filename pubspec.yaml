@@ -187,6 +187,7 @@ flutter:
   assets:
     - assets/images/
     - assets/models/
+    - assets/exercise_thumbnails/
     - assets/sounds/
 
   # To add assets to your application, add an assets section, like this:

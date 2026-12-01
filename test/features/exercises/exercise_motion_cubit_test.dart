@@ -51,7 +51,6 @@ void main() {
       ],
     },
     kits: _json('content/animations/_kits.json'),
-    contentHash: 'hash',
   );
 
   late MockGetExerciseAnimation getAnimation;

@@ -18,7 +18,6 @@ import '../features/body/body_module.dart';
 import '../features/analytics/domain/analytics.dart';
 import '../features/analytics/presentation/analytics_session.dart';
 import '../features/exercises/presentation/body_model_cubit.dart';
-import '../features/exercises/presentation/exercise_thumbnail_cubit.dart';
 import '../features/exercises/presentation/equipment_cubit.dart';
 import '../features/exercises/presentation/exercise_catalogue_cubit.dart';
 import '../features/profile/presentation/profile_cubit.dart';
@@ -245,7 +244,6 @@ class _AppState extends State<App> {
         BlocProvider.value(value: sl<FavoritesCubit>()),
         BlocProvider.value(value: sl<EquipmentCubit>()),
         BlocProvider.value(value: sl<BodyModelCubit>()),
-        BlocProvider.value(value: sl<ExerciseThumbnailCubit>()),
         BlocProvider.value(value: sl<ActiveWorkoutCubit>()),
         BlocProvider.value(value: sl<RestTimerCubit>()),
         BlocProvider.value(value: sl<NotificationsCubit>()),

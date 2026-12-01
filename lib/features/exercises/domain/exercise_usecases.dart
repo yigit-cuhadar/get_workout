@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:forge_core/forge_core.dart';
 
 import 'custom_exercise.dart';
@@ -7,8 +5,6 @@ import 'custom_exercise_repository.dart';
 import 'exercise.dart';
 import 'exercise_animation.dart';
 import 'exercise_repository.dart';
-import 'exercise_thumbnail.dart';
-import '../../profile/domain/user_profile.dart';
 import 'user_library_repository.dart';
 import 'vocabulary.dart';
 
@@ -35,17 +31,6 @@ class GetExerciseAnimation implements UseCase<ExerciseAnimation?, String> {
   @override
   Future<Result<ExerciseAnimation?>> call(String exerciseId) =>
       _repository.getAnimation(exerciseId);
-}
-
-typedef ThumbnailRequest = ({Exercise exercise, Sex sex, ThumbnailStyle style});
-
-class GetExerciseThumbnail implements UseCase<Uint8List?, ThumbnailRequest> {
-  const GetExerciseThumbnail(this._repository);
-  final ExerciseThumbnailRepository _repository;
-
-  @override
-  Future<Result<Uint8List?>> call(ThumbnailRequest params) =>
-      _repository.thumbnail(params.exercise, params.sex, params.style);
 }
 
 typedef EquipmentUpdate = ({String uid, Set<Equipment> equipment});

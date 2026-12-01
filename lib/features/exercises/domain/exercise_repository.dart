@@ -19,8 +19,4 @@ abstract interface class ExerciseRepository {
   /// through Firestore's cache, so an animation opened once plays offline;
   /// a change on the server shows from the next read on.
   Future<Result<ExerciseAnimation?>> getAnimation(String exerciseId);
-
-  /// Like [getAnimation], but never refreshed from the server when the
-  /// cache answers: for a list that reads many animations once.
-  Future<Result<ExerciseAnimation?>> getStoredAnimation(String exerciseId);
 }

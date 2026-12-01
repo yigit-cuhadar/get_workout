@@ -1,6 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
 
-import '../../../fake_body_model.dart';
+import '../../../fake_profile.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -52,7 +52,7 @@ void main() {
           BlocProvider<ExerciseCatalogueCubit>.value(value: catalogue),
           BlocProvider<LibraryCubit>.value(value: library),
           BlocProvider<FavoritesCubit>.value(value: favorites),
-          BlocProvider.value(value: silentThumbnails()),
+          BlocProvider.value(value: fakeProfile()),
         ],
         child: MaterialApp(
           theme: AppPreset.slate.lightTheme(),
