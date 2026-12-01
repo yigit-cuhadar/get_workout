@@ -3,11 +3,6 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Approved recipes the pinned solver cannot solve yet (`rel must name a
-/// trunk bone: clavicle_L`): no picture is drawn, so their rows keep the
-/// dumbbell until the recipe is fixed and the tool run again.
-const _unsolvable = {'ex_forward_sled_drag'};
-
 void main() {
   test('every live exercise with an approved recipe has both pictures', () {
     final live = {
@@ -28,7 +23,7 @@ void main() {
           file.uri.pathSegments.last.replaceFirst('.json', ''),
     };
     final missing = [
-      for (final id in live.intersection(approved).difference(_unsolvable))
+      for (final id in live.intersection(approved))
         for (final sex in ['male', 'female'])
           if (!File('assets/exercise_thumbnails/$id.$sex.png').existsSync())
             '$id.$sex',

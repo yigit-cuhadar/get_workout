@@ -245,12 +245,6 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Sled drag recipe** (2026-12-01): `content/animations/ex_forward_sled_drag.json`
-  is approved but fails with the pinned forge_motion ("rel must name a
-  trunk bone: clavicle_L"), so the app cannot play it and it has no list
-  thumbnail (the coverage test lists it as the one exception). Fix the
-  recipe per `workflow/animations.md`, re-run the thumbnail tool, drop the
-  exception.
 - **Forge, unused `MultiSeriesChart.range`** (2026-12-01): the Body page now
   draws its range control above the chart (so a locked chart can blur
   without it); the widget's own range control is used by no app. Remove it
