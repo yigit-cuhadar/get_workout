@@ -1951,6 +1951,7 @@
   "recoveryTitle": "Erholung",
   "recoveryLockedTitle": "Deine Erholungskarte",
   "recoveryLockedDetail": "Sieh mit Premium, welche Muskeln bereit zum Training sind.",
+  "recoveryLockedLine": "Welche Muskeln heute bereit fürs Training sind",
   "recoveryAllReady": "Alles ist bereit",
   "recoveryLoadFailed": "Erholung konnte nicht geladen werden",
   "recoveryModelLabel": "Körper von vorn und hinten, jeder Muskel nach Bereitschaft eingefärbt",

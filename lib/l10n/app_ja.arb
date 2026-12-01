@@ -1951,6 +1951,7 @@
   "recoveryTitle": "回復",
   "recoveryLockedTitle": "回復マップ",
   "recoveryLockedDetail": "Premiumで、どの筋肉がトレーニングできる状態か確認できます。",
+  "recoveryLockedLine": "今日トレーニングできる筋肉がわかります",
   "recoveryAllReady": "すべて準備OK",
   "recoveryLoadFailed": "回復を読み込めませんでした",
   "recoveryModelLabel": "体の前面と背面。筋肉ごとに回復の状態で色分け",

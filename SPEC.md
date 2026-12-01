@@ -1055,13 +1055,18 @@ Decided 2026-12-01 for Group 16; looks in
   Premium card; ✕ hides it on every exercise for the rest of that
   workout, it returns in the next (I4b A). The old free hint goes.
 - **Recovery map** (Premium): a Today card with the front and back model
-  coloured ready, recovering or tired (N1 A). Each working set adds
+  coloured ready, recovering or tired (N1 A); a tap opens Today ›
+  Recovery (`/today/recovery`): the rotatable model with Front / Back and
+  the key, then every muscle by state with its ready-in; a tap on a muscle
+  opens nothing. Each working set adds
   fatigue 1 to each main and 0.5 to each assisting muscle, ×1.2 at Max or
   Failed and ×0.7 at Easy; large muscles (chest, lats, quads, hamstrings,
   glutes) recover in 72 h, the rest in 48 h; tired at 4 or more,
   recovering at 1 or more, ready below. A finished workout's sets count
-  at its end, the workout in progress at now. Free users see it locked;
-  unknown shows the title only. Lives in `lib/features/recovery/`.
+  at its end, the workout in progress at now. Free users see the models
+  blurred behind the lock, the key and a line naming no muscle on the card,
+  and the model alone on the page (no list); the card opens the page for
+  everyone. Unknown shows the title only. Lives in `lib/features/recovery/`.
 - **Timed sets** (free): duration types get a stopwatch in the set panel
   after a 3 s lead-in, with Pause and Stop; Stop writes the time and logs
   the set, then rest starts; goal and last time stay in the set's head.

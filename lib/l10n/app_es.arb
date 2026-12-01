@@ -1951,6 +1951,7 @@
   "recoveryTitle": "Recuperación",
   "recoveryLockedTitle": "Tu mapa de recuperación",
   "recoveryLockedDetail": "Mira con Premium qué músculos están listos para entrenar.",
+  "recoveryLockedLine": "Qué músculos están listos para entrenar hoy",
   "recoveryAllReady": "Todo está listo",
   "recoveryLoadFailed": "No se pudo cargar tu recuperación",
   "recoveryModelLabel": "Cuerpo de frente y de espalda, cada músculo coloreado según su recuperación",

@@ -2462,6 +2462,7 @@
   "recoveryTitle": "Recovery",
   "recoveryLockedTitle": "Your recovery map",
   "recoveryLockedDetail": "See which muscles are ready to train with Premium.",
+  "recoveryLockedLine": "Which muscles are ready to train today",
   "recoveryAllReady": "Everything is ready",
   "recoveryLoadFailed": "Couldn't load your recovery",
   "recoveryModelLabel": "Front and back of the body, each muscle coloured by how ready it is",
