@@ -216,13 +216,14 @@ class _SuggestionState extends State<_Suggestion> {
     final unlocked = await widget.premium.show(context);
     if (!mounted) return;
     if (!unlocked) return _Leave.to(context, Routes.today, paywall: false);
-    _start(context);
+    // Premium was just bought: no limit applies.
+    await _start(context, bought: true);
   }
 
   /// Saves a copy among the user's programs without starting it, once the
   /// days can be copied (a program just bought waits for the server to
   /// unlock it); the program page it opens starts it.
-  void _start(BuildContext context) {
+  Future<void> _start(BuildContext context, {bool bought = false}) async {
     final cubit = context.read<CatalogueDetailCubit>();
     // The user's copy opens rather than another one.
     if (cubit.existingCopyId case final id?) {
@@ -233,6 +234,14 @@ class _SuggestionState extends State<_Suggestion> {
           programId: suggestion.program.id,
         ),
       );
+    }
+    // Past the limit the suggestion stays until Premium is bought.
+    if (!bought &&
+        (!await cubit.requireProgramSlot(
+              () => widget.premium.showProgramLimit(context),
+            ) ||
+            !context.mounted)) {
+      return;
     }
     cubit.copyOnceReady(CopyIntent.keep);
   }

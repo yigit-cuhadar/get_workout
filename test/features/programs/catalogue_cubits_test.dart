@@ -896,6 +896,34 @@ void main() {
       expect(own.existingCopyId, isNull);
     });
 
+    group('requireProgramSlot', () {
+      final three = [
+        program(id: 'p1'),
+        program(id: 'p2', name: 'B'),
+        program(id: 'p3', name: 'C'),
+      ];
+
+      Future<(bool, int)> ask(
+        bool? premium,
+        List<Program> mine, {
+        bool bought = false,
+      }) async {
+        final cubit = await open(free.id, premium: premium, mine: mine);
+        var paywalls = 0;
+        final allowed = await cubit.requireProgramSlot(() async {
+          paywalls++;
+          return bought;
+        });
+        return (allowed, paywalls);
+      }
+
+      test('counts every program the user has, copies included', () async {
+        expect(await ask(false, three.take(2).toList()), (true, 0));
+        expect(await ask(false, three), (false, 1));
+        expect(await ask(false, three, bought: true), (true, 1));
+      });
+    });
+
     test('a program using an exercise no longer available is not '
         'copied', () async {
       when(() => catalogueRepository.getDays(free.id)).thenAnswer(

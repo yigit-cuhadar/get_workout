@@ -264,9 +264,7 @@ class _DetailActions {
         ForgeMenuItem(
           label: l10n.programDuplicate,
           icon: ForgeIcons.contentCopy,
-          onTap: () {
-            _cubit.duplicate(l10n.programCopyName);
-          },
+          onTap: duplicate,
         ),
         if (running)
           ForgeMenuItem(
@@ -284,6 +282,20 @@ class _DetailActions {
       ],
     );
   }
+
+  Future<void> duplicate() async {
+    final cubit = _cubit;
+    final copyName = AppLocalizations.of(context).programCopyName;
+    if (await _slot()) await cubit.duplicate(copyName);
+  }
+
+  Future<void> newProgram() async {
+    if (await _slot() && context.mounted) context.go(Routes.programNew);
+  }
+
+  Future<bool> _slot() => context.read<ProgramListCubit>().requireProgramSlot(
+    () => premium.showProgramLimit(context),
+  );
 
   /// Starts the program on the weekdays picked, after confirming that it
   /// replaces the active one; a locked one opens the paywall instead.
@@ -453,9 +465,7 @@ class _Band extends StatelessWidget {
           locked: locked,
           loading: busy || waiting,
         ),
-        moreActions: [
-          FeaturedAction(l10n.programNew, () => context.go(Routes.programNew)),
-        ],
+        moreActions: [FeaturedAction(l10n.programNew, actions.newProgram)],
       );
     }
 

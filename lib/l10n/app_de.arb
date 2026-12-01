@@ -676,6 +676,8 @@
   "programsLoadFailed": "Deine Pläne konnten nicht geladen werden",
   "programsMine": "Deine Pläne",
   "programsOther": "Weitere Pläne",
+  "programsLimitCount": "{count} von {limit} Plänen",
+  "programsOverLimit": "Kostenlos sind {limit} Pläne enthalten. Du hast {count}: Sie bleiben alle erhalten, und neue kannst du hinzufügen, sobald du weniger als {limit} hast, oder mit Premium.",
   "programWritesRejected": "Eine Änderung an deinen Plänen konnte nicht gespeichert werden.",
   "programsEmptyTitle": "Noch keine Pläne",
   "programsEmptyDetail": "Starte mit einem fertigen Plan oder erstelle deinen eigenen.",

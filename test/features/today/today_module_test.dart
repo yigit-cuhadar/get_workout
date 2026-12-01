@@ -47,6 +47,7 @@ void main() {
         completedDays: WorkoutModule.completedDays,
         premium: (_) => const FixedPremium(false),
         showPremium: (_) async => false,
+        showProgramLimit: (_) async => false,
       ),
       const VolumeModule(),
       HealthModule.fake(FakeHealthSteps()),

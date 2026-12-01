@@ -30,6 +30,7 @@ class ProgramsModule implements FeatureModule {
     this.completedDays = nothingDone,
     required this.premium,
     required this.showPremium,
+    required this.showProgramLimit,
   });
 
   /// Builds what reports the program days done; the workout feature passes
@@ -44,6 +45,10 @@ class ProgramsModule implements FeatureModule {
   /// paywall, passed in bootstrap.
   final Future<bool> Function(BuildContext context) showPremium;
 
+  /// The paywall for a free user who met the program limit, passed in
+  /// bootstrap.
+  final Future<bool> Function(BuildContext context) showProgramLimit;
+
   /// Reports nothing done.
   static CompletedDays nothingDone(GetIt _) => const NoCompletedDays();
 
@@ -56,7 +61,9 @@ class ProgramsModule implements FeatureModule {
     sl
       ..registerLazySingleton<CompletedDays>(() => completedDays(sl))
       ..registerLazySingleton<PremiumStatus>(() => premium(sl))
-      ..registerSingleton(PremiumPrompt(showPremium))
+      ..registerSingleton(
+        PremiumPrompt(showPremium, showProgramLimit: showProgramLimit),
+      )
       ..registerLazySingleton<CatalogueRepository>(
         () => FirestoreCatalogueRepository(FirebaseFirestore.instance),
       )

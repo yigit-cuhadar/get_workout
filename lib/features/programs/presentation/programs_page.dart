@@ -13,6 +13,7 @@ import '../../generator/presentation/generator_entry.dart';
 import '../../workout/presentation/active_workout_cubit.dart';
 import '../../workout/presentation/elapsed_text.dart';
 import '../domain/program.dart';
+import '../domain/program_limit.dart';
 import '../domain/program_schedule.dart';
 import 'premium_prompt.dart';
 import 'program_detail_cubit.dart';
@@ -97,6 +98,17 @@ class _Loading extends StatelessWidget {
   );
 }
 
+/// Opens the builder for a new program, after the paywall when the user is
+/// at the free limit.
+Future<void> _newProgram(BuildContext context, PremiumPrompt premium) async {
+  final allowed = await context.read<ProgramListCubit>().requireProgramSlot(
+    () => premium.showProgramLimit(context),
+  );
+  if (allowed && context.mounted) {
+    context.go(Routes.programNew);
+  }
+}
+
 class _Programs extends StatelessWidget {
   const _Programs(this.state, {required this.premium});
 
@@ -153,12 +165,31 @@ class _Programs extends StatelessWidget {
             const GeneratorEntry(),
             ListRow(
               title: l10n.programNew,
-              detail: l10n.programNewInfo,
-              end: ListRowEnd.chevron,
-              onTap: () => context.go(Routes.programNew),
+              detail: state.premium == false
+                  ? l10n.programsLimitCount(
+                      state.programs.length,
+                      freeProgramLimit,
+                    )
+                  : l10n.programNewInfo,
+              // A row at the limit keeps full colour and opens the paywall.
+              trailing: state.atProgramLimit
+                  ? ForgeTag(l10n.cataloguePremium, kind: ForgeTagKind.premium)
+                  : null,
+              end: state.atProgramLimit ? ListRowEnd.none : ListRowEnd.chevron,
+              onTap: () => _newProgram(context, premium),
             ),
           ],
         ),
+        if (state.overProgramLimit) ...[
+          const SizedBox(height: Gap.sm),
+          NoticeBanner.line(
+            icon: ForgeIcons.info,
+            message: l10n.programsOverLimit(
+              state.programs.length,
+              freeProgramLimit,
+            ),
+          ),
+        ],
         if (state.programs.isEmpty) ...[
           const SizedBox(height: Gap.sm),
           // The rows above lead to the catalogue.
@@ -275,7 +306,7 @@ class _ActiveProgram extends StatelessWidget {
           if (state.finished)
             FeaturedAction(
               l10n.programNew,
-              () => context.go(Routes.programNew),
+              () => _newProgram(context, premium),
             ),
         ],
         rows: state.finished || locked
@@ -343,9 +374,7 @@ class _ProgramActions {
         ForgeMenuItem(
           label: l10n.programDuplicate,
           icon: ForgeIcons.contentCopy,
-          onTap: () {
-            _cubit.duplicate(l10n.programCopyName);
-          },
+          onTap: duplicate,
         ),
         ForgeMenuItem(
           label: l10n.programStopConfirm,
@@ -355,6 +384,15 @@ class _ProgramActions {
         ),
       ],
     );
+  }
+
+  Future<void> duplicate() async {
+    final cubit = _cubit;
+    final copyName = AppLocalizations.of(context).programCopyName;
+    final allowed = await context.read<ProgramListCubit>().requireProgramSlot(
+      () => premium.showProgramLimit(context),
+    );
+    if (allowed) await cubit.duplicate(copyName);
   }
 
   Future<void> changeDays() async {

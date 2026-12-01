@@ -212,6 +212,10 @@ class CatalogueDetailCubit extends Cubit<CatalogueDetailState> {
   /// replaces.
   String? get activeProgramName => _list.state.activeProgram?.name;
 
+  /// Whether a copy may be added; see [ProgramListCubit.requireProgramSlot].
+  Future<bool> requireProgramSlot(Future<bool> Function() paywall) =>
+      _list.requireProgramSlot(paywall);
+
   /// The user's copy of this program, if they have one, which the page
   /// offers before making another.
   String? get existingCopyId => _list.state.programs

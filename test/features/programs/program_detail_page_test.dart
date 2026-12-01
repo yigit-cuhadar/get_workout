@@ -99,6 +99,8 @@ void main() {
     when(() => detail.delete()).thenAnswer((_) async {});
     when(() => detail.start(any())).thenAnswer((_) async {});
     when(() => list.resolveMissed(any())).thenAnswer((_) async {});
+    when(() => list.requireProgramSlot(any())).thenAnswer((_) async => true);
+    when(() => detail.duplicate(any())).thenAnswer((_) async {});
     sl
       ..registerSingleton<ProgramListCubit>(list)
       ..registerSingleton(
@@ -289,6 +291,22 @@ void main() {
       'Stop program',
       'Delete',
     ]);
+  });
+
+  testWidgets('at the program limit ⋯ › Duplicate opens the paywall and '
+      'copies nothing', (tester) async {
+    when(() => list.requireProgramSlot(any())).thenAnswer(
+      (call) => (call.positionalArguments.first as Future<bool> Function())(),
+    );
+    await pump(tester, ready(activeProgram: active));
+
+    await tester.tap(find.bySemanticsLabel('Program options'));
+    await settle(tester);
+    await tester.tap(find.text('Duplicate'));
+    await settle(tester);
+
+    expect(paywalls, 1);
+    verifyNever(() => detail.duplicate(any()));
   });
 
   testWidgets('Stop program asks first', (tester) async {

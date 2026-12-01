@@ -188,6 +188,7 @@ void main() {
     await analytics.cardioLog(CardioType.outdoorRun);
     await analytics.calculatorUse(Calculator.oneRepMax);
     await analytics.premiumLockTap(PremiumFeature.premiumProgram);
+    await analytics.premiumLockTap(PremiumFeature.programLimit);
     await analytics.premiumLockTap(PremiumFeature.calculators);
     await analytics.premiumLockTap(PremiumFeature.warmupAdvanced);
     await analytics.notificationOpen(NotificationKind.activeWorkout);
@@ -216,14 +217,11 @@ void main() {
         'premium_lock_tap',
         {'feature': 'premium_program'},
       ],
-      [
-        'premium_lock_tap',
-        {'feature': 'calculators'},
-      ],
-      [
-        'premium_lock_tap',
-        {'feature': 'warmup_advanced'},
-      ],
+      for (final code in ['program_limit', 'calculators', 'warmup_advanced'])
+        [
+          'premium_lock_tap',
+          {'feature': code},
+        ],
       [
         'notification_tap',
         {'kind': 'active_workout'},

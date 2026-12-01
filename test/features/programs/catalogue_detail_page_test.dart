@@ -75,6 +75,7 @@ void main() {
     when(() => detail.copy(any(), schedule: any(named: 'schedule')))
         .thenAnswer((_) async {});
     when(() => detail.existingCopyId).thenReturn(null);
+    when(() => detail.requireProgramSlot(any())).thenAnswer((_) async => true);
     when(() => detail.activeProgramName).thenReturn(null);
     sl
       ..registerFactoryParam<CatalogueDetailCubit, String, String>(
@@ -231,6 +232,38 @@ void main() {
     await tester.tap(find.text('Duplicate'));
     await settle(tester);
     verify(() => detail.copy(CopyIntent.edit)).called(1);
+  });
+
+  /// The user is at the free limit: the paywall opens and is closed.
+  void atLimit() => when(() => detail.requireProgramSlot(any())).thenAnswer(
+    (call) => (call.positionalArguments.first as Future<bool> Function())(),
+  );
+
+  testWidgets('at the program limit Start opens the paywall and copies '
+      'nothing', (tester) async {
+    atLimit();
+    await pump(tester, ready());
+
+    await tester.tap(find.text('Start this program'));
+    await settle(tester);
+
+    expect(paywalls, 1);
+    expect(find.text('Training days'), findsNothing);
+    verifyNever(() => detail.copy(any(), schedule: any(named: 'schedule')));
+  });
+
+  testWidgets('at the program limit Duplicate opens the paywall and copies '
+      'nothing', (tester) async {
+    atLimit();
+    await pump(tester, ready());
+
+    await tester.tap(find.bySemanticsLabel('Program options'));
+    await settle(tester);
+    await tester.tap(find.text('Duplicate'));
+    await settle(tester);
+
+    expect(paywalls, 1);
+    verifyNever(() => detail.copy(any()));
   });
 
   testWidgets('a copy to edit opens the builder', (tester) async {

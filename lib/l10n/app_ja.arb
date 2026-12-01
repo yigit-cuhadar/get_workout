@@ -676,6 +676,8 @@
   "programsLoadFailed": "プログラムを読み込めませんでした",
   "programsMine": "マイプログラム",
   "programsOther": "その他のプログラム",
+  "programsLimitCount": "{count}/{limit}件のプログラム",
+  "programsOverLimit": "無料では{limit}件のプログラムを保存できます。現在は{count}件あります。すべてそのまま残り、{limit}件未満になるか、Premiumにすると新しく追加できます。",
   "programWritesRejected": "プログラムの変更を保存できませんでした。",
   "programsEmptyTitle": "プログラムはまだありません",
   "programsEmptyDetail": "既成のプログラムから始めるか、自分で作成しましょう。",

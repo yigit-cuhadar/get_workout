@@ -79,6 +79,7 @@ Future<void> bootstrap(AppEnv env, FirebaseOptions options) async {
       completedDays: WorkoutModule.completedDays,
       premium: SubscriptionModule.premiumStatus,
       showPremium: SubscriptionModule.showPaywall,
+      showProgramLimit: SubscriptionModule.showProgramLimitPaywall,
     ),
     const GeneratorModule(),
     const WorkoutModule(),

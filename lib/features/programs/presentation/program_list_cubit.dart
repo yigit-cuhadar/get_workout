@@ -8,6 +8,7 @@ import '../domain/active_program.dart';
 import '../domain/calendar_date.dart';
 import '../domain/completed_days.dart';
 import '../domain/program.dart';
+import '../domain/program_limit.dart' as limit;
 import '../domain/program_schedule.dart';
 import '../domain/program_usecases.dart';
 import '../domain/program_volume.dart';
@@ -141,6 +142,14 @@ class ProgramListState extends Equatable {
     return active!.nextDayIndex % days;
   }
 
+  /// A free user has met the limit: adding a program needs Premium.
+  bool get atProgramLimit =>
+      limit.programLimited(count: programs.length, premium: premium);
+
+  /// A free user has more programs than the limit (Premium lapsed).
+  bool get overProgramLimit =>
+      premium == false && programs.length > limit.freeProgramLimit;
+
   List<Program> get otherPrograms => [
     for (final program in programs)
       if (program.id != active?.programId) program,
@@ -266,6 +275,15 @@ class ProgramListCubit extends Cubit<ProgramListState> {
 
   /// Subscribes again after a failure.
   void retry() => _follow();
+
+  /// Whether a program may be added now; a free user at the limit is
+  /// asked through [paywall], which tells whether Premium was bought.
+  Future<bool> requireProgramSlot(Future<bool> Function() paywall) =>
+      limit.requireProgramSlot(
+        count: state.programs.length,
+        premium: state.premium,
+        paywall: paywall,
+      );
 
   void rejectionShown() {
     if (state.writeRejected) emit(state.copyWith(writeRejected: false));

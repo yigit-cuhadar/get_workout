@@ -70,6 +70,7 @@ void main() {
     detail = _DetailCubit();
     details = StreamController.broadcast();
     when(() => detail.existingCopyId).thenReturn(null);
+    when(() => detail.requireProgramSlot(any())).thenAnswer((_) async => true);
     when(() => detail.copyOnceReady(any())).thenReturn(null);
     when(detail.copyHandled).thenReturn(null);
     sl
@@ -189,8 +190,47 @@ void main() {
     );
 
     await tester.tap(find.text('Start this program'));
+    await tester.pump();
     verify(() => detail.copyOnceReady(CopyIntent.keep)).called(1);
     expect(paywalls, 0);
+  });
+
+  /// The user is at the free limit: the paywall opens when asked.
+  void atLimit() => when(() => detail.requireProgramSlot(any())).thenAnswer(
+    (call) => (call.positionalArguments.first as Future<bool> Function())(),
+  );
+
+  testWidgets('at the program limit Start opens the paywall and saves '
+      'nothing unless Premium was bought', (tester) async {
+    atLimit();
+    paywallAnswers = [false];
+    await pump(tester, programs: [free], detailState: ready(free));
+
+    await tester.tap(find.text('Start this program'));
+    await tester.pumpAndSettle();
+
+    expect(paywalls, 1);
+    verifyNever(() => detail.copyOnceReady(any()));
+    expect(find.text('Start this program'), findsOneWidget);
+
+    paywallAnswers = [true];
+    await tester.tap(find.text('Start this program'));
+    await tester.pumpAndSettle();
+    expect(paywalls, 2);
+    verify(() => detail.copyOnceReady(CopyIntent.keep)).called(1);
+  });
+
+  testWidgets('Premium bought on the locked program\'s paywall skips the '
+      'limit check', (tester) async {
+    atLimit();
+    paywallAnswers = [true];
+    await pump(tester, programs: [paid], detailState: locked());
+
+    await tester.tap(find.text('Start this program'));
+    await tester.pumpAndSettle();
+
+    expect(paywalls, 1);
+    verify(() => detail.copyOnceReady(CopyIntent.keep)).called(1);
   });
 
   testWidgets('Start on a premium program opens the paywall; closed, the '
