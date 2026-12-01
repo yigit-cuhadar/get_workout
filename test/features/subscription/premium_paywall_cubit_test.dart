@@ -242,8 +242,8 @@ void main() {
       final l10n = AppLocalizationsEn();
       expect(l10n.purchaseButton(yearly), 'Start 7-day free trial');
       expect(
-        l10n.purchaseTerms(yearly).first,
-        contains(r'Free for 7 days, then $39.99 per year'),
+        l10n.purchaseTerms(yearly),
+        contains(r'7 days free, then $39.99 per year'),
       );
 
       await hard.purchase();

@@ -807,6 +807,12 @@ Looks and screen text are in the studio and ARB files.
     deleted account, e.g. a restore by the new guest after deleting the
     account, grants the server nothing until the next renewal; two
     concurrent subscriptions are tracked as one `productId`).
+- **Paywall terms and fit**: the terms under the button are one or two
+  short sentences (price, period, trial length, auto-renew, where to
+  cancel); the lifetime plan says it does not renew. With the compact
+  benefit rows both plans sit above the pinned footer on a 393×852 phone
+  (59/34 insets) in all three layouts, without scrolling; it needs the
+  forge_ui change that tightens them (pin bump after it merges).
 - **Paywall moments**: besides `requirePremium` and Profile's card, the app
   offers the paywall at two moments.
   - `onboarding`, once per user: when the program suggestion is left, any

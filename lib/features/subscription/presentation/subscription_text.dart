@@ -29,7 +29,7 @@ extension SubscriptionText on AppLocalizations {
     PaywallLayout layout, {
     Plan? monthly,
   }) {
-    final terms = purchaseTerms(plan).join(' ');
+    final terms = purchaseTerms(plan);
     final trial = plan.trial;
     final winBack = plan.winBack == null ? null : _winBackOffer(plan.winBack!);
     final offer = winBack == null ? null : paywallWinBackTag(winBack);
@@ -165,26 +165,26 @@ extension SubscriptionText on AppLocalizations {
   };
 
   /// What the store charges and when, as the stores' review guidelines ask.
-  List<String> purchaseTerms(Plan plan) {
+  String purchaseTerms(Plan plan) {
     if (plan.period == PlanPeriod.lifetime) {
-      return [paywallLifetimeTerms(plan.price)];
+      return paywallLifetimeTerms(plan.price);
     }
     final trial = plan.trial;
     final intro = plan.intro;
     final winBack = plan.winBack;
-    return [
-      if (winBack?.free case final free?)
-        paywallTrialTerms(offerPeriod(free), planPrice(plan))
-      else if (winBack?.discount case final discount?)
-        paywallIntroTerms(introOffer(discount), planPrice(plan))
-      else if (trial != null)
-        paywallTrialTerms(offerPeriod(trial), _afterTrial(plan))
-      else if (intro != null)
-        paywallIntroTerms(introOffer(intro), planPrice(plan))
-      else
-        paywallChargeTerms,
-      paywallRenewTerms(planPrice(plan)),
-    ];
+    if (winBack?.free case final free?) {
+      return paywallTrialTerms(offerPeriod(free), planPrice(plan));
+    }
+    if (winBack?.discount case final discount?) {
+      return paywallIntroTerms(introOffer(discount), planPrice(plan));
+    }
+    if (trial != null) {
+      return paywallTrialTerms(offerPeriod(trial), _afterTrial(plan));
+    }
+    if (intro != null) {
+      return paywallIntroTerms(introOffer(intro), planPrice(plan));
+    }
+    return paywallChargeTerms(planPrice(plan));
   }
 
   /// The paid intro price, if any, then the regular price.
