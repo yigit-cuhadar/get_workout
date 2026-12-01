@@ -21,8 +21,13 @@ Updated 2026-11-30. Keep this block and Open true with every change.
   weekly sets by training days, supersets as one block, no workout volume in
   kg) are checked on the simulator, not on the phone.
 - **Next**:
-  1. The App Review result, then what waits on it (Open › Waits outside).
-  2. Google Play: the closed test, once the owner has filled the Play
+  1. Group 16's release part (Features): Premium locks, the program limit,
+     the paywall's benefits and the rest Live Activity. 1.0.0 is not
+     released before them (owner, 2026-12-01): a build with them goes to
+     App Review in place of build 298. The rest of Group 16 follows the
+     release.
+  2. The App Review result, then what waits on it (Open › Waits outside).
+  3. Google Play: the closed test, once the owner has filled the Play
      Console forms and found its testers (Open › Waits on the owner ›
      Google Play).
 - **Waits on the owner**: rest alert and rest card on the phone; Apple trader
@@ -103,14 +108,20 @@ App-wide decisions only. How each feature behaves is under Feature notes.
     it stays open while a purchase awaits approval. Anything unknown
     (entitlement or offering loading, offline, error) lets the user in until
     known or the next open.
-  - Premium = program generator, 23 of 29 ready-made programs, later
-    progressive overload suggestions. No limit on programs. Free forever:
+  - Premium = program generator, 23 of 29 ready-made programs, and from
+    Group 16 (decided 2026-12-01, not built yet; until then the code gates
+    only the first two): calculators, the workout's plate breakdown, more
+    than 3 saved programs, Strength and Body chart ranges beyond 2 weeks,
+    sets per muscle beyond the three most trained and the 12-week volume
+    trend, Body chart series beyond weight and body fat, measurement
+    comparison against any day but the previous, the Advanced (formerly
+    Custom) warm-up scheme, smart progression and the recovery map. Free:
     logging, history, calendar, exercises and custom exercises, the 3D
-    model, the summary's comparison, every chart with full history, the
-    weekly volume trend (Progress card lines show 2 weeks; longer on chart
-    pages), body measurements and photos with compare, cardio, steps,
-    calculators, the Live Activity, and later the Watch app, widgets and
-    exercise videos.
+    model and animations, the summary's comparison, records, the Cardio
+    and Steps charts, body measurements and photos with the previous day's
+    comparison, the Live Activity and timed-set stopwatch, and later the
+    Watch app, widgets and exercise videos. Lock looks and the rules of
+    each: Feature notes › Premium scope.
   - A build without a RevenueCat key (`--dart-define=REVENUECAT_IOS_KEY=…`,
     `REVENUECAT_ANDROID_KEY`) uses the fake store in debug/profile and has
     no purchases in release.
@@ -203,15 +214,29 @@ Group 15, exercise animations (Feature notes › Exercise animations, whose
 - [x] Animations in the app — Exercise detail's first card (movement and muscles tabs, mistake chips), the workout's play button and sheet, both body models
 - [x] All exercises — batches by family, most popular first, each with correct form and mistakes, each batch passing the checks — every live exercise has an approved recipe
 
-After release (owner's list; not before the first release):
+Group 16, Premium scope and new features (Feature notes › Premium scope;
+looks: `design/canvas/premium-and-ideas.html`). Before release:
+- [ ] Premium locks — Today's calculators, Strength and Body ranges, Weekly volume, a program's weekly sets, the muscle sheet, Body series, Compare, Warm-up sets — each locked as Premium scope says; paywall, Premium card and `premium_lock_tap` list the new features; "Custom" warm-ups renamed "Advanced"
+- [ ] Program limit — Programs, builder, ready-made Start and Duplicate, Save as program — a free user saves at most 3 programs; a lapsed one keeps and uses all, adds none
+- [ ] Plates in the workout — set panel, Bar and plates — one-side bar strip under the values (Premium), collapsible to "Plates", a settings switch hides it; free sees a placeholder row
+- [ ] Rest Live Activity under 160 pt — lock screen — next set left, countdown right, bar and buttons under; checked on the phone
+
+After release:
+- [ ] Strength card pick — Progress — Automatic is the catalogue's most popular exercise with an e1RM trained in the last 8 weeks; a chip opens the list; the pick is saved to settings
+- [ ] Exercise thumbnails — every exercise list and picker — a still pose of the exercise's animation, drawn on the phone once and cached, the user's body
+- [ ] Smart progression (Premium) — workout card, Profile › Workout › Progression — rules, modes and steps as Premium scope says; free users see a closable card
+- [ ] Timed sets — set panel, Live Activity, Android notification — stopwatch with Pause and Stop for duration types
+- [ ] Two-toned sets per muscle — Weekly volume, a program's weekly sets, generator preview — main sets dark, half the assisting sets light; counting unchanged
+- [ ] Recovery map (Premium) — Today card — the model coloured ready, recovering, tired
+
+Later (owner's list):
 - Health improvements.
 - Apple Watch improvements.
 - Home screen widgets.
 - Streaks, weekly goals, achievements and the like.
-- Progressive overload suggestions.
 - Quick routines and templates outside programs.
 - Exercise images and videos (beyond the animations of Group 15).
-- Timers for time-based sets and exercises, and rest set per series.
+- Rest set per series.
 
 ## Open
 
@@ -264,6 +289,11 @@ behaviour and traps are under Feature notes.
 
 ### Waits on the owner
 
+- **Set panel and effort** (2026-12-01): the panel changes shape three
+  times after a tick (values, effort list, rest countdown) and feels
+  unsettled; none of the three drawn variants was picked
+  (`design/canvas/premium-and-ideas.html`, row F2). Left as it is until
+  the owner comes back to it.
 - **Universal Links / App Links** (2026-11-29, later): web links such as a
   shared program opening the app there. Needs a domain (Firebase Hosting can
   serve it), `apple-app-site-association`, `assetlinks.json`, Associated
@@ -944,6 +974,75 @@ Looks and screen text are in the studio and ARB files.
   "No". The medical device declaration and attaching an app's first
   subscriptions to a version exist only on the App Store Connect website,
   not the API.
+
+### Premium scope
+
+Decided 2026-12-01 for Group 16, not built yet; looks in
+`design/canvas/premium-and-ideas.html` (rows named in brackets).
+
+- **Lock looks**: the plate breakdown's lock is a plain row, "Plates per
+  side" with a lock and Premium (P2 C). Every other locked content is the
+  user's real content blurred, with a line saying what it is and Get
+  Premium (P2 B). A tap opens the paywall. Locks follow the premium gate:
+  unknown never locks.
+- **Charts**: Strength and Body ranges beyond 2 weeks are locked; picking
+  one shows that range's chart locked (P6 A). Cardio's 12-week chart and
+  the Steps page's 30 days stay free (P5), as do records and every
+  history list.
+- **Sets per muscle**: wherever they are listed (Weekly volume, a program's
+  weekly sets, the muscle sheet) the three most trained muscles are open,
+  the rest locked (P7 A); the 12-week trend, on the page and in the
+  muscle sheet, is locked. The model, the week switch and the Progress
+  card stay free. Bars are two-toned: main sets dark, half the assisting
+  sets light, so the length is still the counted total (I7 A).
+- **Program limit**: every saved program counts (own, ready-made copy,
+  saved from a workout, duplicate; P3 A). At 3, creating, starting a
+  ready-made program not yet copied, Duplicate and Save as program open
+  the paywall. A user over 3 (Premium lapsed) keeps and trains them all
+  and adds none until under 3 (P4 A). Rules cannot count, so the app
+  checks, counting Firestore's cache, as for custom exercises.
+- **Compare**: against the previous measurement day is free; First and
+  Pick date are locked, values and photos alike (P8 A). The summary after
+  a new measurement day stays free.
+- **Plates in the workout** (Premium): for barbell, EZ and trap bar
+  exercises a one-side bar strip with "per side" and the plates sits under
+  the set panel's values (P1 A); its arrow collapses it to a "Plates" row
+  (P1b B), kept in settings so it follows the account; Bar and plates has
+  a "Plates in the workout" switch that hides it, the free placeholder
+  too.
+- **Strength card**: "Automatic" (default) picks, among exercises with an
+  e1RM trained in the last 8 weeks, the catalogue's most popular (F3 A);
+  a chip on the card opens the list to pick another, saved to settings.
+- **Smart progression** (Premium): `settings` Progression Off / Suggest
+  (default) / Auto-fill, a described sheet like Effort (D3). Suggest shows
+  today's target, why, and a step chip; Use fills the undone working sets;
+  Auto-fill fills them and the card offers Undo. Rules, per exercise,
+  from its last workout's working sets: every set at the top of the rep
+  range and no Max or Failed effort → one step up, reps back to the
+  range's bottom; not at the top → same weight, one more rep on sets below
+  the top; two workouts in a row below the range or Failed → same; a
+  third → 10 % less, rounded to the step. Timed sets add 5 s, bodyweight
+  reps one rep; no range → last time's reps are the target. Step, first
+  found: the user's pick for that exercise (the chip's sheet, stored per
+  exercise in Firestore, I3 A), the smallest weight change in the user's
+  own log of that exercise, its `incrementKg`, its equipment's default.
+  Free users: where a target would be ready, a "Today's target is ready"
+  Premium card; ✕ hides it on every exercise for the rest of that
+  workout, it returns in the next (I4b A). The old free hint goes.
+- **Recovery map** (Premium): a Today card with the front and back model
+  coloured ready, recovering or tired (N1 A). Each working set adds
+  fatigue 1 to each main and 0.5 to each assisting muscle, ×1.2 at Max or
+  Failed and ×0.7 at Easy; large muscles (chest, lats, quads, hamstrings,
+  glutes) recover in 72 h, the rest in 48 h.
+- **Timed sets** (free): duration types get a stopwatch in the set panel
+  after a 3 s lead-in, with Pause and Stop; Stop writes the time and logs
+  the set, then rest starts; goal and last time stay in the set's head.
+  Unilateral: right, 5 s switch, left. The Live Activity shows it counting
+  with Pause and Stop (iOS 17+, as the rest buttons); Android's
+  notification shows the time without buttons (I5 B, I6 A, D4).
+- **Rest Live Activity**: the next set on the left, the countdown large on
+  the right, the bar and −15 s / +15 s / Skip under, so the card stays
+  under iOS's 160 pt (it was ~204 pt and was cut at top and bottom; F1 B).
 
 ### Account and privacy
 
