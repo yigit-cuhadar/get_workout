@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:forge_ui/forge_ui.dart';
+import 'package:get_workout/core/widgets/plate_calculator.dart';
 import 'package:get_workout/features/workout/presentation/widgets/effort_question.dart';
+import 'package:get_workout/features/workout/presentation/widgets/plates_strip.dart';
 import 'package:get_workout/features/workout/presentation/widgets/set_panel.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
@@ -11,7 +13,6 @@ const _labels = SetPanelLabels(
   options: 'Set options',
   addDrop: 'Add drop',
   removeDrop: 'Remove drop',
-  plates: 'Plates',
 );
 
 SetPanelValue _value(
@@ -200,7 +201,7 @@ Widget setPanelShowing(BuildContext context) => const Align(
   child: SetPanel.showing(child: Text('EffortQuestion or RestPanel')),
 );
 
-@widgetbook.UseCase(name: 'Plate breakdown', type: SetPanel)
+@widgetbook.UseCase(name: 'Plates strip', type: SetPanel)
 Widget setPanelPlates(BuildContext context) => Align(
   alignment: Alignment.bottomCenter,
   child: SetPanel(
@@ -208,11 +209,45 @@ Widget setPanelPlates(BuildContext context) => Align(
     details: const ['Last time: 80 kg × 8'],
     values: [_kg(82.5), _value(8, 'reps')],
     labels: _labels,
-    onPlates: (button) => showForgeInfo(
-      context: button,
-      title: '82.5 kg',
-      facts: const [('Bar', '20 kg'), ('Each side', '25 + 5 + 1.25 kg')],
+    plates: PlatesStrip(
+      plates: const [
+        PlateStack(kg: 25, weight: '25 kg', short: '25', count: 1),
+        PlateStack(kg: 5, weight: '5 kg', short: '5', count: 1),
+        PlateStack(kg: 1.25, weight: '1.25 kg', short: '1.25', count: 1),
+      ],
+      title: '31.25 kg / side',
+      summary: '25 + 5 + 1.25 · 20 kg bar',
+      onOpen: () {},
+      onToggle: () {},
     ),
+    onOptions: () {},
+    onLog: () {},
+  ),
+);
+
+@widgetbook.UseCase(name: 'Plates, free', type: SetPanel)
+Widget setPanelPlatesLocked(BuildContext context) => Align(
+  alignment: Alignment.bottomCenter,
+  child: SetPanel(
+    title: 'Bench Press · set 3 of 4',
+    details: const ['Last time: 80 kg × 8'],
+    values: [_kg(82.5), _value(8, 'reps')],
+    labels: _labels,
+    plates: PlatesStrip.locked(onOpen: () {}, onToggle: () {}),
+    onOptions: () {},
+    onLog: () {},
+  ),
+);
+
+@widgetbook.UseCase(name: 'Plates, folded', type: SetPanel)
+Widget setPanelPlatesFolded(BuildContext context) => Align(
+  alignment: Alignment.bottomCenter,
+  child: SetPanel(
+    title: 'Bench Press · set 3 of 4',
+    details: const ['Last time: 80 kg × 8'],
+    values: [_kg(82.5), _value(8, 'reps')],
+    labels: _labels,
+    plates: PlatesStrip.collapsed(onToggle: () {}),
     onOptions: () {},
     onLog: () {},
   ),

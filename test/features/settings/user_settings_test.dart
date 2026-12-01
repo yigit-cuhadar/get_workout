@@ -132,6 +132,8 @@ void main() {
         themePreference: ThemePreference.dark,
         weekStart: WeekStart.monday,
         stepGoal: 6000,
+        platesInWorkout: false,
+        platesCollapsed: true,
         customBarWeightKg: 15,
         customEzBarWeightKg: 8,
         customTrapBarWeightKg: 30,
@@ -143,6 +145,8 @@ void main() {
           themePreference: ThemePreference.dark,
           weekStart: WeekStart.monday,
           stepGoal: 6000,
+          platesInWorkout: false,
+          platesCollapsed: true,
         ),
       );
     });

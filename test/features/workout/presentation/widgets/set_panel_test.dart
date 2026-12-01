@@ -10,7 +10,6 @@ const _labels = SetPanelLabels(
   options: 'Set options',
   addDrop: 'Add drop',
   removeDrop: 'Remove drop',
-  plates: 'Plates',
 );
 
 /// [height] caps the panel, as the workout screen gives it a share of the
@@ -173,44 +172,52 @@ void main() {
     expect(find.text('6'), findsOneWidget);
   });
 
-  testWidgets('the plate button opens the breakdown; none without it', (
-    tester,
-  ) async {
-    BuildContext? at;
-    Future<void> pump({required bool plates}) => _pump(
+  testWidgets('the plates come under the values and the error', (tester) async {
+    await _pump(
       tester,
       SetPanel(
         title: 'Bench Press · set 3 of 4',
         details: const [],
         labels: _labels,
         values: [_value(82.5, 'kg'), _value(8, 'reps')],
-        onPlates: plates ? (button) => at = button : null,
+        error: 'Enter the values first.',
+        plates: const SizedBox(key: Key('plates'), height: 44),
         onOptions: () {},
         onLog: () {},
       ),
     );
-    await pump(plates: false);
-    expect(find.bySemanticsLabel('Plates'), findsNothing);
-    await pump(plates: true);
-    final button = find.bySemanticsLabel('Plates');
-    expect(tester.getSize(button), const Size.square(44));
+    final top = tester.getTopLeft(find.byKey(const Key('plates'))).dy;
     expect(
-      find.byWidgetPredicate(
-        (widget) => widget is ForgeIconButton && widget.label == 'Plates',
+      top,
+      greaterThan(tester.getBottomLeft(find.byType(StepperFieldError)).dy),
+    );
+  });
+
+  testWidgets('the plates scroll in a capped panel instead of overflowing', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      SetPanel(
+        title: 'Bench Press · set 3 of 4',
+        details: const ['Last time: 80 kg × 8'],
+        labels: _labels,
+        values: [_value(82.5, 'kg'), _value(8, 'reps')],
+        error: 'Enter the values first.',
+        plates: const SizedBox(key: Key('plates'), height: 60),
+        onOptions: () {},
+        onLog: () {},
+      ),
+      height: 300,
+    );
+    expect(tester.takeException(), isNull);
+    expect(
+      find.descendant(
+        of: find.byType(SingleChildScrollView),
+        matching: find.byKey(const Key('plates')),
       ),
       findsOneWidget,
     );
-    // Between the weight and the reps.
-    expect(
-      tester.getCenter(button).dx,
-      greaterThan(tester.getCenter(find.byType(StepperField).first).dx),
-    );
-    expect(
-      tester.getCenter(button).dx,
-      lessThan(tester.getCenter(find.byType(StepperField).last).dx),
-    );
-    await tester.tap(button);
-    expect(at, isNotNull);
   });
 
   testWidgets(

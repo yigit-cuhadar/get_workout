@@ -464,6 +464,8 @@ class UserSettings extends Equatable {
     this.language = AppLanguage.automatic,
     this.restTimer = const RestTimerSettings(),
     this.keepScreenOn = true,
+    this.platesInWorkout = true,
+    this.platesCollapsed = false,
     this.warmups = const WarmupSettings(),
     this.seenTips = const {},
     this.stepGoal = StepGoal.standard,
@@ -501,6 +503,13 @@ class UserSettings extends Equatable {
 
   /// Whether the screen stays awake while a workout is in progress.
   final bool keepScreenOn;
+
+  /// Whether the set panel shows the bar's plates under the weight of a
+  /// barbell exercise (the strip, or its free placeholder).
+  final bool platesInWorkout;
+
+  /// Whether that strip is folded to its "Plates" row.
+  final bool platesCollapsed;
 
   /// Which warm-up sets exercises logged with a weight and reps start with
   /// in a workout in progress, and which exercises; see `warmedUp`.
@@ -597,6 +606,8 @@ class UserSettings extends Equatable {
     AppLanguage? language,
     RestTimerSettings? restTimer,
     bool? keepScreenOn,
+    bool? platesInWorkout,
+    bool? platesCollapsed,
     WarmupSettings? warmups,
     Set<Tip>? seenTips,
     int? stepGoal,
@@ -617,6 +628,8 @@ class UserSettings extends Equatable {
     language: language ?? this.language,
     restTimer: restTimer ?? this.restTimer,
     keepScreenOn: keepScreenOn ?? this.keepScreenOn,
+    platesInWorkout: platesInWorkout ?? this.platesInWorkout,
+    platesCollapsed: platesCollapsed ?? this.platesCollapsed,
     warmups: warmups ?? this.warmups,
     seenTips: seenTips ?? this.seenTips,
     stepGoal: stepGoal ?? this.stepGoal,
@@ -649,6 +662,8 @@ class UserSettings extends Equatable {
     language: language,
     restTimer: restTimer,
     keepScreenOn: keepScreenOn,
+    platesInWorkout: platesInWorkout,
+    platesCollapsed: platesCollapsed,
     warmups: warmups,
     seenTips: seenTips,
     stepGoal: stepGoal,
@@ -668,6 +683,8 @@ class UserSettings extends Equatable {
     language,
     restTimer,
     keepScreenOn,
+    platesInWorkout,
+    platesCollapsed,
     warmups,
     seenTips,
     stepGoal,

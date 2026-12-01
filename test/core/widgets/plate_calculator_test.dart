@@ -46,6 +46,23 @@ void main() {
     );
   });
 
+  testWidgets('the bar strip is cropped to the plates, without weights', (
+    tester,
+  ) async {
+    await pumpComponent(
+      tester,
+      const Align(
+        alignment: Alignment.topLeft,
+        child: SizedBox(width: 120, child: PlateBar(plates: plates)),
+      ),
+    );
+
+    expect(
+      tester.getSize(find.byType(PlateBar)).height,
+      closeTo(120 * 120 / 280, 1e-9),
+    );
+  });
+
   testWidgets('a target the plates cannot make shows the closest', (
     tester,
   ) async {

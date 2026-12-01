@@ -60,7 +60,7 @@ class PlatesPage extends StatelessWidget {
                   ],
                 ),
                 if (state.result case Calculated(:final value))
-                  _Load(
+                  PlateLoadCard(
                     value,
                     format,
                     target: format.weightUnit.toKg(readNumber(state.target)!),
@@ -78,12 +78,13 @@ class PlatesPage extends StatelessWidget {
 
 /// The load as a [PlateCalculator]; the closest one below the [target]
 /// (in kg) when the plates can't make it.
-class _Load extends StatelessWidget {
-  const _Load(
+class PlateLoadCard extends StatelessWidget {
+  const PlateLoadCard(
     this.load,
     this.format, {
     required this.target,
     required this.barKg,
+    super.key,
   });
 
   final PlateLoad load;
@@ -93,15 +94,7 @@ class _Load extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final plates = [
-      for (final plate in load.perSide)
-        PlateStack(
-          kg: plate.weightKg,
-          weight: format.weight(plate.weightKg, maxDecimals: 2),
-          short: format.weightNumber(plate.weightKg, maxDecimals: 2),
-          count: plate.count,
-        ),
-    ];
+    final plates = format.plateStacks(load);
     if (!load.exact) {
       return PlateCalculator.closest(
         target: format.weight(target),

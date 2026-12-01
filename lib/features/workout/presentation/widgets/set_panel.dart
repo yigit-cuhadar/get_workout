@@ -54,7 +54,6 @@ class SetPanelLabels {
     required this.options,
     required this.addDrop,
     required this.removeDrop,
-    required this.plates,
   });
 
   final String log;
@@ -64,9 +63,6 @@ class SetPanelLabels {
   final String options;
   final String addDrop;
   final String removeDrop;
-
-  /// The plate button's name for a screen reader.
-  final String plates;
 }
 
 /// The set entry fixed at the bottom of the workout screen: which set it
@@ -76,9 +72,8 @@ class SetPanelLabels {
 /// closes the keyboard), a drop set's
 /// [drops] right under them with Add drop, a done set's [effort], and Log
 /// set, or Done once the set is done. An [error] says under the values
-/// what to do about the [SetPanelValue.invalid] ones. With [onPlates], a
-/// plate button beside the first value (the weight) opens its plate
-/// breakdown.
+/// what to do about the [SetPanelValue.invalid] ones, and the [plates]
+/// strip comes under them, scrolling with the drops and effort.
 ///
 /// A set picked while a rest runs has the [rest]'s thin line on top.
 ///
@@ -100,7 +95,7 @@ class SetPanel extends StatelessWidget {
     this.drops,
     this.onAddDrop,
     this.effort,
-    this.onPlates,
+    this.plates,
     this.rest,
   }) : child = null;
 
@@ -117,7 +112,7 @@ class SetPanel extends StatelessWidget {
       drops = null,
       onAddDrop = null,
       effort = null,
-      onPlates = null,
+      plates = null,
       rest = null;
 
   final String? title;
@@ -141,9 +136,9 @@ class SetPanel extends StatelessWidget {
   final VoidCallback? onAddDrop;
   final Widget? effort;
 
-  /// Opens the plate breakdown under the button whose context it is given;
-  /// null hides the button.
-  final ValueChanged<BuildContext>? onPlates;
+  /// The bar's plates for the weight, a `PlatesStrip`; null for a set
+  /// without them.
+  final Widget? plates;
 
   /// The rest running while a set is picked during it, as a [RestLine] on
   /// top.
@@ -196,6 +191,7 @@ class SetPanel extends StatelessWidget {
           ),
         ),
       ],
+      ?plates,
       ?effort,
     ];
     return Column(
@@ -278,29 +274,9 @@ class SetPanel extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: 10,
     children: [
-      for (final (i, value) in values.indexed) ...[
+      for (final value in values)
         Expanded(child: _field(value, compact: false)),
-        if (i == 0)
-          if (onPlates case final onPlates?) _platesButton(context, onPlates),
-      ],
     ],
-  );
-
-  /// Centred on the 50px pill.
-  Widget _platesButton(
-    BuildContext context,
-    ValueChanged<BuildContext> onPlates,
-  ) => Padding(
-    padding: const EdgeInsets.symmetric(
-      vertical: (StepperField.height - ForgeTheme.tapMin) / 2,
-    ),
-    child: Builder(
-      builder: (button) => ForgeIconButton(
-        icon: ForgeIcons.fitnessCenter,
-        label: labels!.plates,
-        onPressed: () => onPlates(button),
-      ),
-    ),
   );
 
   Widget _field(SetPanelValue value, {required bool compact}) => StepperField(
