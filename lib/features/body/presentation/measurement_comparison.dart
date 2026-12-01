@@ -157,6 +157,11 @@ class _Summary extends StatelessWidget {
     );
     final before = summary.before;
     final photos = _Photos(state, compare: compare);
+    final picker = before != null && state.candidates.length > 1
+        ? _BaselinePicker(state)
+        : null;
+    // Locked, the picker stays clear above the blurred comparison.
+    final locked = picker != null && state.locked;
     final hasPhotos = summary.poses.isNotEmpty;
     final List<Widget> head;
     if (before == null) {
@@ -193,42 +198,59 @@ class _Summary extends StatelessWidget {
               ],
             ),
           ),
-        if (state.candidates.length > 1) ...[_gap, _BaselinePicker(state)],
+        if (picker != null && !locked) ...[_gap, picker],
         if (!hasPhotos) ...[_gap, _DateLine(state, compare: compare)],
       ];
     }
     final reason = _bodyFatReason(context, summary);
     final target = summary.target;
+    final content = [
+      ...head,
+      if (reason != null) ...[_gap, reason],
+      _gap,
+      if (before == null) SectionLabel(l10n.bodyValues),
+      _Grid(_boxes(l10n, summary, settings)),
+      if (target != null) ...[
+        _gap,
+        FeaturedCard.target(
+          title: l10n.bodyTargetCardTitle(
+            l10n.bodyWeight(target.targetKg, settings.weightUnit),
+          ),
+          note: target.reached
+              ? l10n.bodyTargetCardReached
+              : switch (target.estimate) {
+                  final date? => l10n.bodyTargetCardEstimate(
+                    l10n.bodyShortDate(date),
+                  ),
+                  null => l10n.bodyTargetCardToGo(
+                    l10n.bodyWeight(target.toGoKg.abs(), settings.weightUnit),
+                  ),
+                },
+        ),
+      ],
+      if (!compare) ...[_gap, SectionLabel(l10n.bodyPhotos), photos],
+    ];
     return ListView(
       // Keeps its place while the Body page shows its other view.
       key: const PageStorageKey('comparison'),
       padding: const EdgeInsets.all(Gap.md),
-      children: [
-        ...head,
-        if (reason != null) ...[_gap, reason],
-        _gap,
-        if (before == null) SectionLabel(l10n.bodyValues),
-        _Grid(_boxes(l10n, summary, settings)),
-        if (target != null) ...[
-          _gap,
-          FeaturedCard.target(
-            title: l10n.bodyTargetCardTitle(
-              l10n.bodyWeight(target.targetKg, settings.weightUnit),
-            ),
-            note: target.reached
-                ? l10n.bodyTargetCardReached
-                : switch (target.estimate) {
-                    final date? => l10n.bodyTargetCardEstimate(
-                      l10n.bodyShortDate(date),
-                    ),
-                    null => l10n.bodyTargetCardToGo(
-                      l10n.bodyWeight(target.toGoKg.abs(), settings.weightUnit),
-                    ),
-                  },
-          ),
-        ],
-        if (!compare) ...[_gap, SectionLabel(l10n.bodyPhotos), photos],
-      ],
+      children: locked
+          ? [
+              picker,
+              _gap,
+              LockedContent(
+                locked: true,
+                title: l10n.bodyCompareLockedTitle,
+                detail: l10n.bodyCompareLockedDetail,
+                actionLabel: l10n.premiumGet,
+                onAction: () => context.unlockPremium(PremiumFeature.compare),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: content,
+                ),
+              ),
+            ]
+          : content,
     );
   }
 
@@ -369,8 +391,9 @@ class _Summary extends StatelessWidget {
 }
 
 /// Previous / First / Other date; Other date opens the list of earlier
-/// days, also when it is already chosen. Only Previous is free: the others
-/// show a lock for a free user and open the paywall.
+/// days, also when it is already chosen. Only Previous is free: for a free
+/// user First is marked locked but still picked, to show the comparison
+/// locked, and Pick date opens the paywall (nothing to show before a date).
 class _BaselinePicker extends StatelessWidget {
   const _BaselinePicker(this.state);
   final MeasurementSummaryState state;
@@ -379,7 +402,7 @@ class _BaselinePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final cubit = context.read<MeasurementSummaryCubit>();
-    final locked = const FirstDay().lockedFor(state.premium);
+    final locked = state.premium == false;
     return ForgeSegmentedControl<_Choice>(
       segments: [
         ForgeSegment(value: _Choice.previous, label: l10n.bodyBaselinePrevious),
@@ -399,7 +422,9 @@ class _BaselinePicker extends StatelessWidget {
         FirstDay() => _Choice.first,
         ChosenDay() => _Choice.other,
       },
-      onLocked: (_) => context.unlockPremium(PremiumFeature.compare),
+      onLocked: (choice) => choice == _Choice.first
+          ? cubit.chooseBaseline(const FirstDay())
+          : context.unlockPremium(PremiumFeature.compare),
       onChanged: (choice) async {
         switch (choice) {
           case _Choice.previous:

@@ -1597,6 +1597,8 @@
   "bodyBaselinePrevious": "Vorheriger",
   "bodyBaselineFirst": "Erster",
   "bodyBaselineOther": "Anderes Datum",
+  "bodyCompareLockedTitle": "Mit jedem Messtag vergleichen",
+  "bodyCompareLockedDetail": "Der Vergleich mit dem ersten oder einem anderen Tag gehört zu Premium.",
   "bodyFatMass": "Fettmasse",
   "bodyLeanMass": "Magermasse",
   "bodySummaryNeedsProfile": "Ergänze Geschlecht und Größe in deinem Profil, um Körperfett und Magermasse zu sehen.",

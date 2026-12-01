@@ -94,7 +94,8 @@ class BodyChartState extends Equatable {
 /// and daily steps are read from the health store, each only while shown.
 /// Series beyond weight and body fat are Premium: toggling one is ignored
 /// for a user known to be free, and one stored from when they had Premium is
-/// not drawn (the default shows when none of the choice is).
+/// not drawn (the default shows when none of the choice is) until their
+/// next change drops them from the stored choice.
 /// Steps are offered only where the store can be read; this never asks for
 /// access. Weeks start on ISO weekday [firstWeekday].
 class BodyChartCubit extends Cubit<BodyChartState> {
@@ -160,7 +161,15 @@ class BodyChartCubit extends Cubit<BodyChartState> {
     final next = toggleSeries(chosen, series, visible: _visible);
     if (identical(next, chosen)) return;
     await _choose(
-      BodyChartChoice(series: next, targetLine: _choice?.targetLine ?? true),
+      BodyChartChoice(
+        // A free user's change forgets the locked series stored from when
+        // they had Premium: what they pick now is what a purchase shows.
+        series: [
+          for (final series in next)
+            if (!series.lockedFor(_body.state.premium)) series,
+        ],
+        targetLine: _choice?.targetLine ?? true,
+      ),
     );
   }
 

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/theme.dart';
+import 'package:get_workout/features/analytics/domain/analytics.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/exercises/presentation/exercise_catalogue_cubit.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
@@ -20,6 +21,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../fake_analytics.dart';
 import '../programs/fixtures.dart';
 
 class _ListCubit extends MockCubit<StrengthListState>
@@ -47,11 +49,13 @@ void main() {
   late _ListCubit list;
   late _StrengthCubit strength;
   late _CatalogueCubit catalogue;
+  late RecordingTelemetry telemetry;
 
   setUp(() {
     list = _ListCubit();
     strength = _StrengthCubit();
     catalogue = _CatalogueCubit();
+    telemetry = RecordingTelemetry();
     when(() => catalogue.state).thenReturn(CatalogueReady([bench, plank]));
     when(() => list.setLanguage(any())).thenReturn(null);
     when(() => list.setQuery(any())).thenReturn(null);
@@ -88,6 +92,7 @@ void main() {
             ),
           ],
         ),
+        GoRoute(path: '/paywall', builder: (_, _) => const Text('at /paywall')),
         GoRoute(
           path: '/:a/:b/:c',
           builder: (_, state) => Text('at ${state.uri.path}'),
@@ -100,6 +105,7 @@ void main() {
         providers: [
           BlocProvider<SettingsCubit>.value(value: settings),
           BlocProvider<ExerciseCatalogueCubit>.value(value: catalogue),
+          RepositoryProvider<Analytics>.value(value: Analytics(telemetry)),
         ],
         child: MaterialApp.router(
           theme: AppPreset.slate.lightTheme(),
@@ -300,6 +306,35 @@ void main() {
       expect(find.text('Get Premium'), findsOneWidget);
       await tester.tap(find.text('All'));
       verify(() => strength.selectRange(StrengthRange.all)).called(1);
+    });
+
+    testWidgets('the locked chart and its button open the paywall', (
+      tester,
+    ) async {
+      when(() => strength.state).thenReturn(
+        ExerciseStrengthState(
+          status: ExerciseStrengthStatus.ready,
+          trained: true,
+          charted: true,
+          points: ready.points,
+          sessions: ready.sessions,
+          rangeStart: ready.rangeStart,
+          loggingType: ready.loggingType,
+          range: StrengthRange.year1,
+          premium: false,
+        ),
+      );
+      await pump(tester, '/progress/strength/bench');
+
+      await tester.tap(find.text('Get Premium'));
+      await tester.pumpAndSettle();
+      expect(find.text('at /paywall'), findsOneWidget);
+      expect(telemetry.logged, [
+        [
+          'premium_lock_tap',
+          {'feature': 'chart_range'},
+        ],
+      ]);
     });
 
     testWidgets('only a session opens its workout', (tester) async {

@@ -150,12 +150,12 @@ void main() {
     }
 
     test(
-      'a free user sees the longer range locked, its sessions not',
+      'a free user sees the longer range locked, its sessions open',
       () async {
         final cubit = await openedAs(false);
         expect(cubit.state.locked, isTrue);
         expect(values(cubit.state), [90, 116.5]);
-        expect(cubit.state.sessions, [recentPoint]);
+        expect(cubit.state.sessions, [recentPoint, oldPoint]);
         cubit.selectRange(StrengthRange.weeks2);
         expect(cubit.state.locked, isFalse);
         await cubit.close();

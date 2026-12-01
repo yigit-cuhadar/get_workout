@@ -1597,6 +1597,8 @@
   "bodyBaselinePrevious": "이전",
   "bodyBaselineFirst": "처음",
   "bodyBaselineOther": "다른 날짜",
+  "bodyCompareLockedTitle": "원하는 측정일과 비교",
+  "bodyCompareLockedDetail": "첫날이나 다른 날과의 비교는 Premium에 포함돼요.",
   "bodyFatMass": "체지방량",
   "bodyLeanMass": "제지방량",
   "bodySummaryNeedsProfile": "체지방과 제지방량을 보려면 프로필에 성별과 키를 입력하세요.",

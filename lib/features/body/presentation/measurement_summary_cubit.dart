@@ -60,6 +60,10 @@ class MeasurementSummaryState extends Equatable {
   /// day needs; null while not known, when none is locked.
   final bool? premium;
 
+  /// The comparison shows locked: [baseline] is Premium and the user is
+  /// known not to have it.
+  bool get locked => baseline.lockedFor(premium);
+
   @override
   List<Object?> get props => [
     status,
@@ -75,9 +79,9 @@ class MeasurementSummaryState extends Equatable {
 
 /// One measurement day of whoever is signed in compared with an earlier
 /// one, both followed live with the profile (body fat, target weight):
-/// the previous measurement day unless another [Baseline] is chosen, which
-/// needs Premium (a free user's choice is ignored, and one made with Premium
-/// goes back to the previous day when it lapses). The
+/// the previous measurement day unless another [Baseline] is chosen. Any
+/// other needs Premium: the state says when the comparison is [locked]
+/// (the page asks for Premium before offering a date to pick). The
 /// later day is the entry `afterId`; without one it is the day a link
 /// shows ([showDay]; gone: not found) or the user picks ([chooseAfter];
 /// gone: the newest), else the newest of [comparableDays], else the only
@@ -136,7 +140,6 @@ class MeasurementSummaryCubit extends Cubit<MeasurementSummaryState> {
     );
     _premiumSubscription = watchPremium().listen((premium) {
       _premium = premium;
-      if (_baseline.lockedFor(premium)) _baseline = const PreviousDay();
       _publish();
       // Before the days are known, only the status changes.
       if (_entries == null || _profile == null) {
@@ -178,7 +181,6 @@ class MeasurementSummaryCubit extends Cubit<MeasurementSummaryState> {
   }
 
   void chooseBaseline(Baseline baseline) {
-    if (baseline.lockedFor(_premium)) return;
     _baseline = baseline;
     _publish();
   }

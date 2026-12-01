@@ -77,8 +77,8 @@ class ExerciseStrengthState extends Equatable {
 
 /// The records, e1RM chart and sessions of exercise [exerciseId] for
 /// whoever is signed in, followed live. A range beyond [StrengthRange.weeks2]
-/// shows its chart, but its sessions only while the user is not known to be
-/// free: a free user's list stays the 2 weeks'. Stats stored before records kept
+/// is Premium: [ExerciseStrengthState.locked] tells the page to lock its
+/// chart; the sessions list follows the range for everyone. Stats stored before records kept
 /// their set and sessions their best set ([ExerciseStats.outdated]) show at
 /// once and are rebuilt from the workouts, once per page.
 class ExerciseStrengthCubit extends Cubit<ExerciseStrengthState> {
@@ -187,10 +187,7 @@ class ExerciseStrengthCubit extends Cubit<ExerciseStrengthState> {
         status: ExerciseStrengthStatus.ready,
         records: orderedRecords(stats),
         points: e1rmSeries(stats.history, range: range, now: now, unit: _unit),
-        sessions: sessionsFrom(
-          stats.history,
-          range.lockedFor(_premium) ? StrengthRange.weeks2.start(now) : start,
-        ),
+        sessions: sessionsFrom(stats.history, start),
         trained: true,
         charted: charted,
         range: range,

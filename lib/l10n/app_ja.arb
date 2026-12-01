@@ -1597,6 +1597,8 @@
   "bodyBaselinePrevious": "前回",
   "bodyBaselineFirst": "初回",
   "bodyBaselineOther": "別の日付",
+  "bodyCompareLockedTitle": "好きな計測日と比較",
+  "bodyCompareLockedDetail": "最初の日や別の日との比較はPremiumに含まれます。",
   "bodyFatMass": "体脂肪量",
   "bodyLeanMass": "除脂肪量",
   "bodySummaryNeedsProfile": "体脂肪率と除脂肪量を見るには、プロフィールに性別と身長を追加してください。",

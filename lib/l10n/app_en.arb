@@ -2011,6 +2011,8 @@
   "bodyBaselinePrevious": "Previous",
   "bodyBaselineFirst": "First",
   "bodyBaselineOther": "Other date",
+  "bodyCompareLockedTitle": "Compare with any measurement day",
+  "bodyCompareLockedDetail": "Comparing with the first or another day is part of Premium.",
   "bodyFatMass": "Fat mass",
   "bodyLeanMass": "Lean mass",
   "bodySummaryNeedsProfile": "Add your sex and height to your profile to see body fat and lean mass.",

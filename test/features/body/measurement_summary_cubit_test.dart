@@ -165,35 +165,41 @@ void main() {
       await pumpEventQueue();
     }
 
-    test(
-      'a free user keeps the previous day; another baseline is refused',
-      () async {
-        await as_(false);
-        cubit.chooseBaseline(const FirstDay());
-        cubit.chooseBaseline(const ChosenDay('d2'));
-        expect(cubit.state.baseline, const PreviousDay());
-        expect(cubit.state.summary!.before, middle);
-        expect(cubit.state.premium, isFalse);
-      },
-    );
-
-    test('Premium and an unknown status choose any baseline', () async {
-      await as_(true);
-      cubit.chooseBaseline(const FirstDay());
-      expect(cubit.state.summary!.before, oldest);
-      premium.controller.add(null);
-      await pumpEventQueue();
-      cubit.chooseBaseline(const ChosenDay('d2'));
-      expect(cubit.state.baseline, const ChosenDay('d2'));
+    test('the previous day is never locked', () async {
+      for (final status in [false, true, null]) {
+        await as_(status);
+        expect(cubit.state.locked, isFalse);
+      }
     });
 
-    test('a lapse goes back to the previous day', () async {
+    test('a free user\'s other baseline shows, locked', () async {
+      await as_(false);
+      cubit.chooseBaseline(const FirstDay());
+      expect(cubit.state.summary!.before, oldest);
+      expect(cubit.state.locked, isTrue);
+      cubit.chooseBaseline(const PreviousDay());
+      expect(cubit.state.locked, isFalse);
+    });
+
+    test('Premium and an unknown status lock nothing', () async {
       await as_(true);
       cubit.chooseBaseline(const FirstDay());
+      expect(cubit.state.locked, isFalse);
+      premium.controller.add(null);
+      await pumpEventQueue();
+      expect(cubit.state.locked, isFalse);
+    });
+
+    test('a lapse locks the baseline kept, a purchase opens it', () async {
+      await as_(true);
+      cubit.chooseBaseline(const ChosenDay('d2'));
       premium.controller.add(false);
       await pumpEventQueue();
-      expect(cubit.state.baseline, const PreviousDay());
-      expect(cubit.state.summary!.before, middle);
+      expect(cubit.state.baseline, const ChosenDay('d2'));
+      expect(cubit.state.locked, isTrue);
+      premium.controller.add(true);
+      await pumpEventQueue();
+      expect(cubit.state.locked, isFalse);
     });
   });
 

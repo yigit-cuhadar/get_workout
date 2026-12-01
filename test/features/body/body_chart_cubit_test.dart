@@ -408,6 +408,25 @@ void main() {
       expect(cubit.state.points.keys, [BodySeries.weight]);
     });
 
+    test('a free user\'s change drops the locked series, so a purchase shows '
+        'what they picked', () async {
+      stored.choices['u1'] = const BodyChartChoice(
+        series: [BodySeries.weight, BodySeries.waist],
+      );
+      await start();
+      await bodyIs(premiumIs(false));
+      expect(cubit.state.shown, [BodySeries.weight]);
+
+      await cubit.toggle(BodySeries.bodyFat);
+      expect(stored.choices['u1']!.series, [
+        BodySeries.weight,
+        BodySeries.bodyFat,
+      ]);
+
+      await bodyIs(premiumIs(true));
+      expect(cubit.state.shown, [BodySeries.weight, BodySeries.bodyFat]);
+    });
+
     test('with only locked series stored, the default shows', () async {
       stored.choices['u1'] = const BodyChartChoice(
         series: [BodySeries.fatMass, BodySeries.waist],
