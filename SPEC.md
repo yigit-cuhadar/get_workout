@@ -295,10 +295,7 @@ behaviour and traps are under Feature notes.
 
 ### Waits on the owner
 
-- **Progress card shows four muscles** (2026-12-01): Weekly volume's page
-  opens only the three most trained to a free user, while the Progress
-  card (free) lists the four most trained, so one locked muscle shows
-  there. Keep it, or show three on the card.
+
 - **Set panel and effort** (2026-12-01): the panel changes shape three
   times after a tick (values, effort list, rest countdown) and feels
   unsettled; none of the three drawn variants was picked
@@ -2239,7 +2236,8 @@ Decided 2026-12-01 for Group 16; looks in
   app's only one); no month count. Weekly volume (the app's only this-week
   sets): this week's sets against the active program's planned weekly sets
   (each day counted as many times as its weekdays in the schedule), the
-  four most trained muscles, then how many trained muscles are in, below
+  three most trained muscles (as many as the Weekly volume page opens to a
+  free user), then how many trained muscles are in, below
   and above the band; no running program → the count alone. Strength: the
   most recently trained exercise with an e1RM, its latest workout's best
   e1RM and the change since the first e1RM of the last 2 weeks (none with
