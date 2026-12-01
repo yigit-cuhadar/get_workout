@@ -2705,6 +2705,9 @@ void main() {
           .thenAnswer((_) => Stream.value(squat));
       when(() => workouts.watchWorkout(any(), any()))
           .thenAnswer((_) => Stream.value(null));
+      final strengthSettings = MockSettingsRepository();
+      when(() => strengthSettings.watchSettings(any()))
+          .thenAnswer((_) => Stream.value(UserSettings.defaultsFor(null)));
       sl
         ..unregister<ProgressStrengthCubit>()
         ..registerFactory(
@@ -2712,6 +2715,13 @@ void main() {
             watchAuthUser: WatchAuthUser(strengthAuth),
             watchHighlights: WatchStrengthHighlights(workouts),
             catalogue: catalogue,
+            settings: SettingsCubit(
+              watchAuthUser: WatchAuthUser(strengthAuth),
+              watchSettings: WatchSettings(strengthSettings),
+              updateSettings: UpdateSettings(strengthSettings),
+              markTipSeen: MarkTipSeen(strengthSettings),
+              defaults: UserSettings.defaultsFor(null),
+            ),
           ),
         )
         ..registerFactory(

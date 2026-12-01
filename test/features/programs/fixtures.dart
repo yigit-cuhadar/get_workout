@@ -14,6 +14,7 @@ Exercise move(
   int rest = 90,
   String? name,
   List<Muscle> muscles = const [Muscle.quads],
+  int popularity = 1,
 }) => Exercise(
   id: id,
   loggingType: type,
@@ -28,7 +29,7 @@ Exercise move(
   family: id,
   familyRank: 1,
   defaultRestS: rest,
-  popularity: 1,
+  popularity: popularity,
   l10n: {'en': ExerciseText(name: name ?? id)},
 );
 

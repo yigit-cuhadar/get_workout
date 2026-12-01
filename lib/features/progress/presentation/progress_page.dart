@@ -396,9 +396,9 @@ String _count(AppLocalizations l10n, int value) =>
 TextStyle _quiet(BuildContext context) =>
     Theme.of(context).textTheme.bodySmall!;
 
-/// The most recently trained exercise's latest estimated 1RM, its change
-/// over the last 2 weeks and those weeks as a line; opens the strength
-/// list.
+/// The shown exercise's latest estimated 1RM, its change over the last 2
+/// weeks and those weeks as a line; opens the strength list. A chip names
+/// the exercise and opens the sheet to pick another.
 class _StrengthCard extends StatelessWidget {
   const _StrengthCard();
 
@@ -430,35 +430,88 @@ class _StrengthCard extends StatelessWidget {
             ? l10n.progressStrengthNoE1rm
             : l10n.progressStrengthEmpty,
       ),
-      (ProgressStrengthStatus.ready, final highlight?) => StatTile(
-        title: title,
-        detail: l10n.progressStrengthDetail(
-          state.exercise?.localized(context).name ??
-              l10n.strengthRemovedExercise,
-        ),
-        onTap: open,
-        figure: l10n.estimatedWeightNumber(highlight.e1rmKg, unit),
-        unit: l10n.weightUnitLabel(unit),
-        caption: highlight.change == null ? l10n.progressStrengthFirst : null,
-        change: switch (highlight.change) {
-          final change? => l10n.progressStrengthChange(
-            l10n.bodyWeightChangeNumber(change.kg, unit),
-            l10n.progressWeeks(change.weeks),
-          ),
-          null => null,
-        },
-        // A stronger lift is good; no change has no colour.
-        changeIsGood: switch (highlight.change?.kg) {
-          final kg? when kg > 0 => true,
-          final kg? when kg < 0 => false,
-          _ => null,
-        },
-        // A single e1RM in the 2 weeks has no trend.
-        chart: highlight.trend.length > 1
+      (ProgressStrengthStatus.ready, final highlight?) => () {
+        final name =
+            state.exercise?.localized(context).name ??
+            l10n.strengthRemovedExercise;
+        final trend = highlight.trend.length > 1
             ? TrendLine(values: highlight.trend)
-            : null,
-      ),
+            : null;
+        final chip = state.choices.isEmpty
+            ? null
+            : ForgeChip.menu(
+                label: name,
+                onPressed: () => _pickExercise(context, state),
+              );
+        return StatTile(
+          title: title,
+          detail: chip == null ? l10n.progressStrengthDetail(name) : null,
+          onTap: open,
+          figure: l10n.estimatedWeightNumber(highlight.e1rmKg, unit),
+          unit: l10n.weightUnitLabel(unit),
+          caption: highlight.change == null ? l10n.progressStrengthFirst : null,
+          change: switch (highlight.change) {
+            final change? => l10n.progressStrengthChange(
+              l10n.bodyWeightChangeNumber(change.kg, unit),
+              l10n.progressWeeks(change.weeks),
+            ),
+            null => null,
+          },
+          // A stronger lift is good; no change has no colour.
+          changeIsGood: switch (highlight.change?.kg) {
+            final kg? when kg > 0 => true,
+            final kg? when kg < 0 => false,
+            _ => null,
+          },
+          // A single e1RM in the 2 weeks has no trend.
+          chart: switch ((chip, trend)) {
+            (null, _) => trend,
+            (final chip?, null) => chip,
+            (final chip?, final trend?) => Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              spacing: Gap.sm,
+              children: [chip, trend],
+            ),
+          },
+        );
+      }(),
     };
+  }
+
+  /// "Show on Strength card": Automatic, then each choice with its
+  /// sessions; the pick is saved to the settings.
+  Future<void> _pickExercise(
+    BuildContext context,
+    ProgressStrengthState state,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final settings = context.read<SettingsCubit>();
+    final names = {
+      for (final choice in state.choices)
+        choice.exercise.id: choice.exercise.localized(context).name,
+    };
+    final choices = {for (final c in state.choices) c.exercise.id: c};
+    // Automatic is the empty id.
+    const automatic = '';
+    final picked = await showChoiceSheet<String>(
+      context,
+      title: l10n.progressStrengthPickTitle,
+      values: [automatic, ...names.keys],
+      selected: state.picked ?? automatic,
+      labelOf: (id) => id == automatic ? l10n.settingAutomatic : names[id]!,
+      detailOf: (id) => id == automatic
+          ? l10n.progressStrengthAutomaticDetail
+          : choices[id]!.mostPopular
+          ? l10n.progressStrengthMostPopular
+          : l10n.cardioSessions(choices[id]!.sessions),
+    );
+    if (picked == null || picked == (state.picked ?? automatic)) return;
+    await settings.update(
+      settings.state.settings.withStrengthCardExercise(
+        picked == automatic ? null : picked,
+      ),
+    );
   }
 }
 

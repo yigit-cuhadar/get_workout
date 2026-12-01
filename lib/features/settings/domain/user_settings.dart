@@ -476,6 +476,7 @@ class UserSettings extends Equatable {
     this.customTrapBarWeightKg,
     this.customPlates,
     this.customTrackedMeasurements,
+    this.strengthCardExerciseId,
   });
 
   /// Imperial for the countries that use it day to day, metric elsewhere.
@@ -539,6 +540,10 @@ class UserSettings extends Equatable {
   /// What a measurement day asks for, once the user has chosen; until
   /// then a default that depends on the profile's sex.
   final Set<BodyMeasurement>? customTrackedMeasurements;
+
+  /// The exercise the Progress tab's Strength card shows, once the user
+  /// has picked one; null is automatic.
+  final String? strengthCardExerciseId;
 
   double get barWeightKg => customBarWeightKg ?? defaultBarWeightKg(weightUnit);
 
@@ -618,6 +623,8 @@ class UserSettings extends Equatable {
     double? customTrapBarWeightKg,
     List<Plate>? customPlates,
     Set<BodyMeasurement>? customTrackedMeasurements,
+    String? strengthCardExerciseId,
+    bool automaticStrengthCard = false,
   }) => UserSettings(
     weightUnit: weightUnit ?? this.weightUnit,
     lengthUnit: lengthUnit ?? this.lengthUnit,
@@ -641,7 +648,14 @@ class UserSettings extends Equatable {
     customPlates: customPlates ?? this.customPlates,
     customTrackedMeasurements:
         customTrackedMeasurements ?? this.customTrackedMeasurements,
+    strengthCardExerciseId: automaticStrengthCard
+        ? null
+        : strengthCardExerciseId ?? this.strengthCardExerciseId,
   );
+
+  /// With the Strength card showing exercise [id]; null is automatic.
+  UserSettings withStrengthCardExercise(String? id) =>
+      copyWith(strengthCardExerciseId: id, automaticStrengthCard: id == null);
 
   /// With [bar] (the EZ bar, the trap bar, or else the barbell) weighing
   /// [kg].
@@ -670,6 +684,7 @@ class UserSettings extends Equatable {
     customTrackedMeasurements: customTrackedMeasurements,
     workoutReminder: workoutReminder,
     measurementReminder: measurementReminder,
+    strengthCardExerciseId: strengthCardExerciseId,
   );
 
   @override
@@ -695,5 +710,6 @@ class UserSettings extends Equatable {
     customTrapBarWeightKg,
     customPlates,
     customTrackedMeasurements,
+    strengthCardExerciseId,
   ];
 }

@@ -134,6 +134,7 @@ void main() {
         stepGoal: 6000,
         platesInWorkout: false,
         platesCollapsed: true,
+        strengthCardExerciseId: 'bench_press',
         customBarWeightKg: 15,
         customEzBarWeightKg: 8,
         customTrapBarWeightKg: 30,
@@ -147,8 +148,16 @@ void main() {
           stepGoal: 6000,
           platesInWorkout: false,
           platesCollapsed: true,
+          strengthCardExerciseId: 'bench_press',
         ),
       );
+    });
+
+    test('withStrengthCardExercise picks, and null returns to automatic', () {
+      final picked = imperial.withStrengthCardExercise('squat');
+      expect(picked.strengthCardExerciseId, 'squat');
+      expect(picked.copyWith(stepGoal: 6000).strengthCardExerciseId, 'squat');
+      expect(picked.withStrengthCardExercise(null), imperial);
     });
   });
 
