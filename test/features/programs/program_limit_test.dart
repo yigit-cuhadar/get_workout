@@ -29,6 +29,39 @@ void main() {
     });
   });
 
+  group('requireProgramSlot', () {
+    Future<(bool, int)> ask(
+      int count,
+      bool? premium, {
+      bool bought = false,
+    }) async {
+      var paywalls = 0;
+      final allowed = await requireProgramSlot(
+        count: count,
+        premium: premium,
+        paywall: () async {
+          paywalls++;
+          return bought;
+        },
+      );
+      return (allowed, paywalls);
+    }
+
+    test('is true without the paywall under the limit', () async {
+      expect(await ask(2, false), (true, 0));
+    });
+
+    test('opens the paywall for a free user at the limit', () async {
+      expect(await ask(3, false), (false, 1));
+      expect(await ask(3, false, bought: true), (true, 1));
+    });
+
+    test('never limits Premium or an unknown status', () async {
+      expect(await ask(9, true), (true, 0));
+      expect(await ask(9, null), (true, 0));
+    });
+  });
+
   group('ProgramListState', () {
     ProgramListState listOf(int count, {bool? premium}) => ProgramListState(
       status: ProgramListStatus.ready,

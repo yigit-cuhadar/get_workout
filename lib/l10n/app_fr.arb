@@ -676,7 +676,7 @@
   "programsLoadFailed": "Impossible de charger tes programmes",
   "programsMine": "Tes programmes",
   "programsOther": "Autres programmes",
-  "programsLimitCount": "{count} sur {limit}",
+  "programsLimitCount": "{count} sur {limit} programmes",
   "programsOverLimit": "La version gratuite inclut {limit} programmes. Tu en as {count} : ils restent tous, et tu pourras en ajouter de nouveaux quand tu en auras moins de {limit}, ou avec Premium.",
   "programWritesRejected": "Une modification de tes programmes n'a pas pu être enregistrée.",
   "programsEmptyTitle": "Pas encore de programme",

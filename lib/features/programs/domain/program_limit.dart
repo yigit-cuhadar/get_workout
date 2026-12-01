@@ -8,3 +8,11 @@ bool programLimitReached(int count) => count >= freeProgramLimit;
 /// while unknown, which never limits.
 bool programLimited({required int count, required bool? premium}) =>
     premium == false && programLimitReached(count);
+
+/// Whether a program may be added to the [count] saved ones. A user held to
+/// the limit gets [paywall], which tells whether Premium was bought there.
+Future<bool> requireProgramSlot({
+  required int count,
+  required bool? premium,
+  required Future<bool> Function() paywall,
+}) async => !programLimited(count: count, premium: premium) || await paywall();

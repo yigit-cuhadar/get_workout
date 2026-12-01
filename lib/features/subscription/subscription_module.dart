@@ -105,6 +105,11 @@ class SubscriptionModule implements FeatureModule {
   static Future<bool> showPaywall(BuildContext context) =>
       context.unlockPremium(PremiumFeature.premiumProgram);
 
+  /// The paywall for a free user who met the program limit; whether the
+  /// user has Premium afterwards.
+  static Future<bool> showProgramLimitPaywall(BuildContext context) =>
+      context.unlockPremium(PremiumFeature.programLimit);
+
   @override
   void register(GetIt sl) {
     PurchasesModule(

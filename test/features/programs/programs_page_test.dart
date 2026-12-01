@@ -98,6 +98,7 @@ void main() {
     when(() => detail.start(any())).thenAnswer((_) async {});
     when(() => detail.duplicate(any())).thenAnswer((_) async {});
     when(list.refreshNow).thenReturn(null);
+    when(() => list.requireProgramSlot(any())).thenAnswer((_) async => true);
     sl
       ..registerSingleton<ProgramListCubit>(list)
       ..registerSingleton(
@@ -360,6 +361,68 @@ void main() {
     await tester.pump();
 
     expect(find.text("Couldn't stop the program. Try again."), findsOneWidget);
+  });
+
+  /// The user is at the free limit: the paywall opens when asked.
+  void atLimit() => when(() => list.requireProgramSlot(any())).thenAnswer(
+    (call) => (call.positionalArguments.first as Future<bool> Function())(),
+  );
+
+  testWidgets('a free user sees the count on New program, tagged at the '
+      'limit, and gets the paywall instead of the builder', (tester) async {
+    atLimit();
+    final three = [upperLower, arms, program(id: 'p3', name: 'Legs')];
+    await pump(tester, ready(programs: three, premium: false));
+
+    expect(find.text('3 of 3 programs'), findsOneWidget);
+    expect(find.widgetWithText(ForgeTag, 'Premium'), findsOneWidget);
+
+    await tester.tap(find.text('New program'));
+    await settle(tester);
+    expect(paywalls, 1);
+    expect(find.text('at /programs/new'), findsNothing);
+  });
+
+  testWidgets('a free user under the limit sees the count and no tag', (
+    tester,
+  ) async {
+    await pump(tester, ready(premium: false));
+
+    expect(find.text('2 of 3 programs'), findsOneWidget);
+    expect(find.widgetWithText(ForgeTag, 'Premium'), findsNothing);
+  });
+
+  testWidgets('over the limit a notice says all programs stay', (tester) async {
+    final five = [
+      for (var i = 0; i < 5; i++) program(id: 'q$i', name: 'Program $i'),
+    ];
+    await pump(tester, ready(programs: five, premium: false));
+
+    expect(
+      find.text(
+        'Free includes 3 programs. You have 5: they all stay, and you can '
+        'add new ones once you have fewer than 3, or with Premium.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('at the program limit ⋯ › Duplicate opens the paywall and '
+      'copies nothing', (tester) async {
+    atLimit();
+    final three = [upperLower, arms, program(id: 'p3', name: 'Legs')];
+    await pump(
+      tester,
+      ready(programs: three, activeProgram: active, premium: false),
+    );
+
+    await tester.tap(find.bySemanticsLabel('Program options'));
+    await settle(tester);
+    await tester.tap(find.text('Duplicate'));
+    await settle(tester);
+
+    expect(paywalls, 1);
+    verifyNever(() => detail.duplicate(any()));
   });
 
   testWidgets('⋯ › Duplicate opens the copy', (tester) async {

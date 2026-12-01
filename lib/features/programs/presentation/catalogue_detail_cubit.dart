@@ -212,8 +212,9 @@ class CatalogueDetailCubit extends Cubit<CatalogueDetailState> {
   /// replaces.
   String? get activeProgramName => _list.state.activeProgram?.name;
 
-  /// How many programs the user has, which a copy adds to.
-  int get programCount => _list.state.programs.length;
+  /// Whether a copy may be added; see [ProgramListCubit.requireProgramSlot].
+  Future<bool> requireProgramSlot(Future<bool> Function() paywall) =>
+      _list.requireProgramSlot(paywall);
 
   /// The user's copy of this program, if they have one, which the page
   /// offers before making another.

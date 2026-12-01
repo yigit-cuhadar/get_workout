@@ -17,7 +17,6 @@ import '../domain/program_limit.dart';
 import '../domain/program_schedule.dart';
 import 'premium_prompt.dart';
 import 'program_detail_cubit.dart';
-import 'program_limit_gate.dart';
 import 'program_list_cubit.dart';
 import 'program_text.dart';
 import 'stop_program_dialog.dart';
@@ -101,8 +100,11 @@ class _Loading extends StatelessWidget {
 
 /// Opens the builder for a new program, after the paywall when the user is
 /// at the free limit.
-Future<void> _newProgram(BuildContext context, int count) async {
-  if (await context.requireProgramSlot(count) && context.mounted) {
+Future<void> _newProgram(BuildContext context, PremiumPrompt premium) async {
+  final allowed = await context.read<ProgramListCubit>().requireProgramSlot(
+    () => premium.showProgramLimit(context),
+  );
+  if (allowed && context.mounted) {
     context.go(Routes.programNew);
   }
 }
@@ -163,13 +165,18 @@ class _Programs extends StatelessWidget {
             const GeneratorEntry(),
             ListRow(
               title: l10n.programNew,
-              detail: l10n.programNewInfo,
+              detail: state.premium == false
+                  ? l10n.programsLimitCount(
+                      state.programs.length,
+                      freeProgramLimit,
+                    )
+                  : l10n.programNewInfo,
               // A row at the limit keeps full colour and opens the paywall.
               trailing: state.atProgramLimit
                   ? ForgeTag(l10n.cataloguePremium, kind: ForgeTagKind.premium)
                   : null,
               end: state.atProgramLimit ? ListRowEnd.none : ListRowEnd.chevron,
-              onTap: () => _newProgram(context, state.programs.length),
+              onTap: () => _newProgram(context, premium),
             ),
           ],
         ),
@@ -195,26 +202,7 @@ class _Programs extends StatelessWidget {
         ],
         if (others.isNotEmpty) ...[
           const SizedBox(height: Gap.sm),
-          Row(
-            children: [
-              Expanded(
-                child: SectionLabel(
-                  active == null ? l10n.programsMine : l10n.programsOther,
-                ),
-              ),
-              if (state.premium == false)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: Gap.xs),
-                  child: Text(
-                    l10n.programsLimitCount(
-                      state.programs.length,
-                      freeProgramLimit,
-                    ),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ),
-            ],
-          ),
+          SectionLabel(active == null ? l10n.programsMine : l10n.programsOther),
           ListRowCard(
             children: [
               for (final program in others)
@@ -318,7 +306,7 @@ class _ActiveProgram extends StatelessWidget {
           if (state.finished)
             FeaturedAction(
               l10n.programNew,
-              () => _newProgram(context, state.programs.length),
+              () => _newProgram(context, premium),
             ),
         ],
         rows: state.finished || locked
@@ -401,8 +389,10 @@ class _ProgramActions {
   Future<void> duplicate() async {
     final cubit = _cubit;
     final copyName = AppLocalizations.of(context).programCopyName;
-    if (!await context.requireProgramSlot(state.programs.length)) return;
-    await cubit.duplicate(copyName);
+    final allowed = await context.read<ProgramListCubit>().requireProgramSlot(
+      () => premium.showProgramLimit(context),
+    );
+    if (allowed) await cubit.duplicate(copyName);
   }
 
   Future<void> changeDays() async {

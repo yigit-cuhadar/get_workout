@@ -653,6 +653,46 @@ void main() {
       },
     );
 
+    group('requireProgramSlot', () {
+      final three = [
+        program(id: 'p1'),
+        program(id: 'p2', name: 'B'),
+        program(id: 'p3', name: 'C'),
+      ];
+
+      Future<(bool, int)> ask(bool? hasPremium, List<Program> mine) async {
+        final cubit = build();
+        addTearDown(cubit.close);
+        await signIn(member);
+        premium.controller.add(hasPremium);
+        programs['u1']!.add(mine);
+        actives['u1']!.add(null);
+        await pumpEventQueue();
+        var paywalls = 0;
+        final allowed = await cubit.requireProgramSlot(() async {
+          paywalls++;
+          return false;
+        });
+        return (allowed, paywalls);
+      }
+
+      test('opens the paywall for a free user at the limit', () async {
+        expect(await ask(false, three), (false, 1));
+      });
+
+      test('lets a free user under the limit add', () async {
+        expect(await ask(false, three.take(2).toList()), (true, 0));
+      });
+
+      test('never limits Premium', () async {
+        expect(await ask(true, three), (true, 0));
+      });
+
+      test('never limits while the status is unknown', () async {
+        expect(await ask(null, three), (true, 0));
+      });
+    });
+
     group('of a premium copy', () {
       setUp(
         () => when(

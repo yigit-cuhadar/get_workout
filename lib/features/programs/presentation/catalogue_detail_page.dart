@@ -12,7 +12,6 @@ import '../domain/catalogue_program.dart';
 import '../domain/program_schedule.dart';
 import 'catalogue_detail_cubit.dart';
 import 'premium_prompt.dart';
-import 'program_limit_gate.dart';
 import 'program_catalogue_cubit.dart';
 import 'program_day_section.dart';
 import 'program_detail_page.dart';
@@ -136,7 +135,7 @@ class _CatalogueDetailView extends StatelessWidget {
                               ForgeMenuItem(
                                 label: l10n.programDuplicate,
                                 icon: ForgeIcons.contentCopy,
-                                onTap: () => _duplicate(context),
+                                onTap: () => _duplicate(context, premium),
                               ),
                             ],
                           ),
@@ -156,9 +155,9 @@ class _CatalogueDetailView extends StatelessWidget {
 
 /// Copies the program to edit, after the paywall when the user is at the
 /// free program limit.
-Future<void> _duplicate(BuildContext context) async {
+Future<void> _duplicate(BuildContext context, PremiumPrompt premium) async {
   final cubit = context.read<CatalogueDetailCubit>();
-  if (await context.requireProgramSlot(cubit.programCount)) {
+  if (await cubit.requireProgramSlot(() => premium.showProgramLimit(context))) {
     await cubit.copy(CopyIntent.edit);
   }
 }
@@ -399,7 +398,9 @@ class _Action extends StatelessWidget {
       if (another == null || !context.mounted) return;
       if (!another) return context.go(Routes.program(copyId));
     }
-    if (!await context.requireProgramSlot(cubit.programCount) ||
+    if (!await cubit.requireProgramSlot(
+          () => premium.showProgramLimit(context),
+        ) ||
         !context.mounted) {
       return;
     }
