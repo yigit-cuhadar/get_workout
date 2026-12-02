@@ -94,7 +94,8 @@ class ProgramBuilderState extends Equatable {
       (customExercisesReady || !Exercise.isCustomId(exerciseId));
 
   /// Whether every item's exercise is known to exist or not, so the program
-  /// can be validated.
+  /// can be validated. The form waits while it is false: an unknown
+  /// exercise's row cannot say whether it is gone, and [save] would refuse.
   bool get canResolve =>
       catalogueReady &&
       program.days.every(

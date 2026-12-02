@@ -1630,7 +1630,10 @@ Decided 2026-12-01 for Group 16; looks in
   units in fields and validation. Firestore rules validate top-level
   fields only (`name`, `days` count, `origin`); the app validates days and
   items. Items whose exercise's logging type changed are fitted to the new
-  type when the builder loads them, and the user is told.
+  type when the builder loads them, and the user is told. The builder's
+  form waits (its skeleton, no Save) while an item's exercise is not known
+  to exist or not — a custom one whose stream has not delivered — rather
+  than drawing the item as gone.
 - **Programs tab**: the active program first, with this week's days by
   date, each done, missed, next or planned. Weeks count from the start
   date, as the length does (`ProgramSchedule.week`); a program that ran its
