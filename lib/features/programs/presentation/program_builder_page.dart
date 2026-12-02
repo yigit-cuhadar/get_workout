@@ -103,9 +103,13 @@ class _BuilderView extends StatelessWidget {
         },
         builder: (context, state) {
           final catalogue = context.watch<ExerciseCatalogueCubit>().state;
+          // Without canResolve an item's exercise is not known to exist or
+          // not: its row would read as gone and Save could not run, so the
+          // form waits instead.
           final ready =
               state.status != ProgramBuilderStatus.loading &&
-              catalogue is CatalogueReady;
+              catalogue is CatalogueReady &&
+              state.canResolve;
           final shown =
               ready &&
               state.status != ProgramBuilderStatus.notFound &&
