@@ -2852,7 +2852,10 @@ Dashboard rather than a separate tool.
 - **Exercises and Programs**: both lists are a table with a filter column and
   a one-line health summary whose Details opens the full list. Editors have
   separate Save (stays Live), Save as draft and Retire; blocking problems are
-  summed up at the top, each leading to its field.
+  summed up at the top, each leading to its field. Leaving an editor with
+  unsaved changes asks first, and the browser asks before the tab closes,
+  as the generator's rules do (one `UnloadGuard`, registered in
+  `lib/admin/admin_bootstrap.dart` for all three).
 - **Program editor**: edits `programs/{id}` and its `detail/main` in one
   transaction; a save is refused when either changed since loading, and keeps
   `contentHash` and unknown card fields, as the exercise editor does (unknown

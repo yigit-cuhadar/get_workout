@@ -28,6 +28,11 @@ abstract final class AdminRoutes {
 }
 
 final _generatorPage = GlobalKey<GeneratorPageState>();
+// One per route, so no two of a kind are ever in the tree at once.
+final _newExercisePage = GlobalKey<ExerciseEditorPageState>();
+final _exercisePage = GlobalKey<ExerciseEditorPageState>();
+final _newProgramPage = GlobalKey<ProgramEditorPageState>();
+final _programPage = GlobalKey<ProgramEditorPageState>();
 
 /// The menu, in order.
 final adminSections = [
@@ -66,12 +71,19 @@ final adminSections = [
           routes: [
             GoRoute(
               path: 'new',
-              builder: (_, _) => const ExerciseEditorPage(id: null),
+              builder: (_, _) =>
+                  ExerciseEditorPage(key: _newExercisePage, id: null),
+              // Unsaved changes are asked about before they are lost.
+              onExit: (_, _) =>
+                  _newExercisePage.currentState?.mayLeave() ?? true,
             ),
             GoRoute(
               path: ':id',
-              builder: (_, state) =>
-                  ExerciseEditorPage(id: state.pathParameters['id']),
+              builder: (_, state) => ExerciseEditorPage(
+                key: _exercisePage,
+                id: state.pathParameters['id'],
+              ),
+              onExit: (_, _) => _exercisePage.currentState?.mayLeave() ?? true,
             ),
           ],
         ),
@@ -93,12 +105,19 @@ final adminSections = [
           routes: [
             GoRoute(
               path: 'new',
-              builder: (_, _) => const ProgramEditorPage(id: null),
+              builder: (_, _) =>
+                  ProgramEditorPage(key: _newProgramPage, id: null),
+              // Unsaved changes are asked about before they are lost.
+              onExit: (_, _) =>
+                  _newProgramPage.currentState?.mayLeave() ?? true,
             ),
             GoRoute(
               path: ':id',
-              builder: (_, state) =>
-                  ProgramEditorPage(id: state.pathParameters['id']),
+              builder: (_, state) => ProgramEditorPage(
+                key: _programPage,
+                id: state.pathParameters['id'],
+              ),
+              onExit: (_, _) => _programPage.currentState?.mayLeave() ?? true,
             ),
           ],
         ),

@@ -27,9 +27,18 @@ class MockAccessRepository extends Mock implements AdminAccessRepository {}
 
 class MockProgramRepository extends Mock implements AdminProgramRepository {}
 
+/// Records what the page asks of the browser.
+class _FakeUnloadGuard implements UnloadGuard {
+  final settings = <bool>[];
+
+  @override
+  set active(bool value) => settings.add(value);
+}
+
 void main() {
   late MockRepository repository;
   late StreamController<List<ExerciseRecord>> library;
+  late _FakeUnloadGuard unloadGuard;
 
   final press = record(validJson());
   final curl = record(
@@ -117,17 +126,20 @@ void main() {
     );
   });
 
-  void registerEditor() =>
-      sl.registerFactoryParam<ExerciseEditorCubit, String?, void>(
-        (id, _) => ExerciseEditorCubit(
-          id: id,
-          loadExerciseRecord: LoadExerciseRecord(repository),
-          watchExerciseRecords: WatchExerciseRecords(repository),
-          createExercise: CreateExercise(repository),
-          updateExercise: UpdateExercise(repository),
-          checkAdminAccess: CheckAdminAccess(MockAccessRepository()),
-        ),
-      );
+  void registerEditor() {
+    unloadGuard = _FakeUnloadGuard();
+    sl.registerSingleton<UnloadGuard>(unloadGuard);
+    sl.registerFactoryParam<ExerciseEditorCubit, String?, void>(
+      (id, _) => ExerciseEditorCubit(
+        id: id,
+        loadExerciseRecord: LoadExerciseRecord(repository),
+        watchExerciseRecords: WatchExerciseRecords(repository),
+        createExercise: CreateExercise(repository),
+        updateExercise: UpdateExercise(repository),
+        checkAdminAccess: CheckAdminAccess(MockAccessRepository()),
+      ),
+    );
+  }
 
   testWidgets('the Generator tab edits the tier and the stress areas', (
     tester,
@@ -181,6 +193,35 @@ void main() {
       SensitiveArea.knees,
     ]);
     expect(cubit.state.isDirty, isTrue);
+  });
+
+  testWidgets('leaving with unsaved changes asks first', (tester) async {
+    registerEditor();
+    addTearDown(sl.reset);
+    final key = GlobalKey<ExerciseEditorPageState>();
+    await pumpPage(
+      tester,
+      ExerciseEditorPage(key: key, id: 'ex_dumbbell_press'),
+    );
+    library.add([press, curl]);
+    await tester.pumpAndSettle();
+    expect(await key.currentState!.mayLeave(), isTrue);
+    expect(unloadGuard.settings, isEmpty);
+
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Family (snake_case)'),
+      'dumbbell_press_2',
+    );
+    await tester.pumpAndSettle();
+    // The browser is asked as well, while the changes are there.
+    expect(unloadGuard.settings.last, isTrue);
+
+    final leave = key.currentState!.mayLeave();
+    await tester.pumpAndSettle();
+    expect(find.text('Leave without saving?'), findsOneWidget);
+    await tester.tap(find.text('Stay'));
+    await tester.pumpAndSettle();
+    expect(await leave, isFalse);
   });
 
   testWidgets('a problem line opens its tab and focuses its field', (

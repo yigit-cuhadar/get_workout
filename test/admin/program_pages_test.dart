@@ -28,8 +28,17 @@ class MockExerciseRepository extends Mock implements AdminExerciseRepository {}
 
 class MockAccessRepository extends Mock implements AdminAccessRepository {}
 
+/// Records what the page asks of the browser.
+class _FakeUnloadGuard implements UnloadGuard {
+  final settings = <bool>[];
+
+  @override
+  set active(bool value) => settings.add(value);
+}
+
 void main() {
   late MockProgramRepository repository;
+  late _FakeUnloadGuard unloadGuard;
   late MockExerciseRepository exerciseRepository;
   late StreamController<List<ProgramRecord>> cards;
   late StreamController<List<ExerciseRecord>> library;
@@ -141,8 +150,44 @@ void main() {
     expect(find.text('Problems only · 2'), findsOneWidget);
   });
 
+  testWidgets('leaving with unsaved changes asks first', (tester) async {
+    unloadGuard = _FakeUnloadGuard();
+    sl.registerSingleton<UnloadGuard>(unloadGuard);
+    sl.registerFactoryParam<ProgramEditorCubit, String?, void>(
+      (id, _) => ProgramEditorCubit(
+        id: id,
+        loadProgramRecord: LoadProgramRecord(repository),
+        watchProgramCards: WatchProgramCards(repository),
+        watchExerciseRecords: WatchExerciseRecords(exerciseRepository),
+        createProgram: CreateProgram(repository),
+        updateProgram: UpdateProgram(repository),
+        checkAdminAccess: CheckAdminAccess(MockAccessRepository()),
+      ),
+    );
+    addTearDown(sl.reset);
+    final key = GlobalKey<ProgramEditorPageState>();
+    await pumpPage(tester, ProgramEditorPage(key: key, id: id));
+    cards.add([basics, strength]);
+    library.add(exerciseRecords);
+    await tester.pumpAndSettle();
+    expect(await key.currentState!.mayLeave(), isTrue);
+
+    await tester.enterText(find.widgetWithText(TextFormField, '3').at(2), '4');
+    await tester.pumpAndSettle();
+    expect(unloadGuard.settings.last, isTrue);
+
+    final leave = key.currentState!.mayLeave();
+    await tester.pumpAndSettle();
+    expect(find.text('Leave without saving?'), findsOneWidget);
+    await tester.tap(find.text('Stay'));
+    await tester.pumpAndSettle();
+    expect(await leave, isFalse);
+  });
+
   testWidgets('the editor sums up the days on the right, and a problem line '
       'focuses its exercise field', (tester) async {
+    unloadGuard = _FakeUnloadGuard();
+    sl.registerSingleton<UnloadGuard>(unloadGuard);
     sl.registerFactoryParam<ProgramEditorCubit, String?, void>(
       (id, _) => ProgramEditorCubit(
         id: id,

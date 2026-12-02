@@ -95,6 +95,9 @@ Future<void> bootstrapAdmin(AppEnv env, FirebaseOptions options) async {
   // an internal tool collects no analytics.
   await Firebase.initializeApp(options: options);
   sl.registerSingleton<AppEnv>(env);
+  // Shared by every page that holds unsaved work: the editors and the
+  // generator's rules.
+  sl.registerLazySingleton<UnloadGuard>(platformUnloadGuard);
   registerModules([
     const AuthModule(),
     const AdminAccessModule(),
