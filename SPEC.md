@@ -30,8 +30,9 @@ Updated 2026-12-01. Keep this block and Open true with every change.
   the calendar's failed month no longer turns itself back into a stale
   ready one, a chart range of whole weeks ends on its last week's last day,
   a bar weight of NaN falls back to the standard bar, a user change clears
-  the previous user's premium, and the workout editor's reps and seconds
-  boxes are no longer filled with a grouped thousand it cannot read back.
+  the previous user's premium, the workout editor's reps and seconds
+  boxes are no longer filled with a grouped thousand it cannot read back,
+  and a deload stops at one step instead of reaching no weight.
   The audit's sixth fix, an all-zero bar series drawn flat instead of half
   height, is in the forge and reaches the app only with a Forge upgrade
   (Open › An agent can do now).
@@ -1094,7 +1095,9 @@ Decided 2026-12-01 for Group 16; looks in
   range and no Max or Failed effort → one step up, reps back to the
   range's bottom; not at the top → same weight, one more rep on sets below
   the top; two workouts in a row below the range or Failed → same; a
-  third → 10 % less, rounded to the step. Timed sets add 5 s, bodyweight
+  third → 10 % less, rounded to the step, never below one step: a weight
+  the step cannot lighten holds instead, so a target is never no weight at
+  all. Timed sets add 5 s, bodyweight
   reps one rep; no range → last time's reps are the target. Step, first
   found: the user's pick for that exercise (the chip's sheet, stored per
   exercise in Firestore, I3 A), the smallest weight change in the user's

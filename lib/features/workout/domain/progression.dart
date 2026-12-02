@@ -43,10 +43,11 @@ enum ProgressionReason {
   /// Every set reached the top but one was at Max or Failed: repeat it.
   heldAtLimit,
 
-  /// Below the range or Failed two workouts in a row: the same again.
+  /// Below the range or Failed two workouts in a row: the same again. Also
+  /// a third in a row at a weight the step cannot lighten.
   hold,
 
-  /// Three in a row: 10 % lighter.
+  /// Three in a row: 10 % lighter, down to one step.
   deload,
 
   /// A timed set: 5 s longer.
@@ -221,6 +222,20 @@ ProgressionTarget? progressionTarget({
   );
 
   if (misses >= _deloadAfter) {
+    bool getsLighter(WorkoutSet set) {
+      final kg = set.weightKg;
+      if (kg == null) return false;
+      return (_deloaded(kg, stepKg) ?? kg) < kg;
+    }
+
+    final lowers = sets.any(
+      (set) => set.type != SetType.drop && getsLighter(set),
+    );
+    // At the lightest the step leaves there is nothing to take off, so the
+    // workout is repeated instead of being offered as a lighter one.
+    if (!lowers) {
+      return target(ProgressionReason.hold, (set) => same(set), top: repMax);
+    }
     return target(
       ProgressionReason.deload,
       (set) => (
@@ -280,11 +295,13 @@ ProgressionTarget? progressionTarget({
 const _extraSeconds = 5;
 
 /// [kg] 10 % lighter rounded to a multiple of [stepKg], and at least one
-/// step lighter, never below 0.
+/// step lighter. One step is the lightest target there is: a weight at or
+/// under it stays as it is, rather than becoming no weight at all.
 double? _deloaded(double? kg, double stepKg) {
   if (kg == null || kg <= 0) return kg;
   final rounded = (kg * 0.9 / stepKg).round() * stepKg;
-  return math.max(0, rounded < kg ? rounded : kg - stepKg);
+  final lighter = rounded < kg ? rounded : kg - stepKg;
+  return lighter < stepKg ? math.min(kg, stepKg) : lighter;
 }
 
 /// How many workouts in a row, the latest first, ended below the range or

@@ -248,6 +248,49 @@ void main() {
       expect(weights(result), [2.5]);
     });
 
+    test('a deload stops at one step, never at no weight', () {
+      final result = target(
+        [lift(5, 5)],
+        history: [
+          point('w1', 2, 5, 4),
+          point('w2', 4, 5, 5),
+          point('w3', 6, 5, 5),
+        ],
+        step: 5,
+      );
+      expect(result!.reason, ProgressionReason.hold);
+      expect(weights(result), [5]);
+      expect(reps(result), [5]);
+    });
+
+    test('a weight under the step holds instead of deloading', () {
+      final result = target(
+        [lift(2, 5)],
+        history: [
+          point('w1', 2, 2, 4),
+          point('w2', 4, 2, 5),
+          point('w3', 6, 2, 5),
+        ],
+        step: 2.5,
+      );
+      expect(result!.reason, ProgressionReason.hold);
+      expect(weights(result), [2]);
+    });
+
+    test('a deload with one set at the step still lowers the others', () {
+      final result = target(
+        [lift(40, 5), lift(5, 5)],
+        history: [
+          point('w1', 2, 40, 4),
+          point('w2', 4, 40, 5),
+          point('w3', 6, 40, 5),
+        ],
+        step: 5,
+      );
+      expect(result!.reason, ProgressionReason.deload);
+      expect(weights(result), [35, 5]);
+    });
+
     test('a miss at another weight does not count', () {
       final result = target(
         [lift(80, 5)],
