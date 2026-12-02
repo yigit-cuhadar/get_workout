@@ -13,7 +13,9 @@ Python and the tools that check and render recipes.
   [keys|loop|hands] [male|female]` renders correct form and every mistake
   into `build/animation/`, building the bodies' rigs with `rig.py` the
   first time; `validate.py` checks recipes on both bodies and against the
-  catalogue's mistake lines; `batch.py` prints counts by status, kits and
+  catalogue's mistake lines; `folds.py` finds limbs that fold between the
+  keys and `arc.py` writes the mid poses that stop them; `batch.py` prints
+  counts by status, kits and
   the next batch; `page.py` builds a batch's review page (after a fix,
   re-render the loops and look at a frame of the page's own copy before
   publishing); `export.py` writes the skinned bodies and `.rig.json` files
@@ -73,7 +75,10 @@ Python and the tools that check and render recipes.
   through the closed fist at the finger base, fingers wrapped, thumb
   closed with them, wrist straight or stacked over the forearm); no limb
   past its reach (preview prints each limb's stretch; above 0.99 means the
-  target was not reached); standing feet flat and not sliding; hands stay
+  target was not reached); no limb folds between the keys more than it
+  does at one (`folds.py`): a hand or foot slides along the chord between
+  two keys, so a long swing needs mid poses on the arc, which `arc.py`
+  writes; standing feet flat and not sliding; hands stay
   on the bar or handle all loop; the bar or handle follows the path the
   exercise's text describes; gear does not pass through body or floor;
   start and end pose match so the loop does not jump; lowering slower than
