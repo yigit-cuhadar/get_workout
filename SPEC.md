@@ -5,7 +5,7 @@ the sections they point to.
 
 ## Now
 
-Updated 2026-12-01. Keep this block and Open true with every change.
+Updated 2026-12-02. Keep this block and Open true with every change.
 
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
   1.0.0 is in App Review with build 326 (Forge v0.80.0, all of Group 16
@@ -33,11 +33,13 @@ Updated 2026-12-01. Keep this block and Open true with every change.
   the previous user's premium, the workout editor's reps and seconds
   boxes are no longer filled with a grouped thousand it cannot read back,
   and a deload stops at one step instead of reaching no weight.
-  The audit's sixth fix, an all-zero bar series drawn flat instead of half
-  height, is in the forge and reaches the app only with a Forge upgrade
-  (Open › An agent can do now).
+  A UX batch from the owner's 2026-12-02 walkthrough followed (Forge
+  v0.84.0, which also carries the audit's sixth fix, the all-zero bar
+  series): sixteen picks of `design/canvas/ux-findings.html`, checked on
+  the simulator and in no build yet.
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
+     The UX batch is not in build 326; it rides the next build.
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
      the owner › Google Play).
@@ -277,11 +279,6 @@ behaviour and traps are under Feature notes.
   recorded-ankle check. A travelling clip should not ease at its seam
   (both solvers in `forge_motion`). Until then a walk keeps slightly
   bent knees (`ex_plate_pinch_carry`, the walk fixture).
-- **Forge upgrade, three versions behind** (2026-12-02): the app is pinned
-  to v0.80.0 while the forge is further on, so the audit's chart fix (an
-  all-zero bar series drawn flat) is not in the app. The upgrade passes
-  every tag in between, so it must read each one's release notes for its
-  upgrade steps, as the forge's build workflow says.
 - **Exercise page parts** (2026-11-27): studio component cards and
   Widgetbook use cases are owed for the stage (Widgetbook exists), the
   playing-mistake strip, the page's tab bar (Material TabBar in Forge's
@@ -290,11 +287,13 @@ behaviour and traps are under Feature notes.
 - **Studio, not confirmed as drawn afterwards** (2026-11-15): the states
   built from standard forms on the Programs tab and the workout screen, and
   the admin pages (no admin component is tagged in the studio page).
+- **Large text beyond Today and Progress** is still unchecked screen by
+  screen; the muscle rows that overlapped are fixed (Forge v0.84.0's
+  BandBar).
 - **Screens with fuller data** (`tool/seed_demo.dart` fills a dev account):
   Body with several weigh-ins, measurement days and photos; the
   past-workout band's four figures; the Cardio distance tile ("18.4 km" may
-  wrap); large text beyond Today and Progress (those two pass at the
-  largest size on the simulator, 2026-11-25).
+  wrap).
 - **Flow tests** do not cover dragging the weight ruler or taking a
   measurement photo.
 - **Animations, gear that leaves the hands** inside a clip is not drawn: a
@@ -313,11 +312,6 @@ behaviour and traps are under Feature notes.
 ### Waits on the owner
 
 
-- **Set panel and effort** (2026-12-01): the panel changes shape three
-  times after a tick (values, effort list, rest countdown) and feels
-  unsettled; none of the three drawn variants was picked
-  (`design/canvas/premium-and-ideas.html`, row F2). Left as it is until
-  the owner comes back to it.
 - **Universal Links / App Links** (2026-11-29, later): web links such as a
   shared program opening the app there. Needs a domain (Firebase Hosting can
   serve it), `apple-app-site-association`, `assetlinks.json`, Associated
@@ -1048,7 +1042,8 @@ Decided 2026-12-01 for Group 16; looks in
   sheet, is locked. The model, the week switch and the Progress card stay
   free. Bars are two-toned: main sets dark, half the assisting sets light,
   so the length is still the counted total (I7 A); the row says "7 sets ·
-  3 + 8 assisting" and a Main / Assisting key sits under the list. The
+  3 main + 8 assisting (½)" and a Main / "Assisting, counted half" key sits
+  under the list, so the figures add up for the reader. The
   Progress card keeps single bars.
 - **Program limit**: every saved program counts (own, ready-made copy,
   saved from a workout, duplicate; P3 A). At 3, creating, starting a
@@ -1409,8 +1404,10 @@ Decided 2026-12-01 for Group 16; looks in
     neither button takes a tap, so a slow prompt is never asked twice.
   - Suggestion page: the recommended program with why it fits (the user's
     goal, days and equipment set it matches; unmatched answers left out),
-    no "Not now". Start saves a copy among the user's programs without
-    starting it and opens its page; an existing copy opens instead. On a
+    no "Not now". Start asks the training days, then saves a copy among the
+    user's programs and starts it, opening its page; an existing copy opens
+    instead. With the days not loaded yet it keeps the copy unstarted, as
+    before, and its page starts it. On a
     locked premium program Start opens the paywall: subscribed, Start waits
     until it unlocks, then saves and goes on. If the server has not unlocked
     it by the end of the detail cubit's retries (~14 s; the webhook can take
@@ -1441,6 +1438,11 @@ Decided 2026-12-01 for Group 16; looks in
   flag store, so it follows the user across devices). Tips are only added
   (`arrayUnion`), never written with other settings, so two devices and
   newer versions' codes are kept.
+- **Body model hint**: on each of the first three openings of the
+  Exercises tab the model lights its muscles once, head to toe, 50 ms each
+  (`settings.muscleHintPlays`, `muscleHintLimit`); a tap stops it. It only
+  says a muscle can be tapped and is kept apart from the `muscleModel`
+  tip, which still shows until dismissed.
 - **Explanations for beginners**: each set type has a one-line description
   in the add-set sheet and the bubble's long-press menu. The set bar names
   the kind of set in words (warm-up 1 of 2, drop set 2 of 3; lock screen and
@@ -1893,6 +1895,10 @@ Decided 2026-12-01 for Group 16; looks in
   ones. A program day waits for custom exercises to load; exercises
   really gone are left out and the user told how many. Starting while a
   workout is in progress asks: resume or discard.
+- **Finishing with sets left**: the dialog names how many are unlogged;
+  with more than half of them unlogged the tap was rarely meant, so Keep
+  going is the filled button and Finish anyway a text one under it
+  (`confirmLeads`).
 - **Workout left open** ends itself: the device keeps the last tick time
   (`LocalWorkouts.lastSetAt`, never Firestore); `workoutIdleLimit` (4 h)
   after it, or after the start with no set done, the workout is stored
@@ -2276,6 +2282,10 @@ Decided 2026-12-01 for Group 16; looks in
   - No program, or finished: one way on, to the user's saved programs
     (none finished), else the ready-made ones.
 
+  The Recovery card draws its pair at 86 % of the card's width, so the
+  rows under it are on the first screen; locked, its one line is the lock
+  overlay's, with none under the key.
+
   No quick actions besides the calculators card (calculator pages,
   including Plates' bar and plates page, are Today routes
   `/today/calculators/...`) and the rest-day card's suggestions: cardio is
@@ -2339,6 +2349,11 @@ Decided 2026-12-01 for Group 16; looks in
   muscle). Changing week keeps the previous on screen until
   the next arrives, so the model keeps its camera. The Progress card uses
   the same use case with one week, never the trend.
+- **Strength card figure**: the Progress card names it "Estimated 1RM"
+  under the exercise line, and a change of zero reads "No change in …"
+  rather than "0 kg in …". The summary's "Worked today" bars use the same
+  weekly 10-20 band as every other set bar, so one workout fills little of
+  the track.
 - **Strength**: Progress → Strength lists exercises with stats (the whole
   `exerciseStats` collection, live), most recently trained first, searched
   by catalogue name, custom included; loading until every exercise is

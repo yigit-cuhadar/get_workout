@@ -441,17 +441,35 @@ class _StrengthCard extends StatelessWidget {
             : null;
         return StatTile(
           title: title,
-          subtitle: _StrengthPick(
-            name: name,
-            onPressed: state.choices.isEmpty
-                ? null
-                : () => _pickExercise(context, state),
+          // The figure is an estimate, not a lift the user did: the line
+          // over it says which exercise and what the number is.
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _StrengthPick(
+                name: name,
+                onPressed: state.choices.isEmpty
+                    ? null
+                    : () => _pickExercise(context, state),
+              ),
+              Text(
+                l10n.progressStrengthE1rm,
+                style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                  fontWeight: FontWeight.w400,
+                  color: ForgeStyle.of(context).colors.inkMuted,
+                ),
+              ),
+            ],
           ),
           onTap: open,
           figure: l10n.estimatedWeightNumber(highlight.e1rmKg, unit),
           unit: l10n.weightUnitLabel(unit),
           caption: highlight.change == null ? l10n.progressStrengthFirst : null,
           change: switch (highlight.change) {
+            final change? when change.kg == 0 => l10n.progressStrengthNoChange(
+              l10n.progressWeeks(change.weeks),
+            ),
             final change? => l10n.progressStrengthChange(
               l10n.bodyWeightChangeNumber(change.kg, unit),
               l10n.progressWeeks(change.weeks),

@@ -103,6 +103,7 @@ void main() {
         },
         'autoWarmups': true,
         'stepGoal': 10000,
+        'muscleHintPlays': 0,
         'reminders': {
           'workout': {'enabled': false, 'minute': 480},
           'measurement': {'enabled': false, 'everyWeeks': 4, 'minute': 540},
@@ -863,6 +864,7 @@ void main() {
         },
         'autoWarmups': true,
         'stepGoal': 10000,
+        'muscleHintPlays': 0,
         'reminders': {
           'workout': {'enabled': false, 'minute': 480},
           'measurement': {'enabled': false, 'everyWeeks': 4, 'minute': 540},

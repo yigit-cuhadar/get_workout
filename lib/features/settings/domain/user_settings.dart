@@ -80,6 +80,10 @@ const _saturdayRegions = {
 };
 const _fridayRegions = {'MV'};
 
+/// How often the Exercises tab sweeps its body model as a hint
+/// (`settings.muscleHintPlays`).
+const muscleHintLimit = 3;
+
 /// A first-use tip, or a paywall moment, the app shows once
 /// (`settings.seenTips`).
 enum Tip {
@@ -463,6 +467,7 @@ class UserSettings extends Equatable {
     this.warmups = const WarmupSettings(),
     this.seenTips = const {},
     this.stepGoal = StepGoal.standard,
+    this.muscleHintPlays = 0,
     this.workoutReminder = const WorkoutReminderSettings(),
     this.measurementReminder = const MeasurementReminderSettings(),
     this.customBarWeightKg,
@@ -525,6 +530,10 @@ class UserSettings extends Equatable {
 
   /// Steps a day, within [StepGoal.min] and [StepGoal.max].
   final int stepGoal;
+
+  /// How often the Exercises tab has swept its body model to show that a
+  /// muscle can be tapped; it stops after [muscleHintLimit].
+  final int muscleHintPlays;
 
   final WorkoutReminderSettings workoutReminder;
   final MeasurementReminderSettings measurementReminder;
@@ -621,6 +630,7 @@ class UserSettings extends Equatable {
     WarmupSettings? warmups,
     Set<Tip>? seenTips,
     int? stepGoal,
+    int? muscleHintPlays,
     WorkoutReminderSettings? workoutReminder,
     MeasurementReminderSettings? measurementReminder,
     double? customBarWeightKg,
@@ -647,6 +657,7 @@ class UserSettings extends Equatable {
     warmups: warmups ?? this.warmups,
     seenTips: seenTips ?? this.seenTips,
     stepGoal: stepGoal ?? this.stepGoal,
+    muscleHintPlays: muscleHintPlays ?? this.muscleHintPlays,
     workoutReminder: workoutReminder ?? this.workoutReminder,
     measurementReminder: measurementReminder ?? this.measurementReminder,
     customBarWeightKg: customBarWeightKg ?? this.customBarWeightKg,
@@ -690,6 +701,7 @@ class UserSettings extends Equatable {
     warmups: warmups,
     seenTips: seenTips,
     stepGoal: stepGoal,
+    muscleHintPlays: muscleHintPlays,
     customTrackedMeasurements: customTrackedMeasurements,
     workoutReminder: workoutReminder,
     measurementReminder: measurementReminder,
@@ -714,6 +726,7 @@ class UserSettings extends Equatable {
     warmups,
     seenTips,
     stepGoal,
+    muscleHintPlays,
     workoutReminder,
     measurementReminder,
     customBarWeightKg,

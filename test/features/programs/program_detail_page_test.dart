@@ -317,7 +317,7 @@ void main() {
     expect(find.text('Next: Lower'), findsOneWidget);
     expect(find.text('Thu, Nov 12'), findsOneWidget);
     expect(find.text('Week 2 of 8'), findsOneWidget);
-    expect(find.text('1 of 2 days this week'), findsOneWidget);
+    expect(find.text('1 of 2 left this week'), findsOneWidget);
     final bar = tester.widget<Progress>(find.byType(Progress));
     expect(bar.segments, 8);
     expect(bar.value, closeTo((1 + 1 / 2) / 8, 1e-9));

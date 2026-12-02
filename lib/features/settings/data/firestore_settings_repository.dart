@@ -145,6 +145,7 @@ class FirestoreSettingsRepository implements SettingsRepository {
       warmups: _warmups(map['warmups'], map['autoWarmups']),
       seenTips: _tips(map['seenTips']),
       stepGoal: _stepGoal(map['stepGoal']),
+      muscleHintPlays: _count(map['muscleHintPlays']),
       workoutReminder: _workoutReminder(map['reminders']),
       measurementReminder: _measurementReminder(map['reminders']),
       customBarWeightKg: _barWeight(map['barWeightKg']),
@@ -225,6 +226,7 @@ class FirestoreSettingsRepository implements SettingsRepository {
     // What app versions before the schemes read.
     'autoWarmups': settings.warmups.scheme != WarmupScheme.off,
     'stepGoal': settings.stepGoal,
+    'muscleHintPlays': settings.muscleHintPlays,
     'reminders': {
       'workout': {
         'enabled': settings.workoutReminder.enabled,
@@ -331,6 +333,9 @@ class FirestoreSettingsRepository implements SettingsRepository {
 
   /// Anything but a number reads as the default; a number is rounded and
   /// clamped to the limits.
+  int _count(Object? raw) =>
+      raw is num && raw.isFinite ? raw.round().clamp(0, 99) : 0;
+
   int _stepGoal(Object? raw) => raw is num && raw.isFinite
       ? raw.round().clamp(StepGoal.min, StepGoal.max)
       : defaults.stepGoal;

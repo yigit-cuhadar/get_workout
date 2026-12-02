@@ -76,6 +76,7 @@ class CatalogueDetailState extends Equatable {
     this.copyId,
     this.copyFailure,
     this.queuedCopy,
+    this.queuedSchedule,
   });
 
   final CatalogueDetailStatus status;
@@ -99,12 +100,16 @@ class CatalogueDetailState extends Equatable {
   /// Premium was bought: made once they are, or given up as failed.
   final CopyIntent? queuedCopy;
 
+  /// The training days a queued [CopyIntent.start] was asked with.
+  final Map<int, int>? queuedSchedule;
+
   CatalogueDetailState copyWith({
     CopyStatus? copyStatus,
     CopyIntent? Function()? copyIntent,
     String? Function()? copyId,
     Failure? Function()? copyFailure,
     CopyIntent? Function()? queuedCopy,
+    Map<int, int>? Function()? queuedSchedule,
   }) => CatalogueDetailState(
     status: status,
     program: program,
@@ -115,6 +120,9 @@ class CatalogueDetailState extends Equatable {
     copyId: copyId != null ? copyId() : this.copyId,
     copyFailure: copyFailure != null ? copyFailure() : this.copyFailure,
     queuedCopy: queuedCopy != null ? queuedCopy() : this.queuedCopy,
+    queuedSchedule: queuedSchedule != null
+        ? queuedSchedule()
+        : this.queuedSchedule,
   );
 
   @override
@@ -128,6 +136,7 @@ class CatalogueDetailState extends Equatable {
     copyId,
     copyFailure,
     queuedCopy,
+    queuedSchedule,
   ];
 }
 
@@ -306,9 +315,11 @@ class CatalogueDetailCubit extends Cubit<CatalogueDetailState> {
   /// stopped trying. Gives up as [CopyStatus.failed] when they cannot
   /// come: the unlock stopped retrying, offline, gone, or the exercises
   /// missing.
-  void copyOnceReady(CopyIntent intent) {
+  void copyOnceReady(CopyIntent intent, {Map<int, int>? schedule}) {
     if (state.copyStatus != CopyStatus.idle) return;
-    emit(state.copyWith(queuedCopy: () => intent));
+    emit(
+      state.copyWith(queuedCopy: () => intent, queuedSchedule: () => schedule),
+    );
     if (_stalled) return retry();
     _emit(state.status);
   }
@@ -326,8 +337,9 @@ class CatalogueDetailCubit extends Cubit<CatalogueDetailState> {
     final status = state.status;
     final ready = status == CatalogueDetailStatus.ready;
     if (ready && state.useStatus == UseStatus.ready) {
-      emit(state.copyWith(queuedCopy: () => null));
-      unawaited(copy(intent));
+      final schedule = state.queuedSchedule;
+      emit(state.copyWith(queuedCopy: () => null, queuedSchedule: () => null));
+      unawaited(copy(intent, schedule: schedule));
     } else if (_stalled ||
         status == CatalogueDetailStatus.notFound ||
         (ready && state.useStatus != UseStatus.waiting)) {
@@ -339,6 +351,7 @@ class CatalogueDetailCubit extends Cubit<CatalogueDetailState> {
               ? const NetworkFailure()
               : _daysFailure ?? const UnknownFailure(),
           queuedCopy: () => null,
+          queuedSchedule: () => null,
         ),
       );
     }
@@ -459,6 +472,7 @@ class CatalogueDetailCubit extends Cubit<CatalogueDetailState> {
         copyId: state.copyId,
         copyFailure: state.copyFailure,
         queuedCopy: state.queuedCopy,
+        queuedSchedule: state.queuedSchedule,
       ),
     );
     _runQueuedCopy();

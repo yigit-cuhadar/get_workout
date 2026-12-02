@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forge_ui/forge_ui.dart';
 import 'package:forge_model_viewer/forge_model_viewer.dart';
 import 'package:get_workout/app/theme.dart';
 import 'package:get_workout/core/widgets/muscle_heat.dart';
@@ -104,9 +105,11 @@ void main() {
       expect(find.text(text), findsOneWidget);
     }
     expect(find.text('1 set'), findsNothing);
-    final bars = tester
-        .widgetList<FractionallySizedBox>(find.byType(FractionallySizedBox))
-        .map((bar) => bar.widthFactor);
-    expect(bars, [1, 4 / 6, 3 / 6, 2.5 / 6]);
+    // The weekly band, as everywhere else: the track holds 25 sets and is
+    // ticked at 10 and 20, so one workout fills little of it.
+    final bars = tester.widgetList<BandBar>(find.byType(BandBar));
+    expect(bars.map((bar) => bar.value), [6 / 25, 4 / 25, 3 / 25, 2.5 / 25]);
+    expect(bars.map((bar) => bar.low).toSet(), {10 / 25});
+    expect(bars.map((bar) => bar.high).toSet(), {20 / 25});
   });
 }
