@@ -149,8 +149,10 @@ void main() {
     expect(find.text('at the recovery page'), findsOneWidget);
   });
 
-  testWidgets('a free user sees the models behind the lock, the key and a '
-      'line naming no muscle; Get Premium opens the paywall', (tester) async {
+  testWidgets('a free user sees the models behind the lock and the key, '
+      'with the overlay the only line; Get Premium opens the paywall', (
+    tester,
+  ) async {
     show(ready(4));
     await pump(tester, premium: const EntitlementInactive());
 
@@ -161,7 +163,8 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Tired'), findsOneWidget);
-    expect(find.text('Which muscles are ready to train today'), findsOneWidget);
+    // The overlay already says what the map is; no second line under it.
+    expect(find.text('Which muscles are ready to train today'), findsNothing);
     expect(find.textContaining('ready in about'), findsNothing);
 
     await tester.tap(find.text('Get Premium'));
@@ -182,7 +185,7 @@ void main() {
     show(ready(4));
     await pump(tester, premium: const EntitlementInactive());
 
-    await tester.tap(find.text('Which muscles are ready to train today'));
+    await tester.tap(find.text('Recovery'));
     await tester.pumpAndSettle();
 
     expect(find.text('at the recovery page'), findsOneWidget);

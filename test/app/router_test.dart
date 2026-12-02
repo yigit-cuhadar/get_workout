@@ -1743,7 +1743,9 @@ void main() {
       expect(find.byType(CataloguePage), findsOneWidget);
     });
 
-    testWidgets('the suggestion is saved, not started', (tester) async {
+    testWidgets('the suggestion asks the training days and starts', (
+      tester,
+    ) async {
       registerFallbackValue(_FakeActiveProgram());
       readyMade = [
         card(
@@ -1766,11 +1768,20 @@ void main() {
       });
       await finishOnboarding(tester);
 
+      when(() => programs.startProgram(any(), any()))
+          .thenAnswer((_) async => const Ok(null));
+
       await tester.tap(find.text('Start this program'));
       await tester.pumpAndSettle();
 
+      // Onboarding promised a program to start today, so Start asks the
+      // weekdays and the copy it makes is active.
+      expect(find.text('Training days'), findsOneWidget);
+      await tester.tap(find.text('Start program'));
+      await tester.pumpAndSettle();
+
       verify(() => programs.createProgram(any(), any())).called(1);
-      verifyNever(() => programs.startProgram(any(), any()));
+      verify(() => programs.startProgram(any(), any())).called(1);
       expect(path(), Routes.program('p1'));
     });
 

@@ -18,6 +18,7 @@ import 'catalogue_text.dart';
 import 'premium_prompt.dart';
 import 'program_catalogue_cubit.dart';
 import 'program_text.dart';
+import 'training_days_sheet.dart';
 
 /// After onboarding: the ready-made program that suits the user best, with
 /// why, to save among the user's programs, or the catalogue. A premium one
@@ -220,10 +221,13 @@ class _SuggestionState extends State<_Suggestion> {
     await _start(context, bought: true);
   }
 
-  /// Saves a copy among the user's programs without starting it, once the
-  /// days can be copied (a program just bought waits for the server to
-  /// unlock it); the program page it opens starts it.
+  /// Asks which weekdays the program is trained on, then starts the copy
+  /// it makes, so onboarding's last step leaves an active program as it
+  /// promised. With the days not loaded yet (a program just bought waits
+  /// for the server to unlock it) there is nothing to name in the sheet:
+  /// the copy is kept unstarted and its page starts it.
   Future<void> _start(BuildContext context, {bool bought = false}) async {
+    final l10n = AppLocalizations.of(context);
     final cubit = context.read<CatalogueDetailCubit>();
     // The user's copy opens rather than another one.
     if (cubit.existingCopyId case final id?) {
@@ -243,7 +247,18 @@ class _SuggestionState extends State<_Suggestion> {
             !context.mounted)) {
       return;
     }
-    cubit.copyOnceReady(CopyIntent.keep);
+    final days = cubit.state.days;
+    if (days.isEmpty) return cubit.copyOnceReady(CopyIntent.keep);
+    final schedule = await showTrainingDays(
+      context,
+      dayNames: [
+        for (final (index, day) in days.indexed) l10n.dayName(day, index),
+      ],
+      initial: ProgramSchedule.suggestedSchedule(days.length),
+      confirmLabel: l10n.programStart,
+    );
+    if (schedule == null || !context.mounted) return;
+    cubit.copyOnceReady(CopyIntent.start, schedule: schedule);
   }
 
   @override

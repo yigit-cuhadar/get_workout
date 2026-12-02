@@ -18,6 +18,10 @@ import 'workout_text.dart';
 
 /// Asks [title] with [body] in a [ForgeDialog]; true when the user picks
 /// [confirm], a danger action when it is [destructive].
+///
+/// [confirmLeads] false turns the dialog around for a question whose safe
+/// answer is the likely one: [cancel] becomes the filled button and
+/// [confirm] a text button under it. What each answer returns is unchanged.
 Future<bool> confirmChoice(
   BuildContext context, {
   required String title,
@@ -25,25 +29,36 @@ Future<bool> confirmChoice(
   required String cancel,
   required String confirm,
   bool destructive = false,
+  bool confirmLeads = true,
 }) async {
   final confirmed = await showForgeDialog<bool>(
     context: context,
-    builder: (context) => ForgeDialog(
-      title: title,
-      message: body,
-      action: ForgeButton(
+    builder: (context) {
+      final confirmButton = ForgeButton(
         label: confirm,
         onPressed: () => Navigator.pop(context, true),
-        variant: destructive
-            ? ForgeButtonVariant.danger
-            : ForgeButtonVariant.primary,
-      ),
-      cancel: ForgeButton(
+        variant: confirmLeads
+            ? (destructive
+                  ? ForgeButtonVariant.danger
+                  : ForgeButtonVariant.primary)
+            : (destructive
+                  ? ForgeButtonVariant.dangerText
+                  : ForgeButtonVariant.text),
+      );
+      final cancelButton = ForgeButton(
         label: cancel,
         onPressed: () => Navigator.pop(context, false),
-        variant: ForgeButtonVariant.secondary,
-      ),
-    ),
+        variant: confirmLeads
+            ? ForgeButtonVariant.secondary
+            : ForgeButtonVariant.primary,
+      );
+      return ForgeDialog(
+        title: title,
+        message: body,
+        action: confirmLeads ? confirmButton : cancelButton,
+        cancel: confirmLeads ? cancelButton : confirmButton,
+      );
+    },
   );
   return confirmed == true;
 }

@@ -503,6 +503,7 @@ Future<void> finishWorkout(
     0,
     (count, e) => count + e.sets.where((s) => !s.done).length,
   );
+  final total = workout.exercises.fold(0, (count, e) => count + e.sets.length);
   if (undone > 0 &&
       !await confirmChoice(
         context,
@@ -510,6 +511,9 @@ Future<void> finishWorkout(
         body: l10n.workoutUnfinishedBody(undone),
         cancel: l10n.workoutKeepGoing,
         confirm: l10n.workoutFinishAnyway,
+        // With most of the workout still unlogged, finishing is rarely what
+        // the tap meant: Keep going leads.
+        confirmLeads: undone * 2 <= total,
       )) {
     return;
   }

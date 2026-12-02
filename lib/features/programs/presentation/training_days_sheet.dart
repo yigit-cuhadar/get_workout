@@ -127,19 +127,21 @@ class _TrainingDaysSheetState extends State<TrainingDaysSheet> {
     return '$count · ${l10n.programTrainingDaysRest(restList)}';
   }
 
+  /// The seven weekdays as one row of equal toggles, so the week reads as
+  /// a week.
   Widget _weekdays({
     required bool Function(int weekday) selected,
     required void Function(int weekday) onPressed,
-  }) => Wrap(
-    alignment: WrapAlignment.spaceBetween,
+  }) => Row(
     spacing: Gap.xs,
-    runSpacing: Gap.xs,
     children: [
       for (final weekday in _week)
-        _WeekdayChip(
-          weekday: weekday,
-          selected: selected(weekday),
-          onPressed: () => onPressed(weekday),
+        Expanded(
+          child: _WeekdayChip(
+            weekday: weekday,
+            selected: selected(weekday),
+            onPressed: () => onPressed(weekday),
+          ),
         ),
     ],
   );
@@ -246,10 +248,9 @@ class _WeekdayChip extends StatelessWidget {
       selected: selected,
       onTap: onPressed,
       excludeSemantics: true,
-      child: ForgeChip(
+      child: ForgeChip.day(
         label: l10n.weekdayTwoLetter('$weekday'),
         selected: selected,
-        showCheck: false,
         onPressed: onPressed,
       ),
     );

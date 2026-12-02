@@ -532,7 +532,8 @@ class _CreateButton extends StatelessWidget {
 /// the list page's; the page's field takes focus only once its route is in.
 const librarySearchHeroTag = #librarySearch;
 
-/// One removable chip per active filter value, then "Clear all" under them.
+/// One removable chip per active filter value, with "Clear all" after the
+/// last of them, so the filters take a row rather than two.
 class _ActiveFilters extends StatelessWidget {
   const _ActiveFilters(this.filter);
 
@@ -549,43 +550,29 @@ class _ActiveFilters extends StatelessWidget {
     );
     return Padding(
       padding: const EdgeInsets.fromLTRB(Gap.md, 0, Gap.md, Gap.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: Gap.xs,
+      child: Wrap(
+        spacing: Gap.sm,
+        runSpacing: Gap.sm,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Wrap(
-            spacing: Gap.sm,
-            runSpacing: Gap.sm,
-            children: [
-              if (filter.onlyFavorites)
-                chip(
-                  l10n.libraryOnlyFavorites,
-                  () => library.setOnlyFavorites(false),
-                ),
-              if (filter.onlyDoable)
-                chip(
-                  l10n.libraryOnlyDoable,
-                  () => library.setOnlyDoable(false),
-                ),
-              for (final muscle in filter.muscles)
-                chip(
-                  l10n.muscleName(muscle),
-                  () => library.toggleMuscle(muscle),
-                ),
-              for (final item in filter.equipment)
-                chip(
-                  l10n.equipmentName(item),
-                  () => library.toggleEquipment(item),
-                ),
-              for (final level in filter.levels)
-                chip(l10n.levelName(level), () => library.toggleLevel(level)),
-              for (final pattern in filter.movementPatterns)
-                chip(
-                  l10n.movementPatternName(pattern),
-                  () => library.toggleMovementPattern(pattern),
-                ),
-            ],
-          ),
+          if (filter.onlyFavorites)
+            chip(
+              l10n.libraryOnlyFavorites,
+              () => library.setOnlyFavorites(false),
+            ),
+          if (filter.onlyDoable)
+            chip(l10n.libraryOnlyDoable, () => library.setOnlyDoable(false)),
+          for (final muscle in filter.muscles)
+            chip(l10n.muscleName(muscle), () => library.toggleMuscle(muscle)),
+          for (final item in filter.equipment)
+            chip(l10n.equipmentName(item), () => library.toggleEquipment(item)),
+          for (final level in filter.levels)
+            chip(l10n.levelName(level), () => library.toggleLevel(level)),
+          for (final pattern in filter.movementPatterns)
+            chip(
+              l10n.movementPatternName(pattern),
+              () => library.toggleMovementPattern(pattern),
+            ),
           ForgeButton(
             label: l10n.libraryClearFilters,
             variant: ForgeButtonVariant.text,

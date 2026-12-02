@@ -6,6 +6,7 @@ import '../../app/theme.dart';
 import '../../features/exercises/domain/vocabulary.dart';
 import '../../features/exercises/presentation/vocabulary_labels.dart';
 import '../../features/volume/domain/weekly_volume.dart';
+import '../../features/volume/presentation/volume_charts.dart';
 import '../../features/volume/presentation/volume_text.dart';
 import '../../l10n/app_localizations.dart';
 import 'muscle_model.dart';
@@ -148,9 +149,10 @@ class WorkedMuscles extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context);
     final model = this.model;
+    final band = GwColors.of(context);
     final busiest = sets.entries.where((e) => e.value > 0).toList()
       ..sort((a, b) => b.value.compareTo(a.value));
-    final most = busiest.isEmpty ? 0.0 : busiest.first.value;
+    final scale = volumeScale(sets.values);
     return Container(
       padding: const EdgeInsets.fromLTRB(Gap.md, 14, Gap.md, Gap.md),
       decoration: BoxDecoration(
@@ -185,48 +187,23 @@ class WorkedMuscles extends StatelessWidget {
                   : MuscleHeatPair(model: model, sets: sets),
             ),
           ),
+          // The same band every other set bar uses, so a bar means the
+          // same thing here: a workout's sets against the weekly 10-20.
           for (final MapEntry(key: muscle, value: count) in busiest.take(shown))
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: Gap.xs,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        l10n.muscleName(muscle),
-                        style: text.bodySmall!.copyWith(color: p.ink),
-                      ),
-                    ),
-                    Text(
-                      l10n.setsText(count),
-                      style: style.data.copyWith(color: p.inkMuted),
-                    ),
-                  ],
-                ),
-                Container(
-                  height: _bar,
-                  alignment: Alignment.centerLeft,
-                  decoration: BoxDecoration(
-                    color: p.surfaceSunken,
-                    borderRadius: BorderRadius.circular(_bar / 2),
-                  ),
-                  child: FractionallySizedBox(
-                    widthFactor: count / most,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: p.success,
-                        borderRadius: BorderRadius.circular(_bar / 2),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+            BandBar.compact(
+              label: l10n.muscleName(muscle),
+              valueLabel: l10n.setsText(count),
+              value: (count / scale).clamp(0, 1),
+              low: VolumeRange.min / scale,
+              high: VolumeRange.max / scale,
+              fills: BandBarFills(
+                below: band.bandBelow,
+                within: band.bandIn,
+                above: band.bandOver,
+              ),
             ),
         ],
       ),
     );
   }
-
-  static const double _bar = 6;
 }

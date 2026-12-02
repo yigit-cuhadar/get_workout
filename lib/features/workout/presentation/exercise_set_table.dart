@@ -80,7 +80,14 @@ class ExerciseSetTable extends StatelessWidget {
       group: group,
       type: type == LoggingType.weightReps ? null : l10n.loggingTypeName(type),
       note: exercise.note,
-      count: l10n.historySetCount(exercise.sets.length),
+      // The figures above count working sets, so the count says how many
+      // of these rows are warm-ups rather than leaving the two to differ.
+      count: [
+        l10n.historySetCount(exercise.sets.length),
+        if (exercise.sets.where((s) => s.type == SetType.warmup).length
+            case final warmups when warmups > 0)
+          l10n.historyWarmupCount(warmups),
+      ].join(' · '),
       open: open,
       onToggle: onToggle,
       rows: [

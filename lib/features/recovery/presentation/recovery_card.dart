@@ -70,24 +70,26 @@ class _RecoveryContent extends StatelessWidget {
           child: RecoveryLock(locked: free, child: _RecoveryModels(recovery)),
         ),
         const ReadinessKey(),
-        Text(
-          switch (worst) {
-            _ when free => l10n.recoveryLockedLine,
-            null => l10n.recoveryAllReady,
-            MuscleRecovery(:final muscle, :final readyIn, :final readiness) =>
-              readiness == Readiness.tired
-                  ? l10n.recoveryLineTired(
-                      l10n.muscleName(muscle),
-                      recoveryHours(readyIn),
-                    )
-                  : l10n.recoveryLineRecovering(
-                      l10n.muscleName(muscle),
-                      recoveryHours(readyIn),
-                    ),
-          },
-          textAlign: TextAlign.center,
-          style: text.bodyMedium,
-        ),
+        // Locked, the overlay already says what the map is; a second line
+        // under the key would say it again.
+        if (!free)
+          Text(
+            switch (worst) {
+              null => l10n.recoveryAllReady,
+              MuscleRecovery(:final muscle, :final readyIn, :final readiness) =>
+                readiness == Readiness.tired
+                    ? l10n.recoveryLineTired(
+                        l10n.muscleName(muscle),
+                        recoveryHours(readyIn),
+                      )
+                    : l10n.recoveryLineRecovering(
+                        l10n.muscleName(muscle),
+                        recoveryHours(readyIn),
+                      ),
+            },
+            textAlign: TextAlign.center,
+            style: text.bodyMedium,
+          ),
       ],
     );
   }
@@ -107,6 +109,11 @@ class _RecoveryModels extends StatefulWidget {
 class _RecoveryModelsState extends State<_RecoveryModels> {
   static const _gap = 28.0;
 
+  /// The pair takes this much of the card's width, so the card leaves the
+  /// rows under it on the first screen; the figures and the gap between
+  /// them shrink together.
+  static const _widthFactor = 0.86;
+
   @override
   void initState() {
     super.initState();
@@ -122,28 +129,31 @@ class _RecoveryModelsState extends State<_RecoveryModels> {
         muscle.muscle: muscle.readiness.colorIn(context),
     });
     final base = muscleModelBase(ForgeStyle.of(context).colors);
-    return Row(
-      spacing: _gap,
-      children: [
-        for (final back in [false, true])
-          Expanded(
-            child: AspectRatio(
-              aspectRatio: 1 / MuscleFigures.aspect,
-              child: switch (model) {
-                BodyModelReady(:final model) => StillMuscleModel(
-                  model: model,
-                  back: back,
-                  base: base,
-                  colors: colors,
-                  zoom: MuscleFigures.fill,
-                ),
-                _ => const FittedBox(
-                  child: SkeletonBar(width: 170, height: 330),
-                ),
-              },
+    return FractionallySizedBox(
+      widthFactor: _widthFactor,
+      child: Row(
+        spacing: _gap,
+        children: [
+          for (final back in [false, true])
+            Expanded(
+              child: AspectRatio(
+                aspectRatio: 1 / MuscleFigures.aspect,
+                child: switch (model) {
+                  BodyModelReady(:final model) => StillMuscleModel(
+                    model: model,
+                    back: back,
+                    base: base,
+                    colors: colors,
+                    zoom: MuscleFigures.fill,
+                  ),
+                  _ => const FittedBox(
+                    child: SkeletonBar(width: 170, height: 330),
+                  ),
+                },
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

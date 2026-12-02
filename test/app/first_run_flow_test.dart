@@ -155,7 +155,14 @@ void main() {
     expect(saved.daysPerWeek, 3);
     expect(saved.sex, Sex.female);
 
+    when(() => app.programs.startProgram(any(), any()))
+        .thenAnswer((_) async => const Ok(null));
     await tapText(tester, 'Start this program');
+
+    // Start asks the weekdays, then the copy it makes is active: the step
+    // promised a program to start today.
+    expect(find.text('Training days'), findsOneWidget);
+    await tapText(tester, 'Start program');
 
     final copy =
         verify(() => app.programs.createProgram('u1', captureAny()))
@@ -163,7 +170,7 @@ void main() {
                 .single
             as Program;
     expect(copy.name, 'Program pr_free');
-    verifyNever(() => app.programs.startProgram(any(), any()));
+    verify(() => app.programs.startProgram(any(), any())).called(1);
     expect(app.path(), Routes.program('p1'));
     expect(find.byType(ForgeNavigationBar), findsOneWidget);
   });

@@ -79,7 +79,7 @@ void main() {
     // 3 main and 8 assisting sets count 7: Triceps in the studio.
     final bar = await show(tester, 3, assisting: 8);
 
-    expect(find.text('7 sets · 3 + 8 assisting'), findsOneWidget);
+    expect(find.text('7 sets · 3 main + 8 assisting (½)'), findsOneWidget);
     expect(bar.value, 7 / 25);
     expect(bar.solid, 3 / 25);
     expect(fill(tester), band.bandBelow);
@@ -107,6 +107,6 @@ void main() {
     await pumpComponent(tester, const SetsKey());
 
     expect(find.text('Main'), findsOneWidget);
-    expect(find.text('Assisting'), findsOneWidget);
+    expect(find.text('Assisting, counted half'), findsOneWidget);
   });
 }

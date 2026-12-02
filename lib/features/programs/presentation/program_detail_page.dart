@@ -436,10 +436,12 @@ class _Band extends StatelessWidget {
         : l10n.programLockedActive;
 
     if (active == null) {
+      // What the program is leads; that it has not been started is a tag
+      // over it, as the next day is on an active one.
       return FeaturedCard(
         form: FeaturedCardForm.band,
-        eyebrow: size.join(' · '),
-        title: l10n.programStateInactive,
+        eyebrow: l10n.programStateInactive,
+        title: size.join(' · '),
         locked: locked,
         note: note,
         action: FeaturedAction(
