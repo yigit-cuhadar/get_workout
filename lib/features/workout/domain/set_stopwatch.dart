@@ -153,13 +153,17 @@ class SetStopwatch extends Equatable {
       gap.isNegative ? Duration.zero : gap;
 
   /// Stop pressed at [now]. During a wait, or with less than a second
-  /// counted, nothing is kept: no time to log. The right side of a
+  /// counted, there is no time to log: the stopwatch ends without a trace,
+  /// or, where a side is already measured, goes on untouched, so a second
+  /// press in the switch cannot throw that side away. The right side of a
   /// one-sided exercise goes on to the left one; the left side logs the
   /// shorter of the two.
   StopwatchStop stop(DateTime now) {
     final seconds = elapsed(now).inSeconds;
-    if (seconds < 1) return (next: null, loggedS: null);
     final right = rightS;
+    if (seconds < 1) {
+      return (next: right == null ? null : this, loggedS: null);
+    }
     if (unilateral && side == StopwatchSide.right) {
       return (
         next: SetStopwatch(

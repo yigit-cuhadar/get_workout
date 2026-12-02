@@ -355,6 +355,25 @@ void main() {
       await cubit.close();
     });
 
+    test('a second Stop in the switch keeps the right side', () async {
+      final cubit = await start([timed(sidePlank)], [sidePlank]);
+      cubit.startStopwatch(first);
+      after(3 + 30);
+      cubit.stopStopwatch();
+      expect(cubit.state.stopwatch!.rightS, 30);
+
+      after(3 + 30 + 2);
+      cubit.stopStopwatch();
+      expect(cubit.state.stopwatch!.side, StopwatchSide.left);
+      expect(cubit.state.stopwatch!.rightS, 30);
+      expect(cubit.state.workout!.exercises.single.sets.first.done, isFalse);
+
+      after(3 + 30 + 5 + 18);
+      cubit.stopStopwatch();
+      expect(cubit.state.workout!.exercises.single.sets.first.durationS, 18);
+      await cubit.close();
+    });
+
     test('a one-sided exercise goes to its left side, then logs the shorter '
         'side', () async {
       final cubit = await start([timed(sidePlank)], [sidePlank]);

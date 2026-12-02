@@ -1131,7 +1131,10 @@ Decided 2026-12-01 for Group 16; looks in
   with Pause and Stop (iOS 17+, as the rest buttons); a press applies at
   its press time (Forge `LiveActivityPress.at`), even when the app handles
   it later. Android's notification shows the time without buttons (I5 B,
-  I6 A, D4). Unilateral logs the shorter side. The goal signals once per
+  I6 A, D4). Unilateral logs the shorter side. Stop before a second is
+  counted logs nothing: it ends a stopwatch with no side measured yet, and
+  is ignored in the switch, so a second press cannot throw the right side
+  away. The goal signals once per
   side, never for a goal passed while hidden. The stopwatch is kept in
   the local workout file, capped at the set's duration limit, and ends when
   its exercise is swapped or moved.

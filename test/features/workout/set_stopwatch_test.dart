@@ -114,9 +114,14 @@ void main() {
       expect(switching.stop(after(28 + 30)), (next: null, loggedS: 20));
     });
 
-    test('stopping in the switch, or the right side unstarted, ends it', () {
+    test('stopping in the switch keeps the right side, logging nothing', () {
       final switching = sides.stop(after(23)).next!;
-      expect(switching.stop(after(26)), (next: null, loggedS: null));
+      expect(switching.stop(after(26)), (next: switching, loggedS: null));
+      // Still there to log once the left side has counted.
+      expect(switching.stop(after(28 + 15)).loggedS, 15);
+    });
+
+    test('stopping with the right side unstarted ends it', () {
       expect(sides.stop(after(3)), (next: null, loggedS: null));
     });
 
