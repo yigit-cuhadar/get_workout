@@ -25,18 +25,21 @@ Updated 2026-12-02. Keep this block and Open true with every change.
   weekly sets by training days, supersets as one block, no workout volume in
   kg) are checked on the simulator, not on the phone. Group 16 is on main
   in full (Forge v0.80.0), checked on the simulator 2026-12-01 and tried by
-  the owner on TestFlight (build 326). A code audit's first fixes are on
-  main after build 326, so they are in neither store build (2026-12-02):
-  the calendar's failed month no longer turns itself back into a stale
-  ready one, a chart range of whole weeks ends on its last week's last day,
-  a bar weight of NaN falls back to the standard bar, a user change clears
-  the previous user's premium, the workout editor's reps and seconds
-  boxes are no longer filled with a grouped thousand it cannot read back,
-  and a deload stops at one step instead of reaching no weight.
-  A UX batch from the owner's 2026-12-02 walkthrough followed (Forge
-  v0.84.0, which also carries the audit's sixth fix, the all-zero bar
-  series): sixteen picks of `design/canvas/ux-findings.html`, checked on
-  the simulator and in no build yet.
+  the owner on TestFlight (build 326). A code audit's fixes are on main
+  after build 326, so they are in neither store build (2026-12-02): the
+  calendar's failed month no longer turns itself back into a stale ready
+  one, a chart range of whole weeks ends on its last week's last day, a bar
+  weight of NaN falls back to the standard bar, a user change clears the
+  previous user's premium, the workout editor's reps and seconds boxes are
+  no longer filled with a grouped thousand it cannot read back, a deload
+  stops at one step instead of reaching no weight, Stop in a one-sided
+  set's switch no longer throws the measured side away, the program builder
+  waits instead of drawing an unknown exercise as gone (its Save was dead
+  there), and the admin editors ask before unsaved changes are lost. A UX
+  batch from the owner's 2026-12-02 walkthrough followed (Forge v0.84.0,
+  which also carries the audit's forge fix, the all-zero bar series):
+  sixteen picks of `design/canvas/ux-findings.html`, checked on the
+  simulator and in no build yet.
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
@@ -459,8 +462,13 @@ say:
   lacks go to the nearest group (rhomboids → `trap`, serratus → `pec`, neck
   → `trap`, tibialis → `calf`, rotator cuff → `rear_delt`, brachioradialis
   → `forearm`). Hip flexors have no group; a hip flexor stretch is filed
-  under `quads` (rectus femoris). Readers skip unknown codes, so old
-  documents load without them.
+  under `quads` (rectus femoris). The custom-exercise and user-library
+  readers skip unknown codes, so a newer version's documents load without
+  them; the catalogue's reader does not — an exercise carrying a code this
+  build has never heard of is dropped from the library whole (search,
+  filters and the model lose it; programs and history fall back to their
+  stored name). So a new code is published only once the release carrying
+  it is live and `min_version_ios`/`min_version_android` are raised.
 - **equipment**: `box` is any plyo box, step or raised surface;
   `back_extension_bench` covers back extension and GHD benches.
   `bodyweight` means no equipment, so it is only ever listed alone.
