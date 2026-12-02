@@ -268,9 +268,13 @@ class ProgramListCubit extends Cubit<ProgramListState> {
   CalendarDate get _today => CalendarDate.of(_clock());
 
   void _onUser(String? uid) {
+    final previous = _uid;
     _uid = uid;
-    // Nothing of the previous user's, transient notices included.
-    _follow(keepNotices: false);
+    // Nothing of the previous user's, transient notices and the premium
+    // status included: the entitlement answers again for the user who
+    // arrived. The first user of all keeps it, since what was read may be
+    // theirs and nothing would be read again.
+    _follow(keepNotices: false, keepPremium: previous == null);
   }
 
   /// Subscribes again after a failure.
@@ -360,14 +364,14 @@ class ProgramListCubit extends Cubit<ProgramListState> {
     _followCompleted();
   }
 
-  void _follow({bool keepNotices = true}) {
+  void _follow({bool keepNotices = true, bool keepPremium = true}) {
     _cancel();
     _programs = null;
     _active = null;
     _activeKnown = false;
     final loading = ProgramListState(
       writeRejected: keepNotices && state.writeRejected,
-      premium: state.premium,
+      premium: keepPremium ? state.premium : null,
     );
     if (state != loading) emit(loading);
     final uid = _uid;

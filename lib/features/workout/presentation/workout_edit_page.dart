@@ -348,7 +348,6 @@ class _FormState extends State<_Form> {
     final cubit = context.read<WorkoutEditCubit>();
     final unit = settings.weightUnit;
     final type = exercise.loggingType;
-    final numbers = NumberFormat.decimalPattern(l10n.localeName);
     SetTableInput weight(Object key, double? kg, ValueChanged<String> set) {
       final shown = kg == null ? null : unit.shownFromKg(kg);
       return SetTableInput(
@@ -373,11 +372,9 @@ class _FormState extends State<_Form> {
       ValueChanged<String> set,
     ) => SetTableInput(
       label: label,
-      controller: _controller(
-        key,
-        value,
-        value == null ? '' : numbers.format(value),
-      ),
+      // Typed back as it is shown: a grouped thousand ("1,500") would not
+      // parse, leaving the set without its value.
+      controller: _controller(key, value, value?.toString() ?? ''),
       onChanged: (text) {
         set(text);
         _shown[key] = _shownCount(cubit, key);

@@ -357,6 +357,15 @@ class CalendarCubit extends Cubit<CalendarState> {
   void _fail(Object error) {
     _cancelUser();
     _cancelMonth();
+    // Nothing read stays behind: a health read still in flight would
+    // otherwise find every part there and emit this month as ready again,
+    // over the failure, with what was read before it.
+    _workouts = null;
+    _cardio = null;
+    _programs = null;
+    _active = null;
+    _activeKnown = false;
+    _health = const [];
     emit(
       CalendarState(
         month: state.month,

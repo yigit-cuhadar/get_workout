@@ -372,8 +372,11 @@ class FirestoreSettingsRepository implements SettingsRepository {
       ? raw.round().clamp(0, ReminderTime.max)
       : null;
 
-  static double? _barWeight(Object? raw) =>
-      raw is num ? raw.toDouble().clamp(0, maxBarWeightKg) : null;
+  // NaN clamps to the upper limit rather than staying NaN, so it is dropped
+  // here instead, as any other malformed value is.
+  static double? _barWeight(Object? raw) => raw is num && raw.isFinite
+      ? raw.toDouble().clamp(0, maxBarWeightKg)
+      : null;
 
   /// Malformed entries are dropped and values outside the limits clamped,
   /// rather than failing the whole settings.

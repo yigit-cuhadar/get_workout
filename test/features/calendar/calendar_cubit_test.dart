@@ -34,6 +34,8 @@ class MockCardioRepository extends Mock implements CardioRepository {}
 
 class MockProgramRepository extends Mock implements ProgramRepository {}
 
+class MockGetHealthCardio extends Mock implements GetHealthCardio {}
+
 CalendarDate d(int year, int month, int day) => CalendarDate(year, month, day);
 
 void main() {
@@ -133,7 +135,7 @@ void main() {
 
   tearDown(() => users.close());
 
-  CalendarCubit build() {
+  CalendarCubit build({GetHealthCardio? getHealth}) {
     final auth = MockAuthRepository();
     when(auth.watchUser).thenAnswer((_) => users.stream);
     return CalendarCubit(
@@ -144,7 +146,7 @@ void main() {
       watchPrograms: WatchPrograms(programs),
       watchActiveProgram: WatchActiveProgram(programs),
       watchRejectedEdits: WatchRejectedWorkoutEdits(workouts),
-      getHealth: GetHealthCardio(health, clock: () => now),
+      getHealth: getHealth ?? GetHealthCardio(health, clock: () => now),
       clock: () => now,
     );
   }
@@ -374,6 +376,26 @@ void main() {
     await pumpEventQueue();
     await deliver();
     expect(cubit.state.status, CalendarStatus.ready);
+    await cubit.close();
+  });
+
+  test('a health read landing after a failure leaves it failed', () async {
+    final read = Completer<Result<List<CardioSession>>>();
+    final getHealth = MockGetHealthCardio();
+    when(() => getHealth()).thenAnswer((_) => read.future);
+    final cubit = build(getHealth: getHealth);
+    await signIn(alice);
+    await deliver();
+    expect(cubit.state.status, CalendarStatus.ready);
+
+    workoutStreams[november]!.addError(const NetworkFailure('offline'));
+    await pumpEventQueue();
+    expect(cubit.state.status, CalendarStatus.failure);
+
+    read.complete(const Ok(<CardioSession>[]));
+    await pumpEventQueue();
+    expect(cubit.state.status, CalendarStatus.failure);
+    expect(cubit.state.failure, const NetworkFailure('offline'));
     await cubit.close();
   });
 

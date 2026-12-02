@@ -772,6 +772,18 @@ void main() {
     verify: (cubit) => expect(cubit.state, const ProgramListState()),
   );
 
+  blocTest<ProgramListCubit, ProgramListState>(
+    'a user change clears the previous user\'s premium',
+    build: build,
+    act: (_) async {
+      await signIn(member);
+      premium.controller.add(true);
+      await pumpEventQueue();
+      await signIn(guest);
+    },
+    verify: (cubit) => expect(cubit.state.premium, isNull),
+  );
+
   test('nextDayIndex is the active program\'s next day while it runs', () {
     ProgramListState ready({List<Program>? programs, bool finished = false}) =>
         ProgramListState(

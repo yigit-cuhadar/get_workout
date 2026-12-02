@@ -333,7 +333,7 @@ class BodyChartCubit extends Cubit<BodyChartState> {
         to: start == null
             ? null
             : hasBars
-            ? weeks.last.addDays(DateTime.daysPerWeek).toLocalDateTime()
+            ? weeks.last.addDays(DateTime.daysPerWeek - 1).toLocalDateTime()
             : now,
         points: {
           for (final series in shown)
