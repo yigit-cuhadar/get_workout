@@ -5,7 +5,7 @@ the sections they point to.
 
 ## Now
 
-Updated 2026-12-02. Keep this block and Open true with every change.
+Updated 2026-12-03. Keep this block and Open true with every change.
 
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
   1.0.0 is in App Review with build 326 (Forge v0.80.0, all of Group 16
@@ -46,9 +46,10 @@ Updated 2026-12-02. Keep this block and Open true with every change.
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
      the owner › Google Play).
-- **Waits on the owner**: rest alert and rest card on the phone; two playback details to draw and ask; real-device
-  checks; the closed test's testers joining once it is approved (all under
-  Open).
+- **Waits on the owner**: eleven animation fixes to keep or drop one by
+  one; rest alert and rest card on the phone; two playback details to draw
+  and ask; real-device checks; the closed test's testers joining once it is
+  approved (all under Open).
 - **Waits outside**: App Review of 1.0.0; Google's review of the Play
   closed test; Apple's verification of the trader status (Open).
 
@@ -299,6 +300,13 @@ behaviour and traps are under Feature notes.
   wrap).
 - **Flow tests** do not cover dragging the weight ruler or taking a
   measurement photo.
+- **Animations, a leg folds between keys** (2026-12-03): the solver holds
+  an arm's stretch between two keys but not a leg's, so a foot slides along
+  the chord and the knee bends where both keys keep it straight. Eleven
+  recipes are fixed with mid poses on the arc; a dozen more fold less than
+  half as much, worst `ex_backward_sled_drag` and `ex_stability_ball_pike`.
+  Holding a leg's stretch the way an arm's is held, in forge_motion's two
+  solvers, would fix them all and let the mid poses go again.
 - **Animations, gear that leaves the hands** inside a clip is not drawn: a
   slam or throw stops at the release (Feature notes › Exercise animations).
 - **Animations, rig**: compare with Tripo's rig, only if Blender's weights
@@ -315,6 +323,12 @@ behaviour and traps are under Feature notes.
 ### Waits on the owner
 
 
+- **Animation fixes, one by one** (2026-12-03): eleven approved recipes are
+  changed on the `animation-review` branch, found by two checks over all
+  419 recipes — gear sunk into the body, and a limb folding between keys it
+  is straight at. Its PR stays a draft and nothing is imported until the
+  owner has looked at each old-and-new pair and said which to keep; then
+  the branch merges and dev and prod are imported.
 - **Universal Links / App Links** (2026-11-29, later): web links such as a
   shared program opening the app there. Needs a domain (Firebase Hosting can
   serve it), `apple-app-site-association`, `assetlinks.json`, Associated

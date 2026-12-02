@@ -16,8 +16,8 @@
     },
     "bottom": {
       "extends": "top",
-      "pelvis": [0, 0.04, 0.251],
-      "pelvis_rot": [-40, 0, 0],
+      "pelvis": [0, -0.06, 0.24],
+      "pelvis_rot": [-55, 0, 0],
       "lumbar": 8,
       "chest": 8,
       "neck": 5,
