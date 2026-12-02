@@ -258,7 +258,8 @@ void main() {
       expect(query.lastWeek, CalendarDate(2026, 11, 9));
       expect(query.weeks, 3);
       expect(cubit.state.from, DateTime(2026, 10, 26));
-      expect(cubit.state.to, DateTime(2026, 11, 16));
+      // The last week's own last day, not the next week's first.
+      expect(cubit.state.to, DateTime(2026, 11, 15));
       expect(cubit.state.points[BodySeries.weeklySets], isEmpty);
 
       weeks.add([week(CalendarDate(2026, 11, 9), 12)]);
@@ -350,7 +351,7 @@ void main() {
           verify(() => volume(captureAny())).captured.single as VolumeQuery;
       expect(query.lastWeek, CalendarDate(2026, 11, 8));
       expect(cubit.state.from, DateTime(2026, 10, 25));
-      expect(cubit.state.to, DateTime(2026, 11, 15));
+      expect(cubit.state.to, DateTime(2026, 11, 14));
     });
   });
 

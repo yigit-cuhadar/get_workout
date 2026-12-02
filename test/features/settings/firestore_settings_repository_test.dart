@@ -975,6 +975,20 @@ void main() {
       expect(settings.plates, const [Plate(weightKg: 10, pairs: 2)]);
     });
 
+    test('a bar weight of NaN is dropped, not clamped to the limit', () async {
+      await user().set({
+        'settings': {'barWeightKg': double.nan},
+      });
+
+      final settings = await repository.watchSettings('u1').first;
+
+      expect(settings.customBarWeightKg, isNull);
+      expect(
+        settings.barWeightKg,
+        UserSettings.defaultBarWeightKg(WeightUnit.lb),
+      );
+    });
+
     test('stored equipment beyond the limits is clamped', () async {
       await user().set({
         'settings': {

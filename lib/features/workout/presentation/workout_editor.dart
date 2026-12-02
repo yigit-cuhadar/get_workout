@@ -618,7 +618,8 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
 
   static int? _whole(String text) {
     final value = int.tryParse(text.trim());
-    // Text fields cap the length; this guards pasted text.
+    // Plain digits only: a grouping or decimal separator means the box was
+    // filled with text this does not read, so the value is left unset.
     return value == null || value.abs() > 1000000 ? null : value;
   }
 }

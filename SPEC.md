@@ -25,7 +25,16 @@ Updated 2026-12-01. Keep this block and Open true with every change.
   weekly sets by training days, supersets as one block, no workout volume in
   kg) are checked on the simulator, not on the phone. Group 16 is on main
   in full (Forge v0.80.0), checked on the simulator 2026-12-01 and tried by
-  the owner on TestFlight (build 326).
+  the owner on TestFlight (build 326). A code audit's first fixes are on
+  main after build 326, so they are in neither store build (2026-12-02):
+  the calendar's failed month no longer turns itself back into a stale
+  ready one, a chart range of whole weeks ends on its last week's last day,
+  a bar weight of NaN falls back to the standard bar, a user change clears
+  the previous user's premium, and the workout editor's reps and seconds
+  boxes are no longer filled with a grouped thousand it cannot read back.
+  The audit's sixth fix, an all-zero bar series drawn flat instead of half
+  height, is in the forge and reaches the app only with a Forge upgrade
+  (Open › An agent can do now).
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
   2. Google Play: the review of the closed test (Open › Waits outside),
@@ -267,6 +276,11 @@ behaviour and traps are under Feature notes.
   recorded-ankle check. A travelling clip should not ease at its seam
   (both solvers in `forge_motion`). Until then a walk keeps slightly
   bent knees (`ex_plate_pinch_carry`, the walk fixture).
+- **Forge upgrade, three versions behind** (2026-12-02): the app is pinned
+  to v0.80.0 while the forge is further on, so the audit's chart fix (an
+  all-zero bar series drawn flat) is not in the app. The upgrade passes
+  every tag in between, so it must read each one's release notes for its
+  upgrade steps, as the forge's build workflow says.
 - **Exercise page parts** (2026-11-27): studio component cards and
   Widgetbook use cases are owed for the stage (Widgetbook exists), the
   playing-mistake strip, the page's tab bar (Material TabBar in Forge's
