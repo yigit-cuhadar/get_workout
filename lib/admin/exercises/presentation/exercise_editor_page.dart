@@ -10,6 +10,7 @@ import '../../../features/exercises/domain/vocabulary.dart';
 import '../../admin_router.dart';
 import '../../shell/admin_form.dart';
 import '../../shell/admin_text.dart';
+import '../../shell/leave_editor.dart';
 import '../../shell/save_bar.dart';
 import '../../shell/status_tag.dart';
 import '../domain/exercise_draft.dart';
@@ -76,15 +77,42 @@ String _tierMeaning(GeneratorTier tier) => switch (tier) {
 /// Creates an exercise ([id] null) or edits one, a section per tab, with
 /// the content rules' problems summed up at the top, marked on their tabs
 /// and shown under the fields they concern.
-class ExerciseEditorPage extends StatelessWidget {
+/// Its state answers whether the page may be left ([ExerciseEditorPageState.mayLeave]),
+/// and the browser asks before the tab closes while there are unsaved
+/// changes.
+class ExerciseEditorPage extends StatefulWidget {
   const ExerciseEditorPage({super.key, required this.id});
 
   final String? id;
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (_) => sl<ExerciseEditorCubit>(param1: id),
-    child: const _EditorView(),
+  State<ExerciseEditorPage> createState() => ExerciseEditorPageState();
+}
+
+class ExerciseEditorPageState extends State<ExerciseEditorPage> {
+  late final _cubit = sl<ExerciseEditorCubit>(param1: widget.id);
+  late final _unloadGuard = sl<UnloadGuard>();
+
+  @override
+  void dispose() {
+    _unloadGuard.active = false;
+    _cubit.close();
+    super.dispose();
+  }
+
+  /// Whether the page may be left: yes without unsaved changes, else when
+  /// the admin confirms losing them.
+  Future<bool> mayLeave() =>
+      askToLeaveEditor(context, dirty: _cubit.state.isDirty, what: 'exercise');
+
+  @override
+  Widget build(BuildContext context) => BlocProvider.value(
+    value: _cubit,
+    child: BlocListener<ExerciseEditorCubit, ExerciseEditorState>(
+      listenWhen: (previous, state) => previous.isDirty != state.isDirty,
+      listener: (_, state) => _unloadGuard.active = state.isDirty,
+      child: const _EditorView(),
+    ),
   );
 }
 

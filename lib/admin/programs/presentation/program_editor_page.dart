@@ -15,6 +15,7 @@ import '../../../features/programs/domain/program.dart';
 import '../../admin_router.dart';
 import '../../shell/admin_form.dart';
 import '../../shell/admin_text.dart';
+import '../../shell/leave_editor.dart';
 import '../../shell/save_bar.dart';
 import '../../shell/status_tag.dart';
 import 'access_tag.dart';
@@ -72,15 +73,42 @@ const _summaryWidth = 300.0;
 /// computed from the days in a panel on the right. The catalogue rules'
 /// problems are summed up at the top and shown under the fields they
 /// concern.
-class ProgramEditorPage extends StatelessWidget {
+/// Its state answers whether the page may be left
+/// ([ProgramEditorPageState.mayLeave]), and the browser asks before the tab
+/// closes while there are unsaved changes.
+class ProgramEditorPage extends StatefulWidget {
   const ProgramEditorPage({super.key, required this.id});
 
   final String? id;
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (_) => sl<ProgramEditorCubit>(param1: id),
-    child: const _EditorView(),
+  State<ProgramEditorPage> createState() => ProgramEditorPageState();
+}
+
+class ProgramEditorPageState extends State<ProgramEditorPage> {
+  late final _cubit = sl<ProgramEditorCubit>(param1: widget.id);
+  late final _unloadGuard = sl<UnloadGuard>();
+
+  @override
+  void dispose() {
+    _unloadGuard.active = false;
+    _cubit.close();
+    super.dispose();
+  }
+
+  /// Whether the page may be left: yes without unsaved changes, else when
+  /// the admin confirms losing them.
+  Future<bool> mayLeave() =>
+      askToLeaveEditor(context, dirty: _cubit.state.isDirty, what: 'program');
+
+  @override
+  Widget build(BuildContext context) => BlocProvider.value(
+    value: _cubit,
+    child: BlocListener<ProgramEditorCubit, ProgramEditorState>(
+      listenWhen: (previous, state) => previous.isDirty != state.isDirty,
+      listener: (_, state) => _unloadGuard.active = state.isDirty,
+      child: const _EditorView(),
+    ),
   );
 }
 
