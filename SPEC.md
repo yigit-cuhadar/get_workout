@@ -46,16 +46,17 @@ Updated 2026-12-03. Keep this block and Open true with every change.
   to dev and prod; their thumbnails ride the next build. The studio is
   drawn up to the code again (2026-12-03: Group 16, the owner's findings,
   both test batches and the UX batch; a Recovery page and card are new),
-  and the next look is decided: Slate+, the eight picks of
-  `design/canvas/slate-plus.html`, in no studio and no code yet.
+  and the next look, Slate+ (the eight picks of
+  `design/canvas/slate-plus.html`), is drawn in both studios (2026-12-03)
+  and built nowhere: until it is, the studios are ahead of the code there.
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
      the owner › Google Play).
-- **Waits on the owner**: the word to draw Slate+ into the studios and
-  build it; rest alert and rest card on the phone; two playback details to
+- **Waits on the owner**: approving the Slate+ studios and the word to
+  build them; rest alert and rest card on the phone; two playback details to
   draw and ask; real-device checks; the closed test's testers joining once
   it is approved (all under Open).
 - **Waits outside**: App Review of 1.0.0; Google's review of the Play
@@ -333,11 +334,18 @@ behaviour and traps are under Feature notes.
 ### Waits on the owner
 
 - **Slate+** (2026-12-03): the owner picked the direction and its eight
-  details from drawings (`design/decisions.md`, rows Direction and Slate+);
-  nothing is drawn in a studio or built until the owner says so. N1 moves
-  Forge's figure roles (stat, data-lg, data) off the mono face, so it
-  starts in the forge's studio and forge_ui; the ± control keeps its mono
-  value and the Exercises search field its look.
+  details from drawings (`design/decisions.md`, rows Direction and Slate+)
+  and both studios draw them; the code does not. Nothing is built until the
+  owner approves the studios, so a studio item that differs from the code
+  in one of these is the target, not a studio left behind: figures in the
+  sans face (N1), Today's shortcuts in one card (T1), the workout header
+  (W1), the summary's figures (S1), Progress's Body card (P1), line charts
+  (G1), the exercise page's Performance top (E1). N1 and G1 are Forge's:
+  the figure roles (stat, data-lg, data) leave the mono face and TrendLine,
+  Charts and MultiSeriesChart change, so the build starts in forge_ui; the
+  ± control keeps its mono value. With it goes the effort question's help
+  text (`helpEffortBody`, nine languages): it still promises a Skip and a
+  timeout the app no longer has.
 
 - **Universal Links / App Links** (2026-11-29, later): web links such as a
   shared program opening the app there. Needs a domain (Firebase Hosting can
