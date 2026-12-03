@@ -43,16 +43,21 @@ Updated 2026-12-03. Keep this block and Open true with every change.
   (2026-12-03, the owner approved all eleven): the hip thrust's back stayed
   on the bench, the step-up's foot stopped going through the box, and nine
   legs stopped folding between keys they are straight at. They are imported
-  to dev and prod; their thumbnails ride the next build.
+  to dev and prod; their thumbnails ride the next build. The studio is
+  drawn up to the code again (2026-12-03: Group 16, the owner's findings,
+  both test batches and the UX batch; a Recovery page and card are new),
+  and the next look is decided: Slate+, the eight picks of
+  `design/canvas/slate-plus.html`, in no studio and no code yet.
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
      the owner › Google Play).
-- **Waits on the owner**: rest alert and rest card on the phone; two
-  playback details to draw and ask; real-device checks; the closed test's
-  testers joining once it is approved (all under Open).
+- **Waits on the owner**: the word to draw Slate+ into the studios and
+  build it; rest alert and rest card on the phone; two playback details to
+  draw and ask; real-device checks; the closed test's testers joining once
+  it is approved (all under Open).
 - **Waits outside**: App Review of 1.0.0; Google's review of the Play
   closed test; Apple's verification of the trader status (Open).
 
@@ -294,6 +299,8 @@ behaviour and traps are under Feature notes.
 - **Studio, not confirmed as drawn afterwards** (2026-11-15): the states
   built from standard forms on the Programs tab and the workout screen, and
   the admin pages (no admin component is tagged in the studio page).
+  Forge's RadioMark, ListRowCard and PlateBar are tagged by the nearest
+  listed component (2026-12-03).
 - **Large text beyond Today and Progress** is still unchecked screen by
   screen; the muscle rows that overlapped are fixed (Forge v0.84.0's
   BandBar).
@@ -325,6 +332,12 @@ behaviour and traps are under Feature notes.
 
 ### Waits on the owner
 
+- **Slate+** (2026-12-03): the owner picked the direction and its eight
+  details from drawings (`design/decisions.md`, rows Direction and Slate+);
+  nothing is drawn in a studio or built until the owner says so. N1 moves
+  Forge's figure roles (stat, data-lg, data) off the mono face, so it
+  starts in the forge's studio and forge_ui; the ± control keeps its mono
+  value and the Exercises search field its look.
 
 - **Universal Links / App Links** (2026-11-29, later): web links such as a
   shared program opening the app there. Needs a domain (Firebase Hosting can
