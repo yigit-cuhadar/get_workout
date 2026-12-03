@@ -272,17 +272,19 @@ extension WorkoutText on AppLocalizations {
         : name;
   }
 
-  /// The workout header's line: its [name] (see [workoutShortName]) and,
-  /// while a set is to do, the [selected] set's exercise among all, e.g.
-  /// `Push · exercise 1 of 6`.
-  String workoutHeaderLine(
-    Workout workout,
-    String name,
-    SetSelection? selected,
-  ) {
+  /// The workout header's subtitle: while a set is to do, the [selected]
+  /// set's exercise among all, e.g. `Exercise 1 of 6`, the place alone from
+  /// [workoutHeaderProgress] and capitalised; none otherwise.
+  String? workoutHeaderPlace(Workout workout, SetSelection? selected) {
     final exercise = selected?.exercise;
-    if (exercise == null || !workout.hasUndoneSets) return name;
-    return workoutHeaderProgress(name, exercise + 1, workout.exercises.length);
+    if (exercise == null || !workout.hasUndoneSets) return null;
+    const mark = '\u2063';
+    final place = workoutHeaderProgress(
+      mark,
+      exercise + 1,
+      workout.exercises.length,
+    ).replaceFirst(mark, '').replaceAll(RegExp(r'^[\s·・]+|[\s·・]+$'), '');
+    return toBeginningOfSentenceCase(place, localeName);
   }
 
   /// The open card's last time: its date and best working set

@@ -23,6 +23,7 @@ import 'package:get_workout/core/widgets/muscle_model.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:get_workout/features/strength/presentation/exercise_strength_cubit.dart';
+import 'package:get_workout/features/strength/domain/strength.dart';
 import 'package:get_workout/features/workout/domain/exercise_stats.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:forge_model_viewer/forge_model_viewer.dart';
@@ -321,6 +322,104 @@ void main() {
     expect(find.textContaining('Push 4'), findsOneWidget);
     expect(find.textContaining('Push 5'), findsNothing);
     expect(find.text('See progress'), findsOneWidget);
+  });
+
+  group('Performance, the cards on top', () {
+    final day = DateTime(2026, 11, 20);
+    StatRecord record(double value) =>
+        StatRecord(value: value, date: day, workoutId: 'w0');
+    List<HistoryPoint> sessions(List<double?> e1rms) => [
+      // Newest first, as the cubit keeps them.
+      for (final (i, e1rm) in e1rms.reversed.indexed)
+        HistoryPoint(
+          date: day.subtract(Duration(days: i)),
+          workoutId: 'w$i',
+          bestE1rmKg: e1rm,
+          bestSet: (weightKg: 100, reps: 5, durationS: null),
+        ),
+    ];
+
+    Future<void> pumpPerformance(
+      WidgetTester tester, {
+      required List<RecordEntry> records,
+      required List<HistoryPoint> history,
+    }) async {
+      when(() => strength.state).thenReturn(
+        ExerciseStrengthState(
+          status: ExerciseStrengthStatus.ready,
+          trained: true,
+          records: records,
+          sessions: history,
+        ),
+      );
+      await pump(tester, DetailReady(bench));
+      await openTab(tester, 'Performance');
+    }
+
+    testWidgets('with an e1RM: its figure and line over two cards', (
+      tester,
+    ) async {
+      await pumpPerformance(
+        tester,
+        records: [
+          (kind: RecordKind.bestE1rm, record: record(122)),
+          (kind: RecordKind.heaviestWeight, record: record(110)),
+        ],
+        history: sessions([110, 116, 122]),
+      );
+
+      final best = find.text('122 kg');
+      final figure = tester.widget<Text>(best);
+      expect(
+        (figure.style!.fontSize, figure.style!.fontWeight),
+        (34, FontWeight.w600),
+      );
+      final line = find.byType(TrendLine);
+      expect(line, findsOneWidget);
+      expect(tester.widget<TrendLine>(line).values, [110, 116, 122]);
+      expect(tester.getSize(line), const Size(124, 40));
+      // The line sits at the card's right, the figure at its left.
+      expect(
+        tester.getTopLeft(line).dx,
+        greaterThan(tester.getTopRight(best).dx),
+      );
+      final caption = tester.getRect(find.text('Best e1RM'));
+      expect(caption.bottom, lessThanOrEqualTo(tester.getRect(best).top + 1));
+      // Under it two cards side by side, caption over a one-line value.
+      final last = tester.getRect(find.textContaining('Last time'));
+      final heaviest = tester.getRect(find.text('Heaviest'));
+      expect(last.top, greaterThan(tester.getRect(best).bottom));
+      expect(heaviest.top, last.top);
+      expect(heaviest.left, greaterThan(last.right));
+      final value = tester.widget<Text>(find.text('110 kg'));
+      expect((value.style!.fontSize, value.maxLines), (20, 1));
+    });
+
+    testWidgets('one session has no line', (tester) async {
+      await pumpPerformance(
+        tester,
+        records: [(kind: RecordKind.bestE1rm, record: record(122))],
+        history: sessions([122]),
+      );
+
+      expect(find.text('122 kg'), findsOneWidget);
+      expect(find.byType(TrendLine), findsNothing);
+    });
+
+    testWidgets('without an e1RM: the tiles it has, side by side', (
+      tester,
+    ) async {
+      await pumpPerformance(
+        tester,
+        records: [(kind: RecordKind.mostReps, record: record(12))],
+        history: sessions([null, null]),
+      );
+
+      expect(find.byType(TrendLine), findsNothing);
+      expect(find.textContaining('Best e1RM'), findsNothing);
+      expect(find.textContaining('Last time'), findsOneWidget);
+      expect(find.text('See progress'), findsOneWidget);
+    });
   });
 
   testWidgets('the star in the app bar makes it a favourite', (tester) async {

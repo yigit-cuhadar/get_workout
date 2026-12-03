@@ -283,6 +283,8 @@ class _E1rmChart extends StatelessWidget {
         l10n.estimatedWeightText(unit.toKg(points[index].value), unit),
         l10n.shortDate(points[index].date),
       ),
+      startValue: l10n.estimatedWeightText(unit.toKg(points.first.value), unit),
+      endValue: l10n.estimatedWeightText(unit.toKg(points.last.value), unit),
       startLabel: l10n.shortDate(points.first.date),
       endLabel: l10n.shortDate(points.last.date),
       semanticLabel: l10n.strengthChartLabel(

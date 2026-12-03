@@ -222,4 +222,29 @@ void main() {
       expect(startWeightKg(), defaultStartWeightKg);
     });
   });
+
+  group('weightChangeTone', () {
+    test('toward the target is good, away from it bad', () {
+      ChangeTone tone(double from, double to, double? target) =>
+          weightChangeTone(from: from, to: to, targetKg: target);
+      expect(tone(82.8, 82.4, 78), ChangeTone.good);
+      expect(tone(82.4, 82.8, 78), ChangeTone.bad);
+      expect(tone(70, 71, 78), ChangeTone.good);
+      expect(tone(71, 70, 78), ChangeTone.bad);
+      // Past the target, the distance counts, not the direction.
+      expect(tone(77, 79.5, 78), ChangeTone.bad);
+      expect(tone(79, 77.5, 78), ChangeTone.good);
+    });
+
+    test('neutral without a target or without a change', () {
+      expect(
+        weightChangeTone(from: 82.8, to: 82.4, targetKg: null),
+        ChangeTone.neutral,
+      );
+      expect(
+        weightChangeTone(from: 82, to: 82, targetKg: 78),
+        ChangeTone.neutral,
+      );
+    });
+  });
 }

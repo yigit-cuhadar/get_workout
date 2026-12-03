@@ -168,9 +168,19 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('the header names the selected set\'s exercise', (tester) async {
+  testWidgets('the header: the name, the place under it, the time', (
+    tester,
+  ) async {
     await pump(tester, active([squat], picked: (exercise: 0, set: 1)));
-    expect(find.text('Legs · exercise 1 of 1'), findsOneWidget);
+    expect(find.text('Legs'), findsOneWidget);
+    expect(find.text('Exercise 1 of 1'), findsOneWidget);
+    expect(find.text('0:00'), findsOneWidget);
+    final title = tester.getRect(find.text('Legs'));
+    expect(
+      tester.getRect(find.text('Exercise 1 of 1')).top,
+      greaterThanOrEqualTo(title.bottom),
+    );
+    expect(tester.getRect(find.text('0:00')).left, greaterThan(title.right));
     expect(find.text('Finish'), findsOneWidget);
     expect(find.text('Log set'), findsOneWidget);
   });
@@ -466,7 +476,22 @@ void main() {
         ),
       ],
     );
-    expect(find.text('Lower 1 · exercise 1 of 1'), findsOneWidget);
+    expect(find.text('Lower 1'), findsOneWidget);
+    expect(find.text('Exercise 1 of 1'), findsOneWidget);
+  });
+
+  testWidgets('the header has no place once every set is done', (tester) async {
+    await pump(
+      tester,
+      active(
+        [
+          exercise('Squat', [lift(100, 5)]),
+        ],
+        picked: (exercise: 0, set: 0),
+      ),
+    );
+    expect(find.text('Legs'), findsOneWidget);
+    expect(find.textContaining('Exercise 1'), findsNothing);
   });
 
   testWidgets('a warm-up\'s line is in the body font, not the data font', (

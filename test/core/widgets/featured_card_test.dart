@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/core/widgets/featured_card.dart';
+import 'package:get_workout/features/workout/presentation/workout_text.dart';
+import 'package:get_workout/l10n/app_localizations.dart';
 
 import '../../component_harness.dart';
 
@@ -336,66 +338,6 @@ void main() {
     expect(find.byType(ForgeButton), findsNothing);
   });
 
-  testWidgets('a band holds its chart between its line and its buttons', (
-    tester,
-  ) async {
-    await pumpComponent(
-      tester,
-      FeaturedCard(
-        form: FeaturedCardForm.band,
-        eyebrow: 'Body',
-        title: '82.4 kg',
-        line: const FeaturedLine(
-          '−0.4 since Nov 8',
-          data: '19.5 % fat',
-          icon: ForgeIcons.trendingUp,
-        ),
-        chart: const SizedBox(key: Key('chart'), height: 32),
-        action: FeaturedAction('Log weight', () {}),
-        moreActions: [FeaturedAction('Measurement day', () {})],
-        onTap: () {},
-      ),
-    );
-
-    final chart = tester.getRect(find.byKey(const Key('chart')));
-    expect(
-      chart.top,
-      greaterThan(tester.getRect(find.text('19.5 % fat')).bottom),
-    );
-    expect(chart.bottom, lessThan(tester.getRect(find.text('Log weight')).top));
-    expect(
-      tester.widgetList<ForgeIcon>(find.byType(ForgeIcon)).map((i) => i.icon),
-      contains(ForgeIcons.trendingUp),
-    );
-  });
-
-  testWidgets('a band that failed shows the eyebrow, Retry and its buttons', (
-    tester,
-  ) async {
-    final taps = <String>[];
-    await pumpComponent(
-      tester,
-      FeaturedCard.bandError(
-        eyebrow: 'Body',
-        error: FeaturedError(
-          "Couldn't load your entries",
-          retryLabel: 'Retry',
-          onRetry: () => taps.add('retry'),
-        ),
-        action: FeaturedAction('Log weight', () => taps.add('log')),
-        moreActions: [FeaturedAction('Measurement day', () {})],
-        onTap: () => taps.add('open'),
-      ),
-    );
-
-    expect(find.text("Couldn't load your entries"), findsOneWidget);
-    expect(variantOf(tester, 'Retry'), ForgeButtonVariant.outline);
-    await tester.tap(find.text('Retry'));
-    await tester.tap(find.text('Log weight'));
-    await tester.tap(find.text('Body'));
-    expect(taps, ['retry', 'log', 'open']);
-  });
-
   testWidgets('a prompt tones its title and stacks only secondary buttons '
       'without a main action', (tester) async {
     var managed = 0;
@@ -547,16 +489,14 @@ void main() {
     expect(find.byType(ForgeButton), findsNothing);
   });
 
-  testWidgets('a band sets its aside beside the title and its week over a '
-      'bar in parts', (tester) async {
+  testWidgets('a band sets its week over a bar in parts', (tester) async {
     await pumpComponent(
       tester,
       FeaturedCard(
         form: FeaturedCardForm.band,
         eyebrow: 'Active program',
-        title: '82.4 kg',
-        titleAside: '−2.1 kg in 12 weeks',
-        when: '18 % body fat · Nov 14',
+        title: 'Push Pull Legs',
+        when: 'Mon, Nov 16',
         progress: 0.25,
         progressSegments: 4,
         progressLabel: 'Week 1 of 4',
@@ -565,10 +505,8 @@ void main() {
       ),
     );
 
-    final title = find.textContaining('82.4 kg');
-    expect(title, findsOneWidget);
-    expect(find.textContaining('−2.1 kg in 12 weeks'), findsOneWidget);
-    expect(find.text('18 % body fat · Nov 14'), findsOneWidget);
+    expect(find.text('Push Pull Legs'), findsOneWidget);
+    expect(find.text('Mon, Nov 16'), findsOneWidget);
     expect(find.text('Week 1 of 4'), findsOneWidget);
     expect(find.text('1 of 3 days this week'), findsOneWidget);
     expect(tester.widget<Progress>(find.byType(Progress)).segments, 4);
@@ -621,37 +559,87 @@ void main() {
     );
   });
 
-  testWidgets('a value beside the name is never cut; the name gives way', (
-    tester,
-  ) async {
-    await pumpComponent(
-      tester,
-      const FeaturedCard(
-        form: FeaturedCardForm.band,
-        eyebrow: 'Body weight',
-        title: 'A body weight name far too long for one line',
-        titleAside: '−2.1 kg in 12 weeks',
-      ),
-    );
+  group('a summary figure draws its unit letters small', () {
+    /// The figure's pieces with the size and weight each is drawn at.
+    List<(String, double, FontWeight, double)> pieces(WidgetTester tester) {
+      final text = tester.widget<Text>(
+        find.descendant(
+          of: find.byType(FeaturedCard),
+          matching: find.byWidgetPredicate(
+            (w) =>
+                w is Text &&
+                w.textSpan != null &&
+                w.textSpan!.toPlainText().contains(RegExp(r'\d')),
+          ),
+        ),
+      );
+      final root = text.textSpan! as TextSpan;
+      return [
+        for (final child in root.children!.whereType<TextSpan>())
+          (
+            child.text!,
+            (child.style ?? root.style!).fontSize!,
+            (child.style ?? root.style!).fontWeight!,
+            (child.style ?? root.style!).color!.a,
+          ),
+      ];
+    }
 
-    final name = tester.widget<Text>(
-      find.text('A body weight name far too long for one line'),
-    );
-    expect(name.style!.fontSize, 18);
-    expect(name.overflow, TextOverflow.ellipsis);
-    final aside = find.text('−2.1 kg in 12 weeks');
-    final painter = TextPainter(
-      text: TextSpan(
-        text: '−2.1 kg in 12 weeks',
-        style: tester.widget<Text>(aside).style,
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    expect(tester.getSize(aside).width, closeTo(painter.width, 0.5));
-    painter.dispose();
-    expect(
-      tester.getTopRight(aside).dx,
-      lessThanOrEqualTo(tester.getTopRight(find.byType(FeaturedCard)).dx),
-    );
+    final letters = RegExp(r'^\p{L}+$', unicode: true);
+
+    for (final locale in AppLocalizations.supportedLocales) {
+      testWidgets('in ${locale.languageCode}', (tester) async {
+        final value = lookupAppLocalizations(locale)
+            .durationHours(const Duration(hours: 1, minutes: 12));
+        await pumpComponent(
+          tester,
+          FeaturedCard(
+            form: FeaturedCardForm.block,
+            eyebrow: 'Done',
+            title: 'Push',
+            stats: [FeaturedStat('Duration', value)],
+          ),
+        );
+
+        final all = pieces(tester);
+        final onFeatured = all.first.$4;
+        expect(all.map((p) => p.$1).join(), value);
+        var units = 0;
+        for (final (text, size, weight, opacity) in all) {
+          if (letters.hasMatch(text)) {
+            units++;
+            expect((size, weight), (14, FontWeight.w500), reason: text);
+            expect(opacity, closeTo(onFeatured * 0.72, 0.001));
+          } else {
+            expect(text, isNot(contains(RegExp(r'\p{L}', unicode: true))));
+            expect((size, weight), (26, FontWeight.w600), reason: text);
+          }
+        }
+        expect(units, 2, reason: value);
+      });
+    }
+
+    testWidgets('the units of en, tr and ja', (tester) async {
+      Future<List<String>> unitsOf(String value) async {
+        await pumpComponent(
+          tester,
+          FeaturedCard(
+            form: FeaturedCardForm.block,
+            eyebrow: 'Done',
+            title: 'Push',
+            stats: [FeaturedStat('Duration', value)],
+          ),
+        );
+        return [
+          for (final p in pieces(tester))
+            if (p.$2 == 14) p.$1,
+        ];
+      }
+
+      expect(await unitsOf('1 h 12 min'), ['h', 'min']);
+      expect(await unitsOf('1 sa 12 dk'), ['sa', 'dk']);
+      expect(await unitsOf('1時間12分'), ['時間', '分']);
+      expect(await unitsOf('18'), isEmpty);
+    });
   });
 }

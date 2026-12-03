@@ -1091,7 +1091,7 @@
   "workoutHelp": "Expliquer",
   "helpTitle": "Effort et types de séries",
   "helpEffortTitle": "Effort",
-  "helpEffortBody": "Juste après avoir coché une série, l'app te demande à quel point c'était dur, au-dessus du minuteur de repos pendant que tu récupères. C'est facultatif : passe, ou choisis une autre série. Si aucun repos ne démarre, la question disparaît aussi après quelques secondes. Pour répondre plus tard ou modifier ta réponse, sélectionne la série faite. Les échauffements ne sont pas notés.",
+  "helpEffortBody": "Juste après avoir coché une série, l'app te demande à quel point c'était dur, au-dessus du minuteur de repos pendant que tu récupères. C'est facultatif : choisis une autre série, ou laisse le repos se terminer. Si aucun repos ne démarre, la question reste jusqu'à ta réponse. Pour ne plus recevoir cette question, règle Profil › Question d'effort sur Désactivée. Pour répondre plus tard ou modifier ta réponse, sélectionne la série faite. Les échauffements ne sont pas notés.",
   "helpScaleFeel": "Au ressenti : combien de reps de plus tu aurais pu faire avec une bonne technique.",
   "helpScaleRir": "Reps en réserve (RIR) : combien de reps de plus tu aurais pu faire avec une bonne technique.",
   "helpScaleRpe": "Effort perçu (RPE) : 10 signifie que tu n'avais plus rien en réserve ; chaque point en moins correspond à une rep de plus que tu aurais pu faire.",

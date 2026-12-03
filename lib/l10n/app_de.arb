@@ -1091,7 +1091,7 @@
   "workoutHelp": "Erklären",
   "helpTitle": "Anstrengung und Satzarten",
   "helpEffortTitle": "Anstrengung",
-  "helpEffortBody": "Gleich nachdem du einen Satz abhakst, fragt die App über dem Pausentimer, wie schwer er war. Das ist optional: Überspring es oder wähle einen anderen Satz. Startet keine Pause, verschwindet die Frage auch nach ein paar Sekunden. Um später zu antworten oder es zu ändern, wähle den erledigten Satz. Aufwärmsätze werden nicht bewertet.",
+  "helpEffortBody": "Gleich nachdem du einen Satz abhakst, fragt die App über dem Pausentimer, wie schwer er war, solange du pausierst. Das ist optional: Wähle einen anderen Satz oder lass die Pause enden. Startet keine Pause, bleibt die Frage, bis du antwortest. Damit du nicht mehr gefragt wirst, stell Profil › Frage zur Anstrengung auf Aus. Um später zu antworten oder die Antwort zu ändern, wähle den erledigten Satz. Aufwärmsätze werden nicht bewertet.",
   "helpScaleFeel": "Nach Gefühl: wie viele Wdh. mit sauberer Technik noch gegangen wären.",
   "helpScaleRir": "Reps in Reserve (RIR): wie viele Wdh. mit sauberer Technik noch gegangen wären.",
   "helpScaleRpe": "Rate of Perceived Exertion (RPE): 10 heißt, es ging nichts mehr; jeder Punkt weniger ist eine Wdh., die noch gegangen wäre.",

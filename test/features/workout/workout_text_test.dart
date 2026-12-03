@@ -446,22 +446,35 @@ void main() {
       exercise('Squat', [lift(100, 5, done: false)]),
     ]);
 
-    test(
-      'the header names the selected set\'s exercise while sets are left',
-      () {
-        expect(
-          l10n.workoutHeaderLine(w, w.name, (exercise: 1, set: 0)),
-          'Workout w · exercise 2 of 2',
-        );
-        final done = workout('w', [
-          exercise('Bench Press', [lift(80, 8)]),
-        ]);
-        expect(
-          l10n.workoutHeaderLine(done, done.name, (exercise: 0, set: 0)),
-          'Workout w',
-        );
-      },
-    );
+    test('the header\'s place is the exercise among all, capitalised', () {
+      expect(
+        l10n.workoutHeaderPlace(w, (exercise: 1, set: 0)),
+        'Exercise 2 of 2',
+      );
+      expect(
+        lookupAppLocalizations(const Locale('tr'))
+            .workoutHeaderPlace(w, (exercise: 0, set: 0)),
+        'Egzersiz 1/2',
+      );
+      expect(
+        lookupAppLocalizations(const Locale('ja'))
+            .workoutHeaderPlace(w, (exercise: 0, set: 0)),
+        '種目 1/2',
+      );
+      expect(
+        lookupAppLocalizations(const Locale('de'))
+            .workoutHeaderPlace(w, (exercise: 0, set: 0)),
+        'Übung 1 von 2',
+      );
+    });
+
+    test('the header has no place while no set is left or none selected', () {
+      final done = workout('w', [
+        exercise('Bench Press', [lift(80, 8)]),
+      ]);
+      expect(l10n.workoutHeaderPlace(done, (exercise: 0, set: 0)), isNull);
+      expect(l10n.workoutHeaderPlace(w, null), isNull);
+    });
 
     test('a program day goes by its day name where space is tight', () {
       const program = Program(

@@ -138,7 +138,10 @@ void main() {
   tearDown(sl.reset);
 
   /// Today at its route, every other route showing its location.
-  Future<void> pumpToday(WidgetTester tester) async {
+  Future<void> pumpToday(
+    WidgetTester tester, {
+    EntitlementState entitlementState = const EntitlementUnknown(),
+  }) async {
     tester.view
       ..physicalSize = const Size(1200, 4800)
       ..devicePixelRatio = 3;
@@ -147,7 +150,7 @@ void main() {
     when(() => settings.state)
         .thenReturn(SettingsState(UserSettings.defaultsFor(null)));
     final entitlement = _EntitlementCubit();
-    when(() => entitlement.state).thenReturn(const EntitlementUnknown());
+    when(() => entitlement.state).thenReturn(entitlementState);
     Widget location(BuildContext _, GoRouterState state) =>
         Text('at ${state.uri.path}');
     final router = GoRouter(
@@ -219,6 +222,68 @@ void main() {
     await tester.tap(find.text('Upper Lower'));
     await tester.pumpAndSettle();
     expect(find.text('at /programs/p1'), findsOneWidget);
+  });
+
+  testWidgets('the empty workout and the calculators are two rows of one '
+      'card, the calculators with their icon', (tester) async {
+    await pumpToday(tester);
+
+    final card = find.ancestor(
+      of: find.text('Start empty workout'),
+      matching: find.byType(ListRowCard),
+    );
+    expect(card, findsOneWidget);
+    expect(
+      find.descendant(of: card, matching: find.text('Calculators')),
+      findsOneWidget,
+    );
+    expect(
+      tester.getRect(find.text('Start empty workout')).bottom,
+      lessThan(tester.getRect(find.text('Calculators')).top),
+    );
+    final icons = tester
+        .widgetList<ForgeIcon>(
+          find.descendant(of: card, matching: find.byType(ForgeIcon)),
+        )
+        .map((icon) => icon.icon);
+    expect(icons, contains(ForgeIcons.calculate));
+    // Each row has its own tap target.
+    await tester.tap(find.text('Calculators'));
+    await tester.pumpAndSettle();
+    expect(find.text('at /today/calculators'), findsOneWidget);
+  });
+
+  testWidgets('a free user\'s Calculators row keeps its Premium tag and has '
+      'no chevron', (tester) async {
+    await pumpToday(tester, entitlementState: const EntitlementInactive());
+
+    final row = find.ancestor(
+      of: find.text('Calculators'),
+      matching: find.byType(ListRow),
+    );
+    expect(
+      find.descendant(of: row, matching: find.byType(ForgeTag)),
+      findsOneWidget,
+    );
+    final icons = tester
+        .widgetList<ForgeIcon>(
+          find.descendant(of: row, matching: find.byType(ForgeIcon)),
+        )
+        .map((icon) => icon.icon);
+    expect(icons, isNot(contains(ForgeIcons.chevronRight)));
+    // Start empty workout still has its chevron.
+    final start = find.ancestor(
+      of: find.text('Start empty workout'),
+      matching: find.byType(ListRow),
+    );
+    expect(
+      tester
+          .widgetList<ForgeIcon>(
+            find.descendant(of: start, matching: find.byType(ForgeIcon)),
+          )
+          .map((icon) => icon.icon),
+      contains(ForgeIcons.chevronRight),
+    );
   });
 
   testWidgets('resuming the app reads the recovery again', (tester) async {

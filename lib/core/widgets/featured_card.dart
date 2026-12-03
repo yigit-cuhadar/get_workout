@@ -64,19 +64,6 @@ class FeaturedLine {
   final ForgeIconData? icon;
 }
 
-/// What a [FeaturedCard.bandError] failed at: the [message] and a retry.
-class FeaturedError {
-  const FeaturedError(
-    this.message, {
-    required this.retryLabel,
-    required this.onRetry,
-  });
-
-  final String message;
-  final String retryLabel;
-  final VoidCallback onRetry;
-}
-
 /// Which way a [FeaturedStat]'s change went: a gain, a drop, or neither
 /// good nor bad (a duration, no change).
 enum FeaturedChangeTone { gain, drop, neutral }
@@ -98,24 +85,21 @@ class FeaturedStat {
 }
 
 /// The one featured card of a screen in its [form]: an [eyebrow] (with a
-/// lock when [locked]) over the [title] on one line and a band's
-/// [titleAside] (with the [premiumTag] under it), then a
-/// band's [progress] (in [progressSegments] under [progressLabel] and
-/// [progressDetail]), the
+/// lock when [locked]) over the [title] on one line (with the
+/// [premiumTag] under it), then a band's [progress] (in
+/// [progressSegments] under [progressLabel] and [progressDetail]), the
 /// [line], a [note], the summary's four [stats] and its buttons, and a
-/// band's or an outline's [rows]; a band may hold a [chart] over its
-/// buttons. The first button is the main one; one of [moreActions]
-/// sits beside [action], two sit side by side under it; a prompt stacks
-/// them all. With [onTap] the whole card opens something and shows a
-/// chevron; a band with a [menu] shows the menu there instead, with no
-/// other mark.
+/// band's or an outline's [rows]. The first button is the main one; one of
+/// [moreActions] sits beside [action], two sit side by side under it; a
+/// prompt stacks them all. With [onTap] the whole card opens something and
+/// shows a chevron; a band with a [menu] shows the menu there instead, with
+/// no other mark.
 class FeaturedCard extends StatelessWidget {
   const FeaturedCard({
     super.key,
     required this.form,
     required String this.eyebrow,
     required String this.title,
-    this.titleAside,
     this.when,
     this.origin,
     this.onOrigin,
@@ -131,7 +115,6 @@ class FeaturedCard extends StatelessWidget {
     this.progressLabel,
     this.progressDetail,
     this.rows = const [],
-    this.chart,
     this.menu,
     this.onTap,
     this.titleTone = FeaturedTitleTone.ink,
@@ -141,51 +124,15 @@ class FeaturedCard extends StatelessWidget {
          form == FeaturedCardForm.band ||
              (progress == null &&
                  progressLabel == null &&
-                 titleAside == null &&
                  menu == null &&
-                 chart == null &&
                  alert == null),
-         'Only a band has progress, a title aside, a chart, a menu and an '
-         'alert.',
+         'Only a band has progress, a menu and an alert.',
        ),
        assert(onOrigin == null || origin != null, 'A link needs its text.'),
        assert(
          form == FeaturedCardForm.prompt || titleTone == FeaturedTitleTone.ink,
          'Only a prompt tones its title.',
        ),
-       error = null,
-       loading = false;
-
-  /// A band whose content failed to load: the [eyebrow] alone, then the
-  /// [error]'s message in danger beside an outline Retry, over the buttons.
-  const FeaturedCard.bandError({
-    super.key,
-    required String this.eyebrow,
-    required FeaturedError this.error,
-    this.action,
-    this.moreActions = const [],
-    this.onTap,
-  }) : form = FeaturedCardForm.band,
-       title = null,
-       when = null,
-       origin = null,
-       onOrigin = null,
-       locked = false,
-       premiumTag = null,
-       line = null,
-       note = null,
-       stats = const [],
-       progress = null,
-       progressSegments = null,
-       progressLabel = null,
-       progressDetail = null,
-       titleAside = null,
-       rows = const [],
-       chart = null,
-       menu = null,
-       titleTone = FeaturedTitleTone.ink,
-       alert = null,
-       footActions = const [],
        loading = false;
 
   /// The way to a target: the [title] ("Target 78 kg") over a muted
@@ -209,12 +156,9 @@ class FeaturedCard extends StatelessWidget {
        progressSegments = null,
        progressLabel = null,
        progressDetail = null,
-       titleAside = null,
        rows = const [],
-       chart = null,
        menu = null,
        onTap = null,
-       error = null,
        titleTone = FeaturedTitleTone.ink,
        alert = null,
        footActions = const [],
@@ -239,12 +183,9 @@ class FeaturedCard extends StatelessWidget {
       progressSegments = null,
       progressLabel = null,
       progressDetail = null,
-      titleAside = null,
       rows = const [],
-      chart = null,
       menu = null,
       onTap = null,
-      error = null,
       titleTone = FeaturedTitleTone.ink,
       alert = null,
       footActions = const [],
@@ -270,12 +211,9 @@ class FeaturedCard extends StatelessWidget {
       progressSegments = null,
       progressLabel = null,
       progressDetail = null,
-      titleAside = null,
       rows = const [],
-      chart = null,
       menu = null,
       onTap = null,
-      error = null,
       titleTone = FeaturedTitleTone.ink,
       alert = null,
       footActions = const [],
@@ -285,12 +223,8 @@ class FeaturedCard extends StatelessWidget {
   final String? eyebrow;
   final String? title;
 
-  /// A band's mono value beside its [title], quieter: what changed
-  /// ("−2.1 kg in 12 weeks").
-  final String? titleAside;
-
   /// A band's muted line under its [title]: when it happens ("Today",
-  /// "Mon, Nov 16") or what goes with it ("18 % body fat · Nov 14").
+  /// "Mon, Nov 16") or what goes with it.
   final String? when;
 
   /// A band's line under its [title] saying where it came from (a past
@@ -328,11 +262,6 @@ class FeaturedCard extends StatelessWidget {
   /// A band's or an outline's rows under its buttons ([ListRow]s, e.g. a
   /// program's days), a line between each two and above the first.
   final List<Widget> rows;
-
-  /// A band's chart (a sparkline, or the box that stands in for one)
-  /// between its line and its buttons.
-  final Widget? chart;
-  final FeaturedError? error;
 
   /// A band's options (an icon button opening a menu) in the chevron's
   /// place, when the band itself opens nothing.
@@ -505,8 +434,6 @@ class FeaturedCard extends StatelessWidget {
                     child: _OneLineTitle(
                       title,
                       style: text.headlineMedium!.copyWith(color: headInk),
-                      aside: titleAside,
-                      asideStyle: style.data.copyWith(color: headQuiet),
                     ),
                   ),
                 if (premiumTag case final label?)
@@ -627,7 +554,7 @@ class FeaturedCard extends StatelessWidget {
           children: [
             Text(label, style: text.bodySmall!.copyWith(color: ink)),
             if (progressDetail case final detail?)
-              Text(detail, style: style.figures.copyWith(color: quiet)),
+              Text(detail, style: style.data.copyWith(color: quiet)),
           ],
         ),
       if (progress != null)
@@ -636,26 +563,8 @@ class FeaturedCard extends StatelessWidget {
         else
           Progress.track(value: progress),
       if (line != null) _line(context, line, ink, quiet),
-      if (error case final error?)
-        Row(
-          spacing: Gap.sm,
-          children: [
-            Expanded(
-              child: Text(
-                error.message,
-                style: text.bodySmall!.copyWith(color: p.danger),
-              ),
-            ),
-            ForgeButton(
-              label: error.retryLabel,
-              onPressed: error.onRetry,
-              variant: ForgeButtonVariant.outline,
-            ),
-          ],
-        ),
       if (note != null)
         Text(note, style: text.bodySmall!.copyWith(color: quiet)),
-      ?chart,
       if (stats.isNotEmpty && form == FeaturedCardForm.band)
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -775,9 +684,9 @@ class FeaturedCard extends StatelessWidget {
             color: quiet,
           ),
         ),
-        Text(
+        _figureText(
           stat.value,
-          style: style.dataLg.copyWith(fontWeight: FontWeight.w500, color: ink),
+          style.dataLg.copyWith(fontSize: 26, height: 30 / 26, color: ink),
         ),
         if (stat.change case final change?)
           Text(
@@ -803,6 +712,47 @@ class FeaturedCard extends StatelessWidget {
           ),
       ],
     );
+  }
+
+  static final _letter = RegExp(r'\p{L}', unicode: true);
+
+  /// A summary figure: its digits, signs and separators in [big]; its
+  /// letters are units ("h", "min", "時間") and draw small, quieter, on the
+  /// same baseline, a 2px gap before each run of them that no space precedes.
+  Widget _figureText(String value, TextStyle big) {
+    final unit = big.copyWith(
+      fontSize: 14,
+      height: 1,
+      fontWeight: FontWeight.w500,
+      color: big.color!.withValues(alpha: big.color!.a * 0.72),
+    );
+    final spans = <InlineSpan>[];
+    final run = StringBuffer();
+    var inUnit = false;
+    var spaced = false;
+    void flush() {
+      if (run.isEmpty) return;
+      if (inUnit) {
+        if (spans.isNotEmpty && !spaced) {
+          spans.add(const WidgetSpan(child: SizedBox(width: 2)));
+        }
+        spans.add(TextSpan(text: run.toString(), style: unit));
+      } else {
+        spans.add(TextSpan(text: run.toString()));
+      }
+      spaced = run.toString().endsWith(' ');
+      run.clear();
+    }
+
+    for (final rune in value.runes) {
+      final character = String.fromCharCode(rune);
+      final letter = _letter.hasMatch(character);
+      if (letter != inUnit) flush();
+      inUnit = letter;
+      run.write(character);
+    }
+    flush();
+    return Text.rich(TextSpan(style: big, children: spans));
   }
 
   Widget _origin(String origin, Color color, TextTheme text) {
@@ -867,7 +817,7 @@ class FeaturedCard extends StatelessWidget {
     final label = Text(line.text, style: text.bodyMedium!.copyWith(color: ink));
     final trailing = [
       if (line.data case final data?)
-        Text(data, style: style.figures.copyWith(color: quiet)),
+        Text(data, style: style.data.copyWith(color: quiet)),
       if (line.status case final status?)
         Text(
           status,
@@ -975,25 +925,16 @@ class FeaturedCard extends StatelessWidget {
   );
 }
 
-/// [title] on one line with an [aside] after it: the title alone shrinks
-/// from [style]'s size down to [_minSize] until both fit, then is cut with
-/// "…"; the aside keeps its whole width. The line keeps its height as the
+/// [title] on one line: it shrinks from [style]'s size down to [_minSize]
+/// until it fits, then is cut with "…". The line keeps its height as the
 /// type shrinks.
 class _OneLineTitle extends StatelessWidget {
-  const _OneLineTitle(
-    this.title, {
-    required this.style,
-    required this.aside,
-    required this.asideStyle,
-  });
+  const _OneLineTitle(this.title, {required this.style});
 
   final String title;
   final TextStyle style;
-  final String? aside;
-  final TextStyle asideStyle;
 
   static const double _minSize = 18;
-  static const double _asideGap = 12;
 
   @override
   Widget build(BuildContext context) {
@@ -1018,45 +959,19 @@ class _OneLineTitle extends StatelessWidget {
       return width;
     }
 
-    final aside = this.aside;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final room = aside == null
-            ? constraints.maxWidth
-            : constraints.maxWidth -
-                  _asideGap -
-                  width(TextSpan(text: aside, style: asideStyle));
         var size = base;
         while (size > _minSize &&
-            width(TextSpan(text: title, style: sized(size))) > room) {
+            width(TextSpan(text: title, style: sized(size))) >
+                constraints.maxWidth) {
           size = (size - 1).clamp(_minSize, base);
         }
-        final name = Text(
+        return Text(
           title,
           style: sized(size),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-        );
-        if (aside == null) return name;
-        // At large text sizes the aside alone may leave the title too little
-        // room: it then goes under the title instead of beside it.
-        if (room < constraints.maxWidth / 2) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              name,
-              Text(aside, style: asideStyle),
-            ],
-          );
-        }
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
-          spacing: _asideGap,
-          children: [
-            Flexible(child: name),
-            Text(aside, style: asideStyle, maxLines: 1),
-          ],
         );
       },
     );

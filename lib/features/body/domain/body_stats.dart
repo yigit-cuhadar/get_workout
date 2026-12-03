@@ -119,6 +119,23 @@ typedef BodyOverview = ({
   OverviewBox? leanMass,
 });
 
+/// Which way a weight moving from [from] to [to] went for the user: toward
+/// [targetKg] is good, away from it bad; neutral without a target or when
+/// it got no closer or further.
+ChangeTone weightChangeTone({
+  required double from,
+  required double to,
+  required double? targetKg,
+}) {
+  if (targetKg == null) return ChangeTone.neutral;
+  final closer = (to - targetKg).abs() - (from - targetKg).abs();
+  return closer == 0
+      ? ChangeTone.neutral
+      : closer < 0
+      ? ChangeTone.good
+      : ChangeTone.bad;
+}
+
 /// The Overview boxes of [entries] (newest first), [bodyFat] by entry id.
 /// Changes are against the measurement day before the newest one (the
 /// baseline), from values dated after it: weight toward [targetKg] is
@@ -162,17 +179,14 @@ BodyOverview bodyOverview(
   final baseKg = baseline?.weightKg;
   final baseFat = baseline == null ? null : bodyFat[baseline.id];
   return (
-    weight: box(kg, baseKg, after(weighIn), (change) {
-      if (targetKg == null || change == null || kg == null) {
-        return ChangeTone.neutral;
-      }
-      final closer = (kg - targetKg).abs() - (kg - change - targetKg).abs();
-      return closer == 0
+    weight: box(
+      kg,
+      baseKg,
+      after(weighIn),
+      (change) => change == null || kg == null
           ? ChangeTone.neutral
-          : closer < 0
-          ? ChangeTone.good
-          : ChangeTone.bad;
-    }),
+          : weightChangeTone(from: kg - change, to: kg, targetKg: targetKg),
+    ),
     bodyFat: box(
       fat,
       baseFat,

@@ -15,6 +15,8 @@ import 'package:get_workout/features/cardio/domain/cardio_type.dart';
 import 'package:get_workout/features/cardio/domain/cardio_week.dart';
 import 'package:get_workout/features/cardio/presentation/cardio_list_cubit.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
+import 'package:get_workout/features/profile/domain/user_profile.dart';
+import 'package:get_workout/features/profile/presentation/profile_cubit.dart';
 import 'package:get_workout/features/programs/domain/active_program.dart';
 import 'package:get_workout/features/programs/domain/calendar_date.dart';
 import 'package:get_workout/features/programs/presentation/program_list_cubit.dart';
@@ -67,6 +69,8 @@ class _ProgramListCubit extends MockCubit<ProgramListState>
 class _SettingsCubit extends MockCubit<SettingsState>
     implements SettingsCubit {}
 
+class _ProfileCubit extends MockCubit<ProfileState> implements ProfileCubit {}
+
 class _EntitlementCubit extends MockCubit<EntitlementState>
     implements EntitlementCubit {}
 
@@ -106,6 +110,7 @@ void main() {
   );
 
   late _BodyCubit body;
+  late _ProfileCubit profile;
   late _PromptCubit prompt;
   late _VolumeCubit volume;
   late _StrengthCubit strength;
@@ -117,6 +122,8 @@ void main() {
     final bodyList = _BodyListCubit();
     when(() => bodyList.state).thenReturn(const BodyListState());
     body = _BodyCubit();
+    profile = _ProfileCubit();
+    when(() => profile.state).thenReturn(const ProfileState());
     when(() => body.state).thenReturn(weighed);
     prompt = _PromptCubit();
     when(() => prompt.state).thenReturn(null);
@@ -219,6 +226,7 @@ void main() {
       MultiBlocProvider(
         providers: [
           BlocProvider<SettingsCubit>.value(value: settings),
+          BlocProvider<ProfileCubit>.value(value: profile),
           BlocProvider<EntitlementCubit>.value(value: entitlement),
         ],
         child: MaterialApp.router(
@@ -235,6 +243,8 @@ void main() {
   ForgePalette colors(WidgetTester tester) =>
       ForgeStyle.of(tester.element(find.byType(StatTile).first)).colors;
 
+  final bodyCard = find.widgetWithText(SectionCard, 'Body');
+
   testWidgets('every area as its card, as the board draws them', (
     tester,
   ) async {
@@ -245,9 +255,9 @@ void main() {
     expect(find.textContaining('82.4 kg'), findsOneWidget);
     expect(find.textContaining('−0.4 kg in 1 week'), findsOneWidget);
     expect(find.text('19.5 % body fat · Nov 1'), findsOneWidget);
-    // The line's highest and lowest weight and its first and last date.
+    // The line's first and last weight and date.
     final bodyLine = find.descendant(
-      of: find.byType(FeaturedCard),
+      of: bodyCard,
       matching: find.byType(TrendLine),
     );
     expect(bodyLine, findsOneWidget);
@@ -353,14 +363,12 @@ void main() {
     await pumpProgress(tester);
 
     expect(
-      find.descendant(
-        of: find.byType(FeaturedCard),
-        matching: find.byType(TrendLine),
-      ),
+      find.descendant(of: bodyCard, matching: find.byType(TrendLine)),
       findsNothing,
     );
     expect(find.text('82.4 kg'), findsOneWidget);
     expect(find.textContaining('kg in'), findsNothing);
+    expect(find.text('Log weight'), findsOneWidget);
   });
 
   testWidgets('a body list that failed keeps the buttons and retries', (
@@ -375,6 +383,143 @@ void main() {
     expect(find.text('Log weight'), findsOneWidget);
     await tester.tap(find.text('Retry'));
     verify(body.retry).called(1);
+  });
+
+  group('the Body card is a white card in every state', () {
+    Finder inCard(Finder finder) =>
+        find.descendant(of: bodyCard, matching: finder);
+
+    testWidgets('loading: the card\'s loading form, no buttons', (
+      tester,
+    ) async {
+      when(() => body.state)
+          .thenReturn(const ProgressBodyState(status: BodyListStatus.loading));
+      await pumpProgress(tester);
+
+      expect(inCard(find.byType(SkeletonBar)), findsWidgets);
+      expect(inCard(find.byType(ForgeButton)), findsNothing);
+      expect(find.byType(FeaturedCard), findsNothing);
+    });
+
+    testWidgets('failure: the error with Retry, the two buttons under it', (
+      tester,
+    ) async {
+      when(() => body.state)
+          .thenReturn(const ProgressBodyState(status: BodyListStatus.failure));
+      await pumpProgress(tester);
+
+      final message = tester.getRect(
+        inCard(find.text("Couldn't load your entries")),
+      );
+      expect(inCard(find.text('Retry')), findsOneWidget);
+      for (final label in ['Log weight', 'Measurement day']) {
+        expect(
+          tester.getRect(inCard(find.text(label))).top,
+          greaterThan(message.bottom),
+        );
+      }
+    });
+
+    testWidgets('no weigh-in: a 20px title, the line, the two buttons', (
+      tester,
+    ) async {
+      when(() => body.state)
+          .thenReturn(const ProgressBodyState(status: BodyListStatus.ready));
+      await pumpProgress(tester);
+
+      final title = tester.widget<Text>(inCard(find.text('No weigh-ins yet')));
+      expect(
+        (title.style!.fontSize, title.style!.fontWeight),
+        (20, FontWeight.w600),
+      );
+      expect(
+        inCard(find.text('Log your weight to start the trend')),
+        findsOneWidget,
+      );
+      expect(inCard(find.byType(ForgeButton)), findsNWidgets(2));
+    });
+
+    testWidgets('one weigh-in: the figure alone, no tag and no chart', (
+      tester,
+    ) async {
+      when(() => body.state).thenReturn(
+        ProgressBodyState(
+          status: BodyListStatus.ready,
+          snapshot: BodySnapshot(
+            latest: (date: DateTime(2026, 11, 13), kg: 82.4),
+            weights: [(date: DateTime(2026, 11, 13), kg: 82.4)],
+          ),
+        ),
+      );
+      await pumpProgress(tester);
+
+      expect(inCard(find.text('82.4 kg')), findsOneWidget);
+      expect(inCard(find.textContaining(' in ')), findsNothing);
+      expect(inCard(find.byType(TrendLine)), findsNothing);
+    });
+
+    testWidgets('the weight is a 34px figure, its unit 15px muted', (
+      tester,
+    ) async {
+      await pumpProgress(tester);
+
+      final figure = tester.widget<Text>(inCard(find.text('82.4 kg')));
+      final root = figure.textSpan! as TextSpan;
+      expect(
+        (figure.style!.fontSize, figure.style!.fontWeight, root.text),
+        (34, FontWeight.w600, '82.4'),
+      );
+      final unit = root.children!.single as TextSpan;
+      expect(
+        (unit.text, unit.style!.fontSize, unit.style!.fontWeight),
+        (' kg', 15, FontWeight.w500),
+      );
+      expect(unit.style!.color, colors(tester).inkMuted);
+    });
+
+    // The weight went 82.8 to 82.4 kg.
+    for (final (target, tone) in [
+      (80.0, 'success'),
+      (85.0, 'danger'),
+      (null, 'neutral'),
+    ]) {
+      testWidgets('the change is $tone with a target of $target', (
+        tester,
+      ) async {
+        when(() => profile.state).thenReturn(
+          ProfileState(
+            status: ProfileStatus.loaded,
+            profile: UserProfile(targetWeightKg: target),
+          ),
+        );
+        await pumpProgress(tester);
+
+        final palette = colors(tester);
+        final tag = find.text('−0.4 kg in 1 week');
+        expect(tester.widget<Text>(tag).style!.color, switch (tone) {
+          'success' => palette.success,
+          'danger' => palette.danger,
+          _ => palette.inkMuted,
+        });
+        final fill =
+            tester
+                    .widget<DecoratedBox>(
+                      find
+                          .ancestor(
+                            of: tag,
+                            matching: find.byType(DecoratedBox),
+                          )
+                          .first,
+                    )
+                    .decoration
+                as BoxDecoration;
+        expect(fill.color, switch (tone) {
+          'success' => Color.lerp(palette.surface, palette.success, 0.14),
+          'danger' => Color.lerp(palette.surface, palette.danger, 0.14),
+          _ => palette.surfaceSunken,
+        });
+      });
+    }
   });
 
   testWidgets('new user: each card says when it fills', (tester) async {
