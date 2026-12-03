@@ -40,10 +40,13 @@ Updated 2026-12-03. Keep this block and Open true with every change.
   which also carries the audit's forge fix, the all-zero bar series):
   sixteen picks of `design/canvas/ux-findings.html`, checked on the
   simulator and in no build yet. Eleven animation recipes are fixed
-  (2026-12-03, the owner approved all eleven): the hip thrust's back stayed
-  on the bench, the step-up's foot stopped going through the box, and nine
-  legs stopped folding between keys they are straight at. They are imported
-  to dev and prod; their thumbnails ride the next build. The studio is
+  (2026-12-03, the owner approved all eleven): the hip thrust's back stays
+  on the bench and the step-up's foot no longer goes through the box. The
+  nine that folded a leg between keys it is straight at are fixed in the
+  solver instead (Forge v0.85.0 holds a leg's stretch between keys the way
+  it holds an arm's), so their mid poses are gone again and every other
+  recipe that folded is straight too. It is imported to dev and prod; the
+  thumbnails ride the next build. The studio is
   drawn up to the code again (2026-12-03: Group 16, the owner's findings,
   both test batches and the UX batch; a Recovery page and card are new),
   and the next look, Slate+ (the eight picks of
@@ -311,13 +314,6 @@ behaviour and traps are under Feature notes.
   wrap).
 - **Flow tests** do not cover dragging the weight ruler or taking a
   measurement photo.
-- **Animations, a leg folds between keys** (2026-12-03): the solver holds
-  an arm's stretch between two keys but not a leg's, so a foot slides along
-  the chord and the knee bends where both keys keep it straight. Eleven
-  recipes are fixed with mid poses on the arc; a dozen more fold less than
-  half as much, worst `ex_backward_sled_drag` and `ex_stability_ball_pike`.
-  Holding a leg's stretch the way an arm's is held, in forge_motion's two
-  solvers, would fix them all and let the mid poses go again.
 - **Animations, gear that leaves the hands** inside a clip is not drawn: a
   slam or throw stops at the release (Feature notes › Exercise animations).
 - **Animations, rig**: compare with Tripo's rig, only if Blender's weights
