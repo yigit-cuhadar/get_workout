@@ -39,17 +39,20 @@ Updated 2026-12-03. Keep this block and Open true with every change.
   batch from the owner's 2026-12-02 walkthrough followed (Forge v0.84.0,
   which also carries the audit's forge fix, the all-zero bar series):
   sixteen picks of `design/canvas/ux-findings.html`, checked on the
-  simulator and in no build yet.
+  simulator and in no build yet. Eleven animation recipes are fixed
+  (2026-12-03, the owner approved all eleven): the hip thrust's back stayed
+  on the bench, the step-up's foot stopped going through the box, and nine
+  legs stopped folding between keys they are straight at. They are imported
+  to dev and prod; their thumbnails ride the next build.
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
      the owner › Google Play).
-- **Waits on the owner**: eleven animation fixes to keep or drop one by
-  one; rest alert and rest card on the phone; two playback details to draw
-  and ask; real-device checks; the closed test's testers joining once it is
-  approved (all under Open).
+- **Waits on the owner**: rest alert and rest card on the phone; two
+  playback details to draw and ask; real-device checks; the closed test's
+  testers joining once it is approved (all under Open).
 - **Waits outside**: App Review of 1.0.0; Google's review of the Play
   closed test; Apple's verification of the trader status (Open).
 
@@ -323,12 +326,6 @@ behaviour and traps are under Feature notes.
 ### Waits on the owner
 
 
-- **Animation fixes, one by one** (2026-12-03): eleven approved recipes are
-  changed on the `animation-review` branch, found by two checks over all
-  419 recipes — gear sunk into the body, and a limb folding between keys it
-  is straight at. Its PR stays a draft and nothing is imported until the
-  owner has looked at each old-and-new pair and said which to keep; then
-  the branch merges and dev and prod are imported.
 - **Universal Links / App Links** (2026-11-29, later): web links such as a
   shared program opening the app there. Needs a domain (Firebase Hosting can
   serve it), `apple-app-site-association`, `assetlinks.json`, Associated
