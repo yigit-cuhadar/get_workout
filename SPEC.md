@@ -5,7 +5,7 @@ the sections they point to.
 
 ## Now
 
-Updated 2026-12-02. Keep this block and Open true with every change.
+Updated 2026-12-03. Keep this block and Open true with every change.
 
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
   1.0.0 is in App Review with build 326 (Forge v0.80.0, all of Group 16
@@ -39,16 +39,20 @@ Updated 2026-12-02. Keep this block and Open true with every change.
   batch from the owner's 2026-12-02 walkthrough followed (Forge v0.84.0,
   which also carries the audit's forge fix, the all-zero bar series):
   sixteen picks of `design/canvas/ux-findings.html`, checked on the
-  simulator and in no build yet.
+  simulator and in no build yet. Eleven animation recipes are fixed
+  (2026-12-03, the owner approved all eleven): the hip thrust's back stayed
+  on the bench, the step-up's foot stopped going through the box, and nine
+  legs stopped folding between keys they are straight at. They are imported
+  to dev and prod; their thumbnails ride the next build.
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
      the owner › Google Play).
-- **Waits on the owner**: rest alert and rest card on the phone; two playback details to draw and ask; real-device
-  checks; the closed test's testers joining once it is approved (all under
-  Open).
+- **Waits on the owner**: rest alert and rest card on the phone; two
+  playback details to draw and ask; real-device checks; the closed test's
+  testers joining once it is approved (all under Open).
 - **Waits outside**: App Review of 1.0.0; Google's review of the Play
   closed test; Apple's verification of the trader status (Open).
 
@@ -299,6 +303,13 @@ behaviour and traps are under Feature notes.
   wrap).
 - **Flow tests** do not cover dragging the weight ruler or taking a
   measurement photo.
+- **Animations, a leg folds between keys** (2026-12-03): the solver holds
+  an arm's stretch between two keys but not a leg's, so a foot slides along
+  the chord and the knee bends where both keys keep it straight. Eleven
+  recipes are fixed with mid poses on the arc; a dozen more fold less than
+  half as much, worst `ex_backward_sled_drag` and `ex_stability_ball_pike`.
+  Holding a leg's stretch the way an arm's is held, in forge_motion's two
+  solvers, would fix them all and let the mid poses go again.
 - **Animations, gear that leaves the hands** inside a clip is not drawn: a
   slam or throw stops at the release (Feature notes › Exercise animations).
 - **Animations, rig**: compare with Tripo's rig, only if Blender's weights
