@@ -9,6 +9,10 @@ them, how much further a limb folds between the keys than at any key:
 
   fold = (least stretch at a key) - (least stretch over every frame)
 
+A limb whose target stays in one place all clip is left out: a hand on the
+floor or on a fixed bar folds the arm as the body moves, which is the
+exercise, not a fault.
+
 It prints the recipes above the threshold, worst first, and exits 1 if any
 is over it. A long swing needs mid keys on the arc about the hip or the
 shoulder; `arc.py` writes them.
@@ -37,14 +41,26 @@ def stretches(rig, pose):
     }
 
 
+def moves(keys, end, side):
+    """Whether the hand or foot is asked for in more than one place."""
+    spots = set()
+    for _, pose in keys:
+        spot = pose[f"{end}_{side}"]
+        spots.add(tuple(spot.get("at", spot.get("pos"))) + (float(spot.get("floor", 0)),))
+    return len(spots) > 1
+
+
 def worst(rig, spec, mistake):
     """(fold, limb, least at a key, least of all, when) of the clip's worst limb."""
     travel = spec.get("travel")
     keys = keyed(rig, recipe.clip(spec, mistake), travel)
     at_keys = [stretches(rig, pose) for _, pose in keys]
     frames = [(f / FPS, stretches(rig, pose_at(keys, f / FPS, travel))) for f in range(round(keys[-1][0] * FPS) + 1)]
-    folds = []
+    folds = [(0.0, "none", 1.0, 1.0, 0.0)]
+    ends = {f"{limb}_{side}": end for side in ("L", "R") for limb, _, end in LIMBS}
     for limb in at_keys[0]:
+        if not moves(keys, ends[limb], limb.rsplit("_", 1)[1]):
+            continue
         key = min(s[limb] for s in at_keys)
         when, least = min(((t, s[limb]) for t, s in frames), key=lambda pair: pair[1])
         folds.append((key - least, limb, key, least, when))

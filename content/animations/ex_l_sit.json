@@ -1,276 +1,47 @@
 {
   "status": "approved",
-  "view": [
-    -55,
-    8
-  ],
+  "view": [-55, 8],
   "poses": {
     "support": {
-      "pelvis": [
-        0,
-        0.02,
-        1.42
-      ],
-      "pelvis_rot": [
-        2,
-        0,
-        0
-      ],
+      "pelvis": [0, 0.02, 1.42],
+      "pelvis_rot": [2, 0, 0],
       "lumbar": 0,
       "chest": 0,
       "neck": 0,
-      "foot": {
-        "pos": [
-          0.09,
-          0.0,
-          -0.86
-        ],
-        "yaw": 5,
-        "pitch": 35,
-        "rel": "pelvis"
-      },
-      "knee": [
-        0,
-        -1,
-        0
-      ],
-      "hand": {
-        "pos": [
-          0.25,
-          0,
-          1.25
-        ],
-        "fingers": [
-          0,
-          0,
-          -1
-        ],
-        "palm": [
-          -1,
-          0,
-          0
-        ],
-        "curl": 75
-      },
-      "elbow": [
-        0.2,
-        1,
-        0
-      ],
-      "clavicle": [
-        -4,
-        0
-      ]
-    },
-    "rise1": {
-      "extends": "support",
-      "pelvis": [
-        0.0,
-        0.0325,
-        1.421
-      ],
-      "pelvis_rot": [
-        4.0,
-        0.0,
-        0.0
-      ],
-      "lumbar": 1.0,
-      "chest": 0.5,
-      "neck": -1.0,
-      "foot": {
-        "pos": [
-          0.0845,
-          -0.1553,
-          -0.8467
-        ],
-        "pitch": 10.0
-      },
-      "knee": [
-        0.0,
-        -0.7075,
-        0.245
-      ]
-    },
-    "rise2": {
-      "extends": "support",
-      "pelvis": [
-        0.0,
-        0.045,
-        1.422
-      ],
-      "pelvis_rot": [
-        6.0,
-        0.0,
-        0.0
-      ],
-      "lumbar": 2.0,
-      "chest": 1.0,
-      "neck": -2.0,
-      "foot": {
-        "pos": [
-          0.0756,
-          -0.6295,
-          -0.5762
-        ],
-        "pitch": -15.0
-      },
-      "knee": [
-        0.0,
-        -0.415,
-        0.49
-      ]
-    },
-    "rise3": {
-      "extends": "support",
-      "pelvis": [
-        0.0,
-        0.0575,
-        1.423
-      ],
-      "pelvis_rot": [
-        8.0,
-        0.0,
-        0.0
-      ],
-      "lumbar": 3.0,
-      "chest": 1.5,
-      "neck": -3.0,
-      "foot": {
-        "pos": [
-          0.0847,
-          -0.8358,
-          -0.0744
-        ],
-        "pitch": -40.0
-      },
-      "knee": [
-        0.0,
-        -0.1225,
-        0.735
-      ]
+      "foot": {"pos": [0.09, 0.0, -0.86], "yaw": 5, "pitch": 35, "rel": "pelvis"},
+      "knee": [0, -1, 0],
+      "hand": {"pos": [0.25, 0, 1.25], "fingers": [0, 0, -1], "palm": [-1, 0, 0], "curl": 75},
+      "elbow": [0.2, 1, 0],
+      "clavicle": [-4, 0]
     },
     "l": {
       "extends": "support",
-      "pelvis": [
-        0,
-        0.07,
-        1.424
-      ],
-      "pelvis_rot": [
-        10,
-        0,
-        0
-      ],
+      "pelvis": [0, 0.07, 1.424],
+      "pelvis_rot": [10, 0, 0],
       "lumbar": 4,
       "chest": 2,
       "neck": -4,
-      "foot": {
-        "pos": [
-          0.09,
-          -0.832,
-          0.08
-        ],
-        "pitch": -65
-      },
-      "knee": [
-        0,
-        0.17,
-        0.98
-      ]
+      "foot": {"pos": [0.09, -0.832, 0.08], "pitch": -65},
+      "knee": [0, 0.17, 0.98]
     }
   },
-  "keys": [
-    [
-      0,
-      "support"
-    ],
-    [
-      0.25,
-      "rise1"
-    ],
-    [
-      0.5,
-      "rise2"
-    ],
-    [
-      0.75,
-      "rise3"
-    ],
-    [
-      1.0,
-      "l"
-    ],
-    [
-      4.0,
-      "l"
-    ],
-    [
-      4.3,
-      "rise3"
-    ],
-    [
-      4.6,
-      "rise2"
-    ],
-    [
-      4.9,
-      "rise1"
-    ],
-    [
-      5.2,
-      "support"
-    ],
-    [
-      5.6,
-      "support"
-    ]
-  ],
-  "gear": [
-    {
-      "kit": "dip_station"
-    }
-  ],
+  "keys": [[0, "support"], [1.0, "l"], [4.0, "l"], [5.2, "support"], [5.6, "support"]],
+  "gear": [{"kit": "dip_station"}],
   "mistakes": [
     {
       "line": 0,
       "status": "approved",
-      "ring": [
-        "knee_L",
-        "knee_R"
-      ],
+      "ring": ["knee_L", "knee_R"],
       "poses": {
-        "l": {
-          "foot": {
-            "pos": [
-              0.09,
-              -0.45,
-              -0.33
-            ],
-            "pitch": 25
-          }
-        }
+        "l": {"foot": {"pos": [0.09, -0.45, -0.33], "pitch": 25}}
       }
     },
     {
       "line": 1,
       "status": "approved",
-      "ring": [
-        "clavicle_L",
-        "clavicle_R"
-      ],
+      "ring": ["clavicle_L", "clavicle_R"],
       "poses": {
-        "l": {
-          "pelvis": [
-            0,
-            0.07,
-            1.345
-          ],
-          "clavicle": [
-            24,
-            0
-          ],
-          "neck": 2
-        }
+        "l": {"pelvis": [0, 0.07, 1.345], "clavicle": [24, 0], "neck": 2}
       }
     }
   ]
