@@ -75,6 +75,11 @@ void main() {
       ),
     },
   );
+  final lifted = exercise(
+    'bench',
+    name: 'Bench Press',
+    loggingType: LoggingType.weightReps,
+  );
   final dumbbell = exercise('dumbbell', name: 'Dumbbell Bench Press');
   final custom = Exercise.custom(
     id: 'custom_cable',
@@ -352,7 +357,7 @@ void main() {
           sessions: history,
         ),
       );
-      await pump(tester, DetailReady(bench));
+      await pump(tester, DetailReady(lifted));
       await openTab(tester, 'Performance');
     }
 
@@ -391,6 +396,9 @@ void main() {
       expect(last.top, greaterThan(tester.getRect(best).bottom));
       expect(heaviest.top, last.top);
       expect(heaviest.left, greaterThan(last.right));
+      // The card writes the plain set; the list below keeps the session's.
+      expect(find.text('100 kg × 5'), findsOneWidget);
+      expect(find.text('100 × 5 · e1RM 122'), findsOneWidget);
       final value = tester.widget<Text>(find.text('110 kg'));
       expect((value.style!.fontSize, value.maxLines), (20, 1));
     });

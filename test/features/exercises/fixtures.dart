@@ -18,9 +18,10 @@ Exercise exercise(
   List<String> pinned = const [],
   List<String> excluded = const [],
   Map<String, ExerciseText> translations = const {},
+  LoggingType loggingType = LoggingType.reps,
 }) => Exercise(
   id: id,
-  loggingType: LoggingType.reps,
+  loggingType: loggingType,
   mechanic: Mechanic.compound,
   laterality: Laterality.bilateral,
   level: level,

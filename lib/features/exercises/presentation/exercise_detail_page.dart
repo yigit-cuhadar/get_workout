@@ -582,7 +582,15 @@ class _Performance extends StatelessWidget {
                       caption: l10n.performanceLastTime(
                         l10n.shortDate(last.date),
                       ),
-                      value: l10n.sessionText(last, type, unit),
+                      value: switch (last.bestSet) {
+                        final set? => l10n.liftText(
+                          set,
+                          type,
+                          unit,
+                          unitOnLoad: true,
+                        ),
+                        null => l10n.sessionText(last, type, unit),
+                      },
                     ),
                   ),
                 for (final entry in state.records)

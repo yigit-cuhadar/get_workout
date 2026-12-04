@@ -224,8 +224,8 @@ void main() {
       expect(find.text('Estimated 1RM'), findsOneWidget);
       expect(find.text('Aug 24 – Nov 13'), findsOneWidget);
       expect(find.text('Best e1RM'), findsOneWidget);
-      // The record's, and the chart's first and last value (one point).
-      expect(find.text('104.5 kg'), findsNWidgets(3));
+      // The record's alone: a one-point chart draws no end values.
+      expect(find.text('104.5 kg'), findsOneWidget);
       expect(find.text('Heaviest'), findsOneWidget);
       expect(find.text('82.5 kg × 8'), findsOneWidget);
       expect(find.text('Fri, Nov 13'), findsNWidgets(2));
