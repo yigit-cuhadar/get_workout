@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_core/forge_core.dart';
@@ -9,8 +7,8 @@ import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
 import '../../../app/theme.dart';
-import '../../../core/widgets/featured_card.dart';
 import '../../../core/widgets/volume_band.dart';
+import '../../../core/widgets/unit_figure.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../body/domain/body_stats.dart';
 import '../../body/presentation/body_list_cubit.dart';
@@ -21,6 +19,7 @@ import '../../cardio/presentation/cardio_list_cubit.dart';
 import '../../cardio/presentation/cardio_text.dart';
 import '../../exercises/domain/muscle_volume.dart';
 import '../../exercises/presentation/vocabulary_labels.dart';
+import '../../profile/presentation/profile_cubit.dart';
 import '../../programs/presentation/program_list_cubit.dart';
 import '../../programs/presentation/program_text.dart';
 import '../../settings/domain/user_settings.dart';
@@ -154,10 +153,10 @@ class _ProgressViewState extends State<_ProgressView> {
   }
 }
 
-/// The latest weight in a featured band with its change over the last 2
-/// weeks beside it and the newest body fat under it, those weeks as a line
-/// with its highest and lowest weight and its first and last date, and the
-/// two ways to log; the whole card opens Body.
+/// The latest weight as a figure with its change over the last 2 weeks
+/// beside it as a tag, the newest body fat under it, those weeks as a line
+/// with their first and last weight and date, and the two ways to log; the
+/// whole card opens Body.
 class _BodyCard extends StatelessWidget {
   const _BodyCard();
 
@@ -170,62 +169,117 @@ class _BodyCard extends StatelessWidget {
     final unit = context.select(
       (SettingsCubit cubit) => cubit.state.settings.weightUnit,
     );
-    final eyebrow = l10n.progressBody;
-    void open() => context.go(Routes.body);
-    final logWeight = FeaturedAction(
-      l10n.bodyLogWeight,
-      () => showWeightSheet(context),
+    final target = context.select(
+      (ProfileCubit cubit) => cubit.state.profile.targetWeightKg,
     );
-    final measure = FeaturedAction(
-      l10n.bodyMeasurementDay,
-      () => context.push(Routes.bodyMeasureNew),
+    final title = l10n.progressBody;
+    void open() => context.go(Routes.body);
+    final style = ForgeStyle.of(context);
+    final text = Theme.of(context).textTheme;
+    final buttons = Row(
+      spacing: Gap.sm,
+      children: [
+        Expanded(
+          child: ForgeButton(
+            label: l10n.bodyLogWeight,
+            onPressed: () => showWeightSheet(context),
+          ),
+        ),
+        Expanded(
+          child: ForgeButton(
+            label: l10n.bodyMeasurementDay,
+            variant: ForgeButtonVariant.secondary,
+            onPressed: () => context.push(Routes.bodyMeasureNew),
+          ),
+        ),
+      ],
+    );
+    Widget card(List<Widget> content) => SectionCard(
+      title: title,
+      onTap: open,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Gap.md,
+        children: [...content, buttons],
+      ),
     );
     return switch ((status, snapshot.latest)) {
-      (BodyListStatus.loading, _) => FeaturedCard.loading(eyebrow: eyebrow),
-      (BodyListStatus.failure, _) => FeaturedCard.bandError(
-        eyebrow: eyebrow,
-        error: FeaturedError(
-          l10n.bodyLoadFailed,
-          retryLabel: l10n.retry,
-          onRetry: context.read<ProgressBodyCubit>().retry,
+      (BodyListStatus.loading, _) => SectionCard.loading(
+        title: title,
+        onTap: open,
+      ),
+      (BodyListStatus.failure, _) => card([
+        Row(
+          spacing: Gap.sm,
+          children: [
+            Expanded(
+              child: Text(
+                l10n.bodyLoadFailed,
+                style: text.bodySmall!.copyWith(color: style.colors.danger),
+              ),
+            ),
+            ForgeButton(
+              label: l10n.retry,
+              onPressed: context.read<ProgressBodyCubit>().retry,
+              variant: ForgeButtonVariant.outline,
+            ),
+          ],
         ),
-        action: logWeight,
-        moreActions: [measure],
-        onTap: open,
-      ),
-      (BodyListStatus.ready, null) => FeaturedCard(
-        form: FeaturedCardForm.band,
-        eyebrow: eyebrow,
-        title: l10n.bodyEmptyTitle,
-        note: l10n.progressBodyEmptyNote,
-        action: logWeight,
-        moreActions: [measure],
-        onTap: open,
-      ),
-      (BodyListStatus.ready, final latest?) => FeaturedCard(
-        form: FeaturedCardForm.band,
-        eyebrow: eyebrow,
-        title: l10n.bodyWeight(latest.kg, unit),
-        titleAside: switch (snapshot.change) {
-          (:final kg, :final weeks) => l10n.progressBodyChange(
-            l10n.bodyWeightChange(kg, unit),
-            l10n.progressWeeks(weeks),
-          ),
-          null => null,
-        },
-        when: switch (snapshot.latestBodyFat) {
-          (:final date, :final percent) => l10n.progressBodyFatOn(
-            l10n.bodyFat(percent),
-            l10n.bodyShortDate(date),
-          ),
-          null => null,
-        },
+      ]),
+      (BodyListStatus.ready, null) => card([
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 2,
+          children: [
+            Text(
+              l10n.bodyEmptyTitle,
+              style: text.titleMedium!.copyWith(fontSize: 20, height: 26 / 20),
+            ),
+            Text(l10n.progressBodyEmptyNote, style: text.bodySmall),
+          ],
+        ),
+      ]),
+      (BodyListStatus.ready, final latest?) => card([
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 2,
+          children: [
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 10,
+              runSpacing: 4,
+              children: [
+                UnitFigure(
+                  l10n.bodyWeightNumber(latest.kg, unit),
+                  unit: l10n.weightUnitLabel(unit),
+                ),
+                if (snapshot.change case (:final kg, :final weeks))
+                  _ChangeTag(
+                    l10n.progressBodyChange(
+                      l10n.bodyWeightChange(kg, unit),
+                      l10n.progressWeeks(weeks),
+                    ),
+                    tone: weightChangeTone(
+                      from: snapshot.weights.first.kg,
+                      to: snapshot.weights.last.kg,
+                      targetKg: target,
+                    ),
+                  ),
+              ],
+            ),
+            if (snapshot.latestBodyFat case (:final date, :final percent))
+              Text(
+                l10n.progressBodyFatOn(
+                  l10n.bodyFat(percent),
+                  l10n.bodyShortDate(date),
+                ),
+                style: text.bodySmall,
+              ),
+          ],
+        ),
         // A single weigh-in has no trend: the card goes without one.
-        chart: _trend(l10n, snapshot.weights, unit),
-        action: logWeight,
-        moreActions: [measure],
-        onTap: open,
-      ),
+        ?_trend(l10n, snapshot.weights, unit),
+      ]),
     };
   }
 
@@ -235,14 +289,52 @@ class _BodyCard extends StatelessWidget {
     WeightUnit unit,
   ) {
     if (weights.length < 2) return null;
-    final values = [for (final point in weights) point.kg];
     return TrendLine.scaled(
-      values: values,
-      highLabel: l10n.bodyWeightNumber(values.reduce(math.max), unit),
-      lowLabel: l10n.bodyWeightNumber(values.reduce(math.min), unit),
+      values: [for (final point in weights) point.kg],
+      startValue: l10n.bodyWeightNumber(weights.first.kg, unit),
+      endValue: l10n.bodyWeightNumber(weights.last.kg, unit),
       startLabel: l10n.bodyShortDate(weights.first.date),
       endLabel: l10n.bodyShortDate(weights.last.date),
       semanticLabel: l10n.progressBodyTrend,
+    );
+  }
+}
+
+/// A weight change as a soft tag: success toward the target weight, danger
+/// away from it, neutral otherwise.
+class _ChangeTag extends StatelessWidget {
+  const _ChangeTag(this.label, {required this.tone});
+
+  final String label;
+  final ChangeTone tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = ForgeStyle.of(context);
+    final colors = style.colors;
+    final (fill, ink) = switch (tone) {
+      ChangeTone.good => (
+        Color.lerp(colors.surface, colors.success, 0.14)!,
+        colors.success,
+      ),
+      ChangeTone.bad => (
+        Color.lerp(colors.surface, colors.danger, 0.14)!,
+        colors.danger,
+      ),
+      ChangeTone.neutral => (colors.surfaceSunken, colors.inkMuted),
+    };
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: fill,
+        borderRadius: const BorderRadius.all(Radius.circular(6)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: 2),
+        child: Text(
+          label,
+          style: style.data.copyWith(fontWeight: FontWeight.w500, color: ink),
+        ),
+      ),
     );
   }
 }
@@ -339,7 +431,7 @@ class _VolumeCard extends StatelessWidget {
                           _count(l10n, week.totalSets),
                           _count(l10n, planned),
                         ),
-                  style: ForgeStyle.of(context).figures,
+                  style: ForgeStyle.of(context).data,
                 ),
               ],
             ),

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/core/widgets/featured_card.dart';
+import 'package:get_workout/features/workout/presentation/workout_text.dart';
+import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -119,6 +121,32 @@ Widget featuredSummary(BuildContext context) => _page(
     ],
   ),
 );
+
+@widgetbook.UseCase(name: 'Summary block · unit letters', type: FeaturedCard)
+Widget featuredSummaryUnits(BuildContext context) {
+  // Letters in a figure are units and draw small, in any language.
+  final durations = {
+    for (final code in ['en', 'tr', 'ja', 'ko', 'de'])
+      code: lookupAppLocalizations(Locale(code))
+          .durationHours(const Duration(hours: 1, minutes: 12)),
+  };
+  final language = context.knobs.object.dropdown(
+    label: 'Language',
+    options: durations.keys.toList(),
+    labelBuilder: (key) => key,
+  );
+  return _page(
+    FeaturedCard(
+      form: FeaturedCardForm.block,
+      eyebrow: 'Workout done · Fri, Nov 13',
+      title: 'Push',
+      stats: [
+        FeaturedStat('Duration', durations[language]!),
+        const FeaturedStat('Exercises', '6'),
+      ],
+    ),
+  );
+}
 
 @widgetbook.UseCase(name: 'Summary block with changes', type: FeaturedCard)
 Widget featuredSummaryChanges(BuildContext context) => _page(
@@ -311,49 +339,6 @@ Widget featuredBandRows(BuildContext context) => _page(
         detail: 'Planned',
       ),
     ],
-  ),
-);
-
-@widgetbook.UseCase(name: 'Band · figure and chart', type: FeaturedCard)
-Widget featuredBandChart(BuildContext context) {
-  // A single weigh-in has no change and no trend yet.
-  final one = context.knobs.boolean(label: 'One weigh-in');
-  return _page(
-    FeaturedCard(
-      form: FeaturedCardForm.band,
-      eyebrow: 'Body',
-      title: '82.4 kg',
-      titleAside: one ? null : '−0.9 kg in 2 weeks',
-      when: '19.5 % body fat · Nov 14',
-      chart: one
-          ? null
-          : const TrendLine.scaled(
-              values: [86.3, 85.9, 85.1, 84.6, 83.9, 83.2, 82.8, 82.4],
-              highLabel: '86.3',
-              lowLabel: '82.4',
-              startLabel: 'Aug 26',
-              endLabel: 'Nov 18',
-              semanticLabel: 'Weight, last 2 weeks',
-            ),
-      action: FeaturedAction('Log weight', () {}),
-      moreActions: [FeaturedAction('Measurement day', () {})],
-      onTap: () {},
-    ),
-  );
-}
-
-@widgetbook.UseCase(name: 'Band · error', type: FeaturedCard)
-Widget featuredBandError(BuildContext context) => _page(
-  FeaturedCard.bandError(
-    eyebrow: 'Body',
-    error: FeaturedError(
-      "Couldn't load your entries",
-      retryLabel: 'Retry',
-      onRetry: () {},
-    ),
-    action: FeaturedAction('Log weight', () {}),
-    moreActions: [FeaturedAction('Measurement day', () {})],
-    onTap: () {},
   ),
 );
 

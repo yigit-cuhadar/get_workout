@@ -49,17 +49,17 @@ Updated 2026-12-03. Keep this block and Open true with every change.
   thumbnails ride the next build. The studio is
   drawn up to the code again (2026-12-03: Group 16, the owner's findings,
   both test batches and the UX batch; a Recovery page and card are new),
-  and the next look, Slate+ (the eight picks of
-  `design/canvas/slate-plus.html`), is drawn in both studios (2026-12-03)
-  and built nowhere: until it is, the studios are ahead of the code there.
+  and Slate+ (the eight picks of
+  `design/canvas/slate-plus.html`) is built on Forge v0.86.0 (2026-12-04),
+  in no store build; on the simulator only Today, the workout header and
+  the Body card's one-weigh-in state were looked at.
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
      the owner › Google Play).
-- **Waits on the owner**: approving the Slate+ studios and the word to
-  build them; rest alert and rest card on the phone; two playback details to
+- **Waits on the owner**: trying Slate+ on the phone; rest alert and rest card on the phone; two playback details to
   draw and ask; real-device checks; the closed test's testers joining once
   it is approved (all under Open).
 - **Waits outside**: App Review of 1.0.0; Google's review of the Play
@@ -289,6 +289,10 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
+- **Slate+ widgets that belong in forge_ui** (2026-12-04): the Body card's
+  change tag (a success and a danger tone ForgeTag lacks), `UnitFigure` and
+  the Performance tab's cards are generic and still live in the app; each
+  needs its card in the forge's studio first.
 - **Animations, travelling loops ease at their ends** (2026-11-30): the clip
   eases at its first and last key while the floor moves evenly, so feet and
   floor drift apart up to ~12 cm mid-loop; pre-warping the keys breaks the
@@ -329,19 +333,11 @@ behaviour and traps are under Feature notes.
 
 ### Waits on the owner
 
-- **Slate+** (2026-12-03): the owner picked the direction and its eight
-  details from drawings (`design/decisions.md`, rows Direction and Slate+)
-  and both studios draw them; the code does not. Nothing is built until the
-  owner approves the studios, so a studio item that differs from the code
-  in one of these is the target, not a studio left behind: figures in the
-  sans face (N1), Today's shortcuts in one card (T1), the workout header
-  (W1), the summary's figures (S1), Progress's Body card (P1), line charts
-  (G1), the exercise page's Performance top (E1). N1 and G1 are Forge's:
-  the figure roles (stat, data-lg, data) leave the mono face and TrendLine,
-  Charts and MultiSeriesChart change, so the build starts in forge_ui; the
-  ± control keeps its mono value. With it goes the effort question's help
-  text (`helpEffortBody`, nine languages): it still promises a Skip and a
-  timeout the app no longer has.
+- **Slate+ on the phone** (2026-12-04): built and unit-tested, seen on
+  the simulator only in part (above). Still to look at with real data:
+  line charts with their end values (Body, Strength, Weekly volume's
+  trend), the summary's figures, the exercise page's Performance cards,
+  dark mode, large text.
 
 - **Universal Links / App Links** (2026-11-29, later): web links such as a
   shared program opening the app there. Needs a domain (Firebase Hosting can

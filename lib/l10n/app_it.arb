@@ -1091,7 +1091,7 @@
   "workoutHelp": "Spiega",
   "helpTitle": "Sforzo e tipi di set",
   "helpEffortTitle": "Sforzo",
-  "helpEffortBody": "Appena spunti un set, l'app ti chiede quanto è stato duro, sopra il timer di recupero mentre riposi. È facoltativo: saltalo, o scegli un altro set. Se non parte nessun recupero, sparisce comunque dopo qualche secondo. Per rispondere dopo o cambiare la risposta, seleziona il set fatto. I riscaldamenti non vengono valutati.",
+  "helpEffortBody": "Appena spunti un set, l'app ti chiede quanto è stato duro, sopra il timer di recupero mentre riposi. È facoltativo: scegli un altro set, oppure lascia finire il recupero. Se non parte nessun recupero, la domanda resta finché non rispondi. Per non ricevere più la domanda, imposta Profilo › Domanda sullo sforzo su Disattivata. Per rispondere dopo o cambiare la risposta, seleziona il set fatto. I riscaldamenti non vengono valutati.",
   "helpScaleFeel": "A sensazione: quante ripetizioni in più avresti potuto fare con una buona tecnica.",
   "helpScaleRir": "Ripetizioni in riserva (RIR): quante ripetizioni in più avresti potuto fare con una buona tecnica.",
   "helpScaleRpe": "Sforzo percepito (RPE): 10 significa che non ne avevi più; ogni punto in meno è una ripetizione in più che avresti potuto fare.",

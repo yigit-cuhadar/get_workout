@@ -1091,7 +1091,7 @@
   "workoutHelp": "Explicar",
   "helpTitle": "Esforço e tipos de set",
   "helpEffortTitle": "Esforço",
-  "helpEffortBody": "Logo depois que você marca um set, o app pergunta quão difícil foi, acima do timer de descanso enquanto você descansa. É opcional: pule ou escolha outro set. Quando nenhum descanso começa, a pergunta também some depois de alguns segundos. Para responder depois ou mudar a resposta, selecione o set feito. Aquecimentos não são avaliados.",
+  "helpEffortBody": "Logo depois que você marca um set, o app pergunta quão difícil foi, acima do timer de descanso enquanto você descansa. É opcional: escolha outro set ou deixe o descanso acabar. Quando nenhum descanso começa, a pergunta fica até você responder. Para não receber mais essa pergunta, defina Perfil › Pergunta de esforço como Desligado. Para responder depois ou mudar a resposta, selecione o set feito. Aquecimentos não são avaliados.",
   "helpScaleFeel": "Por sensação: quantas reps a mais você conseguiria fazer com boa técnica.",
   "helpScaleRir": "Reps na reserva (RIR): quantas reps a mais você conseguiria fazer com boa técnica.",
   "helpScaleRpe": "Percepção de esforço (RPE): 10 significa que não sobrou nada; cada ponto a menos é uma rep a mais que você conseguiria fazer.",

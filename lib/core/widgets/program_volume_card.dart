@@ -119,7 +119,7 @@ class ProgramVolumeCard extends StatelessWidget {
                       ),
                       Text(
                         l10n.setsText(total.toDouble()),
-                        style: style.figures.copyWith(
+                        style: style.data.copyWith(
                           color: style.colors.inkMuted,
                         ),
                       ),

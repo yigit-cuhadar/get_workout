@@ -145,9 +145,7 @@ class _Loading extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ConstrainedBox(
-              constraints: const BoxConstraints(
-                minHeight: ForgeAppBar.valueHeight,
-              ),
+              constraints: const BoxConstraints(minHeight: ForgeAppBar.height),
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(14, Gap.md, 14, Gap.xs),
                 child: Row(
@@ -364,8 +362,8 @@ class _ActiveWorkout extends StatelessWidget {
   }
 }
 
-/// The grabber, then minimize, the time since the start large, the workout's name with the
-/// selected exercise's place under it, Finish (its loading state while it
+/// The grabber, then minimize, the workout's name with the selected
+/// exercise's place under it, the time since the start, Finish (its loading state while it
 /// finishes) and ⋯ with Discard workout.
 class _Header extends StatelessWidget implements PreferredSizeWidget {
   const _Header(this.state);
@@ -422,11 +420,8 @@ class _Header extends StatelessWidget implements PreferredSizeWidget {
         onPressed: () => context.pop(),
       ),
       value: l10n.elapsedText(DateTime.now().difference(workout.startedAt)),
-      subtitle: l10n.workoutHeaderLine(
-        workout,
-        l10n.workoutShortName(workout, programs),
-        state.selection,
-      ),
+      title: l10n.workoutShortName(workout, programs),
+      subtitle: l10n.workoutHeaderPlace(workout, state.selection),
       actions: [
         ForgeButton(
           label: l10n.workoutFinish,

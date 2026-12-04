@@ -177,6 +177,8 @@ class _TotalTrend extends StatelessWidget {
         l10n.setsText(totals[index]),
         weekRangeText(context, weeks[index].start),
       ),
+      startValue: l10n.setsText(totals.first),
+      endValue: l10n.setsText(totals.last),
       startLabel: start(weeks.first),
       endLabel: start(weeks.last),
       semanticLabel: l10n.volumeTotalTrendLabel(

@@ -1354,7 +1354,7 @@
   "workoutHelp": "Explain",
   "helpTitle": "Effort and set types",
   "helpEffortTitle": "Effort",
-  "helpEffortBody": "Right after you tick a set, the app asks how hard it was, above the rest timer while you rest. It's optional: skip it, or pick another set. When no rest starts, it also goes away after a few seconds. To answer later or change it, select the done set. Warm-ups aren't rated.",
+  "helpEffortBody": "Right after you tick a set, the app asks how hard it was, above the rest timer while you rest. It's optional: pick another set, or let the rest end. When no rest starts, it stays until you answer. To stop being asked, set Profile › Effort question to Off. To answer later or change it, select the done set. Warm-ups aren't rated.",
   "helpScaleFeel": "By feel: how many more reps you could have done with good form.",
   "helpScaleRir": "Reps in reserve (RIR): how many more reps you could have done with good form.",
   "helpScaleRpe": "Rate of perceived exertion (RPE): 10 means you had nothing left; each point lower is one more rep you could have done.",

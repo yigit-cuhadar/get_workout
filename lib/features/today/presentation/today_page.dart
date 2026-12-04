@@ -73,12 +73,7 @@ class _TodayViewState extends State<_TodayView> {
   late final AppLifecycleListener _lifecycle;
 
   /// Independent cards, in order.
-  static const _cards = [
-    _WorkoutCard(),
-    RecoveryCard(),
-    _StartEmptyRow(),
-    _CalculatorsRow(),
-  ];
+  static const _cards = [_WorkoutCard(), RecoveryCard(), _ShortcutsCard()];
 
   /// Today moves on while the app sleeps, without a new snapshot to
   /// recompute it. Launching and resuming count as opening the app for
@@ -465,6 +460,15 @@ class _NoProgramDay extends StatelessWidget {
   }
 }
 
+/// The two shortcuts in one card, each row with its own behaviour.
+class _ShortcutsCard extends StatelessWidget {
+  const _ShortcutsCard();
+
+  @override
+  Widget build(BuildContext context) =>
+      const ListRowCard(children: [_StartEmptyRow(), _CalculatorsRow()]);
+}
+
 /// An empty workout, every day under the workout card: the one place it
 /// starts.
 class _StartEmptyRow extends StatelessWidget {
@@ -473,16 +477,12 @@ class _StartEmptyRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return ListRowCard(
-      children: [
-        ListRow(
-          leading: const ForgeIcon(ForgeIcons.fitnessCenter),
-          title: l10n.workoutStartEmpty,
-          detail: l10n.todayStartEmptyDetail,
-          end: ListRowEnd.chevron,
-          onTap: () => startFreeWorkout(context),
-        ),
-      ],
+    return ListRow(
+      leading: const ForgeIcon(ForgeIcons.fitnessCenter),
+      title: l10n.workoutStartEmpty,
+      detail: l10n.todayStartEmptyDetail,
+      end: ListRowEnd.chevron,
+      onTap: () => startFreeWorkout(context),
     );
   }
 }
@@ -495,20 +495,17 @@ class _CalculatorsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final locked = context.watchPremium() == PremiumStatus.free;
-    return ListRowCard(
-      children: [
-        ListRow(
-          title: l10n.calculatorsTitle,
-          detail: l10n.todayCalculatorsDetail,
-          // A locked row keeps full colour and opens the paywall.
-          trailing: locked
-              ? ForgeTag(l10n.cataloguePremium, kind: ForgeTagKind.premium)
-              : null,
-          end: locked ? ListRowEnd.none : ListRowEnd.chevron,
-          // The calculators' own pages ask a free user for Premium.
-          onTap: () => context.go(Routes.calculators),
-        ),
-      ],
+    return ListRow(
+      leading: const ForgeIcon(ForgeIcons.calculate),
+      title: l10n.calculatorsTitle,
+      detail: l10n.todayCalculatorsDetail,
+      // A locked row keeps full colour and opens the paywall.
+      trailing: locked
+          ? ForgeTag(l10n.cataloguePremium, kind: ForgeTagKind.premium)
+          : null,
+      end: locked ? ListRowEnd.none : ListRowEnd.chevron,
+      // The calculators' own pages ask a free user for Premium.
+      onTap: () => context.go(Routes.calculators),
     );
   }
 }

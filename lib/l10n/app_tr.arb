@@ -1091,7 +1091,7 @@
   "workoutHelp": "Açıkla",
   "helpTitle": "Zorluk ve set türleri",
   "helpEffortTitle": "Zorluk",
-  "helpEffortBody": "Bir seti işaretlediğin anda uygulama, dinlenirken dinlenme sayacının üstünde setin ne kadar zor olduğunu sorar. İsteğe bağlıdır: atla ya da başka bir set seç. Dinlenme başlamazsa birkaç saniye sonra kendiliğinden kaybolur. Sonra yanıtlamak ya da değiştirmek için bitmiş seti seç. Isınma setleri puanlanmaz.",
+  "helpEffortBody": "Bir seti işaretlediğin anda uygulama, dinlenirken dinlenme sayacının üstünde setin ne kadar zor olduğunu sorar. İsteğe bağlıdır: başka bir set seç ya da dinlenmenin bitmesine izin ver. Dinlenme başlamazsa sen yanıtlayana kadar ekranda kalır. Bir daha sorulmaması için Profil › Zorluk sorusu ayarını Kapalı yap. Sonra yanıtlamak ya da değiştirmek için bitmiş seti seç. Isınma setleri puanlanmaz.",
   "helpScaleFeel": "Hisse göre: düzgün formla kaç tekrar daha yapabilirdin.",
   "helpScaleRir": "Yedekteki tekrar (RIR): düzgün formla kaç tekrar daha yapabilirdin.",
   "helpScaleRpe": "Algılanan zorluk (RPE): 10, hiç gücün kalmadığı demek; her bir puan aşağısı, yapabileceğin bir tekrar daha demek.",
