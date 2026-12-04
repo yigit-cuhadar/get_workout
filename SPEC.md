@@ -50,9 +50,9 @@ Updated 2026-12-03. Keep this block and Open true with every change.
   drawn up to the code again (2026-12-03: Group 16, the owner's findings,
   both test batches and the UX batch; a Recovery page and card are new),
   and Slate+ (the eight picks of
-  `design/canvas/slate-plus.html`) is built on Forge v0.86.0 (2026-12-04),
-  in no store build; on the simulator only Today, the workout header and
-  the Body card's one-weigh-in state were looked at.
+  `design/canvas/slate-plus.html`) is built on Forge v0.87.0 (2026-12-04),
+  in no store build; checked on the simulator with demo data except the
+  summary and large text (Open › Waits on the owner).
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
@@ -333,11 +333,11 @@ behaviour and traps are under Feature notes.
 
 ### Waits on the owner
 
-- **Slate+ on the phone** (2026-12-04): built and unit-tested, seen on
-  the simulator only in part (above). Still to look at with real data:
-  line charts with their end values (Body, Strength, Weekly volume's
-  trend), the summary's figures, the exercise page's Performance cards,
-  dark mode, large text.
+- **Slate+ on the phone** (2026-12-04): built, and seen on the simulator
+  with demo data: Today, the workout header, Progress in light and dark,
+  Strength, Body, the exercise page's Performance. Not looked at: the
+  workout summary's figures, large text, Weekly volume's 12-week trend and
+  a chart range beyond 2 weeks.
 
 - **Universal Links / App Links** (2026-11-29, later): web links such as a
   shared program opening the app there. Needs a domain (Firebase Hosting can
