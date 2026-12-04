@@ -8,6 +8,12 @@ import 'package:get_workout/l10n/app_localizations.dart';
 import '../../component_harness.dart';
 
 void main() {
+  /// A summary figure, found by the text it reads aloud: its units draw
+  /// apart from its digits, so no one Text holds it.
+  Finder figure(String value) => find.byWidgetPredicate(
+    (w) => w is Semantics && w.properties.label == value,
+  );
+
   ForgeButtonVariant variantOf(WidgetTester tester, String label) => tester
       .widget<ForgeButton>(find.widgetWithText(ForgeButton, label))
       .variant;
@@ -78,9 +84,10 @@ void main() {
       ),
     );
 
-    for (final text in ['Duration', '52 min', 'Exercises', '6']) {
+    for (final text in ['Duration', 'Exercises', '6']) {
       expect(find.text(text), findsOneWidget);
     }
+    expect(figure('52 min'), findsOneWidget);
     expect(find.byType(ForgeIcon), findsNothing);
     expect(find.byType(ForgeButton), findsNothing);
   });
@@ -525,7 +532,7 @@ void main() {
 
     expect(
       tester.getTopLeft(find.text('+8 min')).dy,
-      greaterThan(tester.getBottomLeft(find.text('1 h 12 min')).dy - 1),
+      greaterThan(tester.getBottomLeft(figure('1 h 12 min')).dy - 1),
     );
   });
 
@@ -560,8 +567,10 @@ void main() {
   });
 
   group('a summary figure draws its unit letters small', () {
-    /// The figure's pieces with the size and weight each is drawn at.
-    List<(String, double, FontWeight, double)> pieces(WidgetTester tester) {
+    /// The figure's spans: text, size, weight, opacity, letter spacing.
+    List<(String, double, FontWeight, double, double?)> spans(
+      WidgetTester tester,
+    ) {
       final text = tester.widget<Text>(
         find.descendant(
           of: find.byType(FeaturedCard),
@@ -581,8 +590,34 @@ void main() {
             (child.style ?? root.style!).fontSize!,
             (child.style ?? root.style!).fontWeight!,
             (child.style ?? root.style!).color!.a,
+            child.style?.letterSpacing,
           ),
       ];
+    }
+
+    Future<void> pumpDuration(WidgetTester tester, String value) =>
+        pumpComponent(
+          tester,
+          FeaturedCard(
+            form: FeaturedCardForm.block,
+            eyebrow: 'Done',
+            title: 'Push',
+            stats: [FeaturedStat('Duration', value)],
+          ),
+        );
+
+    /// Neighbouring spans of one size joined: the big and small runs.
+    List<(String, bool)> runs(WidgetTester tester) {
+      final result = <(String, bool)>[];
+      for (final span in spans(tester)) {
+        final small = span.$2 == 14;
+        if (result.isNotEmpty && result.last.$2 == small) {
+          result.last = (result.last.$1 + span.$1, small);
+        } else {
+          result.add((span.$1, small));
+        }
+      }
+      return result;
     }
 
     final letters = RegExp(r'^\p{L}+$', unicode: true);
@@ -591,55 +626,55 @@ void main() {
       testWidgets('in ${locale.languageCode}', (tester) async {
         final value = lookupAppLocalizations(locale)
             .durationHours(const Duration(hours: 1, minutes: 12));
-        await pumpComponent(
-          tester,
-          FeaturedCard(
-            form: FeaturedCardForm.block,
-            eyebrow: 'Done',
-            title: 'Push',
-            stats: [FeaturedStat('Duration', value)],
-          ),
-        );
+        await pumpDuration(tester, value);
 
-        final all = pieces(tester);
+        final all = spans(tester);
         final onFeatured = all.first.$4;
-        expect(all.map((p) => p.$1).join(), value);
         var units = 0;
-        for (final (text, size, weight, opacity) in all) {
+        for (final (i, (text, size, weight, opacity, _)) in all.indexed) {
           if (letters.hasMatch(text)) {
             units++;
             expect((size, weight), (14, FontWeight.w500), reason: text);
             expect(opacity, closeTo(onFeatured * 0.72, 0.001));
+            if (i > 0) {
+              expect(all[i - 1].$1, isNot(endsWith(' ')), reason: value);
+              expect(all[i - 1].$5, 2, reason: value);
+            }
           } else {
             expect(text, isNot(contains(RegExp(r'\p{L}', unicode: true))));
             expect((size, weight), (26, FontWeight.w600), reason: text);
           }
         }
         expect(units, 2, reason: value);
+        expect(figure(value), findsOneWidget);
       });
     }
 
-    testWidgets('the units of en, tr and ja', (tester) async {
-      Future<List<String>> unitsOf(String value) async {
-        await pumpComponent(
-          tester,
-          FeaturedCard(
-            form: FeaturedCardForm.block,
-            eyebrow: 'Done',
-            title: 'Push',
-            stats: [FeaturedStat('Duration', value)],
-          ),
-        );
-        return [
-          for (final p in pieces(tester))
-            if (p.$2 == 14) p.$1,
-        ];
+    testWidgets('the runs of en, tr and ja', (tester) async {
+      Future<List<(String, bool)>> runsOf(String value) async {
+        await pumpDuration(tester, value);
+        return runs(tester);
       }
 
-      expect(await unitsOf('1 h 12 min'), ['h', 'min']);
-      expect(await unitsOf('1 sa 12 dk'), ['sa', 'dk']);
-      expect(await unitsOf('1時間12分'), ['時間', '分']);
-      expect(await unitsOf('18'), isEmpty);
+      expect(await runsOf('1 h 12 min'), [
+        ('1', false),
+        ('h', true),
+        (' 12', false),
+        ('min', true),
+      ]);
+      expect(await runsOf('1 sa 12 dk'), [
+        ('1', false),
+        ('sa', true),
+        (' 12', false),
+        ('dk', true),
+      ]);
+      expect(await runsOf('1時間12分'), [
+        ('1', false),
+        ('時間', true),
+        ('12', false),
+        ('分', true),
+      ]);
+      expect(await runsOf('18'), [('18', false)]);
     });
   });
 }

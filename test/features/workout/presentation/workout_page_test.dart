@@ -667,7 +667,12 @@ void main() {
           ),
         ),
       );
-      expect(find.text('1 h 12 min'), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.label == '1 h 12 min',
+        ),
+        findsOneWidget,
+      );
       expect(find.text('Leg Press'), findsWidgets);
       expect(find.textContaining(' vs '), findsNothing);
     });

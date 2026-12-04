@@ -428,14 +428,13 @@ class FeaturedCard extends StatelessWidget {
                     Flexible(child: Text(eyebrow!, style: eyebrowStyle)),
                   ],
                 ),
-                if (title case final title?)
-                  Semantics(
-                    header: true,
-                    child: _OneLineTitle(
-                      title,
-                      style: text.headlineMedium!.copyWith(color: headInk),
-                    ),
+                Semantics(
+                  header: true,
+                  child: _OneLineTitle(
+                    title!,
+                    style: text.headlineMedium!.copyWith(color: headInk),
                   ),
+                ),
                 if (premiumTag case final label?)
                   Padding(
                     padding: const EdgeInsets.only(top: Gap.xs),
@@ -718,7 +717,9 @@ class FeaturedCard extends StatelessWidget {
 
   /// A summary figure: its digits, signs and separators in [big]; its
   /// letters are units ("h", "min", "時間") and draw small, quieter, on the
-  /// same baseline, a 2px gap before each run of them that no space precedes.
+  /// same baseline. The space before a unit is dropped and the character
+  /// before it gets a 2px letter spacing instead, so the figure stays one
+  /// paragraph, read as [value].
   Widget _figureText(String value, TextStyle big) {
     final unit = big.copyWith(
       fontSize: 14,
@@ -726,33 +727,43 @@ class FeaturedCard extends StatelessWidget {
       fontWeight: FontWeight.w500,
       color: big.color!.withValues(alpha: big.color!.a * 0.72),
     );
-    final spans = <InlineSpan>[];
-    final run = StringBuffer();
-    var inUnit = false;
-    var spaced = false;
-    void flush() {
-      if (run.isEmpty) return;
-      if (inUnit) {
-        if (spans.isNotEmpty && !spaced) {
-          spans.add(const WidgetSpan(child: SizedBox(width: 2)));
-        }
-        spans.add(TextSpan(text: run.toString(), style: unit));
-      } else {
-        spans.add(TextSpan(text: run.toString()));
-      }
-      spaced = run.toString().endsWith(' ');
-      run.clear();
-    }
-
+    final runs = <(String, bool)>[];
     for (final rune in value.runes) {
       final character = String.fromCharCode(rune);
-      final letter = _letter.hasMatch(character);
-      if (letter != inUnit) flush();
-      inUnit = letter;
-      run.write(character);
+      final isUnit = _letter.hasMatch(character);
+      if (runs.isNotEmpty && runs.last.$2 == isUnit) {
+        runs.last = (runs.last.$1 + character, isUnit);
+      } else {
+        runs.add((character, isUnit));
+      }
     }
-    flush();
-    return Text.rich(TextSpan(style: big, children: spans));
+    final spans = <TextSpan>[];
+    for (final (text, isUnit) in runs) {
+      if (isUnit && spans.isNotEmpty) {
+        final before = spans.removeLast();
+        final trimmed = before.text!.trimRight();
+        if (trimmed.isNotEmpty) {
+          final last = trimmed.substring(trimmed.length - 1);
+          final head = trimmed.substring(0, trimmed.length - 1);
+          if (head.isNotEmpty) {
+            spans.add(TextSpan(text: head, style: before.style));
+          }
+          spans.add(
+            TextSpan(
+              text: last,
+              style: (before.style ?? big).copyWith(letterSpacing: 2),
+            ),
+          );
+        }
+      }
+      spans.add(TextSpan(text: text, style: isUnit ? unit : null));
+    }
+    return Semantics(
+      label: value,
+      child: ExcludeSemantics(
+        child: Text.rich(TextSpan(style: big, children: spans)),
+      ),
+    );
   }
 
   Widget _origin(String origin, Color color, TextTheme text) {

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/core/widgets/featured_card.dart';
+import 'package:get_workout/features/workout/presentation/workout_text.dart';
+import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -123,12 +125,10 @@ Widget featuredSummary(BuildContext context) => _page(
 @widgetbook.UseCase(name: 'Summary block · unit letters', type: FeaturedCard)
 Widget featuredSummaryUnits(BuildContext context) {
   // Letters in a figure are units and draw small, in any language.
-  const durations = {
-    'en': '1 h 12 min',
-    'tr': '1 sa 12 dk',
-    'ja': '1時間12分',
-    'ko': '1시간 12분',
-    'de': '1 Std. 12 Min.',
+  final durations = {
+    for (final code in ['en', 'tr', 'ja', 'ko', 'de'])
+      code: lookupAppLocalizations(Locale(code))
+          .durationHours(const Duration(hours: 1, minutes: 12)),
   };
   final language = context.knobs.object.dropdown(
     label: 'Language',
