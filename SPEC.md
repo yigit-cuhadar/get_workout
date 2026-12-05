@@ -775,10 +775,12 @@ set by `tool/set_admin.sh` (Operations › Google access token).
 Looks live only in the two studios; design changes are made there. Studio
 rules: the forge's `workflow/design.md`. Here: only what was decided; what
 is owed is under Open.
-- GetWorkout Studio https://claude.ai/artifact/TjeuKdpPShook1CE8RAKkw (git:
-  `design/studio.html`): preset tokens, rules, components, every screen and
-  state. `lib/app/theme.dart` is hand-written to follow it; no tokens file.
-- MobileAppForge Studio https://claude.ai/artifact/3sVc23xpHbAVAA5kDqax61:
+- GetWorkout Studio, `design/studio.html` (an earlier account's published
+  copy: https://claude.ai/artifact/TjeuKdpPShook1CE8RAKkw): preset tokens,
+  rules, components, every screen and state. `lib/app/theme.dart` is
+  hand-written to follow it; no tokens file.
+- MobileAppForge Studio, the forge's `design/studio.html` (an earlier
+  account's published copy: https://claude.ai/artifact/3sVc23xpHbAVAA5kDqax61):
   shared Forge components; each card is that component's rule.
 
 Every batch's picks, with its canvas: `design/decisions.md`.
@@ -1021,7 +1023,7 @@ Looks and screen text are in the studio and ARB files.
   Purchase, renewal, restore to a new guest, cancellation and expiration are
   verified on prod via TestFlight.
 - **App Store listing** (screenshot canvas
-  https://claude.ai/artifact/EbzyhQps5J6xmubwaEjA48): name "GetWorkout: Gym &
+  `design/canvas/app-store-screenshots/`): name "GetWorkout: Gym &
   Fitness Log", subtitle "Workout tracker & programs", keywords
   "fitness,workout,exercise,lifting,training,bodybuilding,muscle,body,plan,
   strength,weight,planner,log", description led by exercises and programs,

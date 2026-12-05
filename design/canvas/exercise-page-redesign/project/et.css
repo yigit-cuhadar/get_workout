@@ -1,0 +1,31 @@
+/* Additions for the exercise screen review canvas. */
+.ph.full{height:auto}
+.ph.full .pg{overflow:visible;flex:none}
+.cb.soft{background:#E3E7EE;border-color:#E3E7EE}
+.cb.on{background:#222B38;border-color:#222B38;color:#fff}
+.hdr{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
+.hdr .ct{margin:0}
+.cnt{display:flex;gap:4px;align-items:center;font:400 13px/18px Geist,system-ui,sans-serif;color:#586273}
+.sh{font:600 13px/18px Geist,system-ui,sans-serif;color:#586273;margin:0 0 10px}
+.sh.next{margin-top:18px;padding-top:16px;border-top:1px solid #DCE0E7}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+.tg{font:500 12px/16px Geist,system-ui,sans-serif;padding:4px 8px;border-radius:6px;background:#E7EAEF;color:#3A4350}
+.mk{display:flex;gap:12px;align-items:center;font:400 14px/20px Geist,system-ui,sans-serif;margin:10px 0 0}
+.mk.first{margin-top:0}
+.mk span:not(.n){flex:1;min-width:0}
+.mk .n{flex:none;width:28px;height:28px}
+.n.bad{background:#F6E9E7;color:#8F3A30}
+.pl{flex:none;width:40px;height:40px;border-radius:50%;background:#E3E7EE;border:0;padding:0;display:grid;place-items:center}
+.c.caution{background:#F6EFE0;border-color:#E6D7B5}
+.c.caution .ct{color:#6B4E12;display:flex;gap:8px;align-items:center}
+.c.caution .bl{color:#4A3A14}
+.cues{display:flex;gap:8px;flex-wrap:wrap}
+.cue{font:500 13px/18px Geist,system-ui,sans-serif;padding:6px 12px;border-radius:8px;background:#E7EAEF;color:#101213}
+.sr{display:flex;justify-content:space-between;align-items:center;min-height:44px;border-top:1px solid #DCE0E7;font:400 15px/20px Geist,system-ui,sans-serif}
+.sr.first{border-top:0}
+.all{display:block;margin:10px 0 0;font:600 14px/20px Geist,system-ui,sans-serif;color:#222B38}
+.bar2{flex:none;padding:12px 16px;background:#fff;border-top:1px solid #DCE0E7}
+.abr{display:flex}
+.ct.ico{display:flex;gap:8px;align-items:center}
+.tip2{display:flex;gap:10px;align-items:flex-start;font:400 14px/20px Geist,system-ui,sans-serif;margin:8px 0 0}
+.tip2 svg{flex:none;margin-top:1px}

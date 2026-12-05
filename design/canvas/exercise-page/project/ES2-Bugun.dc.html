@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>ES2 Bugün: çip adları</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="gw.css">
+<link rel="stylesheet" href="es.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="b pick" style="width: 430px; height: 980px">
+<div class="oh"><p class="ot">Bugün <span class="tag">Seçildi</span></p><p class="on">Çipler "Hata 1", "Hata 2" diye numaralı. Hangi hata olduğu ancak çipe basınca metinden anlaşılır.</p></div>
+<div class="ph vp">
+<div class="ab"><button class="ic" aria-label="Geri"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#101213" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Front Squat</h1><button class="ic" aria-label="Egzersiz seçenekleri"><svg width="24" height="24" viewBox="0 0 24 24" fill="#101213" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button></div>
+<div class="pg">
+<div class="c" style="padding-top: 14px">
+<div class="seg"><span class="sel">Hareket</span><span>Kaslar</span></div>
+<div class="stage app" style="height: 264px"><img src="img/front_bad.png" style="width: 330px" alt="Front squat, hatalı yapılış: dirsekler düşük, kırmızı halkalarla işaretli"></div>
+<p class="warn">Hata: Dirsekleri düşürüp barın öne yuvarlanmasına izin vermek.</p>
+<div class="chips"><span class="chip">Doğru</span><span class="chip cur">Hata 1</span><span class="chip">Hata 2</span></div>
+<p class="leg" style="margin-top: 12px"><span class="dot" style="background: #3F7D62"></span><b>Ana</b> Ön bacak</p>
+<p class="leg"><span class="dot" style="background: #8FB3A0"></span><b>Yardımcı</b> Kalça, Karın, Bel</p></div>
+<div class="c"><div class="row first"><span>Ekipman</span><span>Halter</span></div><div class="row"><span>Seviye</span><span>Orta</span></div><div class="row"><span>Yapı</span><span>Çok eklemli</span></div><div class="row"><span>Hareket türü</span><span>Squat</span></div><div class="row last"><span>Taraf</span><span>İki taraf birlikte</span></div></div>
+</div>
+<img class="tb" src="img/tabbar.png" alt="Alt sekme çubuğu: Bugün, Programlar, Egzersizler (seçili), İlerleme, Profil">
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":980}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

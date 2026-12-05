@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>X6 A</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#222B38}a:hover{color:#586273}
+.seg{display:grid;gap:2px;padding:3px;border-radius:12px;background:#E7EAEF;font-size:13px}
+.seg span{height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#586273}
+.seg span.on{background:#FFFFFF;color:#101213;font-weight:600}
+.bx{background:#FFFFFF;border:1px solid #DCE0E7;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.bx .l{font-size:12px;color:#586273}
+.bx .v{font-family:'Geist Mono',monospace;font-size:18px;font-weight:600}
+.bx .c{font-family:'Geist Mono',monospace;font-size:12px;color:#586273}
+</style>
+</helmet>
+<div style="width: 430px; height: 700px; box-sizing: border-box; padding: 18px; background: #F1F3F6; font-family: Geist, system-ui, sans-serif; color: #101213; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 4px; min-height: 64px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600">A · Sonraki tarih menü çipi<span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #3F7D62; color: #FFFFFF">Öneri</span></div>
+<div style="font-size: 13px; color: #586273">Önceki tarih düz yazı kalır, sonraki tarih Forge çipinin menü biçimi ("Nov 17 ▾"); dokununca Later day listesi açılır.</div>
+</div>
+<div style="width: 394px; box-sizing: border-box; border: 2px solid #3F7D62; border-radius: 32px">
+<div style="width: 390px; height: 580px; background: #F1F3F6; border: 1px solid #DCE0E7; border-radius: 28px; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column">
+<div style="height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; flex-shrink: 0; font-size: 17px; font-weight: 600"><span style="width: 60px; display: flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#101213" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span><span>Body</span><span style="width: 60px"></span></div>
+<div style="padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 12px">
+<div class="seg" style="grid-template-columns: repeat(2, minmax(0, 1fr))"><span>Overview</span><span class="on">Compare</span></div>
+<div class="seg" style="grid-template-columns: repeat(3, minmax(0, 1fr))"><span class="on">Previous</span><span>First</span><span>Other date</span></div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 0 4px; font-family: 'Geist Mono', monospace; font-size: 13px; color: #586273">Nov 3 →<button style="height: 36px; padding: 0 12px; border: 1px solid #8B94A3; border-radius: 8px; background: #FFFFFF; color: #101213; font-family: Geist, system-ui, sans-serif; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 4px">Nov 17<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#101213" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div class="bx"><span class="l">Weight</span><span class="v">78.4 kg</span><span class="c">−1.2 kg</span></div>
+<div class="bx"><span class="l">Body fat</span><span class="v">18.1%</span><span class="c">−0.6%</span></div>
+<div class="bx"><span class="l">Lean mass</span><span class="v">64.2 kg</span><span class="c">−0.4 kg</span></div>
+<div class="bx"><span class="l">Fat mass</span><span class="v">14.2 kg</span><span class="c">−0.8 kg</span></div>
+<div class="bx"><span class="l">Waist</span><span class="v">84 cm</span><span class="c">−1.5 cm</span></div>
+<div class="bx"><span class="l">Chest</span><span class="v">102 cm</span><span class="c">+0.5 cm</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":700}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

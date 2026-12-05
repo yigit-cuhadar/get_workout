@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S3 A State card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#222B38}a:hover{color:#586273}
+.bd{box-sizing:border-box;padding:18px;background:#F1F3F6;font-family:Geist,system-ui,sans-serif;color:#101213;display:flex;flex-direction:column;gap:10px}
+.hd{display:flex;flex-direction:column;gap:4px;min-height:64px}
+.ht{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#3F7D62;color:#FFFFFF}
+.hn{font-size:13px;line-height:18px;color:#586273}
+.gr{display:grid;grid-template-columns:repeat(3,390px);gap:18px 16px;align-items:start}
+.cr{display:flex;flex-direction:column;gap:6px}
+.cap{font-size:12px;line-height:16px;color:#586273}
+.cap b{color:#101213;font-weight:600}
+.an{font-size:11px;line-height:14px;color:#2F6E73;font-family:'Geist Mono',monospace}
+.ph{width:390px;box-sizing:border-box;background:#F1F3F6;border:2px solid #3F7D62;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.ab{height:52px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600}
+.mn{padding:4px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.card{background:#FFFFFF;border:1px solid #DCE0E7;border-radius:16px;overflow:hidden}
+.li{min-height:52px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:15px;line-height:20px;border-top:1px solid #DCE0E7}
+.li:first-child{border-top:0}
+.g{flex-grow:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.sm{font-size:13px;line-height:18px;color:#586273}
+.cv{width:7px;height:7px;border-right:2px solid #586273;border-top:2px solid #586273;transform:rotate(45deg);margin-right:4px;flex-shrink:0}
+.sl{font-size:13px;line-height:18px;font-weight:600;color:#586273;padding:4px 4px 0}
+.ev{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 16px;gap:16px}
+.ev.c{padding:16px;gap:8px}
+.ic{width:44px;height:44px;border-radius:22px;background:#E7EAEF;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.et{font-size:15px;line-height:20px;font-weight:600}
+.btn{height:40px;box-sizing:border-box;border:0;border-radius:8px;padding:0 16px;font-family:inherit;font-size:14px;font-weight:600}
+.pri{background:#222B38;color:#FFFFFF}.sec{background:#E7EAEF;color:#101213}
+.pill{height:44px;border-radius:22px;background:#E7EAEF;display:flex;align-items:center;padding:0 16px;font-size:15px;color:#6E7787}
+.add{height:48px;border:1.5px dashed #8B94A3;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+</style>
+</helmet>
+<div class="bd" style="width: 1238px; height: 980px">
+<div class="hd">
+<div class="ht">A · EmptyView / ErrorView kart formu<span class="tag">Öneri</span></div>
+<div class="hn">Forge'a tek kart formu: sayfanın yerini tutan durum 24/16 boşluklu kartta, sayfadaki bir bölümün durumu kompakt kartta (16). Altı sarmalayıcı kalkar; Programs'taki boş durum da karta girer.</div>
+</div>
+<div class="gr">
+<div class="cr">
+<div class="cap"><b>Body</b></div>
+<div class="ph">
+<div class="ab" data-c="AppBar">Body</div>
+<div class="mn">
+<div class="card" data-c="EmptyErrorLoading">
+<div class="ev" data-c="EmptyErrorLoading">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#586273" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span class="et">No weigh-ins yet</span><span class="sm">Log your weight; body fat and measurements come from measurement days.</span></span>
+</div>
+</div>
+<div style="display: flex; gap: 10px"><button class="btn pri" style="flex: 1" data-c="Button">Log weight</button><button class="btn sec" style="flex: 1" data-c="Button">Measurement day</button></div>
+</div>
+</div>
+<div class="an">EmptyView kart · 24/16</div>
+</div>
+<div class="cr">
+<div class="cap"><b>Calendar</b></div>
+<div class="ph">
+<div class="ab" data-c="AppBar">Calendar</div>
+<div class="mn">
+<div class="sl" data-c="SectionLabel">Wed, Nov 18</div>
+<div class="card" data-c="EmptyErrorLoading">
+<div class="ev c" data-c="EmptyErrorLoading">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#586273" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span class="et">Nothing on this day</span><span class="sm">Finished workouts and cardio show here.</span></span>
+<button class="btn sec" data-c="Button">Log a past workout</button>
+</div>
+</div>
+</div>
+</div>
+<div class="an">EmptyView kart, kompakt · 16</div>
+</div>
+<div class="cr">
+<div class="cap"><b>Exercise list</b></div>
+<div class="ph">
+<div class="ab" data-c="AppBar">Exercises</div>
+<div class="mn">
+<div class="pill" data-c="SearchField">zercher</div>
+<div class="card" data-c="EmptyErrorLoading">
+<div class="ev" data-c="EmptyErrorLoading">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#586273" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span class="et">No exercises match</span><span class="sm">Try another search or fewer filters.</span></span>
+</div>
+</div>
+</div>
+</div>
+<div class="an">EmptyView kart · 24/16</div>
+</div>
+<div class="cr">
+<div class="cap"><b>Programs</b></div>
+<div class="ph">
+<div class="ab" data-c="AppBar">Programs</div>
+<div class="mn">
+<div class="card" data-c="ListRow">
+<div class="li" data-c="ListRow"><span class="g"><span>New program</span><span class="sm">Build your own week</span></span><span class="cv"></span></div>
+<div class="li" data-c="ListRow"><span class="g">Start an empty workout</span></div>
+</div>
+<div class="card" data-c="EmptyErrorLoading">
+<div class="ev" data-c="EmptyErrorLoading">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#586273" stroke-width="2" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M9 9h6M9 13h6"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span class="et">No programs yet</span><span class="sm">Start with a ready-made one or build your own.</span></span>
+</div>
+</div>
+</div>
+</div>
+<div class="an">EmptyView kart · 24/16 (yeni kart)</div>
+</div>
+<div class="cr">
+<div class="cap"><b>Program builder</b></div>
+<div class="ph">
+<div class="ab" data-c="AppBar">New program</div>
+<div class="mn">
+<div class="sl" data-c="SectionLabel">Day 1</div>
+<div class="card" data-c="EmptyErrorLoading">
+<div class="ev c" data-c="EmptyErrorLoading">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#586273" stroke-width="2" aria-hidden="true"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span class="et">No exercises on this day</span><span class="sm">Add exercises; they keep the order you set.</span></span>
+</div>
+</div>
+<div class="add" data-c="Button">+ Add exercises</div>
+</div>
+</div>
+<div class="an">EmptyView kart, kompakt · 16</div>
+</div>
+<div class="cr">
+<div class="cap"><b>Generator preview</b></div>
+<div class="ph">
+<div class="ab" data-c="AppBar">Your program</div>
+<div class="mn">
+<div class="card" data-c="EmptyErrorLoading">
+<div class="ev" data-c="EmptyErrorLoading">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A6473C" stroke-width="2" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/><path d="M4 4l16 16"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span class="et">Couldn't build the program</span><span class="sm">Check your connection and try again.</span></span>
+<button class="btn sec" style="background: transparent; border: 1px solid #8B94A3" data-c="Button">Retry</button>
+</div>
+</div>
+</div>
+</div>
+<div class="an">ErrorView kart · 40/32 → 24/16</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1238,"height":980}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

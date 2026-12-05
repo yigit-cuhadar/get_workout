@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>W10 set paneli</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#222B38}a:hover{color:#586273}
+button{font-family:inherit}
+.R{box-sizing:border-box;background:#F1F3F6;font-family:Geist,system-ui,sans-serif;color:#101213;display:flex;gap:80px;align-items:flex-start}
+.C{width:430px;box-sizing:border-box;padding:18px;display:flex;flex-direction:column;gap:10px}
+.H{display:flex;flex-direction:column;gap:4px;min-height:58px}
+.Ht{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.T{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#3F7D62;color:#fff}
+.N{font-size:13px;color:#586273;line-height:18px}
+.G{width:394px;box-sizing:border-box;border:2px solid #3F7D62;border-radius:32px}
+.P{width:390px;box-sizing:border-box;background:#F1F3F6;border:1px solid #DCE0E7;border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.A{height:52px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 6px;font-size:17px;font-weight:600;text-align:center}
+.A button{width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;padding:0}
+.B{padding:4px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.S{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#E7EAEF;border-radius:10px;padding:3px;font-size:14px;text-align:center}
+.S span{line-height:30px;color:#586273}
+.S .on{background:#fff;border-radius:8px;font-weight:600;color:#101213}
+.L{font-size:13px;font-weight:600;color:#586273;padding:8px 0 0}
+.SP{background:#fff;border:1px solid #DCE0E7;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.m{font-family:'Geist Mono',monospace}
+.mu{color:#586273}
+.st{background:#E7EAEF;border-radius:28px;height:56px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 6px}
+.sb{width:44px;height:44px;border-radius:50%;border:0;background:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.sv{display:flex;flex-direction:column;align-items:center;line-height:18px}
+.btn{height:52px;border-radius:12px;border:0;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.bp{background:#222B38;color:#fff}
+.lc{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid #DCE0E7;background:#F1F3F6;color:#101213;display:flex;align-items:center;gap:6px}
+.Tb{height:60px;background:#fff;border-top:1px solid #DCE0E7;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));font-size:11px;color:#6E7787;text-align:center;align-items:center;margin-top:auto}
+.Tb b{color:#222B38}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+</style>
+</helmet>
+<div class="R" style="width: 940px; height: 700px">
+
+<div class="C">
+<div class="H"><div class="Ht">Bugün</div><div class="N">Boş değer "–"; geçen seferi doldurmak için iki stepper'a ayrı ayrı dokunuluyor.</div></div>
+<div class="P" style="height: 560px">
+<div class="A"><button aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101213" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span>Widget gallery</span><span></span></div>
+<div class="B">
+<div class="S"><span class="on">Bugün</span><span>A</span></div>
+<div class="L">Workout · set panel</div>
+<div class="SP">
+<div class="row"><span style="font-size: 17px; font-weight: 600">Leg Press · Set 2 of 3</span><svg width="20" height="20" viewBox="0 0 24 24" fill="#586273" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div class="st"><button class="sb" aria-label="Less weight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101213" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="sv"><span class="m" style="font-size: 18px">–</span><span class="mu" style="font-size: 12px">kg</span></span><button class="sb" aria-label="More weight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101213" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="st"><button class="sb" aria-label="Fewer reps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101213" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="sv"><span class="m" style="font-size: 18px">–</span><span class="mu" style="font-size: 12px">reps</span></span><button class="sb" aria-label="More reps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101213" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+</div>
+<button class="btn bp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Log set</button>
+</div>
+</div>
+<div class="Tb"><span>Today</span><span>Programs</span><span>Exercises</span><span>Progress</span><b>Profile</b></div>
+</div>
+</div>
+
+<div class="C">
+<div class="H"><div class="Ht">A · "Geçen sefer" ve "önceki set" çipleri<span class="T">Öneri</span></div><div class="N">Başlığın altında iki çip: dokununca kg ve tekrar birlikte dolar; Log set ikinci dokunuş.</div></div>
+<div class="G"><div class="P" style="height: 560px">
+<div class="A"><button aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101213" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span>Widget gallery</span><span></span></div>
+<div class="B">
+<div class="S"><span>Bugün</span><span class="on">A</span></div>
+<div class="L">Workout · set panel</div>
+<div class="SP">
+<div class="row"><span style="font-size: 17px; font-weight: 600">Leg Press · Set 2 of 3</span><svg width="20" height="20" viewBox="0 0 24 24" fill="#586273" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+<div style="display: flex; gap: 8px"><button class="lc"><span class="mu">Last time</span><span class="m">100 × 10</span></button><button class="lc"><span class="mu">Set 1</span><span class="m">100 × 11</span></button></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div class="st"><button class="sb" aria-label="Less weight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101213" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="sv"><span class="m" style="font-size: 18px">–</span><span class="mu" style="font-size: 12px">kg</span></span><button class="sb" aria-label="More weight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101213" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="st"><button class="sb" aria-label="Fewer reps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101213" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="sv"><span class="m" style="font-size: 18px">–</span><span class="mu" style="font-size: 12px">reps</span></span><button class="sb" aria-label="More reps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101213" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+</div>
+<button class="btn bp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Log set</button>
+</div>
+</div>
+<div class="Tb"><span>Today</span><span>Programs</span><span>Exercises</span><span>Progress</span><b>Profile</b></div>
+</div></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":940,"height":700}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

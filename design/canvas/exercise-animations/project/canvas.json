@@ -1,0 +1,23 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-11-25T20:20:00Z"},"title":"GetWorkout · Hareket animasyonları","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":430,"h":2300,"title":"HA1 · Bugün"},
+"HA1-B.dc.html":{"x":510,"y":0,"w":430,"h":2440,"title":"HA1 · B · Doğru yapılış ve hatalar (Seçildi)"},
+"HA2-Bugun.dc.html":{"x":0,"y":2900,"w":430,"h":2300,"title":"HA2 · Bugün"},
+"HA2-C.dc.html":{"x":510,"y":2900,"w":430,"h":2440,"title":"HA2 · C · Tek kart, iki sekme (Seçildi)"},
+"HA3-A.dc.html":{"x":0,"y":6120,"w":430,"h":980,"title":"HA3 · A · Çipler (Seçildi)"},
+"HA4-Bugun.dc.html":{"x":0,"y":7560,"w":430,"h":980,"title":"HA4 · Bugün"},
+"HA4-A.dc.html":{"x":510,"y":7560,"w":430,"h":980,"title":"HA4 · A · İzle düğmesi (Seçildi)"},
+"HA4-A2.dc.html":{"x":1020,"y":7560,"w":430,"h":980,"title":"HA4 · A · Düğmeye dokununca"}
+},
+"order":["Main.dc.html","HA1-B.dc.html","HA2-Bugun.dc.html","HA2-C.dc.html","HA3-A.dc.html","HA4-Bugun.dc.html","HA4-A.dc.html","HA4-A2.dc.html"],
+"notes":{
+"t1":{"x":0,"y":-300,"text":"HA1 · Hangi animasyonlar yapılsın?","kind":"title1","maxW":1450},
+"s1":{"x":-640,"y":0,"w":560,"text":"Seçildi (25 Kasım 2026): B, hatalar baştan birlikte. Her hareketin doğru yapılışı ve pozla gösterilebilen hataları aynı partide yapılır. Katalogda 419 hareket ve 852 hata var."},
+"t2":{"x":0,"y":2600,"text":"HA2 · Egzersiz detayında nerede dursun?","kind":"title1","maxW":1960},
+"s2":{"x":-640,"y":2900,"w":560,"text":"Seçildi (25 Kasım 2026): C, tek kart ve iki sekme. \"Hareket\" sekmesinde animasyon, \"Kaslar\" sekmesinde bugünkü Ön ve Arka modeller. Sayfanın kalanı aynı; hiçbir bölüm kalkmıyor."},
+"t3":{"x":0,"y":5820,"text":"HA3 · Hata nasıl gösterilsin?","kind":"title1","maxW":1450},
+"s3":{"x":-640,"y":6120,"w":560,"text":"Seçildi (25 Kasım 2026): A, çipler. Animasyonun altında \"Doğru\" ve her hata için bir çip; seçilen hata aynı yerde oynar, hatalı bölge kırmızı halkayla işaretli, yazısı altında."},
+"t4":{"x":0,"y":7260,"text":"HA4 · Antrenman sırasında","kind":"title1","maxW":1960},
+"s4":{"x":-640,"y":7560,"w":560,"text":"Seçildi (25 Kasım 2026): A, izle düğmesi. Açık kartta ⋯'nin yanında oynat düğmesi; dokununca alttan açılan sayfada hareket ve ipuçları. Antrenman ekranını koddan çizdim; gerçek ekrandan küçük farkları olabilir."}
+},
+"designSystems":[]}

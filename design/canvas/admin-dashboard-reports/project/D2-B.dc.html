@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixed 30 days</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 520px; box-sizing: border-box; border: 1px solid #cfd5dd; background: #f4f5f7; font-family: Inter, system-ui, sans-serif; color: #1f2733; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="font-size: 14px; color: #5b6472; flex-grow: 1">Production · last 30 days · updated nightly</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="10">
+<div style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #5b6472">{{t.label}}</span>
+<span style="font-size: 26px; font-weight: 700">{{t.value}}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: #5b6472">One period, no comparison: simpler, but a drop only shows if you remember last week's number.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":520}}'>
+class Component extends DCLogic {
+renderVals() {
+const tiles = [['Daily active users','1,180'],['Monthly active users','6,420'],['New users','2,310'],['Onboarding completed','71%'],['First workout','44%'],
+['Workouts completed','9,870'],['Trial starts','164'],['Paid conversion','4.1%'],['MRR','$1,240'],['Crash-free users','99.6%']].map(([label,value]) => ({label,value}));
+return { tiles };
+}
+}
+</script>
+</body>
+</html>

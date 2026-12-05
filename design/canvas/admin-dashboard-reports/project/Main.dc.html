@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard, one page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3b4656}a:hover{color:#1f2733}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1460px; box-sizing: border-box; border: 3px solid #2f6b4f; background: #f4f5f7; font-family: Inter, system-ui, sans-serif; color: #1f2733; display: flex; flex-direction: column">
+<header style="height: 64px; flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #dfe3e8; display: flex; align-items: center; padding: 0 24px; gap: 8px">
+<span style="font-size: 20px; font-weight: 600; flex-grow: 1">Dashboard</span>
+<span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dcebe3; color: #1f4d38; margin-right: 16px">Öneri</span>
+<span style="padding: 8px 12px; font-size: 14px; font-weight: 600; color: #8a94a3">Dashboard</span>
+<a href="#" style="padding: 8px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Exercises</a>
+<a href="#" style="padding: 8px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Programs</a>
+<a href="#" style="padding: 8px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Announcements</a>
+<a href="#" style="padding: 8px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Feedback</a>
+<span style="font-size: 14px; color: #5b6472; margin-left: 16px">[ADMIN EMAIL]</span>
+<a href="#" style="padding: 8px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Sign out</a>
+</header>
+<main style="flex-grow: 1; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="font-size: 14px; color: #5b6472; flex-grow: 1">Production · updated nightly · last day: yesterday</span>
+<div style="display: flex; border: 1px solid #cfd5dd; border-radius: 10px; overflow: hidden; background: #fff">
+<span style="padding: 8px 14px; font-size: 13px; font-weight: 600">7 days</span>
+<span style="padding: 8px 14px; font-size: 13px; font-weight: 600; background: #212a37; color: #fff">30 days</span>
+<span style="padding: 8px 14px; font-size: 13px; font-weight: 600">90 days</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="10">
+<div style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #5b6472">{{t.label}}</span>
+<span style="font-size: 26px; font-weight: 700">{{t.value}}</span>
+<span style="font-size: 12px; font-weight: 600; color: {{t.color}}">{{t.delta}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<section style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Growth · daily active and new users</h2>
+<div style="height: 200px; display: flex; align-items: flex-end; gap: 4px; border-bottom: 1px solid #dfe3e8">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="30">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 100%">
+<div style="height: {{b.a}}px; background: #8a9bb0; border-radius: 3px 3px 0 0"></div>
+<div style="height: {{b.n}}px; background: #3b4656"></div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 16px; font-size: 12px; color: #5b6472"><span>■ Returning</span><span style="color: #3b4656">■ New</span></div>
+</section>
+<section style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Funnel · new users of the period</h2>
+<sc-for list="{{funnel}}" as="f" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 170px minmax(0, 1fr) 60px; gap: 10px; align-items: center; font-size: 13px">
+<span>{{f.label}}</span>
+<div style="height: 22px; background: #eef0f3; border-radius: 6px"><div style="height: 22px; width: {{f.w}}; background: #3b4656; border-radius: 6px"></div></div>
+<span style="text-align: right; font-weight: 600">{{f.pct}}</span>
+</div>
+</sc-for>
+</section>
+<section style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Retention · weekly install cohorts</h2>
+<div style="display: grid; grid-template-columns: 120px 80px repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 13px">
+<span style="color: #5b6472">Week</span><span style="color: #5b6472">Users</span><span style="color: #5b6472">Day 1</span><span style="color: #5b6472">Day 7</span><span style="color: #5b6472">Day 30</span>
+<sc-for list="{{cohorts}}" as="c" hint-placeholder-count="5">
+<span>{{c.week}}</span><span>{{c.users}}</span>
+<span style="padding: 6px; border-radius: 6px; background: #dfe5ec">{{c.d1}}</span>
+<span style="padding: 6px; border-radius: 6px; background: #e9edf2">{{c.d7}}</span>
+<span style="padding: 6px; border-radius: 6px; background: #f1f3f6">{{c.d30}}</span>
+</sc-for>
+</div>
+</section>
+<section style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Revenue · from RevenueCat</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 13px">
+<div style="padding: 12px; border-radius: 10px; background: #f4f5f7; display: flex; flex-direction: column; gap: 4px"><span style="color: #5b6472">MRR</span><span style="font-size: 20px; font-weight: 700">$1,240</span></div>
+<div style="padding: 12px; border-radius: 10px; background: #f4f5f7; display: flex; flex-direction: column; gap: 4px"><span style="color: #5b6472">Revenue, 30 days</span><span style="font-size: 20px; font-weight: 700">$1,515</span></div>
+<div style="padding: 12px; border-radius: 10px; background: #f4f5f7; display: flex; flex-direction: column; gap: 4px"><span style="color: #5b6472">Active subscriptions</span><span style="font-size: 20px; font-weight: 700">212</span></div>
+<div style="padding: 12px; border-radius: 10px; background: #f4f5f7; display: flex; flex-direction: column; gap: 4px"><span style="color: #5b6472">Active trials</span><span style="font-size: 20px; font-weight: 700">38</span></div>
+</div>
+<span style="font-size: 12px; color: #5b6472">Annual 64% · Monthly 36% · Paywall layout a</span>
+</section>
+<section style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Usage · what people do</h2>
+<sc-for list="{{usage}}" as="u" hint-placeholder-count="6">
+<div style="display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #eef0f3"><span>{{u.label}}</span><span style="font-weight: 600">{{u.value}}</span></div>
+</sc-for>
+</section>
+<section style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Quality · from Crashlytics</h2>
+<div style="display: flex; gap: 10px; font-size: 13px">
+<div style="flex: 1; padding: 12px; border-radius: 10px; background: #f4f5f7; display: flex; flex-direction: column; gap: 4px"><span style="color: #5b6472">Crash-free users</span><span style="font-size: 20px; font-weight: 700">99.6%</span></div>
+<div style="flex: 1; padding: 12px; border-radius: 10px; background: #f4f5f7; display: flex; flex-direction: column; gap: 4px"><span style="color: #5b6472">Handled errors</span><span style="font-size: 20px; font-weight: 700">41</span></div>
+</div>
+<div style="font-size: 13px; display: flex; flex-direction: column; gap: 6px">
+<span style="color: #5b6472">Top issues</span>
+<span>RangeError in workout_summary · 12 users</span>
+<span>TimeoutException in sync · 7 users</span>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1460}}'>
+class Component extends DCLogic {
+renderVals() {
+const up = '#2f6b4f', down = '#9a3f2b';
+const tiles = [
+['Daily active users','1,180','▲ 8% vs previous 30 days',up],
+['Monthly active users','6,420','▲ 12%',up],
+['New users','2,310','▲ 5%',up],
+['Onboarding completed','71%','▼ 2 pts',down],
+['First workout','44%','▲ 3 pts',up],
+['Workouts completed','9,870','▲ 10%',up],
+['Trial starts','164','▲ 9%',up],
+['Paid conversion','4.1%','▲ 0.3 pts',up],
+['MRR','$1,240','▲ 6%',up],
+['Crash-free users','99.6%','▼ 0.1 pts',down]
+].map(([label,value,delta,color]) => ({label,value,delta,color}));
+const bars = Array.from({length: 30}, (_, i) => ({ a: 90 + Math.round(40 * Math.sin(i / 3)) + i * 2, n: 18 + (i * 7) % 14 }));
+const funnel = [['Installed','100%',100],['Onboarding complete','71%',71],['First workout','44%',44],['Paywall seen','40%',40],['Trial started','7.1%',7.1],['Paid','4.1%',4.1]]
+.map(([label,pct,w]) => ({label,pct,w: Math.max(w,1.5) + '%'}));
+const cohorts = [['Oct 26','512','41%','22%','11%'],['Nov 2','548','43%','23%','—'],['Nov 9','601','40%','21%','—'],['Nov 16','589','44%','—','—']]
+.map(([week,users,d1,d7,d30]) => ({week,users,d1,d7,d30}));
+const usage = [['Program starts','620'],['Workouts per active user','3.4'],['Custom exercises created','140'],['Weights logged','58,200'],['Most started program','[PROGRAM NAME]'],['Notifications opened','1,020']]
+.map(([label,value]) => ({label,value}));
+return { tiles, bars, funnel, cohorts, usage };
+}
+}
+</script>
+</body>
+</html>

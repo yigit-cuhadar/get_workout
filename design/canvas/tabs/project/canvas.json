@@ -1,0 +1,383 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-18T18:30:00Z"
+ },
+ "title": "Sayfalar · 4",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1250,
+   "h": 1450,
+   "title": "P0 · Bugün"
+  },
+  "P0-A.dc.html": {
+   "x": 1330,
+   "y": 0,
+   "w": 1250,
+   "h": 1450,
+   "title": "P0 · A · Her sekmenin tek işi · Öneri"
+  },
+  "P0-B.dc.html": {
+   "x": 2660,
+   "y": 0,
+   "w": 1250,
+   "h": 1450,
+   "title": "P0 · B · Today haftanın özeti"
+  },
+  "P1-Bugun.dc.html": {
+   "x": 0,
+   "y": 2190,
+   "w": 840,
+   "h": 1150,
+   "title": "P1 · Bugün"
+  },
+  "P1-A.dc.html": {
+   "x": 920,
+   "y": 2190,
+   "w": 840,
+   "h": 1150,
+   "title": "P1 · A · Yalnız Progress’te · Öneri"
+  },
+  "P1-B.dc.html": {
+   "x": 1840,
+   "y": 2190,
+   "w": 840,
+   "h": 1150,
+   "title": "P1 · B · Yalnız Today’de"
+  },
+  "P2-Bugun.dc.html": {
+   "x": 0,
+   "y": 4080,
+   "w": 840,
+   "h": 1200,
+   "title": "P2 · Bugün"
+  },
+  "P2-A.dc.html": {
+   "x": 920,
+   "y": 4080,
+   "w": 840,
+   "h": 1200,
+   "title": "P2 · A · Progress’te tek kart · Öneri"
+  },
+  "P2-B.dc.html": {
+   "x": 1840,
+   "y": 4080,
+   "w": 840,
+   "h": 1200,
+   "title": "P2 · B · Yalnız Today’de"
+  },
+  "P3-Bugun.dc.html": {
+   "x": 0,
+   "y": 6020,
+   "w": 840,
+   "h": 1450,
+   "title": "P3 · Bugün"
+  },
+  "P3-A.dc.html": {
+   "x": 920,
+   "y": 6020,
+   "w": 840,
+   "h": 1450,
+   "title": "P3 · A · Yalnız Today’de · Öneri"
+  },
+  "P3-B.dc.html": {
+   "x": 1840,
+   "y": 6020,
+   "w": 840,
+   "h": 1450,
+   "title": "P3 · B · Yalnız Programs’ta"
+  },
+  "P4-Bugun.dc.html": {
+   "x": 0,
+   "y": 8210,
+   "w": 840,
+   "h": 1500,
+   "title": "P4 · Bugün"
+  },
+  "P4-A.dc.html": {
+   "x": 920,
+   "y": 8210,
+   "w": 840,
+   "h": 1500,
+   "title": "P4 · A · Today’de sorulur · Öneri"
+  },
+  "P4-B.dc.html": {
+   "x": 1840,
+   "y": 8210,
+   "w": 840,
+   "h": 1500,
+   "title": "P4 · B · Programs’ta sorulur"
+  },
+  "P5-Bugun.dc.html": {
+   "x": 0,
+   "y": 10450,
+   "w": 840,
+   "h": 1150,
+   "title": "P5 · Bugün"
+  },
+  "P5-A.dc.html": {
+   "x": 920,
+   "y": 10450,
+   "w": 840,
+   "h": 1150,
+   "title": "P5 · A · Yalnız Today’de · Öneri"
+  },
+  "P5-B.dc.html": {
+   "x": 1840,
+   "y": 10450,
+   "w": 840,
+   "h": 1150,
+   "title": "P5 · B · Yalnız Progress’te"
+  },
+  "P6-Bugun.dc.html": {
+   "x": 0,
+   "y": 12340,
+   "w": 840,
+   "h": 1080,
+   "title": "P6 · Bugün"
+  },
+  "P6-A.dc.html": {
+   "x": 920,
+   "y": 12340,
+   "w": 840,
+   "h": 1080,
+   "title": "P6 · A · Liste Programs’ta · Öneri"
+  },
+  "P6-B.dc.html": {
+   "x": 1840,
+   "y": 12340,
+   "w": 840,
+   "h": 1080,
+   "title": "P6 · B · Davet Today’de"
+  },
+  "P7-Bugun.dc.html": {
+   "x": 0,
+   "y": 14160,
+   "w": 1250,
+   "h": 1450,
+   "title": "P7 · Bugün"
+  },
+  "P7-A.dc.html": {
+   "x": 1330,
+   "y": 14160,
+   "w": 1250,
+   "h": 1450,
+   "title": "P7 · A · Hep Today’de · Öneri"
+  },
+  "P7-B.dc.html": {
+   "x": 2660,
+   "y": 14160,
+   "w": 1250,
+   "h": 1450,
+   "title": "P7 · B · Yalnız Programs’ta"
+  },
+  "P8-Bugun.dc.html": {
+   "x": 0,
+   "y": 16350,
+   "w": 840,
+   "h": 2400,
+   "title": "P8 · Bugün"
+  },
+  "P8-A.dc.html": {
+   "x": 920,
+   "y": 16350,
+   "w": 840,
+   "h": 2400,
+   "title": "P8 · A · Yalnız Profile’da · Öneri"
+  },
+  "P8-B.dc.html": {
+   "x": 1840,
+   "y": 16350,
+   "w": 840,
+   "h": 2400,
+   "title": "P8 · B · Yalnız Today’de"
+  },
+  "PS-Sonuc.dc.html": {
+   "x": 0,
+   "y": 19490,
+   "w": 1250,
+   "h": 1330,
+   "title": "P-son · Sonuç · Öneriler birlikte"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "P0-A.dc.html",
+  "P0-B.dc.html",
+  "P1-Bugun.dc.html",
+  "P1-A.dc.html",
+  "P1-B.dc.html",
+  "P2-Bugun.dc.html",
+  "P2-A.dc.html",
+  "P2-B.dc.html",
+  "P3-Bugun.dc.html",
+  "P3-A.dc.html",
+  "P3-B.dc.html",
+  "P4-Bugun.dc.html",
+  "P4-A.dc.html",
+  "P4-B.dc.html",
+  "P5-Bugun.dc.html",
+  "P5-A.dc.html",
+  "P5-B.dc.html",
+  "P6-Bugun.dc.html",
+  "P6-A.dc.html",
+  "P6-B.dc.html",
+  "P7-Bugun.dc.html",
+  "P7-A.dc.html",
+  "P7-B.dc.html",
+  "P8-Bugun.dc.html",
+  "P8-A.dc.html",
+  "P8-B.dc.html",
+  "PS-Sonuc.dc.html"
+ ],
+ "notes": {
+  "tP0": {
+   "x": 0,
+   "y": -460,
+   "text": "P0 · Sekmeler nasıl bölünsün?",
+   "kind": "title1",
+   "maxW": 3910
+  },
+  "iP0": {
+   "x": 0,
+   "y": -330,
+   "w": 3910,
+   "size": "m",
+   "text": "Today, Progress ve Programs bugün böyle (kesikli kutu: aynı bilgi ya da giriş başka sekmede de var). Önce genel bölüşüm: her sekmenin tek bir işi mi olsun, yoksa Today bu haftanın özet panosu mu kalsın? Ayrıntılar P1–P8’de tek tek sorulur."
+  },
+  "tP1": {
+   "x": 0,
+   "y": 1730,
+   "text": "P1 · Hafta şeridi nerede?",
+   "kind": "title1",
+   "maxW": 2680
+  },
+  "iP1": {
+   "x": 0,
+   "y": 1860,
+   "w": 2680,
+   "size": "m",
+   "text": "Aynı WeekCard iki sekmede: Today’de “This week”, Progress’te “Calendar”; ikisi de takvimi açar. (Programs bandındaki gün satırları planın parçası, yerinde kalır.) Karar: şerit hangi sekmede?"
+  },
+  "tP2": {
+   "x": 0,
+   "y": 3620,
+   "text": "P2 · Bu haftanın setleri nerede?",
+   "kind": "title1",
+   "maxW": 2680
+  },
+  "iP2": {
+   "x": 0,
+   "y": 3750,
+   "w": 2680,
+   "size": "m",
+   "text": "Today “Sets this week” (en çok çalışan dört kas, toplam) ve Progress “Weekly volume” (planlanana karşı toplam, bant sayıları) aynı haftayı sayar, ikisi de Weekly volume’u açar. Programs’taki “Weekly sets in this program” plan olduğu için kalır."
+  },
+  "tP3": {
+   "x": 0,
+   "y": 5560,
+   "text": "P3 · Program günü nereden başlar?",
+   "kind": "title1",
+   "maxW": 2680
+  },
+  "iP3": {
+   "x": 0,
+   "y": 5690,
+   "w": 2680,
+   "size": "m",
+   "text": "Sıradaki gün iki sekmede “Start Push” ile duruyor: Today’nin öne çıkan bloğu ve Programs’taki aktif program bandı. Karar: Start hangi sekmede kalsın?"
+  },
+  "tP4": {
+   "x": 0,
+   "y": 7750,
+   "text": "P4 · Kaçırılan gün nerede sorulur?",
+   "kind": "title1",
+   "maxW": 2680
+  },
+  "iP4": {
+   "x": 0,
+   "y": 7880,
+   "w": 2680,
+   "size": "m",
+   "text": "Ayrı bir durum: Çarşamba’daki Legs kaçırılmış. Today ve Programs aynı soruyu (Do it today, Move to Monday, Skip) birlikte soruyor. Karar: soru tek yerde mi sorulsun, hangisinde?"
+  },
+  "tP5": {
+   "x": 0,
+   "y": 9990,
+   "text": "P5 · Adımlar nerede?",
+   "kind": "title1",
+   "maxW": 2680
+  },
+  "iP5": {
+   "x": 0,
+   "y": 10120,
+   "w": 2680,
+   "size": "m",
+   "text": "Bugünün adımları iki kartta: Today’de rakam ve “to go”, Progress’te “6,240 / 10,000” ve çubuk; ikisi de Steps sayfasını açar (haftalık ve 30 günlük grafik orada). Karar: kart hangi sekmede?"
+  },
+  "tP6": {
+   "x": 0,
+   "y": 11880,
+   "text": "P6 · Aktif program yokken yollar nerede?",
+   "kind": "title1",
+   "maxW": 2680
+  },
+  "iP6": {
+   "x": 0,
+   "y": 12010,
+   "w": 2680,
+   "size": "m",
+   "text": "Ayrı bir durum: aktif program yok, iki kayıtlı program var (#151’deki K14 B metni). Today’nin kartı ve Programs’ın kartı + listesi aynı yolları gösteriyor (programlar, Generate, boş antrenman). Karar: yolların tam listesi hangi sekmede?"
+  },
+  "tP7": {
+   "x": 0,
+   "y": 13700,
+   "text": "P7 · Boş antrenman nereden başlar?",
+   "kind": "title1",
+   "maxW": 3910
+  },
+  "iP7": {
+   "x": 0,
+   "y": 13830,
+   "w": 3910,
+   "size": "m",
+   "text": "“Start empty workout” üç yerde: Today’nin dinlenme günü kartında, programsız kartında ve Programs listesinde; antrenman gününde Today’de hiç yok. Karar: tek yeri neresi?"
+  },
+  "tP8": {
+   "x": 0,
+   "y": 15890,
+   "text": "P8 · Hesaplayıcılar nerede?",
+   "kind": "title1",
+   "maxW": 2680
+  },
+  "iP8": {
+   "x": 0,
+   "y": 16020,
+   "w": 2680,
+   "size": "m",
+   "text": "Hesaplayıcılar Today’de çipli bir kart, Profile’da More grubunda bir satır; ikisi aynı listeyi açar. Antrenmanla ya da gidişatla ilgili değiller, bir araç. Karar: hangi sekmede kalsın?"
+  },
+  "tPS": {
+   "x": 0,
+   "y": 19030,
+   "text": "P-son · Önerilerle üç sekme",
+   "kind": "title1",
+   "maxW": 1250
+  },
+  "iPS": {
+   "x": 0,
+   "y": 19160,
+   "w": 1250,
+   "size": "m",
+   "text": "P0–P8’de “Öneri” seçilirse sekmeler böyle olur. Kaçırılan gün (P4) ve programsız durum (P6) kendi satırlarında; Profile yalnız Calculators satırını tutar."
+  }
+ },
+ "designSystems": []
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Retention cohorts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 620px; box-sizing: border-box; border: 3px solid #2f6b4f; background: #f4f5f7; font-family: Inter, system-ui, sans-serif; color: #1f2733; padding: 24px">
+<section style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600; flex-grow: 1">Retention · weekly install cohorts</h2>
+<span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dcebe3; color: #1f4d38">Öneri</span>
+</div>
+<div style="display: grid; grid-template-columns: 160px 100px repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 14px">
+<span style="color: #5b6472; font-size: 12px">Install week</span><span style="color: #5b6472; font-size: 12px">Users</span><span style="color: #5b6472; font-size: 12px">Day 1</span><span style="color: #5b6472; font-size: 12px">Day 7</span><span style="color: #5b6472; font-size: 12px">Day 30</span>
+<sc-for list="{{cohorts}}" as="c" hint-placeholder-count="8">
+<span>{{c.week}}</span><span>{{c.users}}</span>
+<span style="padding: 8px; border-radius: 6px; background: #d6dee8">{{c.d1}}</span>
+<span style="padding: 8px; border-radius: 6px; background: #e4e9ef">{{c.d7}}</span>
+<span style="padding: 8px; border-radius: 6px; background: #eff2f5">{{c.d30}}</span>
+</sc-for>
+</div>
+<span style="font-size: 12px; color: #5b6472">A cell stays empty until the cohort is old enough. Shows the last 8 weeks, whatever the period picker says.</span>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":620}}'>
+class Component extends DCLogic {
+renderVals() {
+const cohorts = [['Sep 28','470','39%','20%','10%'],['Oct 5','488','40%','21%','10%'],['Oct 12','455','38%','19%','9%'],['Oct 19','530','42%','22%','11%'],['Oct 26','512','41%','22%','11%'],['Nov 2','548','43%','23%','—'],['Nov 9','601','40%','21%','—'],['Nov 16','589','44%','—','—']]
+.map(([week,users,d1,d7,d30]) => ({week,users,d1,d7,d30}));
+return { cohorts };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S6 A All SetBubble</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#222B38}a:hover{color:#586273}
+.bd{box-sizing:border-box;padding:18px;background:#F1F3F6;font-family:Geist,system-ui,sans-serif;color:#101213;display:flex;flex-direction:column;gap:10px}
+.hd{display:flex;flex-direction:column;gap:4px;min-height:64px}
+.ht{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#3F7D62;color:#FFFFFF}
+.hn{font-size:13px;line-height:18px;color:#586273}
+.gr{display:grid;grid-template-columns:repeat(2,390px);gap:18px 16px;align-items:start}
+.cr{display:flex;flex-direction:column;gap:6px}
+.cap{font-size:12px;line-height:16px;color:#586273}
+.cap b{color:#101213;font-weight:600}
+.an{font-size:11px;line-height:14px;color:#2F6E73;font-family:'Geist Mono',monospace}
+.ph{width:390px;box-sizing:border-box;background:#F1F3F6;border:2px solid #3F7D62;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.mn{padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.card{background:#FFFFFF;border:1px solid #DCE0E7;border-radius:16px;overflow:hidden}
+.pd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.sm{font-size:13px;line-height:18px;color:#586273}
+.row{display:flex;align-items:center;gap:10px}
+.b{box-sizing:border-box;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Geist Mono',monospace;flex-shrink:0;color:#101213}
+.b48{width:48px;height:48px;font-size:15px}
+.b28{width:28px;height:28px;font-size:11px}
+.done{background:#222B38;color:#FFFFFF}
+.cur{border:2.5px solid #222B38}
+.pen{border:1.5px solid #8B94A3;background:#FFFFFF}
+.wu{border:1.5px dashed #8B94A3;background:#FFFFFF}
+.let{background:#E7EAEF;font-weight:500}
+.tr{min-height:42px;display:flex;align-items:center;gap:10px;padding:0 16px;border-top:1px solid #DCE0E7;font-family:'Geist Mono',monospace;font-size:15px}
+.mr{min-height:44px;display:flex;align-items:center;gap:10px;padding:0 4px;border-top:1px solid #DCE0E7;font-size:14px}
+.mr:first-child{border-top:0}
+.ck{width:14px;height:7px;border-left:2.5px solid #222B38;border-bottom:2.5px solid #222B38;transform:rotate(-45deg);margin:0 6px 4px 0}
+</style>
+</helmet>
+<div class="bd" style="width: 832px; height: 980px">
+<div class="hd">
+<div class="ht">A · Hepsi SetBubble<span class="tag">Öneri</span></div>
+<div class="hn">Tablo SetBubble.small kullanır (görünüş aynı), harf SetBubble'ın yeni harf formu olur (iki kopya tek), menüdeki 24 px daireler de 28 px small'a çıkar, yazısı koyu.</div>
+</div>
+<div class="gr">
+<div class="cr">
+<div class="cap"><b>Workout screen</b></div>
+<div class="ph">
+<div class="mn">
+<div class="card" data-c="ExerciseCard">
+<div class="pd">
+<div class="row"><span class="b b28 let" data-c="SetBubble">A1</span><span style="font-size: 15px; font-weight: 600">Bench press</span></div>
+<div class="row" style="gap: 8px">
+<span class="b b48 wu" data-c="SetBubble">W</span>
+<span class="b b48 done" data-c="SetBubble">1</span>
+<span class="b b48 cur" data-c="SetBubble">2</span>
+<span class="b b48 pen" data-c="SetBubble">3</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="an">SetBubble 48 · SetBubble.letter 28</div>
+</div>
+<div class="cr">
+<div class="cap"><b>Workout detail</b></div>
+<div class="ph">
+<div class="mn">
+<div class="card" data-c="SetTable">
+<div class="row" style="padding: 12px 16px"><span class="b b28 let" data-c="SetBubble">A1</span><span style="font-size: 15px; font-weight: 600">Bench press</span></div>
+<div class="tr" data-c="SetTable"><span class="b b28 wu" data-c="SetBubble">W</span>40 kg × 10</div>
+<div class="tr" data-c="SetTable"><span class="b b28 done" data-c="SetBubble">1</span>60 kg × 8</div>
+<div class="tr" data-c="SetTable"><span class="b b28 done" data-c="SetBubble">2</span>60 kg × 8</div>
+</div>
+</div>
+</div>
+<div class="an">SetBubble.small · SetBubble.letter</div>
+</div>
+<div class="cr">
+<div class="cap"><b>Set type menu</b></div>
+<div class="ph" style="background: #8E939B">
+<div style="height: 28px"></div>
+<div style="background: #FFFFFF; border-radius: 16px 16px 0 0; padding: 10px 16px 20px; display: flex; flex-direction: column; gap: 10px" data-c="SetTypeMenu">
+<span style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #DCE0E7"></span>
+<span style="font-size: 17px; font-weight: 600">Set 2</span>
+<div data-c="SetTypeMenu">
+<div class="mr" data-c="SetTypeMenu"><span style="flex-grow: 1">Working set</span><span class="ck"></span></div>
+<div class="mr" data-c="SetTypeMenu"><span style="flex-grow: 1">Warm-up</span><span class="b b28 wu" data-c="SetBubble">W</span></div>
+<div class="mr" data-c="SetTypeMenu"><span style="flex-grow: 1">Drop set</span><span class="b b28 pen" data-c="SetBubble">2D</span></div>
+<div class="mr" data-c="SetTypeMenu"><span style="flex-grow: 1">To failure</span><span class="b b28 pen" data-c="SetBubble">2F</span></div>
+</div>
+</div>
+</div>
+<div class="an">SetBubble.small 28 · 24'ten</div>
+</div>
+<div class="cr">
+<div class="cap"><b>Warm-up sets</b></div>
+<div class="ph">
+<div class="mn">
+<div class="card" data-c="ListRow">
+<div class="pd" style="gap: 8px">
+<span class="sm">Example · 100 kg working weight</span>
+<div class="row" data-c="SetBubble"><span class="b b28 wu" data-c="SetBubble">W</span><span style="font-family: 'Geist Mono', monospace; font-size: 14px">40 kg × 10</span></div>
+<div class="row" data-c="SetBubble"><span class="b b28 wu" data-c="SetBubble">W</span><span style="font-family: 'Geist Mono', monospace; font-size: 14px">60 kg × 5</span></div>
+<div class="row" data-c="SetBubble"><span class="b b28 wu" data-c="SetBubble">W</span><span style="font-family: 'Geist Mono', monospace; font-size: 14px">80 kg × 3</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="an">SetBubble.small · değişmez</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":832,"height":980}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

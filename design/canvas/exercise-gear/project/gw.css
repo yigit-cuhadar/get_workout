@@ -1,0 +1,80 @@
+/* GetWorkout studio look, light "Slate": shared by every board of this canvas. */
+.b{width:430px;box-sizing:border-box;padding:16px 20px 20px;font-family:Geist,system-ui,sans-serif;color:#101213;background:#fff}
+.b.pick{box-shadow:inset 0 0 0 3px #3F7D62;border-radius:14px}
+.oh{height:74px}
+.ot{font:600 17px/22px Geist,system-ui,sans-serif;display:flex;gap:8px;align-items:center;margin:0}
+.on{font:400 13px/18px Geist,system-ui,sans-serif;color:#586273;margin:4px 0 0}
+.tag{font:600 11px/16px Geist,system-ui,sans-serif;color:#fff;background:#3F7D62;border-radius:6px;padding:2px 8px}
+.ph{width:390px;background:#F1F3F6;border:1px solid #DCE0E7;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box}
+.ph.vp{height:844px}
+.ab{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.ab h1{font:600 17px/22px Geist,system-ui,sans-serif;margin:0}
+.ic{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;padding:0}
+.pg{padding:4px 16px 24px;display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:hidden}
+.c{background:#fff;border:1px solid #DCE0E7;border-radius:16px;padding:16px}
+.ct{font:600 15px/20px Geist,system-ui,sans-serif;margin:0 0 12px}
+.hd{display:flex;justify-content:space-between;align-items:baseline}
+.act{font:600 14px/20px Geist,system-ui,sans-serif;color:#222B38}
+.mono{font:400 12px/16px "Geist Mono",ui-monospace,monospace;color:#586273}
+.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;font:400 14px/20px Geist,system-ui,sans-serif;border-top:1px solid #DCE0E7}
+.row.first{border-top:0;padding-top:0}
+.row.last{padding-bottom:0}
+.row span + span{color:#586273;text-align:right}
+.st{display:flex;gap:12px;align-items:flex-start;font:400 15px/20px Geist,system-ui,sans-serif;margin:16px 0 0}
+.st.first{margin-top:0}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:#E3E7EE;display:grid;place-items:center;font:500 12px/16px "Geist Mono",ui-monospace,monospace}
+.bl{font:400 14px/20px Geist,system-ui,sans-serif;margin:4px 0 0}
+.gl{font:500 12px/16px Geist,system-ui,sans-serif;color:#586273;margin:12px 0 4px}
+.pair{display:flex;gap:28px;justify-content:center}
+.pair figure{margin:0;text-align:center;font:400 12px/16px Geist,system-ui,sans-serif;color:#586273}
+.pair img{display:block;width:149px;height:265px;object-fit:contain;margin-bottom:6px}
+.leg{display:flex;gap:6px;align-items:center;font:400 13px/18px Geist,system-ui,sans-serif;color:#586273;margin:6px 0 0}
+.leg b{color:#101213;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.tb{display:block;width:390px;height:105px;flex:none;border-top:1px solid #DCE0E7}
+.seg{display:flex;background:#E7EAEF;border-radius:12px;padding:3px;margin:0 0 12px}
+.seg span{flex:1;text-align:center;font:500 13px/18px Geist,system-ui,sans-serif;padding:7px 0;border-radius:9px;color:#586273}
+.seg .sel{background:#fff;color:#101213;font-weight:600}
+.stage{background:radial-gradient(closest-side,#fff,#F1F3F6);border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden}
+.stage img{display:block}
+.hint{font:400 12px/16px Geist,system-ui,sans-serif;color:#586273;text-align:center;margin:8px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.chip{font:500 13px/18px Geist,system-ui,sans-serif;padding:6px 12px;border-radius:8px;border:1px solid #DCE0E7;background:#fff;color:#101213}
+.chip.sel{background:#222B38;color:#fff;border-color:#222B38}
+.chip.bad.sel{background:#A6473C;border-color:#A6473C}
+.ring{position:absolute;border:2px solid #A6473C;border-radius:50%;box-sizing:border-box}
+.warn{font:500 13px/18px Geist,system-ui,sans-serif;color:#A6473C;margin:10px 0 0}
+.nw{position:relative;outline:2px dashed #2F6E73;outline-offset:3px}
+.nt{position:absolute;top:-11px;right:12px;font:600 11px/16px Geist,system-ui,sans-serif;color:#fff;background:#2F6E73;border-radius:6px;padding:1px 8px;z-index:2}
+/* Workout logger */
+.lgt{flex:none;padding:8px 8px 4px}
+.grab{width:36px;height:4px;border-radius:2px;background:#8B94A3;margin:0 auto 4px}
+.lgh{display:flex;align-items:center;justify-content:space-between}
+.timer{text-align:center}
+.timer b{display:block;font:500 28px/32px "Geist Mono",ui-monospace,monospace}
+.timer span{font:400 13px/18px Geist,system-ui,sans-serif;color:#586273}
+.xc{background:#fff;border:1px solid #DCE0E7;border-radius:16px;padding:14px 16px}
+.xc.open{border:1.5px solid #222B38}
+.xh{display:flex;align-items:center;gap:12px}
+.xn{flex:1;min-width:0}
+.xn p{margin:0 0 6px;font:500 15px/20px Geist,system-ui,sans-serif}
+.xc.open .xn p{font:600 17px/22px Geist,system-ui,sans-serif}
+.bar{height:4px;border-radius:2px;background:#E7EAEF;overflow:hidden}
+.bar i{display:block;height:4px;background:#222B38}
+.sub{font:400 13px/18px Geist,system-ui,sans-serif;color:#586273;margin:8px 0 0}
+.sets{display:flex;gap:10px;margin:12px 0 0}
+.sb{width:40px;height:40px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;font:500 13px/16px "Geist Mono",ui-monospace,monospace;border:1.5px solid #8B94A3}
+.sb.done{background:#222B38;border-color:#222B38;color:#fff}
+.sb.now{border:2.5px solid #222B38}
+.tip{background:#E4EFE9;border-radius:12px;padding:10px 14px;font:400 13px/18px Geist,system-ui,sans-serif;color:#2C5A46}
+.panel{flex:none;background:#fff;border-radius:20px 20px 0 0;border-top:1px solid #DCE0E7;padding:16px 16px 28px}
+.panel h2{font:600 15px/20px Geist,system-ui,sans-serif;margin:0}
+.steps{display:flex;gap:12px;margin:12px 0}
+.stp{flex:1;height:50px;border-radius:25px;background:#E7EAEF;display:flex;align-items:center;justify-content:space-between;padding:0 7px}
+.stp i{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font:400 18px/1 Geist,system-ui,sans-serif;font-style:normal}
+.stp b{font:500 18px/20px "Geist Mono",ui-monospace,monospace;text-align:center}
+.stp b small{display:block;font:400 11px/12px Geist,system-ui,sans-serif;color:#586273}
+.cta{height:52px;border-radius:12px;background:#222B38;color:#fff;display:grid;place-items:center;font:600 15px/20px Geist,system-ui,sans-serif}
+.play{width:36px;height:36px;border-radius:50%;background:#E3E7EE;display:grid;place-items:center;flex:none;border:0;padding:0}
+.scrim{position:absolute;inset:0;background:rgba(16,18,19,.4)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:8px 16px 28px}
