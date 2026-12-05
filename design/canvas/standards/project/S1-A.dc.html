@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S1 A SectionLabel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#222B38}a:hover{color:#586273}
+.bd{box-sizing:border-box;padding:18px;background:#F1F3F6;font-family:Geist,system-ui,sans-serif;color:#101213;display:flex;flex-direction:column;gap:10px}
+.hd{display:flex;flex-direction:column;gap:4px;min-height:64px}
+.ht{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#3F7D62;color:#FFFFFF}
+.hn{font-size:13px;line-height:18px;color:#586273}
+.gr{display:grid;grid-template-columns:repeat(3,390px);gap:18px 16px;align-items:start}
+.cr{display:flex;flex-direction:column;gap:6px}
+.cap{font-size:12px;line-height:16px;color:#586273}
+.cap b{color:#101213;font-weight:600}
+.an{font-size:11px;line-height:14px;color:#2F6E73;font-family:'Geist Mono',monospace}
+.ph{width:390px;box-sizing:border-box;background:#F1F3F6;border:2px solid #3F7D62;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.ab{height:52px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600}
+.mn{padding:4px 16px 16px;display:flex;flex-direction:column}
+.card{background:#FFFFFF;border:1px solid #DCE0E7;border-radius:16px;overflow:hidden}
+.li{min-height:52px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:15px;line-height:20px;border-top:1px solid #DCE0E7}
+.li:first-child{border-top:0}
+.g{flex-grow:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.sm{font-size:13px;line-height:18px;color:#586273}
+.v{font-size:14px;color:#586273}
+.cv{width:7px;height:7px;border-right:2px solid #586273;border-top:2px solid #586273;transform:rotate(45deg);margin-right:4px;flex-shrink:0}
+.db{width:40px;height:44px;flex-shrink:0;border-radius:10px;background:#E7EAEF;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:#586273}
+.db b{font-family:'Geist Mono',monospace;font-size:15px;color:#101213;font-weight:600}
+.tile{background:#FFFFFF;border:1px solid #DCE0E7;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.fig{font-size:20px;font-weight:600;letter-spacing:-0.02em}
+.sl{font-size:13px;line-height:18px;font-weight:600;color:#586273;padding:8px 4px 8px}
+</style>
+</helmet>
+<div class="bd" style="width: 1238px; height: 980px">
+<div class="hd">
+<div class="ht">A · Forge SectionLabel (yeni)<span class="tag">Öneri</span></div>
+<div class="hn">Altısı tek bileşen: 13 px, kalın, soluk; üstte 8, karta 8 px. Kart içindeki grup etiketi de aynısı. Stüdyodaki "Text" etiketli başlıklar bu karta bağlanır.</div>
+</div>
+<div class="gr">
+<div class="cr">
+<div class="cap"><b>Profile</b></div>
+<div class="ph">
+<div class="ab" data-c="AppBar">Profile</div>
+<div class="mn">
+<div class="sl" data-c="SectionLabel">Units</div>
+<div class="card" data-c="ListRow">
+<div class="li" data-c="ListRow"><span class="g">Weight</span><span class="v">kg</span><span class="cv"></span></div>
+<div class="li" data-c="ListRow"><span class="g">Length</span><span class="v">cm</span><span class="cv"></span></div>
+</div>
+<div class="sl" style="padding-top: 18px" data-c="SectionLabel">Workout</div>
+<div class="card" data-c="ListRow">
+<div class="li" data-c="ListRow"><span class="g">Effort per set</span><span class="v">By feel</span><span class="cv"></span></div>
+</div>
+</div>
+</div>
+<div class="an">SectionLabel</div>
+</div>
+<div class="cr">
+<div class="cap"><b>Exercise detail</b></div>
+<div class="ph">
+<div class="ab" data-c="AppBar">Barbell bench press</div>
+<div class="mn">
+<div class="sl" data-c="SectionLabel">Similar exercises</div>
+<div class="card" data-c="ListRow">
+<div class="li" data-c="ExerciseRow"><span class="g"><span>Dumbbell bench press</span><span class="sm">Chest · Dumbbell</span></span><span class="cv"></span></div>
+<div class="li" data-c="ExerciseRow"><span class="g"><span>Incline bench press</span><span class="sm">Chest · Barbell</span></span><span class="cv"></span></div>
+<div class="li" data-c="ExerciseRow"><span class="g"><span>Machine chest press</span><span class="sm">Chest · Machine</span></span><span class="cv"></span></div>
+</div>
+</div>
+</div>
+<div class="an">SectionLabel</div>
+</div>
+<div class="cr">
+<div class="cap"><b>Calendar</b></div>
+<div class="ph">
+<div class="ab" data-c="AppBar">Calendar</div>
+<div class="mn">
+<div class="sl" data-c="SectionLabel">This week · Nov 9–15</div>
+<div class="card" data-c="ListRow">
+<div class="li" data-c="ListRow"><span class="db" data-c="ListRow"><span>Mon</span><b>9</b></span><span class="g"><span>Full Body A</span><span class="sm">52 min · 23 sets</span></span><span class="cv"></span></div>
+<div class="li" data-c="ListRow"><span class="db" data-c="ListRow"><span>Wed</span><b>11</b></span><span class="g"><span>Full Body B</span><span class="sm">48 min · 21 sets</span></span><span class="cv"></span></div>
+</div>
+</div>
+</div>
+<div class="an">SectionLabel</div>
+</div>
+<div class="cr">
+<div class="cap"><b>Body · Compare</b></div>
+<div class="ph">
+<div class="ab" data-c="AppBar">Compare</div>
+<div class="mn">
+<div class="sl" data-c="SectionLabel">Values</div>
+<div style="display: flex; gap: 10px">
+<div class="tile" data-c="StatTile"><span class="sm">Weight</span><span class="fig">78.4 kg</span><span class="sm">−1.2 kg</span></div>
+<div class="tile" data-c="StatTile"><span class="sm">Waist</span><span class="fig">84 cm</span><span class="sm">−2 cm</span></div>
+</div>
+<div class="sl" style="padding-top: 18px" data-c="SectionLabel">Photos</div>
+</div>
+</div>
+<div class="an">SectionLabel · "Values" de soluk</div>
+</div>
+<div class="cr">
+<div class="cap"><b>Program detail</b></div>
+<div class="ph">
+<div class="ab" data-c="AppBar">Gym Starter</div>
+<div class="mn">
+<div class="card" data-c="ProgramDayCard">
+<div class="li" style="font-weight: 600" data-c="ListRow"><span class="g">Day 1 · Full Body A</span><span class="cv"></span></div>
+<div class="sl" style="padding: 8px 16px; border-top: 1px solid #DCE0E7" data-c="SectionLabel">Superset A</div>
+<div class="li" style="border-top: 0" data-c="ListRow"><span class="g"><span>Bench press</span><span class="sm">3 × 8–10</span></span></div>
+<div class="li" data-c="ListRow"><span class="g"><span>Seated row</span><span class="sm">3 × 10–12</span></span></div>
+</div>
+</div>
+</div>
+<div class="an">SectionLabel · 12 → 13 px</div>
+</div>
+<div class="cr">
+<div class="cap"><b>Programs</b></div>
+<div class="ph">
+<div class="ab" data-c="AppBar">Programs</div>
+<div class="mn">
+<div class="card" data-c="ListRow">
+<div class="li" data-c="ListRow"><span class="g"><span>New program</span><span class="sm">Build your own week</span></span><span class="cv"></span></div>
+</div>
+<div class="sl" style="padding-top: 18px" data-c="SectionLabel">Other programs</div>
+<div class="card" data-c="ListRow">
+<div class="li" data-c="ListRow"><span class="g"><span>Push Pull Legs</span><span class="sm">6 days · 8 weeks</span></span><span class="cv"></span></div>
+</div>
+</div>
+</div>
+<div class="an">SectionLabel</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1238,"height":980}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

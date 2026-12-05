@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>K15 Bugün</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#222B38}a:hover{color:#586273}
+</style>
+</helmet>
+<div style="width: 430px; height: 980px; box-sizing: border-box; padding: 18px; background: #F1F3F6; font-family: Geist, system-ui, sans-serif; color: #101213; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 4px; min-height: 64px">
+<div style="font-size: 16px; font-weight: 600">Bugün</div>
+<div style="font-size: 13px; color: #586273">Apple ad ve e-posta vermeyince başlıkta boş daire, boş ad satırı.</div>
+</div>
+<div style="width: 394px; box-sizing: border-box; border: 2px solid transparent; border-radius: 32px">
+<div style="position: relative; width: 390px; height: 820px; background: #F1F3F6; border: 1px solid #DCE0E7; border-radius: 28px; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column">
+<div style="height: 52px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; flex-shrink: 0">Profile</div><div style="padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 14px; padding: 6px 4px"><span style="width: 56px; height: 56px; border-radius: 28px; background: #E7EAEF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; flex-shrink: 0"></span><div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="height: 22px"></span><span style="height: 16px"></span></div><span style="width: 7px; height: 7px; border-right: 2px solid #586273; border-top: 2px solid #586273; transform: rotate(45deg); margin-right: 4px; flex-shrink: 0"></span></div><div style="background: #FFFFFF; border: 1.5px solid #222B38; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; color: #586273">GetWorkout Premium</span><span style="font-size: 20px; line-height: 26px; font-weight: 600">Program generator, 19 more programs and charts beyond 12 weeks.</span><button style="height: 44px; border: 0; border-radius: 10px; background: #222B38; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600">Get Premium</button></div><div style="font-size: 13px; font-weight: 600; color: #586273; margin: 8px 4px -2px">More</div><div style="background: #FFFFFF; border: 1px solid #DCE0E7; border-radius: 16px; display: flex; flex-direction: column; overflow: hidden"><div style="min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 8px 16px; font-size: 15px;"><span style="flex-grow: 1; display: flex; flex-direction: column; min-width: 0"><span>Your profile</span></span><span style="width: 7px; height: 7px; border-right: 2px solid #586273; border-top: 2px solid #586273; transform: rotate(45deg); margin-right: 4px; flex-shrink: 0"></span></div><div style="min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 8px 16px; font-size: 15px; border-top: 1px solid #DCE0E7;"><span style="flex-grow: 1; display: flex; flex-direction: column; min-width: 0"><span>Calculators</span></span><span style="width: 7px; height: 7px; border-right: 2px solid #586273; border-top: 2px solid #586273; transform: rotate(45deg); margin-right: 4px; flex-shrink: 0"></span></div></div><div style="font-size: 13px; font-weight: 600; color: #586273; margin: 8px 4px -2px">Units</div><div style="background: #FFFFFF; border: 1px solid #DCE0E7; border-radius: 16px; display: flex; flex-direction: column; overflow: hidden"><div style="min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 8px 16px; font-size: 15px;"><span style="flex-grow: 1; display: flex; flex-direction: column; min-width: 0"><span>Weight</span></span><span style="font-size: 14px; color: #586273">kg</span><span style="width: 7px; height: 7px; border-right: 2px solid #586273; border-top: 2px solid #586273; transform: rotate(45deg); margin-right: 4px; flex-shrink: 0"></span></div><div style="min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 8px 16px; font-size: 15px; border-top: 1px solid #DCE0E7;"><span style="flex-grow: 1; display: flex; flex-direction: column; min-width: 0"><span>Length</span></span><span style="font-size: 14px; color: #586273">cm</span><span style="width: 7px; height: 7px; border-right: 2px solid #586273; border-top: 2px solid #586273; transform: rotate(45deg); margin-right: 4px; flex-shrink: 0"></span></div></div></div><div style="height: 72px; background: #FFFFFF; border-top: 1px solid #DCE0E7; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); flex-shrink: 0; font-size: 11px; color: #6E7787; text-align: center; align-items: center; margin-top: auto"><span>Today</span><span>Programs</span><span>Exercises</span><span>Progress</span><span style="color: #222B38; font-weight: 700">Profile</span></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":980}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

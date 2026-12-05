@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>L5 Bugün</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#222B38}a:hover{color:#586273}
+</style>
+</helmet>
+<div style="width: 430px; height: 980px; box-sizing: border-box; padding: 18px; background: #F1F3F6; font-family: Geist, system-ui, sans-serif; color: #101213; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 4px; min-height: 64px">
+<div style="font-size: 16px; font-weight: 600">Bugün</div>
+<div style="font-size: 13px; color: #586273">2× yazıda üst çubuk 68 px'e sığmaz: süre, alt satır ve Finish üst üste biner, "overflowed" uyarısı çıkar (PR #65 öncesi).</div>
+</div>
+<div style="width: 394px; box-sizing: border-box; border: 2px solid transparent; border-radius: 32px">
+<div style="position: relative; width: 390px; height: 820px; background: #F1F3F6; border: 1px solid #DCE0E7; border-radius: 28px; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column">
+<div style="position: relative; height: 68px; display: flex; align-items: flex-start; gap: 10px; padding: 0 16px; flex-shrink: 0"><span style="width: 12px; height: 12px; border-right: 3px solid #101213; border-bottom: 3px solid #101213; transform: rotate(45deg); margin: -8px 8px 0 4px; flex-shrink: 0"></span><div style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0"><span style="font-family: 'Geist Mono', monospace; font-size: 56px; line-height: 64px; white-space: nowrap">0:12:40</span><span style="font-size: 24px; line-height: 28px; color: #586273; white-space: nowrap; margin-top: -8px">Full Body A · exercise 1 of 6</span></div><button style="height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: #222B38; color: #FFFFFF; font-family: inherit; font-size: 26px; font-weight: 600; line-height: 32px; overflow: visible; white-space: nowrap; margin-top: 18px">Finish</button><span style="position: absolute; left: 0; right: 0; bottom: -2px; height: 12px; background: repeating-linear-gradient(-45deg, #B8963E 0 6px, #101213 6px 12px); display: flex; align-items: center; justify-content: center"><span style="background: #101213; color: #F1F3F6; font-size: 9px; font-weight: 700; padding: 0 4px">BOTTOM OVERFLOWED BY 65 PIXELS</span></span></div><div style="padding: 10px 8px; display: flex; flex-direction: column; gap: 10px"><div style="background: #FFFFFF; border: 1.5px solid #222B38; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px"><span style="font-size: 32px; line-height: 38px; font-weight: 500">Leg Press</span><span style="font-family: 'Geist Mono', monospace; font-size: 26px; color: #586273">0/5</span></div><div style="height: 4px; border-radius: 2px; background: #E7EAEF"></div><span style="font-size: 26px; color: #586273">Goal: 3 × 10–12</span></div><div style="background: #FFFFFF; border: 1px solid #DCE0E7; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px"><span style="font-size: 32px; line-height: 38px; font-weight: 500">Dumbbell Bench Press</span><span style="font-family: 'Geist Mono', monospace; font-size: 26px; color: #586273">0/5</span></div><div style="height: 4px; border-radius: 2px; background: #E7EAEF"></div></div><div style="background: #FFFFFF; border: 1px solid #DCE0E7; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px"><span style="font-size: 32px; line-height: 38px; font-weight: 500">Lat Pulldown</span><span style="font-family: 'Geist Mono', monospace; font-size: 26px; color: #586273">0/5</span></div><div style="height: 4px; border-radius: 2px; background: #E7EAEF"></div></div></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":980}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

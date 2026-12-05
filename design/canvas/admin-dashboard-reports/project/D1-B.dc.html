@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard, tabs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3b4656}a:hover{color:#1f2733}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1460px; box-sizing: border-box; border: 1px solid #cfd5dd; background: #f4f5f7; font-family: Inter, system-ui, sans-serif; color: #1f2733; display: flex; flex-direction: column">
+<header style="height: 64px; flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #dfe3e8; display: flex; align-items: center; padding: 0 24px; gap: 8px">
+<span style="font-size: 20px; font-weight: 600; flex-grow: 1">Dashboard</span>
+<span style="padding: 8px 12px; font-size: 14px; font-weight: 600; color: #8a94a3">Dashboard</span>
+<a href="#" style="padding: 8px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Exercises</a>
+<a href="#" style="padding: 8px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Programs</a>
+<a href="#" style="padding: 8px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Announcements</a>
+<a href="#" style="padding: 8px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Feedback</a>
+<span style="font-size: 14px; color: #5b6472; margin-left: 16px">[ADMIN EMAIL]</span>
+<a href="#" style="padding: 8px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Sign out</a>
+</header>
+<nav style="height: 48px; flex-shrink: 0; background: #fff; border-bottom: 1px solid #dfe3e8; display: flex; align-items: stretch; padding: 0 24px; gap: 4px">
+<span style="display: flex; align-items: center; padding: 0 16px; font-size: 14px; font-weight: 600; border-bottom: 3px solid #212a37">Growth</span>
+<a href="#" style="display: flex; align-items: center; padding: 0 16px; font-size: 14px; font-weight: 600; text-decoration: none; color: #5b6472">Funnel</a>
+<a href="#" style="display: flex; align-items: center; padding: 0 16px; font-size: 14px; font-weight: 600; text-decoration: none; color: #5b6472">Retention</a>
+<a href="#" style="display: flex; align-items: center; padding: 0 16px; font-size: 14px; font-weight: 600; text-decoration: none; color: #5b6472">Revenue</a>
+<a href="#" style="display: flex; align-items: center; padding: 0 16px; font-size: 14px; font-weight: 600; text-decoration: none; color: #5b6472">Usage</a>
+<a href="#" style="display: flex; align-items: center; padding: 0 16px; font-size: 14px; font-weight: 600; text-decoration: none; color: #5b6472">Quality</a>
+</nav>
+<main style="flex-grow: 1; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="font-size: 14px; color: #5b6472; flex-grow: 1">Production · updated nightly · last day: yesterday</span>
+<div style="display: flex; border: 1px solid #cfd5dd; border-radius: 10px; overflow: hidden; background: #fff">
+<span style="padding: 8px 14px; font-size: 13px; font-weight: 600">7 days</span>
+<span style="padding: 8px 14px; font-size: 13px; font-weight: 600; background: #212a37; color: #fff">30 days</span>
+<span style="padding: 8px 14px; font-size: 13px; font-weight: 600">90 days</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="3">
+<div style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #5b6472">{{t.label}}</span>
+<span style="font-size: 26px; font-weight: 700">{{t.value}}</span>
+<span style="font-size: 12px; font-weight: 600; color: #2f6b4f">{{t.delta}}</span>
+</div>
+</sc-for>
+</div>
+<section style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Daily active and new users</h2>
+<div style="height: 380px; display: flex; align-items: flex-end; gap: 6px; border-bottom: 1px solid #dfe3e8">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="30">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 100%">
+<div style="height: {{b.a}}px; background: #8a9bb0; border-radius: 3px 3px 0 0"></div>
+<div style="height: {{b.n}}px; background: #3b4656"></div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 16px; font-size: 12px; color: #5b6472"><span>■ Returning</span><span style="color: #3b4656">■ New</span></div>
+</section>
+<p style="margin: 0; font-size: 14px; color: #5b6472">Each tab holds its own section; the other tabs look like the matching sections of option A, larger.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1460}}'>
+class Component extends DCLogic {
+renderVals() {
+const tiles = [['Daily active users','1,180','▲ 8% vs previous 30 days'],['Monthly active users','6,420','▲ 12%'],['New users','2,310','▲ 5%']]
+.map(([label,value,delta]) => ({label,value,delta}));
+const bars = Array.from({length: 30}, (_, i) => ({ a: 180 + Math.round(70 * Math.sin(i / 3)) + i * 3, n: 30 + (i * 7) % 24 }));
+return { tiles, bars };
+}
+}
+</script>
+</body>
+</html>

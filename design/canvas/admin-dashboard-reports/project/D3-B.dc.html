@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Funnel table</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 560px; box-sizing: border-box; border: 1px solid #cfd5dd; background: #f4f5f7; font-family: Inter, system-ui, sans-serif; color: #1f2733; padding: 24px">
+<section style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0 0 12px; font-size: 16px; font-weight: 600">Funnel · new users of the period</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 12px; font-size: 12px; color: #5b6472; padding: 8px 0; border-bottom: 1px solid #dfe3e8">
+<span>Step</span><span style="text-align: right">Users</span><span style="text-align: right">Of installs</span><span style="text-align: right">From step before</span>
+</div>
+<sc-for list="{{funnel}}" as="f" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 12px; font-size: 14px; padding: 12px 0; border-bottom: 1px solid #eef0f3">
+<span>{{f.label}}</span><span style="text-align: right; font-weight: 600">{{f.users}}</span><span style="text-align: right">{{f.pct}}</span><span style="text-align: right; color: #5b6472">{{f.step}}</span>
+</div>
+</sc-for>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+const funnel = [['Installed','2,310','100%','—'],['Onboarding complete','1,640','71%','71%'],['First workout','1,016','44%','62%'],['Paywall seen','924','40%','91%'],['Trial started','164','7.1%','18%'],['Paid','95','4.1%','58% of trials']]
+.map(([label,users,pct,step]) => ({label,users,pct,step}));
+return { funnel };
+}
+}
+</script>
+</body>
+</html>

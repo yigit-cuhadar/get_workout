@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Opens on Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3b4656}a:hover{color:#1f2733}
+</style>
+</helmet>
+<div style="width: 1280px; height: 420px; box-sizing: border-box; border: 3px solid #2f6b4f; background: #f4f5f7; font-family: Inter, system-ui, sans-serif; color: #1f2733; display: flex; flex-direction: column">
+<header style="height: 64px; flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #dfe3e8; display: flex; align-items: center; padding: 0 24px; gap: 8px">
+<span style="font-size: 20px; font-weight: 600; flex-grow: 1">Dashboard</span>
+<span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dcebe3; color: #1f4d38; margin-right: 16px">Öneri</span>
+<span style="padding: 8px 12px; font-size: 14px; font-weight: 600; color: #8a94a3">Dashboard</span>
+<a href="#" style="padding: 8px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Exercises</a>
+<a href="#" style="padding: 8px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Programs</a>
+<a href="#" style="padding: 8px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Announcements</a>
+<a href="#" style="padding: 8px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Feedback</a>
+<span style="font-size: 14px; color: #5b6472; margin-left: 16px">[ADMIN EMAIL]</span>
+<a href="#" style="padding: 8px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Sign out</a>
+</header>
+<main style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; color: #5b6472">Production · updated nightly · last day: yesterday</span>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<div style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5b6472">Daily active users</span><span style="font-size: 26px; font-weight: 700">1,180</span></div>
+<div style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5b6472">Monthly active users</span><span style="font-size: 26px; font-weight: 700">6,420</span></div>
+<div style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5b6472">New users</span><span style="font-size: 26px; font-weight: 700">2,310</span></div>
+<div style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5b6472">Onboarding completed</span><span style="font-size: 26px; font-weight: 700">71%</span></div>
+<div style="background: #fff; border: 1px solid #dfe3e8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5b6472">First workout</span><span style="font-size: 26px; font-weight: 700">44%</span></div>
+</div>
+<span style="font-size: 13px; color: #5b6472">Signing in lands here; Dashboard is first in the menu. On the dev panel it shows dev data.</span>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":420}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
