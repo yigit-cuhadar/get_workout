@@ -68,9 +68,10 @@ Updated 2026-12-11. Keep this block and Open true with every change.
   2026-12-11), not checked on a device yet (Open › An agent can do now).
   The onboarding redesign (`design/canvas/onboarding-redesign.html`:
   staged welcome, info pages and tour, "plan being prepared", plan page,
-  paywall hero, benefits A/B test, trial timeline) is built against forge
-  PR #221 and waits on its tag and a device check (Open › An agent can do
-  now).
+  paywall hero, benefits A/B test, trial timeline) is built on Forge
+  v0.114.0 and checked on the iOS simulator; it rides the next build, and
+  its A/B test waits on the console (Open › Paywall benefits test in the
+  console).
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
@@ -309,11 +310,8 @@ behaviour and traps are under Feature notes.
 
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in
-  `design/decisions.md`) are built on branch `onboarding-redesign` against
-  the forge_ui parts of forge PR #221; left: pin the forge tag once it is
-  out, then the device check. The onboarding of
-  `design/canvas/onboarding-rework.html` and the redesign are not drawn in
-  `design/studio.html` yet.
+  `design/decisions.md`) are built on Forge v0.114.0 and checked on the
+  iOS simulator; left: an Android check on the emulator.
 - **Forge v0.112.0 and v0.113.0 on devices and in the panels**
   (2026-12-11): their functions and admin panel are deployed to dev and
   prod. Left, the device checks: announcements followed on the resume
@@ -828,8 +826,8 @@ set by `tool/set_admin.sh` (Operations › Google access token).
 Looks live only in the two studios; design changes are made there. Studio
 rules: the forge's `workflow/design.md`. Here: only what was decided; what
 is owed is under Open.
-- GetWorkout Studio, `design/studio.html` (an earlier account's published
-  copy: https://claude.ai/artifact/TjeuKdpPShook1CE8RAKkw): preset tokens,
+- GetWorkout Studio, `design/studio.html` (published copy:
+  https://claude.ai/artifact/XKdF4DvQ45TLQ1kbbEEdyf): preset tokens,
   rules, components, every screen and state. `lib/app/theme.dart` is
   hand-written to follow it; no tokens file.
 - MobileAppForge Studio, the forge's `design/studio.html` (an earlier
