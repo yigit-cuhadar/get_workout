@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +10,7 @@ import '../../exercises/domain/exercise.dart';
 import '../../exercises/domain/exercise_queries.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../exercises/presentation/exercise_catalogue_cubit.dart';
+import '../../exercises/presentation/exercise_motion_cubit.dart';
 import '../../exercises/presentation/widgets/exercise_stage_motion.dart';
 import '../../exercises/presentation/widgets/exercise_thumbnail.dart';
 import '../../programs/domain/calendar_date.dart';
@@ -361,30 +364,131 @@ class _ProgressVisual extends StatelessWidget {
   }
 }
 
-/// [exercise] moving, with its first common mistake.
+/// [exercise] moving: its correct form and its first mistake take turns,
+/// and a Correct / Mistake control picks one to stay. Without a mistake
+/// clip, the correct form plays over the first mistake's text.
 class _FormVisual extends StatelessWidget {
   const _FormVisual(this.exercise);
 
   final Exercise exercise;
 
   @override
-  Widget build(BuildContext context) {
-    final mistake = exercise.localized(context).mistakes.firstOrNull;
-    return Stack(
-      children: [
-        Positioned.fill(child: ExerciseStageMotion(exercise)),
-        if (mistake != null)
-          Align(
-            alignment: AlignmentDirectional.bottomStart,
-            child: StageNote(
-              leading: const StageIconTile(ForgeIcons.warning),
-              caption: AppLocalizations.of(context).stageCommonMistake,
-              text: mistake,
+  Widget build(BuildContext context) => ExerciseStageMotion(
+    exercise,
+    overlay: (motion) => motion.clips.length > 1
+        ? _FormTurns(exercise, motion)
+        : switch (exercise.localized(context).mistakes.firstOrNull) {
+            final mistake? => Align(
+              alignment: AlignmentDirectional.bottomStart,
+              child: _MistakeNote(mistake),
             ),
-          ),
+            null => const SizedBox.shrink(),
+          },
+  );
+}
+
+/// Switches [motion] between the correct form and its first mistake after
+/// each loop, until the control picks one.
+class _FormTurns extends StatefulWidget {
+  const _FormTurns(this.exercise, this.motion);
+
+  final Exercise exercise;
+  final MotionReady motion;
+
+  @override
+  State<_FormTurns> createState() => _FormTurnsState();
+}
+
+class _FormTurnsState extends State<_FormTurns> {
+  static const _correct = 0;
+  static const _mistake = 1;
+
+  Timer? _turn;
+  bool _picked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _schedule();
+  }
+
+  @override
+  void didUpdateWidget(_FormTurns old) {
+    super.didUpdateWidget(old);
+    if (old.motion.selected != widget.motion.selected) _schedule();
+  }
+
+  /// After one pass of the clip playing.
+  void _schedule() {
+    _turn?.cancel();
+    if (_picked) return;
+    _turn = Timer(widget.motion.motion.duration, () {
+      context.read<ExerciseMotionCubit>().select(
+        widget.motion.selected == _correct ? _mistake : _correct,
+      );
+    });
+  }
+
+  void _pick(int clip) {
+    _picked = true;
+    _turn?.cancel();
+    context.read<ExerciseMotionCubit>().select(clip);
+  }
+
+  @override
+  void dispose() {
+    _turn?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final clip = widget.motion.clips[widget.motion.selected];
+    final line = clip.line;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ForgeSegmentedControl<int>(
+          segments: [
+            ForgeSegment(value: _correct, label: l10n.motionCorrect),
+            ForgeSegment(value: _mistake, label: l10n.stageCommonMistake),
+          ],
+          selected: line == null ? _correct : _mistake,
+          onChanged: _pick,
+        ),
+        const Spacer(),
+        Align(
+          alignment: AlignmentDirectional.bottomStart,
+          child: line == null
+              ? StageNote(
+                  leading: const StageCheck(),
+                  text: l10n.motionCorrectForm,
+                )
+              : _MistakeNote(
+                  widget.exercise
+                          .localized(context)
+                          .mistakes
+                          .elementAtOrNull(line) ??
+                      l10n.motionMistake(line + 1),
+                ),
+        ),
       ],
     );
   }
+}
+
+class _MistakeNote extends StatelessWidget {
+  const _MistakeNote(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => StageNote(
+    leading: const StageIconTile.danger(ForgeIcons.warning),
+    caption: AppLocalizations.of(context).stageCommonMistake,
+    text: text,
+  );
 }
 
 /// The training week, its [daysPerWeek] on the training days sheet's

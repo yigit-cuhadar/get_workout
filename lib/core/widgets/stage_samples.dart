@@ -125,9 +125,13 @@ class E1rmSampleCard extends StatelessWidget {
 /// A small square holding [icon], in the stage's colours: the start of a
 /// [StageNote].
 class StageIconTile extends StatelessWidget {
-  const StageIconTile(this.icon, {super.key});
+  const StageIconTile(this.icon, {super.key}) : danger = false;
+
+  /// In the danger colour: a mistake.
+  const StageIconTile.danger(this.icon, {super.key}) : danger = true;
 
   final ForgeIconData icon;
+  final bool danger;
 
   static const double _side = 30;
   static const double _icon = 18;
@@ -140,7 +144,7 @@ class StageIconTile extends StatelessWidget {
       height: _side,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: style.colors.featured,
+        color: danger ? style.colors.danger : style.colors.featured,
         borderRadius: BorderRadius.circular(style.radii.sm),
       ),
       child: ForgeIcon(icon, size: _icon, color: style.colors.onFeatured),

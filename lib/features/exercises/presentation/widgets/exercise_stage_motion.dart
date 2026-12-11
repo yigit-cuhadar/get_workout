@@ -12,11 +12,12 @@ import 'exercise_thumbnail.dart';
 /// [exercise]'s animation playing in all the room it is given, as the
 /// exercise page shows it but not to be turned: for a stage. While the
 /// animation loads, and when it cannot play, its still picture stands in
-/// its place.
+/// its place. [overlay] draws over a playing animation, under its cubit.
 class ExerciseStageMotion extends StatelessWidget {
-  const ExerciseStageMotion(this.exercise, {super.key});
+  const ExerciseStageMotion(this.exercise, {super.key, this.overlay});
 
   final Exercise exercise;
+  final Widget Function(MotionReady motion)? overlay;
 
   /// The still picture's share of the room's shorter side.
   static const double _picture = 0.7;
@@ -27,12 +28,19 @@ class ExerciseStageMotion extends StatelessWidget {
     child: LayoutBuilder(
       builder: (context, constraints) =>
           switch (context.watch<ExerciseMotionCubit>().state) {
-            final MotionReady motion => ExerciseMotionView(
-              motion: motion,
-              main: exercise.mainMuscles,
-              secondary: exercise.secondaryMuscles,
-              height: constraints.maxHeight,
-              interactive: false,
+            final MotionReady motion => Stack(
+              children: [
+                Positioned.fill(
+                  child: ExerciseMotionView(
+                    motion: motion,
+                    main: exercise.mainMuscles,
+                    secondary: exercise.secondaryMuscles,
+                    height: constraints.maxHeight,
+                    interactive: false,
+                  ),
+                ),
+                ?overlay?.call(motion),
+              ],
             ),
             _ => Center(
               child: ExerciseThumbnail(
