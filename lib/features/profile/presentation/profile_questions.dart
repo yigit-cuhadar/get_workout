@@ -123,6 +123,12 @@ extension ProfileLabels on AppLocalizations {
     weightUnitName(unit),
   );
 
+  /// A weekly rate of change: 0.25 kg, not rounded to 0.3.
+  String weeklyRateText(double kg, WeightUnit unit) => profileValueWithUnit(
+    NumberFormat('0.##').format(unit.fromKg(kg)),
+    weightUnitName(unit),
+  );
+
   /// The answer to [field] in [settings]' units, or null when unanswered.
   String? answerText(
     UserProfile profile,
@@ -807,7 +813,7 @@ class _TargetEstimate extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final losing = targetKg < weightKg;
     final change = l10n.weightText((targetKg - weightKg).abs(), unit);
-    final rate = l10n.weightText(estimate.rateKg, unit);
+    final rate = l10n.weeklyRateText(estimate.rateKg, unit);
     final date = estimate.date.year == now.year
         ? DateFormat.MMMMd(l10n.localeName)
         : DateFormat.yMMMMd(l10n.localeName);

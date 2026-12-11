@@ -56,8 +56,8 @@ Updated 2026-12-11. Keep this block and Open true with every change.
   rework (the picks of `design/canvas/onboarding-rework.html`: obstacle
   question, info pages, target-weight estimate, "plan being prepared", plan
   page, tour, trial timeline and reminder) is built on Forge v0.111.0
-  (2026-12-11), checked only by tests so far: no simulator check, no store
-  build.
+  (2026-12-11), checked on the iOS simulator from welcome to Today the
+  same day; in no store build.
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
@@ -294,9 +294,6 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Onboarding rework, device check** (2026-12-11): the new onboarding
-  pages, the plan page, the tour and the paywall's trial timeline are
-  checked only by tests; check them on the simulator.
 - **Onboarding rework in the studio** (2026-12-11): the obstacle question,
   info pages, target-weight card, "plan being prepared", plan page, tour
   and trial timeline are not drawn in `design/studio.html` yet.
