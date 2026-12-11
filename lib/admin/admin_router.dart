@@ -11,7 +11,6 @@ import 'generator/presentation/generator_page.dart';
 import 'programs/presentation/program_editor_page.dart';
 import 'programs/presentation/program_list_cubit.dart';
 import 'programs/presentation/program_list_page.dart';
-import 'support/presentation/support_inbox_page.dart';
 
 abstract final class AdminRoutes {
   static const dashboard = '/dashboard';
@@ -45,16 +44,7 @@ final adminSections = [
     ),
   ),
   usersSection(group: 'People'),
-  AdminSection(
-    group: 'People',
-    label: 'Support inbox',
-    count: const NewThreadCount(),
-    path: AdminRoutes.supportInbox,
-    route: GoRoute(
-      path: AdminRoutes.supportInbox,
-      builder: (_, _) => const SupportInboxPage(),
-    ),
-  ),
+  supportInboxSection(group: 'People'),
   AdminSection(
     group: 'Content',
     label: 'Exercises',
