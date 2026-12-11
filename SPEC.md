@@ -72,8 +72,8 @@ Updated 2026-12-11. Keep this block and Open true with every change.
   v0.114.0 and checked on the iOS simulator; it rides the next build, and
   its A/B test waits on the console (Open › Paywall benefits test in the
   console). The paywall fold (`design/canvas/paywall-fold.html`: plans,
-  price and button on the first screen; cards the default layout) is built
-  on a Forge branch, not yet checked on the simulator.
+  price and button on the first screen; cards the default layout) is on
+  Forge v0.115.0 and checked on the iOS simulator in every layout.
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
