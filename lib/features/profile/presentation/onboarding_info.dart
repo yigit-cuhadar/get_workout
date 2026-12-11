@@ -195,7 +195,7 @@ class OnboardingInfo extends StatelessWidget {
   }
 
   static IntroSlide _level(AppLocalizations l10n, Level level) => IntroSlide(
-    visual: const Center(child: NextSetNote(next: true)),
+    visual: const LoggedSetsSample(),
     answer: l10n.onboardingYouSaid(l10n.levelName(level)),
     title: switch (level) {
       Level.beginner => l10n.infoBeginnerTitle,
@@ -314,11 +314,14 @@ Widget obstacleVisual(
   },
   TourFeature.motivation => _MotivationVisual(daysPerWeek),
   TourFeature.progress => const _ProgressVisual(),
-  TourFeature.tools => const _ToolsVisual(),
+  TourFeature.tools => _ToolsVisual(doable),
 };
 
 /// Exercises the first workout's sample lists.
 const _firstShown = 3;
+
+/// Fewer beside the tools' two notes, so the card fits the stage.
+const _toolsShown = 2;
 
 /// The strength card, and two notes under it: a lift's gain and the body
 /// weight's average.
@@ -416,26 +419,41 @@ class _MotivationVisual extends StatelessWidget {
   }
 }
 
-/// A workout with its minutes and the rest countdown.
+/// A workout with its minutes and the rest countdown, around its first
+/// exercises once [doable] is read.
 class _ToolsVisual extends StatelessWidget {
-  const _ToolsVisual();
+  const _ToolsVisual(this.doable);
+
+  final List<Exercise>? doable;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    mainAxisAlignment: MainAxisAlignment.center,
-    spacing: Gap.md,
-    children: [
-      Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: StageNote(
-          leading: const StageIconTile(ForgeIcons.event),
-          text: AppLocalizations.of(context).stageSampleWorkoutTime,
+  Widget build(BuildContext context) {
+    final doable = this.doable;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisAlignment: MainAxisAlignment.center,
+      spacing: Gap.md,
+      children: [
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: StageNote(
+            leading: const StageIconTile(ForgeIcons.event),
+            text: AppLocalizations.of(context).stageSampleWorkoutTime,
+          ),
         ),
-      ),
-      const Align(alignment: AlignmentDirectional.centerEnd, child: RestNote()),
-    ],
-  );
+        if (doable != null && doable.isNotEmpty)
+          Flexible(
+            child: SingleChildScrollView(
+              child: FirstWorkoutSample(doable.take(_toolsShown).toList()),
+            ),
+          ),
+        const Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: RestNote(),
+        ),
+      ],
+    );
+  }
 }
 
 /// The [pictures] of exercises the equipment allows in a grid of

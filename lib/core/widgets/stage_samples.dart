@@ -27,6 +27,10 @@ abstract final class StageSamples {
   static const SampleWeight squatGain = (kg: 10, lb: 20);
   static const SampleWeight bodyWeight = (kg: 78.4, lb: 172.8);
   static const SampleWeight bodyWeightChange = (kg: 1.6, lb: 3.5);
+
+  /// The sets already logged before [nextSet], each [nextSetReps].
+  static const SampleWeight lastSet = (kg: 60, lb: 130);
+  static const loggedSets = 2;
   static const SampleWeight nextSet = (kg: 62.5, lb: 135);
   static const SampleWeight nextSetGain = (kg: 2.5, lb: 5);
   static const nextSetReps = 8;
@@ -106,7 +110,6 @@ class E1rmSampleCard extends StatelessWidget {
             color: ForgeStyle.of(context).colors.inkMuted,
           ),
         ),
-        onTap: () {},
         figure: l10n.sampleNumber(StageSamples.e1rm, unit),
         unit: l10n.weightUnitLabel(unit),
         change: '+${l10n.sampleWeight(StageSamples.e1rmGain, unit)}',
@@ -348,11 +351,68 @@ class FirstWorkoutSample extends StatelessWidget {
                 name: exercise.localized(context).name,
                 detail: l10n.sampleSetsAndReps,
                 thumbnail: ExerciseThumbnail(exercise),
-                onTap: () {},
               ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The bench press's sets logged so far, each with a success check, and
+/// the next set's note under them, with [StageSamples]' figures.
+class LoggedSetsSample extends StatelessWidget {
+  const LoggedSetsSample({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final unit = watchSampleUnit(context);
+    final text = Theme.of(context).textTheme;
+    final colors = ForgeStyle.of(context).colors;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisAlignment: MainAxisAlignment.center,
+      spacing: Gap.md,
+      children: [
+        SectionCard.plain(
+          title: l10n.stageSampleBench,
+          child: Column(
+            spacing: Gap.sm,
+            children: [
+              for (var number = 1; number <= StageSamples.loggedSets; number++)
+                Row(
+                  spacing: Gap.md,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.workoutSetBubble(number),
+                        style: text.bodyMedium!.copyWith(
+                          color: colors.inkMuted,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      l10n.sampleSet(
+                        StageSamples.lastSet,
+                        StageSamples.nextSetReps,
+                        unit,
+                      ),
+                      style: text.bodyMedium!.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const StageCheck(),
+                  ],
+                ),
+            ],
+          ),
+        ),
+        const Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: NextSetNote(next: true),
+        ),
+      ],
     );
   }
 }
