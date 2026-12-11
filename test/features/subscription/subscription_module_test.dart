@@ -70,12 +70,12 @@ void main() {
       return cubit.layout;
     }
 
-    expect(await layout(), PaywallLayout.list);
-    sl<FakeRemoteConfigRepository>().values[paywallLayoutKey] = 'b';
     expect(await layout(), PaywallLayout.cards);
-    // Tests run as a debug build.
-    sl<PaywallLayoutOverride>().layout = PaywallLayout.list;
+    sl<FakeRemoteConfigRepository>().values[paywallLayoutKey] = 'a';
     expect(await layout(), PaywallLayout.list);
+    // Tests run as a debug build.
+    sl<PaywallLayoutOverride>().layout = PaywallLayout.single;
+    expect(await layout(), PaywallLayout.single);
   });
 }
 

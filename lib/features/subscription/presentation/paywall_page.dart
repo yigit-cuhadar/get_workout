@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,8 +19,7 @@ import '../../exercises/presentation/body_model_cubit.dart';
 import '../../notifications/presentation/notifications_cubit.dart';
 import '../../profile/domain/obstacle.dart';
 import '../../profile/presentation/onboarding_info.dart';
-import '../../programs/domain/program_limit.dart';
-import '../../programs/presentation/program_catalogue_cubit.dart';
+import '../../programs/presentation/program_text.dart';
 import '../domain/paywall_benefits.dart';
 import '../domain/paywall_moment.dart';
 import 'premium_paywall_cubit.dart';
@@ -254,48 +252,27 @@ class _PaywallViewState extends State<_PaywallView> {
   }
 }
 
-/// What Premium looks like, on the stage: the strength card and the
-/// recovery note, with sample figures.
+/// What Premium looks like, on the stage: the strength card with sample
+/// figures, full width at four fifths of its size, as short as drawn, so
+/// the plans fit the first screen. A picture, hidden from screen readers:
+/// it keeps its size whatever the text size.
 class _Hero extends StatelessWidget {
   const _Hero();
 
-  /// The height the card and the note need side by side; a shorter stage
-  /// shows them scaled down.
-  static const double _height = 230;
+  static const double _scale = 0.8;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    // A picture, hidden from screen readers: it keeps its size whatever
-    // the text size, and shrinks to a short stage.
-    return LayoutBuilder(
-      builder: (context, constraints) => MediaQuery.withNoTextScaling(
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: SizedBox(
-            width: constraints.maxWidth,
-            height: math.max(constraints.maxHeight, _height),
-            child: Stack(
-              children: [
-                const Align(
-                  alignment: Alignment.topCenter,
-                  child: E1rmSampleCard(),
-                ),
-                Align(
-                  alignment: AlignmentDirectional.bottomEnd,
-                  child: StageNote(
-                    leading: const StageIconTile(ForgeIcons.place),
-                    caption: l10n.recoveryTitle,
-                    text: l10n.stageRecoveryLine,
-                  ),
-                ),
-              ],
-            ),
-          ),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => MediaQuery.withNoTextScaling(
+      child: FittedBox(
+        fit: BoxFit.fitWidth,
+        child: SizedBox(
+          width: constraints.maxWidth / _scale,
+          child: const E1rmSampleCard(),
         ),
       ),
-    );
-  }
+    ),
+  );
 }
 
 /// The benefits as three pictured rows, the one answering the obstacle
@@ -333,7 +310,7 @@ class _BenefitRows extends StatelessWidget {
               padding: EdgeInsets.all(Gap.sm),
               child: TrendLine(values: StageSamples.e1rmTrend),
             ),
-            PaywallBenefit.progression => icon(ForgeIcons.autoAwesome),
+            PaywallBenefit.progression => const _NextSetPicture(),
             PaywallBenefit.recovery => switch (model) {
               final model? => StillMuscleModel(
                 model: model,
@@ -356,11 +333,6 @@ class _BenefitRows extends StatelessWidget {
             PaywallBenefit.progression => l10n.paywallBenefitProgression,
             PaywallBenefit.recovery => l10n.paywallBenefitRecovery,
           },
-          detail: switch (benefit) {
-            PaywallBenefit.strength => l10n.paywallBenefitStrengthDetail,
-            PaywallBenefit.progression => l10n.paywallBenefitProgressionDetail,
-            PaywallBenefit.recovery => l10n.paywallBenefitRecoveryDetail,
-          },
           tag: i == 0 && obstacle != null
               ? l10n.onboardingYouSaid(l10n.obstacleName(obstacle))
               : null,
@@ -369,48 +341,80 @@ class _BenefitRows extends StatelessWidget {
   }
 }
 
-/// The benefits as a Free / Premium table, the free programs counted from
-/// the catalogue once it is read.
+/// The next set as the workout suggests it, with [StageSamples]' figures:
+/// "62.5" over "kg × 8" and its rise, on surface.
+class _NextSetPicture extends StatelessWidget {
+  const _NextSetPicture();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final style = ForgeStyle.of(context);
+    final text = Theme.of(context).textTheme;
+    final unit = watchSampleUnit(context);
+    return MediaQuery.withNoTextScaling(
+      child: SizedBox.expand(
+        child: ColoredBox(
+          color: style.colors.surface,
+          // A longer unit or locale shrinks the picture rather than cut it.
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              children: [
+                Text(
+                  l10n.sampleNumber(StageSamples.nextSet, unit),
+                  style: style.data.copyWith(
+                    fontSize: 15,
+                    height: 18 / 15,
+                    fontWeight: FontWeight.w600,
+                    color: style.colors.ink,
+                  ),
+                ),
+                Text(
+                  l10n.strengthSetWeight(
+                    l10n.weightUnitLabel(unit),
+                    StageSamples.nextSetReps,
+                  ),
+                  style: text.labelSmall!.copyWith(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w400,
+                    color: style.colors.inkMuted,
+                  ),
+                ),
+                Text(
+                  l10n.sampleRise(StageSamples.nextSetGain, unit),
+                  style: text.labelSmall!.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: style.colors.success,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The benefits as a Free / Premium table, four short rows.
 class _BenefitTable extends StatelessWidget {
   const _BenefitTable();
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return BlocBuilder<ProgramCatalogueCubit, ProgramCatalogueState>(
-      bloc: sl<ProgramCatalogueCubit>(),
-      buildWhen: (previous, current) =>
-          previous.status != current.status ||
-          previous.programs != current.programs,
-      builder: (context, catalogue) {
-        final free = catalogue.status == ProgramCatalogueStatus.ready
-            ? catalogue.programs.where((program) => !program.premium).length
-            : null;
-        return PlanComparison(
-          first: l10n.catalogueFree,
-          second: l10n.cataloguePremium,
-          yesLabel: l10n.paywallCompareYes,
-          noLabel: l10n.paywallCompareNo,
-          features: [
-            (label: l10n.paywallCompareLog, first: true, second: true),
-            (
-              label: free == null
-                  ? l10n.paywallComparePrograms
-                  : l10n.paywallCompareProgramsCount(free),
-              first: true,
-              second: true,
-            ),
-            (
-              label: l10n.paywallCompareAllPrograms(freeProgramLimit),
-              first: false,
-              second: true,
-            ),
-            (label: l10n.paywallCompareCharts, first: false, second: true),
-            (label: l10n.paywallCompareProgression, first: false, second: true),
-            (label: l10n.paywallCompareRecovery, first: false, second: true),
-          ],
-        );
-      },
+    return PlanComparison(
+      first: l10n.catalogueFree,
+      second: l10n.cataloguePremium,
+      yesLabel: l10n.paywallCompareYes,
+      noLabel: l10n.paywallCompareNo,
+      features: [
+        (label: l10n.paywallCompareLog, first: true, second: true),
+        (label: l10n.paywallCompareEveryProgram, first: false, second: true),
+        (label: l10n.paywallCompareCharts, first: false, second: true),
+        (label: l10n.paywallCompareRecovery, first: false, second: true),
+      ],
     );
   }
 }

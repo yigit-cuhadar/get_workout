@@ -130,7 +130,7 @@ void main() {
 
     verify(
       () => telemetry.logEvent('paywall_view', {
-        'layout': 'a',
+        'layout': 'b',
         'benefits': 'rows',
         'moment': 'user',
         'offering': 'default',
@@ -145,7 +145,7 @@ void main() {
 
     verify(
       () => telemetry.logEvent('paywall_view', {
-        'layout': 'a',
+        'layout': 'b',
         'benefits': 'rows',
         'moment': 'workout_done',
       }),
@@ -173,7 +173,7 @@ void main() {
     verify(
       () => telemetry.logEvent('paywall_purchase', {
         'plan': 'yearly',
-        'layout': 'a',
+        'layout': 'b',
         'benefits': 'rows',
         'moment': 'user',
       }),

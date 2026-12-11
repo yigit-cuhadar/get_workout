@@ -71,7 +71,9 @@ Updated 2026-12-11. Keep this block and Open true with every change.
   paywall hero, benefits A/B test, trial timeline) is built on Forge
   v0.114.0 and checked on the iOS simulator; it rides the next build, and
   its A/B test waits on the console (Open › Paywall benefits test in the
-  console).
+  console). The paywall fold (`design/canvas/paywall-fold.html`: plans,
+  price and button on the first screen; cards the default layout) is built
+  on a Forge branch, not yet checked on the simulator.
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
@@ -382,7 +384,8 @@ behaviour and traps are under Feature notes.
 - **Paywall benefits test in the console** (2026-12-11): create the
   `paywall_benefits` Remote Config parameter (`rows`, default) and its A/B
   Testing experiment (arms `rows` and `table`, goal `paywall_purchase`) on
-  dev and prod once the redesign is released. The admin panel can set the
+  dev and prod once the redesign is released. Where `paywall_layout` has a
+  console default, make it `b`, the app's default since the paywall fold. The admin panel can set the
   parameter after its next deploy (no tool in `tools/` does); experiments
   are console-only.
 
@@ -1018,17 +1021,19 @@ Looks and screen text are in the studio and ARB files.
   listed first whatever the store order, and preselected; a trial shows only
   when the plan carries one; restore and legal links
   (`lib/app/legal_links.dart`) always visible. Three plan layouts for the
-  A/B/C test, rest shared: A rows, B side-by-side cards, C one plan (yearly)
+  A/B/C test, rest shared: A rows, B side-by-side cards (the default), C one
+  plan (yearly)
   with a way to monthly. A pending purchase shows a waiting card whose
   dismissal closes the paywall (Premium unlocks itself on approval); on an
   unclosable paywall the card has no dismissal and the paywall stays until
   approval. A successful restore closes the paywall; the result shows in a
   snackbar.
 - **Trial timeline**: while the selected plan has a trial (no win-back),
-  every paywall shows it under the benefits, which always show: today
+  every paywall shows it as one strip under the plans: today
   (full access), two days before the end "we remind you" (only while the
-  app may notify and the trial is longer than that), and the day the price
-  is charged with the price per period. Dates are short, with the year
+  app may notify and the trial is longer than that; a dot on the strip's
+  line, read by screen readers), and the day the price is charged with
+  the price per period. Dates are short, with the year
   only when it is not this year's. Its button reads "Try for" zero in the
   plan's currency.
 - **Trial reminder**: a purchase starting a trial schedules one local
@@ -1057,10 +1062,12 @@ Looks and screen text are in the studio and ARB files.
   on Android the store's page still opens.
 - **Paywall A/B/C test** (Remote Config + A/B Testing, `forge_remote_config`):
   string `paywall_layout` = `a` (list), `b` (cards), `c` (one plan); default
-  `a`, empty or unknown = A. Fetched against the build's project, at most
+  `b`, empty or unknown = B (Forge's `paywallLayoutDefault`). Every arm
+  shows plans, price and button without scrolling on a 402x874 phone.
+  Fetched against the build's project, at most
   every 12 h in release, every minute otherwise. Startup activates the
   previous launch's fetch and fetches in the background, so the layout is
-  stable per session, a new install sees A first session and its arm from
+  stable per session, a new install sees B first session and its arm from
   the second, and a failure leaves defaults. Debug fake store: "Paywall
   layout" row.
   - Events: `paywall_view` {`layout`} once per paywall open, when plans
@@ -1077,14 +1084,15 @@ Looks and screen text are in the studio and ARB files.
   session like `paywall_layout`, crossed with it; both events carry
   {`benefits`}. Debug fake store: "Paywall benefits" row; the admin panel's
   App settings lists it under Paywall.
-  - Rows: strength, smart progression, recovery, pictured. The row answering
+  - Rows: strength, smart progression, recovery, each a small picture and
+    a title (no detail line). The row answering
     the onboarding obstacle comes first and is tagged "You said: …"
     (`benefitOrder`: progress or motivation strength, don't know what or
     form progression, time recovery); without an obstacle (any paywall
     after a restart) that order, untagged.
-  - Table: Free against Premium; the free program count comes from the
-    catalogue (a row without the number while it loads), the limit from
-    `freeProgramLimit`.
+  - Table: Free against Premium in four short rows (logging both; every
+    ready-made program, charts beyond 2 weeks, recovery map Premium only),
+    so its prices also show on the first screen.
 - **Store set-up**. App Store: group "GetWorkout Premium" with
   `getworkout.premium.monthly` (7.99 USD) and `getworkout.premium.yearly`
   (39.99 USD, 7-day free trial), 175 territories, equalized prices; Paid
