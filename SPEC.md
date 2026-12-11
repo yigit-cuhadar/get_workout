@@ -302,9 +302,13 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Onboarding rework in the studio** (2026-12-11): the obstacle question,
-  info pages, target-weight card, "plan being prepared", plan page, tour
-  and trial timeline are not drawn in `design/studio.html` yet.
+- **Onboarding redesign** (2026-12-11): the owner's picks of
+  `design/canvas/onboarding-redesign.html` (its row in
+  `design/decisions.md`) are not built: the forge_ui parts first, then the
+  app, then a device check; the paywall's benefits A/B test needs its Remote
+  Config parameter and experiment. The onboarding of
+  `design/canvas/onboarding-rework.html` and the redesign are not drawn in
+  `design/studio.html` yet.
 - **Forge v0.112.0 and v0.113.0 on devices and in the panels**
   (2026-12-11): their functions and admin panel are deployed to dev and
   prod. Left, the device checks: announcements followed on the resume
