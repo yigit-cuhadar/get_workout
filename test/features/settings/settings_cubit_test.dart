@@ -10,6 +10,8 @@ import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
+
 class MockAuthRepository extends Mock implements AuthRepository {}
 
 class MockSettingsRepository extends Mock implements SettingsRepository {}
@@ -26,7 +28,7 @@ void main() {
 
   late MockAuthRepository auth;
   late MockSettingsRepository settings;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late Map<String, StreamController<UserSettings>> stored;
 
   setUpAll(() {
@@ -37,7 +39,7 @@ void main() {
   setUp(() {
     auth = MockAuthRepository();
     settings = MockSettingsRepository();
-    users = StreamController<AuthUser?>();
+    users = AuthUsers();
     stored = {};
     when(() => auth.watchUser()).thenAnswer((_) => users.stream);
     when(() => settings.watchSettings(any())).thenAnswer(

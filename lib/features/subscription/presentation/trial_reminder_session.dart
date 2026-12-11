@@ -12,28 +12,27 @@ class TrialReminderSession {
     required EntitlementCubit entitlement,
     required CancelTrialReminder cancel,
   }) {
-    Stream<bool?> inTrial() async* {
-      yield _inTrial(entitlement.state);
-      yield* entitlement.stream.map(_inTrial);
+    Stream<EntitlementState> states() async* {
+      yield entitlement.state;
+      yield* entitlement.stream;
     }
 
-    _subscription = inTrial()
-        .distinct()
-        .where((inTrial) => inTrial == false)
-        .listen((_) async {
-          final result = await cancel(const NoParams());
-          if (result.failureOrNull case final failure?) {
-            Log.e('trial', 'cancelling the reminder failed', failure);
-          }
-        });
+    // Keyed on the state, so no Premium followed by Premium without a
+    // trial cancels again.
+    _subscription = states().distinct().where(_outOfTrial).listen((_) async {
+      final result = await cancel(const NoParams());
+      if (result.failureOrNull case final failure?) {
+        Log.e('trial', 'cancelling the reminder failed', failure);
+      }
+    });
   }
 
-  late final StreamSubscription<bool?> _subscription;
+  late final StreamSubscription<EntitlementState> _subscription;
 
-  static bool? _inTrial(EntitlementState state) => switch (state) {
-    EntitlementUnknown() => null,
-    EntitlementInactive() => false,
-    EntitlementActive(:final entitlement) => entitlement.isInTrial,
+  static bool _outOfTrial(EntitlementState state) => switch (state) {
+    EntitlementUnknown() => false,
+    EntitlementInactive() => true,
+    EntitlementActive(:final entitlement) => !entitlement.isInTrial,
   };
 
   Future<void> cancel() => _subscription.cancel();

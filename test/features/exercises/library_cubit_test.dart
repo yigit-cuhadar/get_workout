@@ -14,6 +14,7 @@ import 'package:get_workout/features/exercises/presentation/library_cubit.dart';
 
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import 'fixtures.dart';
 import '../../fake_analytics.dart';
 
@@ -71,7 +72,7 @@ void main() {
   late MockFavoritesCubit favorites;
   late MockEquipmentCubit equipment;
   late MockAuthRepository auth;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late StreamController<ExerciseCatalogueState> catalogueChanges;
   late StreamController<FavoritesState> favoriteChanges;
   late StreamController<EquipmentState> equipmentChanges;
@@ -80,7 +81,7 @@ void main() {
     catalogue = MockCatalogueCubit();
     favorites = MockFavoritesCubit();
     equipment = MockEquipmentCubit();
-    users = StreamController();
+    users = AuthUsers();
     auth = MockAuthRepository();
     when(auth.watchUser).thenAnswer((_) => users.stream);
     catalogueChanges = StreamController.broadcast();

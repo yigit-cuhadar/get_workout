@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_auth/forge_auth.dart';
@@ -11,6 +9,7 @@ import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/exercises/presentation/custom_exercise_form_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import '../../fake_analytics.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -33,14 +32,14 @@ void main() {
 
   late MockAuthRepository auth;
   late MockCustomExerciseRepository repository;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
 
   setUpAll(() => registerFallbackValue(stored));
 
   setUp(() {
     auth = MockAuthRepository();
     repository = MockCustomExerciseRepository();
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     when(() => auth.currentUser).thenReturn(member);
     when(() => auth.watchUser()).thenAnswer((_) => users.stream);
     when(() => repository.countCustomExercises(any()))

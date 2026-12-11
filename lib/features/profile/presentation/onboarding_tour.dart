@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:forge_core/forge_core.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,11 +15,17 @@ import 'onboarding_permissions_page.dart';
 import 'profile_cubit.dart';
 
 /// After the plan: three pages on what the app does, the one answering the
-/// obstacle given in onboarding first ([tourFeatures]), then the
-/// permission steps, then [onDone].
+/// [obstacle] given in onboarding first ([tourFeatures]) and naming it,
+/// then the permission steps, then [onDone].
 class OnboardingTour extends StatefulWidget {
-  const OnboardingTour({super.key, required this.onDone});
+  const OnboardingTour({
+    super.key,
+    required this.obstacle,
+    required this.onDone,
+  });
 
+  /// Unknown after a restart: the tour keeps its default order.
+  final Obstacle? obstacle;
   final VoidCallback onDone;
 
   @override
@@ -31,7 +36,7 @@ class _OnboardingTourState extends State<OnboardingTour> {
   var _toured = false;
 
   /// Read once, so the order never changes under the user.
-  late final _features = tourFeatures(sl<OnboardingObstacle>().value);
+  late final _features = tourFeatures(widget.obstacle);
 
   static const double _iconSize = 64;
 
@@ -101,12 +106,53 @@ class _OnboardingTourState extends State<OnboardingTour> {
     return Scaffold(
       body: SafeArea(
         child: IntroCarousel(
-          slides: [for (final feature in _features) slide(feature)],
+          slides: [
+            for (final feature in _features)
+              switch ((slide(feature), widget.obstacle)) {
+                (final page, final obstacle?) when obstacle.answer == feature =>
+                  IntroSlide(
+                    visual: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: Gap.md,
+                      children: [page.visual, _Answers(obstacle)],
+                    ),
+                    title: page.title,
+                    body: page.body,
+                  ),
+                (final page, _) => page,
+              },
+          ],
           nextLabel: l10n.tourNext,
           doneLabel: l10n.onboardingContinue,
           onDone: () => setState(() => _toured = true),
         ),
       ),
+    );
+  }
+}
+
+/// The obstacle a tour page answers: "✓ I had little time".
+class _Answers extends StatelessWidget {
+  const _Answers(this.obstacle);
+
+  final Obstacle obstacle;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ForgeStyle.of(context).colors;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: Gap.xs,
+      children: [
+        ForgeIcon(ForgeIcons.check, size: 18, color: colors.accent),
+        Flexible(
+          child: Text(
+            AppLocalizations.of(context).obstacleName(obstacle),
+            style: Theme.of(context).textTheme.bodyMedium!
+                .copyWith(color: colors.accent),
+          ),
+        ),
+      ],
     );
   }
 }

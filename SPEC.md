@@ -5,7 +5,7 @@ the sections they point to.
 
 ## Now
 
-Updated 2026-12-03. Keep this block and Open true with every change.
+Updated 2026-12-11. Keep this block and Open true with every change.
 
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
   1.0.0 is in App Review with build 326 (Forge v0.80.0, all of Group 16
@@ -52,7 +52,12 @@ Updated 2026-12-03. Keep this block and Open true with every change.
   and Slate+ (the eight picks of
   `design/canvas/slate-plus.html`) is built on Forge v0.87.0 (2026-12-04),
   in no store build; checked on the simulator with demo data except the
-  summary and large text (Open › Waits on the owner).
+  summary and large text (Open › Waits on the owner). The onboarding
+  rework (the picks of `design/canvas/onboarding-rework.html`: obstacle
+  question, info pages, target-weight estimate, "plan being prepared", plan
+  page, tour, trial timeline and reminder) is built on Forge v0.111.0
+  (2026-12-11), checked only by tests so far: no simulator check, no store
+  build.
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
@@ -288,6 +293,22 @@ Everything still open, each item once; an item goes when done. Settled
 behaviour and traps are under Feature notes.
 
 ### An agent can do now
+
+- **Onboarding rework, device check** (2026-12-11): the new onboarding
+  pages, the plan page, the tour and the paywall's trial timeline are
+  checked only by tests; check them on the simulator.
+- **Onboarding rework in the studio** (2026-12-11): the obstacle question,
+  info pages, target-weight card, "plan being prepared", plan page, tour
+  and trial timeline are not drawn in `design/studio.html` yet.
+- **forge_functions upgrade** (2026-12-11): `functions/` is still on
+  forge_functions v0.71.0 while the Dart packages are on Forge v0.111.0;
+  apply the upgrade steps in between and deploy.
+- **Firebase custom dimension `obstacle`** (2026-12-11): register the
+  `onboarding_obstacle` event's `obstacle` parameter as an event-scoped
+  custom dimension, so reports can split by it.
+- **`program_start` from the suggestion** (2026-12-11): the program saved
+  from onboarding's plan logs `program_start` with `onboarding` false (the
+  catalogue detail cubit's copy logs it); it should say `onboarding`.
 
 - **Slate+ widgets that belong in forge_ui** (2026-12-04): the Body card's
   change tag (a success and a danger tone ForgeTag lacks), `UnitFigure` and
@@ -1455,8 +1476,9 @@ Decided 2026-12-01 for Group 16; looks in
     away) goes through a three-page tour, the permission steps and the
     onboarding paywall; a later choice (after the days sheet was closed, a
     save failed) skips the tour and the permissions. The tour's first page
-    answers the obstacle; the rest follow form, progress, tools
-    (`tourFeatures`).
+    answers the obstacle and names the answer under its picture; the rest
+    follow form, progress, tools (`tourFeatures`). "Plan being prepared"
+    runs once, whenever the catalogue arrives.
   - Permission steps after the tour: training-day reminders, only
     while the device does not yet let the app notify (if allowed the step is
     skipped and the reminder unchanged): accepting asks the system and, if
@@ -1470,7 +1492,9 @@ Decided 2026-12-01 for Group 16; looks in
   - Plan page: the recommended program with its muscles on the body model
     (main and assisting), why it fits (the user's goal, days and equipment
     set it matches; unmatched answers left out) and its first day's first
-    three exercises (each opens its page) with how many more follow; no
+    three exercises with how many more follow; each opens its page as a
+    preview (motion, How to do it, Details; no favourite, menu or
+    Performance, so nothing leaves onboarding); no
     "Not now". Continue with this plan asks the training days after the
     onboarding paywall, then saves a copy among the user's programs, starts
     it and lands on Today; an existing copy opens instead. With the days not
@@ -2819,7 +2843,8 @@ Dashboard rather than a separate tool.
     out so it is still the user's; `account_delete` once the server deleted
     the data, before collection stops. Deletion resets Analytics, so the next
     guest is a new `first_open`.
-  - `program_start` is `onboarding` when opened from the suggestion;
+  - `program_start` is `onboarding` when the program page opened from the
+    suggestion starts it; the plan's own start logs it `false` (Open);
     `program_generate` counts every generation, Regenerate included.
     `exercise_search` is a search typed into an empty field, library or picker.
     `steps_connect`'s `granted` is whether steps can be read (iOS never tells a

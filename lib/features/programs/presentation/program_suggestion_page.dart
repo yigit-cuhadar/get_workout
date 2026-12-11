@@ -19,6 +19,7 @@ import '../../exercises/presentation/body_model_cubit.dart';
 import '../../exercises/presentation/exercise_catalogue_cubit.dart';
 import '../../exercises/presentation/vocabulary_labels.dart';
 import '../../exercises/presentation/widgets/exercise_thumbnail.dart';
+import '../../profile/domain/obstacle.dart';
 import '../../profile/presentation/profile_questions.dart';
 import '../../settings/presentation/settings_cubit.dart';
 import '../domain/catalogue_program.dart';
@@ -54,9 +55,10 @@ class ProgramSuggestionPage extends StatelessWidget {
 
   final Future<void> Function(BuildContext context) beforeLeaving;
 
-  /// The pages between the choice and leaving; they call `done` at their
+  /// The pages between the choice and leaving, given the obstacle answered
+  /// in onboarding (unknown after a restart); they call `done` at their
   /// end.
-  final Widget Function(VoidCallback done) interlude;
+  final Widget Function(Obstacle? obstacle, VoidCallback done) interlude;
 
   @override
   Widget build(BuildContext context) => MultiBlocProvider(
@@ -66,7 +68,10 @@ class ProgramSuggestionPage extends StatelessWidget {
     ],
     child: RepositoryProvider.value(
       value: _Leave(beforeLeaving),
-      child: _FlowView(interlude: interlude, premium: sl<PremiumPrompt>()),
+      child: _FlowView(
+        interlude: (done) => interlude(sl<OnboardingObstacle>().value, done),
+        premium: sl<PremiumPrompt>(),
+      ),
     ),
   );
 }
@@ -135,12 +140,19 @@ class _FlowViewState extends State<_FlowView> {
   Widget build(BuildContext context) =>
       BlocListener<ProgramCatalogueCubit, ProgramCatalogueState>(
         listener: (context, state) => _decide(state),
+        // "Plan being prepared" stays in place, so it runs once, whenever
+        // the suggestion arrives; it ends only once that is known.
         child: BlocBuilder<SuggestionFlowCubit, SuggestionFlowState>(
           buildWhen: (previous, current) =>
-              previous.suggestion != current.suggestion,
-          builder: (context, flow) => switch (flow.suggestion) {
-            null => _Phases(interlude: widget.interlude),
-            final suggestion => BlocProvider(
+              (previous.phase == SuggestionPhase.preparing) !=
+              (current.phase == SuggestionPhase.preparing),
+          builder: (context, flow) => switch (flow) {
+            SuggestionFlowState(phase: SuggestionPhase.preparing) =>
+              const _Preparing(),
+            SuggestionFlowState(suggestion: null) => _Phases(
+              interlude: widget.interlude,
+            ),
+            SuggestionFlowState(:final suggestion?) => BlocProvider(
               create: (_) => sl<CatalogueDetailCubit>(
                 param1: suggestion.program.id,
                 param2: Localizations.localeOf(context).languageCode,
@@ -314,11 +326,12 @@ class _PhasesState extends State<_Phases> {
       buildWhen: (previous, current) => previous.phase != current.phase,
       builder: (context, state) {
         switch (state.phase) {
-          case SuggestionPhase.preparing:
-            return const _Preparing();
           case SuggestionPhase.interlude:
             return widget.interlude(_flow.interludeDone);
-          case SuggestionPhase.plan || SuggestionPhase.leaving:
+          // Shown only past "plan being prepared".
+          case SuggestionPhase.preparing ||
+              SuggestionPhase.plan ||
+              SuggestionPhase.leaving:
             if (suggestion == null) {
               return const Scaffold(body: LoadingView());
             }

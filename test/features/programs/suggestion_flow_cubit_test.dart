@@ -28,6 +28,17 @@ void main() {
     addTearDown(other.close);
   });
 
+  test('a catalogue arriving mid-preparing waits for it to finish', () {
+    flow.suggested(suggestion);
+    expect(phase(), SuggestionPhase.preparing);
+    expect(flow.state.suggestion, suggestion);
+    flow.prepared();
+    expect(phase(), SuggestionPhase.plan);
+    // Preparing has run once; a second end changes nothing.
+    flow.prepared();
+    expect(phase(), SuggestionPhase.plan);
+  });
+
   test('the first suggestion is kept', () {
     flow
       ..suggested(suggestion)

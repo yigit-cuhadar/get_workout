@@ -34,6 +34,7 @@ import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../auth_users.dart';
 import 'body_stand_in.dart';
 import 'no_workout.dart';
 import 'progress_stand_ins.dart';
@@ -60,7 +61,7 @@ void main() {
     distanceKm: 5,
   );
 
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late StreamController<List<CardioSession>> sessions;
   late AuthCubit auth;
   late SettingsCubit settings;
@@ -70,7 +71,7 @@ void main() {
   // Created inside each test so stream events run in the test's fake zone.
   Future<void> start(WidgetTester tester) async {
     final authRepository = MockAuthRepository();
-    users = StreamController<AuthUser?>();
+    users = AuthUsers();
     when(authRepository.watchUser).thenAnswer((_) => users.stream);
     when(() => authRepository.currentUser).thenReturn(guest);
     auth = AuthCubit(
@@ -162,9 +163,12 @@ void main() {
   }
 
   tearDown(() async {
-    await auth.close();
-    await settings.close();
-    await profile.close();
+    // Not awaited: a close awaits its user subscription's cancel, which
+    // forge_auth's asynchronous user stream finishes only in the test's
+    // zone, gone by now.
+    for (final cubit in <BlocBase<Object?>>[auth, settings, profile]) {
+      unawaited(cubit.close());
+    }
     await sl.reset();
   });
 

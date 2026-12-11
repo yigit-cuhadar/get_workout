@@ -12,7 +12,7 @@ import '../../notifications/presentation/notifications_cubit.dart';
 import '../../settings/presentation/settings_cubit.dart';
 import '../../steps/domain/steps.dart';
 import '../../steps/presentation/health_access_cubit.dart';
-import '../domain/user_profile.dart';
+import 'profile_form_cubit.dart';
 
 /// After onboarding's tour: the workout reminder unless the device already
 /// lets the app notify, then the health store unless access is granted,
@@ -212,8 +212,8 @@ class _StepPage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, Gap.lg, 20, 0),
             child: StepProgress(
-              count: ProfileField.values.length,
-              current: ProfileField.values.length,
+              count: onboardingQuestions.length,
+              current: onboardingQuestions.length,
             ),
           ),
           Expanded(child: prompt),

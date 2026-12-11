@@ -11,6 +11,7 @@ import 'package:get_workout/features/profile/domain/user_profile.dart';
 import 'package:get_workout/features/profile/presentation/profile_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import '../../fake_time.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -28,7 +29,7 @@ void main() {
   late MockAuthRepository auth;
   late MockProfileRepository profiles;
   late MockUpdateProfile updateProfile;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late Map<String, StreamController<UserProfile>> stored;
 
   setUpAll(() {
@@ -44,7 +45,7 @@ void main() {
     when(() => updateProfile(any())).thenAnswer((_) async => const Ok(null));
     auth = MockAuthRepository();
     profiles = MockProfileRepository();
-    users = StreamController<AuthUser?>();
+    users = AuthUsers();
     stored = {};
     when(() => auth.watchUser()).thenAnswer((_) => users.stream);
     // Each subscription gets a fresh stream, as a re-listen does in

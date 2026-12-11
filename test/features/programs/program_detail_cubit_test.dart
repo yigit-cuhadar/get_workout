@@ -14,6 +14,7 @@ import 'package:get_workout/features/programs/presentation/program_detail_cubit.
 import 'package:get_workout/features/programs/presentation/program_list_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import 'fixtures.dart';
 import '../../fake_analytics.dart';
 
@@ -40,7 +41,7 @@ void main() {
 
   late MockAuthRepository auth;
   late MockProgramRepository repository;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late StreamController<ActiveProgram?> active;
   late ProgramListCubit list;
   late FakePremium premium;
@@ -55,7 +56,7 @@ void main() {
     telemetry = RecordingTelemetry();
     auth = MockAuthRepository();
     repository = MockProgramRepository();
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     active = StreamController<ActiveProgram?>();
     when(() => auth.currentUser).thenReturn(member);
     // Like Firebase, the current user arrives on subscription.
@@ -380,8 +381,8 @@ void main() {
 
   blocTest<ProgramDetailCubit, ProgramDetailState>(
     'a failed stop says it was the stop',
-    setUp: () {
-      activeIs(armsActive);
+    setUp: () async {
+      await activeIs(armsActive);
       when(() => repository.stopProgram(any()))
           .thenAnswer((_) async => const Err(NetworkFailure()));
     },

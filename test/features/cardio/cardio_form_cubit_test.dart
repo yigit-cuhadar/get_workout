@@ -12,6 +12,7 @@ import 'package:get_workout/features/cardio/domain/cardio_validation.dart';
 import 'package:get_workout/features/cardio/presentation/cardio_form_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import '../../fake_analytics.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -45,7 +46,7 @@ void main() {
 
   late MockAuthRepository auth;
   late MockCardioRepository cardio;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
 
   setUpAll(() {
     registerFallbackValue(stored);
@@ -55,7 +56,7 @@ void main() {
   setUp(() {
     auth = MockAuthRepository();
     cardio = MockCardioRepository();
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     when(() => auth.currentUser).thenReturn(member);
     when(() => auth.watchUser()).thenAnswer((_) => users.stream);
     when(() => cardio.saveSession(any(), any(), fields: any(named: 'fields')))

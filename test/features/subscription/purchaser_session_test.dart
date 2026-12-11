@@ -8,6 +8,7 @@ import 'package:forge_purchases/forge_purchases.dart';
 import 'package:get_workout/features/subscription/presentation/purchaser_session.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import '../../fake_analytics.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -21,7 +22,7 @@ void main() {
   const linked = AuthUser(id: 'g1', email: 'a@b.co');
   const other = AuthUser(id: 'u2', email: 'c@d.co');
 
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late MockAuthRepository auth;
   late MockEntitlementCubit entitlement;
   late MockRecordAdAttribution recordAdAttribution;
@@ -29,7 +30,7 @@ void main() {
   late Future<bool> Function(String uid) pastOnboarding;
 
   setUp(() {
-    users = StreamController<AuthUser?>();
+    users = AuthUsers();
     auth = MockAuthRepository();
     when(auth.watchUser).thenAnswer((_) => users.stream);
     entitlement = MockEntitlementCubit();
@@ -55,12 +56,11 @@ void main() {
 
   test('identifies the signed-in user and resets when signed out', () async {
     start();
-    users
-      ..add(null)
-      ..add(guest)
-      ..add(other)
-      ..add(null);
     await pumpEventQueue();
+    for (final user in [null, guest, other, null]) {
+      users.add(user);
+      await pumpEventQueue();
+    }
 
     await session.cancel();
     verifyInOrder([

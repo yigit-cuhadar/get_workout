@@ -115,6 +115,7 @@ import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../auth_users.dart';
 import '../features/programs/fixtures.dart' show FixedPremium, card;
 import 'answered_consent.dart';
 import 'body_stand_in.dart';
@@ -211,7 +212,7 @@ void main() {
   const guest = AuthUser(id: 'u1', isAnonymous: true);
   const member = AuthUser(id: 'u1', email: 'a@b.co');
   late MockAuthRepository repository;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late AuthCubit auth;
   late SettingsCubit settings;
   late MockProfileRepository profiles;
@@ -284,7 +285,7 @@ void main() {
   void setUpAuth() {
     repository = MockAuthRepository();
     // The auth and profile cubits both follow the user.
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     when(() => repository.watchUser()).thenAnswer((_) => users.stream);
     when(() => repository.currentUser).thenReturn(guest);
     auth = AuthCubit(
@@ -596,15 +597,22 @@ void main() {
   }
 
   tearDown(() async {
-    await auth.close();
-    await settings.close();
-    await profile.close();
-    await entitlement.close();
+    // Not awaited: a close awaits its user subscription's cancel, which
+    // forge_auth's asynchronous user stream finishes only in the test's
+    // zone, gone by now.
+    for (final cubit in <BlocBase<Object?>>[
+      auth,
+      settings,
+      profile,
+      entitlement,
+      catalogue,
+      favorites,
+      equipment,
+      bodyModel,
+    ]) {
+      unawaited(cubit.close());
+    }
     await sl.reset();
-    await catalogue.close();
-    await favorites.close();
-    await equipment.close();
-    await bodyModel.close();
     await exerciseFeed.close();
     holdCatalogue = false;
     readyMade = [];
@@ -2211,7 +2219,9 @@ void main() {
         applyConsent: ApplyAnalyticsConsent(telemetry),
         collectUnanswered: true,
       );
-      addTearDown(consent!.close);
+      // Not awaited, as the other cubits in tearDown.
+      final made = consent!;
+      addTearDown(() => unawaited(made.close()));
       await pumpApp(tester);
       users.add(guest);
       await tester.pumpAndSettle();

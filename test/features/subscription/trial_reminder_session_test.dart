@@ -60,6 +60,13 @@ void main() {
     expect(reminder.cancels, 2);
   });
 
+  test('no Premium, then Premium without a trial, cancels each time', () async {
+    await start(const EntitlementInactive());
+    states.add(paid);
+    await pumpEventQueue();
+    expect(reminder.cancels, 2);
+  });
+
   test('no Premium at start cancels it', () async {
     await start(const EntitlementInactive());
     expect(reminder.cancels, 1);

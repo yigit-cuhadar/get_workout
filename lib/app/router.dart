@@ -568,12 +568,14 @@ GoRouter buildRouter(
         builder: (_, _) => ProgramSuggestionPage(
           beforeLeaving: (context) =>
               context.paywallMoment(PaywallMoment.onboarding),
-          interlude: (done) => OnboardingTour(onDone: done),
+          interlude: (obstacle, done) =>
+              OnboardingTour(obstacle: obstacle, onDone: done),
         ),
         routes: [
           _workoutExercise(
             Routes.suggestedExercise,
             ExerciseViewSource.catalogue,
+            preview: true,
           ),
         ],
       ),
@@ -1205,8 +1207,9 @@ List<GoRoute> _pickerRoutes({
 /// where it opens other exercises.
 GoRoute _workoutExercise(
   String Function(String id) exerciseRoute,
-  ExerciseViewSource from,
-) => _route(
+  ExerciseViewSource from, {
+  bool preview = false,
+}) => _route(
   'exercise_detail',
   path: 'exercises/:exerciseId',
   pageBuilder: (_, state) => _pushed(
@@ -1215,6 +1218,7 @@ GoRoute _workoutExercise(
       exerciseId: state.pathParameters['exerciseId']!,
       exerciseRoute: exerciseRoute,
       from: from,
+      preview: preview,
     ),
   ),
 );

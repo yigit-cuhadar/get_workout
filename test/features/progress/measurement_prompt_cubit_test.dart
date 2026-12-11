@@ -12,6 +12,8 @@ import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
+
 class MockAuthRepository extends Mock implements AuthRepository {}
 
 class MockBodyListCubit extends MockCubit<BodyListState>
@@ -36,7 +38,7 @@ void main() {
     loaded: true,
   );
 
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late MockBodyListCubit bodyList;
   late MockSettingsCubit settingsCubit;
   late MockPromptStore store;
@@ -44,7 +46,7 @@ void main() {
   setUpAll(() => registerFallbackValue(CalendarDate(2026, 1, 1)));
 
   setUp(() {
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     bodyList = MockBodyListCubit();
     whenListen(
       bodyList,

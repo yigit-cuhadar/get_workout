@@ -157,6 +157,15 @@ class ProfileFormState extends Equatable {
 ///
 /// A number question is answered as soon as it shows: its ruler or wheel
 /// has to start somewhere, and a user already there just moves on.
+/// Onboarding's questions in order: every profile answer, with the
+/// obstacle after the goal.
+final onboardingQuestions = List<FormQuestion>.unmodifiable([
+  for (final field in ProfileField.values) ...[
+    FieldQuestion(field),
+    if (field == ProfileField.goal) const ObstacleQuestion(),
+  ],
+]);
+
 class ProfileFormCubit extends Cubit<ProfileFormState> {
   /// The welcome, then every question. Next on the last one completes
   /// onboarding with the answers. Logs `onboarding_start`, then each step
@@ -175,12 +184,7 @@ class ProfileFormCubit extends Cubit<ProfileFormState> {
        _targetSet = initial.answered(ProfileField.targetWeight),
        super(
          ProfileFormState(
-           questions: [
-             for (final field in ProfileField.values) ...[
-               FieldQuestion(field),
-               if (field == ProfileField.goal) const ObstacleQuestion(),
-             ],
-           ],
+           questions: onboardingQuestions,
            answers: initial,
            onboarding: true,
            welcome: true,

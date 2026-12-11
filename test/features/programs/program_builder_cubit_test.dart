@@ -18,6 +18,7 @@ import 'package:get_workout/features/programs/presentation/program_builder_cubit
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import 'fixtures.dart';
 import '../../fake_analytics.dart';
 
@@ -44,7 +45,7 @@ void main() {
 
   late MockAuthRepository auth;
   late MockProgramRepository repository;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late StreamController<List<Exercise>> exercises;
   late ExerciseCatalogueCubit catalogueCubit;
 
@@ -53,7 +54,7 @@ void main() {
   setUp(() {
     auth = MockAuthRepository();
     repository = MockProgramRepository();
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     exercises = StreamController<List<Exercise>>.broadcast();
     when(() => auth.currentUser).thenReturn(member);
     Stream<AuthUser?> watchUser() async* {

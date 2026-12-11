@@ -10,6 +10,7 @@ import 'package:get_workout/app/theme.dart';
 import 'package:get_workout/features/analytics/domain/analytics.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/exercises/presentation/exercise_catalogue_cubit.dart';
+import 'package:get_workout/features/profile/domain/obstacle.dart';
 import 'package:get_workout/features/programs/domain/catalogue_program.dart';
 import 'package:get_workout/features/programs/domain/catalogue_queries.dart';
 import 'package:get_workout/features/programs/presentation/catalogue_detail_cubit.dart';
@@ -89,6 +90,7 @@ void main() {
       ..registerFactoryParam<CatalogueDetailCubit, String, String>(
         (_, _) => detail,
       )
+      ..registerSingleton(OnboardingObstacle())
       ..registerSingleton(
         PremiumPrompt((_) async {
           paywalls++;
@@ -129,7 +131,7 @@ void main() {
           path: '/suggestion',
           builder: (_, _) => ProgramSuggestionPage(
             beforeLeaving: (_) async => onboardingPaywalls++,
-            interlude: (done) => Scaffold(
+            interlude: (_, done) => Scaffold(
               body: TextButton(
                 onPressed: () {
                   interludes++;
