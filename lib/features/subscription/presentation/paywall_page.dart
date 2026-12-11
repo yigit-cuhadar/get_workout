@@ -284,7 +284,7 @@ class _Hero extends StatelessWidget {
                 Align(
                   alignment: AlignmentDirectional.bottomEnd,
                   child: StageNote(
-                    leading: const StageIconTile(ForgeIcons.person),
+                    leading: const StageIconTile(ForgeIcons.place),
                     caption: l10n.recoveryTitle,
                     text: l10n.stageRecoveryLine,
                   ),

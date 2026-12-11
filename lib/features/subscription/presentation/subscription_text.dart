@@ -191,7 +191,7 @@ extension SubscriptionText on AppLocalizations {
       ))
         switch (milestone) {
           TrialMilestone.start => TrialStep(
-            icon: ForgeIcons.checkCircle,
+            icon: ForgeIcons.lockOpen,
             title: paywallTimelineToday,
             detail: paywallTimelineFullAccess,
           ),

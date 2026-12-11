@@ -170,11 +170,12 @@ packages:
     source: hosted
     version: "0.7.6+1"
   camera_avfoundation:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
-      path: "third_party/camera_avfoundation"
-      relative: true
-    source: path
+      name: camera_avfoundation
+      sha256: "971f7b4938ae761797dd667c078af92f1b6a1bb7760774c0cbcf9c9d4a14bdf1"
+      url: "https://pub.dev"
+    source: hosted
     version: "0.11.1"
   camera_platform_interface:
     dependency: "direct dev"
@@ -719,173 +720,135 @@ packages:
   forge_account:
     dependency: "direct main"
     description:
-      path: "packages/forge_account"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_account"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_admin:
     dependency: "direct main"
     description:
-      path: "packages/forge_admin"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_admin"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_app_gate:
     dependency: "direct main"
     description:
-      path: "packages/forge_app_gate"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_app_gate"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_auth:
     dependency: "direct main"
     description:
-      path: "packages/forge_auth"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_auth"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_camera:
     dependency: "direct main"
     description:
-      path: "packages/forge_camera"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_camera"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_core:
     dependency: "direct main"
     description:
-      path: "packages/forge_core"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_core"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_device:
     dependency: "direct main"
     description:
-      path: "packages/forge_device"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_device"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_firebase:
     dependency: "direct main"
     description:
-      path: "packages/forge_firebase"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_firebase"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_health:
     dependency: "direct main"
     description:
-      path: "packages/forge_health"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_health"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_live_activity:
     dependency: "direct main"
     description:
-      path: "packages/forge_live_activity"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_live_activity"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_messaging:
     dependency: "direct main"
     description:
-      path: "packages/forge_messaging"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_messaging"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_model_viewer:
     dependency: "direct main"
     description:
-      path: "packages/forge_model_viewer"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_model_viewer"
+      relative: false
+    source: path
     version: "0.2.0"
   forge_motion:
     dependency: "direct main"
     description:
-      path: "packages/forge_motion"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_motion"
+      relative: false
+    source: path
     version: "0.1.1"
   forge_notifications:
     dependency: "direct main"
     description:
-      path: "packages/forge_notifications"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_notifications"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_purchases:
     dependency: "direct main"
     description:
-      path: "packages/forge_purchases"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_purchases"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_remote_config:
     dependency: "direct main"
     description:
-      path: "packages/forge_remote_config"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_remote_config"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_review:
     dependency: "direct main"
     description:
-      path: "packages/forge_review"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_review"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_support:
     dependency: "direct main"
     description:
-      path: "packages/forge_support"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_support"
+      relative: false
+    source: path
     version: "0.1.0"
   forge_ui:
     dependency: "direct main"
     description:
-      path: "packages/forge_ui"
-      ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      resolved-ref: "0999d07cf8ecf6b1f5bb05d7e605619e176e0540"
-      url: "https://github.com/yigit-cuhadar/MobileAppForge.git"
-    source: git
+      path: "/Users/yigitcuhadar/Documents/MobileAppForge/.worktrees/stage-note-icons/packages/forge_ui"
+      relative: false
+    source: path
     version: "0.2.0"
   frontend_server_client:
     dependency: transitive
@@ -1814,4 +1777,4 @@ packages:
     version: "3.1.4"
 sdks:
   dart: ">=3.14.0 <4.0.0"
-  flutter: ">=3.50.0"
+  flutter: ">=3.47.0"

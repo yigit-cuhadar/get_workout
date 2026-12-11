@@ -183,9 +183,14 @@ class NextSetNote extends StatelessWidget {
     );
     return StageNote(
       caption: l10n.stageSampleNextSet(l10n.stageSampleBench),
-      text:
-          '${next ? l10n.stageSampleNext(set) : set}  '
-          '${l10n.sampleRise(StageSamples.nextSetGain, unit)}',
+      text: next ? l10n.stageSampleNext(set) : set,
+      trailing: Text(
+        l10n.sampleRise(StageSamples.nextSetGain, unit),
+        style: Theme.of(context).textTheme.labelLarge!.copyWith(
+          fontWeight: FontWeight.w600,
+          color: ForgeStyle.of(context).colors.success,
+        ),
+      ),
     );
   }
 }
