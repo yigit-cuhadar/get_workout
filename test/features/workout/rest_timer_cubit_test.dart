@@ -470,6 +470,7 @@ void main() {
         restActions.add(
           LockScreenRestPress(
             LockScreenRestAction.extend,
+            at: start,
             onHandled: () => handled = true,
           ),
         );
@@ -849,6 +850,7 @@ void main() {
         verifyShown(resting(end));
         cubit.hidden();
         async.elapse(const Duration(minutes: 5));
+        verifyShown(training);
         cubit.shown();
         async.flushMicrotasks();
         verifyShown(training);
@@ -967,11 +969,26 @@ void main() {
         async.flushMicrotasks();
         verifyShown(resting(end));
 
-        // Settled: showing again changes nothing.
-        cubit.hidden();
-        cubit.shown();
+        // Not again while the app stays in front.
+        emitRest(Rest(endsAt: end, after: first));
         async.flushMicrotasks();
         verifyNotShown();
+      });
+    });
+
+    test('the same is shown again each time the app shows again, as the '
+        'user may have swiped it away', () {
+      runStarted((async, cubit) {
+        emitRest(Rest(endsAt: end, after: first));
+        async.flushMicrotasks();
+        verifyShown(resting(end));
+
+        for (var i = 0; i < 2; i++) {
+          cubit.hidden();
+          cubit.shown();
+          async.flushMicrotasks();
+          verifyShown(resting(end));
+        }
       });
     });
 
@@ -1262,12 +1279,24 @@ void main() {
   });
 
   group('lock screen rest buttons', () {
+    final end = start.add(const Duration(seconds: 60));
+
+    LockScreenRestPress press(LockScreenRestAction action, DateTime at) =>
+        LockScreenRestPress(action, at: at);
+
+    void verifyNoRestChange() {
+      verifyNever(workoutCubit.shortenRest);
+      verifyNever(workoutCubit.extendRest);
+      verifyNever(workoutCubit.skipRest);
+    }
+
     test('-15 s, +15 s and Skip change the rest of the workout', () {
       run((async, cubit) {
+        emitRest(Rest(endsAt: end, after: first));
         restActions
-          ..add(LockScreenRestPress(LockScreenRestAction.shorten))
-          ..add(LockScreenRestPress(LockScreenRestAction.extend))
-          ..add(LockScreenRestPress(LockScreenRestAction.skip));
+          ..add(press(LockScreenRestAction.shorten, start))
+          ..add(press(LockScreenRestAction.extend, start))
+          ..add(press(LockScreenRestAction.skip, start));
         async.flushMicrotasks();
         verifyInOrder([
           workoutCubit.shortenRest,
@@ -1280,13 +1309,85 @@ void main() {
     test('one pressed before the workout was loaded waits for it', () {
       workoutState = const ActiveWorkoutState();
       run((async, cubit) {
-        restActions.add(LockScreenRestPress(LockScreenRestAction.extend));
+        restActions.add(press(LockScreenRestAction.extend, start));
         async.flushMicrotasks();
         verifyNever(workoutCubit.extendRest);
 
-        emitRest(Rest(endsAt: start.add(const Duration(seconds: 60))));
+        emitRest(Rest(endsAt: end));
         async.flushMicrotasks();
         verify(workoutCubit.extendRest).called(1);
+      });
+    });
+
+    test('one pressed after the rest ended (a stale activity) does '
+        'nothing', () {
+      run((async, cubit) {
+        emitRest(Rest(endsAt: end, after: first));
+        async.elapse(const Duration(seconds: 70));
+        for (final action in [
+          LockScreenRestAction.shorten,
+          LockScreenRestAction.extend,
+          LockScreenRestAction.skip,
+        ]) {
+          restActions.add(press(action, end.add(const Duration(seconds: 5))));
+        }
+        async.flushMicrotasks();
+        verifyNoRestChange();
+      });
+    });
+
+    test('one pressed before the current rest began does nothing', () {
+      run((async, cubit) {
+        async.elapse(const Duration(seconds: 30));
+        emitRest(Rest(endsAt: end.add(const Duration(seconds: 30))));
+        for (final action in [
+          LockScreenRestAction.shorten,
+          LockScreenRestAction.extend,
+          LockScreenRestAction.skip,
+        ]) {
+          restActions.add(press(action, start));
+        }
+        async.flushMicrotasks();
+        verifyNoRestChange();
+      });
+    });
+
+    test('the same rest moved stays the one pressed on', () {
+      run((async, cubit) {
+        emitRest(Rest(endsAt: end, after: first));
+        async.elapse(const Duration(seconds: 10));
+        emitRest(Rest(endsAt: end.add(restExtension), after: first));
+        restActions.add(press(LockScreenRestAction.skip, start));
+        async.flushMicrotasks();
+        verify(workoutCubit.skipRest).called(1);
+      });
+    });
+
+    test('one kept from before the app ran counts for the loaded rest, '
+        'and for it once an earlier press moved it', () {
+      workoutState = const ActiveWorkoutState();
+      run((async, cubit) {
+        // The cubit's state moves at once; its stream tells later.
+        when(workoutCubit.extendRest).thenAnswer(
+          (_) => workoutState = ActiveWorkoutState(
+            status: WorkoutStatus.active,
+            workout: squats,
+            rest: Rest(endsAt: end.add(restExtension)),
+          ),
+        );
+        async.elapse(const Duration(seconds: 66));
+        restActions
+          ..add(press(LockScreenRestAction.extend, start))
+          // After the loaded rest's end, within the one +15 s made.
+          ..add(
+            press(
+              LockScreenRestAction.skip,
+              end.add(const Duration(seconds: 5)),
+            ),
+          );
+        emitRest(Rest(endsAt: end));
+        async.flushMicrotasks();
+        verifyInOrder([workoutCubit.extendRest, workoutCubit.skipRest]);
       });
     });
   });

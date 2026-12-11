@@ -5,6 +5,7 @@ abstract final class AdminFunctions {
   static const getUser = 'adminGetUser';
   static const grantPremium = 'adminGrantPremium';
   static const revokePremium = 'adminRevokePremium';
+  static const syncPremium = 'adminSyncPremium';
   static const setAdmin = 'adminSetAdmin';
   static const deleteUser = 'adminDeleteUser';
   static const sendAnnouncement = 'sendAnnouncement';
@@ -14,4 +15,5 @@ abstract final class AdminFunctions {
   static const appSettingsHistory = 'appSettingsHistory';
   static const dashboardRange = 'dashboardRange';
   static const dashboardRefresh = 'dashboardRefresh';
+  static const dashboardBilling = 'dashboardBilling';
 }

@@ -28,6 +28,7 @@ const usersSetup = UsersSetup(
   getFunction: AdminFunctions.getUser,
   grantPremiumFunction: AdminFunctions.grantPremium,
   revokePremiumFunction: AdminFunctions.revokePremium,
+  syncPremiumFunction: AdminFunctions.syncPremium,
   setAdminFunction: AdminFunctions.setAdmin,
   deleteFunction: AdminFunctions.deleteUser,
   activity: WorkoutActivity(),
@@ -56,6 +57,7 @@ const dashboardSetup = DashboardSetup(
   collection: 'dashboard',
   rangeFunction: AdminFunctions.dashboardRange,
   refreshFunction: AdminFunctions.dashboardRefresh,
+  billingFunction: AdminFunctions.dashboardBilling,
   funnel: [
     FunnelStep(
       'onboardingComplete',

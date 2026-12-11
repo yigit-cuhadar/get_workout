@@ -120,9 +120,8 @@ extension PremiumGate on BuildContext {
   }
 
   /// Manages the subscription: on iOS RevenueCat's Customer Center, whose
-  /// cancel path offers a free month; elsewhere, or where it cannot show,
-  /// the store's page. Google Play keeps the store's page until Play is set
-  /// up.
+  /// cancel path offers a free month, once `SubscriptionModule` turns it
+  /// on; elsewhere, until then, or where it cannot show, the store's page.
   Future<void> manageSubscription() async {
     unawaited(read<Analytics>().manageSubscription());
     final failed = AppLocalizations.of(this).premiumManageFailed;

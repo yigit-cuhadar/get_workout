@@ -1,6 +1,7 @@
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_live_activity/forge_live_activity.dart';
 
+import '../domain/workout_end_notice.dart';
 import '../domain/workout_lock_screen.dart';
 
 /// [WorkoutLockScreen] on iOS: one Live Activity for the whole workout
@@ -78,10 +79,13 @@ class IosWorkoutLockScreen implements WorkoutLockScreen {
   Stream<void> taps() => _activity.taps();
 
   /// The buttons' actions are [LockScreenRestAction]'s names
-  /// (`RestAction` in `WorkoutActivityIntents.swift`).
+  /// (`RestAction` in `WorkoutActivityIntents.swift`). Kept presses are
+  /// taken as late as a workout can still be open: a stopwatch's Stop is
+  /// right at its time however late it arrives, and the workout's cubits
+  /// drop a rest press that no longer fits the rest.
   @override
   Stream<LockScreenRestPress> restActions() =>
-      _activity.presses().expand((press) {
+      _activity.presses(maxAge: workoutIdleLimit).expand((press) {
         final action = LockScreenRestAction.values.asNameMap()[press.action];
         if (action == null) {
           press.handled();

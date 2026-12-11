@@ -57,7 +57,12 @@ Updated 2026-12-11. Keep this block and Open true with every change.
   question, info pages, target-weight estimate, "plan being prepared", plan
   page, tour, trial timeline and reminder) is built on Forge v0.111.0
   (2026-12-11), checked on the iOS simulator from welcome to Today the
-  same day; in no store build.
+  same day; in no store build. Forge v0.112.0 followed the same day
+  (announcements retried while iOS has no APNs token, Live Activity
+  presses judged by their time and the activity re-shown on every return,
+  Manage subscription on the store's page, `functions/` on
+  forge_functions v0.112.0 with the RevenueCat-synced webhook); not
+  deployed or checked on a device yet (Open › An agent can do now).
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
@@ -297,9 +302,18 @@ behaviour and traps are under Feature notes.
 - **Onboarding rework in the studio** (2026-12-11): the obstacle question,
   info pages, target-weight card, "plan being prepared", plan page, tour
   and trial timeline are not drawn in `design/studio.html` yet.
-- **forge_functions upgrade** (2026-12-11): `functions/` is still on
-  forge_functions v0.71.0 while the Dart packages are on Forge v0.111.0;
-  apply the upgrade steps in between and deploy.
+- **Forge v0.112.0 on devices and in Functions** (2026-12-11): deploy
+  `functions/` (now forge_functions v0.112.0, from v0.71.0: the synced
+  webhook, `adminSyncPremium`, `dashboardBilling`) to dev, then prod:
+  `firebase deploy --only functions --project getworkout-dev` (then
+  `getworkout-prod`) from the app root; and the admin panel
+  (`tool/deploy_admin.sh <dev|prod>`), which calls the two new callables.
+  Then the device checks: announcements followed on the resume after the
+  APNs token arrived (allow, then background and back); the Live Activity:
+  a rest button pressed after the rest's stale date changes nothing,
+  swiped away then back to the app it returns, a press with the app killed
+  applies when the app is opened within 4 h (`workoutIdleLimit`) and is
+  dropped after; Manage subscription opens the store's page.
 - **Firebase custom dimension `obstacle`** (2026-12-11): register the
   `onboarding_obstacle` event's `obstacle` parameter as an event-scoped
   custom dimension, so reports can split by it.
@@ -394,7 +408,10 @@ behaviour and traps are under Feature notes.
   the verification code (2026-11-24).
 - **RevenueCat dashboard**: enable Customer Center (Pro plan, free below
   2.5k USD monthly revenue), set its accent to the app's, map both products
-  to their promotional offer on the Cancel path.
+  to their promotional offer on the Cancel path; then an agent passes
+  `customerCenter: true` to `PurchasesModule`
+  (`lib/features/subscription/subscription_module.dart`), until which
+  Manage subscription opens the store's page.
 - **Workout on the lock screen (iOS)**: on a phone (2026-11-30) the rest
   stayed at 0:00 and its notification did not come; both were changed the
   same day and wait for a phone check, as does the rest card's new layout
@@ -408,9 +425,6 @@ behaviour and traps are under Feature notes.
 - **Native check of the new languages** (optional): a native speaker's pass
   over the ARB file, store text and a sample of exercises for es, de, fr,
   pt, it, ja, ko.
-- **App Check, DeviceCheck** for iOS below 14, per project:
-  `deviceCheckConfig` needs a DeviceCheck key (.p8) of team A8J42TV74R,
-  stored with `tools/secret.sh`.
 - **Google Play** (Decisions › Google Play Console): the 12 testers of the
   email list "GetWorkout testers" (13 with the owner; all are license
   testers, so their purchases are test purchases) join the closed test from
@@ -670,7 +684,9 @@ including later-added subcollections.
 **`entitlements/{uid}`**: `premium`, `expiresAt` (Firestore timestamp; the
 webhook converts), `productId` (absent when no event named one),
 `lastEventMs` and `lastEventIds` (ordering, redelivery). Written only by
-the RevenueCat webhook (and `tool/set_premium.sh` on dev); owner-readable.
+the RevenueCat webhook, the admin panel's Grant, Revoke and Sync Premium
+(`adminGrantPremium`, `adminRevokePremium`, `adminSyncPremium`, rewriting
+it from RevenueCat) and `tool/set_premium.sh` on dev; owner-readable.
 Rules read only `premium` and `expiresAt`.
 
 **`announcements/{requestId}`**: `locale`, `title`, `body`, `audience`
@@ -755,7 +771,9 @@ set by `tool/set_admin.sh` (Operations › Google access token).
   `functions/src/users/extras.ts`; secret `REVENUECAT_API_KEY`, a v2 key; a
   RevenueCat 403 = key lacks the permission): `adminListUsers`,
   `adminFindUser`, `adminGetUser`, `adminGrantPremium`,
-  `adminRevokePremium`, `adminSetAdmin`, `adminDeleteUser`. The list reads
+  `adminRevokePremium`, `adminSyncPremium` (the user page's "Sync from
+  RevenueCat"), `adminSetAdmin`, `adminDeleteUser`. Grant and revoke also
+  rewrite `entitlements/{uid}` from RevenueCat at once. The list reads
   and sorts every Auth user per call (Auth lists in no useful order; fine
   to tens of thousands). Premium tag follows RevenueCat, else the server's
   record. Grant = RevenueCat promotional `premium`; revoke ends only
@@ -850,7 +868,8 @@ Looks and screen text are in the studio and ARB files.
   shows a paywall or lock. Client value is UI only; paid data is enforced by
   `entitlements/{uid}` in the rules.
 - **Client vs server Premium**: only `revenueCatWebhook` (dev and prod)
-  writes `entitlements/{uid}`, so they can disagree: the fake never reaches
+  and the panel's Premium actions write `entitlements/{uid}`, so they can
+  disagree: the fake never reaches
   the server, a real purchase arrives seconds to minutes later. Features
   treat a server refusal of premium content as locked, whatever the client
   says. On dev, `tool/set_premium.sh` writes the entitlement for demos.
@@ -884,12 +903,15 @@ Looks and screen text are in the studio and ARB files.
   - Order and redelivery: events may be late, out of order or duplicated
     (`lastEventMs`, `lastEventIds`): newer replaces the state, older only
     extends Premium still granted, already applied is a no-op.
-  - Not done: RevenueCat recommends fetching `GET /subscribers` after each
-    event instead of trusting the payload; needs a secret REST key and would
-    fix the payload's blind spots (a transfer from an anonymous id or a
-    deleted account, e.g. a restore by the new guest after deleting the
-    account, grants the server nothing until the next renewal; two
-    concurrent subscriptions are tracked as one `productId`).
+  - Synced from RevenueCat (Forge v0.112.0): after each event the webhook
+    reads the customer through the API (secret `REVENUECAT_API_KEY`) and
+    rewrites `entitlements/{uid}` from it, every subscription and
+    promotional grant included, whatever the payload says or the order
+    events arrive in; a promotional grant ending no longer ends a store
+    subscription's record. A customer with no Premium and no record writes
+    nothing (reason `no-premium`), so such a guest stays one the cleanup
+    deletes. The rules above apply only when RevenueCat cannot be read; a
+    TRANSFER then fails and is retried.
 - **Paywall terms and fit**: the terms under the button are one or two
   short sentences (price, period, trial length, auto-renew, where to
   cancel); the lifetime plan says it does not renew. With the compact
@@ -1008,11 +1030,14 @@ Looks and screen text are in the studio and ARB files.
     approval create one per plan: 1 month free, eligibility paid ≥1 month
     and lapsed 1-12 months, no wait between offers, priority high, not
     promoted on the App Store.
-- **Manage subscription**: on iOS, RevenueCat's Customer Center (themed in
-  the dashboard), whose cancel path first offers the "1 month free"
-  promotional offer; a claimed month or change arrives via the entitlement
-  stream. Where it cannot show (fake store, error) and on Android (until Play
-  is set up) the store's manage page opens; if that fails, a snackbar.
+- **Manage subscription**: opens the store's manage page; if that fails, a
+  snackbar. Customer Center is not set up in RevenueCat yet, so
+  `PurchasesModule` keeps `customerCenter` false (Open › Waits on the owner
+  › RevenueCat dashboard). Once it is, on iOS RevenueCat's Customer Center
+  (themed in the dashboard) shows instead, its cancel path first offering
+  the "1 month free" promotional offer; a claimed month or change arrives
+  via the entitlement stream; where it cannot show (fake store, error) and
+  on Android the store's page still opens.
 - **Paywall A/B/C test** (Remote Config + A/B Testing, `forge_remote_config`):
   string `paywall_layout` = `a` (list), `b` (cards), `c` (one plan); default
   `a`, empty or unknown = A. Fetched against the build's project, at most
@@ -1333,7 +1358,9 @@ Decided 2026-12-01 for Group 16; looks in
   and the upload key's SHA-1 on prod. Play's signing certificate is read
   from a split APK of the API's `generatedApks`.
 - **App Check**: monitoring only; enforcement after release. App Attest is
-  registered for the iOS app on dev and prod; nothing enforced. Storage and
+  registered for the iOS app on dev and prod; nothing enforced. The iOS
+  target is 15.0, so forge_firebase's DeviceCheck fallback (below iOS 14)
+  never runs and needs no DeviceCheck key. Storage and
   the app's callables get enforced once metrics show nearly every request
   verified; Firestore, `sendAnnouncement` and the other admin callables wait
   until the admin web build (which does not activate App Check) gets a
@@ -2199,10 +2226,11 @@ Decided 2026-12-01 for Group 16; looks in
   workout shows the set to do now: `nextSet` after the set ticked last in
   this run (whatever became of its rest; forgotten when that set is no
   longer done); after a restart, after the kept rest's set. Silent
-  whatever `notify` says: only the rest notification announces the end. A
-  failed show/removal (also iOS with Live Activities off) is logged once
-  and the same content not retried until the app shows again; changed
-  content is tried at once.
+  whatever `notify` says: only the rest notification announces the end.
+  Every return to the front shows it again, unchanged content too, so a
+  swiped-away or expired Live Activity comes back. A failed show/removal
+  (also iOS with Live Activities off) is logged once and the same content
+  not retried until the app shows again; changed content is tried at once.
   - Android: ongoing silent notifications on channel `rest` (default
     importance, as lower may be hidden on the lock screen), one at a time:
     the workout (id 3, counting up) or the rest (id 2, counting down with a
@@ -2228,14 +2256,21 @@ Decided 2026-12-01 for Group 16; looks in
     ahead, −15 s ending it at ≤15 s left, Skip ending it) and hands the
     press to Dart, which answers only once the workout's rest and the rest
     notification are moved (≤5 s), so iOS keeps the app awake until then.
-    A press before Dart listens waits in the Runner's user defaults. No
+    A press before Dart listens waits in the Runner's user defaults until
+    the app next listens, perhaps only when the user opens it; presses
+    older than 4 h (`workoutIdleLimit`, after which a workout has ended
+    itself) are dropped. A press counts at its time: Pause, Resume and Stop
+    act at it however late they arrive; −15 s, +15 s and Skip only when the
+    rest running at the press is the current one (not after it ended, as
+    on a stale activity, nor before a rest started later in this run), and
+    then on that rest as it is now. A press while stale is applied. No
     push updates (`pushType: nil`), so the app cannot change it while
     suspended: stale date = rest end, and the widget draws the rest only
     while not stale and its end is ahead. iOS does not always redraw then
     on a phone, so the rest card leads with the next set, the rest a row
     under it, and at zero already reads as that set. iOS ends an activity
-    after 8 h (lock screen up to 4 h more); the next update in front
-    starts a new one, as after a swipe-away. A tap off the buttons opens
+    after 8 h (lock screen up to 4 h more); the next show in front (every
+    return to the front) starts a new one, as after a swipe-away. A tap off the buttons opens
     `getworkout://workout` (`getworkout` scheme in `CFBundleURLTypes`); the
     Runner keeps the URL until Dart takes it, so a launching tap is not
     lost; Flutter deep linking is off (`FlutterDeepLinkingEnabled` false).
@@ -2740,18 +2775,21 @@ Decided 2026-12-01 for Group 16; looks in
   or `_premium` per the Premium entitlement, leaving the other, switching on
   change; while unknown the tier topics are left. Everyone stays on the plain
   topic, which pre-split app versions follow. Follows run one at a time, so
-  two Premium changes never interleave. Without a push token (iOS without APNs)
-  nothing is followed, silently; a failed subscription retries on resume.
+  two Premium changes never interleave. Without a push token (iOS without APNs
+  token yet) nothing is followed (`follow` answers false) and, like a failed
+  subscription, it is retried on the next resume.
   Allowing notifications never waits for the subscription. FCM auto-init is off
   in native config (`firebase_messaging_auto_init_enabled`,
   `FirebaseMessagingAutoInitEnabled`) and on only when following, so a device
   that never allows notifications gets no token. The push token is stored on
   the install's device record (Admin panel › Device records). Topics,
   foreground display and token are forge_messaging's; the app passes prefix,
-  languages, segments `free`/`premium`, id 300 and the payload.
+  languages, segments `free`/`premium`, id 300, the payload and the `workout`
+  channel, the same `NotificationChannel` `LocalNotifications` creates (the
+  manifest's FCM default).
 - **iOS push set-up**: APNs key W3KP8AP8K2 is uploaded to both Firebase
   projects (dev and prod). The first topic follow right after allowing may find
-  no APNs token yet and subscribe only at the next start or resume.
+  no APNs token yet; it then follows at the next resume or start.
 - **Sending announcements**: the admin Announcements page calls
   `sendAnnouncement` (Data model › Cloud Functions: idempotency and failure
   rules) for a language of `languages` and an audience (everyone, free,
@@ -2901,6 +2939,9 @@ Dashboard rather than a separate tool.
     Testing. Reports stored before it show no card until the next refresh. A
     plan missing from the config counts in Purchases but has no column; add it
     to `config.ts` when the offering gains one.
+  - Refunds and billing issues: a card of the latest `revenueEvents` with a
+    `billingProblem` (`dashboardBilling`); events stored before Forge
+    v0.112.0 have none.
 
 ### Admin panel
 
@@ -2908,10 +2949,12 @@ Dashboard rather than a separate tool.
   Dashboard is under Analytics above, Announcements under Notifications.
 - **Users** (functions: Data model › Cloud Functions): email/uid search over a
   table of latest sign-ups with Load more. A user's page keeps every action in
-  one panel (Premium grant/revoke, password reset, admin grant/revoke, delete)
-  and lists the user's devices. Premium grants: 1 week, 1 month, 1 year,
-  Lifetime; deletion is confirmed by ticking a box. Grant/revoke need
-  RevenueCat write permissions on the `REVENUECAT_API_KEY` v2 key.
+  one panel (Premium grant/revoke, Sync from RevenueCat, password reset,
+  admin grant/revoke, delete) and lists the user's devices. Premium grants:
+  1 week, 1 month, 1 year, Lifetime; deletion is confirmed by ticking a box.
+  Grant/revoke need RevenueCat write permissions on the `REVENUECAT_API_KEY`
+  v2 key (`customer_information:customers:read_write`, with
+  `customer_information:subscriptions:read` for the sync).
 - **Device records** (`users/{uid}/devices/{installId}`): recorded for each
   signed-in user at launch, after every sign-in or account switch and when FCM
   issues a new token, but written only when user, model, platform, OS version,

@@ -8,10 +8,12 @@ import {
   adminListUsersFunction,
   adminRevokePremiumFunction,
   adminSetAdminFunction,
+  adminSyncPremiumFunction,
   appSettingsGetFunction,
   appSettingsHistoryFunction,
   appSettingsPublishFunction,
   cancelAnnouncementFunction,
+  dashboardBillingFunction,
   dashboardNightlyFunction,
   dashboardRangeFunction,
   dashboardRefreshFunction,
@@ -44,6 +46,7 @@ export const appSettingsGet = appSettingsGetFunction(appSettingsConfig);
 export const appSettingsHistory = appSettingsHistoryFunction(appSettingsConfig);
 export const appSettingsPublish = appSettingsPublishFunction(appSettingsConfig);
 export const cancelAnnouncement = cancelAnnouncementFunction(announcementsConfig);
+export const dashboardBilling = dashboardBillingFunction(dashboardConfig);
 export const dashboardNightly = dashboardNightlyFunction(dashboardConfig);
 export const dashboardRange = dashboardRangeFunction(dashboardConfig);
 export const dashboardRefresh = dashboardRefreshFunction(dashboardConfig);
@@ -68,3 +71,4 @@ export const adminGrantPremium = adminGrantPremiumFunction(adminUsersConfig);
 export const adminListUsers = adminListUsersFunction(adminUsersConfig);
 export const adminRevokePremium = adminRevokePremiumFunction(adminUsersConfig);
 export const adminSetAdmin = adminSetAdminFunction(adminUsersConfig);
+export const adminSyncPremium = adminSyncPremiumFunction(adminUsersConfig);

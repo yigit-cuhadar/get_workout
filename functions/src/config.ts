@@ -30,9 +30,8 @@ export const TIME_ZONE = "Europe/Istanbul";
 /**
  * GetWorkout's RevenueCat project. Every Premium product is attached to
  * the `premium` entitlement. The secret is an API v2 key with
- * `charts_metrics:overview:read`, `customer_information:customers:read_write`,
- * `customer_information:subscriptions:read` and
- * `project_configuration:entitlements:read`.
+ * `charts_metrics:overview:read`, `customer_information:customers:read_write`
+ * and `customer_information:subscriptions:read`.
  */
 const revenueCat: RevenueCatProject = {
   projectId: "proj994e814e",
