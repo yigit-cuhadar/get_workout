@@ -2,14 +2,22 @@ import 'package:material_ui/material_ui.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_purchases/forge_purchases.dart';
 
+import '../domain/paywall_benefits.dart';
+
 /// Debug builds on the fake store only: steers the fake and picks the
 /// paywall layout for device checks. Developer tooling, so its text is not
 /// localized.
 class FakeStoreControls extends StatefulWidget {
-  const FakeStoreControls(this.store, {super.key, required this.paywallLayout});
+  const FakeStoreControls(
+    this.store, {
+    super.key,
+    required this.paywallLayout,
+    required this.paywallBenefits,
+  });
 
   final FakePurchasesRepository store;
   final PaywallLayoutOverride paywallLayout;
+  final PaywallBenefitsOverride paywallBenefits;
 
   @override
   State<FakeStoreControls> createState() => _FakeStoreControlsState();
@@ -83,6 +91,22 @@ class _FakeStoreControlsState extends State<FakeStoreControls> {
           ],
           onChanged: (layout) =>
               setState(() => widget.paywallLayout.layout = layout),
+        ),
+      ),
+      ListTile(
+        title: const Text('Paywall benefits'),
+        trailing: DropdownButton<PaywallBenefits?>(
+          value: widget.paywallBenefits.benefits,
+          items: const [
+            DropdownMenuItem(child: Text('Remote Config')),
+            DropdownMenuItem(value: PaywallBenefits.rows, child: Text('Rows')),
+            DropdownMenuItem(
+              value: PaywallBenefits.table,
+              child: Text('Table'),
+            ),
+          ],
+          onChanged: (benefits) =>
+              setState(() => widget.paywallBenefits.benefits = benefits),
         ),
       ),
     ],

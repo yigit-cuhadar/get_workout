@@ -164,8 +164,10 @@ extension SubscriptionText on AppLocalizations {
   }
 
   /// What happens when during [plan]'s free trial started [today], as the
-  /// paywall shows it; null when it has none or a win-back offer replaces
-  /// it. The reminder is promised only when the app [mayNotify].
+  /// paywall shows it: today, the reminder's date (only when the app
+  /// [mayNotify]) and the charge's date with the price; null when it has no
+  /// trial or a win-back offer replaces it. Dates are short, with the year
+  /// only when it is not [today]'s.
   List<TrialStep>? trialSteps(
     Plan plan,
     DateTime today, {
@@ -173,6 +175,14 @@ extension SubscriptionText on AppLocalizations {
   }) {
     final trial = plan.trial;
     if (trial == null || plan.winBack != null) return null;
+    String date(int day) {
+      final date = DateTime(today.year, today.month, today.day + day);
+      return (date.year == today.year
+              ? DateFormat.MMMd(localeName)
+              : DateFormat.yMMMd(localeName))
+          .format(date);
+    }
+
     return [
       for (final (:milestone, :day) in trialTimeline(
         today,
@@ -181,20 +191,23 @@ extension SubscriptionText on AppLocalizations {
       ))
         switch (milestone) {
           TrialMilestone.start => TrialStep(
-            marker: '$day',
+            icon: ForgeIcons.lockOpen,
             title: paywallTimelineToday,
-            detail: paywallTimelineTodayDetail,
-            done: true,
+            detail: paywallTimelineFullAccess,
           ),
           TrialMilestone.reminder => TrialStep(
-            marker: '$day',
-            title: paywallTimelineDay(day),
-            detail: paywallTimelineReminder,
+            icon: ForgeIcons.notifications,
+            title: date(day),
+            detail: paywallTimelineRemind,
           ),
           TrialMilestone.charge => TrialStep(
-            marker: '$day',
-            title: paywallTimelineDay(day),
-            detail: paywallTimelineCharge(planPrice(plan)),
+            icon: ForgeIcons.star,
+            title: date(day),
+            detail: switch (plan.period) {
+              PlanPeriod.monthly => paywallPriceMonth(plan.price),
+              PlanPeriod.yearly => paywallPriceYear(plan.price),
+              PlanPeriod.lifetime => paywallOnce(plan.price),
+            },
           ),
         },
     ];

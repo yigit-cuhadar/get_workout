@@ -70,7 +70,7 @@ void main() {
   Future<void> answerAll(WidgetTester tester) async {
     await tapText(tester, 'Get started');
     for (var i = 0; i < 20; i++) {
-      if (find.text('Your plan is ready').evaluate().isNotEmpty) return;
+      if (find.text('Built from your answers').evaluate().isNotEmpty) return;
       if (find.text('What stopped you before?').evaluate().isNotEmpty) {
         await tapText(tester, 'I had little time');
       }
@@ -79,10 +79,10 @@ void main() {
     fail('The plan never showed');
   }
 
-  /// Continue with this plan, then through the three tour pages.
+  /// Start this plan, then through the three tour pages.
   Future<void> continueThroughTour(
     WidgetTester tester, {
-    String choice = 'Continue with this plan',
+    String choice = 'Start this plan',
   }) async {
     await tapText(tester, choice);
     await tapText(tester, 'Next');
@@ -122,7 +122,7 @@ void main() {
     await tapText(tester, 'Retry');
 
     expect(attempts, 2);
-    expect(find.text('Train with a plan that fits your week.'), findsOneWidget);
+    expect(find.text('Train with a plan built for your week'), findsOneWidget);
     expect(find.text('Get started'), findsOneWidget);
   });
 
@@ -177,12 +177,12 @@ void main() {
       await next(tester);
     }
 
-    expect(find.text('Your plan is ready'), findsOneWidget);
+    expect(find.text('Built from your answers'), findsOneWidget);
     expect(find.text('Program pr_free'), findsOneWidget);
     when(() => app.programs.startProgram(any(), any()))
         .thenAnswer((_) async => const Ok(null));
     // The tour opens with the page answering the obstacle.
-    await tapText(tester, 'Continue with this plan');
+    await tapText(tester, 'Start this plan');
     expect(find.text('Every exercise, animated'), findsOneWidget);
     await tapText(tester, 'Next');
     await tapText(tester, 'Next');

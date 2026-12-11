@@ -3,10 +3,11 @@ import 'dart:async';
 import 'package:forge_purchases/forge_purchases.dart';
 
 import '../../analytics/domain/analytics.dart';
+import '../domain/paywall_benefits.dart';
 import '../domain/paywall_moment.dart';
 import '../domain/subscription_usecases.dart';
 
-/// The package's paywall in this session's [layout]; given
+/// The package's paywall in this session's [layout] and [benefits]; given
 /// [GetPaywallOffering], the yearly plan comes first and is selected. Logs
 /// the A/B test's events: a view once the plans first show to a user
 /// without Premium (a subscriber's paywall closes at once), and each
@@ -21,6 +22,7 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
     required super.purchasePlan,
     required super.restorePurchases,
     required GetPaywallLayout getLayout,
+    required GetPaywallBenefits getBenefits,
     required this._analytics,
     required bool Function() isPremium,
     required this._scheduleTrialReminder,
@@ -28,6 +30,7 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
     this.moment,
     this._now = DateTime.now,
   }) : layout = getLayout(),
+       benefits = getBenefits(),
        super(
          isEntitled: isPremium,
          offeringDecides: moment?.offeringDecides ?? false,
@@ -37,6 +40,7 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
 
   /// Read once, when the paywall opens.
   final PaywallLayout layout;
+  final PaywallBenefits benefits;
   final Analytics _analytics;
   final ScheduleTrialReminder _scheduleTrialReminder;
   final DateTime Function() _now;
@@ -48,6 +52,7 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
   void viewed(String? offeringId) => unawaited(
     _analytics.paywallView(
       layout: layout,
+      benefits: benefits,
       moment: moment,
       offering: offeringId,
     ),
@@ -59,6 +64,7 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
       _analytics.paywallPurchase(
         plan: plan.period,
         layout: layout,
+        benefits: benefits,
         moment: moment,
       ),
     );

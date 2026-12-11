@@ -91,6 +91,7 @@ import 'package:get_workout/features/settings/domain/settings_usecases.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:get_workout/features/subscription/domain/subscription_usecases.dart';
+import 'package:get_workout/features/subscription/domain/paywall_benefits.dart';
 import 'package:get_workout/features/subscription/domain/paywall_moment.dart';
 import 'package:get_workout/features/subscription/presentation/paywall_page.dart';
 import 'package:get_workout/features/subscription/presentation/premium_paywall_cubit.dart';
@@ -588,6 +589,7 @@ void main() {
         purchasePlan: PurchasePlan(store),
         restorePurchases: RestorePurchases(store),
         getLayout: GetPaywallLayout(readPaywallLayout(remoteConfig)),
+        getBenefits: GetPaywallBenefits(readPaywallBenefits(remoteConfig)),
         isPremium: () => entitlement.isActive,
         moment: moment,
       ),
@@ -699,7 +701,7 @@ void main() {
   /// past the reminder step. A suggestion stays on its plan.
   Future<void> finishOnboarding(WidgetTester tester) async {
     await answerQuestions(tester);
-    if (find.text('Your plan is ready').evaluate().isEmpty) {
+    if (find.text('Built from your answers').evaluate().isEmpty) {
       await passTour(tester);
     }
   }
@@ -1813,7 +1815,7 @@ void main() {
       when(() => programs.startProgram(any(), any()))
           .thenAnswer((_) async => const Ok(null));
 
-      await tester.tap(find.text('Continue with this plan'));
+      await tester.tap(find.text('Start this plan'));
       await tester.pumpAndSettle();
       await passTour(tester);
 
@@ -2485,7 +2487,7 @@ void main() {
       await tapVisible(tester, 'Get Premium');
       expect(find.byType(PaywallPage), findsOneWidget);
       expect(find.text(r'$7.99 / month'), findsOneWidget);
-      expect(find.text(r'$39.99 / year'), findsOneWidget);
+      expect(planText(r'$39.99 / year'), findsOneWidget);
       expect(find.text('Save 58%'), findsOneWidget);
       expect(find.text(r'$3.33 a month'), findsOneWidget);
       expect(find.text('Restore purchases'), findsOneWidget);
@@ -2500,6 +2502,7 @@ void main() {
       verify(
         () => paywallTelemetry.logEvent('paywall_view', {
           'layout': 'a',
+          'benefits': 'rows',
           'moment': 'user',
         }),
       ).called(1);
@@ -2507,6 +2510,7 @@ void main() {
         () => paywallTelemetry.logEvent('paywall_purchase', {
           'plan': 'yearly',
           'layout': 'a',
+          'benefits': 'rows',
           'moment': 'user',
         }),
       ).called(1);
@@ -2520,7 +2524,7 @@ void main() {
       expect(find.text(r'$7.99'), findsOneWidget);
       expect(find.text(r'$39.99'), findsOneWidget);
       expect(find.text('7 days free'), findsOneWidget);
-      expect(find.text(r'$39.99 / year'), findsNothing);
+      expect(planText(r'$39.99 / year'), findsNothing);
 
       await tester.ensureVisible(find.text('Monthly'));
       await tester.pump();
@@ -2530,6 +2534,7 @@ void main() {
       verify(
         () => paywallTelemetry.logEvent('paywall_view', {
           'layout': 'b',
+          'benefits': 'rows',
           'moment': 'user',
         }),
       ).called(1);
@@ -2543,7 +2548,7 @@ void main() {
 
       await tapVisible(tester, 'Get Premium');
       expect(find.text('Yearly · 7 days free'), findsOneWidget);
-      expect(find.text(r'$39.99 / year'), findsOneWidget);
+      expect(planText(r'$39.99 / year'), findsOneWidget);
       expect(find.text(r'That is $3.33 a month.'), findsOneWidget);
       expect(find.text(r'$7.99 / month'), findsNothing);
 
@@ -2554,6 +2559,7 @@ void main() {
       verify(
         () => paywallTelemetry.logEvent('paywall_view', {
           'layout': 'c',
+          'benefits': 'rows',
           'moment': 'user',
         }),
       ).called(1);
@@ -2954,3 +2960,11 @@ class _BackedUp implements SyncRepository {
   @override
   Stream<bool> watchBackedUp() => Stream.value(true);
 }
+
+/// [text] in the plans, not in the trial timeline's charge.
+Finder planText(String text) => find.byElementPredicate(
+  (element) =>
+      element.widget is Text &&
+      (element.widget as Text).data == text &&
+      element.findAncestorWidgetOfExactType<TrialTimeline>() == null,
+);

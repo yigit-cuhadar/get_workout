@@ -64,6 +64,13 @@ extension ProfileLabels on AppLocalizations {
     EquipmentProfile.bands => presetBands,
   };
 
+  /// [owned] as its set's name, or as custom equipment.
+  String ownedEquipmentName(Set<Equipment> owned) =>
+      switch (EquipmentProfile.matching(owned)) {
+        final preset? => presetName(preset),
+        null => profileEquipmentCustom,
+      };
+
   String fieldName(ProfileField field) => switch (field) {
     ProfileField.goal => profileGoal,
     ProfileField.level => profileLevel,
@@ -140,12 +147,7 @@ extension ProfileLabels on AppLocalizations {
       ProfileField.goal => goalName(profile.goal!),
       ProfileField.level => levelName(profile.level!),
       ProfileField.daysPerWeek => profileDaysAWeek(profile.daysPerWeek!),
-      ProfileField.equipment => switch (EquipmentProfile.matching(
-        profile.equipment!,
-      )) {
-        final preset? => presetName(preset),
-        null => profileEquipmentCustom,
-      },
+      ProfileField.equipment => ownedEquipmentName(profile.equipment!),
       ProfileField.sex => sexName(profile.sex!),
       ProfileField.birthYear => '${profile.birthYear}',
       ProfileField.height => heightText(profile.heightCm!, settings.lengthUnit),
@@ -157,6 +159,30 @@ extension ProfileLabels on AppLocalizations {
     };
   }
 }
+
+/// The icon of each goal's choice.
+ForgeIconData goalIcon(Goal goal) => switch (goal) {
+  Goal.loseFat => ForgeIcons.trendingDown,
+  Goal.buildMuscle => ForgeIcons.fitnessCenter,
+  Goal.getStronger => ForgeIcons.trendingUp,
+  Goal.generalFitness => ForgeIcons.favorite,
+};
+
+/// The icon of each level's choice.
+ForgeIconData levelIcon(Level level) => switch (level) {
+  Level.beginner => ForgeIcons.directionsWalk,
+  Level.intermediate => ForgeIcons.directionsRun,
+  Level.advanced => ForgeIcons.emojiEvents,
+};
+
+/// The icon of each equipment set's choice.
+ForgeIconData presetIcon(EquipmentProfile preset) => switch (preset) {
+  EquipmentProfile.fullGym => ForgeIcons.fitnessCenter,
+  EquipmentProfile.homeGym => ForgeIcons.home,
+  EquipmentProfile.dumbbells => ForgeIcons.fitnessCenter,
+  EquipmentProfile.bodyweight => ForgeIcons.person,
+  EquipmentProfile.bands => ForgeIcons.sync,
+};
 
 /// At most one decimal, without a trailing zero.
 String formatProfileNumber(double value) => NumberFormat('0.#').format(value);
@@ -219,6 +245,7 @@ class ProfileQuestion extends StatelessWidget {
             selected: state.answers.goal,
             title: l10n.goalName,
             subtitle: l10n.goalInfo,
+            icon: goalIcon,
             onChanged: cubit.setGoal,
           ),
           ProfileField.level => OnboardingChoices(
@@ -226,6 +253,7 @@ class ProfileQuestion extends StatelessWidget {
             selected: state.answers.level,
             title: l10n.levelName,
             subtitle: l10n.levelInfo,
+            icon: levelIcon,
             onChanged: cubit.setLevel,
           ),
           ProfileField.daysPerWeek => OnboardingChoices(
@@ -307,8 +335,8 @@ class ProfileQuestion extends StatelessWidget {
   }
 }
 
-/// The equipment owned, as the closest set: one radio row per preset, like
-/// the goal question. A tap picks the set; its info button opens the set's
+/// The equipment owned, as the closest set: one row per preset with its
+/// icon, like the goal question. A tap picks the set; its info button opens the set's
 /// items as checkboxes ([showEquipmentSheet]), and Done there picks the set
 /// with the items ticked, so the opened row stays selected. Equipment that
 /// matches no set when the question opens selects no row; a muted line
@@ -374,11 +402,12 @@ class _EquipmentAnswerState extends State<EquipmentAnswer> {
     final picked = _picked;
     final owned = widget.owned;
     final grid = ChoiceGrid.list(
-      form: ChoiceListForm.stacked,
+      form: ChoiceListForm.outlined,
       options: [
         for (final preset in presets)
           ChoiceOption(
             label: l10n.presetName(preset),
+            icon: presetIcon(preset),
             onInfo: () => _details(preset),
             infoLabel: l10n.equipmentPresetDetails(l10n.presetName(preset)),
           ),

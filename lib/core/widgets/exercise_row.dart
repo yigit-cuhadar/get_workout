@@ -5,8 +5,8 @@ import '../../l10n/app_localizations.dart';
 
 /// An exercise in the library, a picker or a Similar list: its [name] with
 /// a Custom tag when [custom], its [detail] ("muscle · equipment") under
-/// it, a [relation] tag (Alternative, Variation) and a chevron. [onTap]
-/// opens it. With [onFavorite] a star at its end, filled when a
+/// it, a [relation] tag (Alternative, Variation) and, with [onTap], which
+/// opens it, a chevron; a sample on a stage has neither. With [onFavorite] a star at its end, filled when a
 /// [favorite], toggles the favourite. A [thumbnail] sits at its start.
 class ExerciseRow extends StatelessWidget {
   const ExerciseRow({
@@ -18,7 +18,7 @@ class ExerciseRow extends StatelessWidget {
     this.custom = false,
     this.relation,
     this.thumbnail,
-    required this.onTap,
+    this.onTap,
   }) : selected = null,
        enabled = true;
 
@@ -33,7 +33,7 @@ class ExerciseRow extends StatelessWidget {
     required bool this.selected,
     this.enabled = true,
     this.thumbnail,
-    required this.onTap,
+    required VoidCallback this.onTap,
   }) : relation = null,
        favorite = false,
        onFavorite = null;
@@ -50,7 +50,7 @@ class ExerciseRow extends StatelessWidget {
   /// A square picture of the exercise, at the row's start (after the
   /// picker's checkbox).
   final Widget? thumbnail;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   static const double _minHeight = 60;
   static const double _inset = 14;
@@ -122,7 +122,7 @@ class ExerciseRow extends StatelessWidget {
             toggled: favorite,
             onPressed: onFavorite,
           ),
-        if (selected == null)
+        if (selected == null && onTap != null)
           ForgeIcon(ForgeIcons.chevronRight, size: 18, color: p.inkMuted),
       ],
     );

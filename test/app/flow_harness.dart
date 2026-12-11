@@ -49,6 +49,7 @@ import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:get_workout/features/steps/domain/steps.dart';
 import 'package:get_workout/features/steps/presentation/health_access_cubit.dart';
+import 'package:get_workout/features/subscription/domain/paywall_benefits.dart';
 import 'package:get_workout/features/subscription/domain/paywall_moment.dart';
 import 'package:get_workout/features/subscription/domain/subscription_usecases.dart';
 import 'package:get_workout/features/subscription/presentation/premium_paywall_cubit.dart';
@@ -387,6 +388,7 @@ class FlowApp {
         purchasePlan: PurchasePlan(store),
         restorePurchases: RestorePurchases(store),
         getLayout: GetPaywallLayout(readPaywallLayout(remoteConfig)),
+        getBenefits: GetPaywallBenefits(readPaywallBenefits(remoteConfig)),
         isPremium: () => entitlement.isActive,
         moment: moment,
       ),

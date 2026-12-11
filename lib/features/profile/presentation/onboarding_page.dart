@@ -6,8 +6,11 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
-import '../../../core/widgets/app_mark.dart';
+import '../../../core/widgets/stage_samples.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../exercises/presentation/exercise_catalogue_cubit.dart';
+import '../../exercises/presentation/widgets/exercise_stage_motion.dart';
+import '../../programs/presentation/program_text.dart';
 import 'onboarding_info.dart';
 import 'profile_cubit.dart';
 import 'profile_form_cubit.dart';
@@ -75,96 +78,163 @@ class _OnboardingView extends StatelessWidget {
       builder: (context, state) {
         if (state.welcome) return const _Welcome();
         final submitted = state.status == ProfileFormStatus.submitted;
+        final counter = l10n.questionCounter(
+          state.step + 1,
+          state.questions.length,
+        );
+        final onAction = state.canContinue ? cubit.next : null;
         return PopScope(
           canPop: false,
           onPopInvokedWithResult: (didPop, _) {
             if (!didPop) cubit.back();
           },
-          child: OnboardingQuestion(
-            step: state.step,
-            count: state.questions.length,
-            onBack: submitted ? null : cubit.back,
-            backLabel: l10n.onboardingQuestionBack,
-            counterLabel: l10n.questionCounter(
-              state.step + 1,
-              state.questions.length,
-            ),
-            // An info page follows its question as a page of its own.
-            body: _StepSlide(
-              step: state.step * 2 + (state.info ? 1 : 0),
-              child: switch (state) {
-                ProfileFormState(info: true) => OnboardingInfo(state.question),
-                ProfileFormState(:final field?) => ProfileQuestion(
-                  field,
-                  key: ValueKey(field),
-                  onboarding: true,
-                ),
-                _ => const ObstacleQuestionBody(),
-              },
-            ),
-            actionLabel: l10n.onboardingContinue,
-            loading: submitted,
-            onAction: state.canContinue ? cubit.next : null,
+          // A page about an answer comes in as a page of its own; questions
+          // between two of them change only their body.
+          child: _StepSlide(
+            step: state.info ? state.step * 2 + 1 : _afterInfo(state) * 2,
+            child: state.info
+                ? OnboardingInfo(
+                    state.question,
+                    page: (slide) => OnboardingQuestion.staged(
+                      step: state.step,
+                      count: state.questions.length,
+                      onBack: submitted ? null : cubit.back,
+                      backLabel: l10n.onboardingQuestionBack,
+                      counterLabel: counter,
+                      slide: slide,
+                      actionLabel: l10n.onboardingContinue,
+                      loading: submitted,
+                      onAction: onAction,
+                    ),
+                  )
+                : OnboardingQuestion(
+                    step: state.step,
+                    count: state.questions.length,
+                    onBack: submitted ? null : cubit.back,
+                    backLabel: l10n.onboardingQuestionBack,
+                    counterLabel: counter,
+                    body: _StepSlide(
+                      step: state.step,
+                      child: switch (state) {
+                        ProfileFormState(:final field?) => ProfileQuestion(
+                          field,
+                          key: ValueKey(field),
+                          onboarding: true,
+                        ),
+                        _ => const ObstacleQuestionBody(),
+                      },
+                    ),
+                    actionLabel: l10n.onboardingContinue,
+                    loading: submitted,
+                    onAction: onAction,
+                  ),
           ),
         );
       },
     );
   }
+
+  /// One past the last step before the current question that has an info
+  /// page; 0 when none has.
+  static int _afterInfo(ProfileFormState state) {
+    for (var step = state.step - 1; step >= 0; step--) {
+      if (state.copyWith(step: step).hasInfo) return step + 1;
+    }
+    return 0;
+  }
 }
 
-/// The welcome: the mark, the promise, three numbered lines, Get started
-/// and, for a guest, I already have an account.
+/// The welcome: the bench press moving on a stage under the status bar,
+/// with notes of the app around it, then the promise, Get started and,
+/// for a guest, I already have an account.
 class _Welcome extends StatelessWidget {
   const _Welcome();
 
-  static const double _markTile = 60;
-  static const double _markRadius = 15;
-  static const double _markSize = 20;
+  /// The exercise the stage shows.
+  static const _exerciseId = 'ex_barbell_bench_press';
+
+  /// The stage's share of the screen's height.
+  static const double _stageShare = 0.6;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = ForgeStyle.of(context).colors;
     final text = Theme.of(context).textTheme;
+    final exercise = context.select(
+      (ExerciseCatalogueCubit cubit) => switch (cubit.state) {
+        CatalogueReady(:final exercises) =>
+          exercises.where((e) => e.id == _exerciseId).firstOrNull,
+        _ => null,
+      },
+    );
     // Someone signed in to an account (also a guest just linked to one) has
     // nothing to sign in to.
     final guest = context.select(
       (AuthCubit auth) => auth.user?.isAnonymous ?? true,
     );
+    final media = MediaQuery.of(context);
     return Scaffold(
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(Gap.lg, 60, Gap.lg, Gap.lg),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Container(
-                width: _markTile,
-                height: _markTile,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: colors.accent,
-                  borderRadius: BorderRadius.circular(_markRadius),
-                ),
-                child: DefaultTextStyle.merge(
-                  style: TextStyle(color: colors.onAccent),
-                  child: const AppMark(size: _markSize),
+            SizedBox(
+              height: media.size.height * _stageShare,
+              child: HeroStage(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    Gap.md,
+                    media.padding.top + Gap.sm,
+                    Gap.md,
+                    Gap.md,
+                  ),
+                  child: ExcludeSemantics(
+                    child: Stack(
+                      children: [
+                        if (exercise != null)
+                          Positioned.fill(child: ExerciseStageMotion(exercise)),
+                        Align(
+                          alignment: AlignmentDirectional.topStart,
+                          child: StageNote(
+                            leading: const StageIconTile(ForgeIcons.event),
+                            caption: l10n.stageSampleToday(
+                              l10n.weekdayShort(DateTime.monday),
+                            ),
+                            text: l10n.stageSampleWorkout,
+                          ),
+                        ),
+                        const Align(
+                          alignment: AlignmentDirectional(1, 0.4),
+                          child: NextSetNote(),
+                        ),
+                        Align(
+                          alignment: AlignmentDirectional.bottomStart,
+                          child: StageNote(
+                            leading: const StageCheck(),
+                            text: l10n.stageSampleSetRest,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
-            const SizedBox(height: 18),
-            Text(l10n.onboardingWelcomeTitle, style: text.headlineMedium),
-            const SizedBox(height: 18),
-            Text(
-              l10n.onboardingWelcomeSubtitle,
-              style: text.bodyLarge!.copyWith(color: colors.inkMuted),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.lg, Gap.lg, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: Gap.sm + Gap.xs,
+                children: [
+                  Text(l10n.onboardingWelcomeTitle, style: text.headlineMedium),
+                  Text(
+                    l10n.onboardingWelcomeSubtitle(onboardingQuestions.length),
+                    style: text.bodyLarge!.copyWith(color: colors.inkMuted),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 18),
-            BenefitList.numbered([
-              l10n.onboardingWelcomeProgram,
-              l10n.onboardingWelcomeLog,
-              l10n.onboardingWelcomeProgress,
-            ]),
           ],
         ),
       ),

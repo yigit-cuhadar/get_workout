@@ -28,6 +28,7 @@ import 'package:get_workout/features/generator/domain/generator_answers.dart';
 import 'package:get_workout/features/generator/domain/generator_usecases.dart';
 import 'package:get_workout/features/generator/presentation/generator_preview_cubit.dart';
 import 'package:get_workout/features/generator/presentation/generator_questions_cubit.dart';
+import 'package:get_workout/features/profile/domain/obstacle.dart';
 import 'package:get_workout/features/profile/domain/profile_usecases.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';
 import 'package:get_workout/features/profile/presentation/profile_cubit.dart';
@@ -50,6 +51,7 @@ import 'package:get_workout/features/settings/domain/settings_repository.dart';
 import 'package:get_workout/features/settings/domain/settings_usecases.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
+import 'package:get_workout/features/subscription/domain/paywall_benefits.dart';
 import 'package:get_workout/features/subscription/domain/paywall_moment.dart';
 import 'package:get_workout/features/subscription/domain/subscription_usecases.dart';
 import 'package:get_workout/features/subscription/presentation/premium_paywall_cubit.dart';
@@ -675,6 +677,7 @@ class TrainingWorld {
     sl
       ..registerSingleton<ProgramListCubit>(list)
       ..registerSingleton(PremiumPrompt((_) async => false))
+      ..registerLazySingleton(OnboardingObstacle.new)
       ..registerLazySingleton(
         () => ProgramCatalogueCubit(
           watchAuthUser: watchUser,
@@ -766,6 +769,13 @@ class TrainingWorld {
           restorePurchases: RestorePurchases(store),
           getLayout: GetPaywallLayout(
             readPaywallLayout(
+              FakeRemoteConfigRepository(
+                SubscriptionModule.remoteConfigDefaults,
+              ),
+            ),
+          ),
+          getBenefits: GetPaywallBenefits(
+            readPaywallBenefits(
               FakeRemoteConfigRepository(
                 SubscriptionModule.remoteConfigDefaults,
               ),

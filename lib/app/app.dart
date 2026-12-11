@@ -12,7 +12,7 @@ import 'package:forge_core/forge_core.dart';
 import 'package:forge_messaging/forge_messaging.dart';
 import 'package:forge_notifications/forge_notifications.dart';
 import 'package:forge_purchases/forge_purchases.dart';
-import 'package:forge_ui/forge_ui.dart' show KeyboardDismissal;
+import 'package:forge_ui/forge_ui.dart' show GroundStatusBar, KeyboardDismissal;
 
 import '../features/body/body_module.dart';
 import '../features/analytics/domain/analytics.dart';
@@ -316,10 +316,14 @@ class _AppState extends State<App> {
                         ThemePreference.dark => ThemeMode.dark,
                       },
                       routerConfig: _router,
-                      builder: (context, child) => KeyboardDismissal(
-                        child: AppGate(
-                          strings: appGateStrings(AppLocalizations.of(context)),
-                          child: child!,
+                      builder: (context, child) => GroundStatusBar(
+                        child: KeyboardDismissal(
+                          child: AppGate(
+                            strings: appGateStrings(
+                              AppLocalizations.of(context),
+                            ),
+                            child: child!,
+                          ),
                         ),
                       ),
                     ),

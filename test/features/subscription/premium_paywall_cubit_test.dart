@@ -3,6 +3,7 @@ import 'package:forge_core/forge_core.dart';
 import 'package:forge_purchases/forge_purchases.dart';
 import 'package:forge_remote_config/forge_remote_config.dart';
 import 'package:get_workout/features/subscription/domain/paywall_layout.dart';
+import 'package:get_workout/features/subscription/domain/paywall_benefits.dart';
 import 'package:get_workout/features/subscription/domain/paywall_moment.dart';
 import 'package:get_workout/features/subscription/domain/subscription_usecases.dart';
 import 'package:get_workout/features/subscription/presentation/premium_paywall_cubit.dart';
@@ -44,6 +45,7 @@ void main() {
       purchasePlan: PurchasePlan(store),
       restorePurchases: RestorePurchases(store),
       getLayout: GetPaywallLayout(readPaywallLayout(config)),
+      getBenefits: GetPaywallBenefits(readPaywallBenefits(config)),
       isPremium: () => premium,
       moment: moment,
     );
@@ -92,15 +94,20 @@ void main() {
     await cubit.close();
   });
 
-  test('logs one view with the layout, however often it loads', () async {
+  test('logs one view with the layout and the benefits, however often it '
+      'loads', () async {
     config.values[paywallLayoutKey] = 'b';
+    config.values[paywallBenefitsKey] = 'table';
     final cubit = build(fakePlans);
     await cubit.load();
     await cubit.load();
 
     verify(
-      () =>
-          telemetry.logEvent('paywall_view', {'layout': 'b', 'moment': 'user'}),
+      () => telemetry.logEvent('paywall_view', {
+        'layout': 'b',
+        'benefits': 'table',
+        'moment': 'user',
+      }),
     ).called(1);
     await cubit.close();
   });
@@ -116,6 +123,7 @@ void main() {
         FakePurchasesRepository(plans: fakePlans),
       ),
       getLayout: GetPaywallLayout(readPaywallLayout(config)),
+      getBenefits: GetPaywallBenefits(readPaywallBenefits(config)),
       isPremium: () => false,
     );
     await cubit.load();
@@ -123,6 +131,7 @@ void main() {
     verify(
       () => telemetry.logEvent('paywall_view', {
         'layout': 'a',
+        'benefits': 'rows',
         'moment': 'user',
         'offering': 'default',
       }),
@@ -137,6 +146,7 @@ void main() {
     verify(
       () => telemetry.logEvent('paywall_view', {
         'layout': 'a',
+        'benefits': 'rows',
         'moment': 'workout_done',
       }),
     ).called(1);
@@ -164,6 +174,7 @@ void main() {
       () => telemetry.logEvent('paywall_purchase', {
         'plan': 'yearly',
         'layout': 'a',
+        'benefits': 'rows',
         'moment': 'user',
       }),
     ).called(1);
@@ -188,6 +199,7 @@ void main() {
         purchasePlan: PurchasePlan(store),
         restorePurchases: RestorePurchases(store),
         getLayout: GetPaywallLayout(readPaywallLayout(config)),
+        getBenefits: GetPaywallBenefits(readPaywallBenefits(config)),
         isPremium: () => premium,
         now: () => DateTime(2026, 12, 11, 15),
       );
