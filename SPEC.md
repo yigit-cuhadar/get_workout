@@ -61,8 +61,11 @@ Updated 2026-12-11. Keep this block and Open true with every change.
   (announcements retried while iOS has no APNs token, Live Activity
   presses judged by their time and the activity re-shown on every return,
   Manage subscription on the store's page, `functions/` on
-  forge_functions v0.112.0 with the RevenueCat-synced webhook); not
-  deployed or checked on a device yet (Open › An agent can do now).
+  forge_functions v0.112.0 with the RevenueCat-synced webhook), then
+  v0.113.0 (`0999d07`: admin Premium for users RevenueCat has not seen,
+  Last change shown empty when there is none, the Users table when
+  narrow); not deployed or checked on a device yet (Open › An agent can
+  do now).
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
@@ -313,7 +316,10 @@ behaviour and traps are under Feature notes.
   a rest button pressed after the rest's stale date changes nothing,
   swiped away then back to the app it returns, a press with the app killed
   applies when the app is opened within 4 h (`workoutIdleLimit`) and is
-  dropped after; Manage subscription opens the store's page.
+  dropped after; Manage subscription opens the store's page. v0.113.0's
+  functions (`adminGrantPremium` and `adminRevokePremium` for customers
+  RevenueCat has not seen) and admin panel need the same deploy to dev,
+  then prod (the Architect).
 - **Firebase custom dimension `obstacle`** (2026-12-11): register the
   `onboarding_obstacle` event's `obstacle` parameter as an event-scoped
   custom dimension, so reports can split by it.
