@@ -29,6 +29,7 @@ import 'package:get_workout/features/exercises/presentation/exercise_catalogue_c
 import 'package:get_workout/features/exercises/presentation/favorites_cubit.dart';
 import 'package:get_workout/features/notifications/presentation/notifications_cubit.dart';
 import 'package:get_workout/features/profile/domain/profile_repository.dart';
+import 'package:get_workout/features/profile/domain/obstacle.dart';
 import 'package:get_workout/features/profile/domain/profile_usecases.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';
 import 'package:get_workout/features/profile/presentation/profile_cubit.dart';
@@ -68,6 +69,7 @@ import 'package:get_workout/features/analytics/domain/analytics.dart';
 
 import '../fake_body_model.dart';
 import '../features/body/body_fakes.dart';
+import '../fake_trial_reminder.dart';
 
 class MockAuth extends Mock implements AuthRepository {}
 
@@ -334,6 +336,7 @@ class FlowApp {
         FakeLogWeighIn(),
       ),
     );
+    sl.registerLazySingleton(OnboardingObstacle.new);
     profile = ProfileCubit(
       watchAuthUser: WatchAuthUser(repository),
       watchProfile: WatchProfile(profiles),
@@ -376,6 +379,8 @@ class FlowApp {
     });
     sl.registerFactoryParam<PremiumPaywallCubit, PaywallMoment?, void>(
       (moment, _) => PremiumPaywallCubit(
+        scheduleTrialReminder: noTrialReminder(),
+        trialReminderText: testTrialReminderText,
         analytics: Analytics(paywallTelemetry),
         getOffering: GetPaywallOffering(store),
         purchasePlan: PurchasePlan(store),

@@ -141,7 +141,7 @@ void main() {
       await openToday(tester);
       await tapText(tester, 'Calculators');
 
-      await tapText(tester, 'Start 7-day free trial');
+      await tapText(tester, r'Try for $0');
 
       expect(find.byType(PaywallPage), findsNothing);
       expect(find.byType(CalculatorsPage), findsOneWidget);
@@ -164,7 +164,7 @@ void main() {
 
       app.router.go(Routes.bodyFat);
       await tester.pumpAndSettle();
-      await tapText(tester, 'Start 7-day free trial');
+      await tapText(tester, r'Try for $0');
       expect(find.byType(PaywallPage), findsNothing);
       expect(find.byType(BodyFatPage), findsOneWidget);
     });

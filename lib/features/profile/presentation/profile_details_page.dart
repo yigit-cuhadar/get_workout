@@ -195,9 +195,7 @@ class _QuestionForm extends StatelessWidget {
       // Saved through the app-wide cubit, which reports a rejection on the
       // Profile tab after this page has closed.
       listener: (context, state) {
-        context.read<ProfileCubit>().save(state.answers, {
-          state.questions.single,
-        });
+        context.read<ProfileCubit>().save(state.answers, {state.field!});
         context.pop();
       },
       child: BlocBuilder<ProfileFormCubit, ProfileFormState>(
@@ -208,7 +206,7 @@ class _QuestionForm extends StatelessWidget {
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(Gap.md, Gap.md, Gap.md, 0),
-                  child: ProfileQuestion(state.questions.single),
+                  child: ProfileQuestion(state.field!),
                 ),
               ),
               Padding(

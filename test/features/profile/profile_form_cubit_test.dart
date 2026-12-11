@@ -6,6 +6,7 @@ import 'package:forge_core/forge_core.dart';
 import 'package:get_workout/features/exercises/domain/exercise_usecases.dart';
 import 'package:get_workout/features/exercises/domain/user_library_repository.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
+import 'package:get_workout/features/profile/domain/obstacle.dart';
 import 'package:get_workout/features/profile/domain/profile_repository.dart';
 import 'package:get_workout/features/profile/domain/profile_usecases.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';
@@ -32,9 +33,11 @@ void main() {
   });
 
   late RecordingTelemetry telemetry;
+  late OnboardingObstacle obstacle;
 
   setUp(() {
     telemetry = RecordingTelemetry();
+    obstacle = OnboardingObstacle();
     profiles = MockProfileRepository();
     library = MockUserLibraryRepository();
     logWeighIn = FakeLogWeighIn();
@@ -56,6 +59,7 @@ void main() {
           SaveOwnedEquipment(library),
           logWeighIn,
         ),
+        obstacle: obstacle,
         now: () => DateTime(2026, 11, 11),
       );
 
@@ -79,7 +83,7 @@ void main() {
       for (final (step, index) in [
         ('welcome', 0),
         ('goal', 1),
-        ('level', 2),
+        ('obstacle', 2),
         ('goal', 1),
         ('welcome', 0),
       ])
@@ -111,10 +115,14 @@ void main() {
     targetWeightKg: 75,
   );
 
-  /// Starts [cubit] and moves it forward to [field].
+  /// Starts [cubit] and moves it forward to [field], answering the
+  /// obstacle on the way.
   Future<void> goTo(ProfileFormCubit cubit, ProfileField field) async {
     cubit.start();
-    while (cubit.state.question != field) {
+    while (cubit.state.info || cubit.state.field != field) {
+      if (cubit.state.question is ObstacleQuestion) {
+        cubit.setObstacle(Obstacle.form);
+      }
       await cubit.next();
     }
   }
@@ -131,18 +139,90 @@ void main() {
 
       cubit.start();
       expect(cubit.state.welcome, isFalse);
-      expect(cubit.state.question, ProfileField.goal);
+      expect(cubit.state.field, ProfileField.goal);
     });
 
-    test('asks all nine questions in order, then saves', () async {
+    test('asks the obstacle after the goal and the rest in order, '
+        'with an info page after the obstacle, level, days and equipment, '
+        'then saves', () async {
       final cubit = onboarding(complete)..start();
-      final asked = <ProfileField>[];
+      final shown = <Object>[];
       while (cubit.state.status == ProfileFormStatus.editing) {
-        asked.add(cubit.state.question);
+        final state = cubit.state;
+        shown.add(
+          state.info
+              ? ('info', state.field ?? 'obstacle')
+              : state.field ?? 'obstacle',
+        );
+        if (state.question is ObstacleQuestion) {
+          cubit.setObstacle(Obstacle.time);
+        }
         await cubit.next();
       }
-      expect(asked, ProfileField.values);
+      expect(shown, [
+        ProfileField.goal,
+        'obstacle',
+        ('info', 'obstacle'),
+        ProfileField.level,
+        ('info', ProfileField.level),
+        ProfileField.daysPerWeek,
+        ('info', ProfileField.daysPerWeek),
+        ProfileField.equipment,
+        ('info', ProfileField.equipment),
+        ProfileField.sex,
+        ProfileField.birthYear,
+        ProfileField.height,
+        ProfileField.weight,
+        ProfileField.targetWeight,
+      ]);
       verify(() => profiles.completeOnboarding('u1', complete)).called(1);
+    });
+
+    test('the obstacle needs an answer, which is kept apart from the '
+        'profile and logged once its info page shows', () async {
+      final cubit = onboarding(complete);
+      await goTo(cubit, ProfileField.goal);
+      await cubit.next();
+      expect(cubit.state.question, const ObstacleQuestion());
+      expect(cubit.state.canContinue, isFalse);
+      await cubit.next();
+      expect(cubit.state.info, isFalse);
+
+      cubit.setObstacle(Obstacle.motivation);
+      expect(obstacle.value, isNull);
+      await cubit.next();
+      expect(cubit.state.info, isTrue);
+      expect(obstacle.value, Obstacle.motivation);
+      expect(
+        telemetry.logged,
+        contains(
+          equals([
+            'onboarding_obstacle',
+            {'obstacle': 'motivation'},
+          ]),
+        ),
+      );
+      expect(cubit.state.answers, complete);
+      await cubit.close();
+    });
+
+    test('back from an info page returns to its question, answered', () async {
+      final cubit = onboarding(complete);
+      await goTo(cubit, ProfileField.level);
+      await cubit.next();
+      expect(cubit.state.info, isTrue);
+      expect(cubit.state.field, ProfileField.level);
+
+      cubit.back();
+      expect(cubit.state.info, isFalse);
+      expect(cubit.state.field, ProfileField.level);
+      expect(cubit.state.answers.level, Level.beginner);
+
+      await cubit.next();
+      await cubit.next();
+      expect(cubit.state.info, isFalse);
+      expect(cubit.state.field, ProfileField.daysPerWeek);
+      await cubit.close();
     });
 
     test('starts from the answers already stored', () {
@@ -159,10 +239,10 @@ void main() {
         ProfileField.equipment,
         ProfileField.sex,
       ]) {
-        expect(cubit.state.question, field);
+        expect(cubit.state.field, field);
         expect(cubit.state.canContinue, isFalse);
         await cubit.next();
-        expect(cubit.state.question, field);
+        expect(cubit.state.field, field);
         switch (field) {
           case ProfileField.goal:
             cubit.setGoal(Goal.loseFat);
@@ -177,8 +257,12 @@ void main() {
         }
         expect(cubit.state.canContinue, isTrue);
         await cubit.next();
+        while (cubit.state.info || cubit.state.field == null) {
+          cubit.setObstacle(Obstacle.progress);
+          await cubit.next();
+        }
       }
-      expect(cubit.state.question, ProfileField.birthYear);
+      expect(cubit.state.field, ProfileField.birthYear);
     });
 
     test('a number question shows answered with where its input starts, '
@@ -265,16 +349,10 @@ void main() {
         await goTo(cubit, ProfileField.targetWeight);
         await cubit.next();
       },
-      skip: 9,
-      expect: () => [
-        isA<ProfileFormState>().having(
-          (state) => state.status,
-          'status',
-          ProfileFormStatus.submitted,
-        ),
-      ],
-      verify: (_) =>
-          verify(() => profiles.completeOnboarding('u1', complete)).called(1),
+      verify: (cubit) {
+        expect(cubit.state.status, ProfileFormStatus.submitted);
+        verify(() => profiles.completeOnboarding('u1', complete)).called(1);
+      },
     );
 
     test('nothing is stored before the last question', () async {
@@ -339,7 +417,7 @@ void main() {
       cubit.back();
       await cubit.next();
 
-      expect(cubit.state.question, ProfileField.targetWeight);
+      expect(cubit.state.field, ProfileField.targetWeight);
       saving.complete(const Ok(null));
       await finishing;
       verify(() => profiles.completeOnboarding(any(), any())).called(1);
@@ -505,7 +583,7 @@ void main() {
 
     test('asks only its question and submits without writing', () async {
       final cubit = edit(ProfileField.goal, stored)..setGoal(Goal.buildMuscle);
-      expect(cubit.state.questions, [ProfileField.goal]);
+      expect(cubit.state.questions, [const FieldQuestion(ProfileField.goal)]);
       expect(cubit.state.welcome, isFalse);
 
       await cubit.next();

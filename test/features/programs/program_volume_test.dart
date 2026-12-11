@@ -129,4 +129,18 @@ void main() {
       );
     });
   });
+
+  test('worked muscles: main ones busiest first, then those only '
+      'assisting', () {
+    final muscles = workedMuscles(
+      programVolume(program(id: 'p1'), {
+        'a': exercise('a', main: [Muscle.pec], secondary: [Muscle.triceps]),
+        'b': exercise('b', main: [Muscle.pec], secondary: [Muscle.quads]),
+        'c': exercise('c', main: [Muscle.quads], secondary: [Muscle.glute]),
+        'd': exercise('d', main: [Muscle.hamstring]),
+      }),
+    );
+    expect(muscles.main, [Muscle.pec, Muscle.quads, Muscle.hamstring]);
+    expect(muscles.secondary, [Muscle.triceps, Muscle.glute]);
+  });
 }

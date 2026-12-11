@@ -533,4 +533,16 @@ void main() {
       expect(calf.alsoWorks, isEmpty);
     });
   });
+
+  test('doableExercises keeps the catalogue ones doable with the '
+      'equipment, in order', () {
+    final squat = exercise('squat');
+    final press = exercise('press', equipment: [Equipment.barbell]);
+    final curl = exercise('curl', equipment: [Equipment.dumbbell]);
+    final own = exercise('${Exercise.customIdPrefix}x');
+    expect(doableExercises([curl, squat, press, own], {Equipment.dumbbell}), [
+      curl,
+      squat,
+    ]);
+  });
 }

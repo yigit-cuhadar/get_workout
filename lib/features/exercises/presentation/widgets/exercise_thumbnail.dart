@@ -7,17 +7,19 @@ import '../../../profile/presentation/profile_cubit.dart';
 import '../../domain/exercise.dart';
 
 /// A still picture of [exercise]'s movement on the profile's body, its main
-/// muscles in green: a [side] square at a row's start. The pictures are
+/// muscles in green: a [side] square, by default at a row's start. The pictures are
 /// bundled (`assets/exercise_thumbnails`, drawn by
 /// `tool/thumbnails/render_thumbnails_test.dart`); an exercise without one
 /// (a custom one, or one approved after the last release) keeps a dumbbell.
 /// The square is empty while the picture decodes.
 class ExerciseThumbnail extends StatelessWidget {
-  const ExerciseThumbnail(this.exercise, {super.key});
+  const ExerciseThumbnail(this.exercise, {super.key, this.side = rowSide});
 
   final Exercise exercise;
+  final double side;
 
-  static const double side = 52;
+  /// At a row's start.
+  static const double rowSide = 52;
 
   /// The bundled file of exercise [id] on [sex]'s body.
   static String asset(String id, Sex sex) =>

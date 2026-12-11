@@ -1,12 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forge_notifications/forge_notifications.dart'
+    show NotificationAccessRepository;
 import 'package:forge_purchases/forge_purchases.dart';
 import 'package:get_it/get_it.dart';
 import 'package:forge_remote_config/forge_remote_config.dart';
 import 'package:get_workout/features/subscription/domain/paywall_layout.dart';
+import 'package:get_workout/features/subscription/domain/trial.dart';
 import 'package:get_workout/features/subscription/presentation/premium_paywall_cubit.dart';
 import 'package:get_workout/features/subscription/subscription_module.dart';
 
 import '../../fake_analytics.dart';
+import '../../fake_trial_reminder.dart';
 
 void main() {
   late GetIt sl;
@@ -30,11 +34,12 @@ void main() {
     await entitlement.close();
   });
 
-  test('the fake backend registers the fake and its debug controls', () {
+  test('the fake backend registers the fake and its debug controls', () async {
     const SubscriptionModule(
       backend: FakeBackend(fakePlans),
       pastOnboarding: _past,
     ).register(sl);
+    await _storeInMemory(sl);
 
     expect(sl<PurchasesRepository>(), isA<FakePurchasesRepository>());
     expect(SubscriptionModule.debugControls(sl), isNotNull);
@@ -51,6 +56,13 @@ void main() {
       backend: FakeBackend(fakePlans),
       pastOnboarding: _past,
     ).register(sl);
+    await _storeInMemory(sl);
+    await sl.unregister<TrialReminder>();
+    sl
+      ..registerSingleton<TrialReminder>(FakeTrialReminder())
+      ..registerSingleton<NotificationAccessRepository>(
+        FixedNotificationAccess(),
+      );
 
     Future<PaywallLayout> layout() async {
       final cubit = sl<PremiumPaywallCubit>();
@@ -68,3 +80,9 @@ void main() {
 }
 
 Future<bool> _past(GetIt sl, String uid) async => true;
+
+/// The fake store without the device's preferences, which tests lack.
+Future<void> _storeInMemory(GetIt sl) async {
+  await sl.unregister<FakePurchasesRepository>();
+  sl.registerLazySingleton(() => FakePurchasesRepository(plans: fakePlans));
+}

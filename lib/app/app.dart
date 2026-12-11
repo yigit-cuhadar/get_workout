@@ -37,6 +37,7 @@ import '../features/workout/presentation/rest_timer_cubit.dart';
 import '../features/workout/presentation/stopwatch_cubit.dart';
 import '../features/subscription/presentation/hard_paywall_gate.dart';
 import '../features/subscription/presentation/purchaser_session.dart';
+import '../features/subscription/presentation/trial_reminder_session.dart';
 import '../features/subscription/subscription_module.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
@@ -82,6 +83,8 @@ class _AppState extends State<App> {
     sl<AnalyticsSession>();
     // Created now so the device is recorded from the first auth event.
     sl<DeviceSession>();
+    // Created now so a trial reminder goes once Premium is not a trial.
+    sl<TrialReminderSession>();
     _router.routerDelegate.addListener(_logScreen);
     final rest = sl<RestTimerCubit>();
     BodyModule.startPhotoBackup(sl);

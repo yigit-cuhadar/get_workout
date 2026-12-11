@@ -1,3 +1,4 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_purchases/forge_purchases.dart';
 import 'package:forge_ui/forge_ui.dart';
@@ -40,8 +41,8 @@ void main() {
     final monthly = tester.getTopLeft(find.text(r'$7.99 / month'));
     expect(yearly.dy, lessThan(monthly.dy));
     // The purchase button is the yearly plan's trial.
-    expect(find.text('Start 7-day free trial'), findsOneWidget);
-    expect(button(tester, 'Start 7-day free trial').onPressed, isNotNull);
+    expect(find.text(r'Try for $0'), findsOneWidget);
+    expect(button(tester, r'Try for $0').onPressed, isNotNull);
   });
 
   testWidgets("a purchase from Account's Premium row closes the paywall and "
@@ -54,7 +55,7 @@ void main() {
 
     await tapText(tester, 'GetWorkout Premium');
     expect(find.byType(PaywallPage), findsOneWidget);
-    await tapText(tester, 'Start 7-day free trial');
+    await tapText(tester, r'Try for $0');
 
     expect(find.byType(PaywallPage), findsNothing);
     expect(find.byType(AccountPage), findsOneWidget);
@@ -72,7 +73,7 @@ void main() {
 
     expect(find.text('Nothing to restore.'), findsOneWidget);
     expect(find.byType(PaywallPage), findsOneWidget);
-    expect(button(tester, 'Start 7-day free trial').onPressed, isNotNull);
+    expect(button(tester, r'Try for $0').onPressed, isNotNull);
     expect(app.entitlement.isActive, isFalse);
   });
 
@@ -82,7 +83,7 @@ void main() {
     await openPaywall(tester);
     app.store.failure = const PurchaseFailure(PurchaseFailureReason.pending);
 
-    await tapText(tester, 'Start 7-day free trial');
+    await tapText(tester, r'Try for $0');
     expect(find.text('Waiting for approval'), findsOneWidget);
 
     await tapText(tester, 'Got it');
@@ -113,11 +114,12 @@ void main() {
       find.text('Purchases are not available yet. Try again later.'),
       findsNothing,
     );
-    expect(button(tester, 'Start 7-day free trial').onPressed, isNotNull);
+    expect(button(tester, r'Try for $0').onPressed, isNotNull);
   });
 
   for (final layout in ['a', 'b', 'c']) {
-    testWidgets('layout $layout lists the five benefits under the lead', (
+    testWidgets('layout $layout shows the yearly trial as a timeline under '
+        'the lead, and the five benefits for a plan without one', (
       tester,
     ) async {
       await openProfile(tester);
@@ -128,6 +130,21 @@ void main() {
         find.text('Logging and your workout history stay free.'),
         findsOneWidget,
       );
+      expect(
+        [
+          for (final step
+              in tester.widget<TrialTimeline>(find.byType(TrialTimeline)).steps)
+            (step.title, step.done),
+        ],
+        [('Today', true), ('Day 5', false), ('Day 7', false)],
+      );
+      expect(find.byType(BenefitList), findsNothing);
+
+      final paywall = tester.element(find.byType(SubscriptionPlans));
+      final cubit = BlocProvider.of<PaywallCubit>(paywall);
+      cubit.select(cubit.state.plans.firstWhere((plan) => plan.trial == null));
+      await tester.pumpAndSettle();
+      expect(find.byType(TrialTimeline), findsNothing);
       expect(
         [
           for (final benefit

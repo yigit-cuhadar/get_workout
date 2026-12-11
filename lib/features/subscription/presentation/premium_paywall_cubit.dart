@@ -10,7 +10,9 @@ import '../domain/subscription_usecases.dart';
 /// [GetPaywallOffering], the yearly plan comes first and is selected. Logs
 /// the A/B test's events: a view once the plans first show to a user
 /// without Premium (a subscriber's paywall closes at once), and each
-/// purchase; and each restore and the user closing it. Opened at [moment]
+/// purchase; and each restore and the user closing it. A purchase that
+/// starts a trial schedules its reminder, in [trialReminderText]. Opened at
+/// [moment]
 /// (null: by the user); [closable] is the offering's to decide at a moment
 /// that [PaywallMoment.offeringDecides].
 class PremiumPaywallCubit extends TrackedPaywallCubit {
@@ -21,7 +23,10 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
     required GetPaywallLayout getLayout,
     required this._analytics,
     required bool Function() isPremium,
+    required this._scheduleTrialReminder,
+    required this._trialReminderText,
     this.moment,
+    this._now = DateTime.now,
   }) : layout = getLayout(),
        super(
          isEntitled: isPremium,
@@ -33,6 +38,11 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
   /// Read once, when the paywall opens.
   final PaywallLayout layout;
   final Analytics _analytics;
+  final ScheduleTrialReminder _scheduleTrialReminder;
+  final DateTime Function() _now;
+
+  /// The reminder's words, in the app's language when it is scheduled.
+  final ({String title, String body}) Function() _trialReminderText;
 
   @override
   void viewed(String? offeringId) => unawaited(
@@ -44,13 +54,26 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
   );
 
   @override
-  void purchased(Plan plan) => unawaited(
-    _analytics.paywallPurchase(
-      plan: plan.period,
-      layout: layout,
-      moment: moment,
-    ),
-  );
+  void purchased(Plan plan) {
+    unawaited(
+      _analytics.paywallPurchase(
+        plan: plan.period,
+        layout: layout,
+        moment: moment,
+      ),
+    );
+    if (plan.trial case final trial?) {
+      final text = _trialReminderText();
+      unawaited(
+        _scheduleTrialReminder((
+          start: _now(),
+          trial: trial,
+          title: text.title,
+          body: text.body,
+        )),
+      );
+    }
+  }
 
   @override
   void restored({required bool entitled}) =>

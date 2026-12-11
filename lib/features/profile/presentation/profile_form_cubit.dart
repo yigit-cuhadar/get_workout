@@ -6,6 +6,7 @@ import 'package:forge_core/forge_core.dart';
 import '../../analytics/domain/analytics.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../settings/domain/user_settings.dart';
+import '../domain/obstacle.dart';
 import '../domain/profile_usecases.dart';
 import '../domain/user_profile.dart';
 
@@ -18,19 +19,43 @@ enum ProfileFormStatus {
   submitted,
 }
 
+/// A question of the form: a profile answer, or onboarding's obstacle.
+sealed class FormQuestion extends Equatable {
+  const FormQuestion();
+}
+
+final class FieldQuestion extends FormQuestion {
+  const FieldQuestion(this.field);
+
+  final ProfileField field;
+
+  @override
+  List<Object?> get props => [field];
+}
+
+/// What stopped the user before; kept apart from the profile.
+final class ObstacleQuestion extends FormQuestion {
+  const ObstacleQuestion();
+
+  @override
+  List<Object?> get props => [];
+}
+
 class ProfileFormState extends Equatable {
   const ProfileFormState({
     required this.questions,
     required this.answers,
     required this.onboarding,
+    this.obstacle,
     this.welcome = false,
+    this.info = false,
     this.step = 0,
     this.status = ProfileFormStatus.editing,
     this.failure,
   });
 
   /// Asked one per step, in this order.
-  final List<ProfileField> questions;
+  final List<FormQuestion> questions;
 
   /// A welcome, then all questions; otherwise one question being edited.
   final bool onboarding;
@@ -38,34 +63,76 @@ class ProfileFormState extends Equatable {
   /// Onboarding shows its welcome instead of a question.
   final bool welcome;
 
+  /// Onboarding shows the info page about the answer to [question], which
+  /// [hasInfo].
+  final bool info;
+
   /// Index into [questions].
   final int step;
 
   /// Only valid answers, always metric.
   final UserProfile answers;
+
+  /// The answer to [ObstacleQuestion].
+  final Obstacle? obstacle;
   final ProfileFormStatus status;
 
   /// Set when saving failed; the answers stay for another try.
   final Failure? failure;
 
-  ProfileField get question => questions[step];
+  FormQuestion get question => questions[step];
+
+  /// The profile answer [question] asks; null for the obstacle.
+  ProfileField? get field => switch (question) {
+    FieldQuestion(:final field) => field,
+    ObstacleQuestion() => null,
+  };
+
+  /// Whether onboarding follows the answer to [question] with an info page
+  /// about it.
+  bool get hasInfo =>
+      onboarding &&
+      switch (question) {
+        ObstacleQuestion() => true,
+        FieldQuestion(:final field) => switch (field) {
+          ProfileField.level ||
+          ProfileField.daysPerWeek ||
+          ProfileField.equipment => true,
+          ProfileField.goal ||
+          ProfileField.sex ||
+          ProfileField.birthYear ||
+          ProfileField.height ||
+          ProfileField.weight ||
+          ProfileField.targetWeight => false,
+        },
+      };
 
   bool get last => step == questions.length - 1;
 
-  bool get canContinue => welcome || answers.answered(question);
+  bool get canContinue =>
+      welcome ||
+      info ||
+      switch (question) {
+        FieldQuestion(:final field) => answers.answered(field),
+        ObstacleQuestion() => obstacle != null,
+      };
 
   ProfileFormState copyWith({
     bool? welcome,
+    bool? info,
     int? step,
     UserProfile? answers,
+    Obstacle? obstacle,
     ProfileFormStatus? status,
     Failure? failure,
   }) => ProfileFormState(
     questions: questions,
     onboarding: onboarding,
     welcome: welcome ?? this.welcome,
+    info: info ?? this.info,
     step: step ?? this.step,
     answers: answers ?? this.answers,
+    obstacle: obstacle ?? this.obstacle,
     status: status ?? this.status,
     failure: failure,
   );
@@ -75,27 +142,32 @@ class ProfileFormState extends Equatable {
     questions,
     onboarding,
     welcome,
+    info,
     step,
     answers,
+    obstacle,
     status,
     failure,
   ];
 }
 
-/// The profile questions as a form. Onboarding opens with a welcome and
-/// asks all of them; editing asks one and saves it alone.
+/// The profile questions as a form. Onboarding opens with a welcome, asks
+/// all of them with the obstacle after the goal, and follows some answers
+/// with an info page; editing asks one and saves it alone.
 ///
 /// A number question is answered as soon as it shows: its ruler or wheel
 /// has to start somewhere, and a user already there just moves on.
 class ProfileFormCubit extends Cubit<ProfileFormState> {
   /// The welcome, then every question. Next on the last one completes
   /// onboarding with the answers. Logs `onboarding_start`, then each step
-  /// as it shows.
+  /// as it shows, and the obstacle when answered; the obstacle is also
+  /// kept in [obstacle] for the pages after the questions.
   ProfileFormCubit.onboarding({
     required String uid,
     required UserProfile initial,
     required CompleteOnboarding completeOnboarding,
     required Analytics analytics,
+    required OnboardingObstacle this._obstacle,
     this._now = DateTime.now,
   }) : _analytics = analytics,
        _save = ((answers) => completeOnboarding((uid: uid, answers: answers))),
@@ -103,7 +175,12 @@ class ProfileFormCubit extends Cubit<ProfileFormState> {
        _targetSet = initial.answered(ProfileField.targetWeight),
        super(
          ProfileFormState(
-           questions: ProfileField.values,
+           questions: [
+             for (final field in ProfileField.values) ...[
+               FieldQuestion(field),
+               if (field == ProfileField.goal) const ObstacleQuestion(),
+             ],
+           ],
            answers: initial,
            onboarding: true,
            welcome: true,
@@ -121,12 +198,13 @@ class ProfileFormCubit extends Cubit<ProfileFormState> {
     required UserProfile initial,
     this._now = DateTime.now,
   }) : _analytics = null,
+       _obstacle = null,
        _save = null,
        _storedBirthYear = initial.birthYear,
        _targetSet = initial.answered(ProfileField.targetWeight),
        super(
          ProfileFormState(
-           questions: [field],
+           questions: [FieldQuestion(field)],
            answers: initial,
            onboarding: false,
          ),
@@ -139,6 +217,9 @@ class ProfileFormCubit extends Cubit<ProfileFormState> {
 
   /// Onboarding's; editing logs nothing.
   final Analytics? _analytics;
+
+  /// Onboarding's.
+  final OnboardingObstacle? _obstacle;
 
   /// The year already given, kept selectable when it has since left the
   /// plausible range, so the wheel never shows one year and saves another.
@@ -165,6 +246,9 @@ class ProfileFormCubit extends Cubit<ProfileFormState> {
   }
 
   void setGoal(Goal goal) => _answer(state.answers.copyWith(goal: goal));
+
+  void setObstacle(Obstacle obstacle) =>
+      emit(state.copyWith(obstacle: obstacle));
 
   void setLevel(Level level) => _answer(state.answers.copyWith(level: level));
 
@@ -242,21 +326,35 @@ class ProfileFormCubit extends Cubit<ProfileFormState> {
     if (state.welcome) _show(step: 0);
   }
 
-  /// To the next question or, on the last one, saves.
+  /// To the answer's info page, if it [ProfileFormState.hasInfo] one, then
+  /// to the next question or, on the last one, saves.
   Future<void> next() async {
     if (state.status != ProfileFormStatus.editing ||
         state.welcome ||
         !state.canContinue) {
       return;
     }
+    if (!state.info && state.hasInfo) {
+      if (state.obstacle case final obstacle?
+          when state.question is ObstacleQuestion) {
+        _obstacle?.value = obstacle;
+        if (_analytics case final analytics?) {
+          unawaited(analytics.onboardingObstacle(obstacle));
+        }
+      }
+      return emit(state.copyWith(info: true));
+    }
     if (!state.last) return _show(step: state.step + 1);
     await _submit();
   }
 
-  /// To the previous question, or from the first one to the welcome.
+  /// To the previous question, from an info page to its question, or from
+  /// the first question to the welcome.
   void back() {
     if (state.status != ProfileFormStatus.editing || state.welcome) return;
-    if (state.step > 0) {
+    if (state.info) {
+      emit(state.copyWith(info: false));
+    } else if (state.step > 0) {
       emit(state.copyWith(step: state.step - 1));
     } else if (state.onboarding) {
       emit(state.copyWith(welcome: true));
@@ -265,7 +363,7 @@ class ProfileFormCubit extends Cubit<ProfileFormState> {
   }
 
   void _show({required int step}) {
-    emit(state.copyWith(welcome: false, step: step));
+    emit(state.copyWith(welcome: false, info: false, step: step));
     _logStep();
     _prefill();
   }
@@ -273,7 +371,8 @@ class ProfileFormCubit extends Cubit<ProfileFormState> {
   void _logStep() {
     final step = state.welcome
         ? OnboardingStep.welcome
-        : switch (state.question) {
+        : switch (state.field) {
+            null => OnboardingStep.obstacle,
             ProfileField.goal => OnboardingStep.goal,
             ProfileField.level => OnboardingStep.level,
             ProfileField.daysPerWeek => OnboardingStep.days,
@@ -294,13 +393,15 @@ class ProfileFormCubit extends Cubit<ProfileFormState> {
   /// it is now: keeping it.
   void _prefill() {
     final answers = state.answers;
-    if (state.question == ProfileField.targetWeight && !_targetSet) {
+    final field = state.field;
+    if (field == null) return;
+    if (field == ProfileField.targetWeight && !_targetSet) {
       return _answer(
         answers.copyWith(targetWeightKg: answers.weightKg ?? _startWeightKg),
       );
     }
-    if (answers.answered(state.question)) return;
-    switch (state.question) {
+    if (answers.answered(field)) return;
+    switch (field) {
       case ProfileField.birthYear:
         _answer(answers.copyWith(birthYear: _now().year - _startAge));
       case ProfileField.height:

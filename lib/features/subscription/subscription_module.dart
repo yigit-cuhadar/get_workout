@@ -3,19 +3,25 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:forge_core/forge_core.dart';
+import 'package:forge_notifications/forge_notifications.dart';
 import 'package:forge_purchases/forge_purchases.dart';
 import 'package:forge_remote_config/forge_remote_config.dart';
 import 'package:get_it/get_it.dart';
 
 import '../analytics/domain/analytics.dart';
 import '../programs/domain/premium_status.dart' as programs;
+import '../settings/presentation/app_language.dart';
+import '../settings/presentation/settings_cubit.dart';
+import 'data/device_trial_reminder.dart';
 import 'domain/paywall_layout.dart';
 import 'domain/paywall_moment.dart';
 import 'domain/subscription_usecases.dart';
+import 'domain/trial.dart';
 import 'presentation/fake_store_controls.dart';
 import 'presentation/premium.dart';
 import 'presentation/premium_paywall_cubit.dart';
 import 'presentation/purchaser_session.dart';
+import 'presentation/trial_reminder_session.dart';
 
 /// The RevenueCat entitlement every Premium product is attached to.
 const premiumEntitlementId = 'premium';
@@ -69,9 +75,10 @@ const _freeMonth = WinBackOffer.free(
 );
 
 /// Registers purchases on [backend], the session that
-/// keeps the store's user in step with the signed-in user, and the paywall.
-/// Needs `AuthModule`, `AnalyticsModule` and a
-/// `RemoteConfigRepository` with [remoteConfigDefaults].
+/// keeps the store's user in step with the signed-in user, the paywall and
+/// the trial reminder. Needs `AuthModule`, `AnalyticsModule`,
+/// `SettingsModule`, `NotificationsModule` and a `RemoteConfigRepository`
+/// with [remoteConfigDefaults].
 class SubscriptionModule implements FeatureModule {
   const SubscriptionModule({
     required this.backend,
@@ -142,6 +149,15 @@ class SubscriptionModule implements FeatureModule {
       ..registerFactory(() => GetTrial(sl<GetPaywallOffering>()))
       ..registerFactory(() => GetOfferingHard(sl<GetPaywallOffering>()))
       ..registerFactory(() => TrialCubit(sl()))
+      ..registerLazySingleton<TrialReminder>(
+        () => DeviceTrialReminder(sl.getAsync<Notifications>()),
+      )
+      ..registerFactory(() => ScheduleTrialReminder(sl(), sl()))
+      ..registerFactory(() => CancelTrialReminder(sl()))
+      ..registerLazySingleton(
+        () => TrialReminderSession(entitlement: sl(), cancel: sl()),
+        dispose: (session) => session.cancel(),
+      )
       ..registerFactoryParam<PremiumPaywallCubit, PaywallMoment?, void>(
         (moment, _) => PremiumPaywallCubit(
           getOffering: sl<GetPaywallOffering>(),
@@ -150,6 +166,18 @@ class SubscriptionModule implements FeatureModule {
           getLayout: sl(),
           analytics: sl(),
           isPremium: () => sl<EntitlementCubit>().isActive,
+          scheduleTrialReminder: sl(),
+          trialReminderText: () {
+            final l10n = localizationsIn(
+              sl<SettingsCubit>().state.settings.language,
+            );
+            return (
+              title: l10n.trialReminderTitle(trialReminderLead),
+              body: defaultTargetPlatform == TargetPlatform.iOS
+                  ? l10n.trialReminderBodyApple
+                  : l10n.trialReminderBodyGoogle,
+            );
+          },
           moment: moment,
         ),
       );

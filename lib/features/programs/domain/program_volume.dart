@@ -73,3 +73,21 @@ Map<int, int> timesAWeek(Map<int, int> schedule, int dayCount) => {
   for (var index = 0; index < dayCount; index++)
     index: schedule.values.where((day) => day % dayCount == index).length,
 };
+
+/// The muscles a week of [volume] trains, busiest first: [main] those an
+/// exercise works as a main muscle, [secondary] those only assisting.
+({List<Muscle> main, List<Muscle> secondary}) workedMuscles(
+  ProgramVolume volume,
+) {
+  final ranked = volume.ranked;
+  return (
+    main: [
+      for (final (:muscle, :sets) in ranked)
+        if (sets.main > 0) muscle,
+    ],
+    secondary: [
+      for (final (:muscle, :sets) in ranked)
+        if (sets.main == 0 && sets.assisting > 0) muscle,
+    ],
+  );
+}

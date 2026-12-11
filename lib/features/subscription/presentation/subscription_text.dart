@@ -4,6 +4,7 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../domain/trial.dart';
 import 'subscription_summary.dart';
 
 extension SubscriptionText on AppLocalizations {
@@ -148,12 +149,55 @@ extension SubscriptionText on AppLocalizations {
         return paywallStartIntro(discount.price);
     }
     return trial != null
-        ? paywallStartTrial(_trialLength(trial))
+        ? paywallTryFor(
+            NumberFormat.simpleCurrency(
+              locale: localeName,
+              name: plan.currencyCode,
+              decimalDigits: 0,
+            ).format(0),
+          )
         : intro != null
         ? paywallStartIntro(intro.price)
         : plan.period == PlanPeriod.lifetime
         ? paywallBuy
         : paywallSubscribe;
+  }
+
+  /// What happens when during [plan]'s free trial started [today], as the
+  /// paywall shows it; null when it has none or a win-back offer replaces
+  /// it. The reminder is promised only when the app [mayNotify].
+  List<TrialStep>? trialSteps(
+    Plan plan,
+    DateTime today, {
+    required bool mayNotify,
+  }) {
+    final trial = plan.trial;
+    if (trial == null || plan.winBack != null) return null;
+    return [
+      for (final (:milestone, :day) in trialTimeline(
+        today,
+        trial,
+        mayNotify: mayNotify,
+      ))
+        switch (milestone) {
+          TrialMilestone.start => TrialStep(
+            marker: '$day',
+            title: paywallTimelineToday,
+            detail: paywallTimelineTodayDetail,
+            done: true,
+          ),
+          TrialMilestone.reminder => TrialStep(
+            marker: '$day',
+            title: paywallTimelineDay(day),
+            detail: paywallTimelineReminder,
+          ),
+          TrialMilestone.charge => TrialStep(
+            marker: '$day',
+            title: paywallTimelineDay(day),
+            detail: paywallTimelineCharge(planPrice(plan)),
+          ),
+        },
+    ];
   }
 
   /// `7-day`, before "free trial".
