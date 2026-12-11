@@ -52,7 +52,7 @@ class _Form extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(Gap.md, Gap.md, Gap.md, 0),
-                child: ProfileQuestion(state.questions.single),
+                child: ProfileQuestion(state.field!),
               ),
             ),
             Padding(

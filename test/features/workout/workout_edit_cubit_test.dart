@@ -17,6 +17,7 @@ import 'package:get_workout/features/workout/presentation/workout_edit_cubit.dar
 import 'package:get_workout/features/workout/presentation/workout_editor.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import 'fixtures.dart';
 import '../../fake_analytics.dart';
 
@@ -41,7 +42,7 @@ void main() {
     finishedAt: start.add(const Duration(minutes: 50)),
   );
 
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late StreamController<StoredWorkout?> stored;
   late MockWorkoutRepository repository;
   late List<({String id, bool deleted, Set<String> stale})> changes;
@@ -52,7 +53,7 @@ void main() {
   });
 
   setUp(() {
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     stored = StreamController<StoredWorkout?>.broadcast();
     repository = MockWorkoutRepository();
     changes = [];

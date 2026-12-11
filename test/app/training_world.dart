@@ -65,6 +65,9 @@ import 'package:get_workout/features/workout/data/workout_completed_days.dart';
 import 'package:get_workout/features/workout/domain/exercise_stats.dart';
 import 'package:get_workout/features/workout/domain/history_usecases.dart';
 import 'package:get_workout/features/workout/domain/rest_notifications.dart';
+import 'package:get_workout/features/notifications/presentation/notifications_cubit.dart';
+import 'package:forge_notifications/forge_notifications.dart'
+    show NotificationAccessState;
 import 'package:get_workout/features/workout/domain/rest_usecases.dart';
 import 'package:get_workout/features/workout/domain/workout.dart';
 import 'package:get_workout/features/workout/domain/workout_lock_screen.dart';
@@ -88,6 +91,7 @@ import '../fake_analytics.dart';
 import 'package:get_workout/features/analytics/domain/analytics.dart';
 
 import '../fake_body_model.dart';
+import '../fake_trial_reminder.dart';
 
 /// Wednesday, 18:00: the day every flow runs on.
 final flowStart = DateTime(2026, 11, 11, 18);
@@ -377,6 +381,9 @@ class _MockCustomExercises extends Mock implements CustomExerciseRepository {}
 class _MockCardioRepository extends Mock implements CardioRepository {}
 
 class _MockRestNotifications extends Mock implements RestNotifications {}
+
+class _NotificationsStandIn extends MockCubit<NotificationAccessState>
+    implements NotificationsCubit {}
 
 /// Records the workout end notice instead of showing it.
 class FakeWorkoutEndNotice implements WorkoutEndNotice {
@@ -751,6 +758,8 @@ class TrainingWorld {
       )
       ..registerFactoryParam<PremiumPaywallCubit, PaywallMoment?, void>(
         (moment, _) => PremiumPaywallCubit(
+          scheduleTrialReminder: noTrialReminder(),
+          trialReminderText: testTrialReminderText,
           analytics: Analytics(telemetry),
           getOffering: GetPaywallOffering(store),
           purchasePlan: PurchasePlan(store),
@@ -808,6 +817,9 @@ class TrainingWorld {
     ]);
     registerMore?.call(this);
 
+    final notificationAccess = _NotificationsStandIn();
+    when(() => notificationAccess.state)
+        .thenReturn(NotificationAccessState(allowed: notificationsAllowed));
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: [
@@ -825,6 +837,7 @@ class TrainingWorld {
           BlocProvider.value(value: stopwatch),
           BlocProvider<EntitlementCubit>.value(value: entitlement),
           BlocProvider.value(value: list),
+          BlocProvider<NotificationsCubit>.value(value: notificationAccess),
         ],
         child: MaterialApp.router(
           theme: AppPreset.shipped.lightTheme(),

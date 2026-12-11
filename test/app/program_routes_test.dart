@@ -48,6 +48,7 @@ import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../auth_users.dart';
 import '../features/generator/fixtures.dart' show FakeGeneratorRepository;
 import '../features/programs/fixtures.dart';
 import 'answered_consent.dart';
@@ -82,7 +83,7 @@ void main() {
     ],
   );
 
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late StreamController<List<Program>> programs;
   late AuthCubit auth;
   late List<Cubit<Object?>> appCubits;
@@ -98,7 +99,7 @@ void main() {
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     final authRepository = MockAuthRepository();
-    users = StreamController<AuthUser?>();
+    users = AuthUsers();
     when(authRepository.watchUser).thenAnswer((_) => users.stream);
     when(() => authRepository.currentUser).thenReturn(guest);
     auth = AuthCubit(
@@ -285,9 +286,12 @@ void main() {
   setUpAll(() => registerFallbackValue(stored));
 
   tearDown(() async {
-    await auth.close();
+    // Not awaited: a close awaits its user subscription's cancel, which
+    // forge_auth's asynchronous user stream finishes only in the test's
+    // zone, gone by now.
+    unawaited(auth.close());
     for (final cubit in appCubits) {
-      await cubit.close();
+      unawaited(cubit.close());
     }
     await sl.reset();
   });

@@ -29,6 +29,7 @@ import 'package:get_workout/features/exercises/presentation/exercise_catalogue_c
 import 'package:get_workout/features/exercises/presentation/favorites_cubit.dart';
 import 'package:get_workout/features/notifications/presentation/notifications_cubit.dart';
 import 'package:get_workout/features/profile/domain/profile_repository.dart';
+import 'package:get_workout/features/profile/domain/obstacle.dart';
 import 'package:get_workout/features/profile/domain/profile_usecases.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';
 import 'package:get_workout/features/profile/presentation/profile_cubit.dart';
@@ -56,6 +57,7 @@ import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../auth_users.dart';
 import '../features/programs/fixtures.dart' show FixedPremium;
 import 'answered_consent.dart';
 import 'body_stand_in.dart';
@@ -68,6 +70,7 @@ import 'package:get_workout/features/analytics/domain/analytics.dart';
 
 import '../fake_body_model.dart';
 import '../features/body/body_fakes.dart';
+import '../fake_trial_reminder.dart';
 
 class MockAuth extends Mock implements AuthRepository {}
 
@@ -177,7 +180,7 @@ class FlowApp {
 
   late final MockAuth repository;
   late final MockAccount account;
-  late final StreamController<AuthUser?> users;
+  late final AuthUsers users;
   late final AuthCubit auth;
   late final SettingsCubit settings;
   late final MockProfiles profiles;
@@ -200,7 +203,7 @@ class FlowApp {
 
   void start() {
     repository = MockAuth();
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     when(() => repository.watchUser()).thenAnswer((_) => users.stream);
     when(() => repository.currentUser).thenReturn(guest);
     when(() => repository.sendEmailVerification())
@@ -334,6 +337,7 @@ class FlowApp {
         FakeLogWeighIn(),
       ),
     );
+    sl.registerLazySingleton(OnboardingObstacle.new);
     profile = ProfileCubit(
       watchAuthUser: WatchAuthUser(repository),
       watchProfile: WatchProfile(profiles),
@@ -376,6 +380,8 @@ class FlowApp {
     });
     sl.registerFactoryParam<PremiumPaywallCubit, PaywallMoment?, void>(
       (moment, _) => PremiumPaywallCubit(
+        scheduleTrialReminder: noTrialReminder(),
+        trialReminderText: testTrialReminderText,
         analytics: Analytics(paywallTelemetry),
         getOffering: GetPaywallOffering(store),
         purchasePlan: PurchasePlan(store),
@@ -474,15 +480,22 @@ class FlowApp {
   }
 
   Future<void> dispose() async {
-    await auth.close();
-    await settings.close();
-    await profile.close();
-    await entitlement.close();
+    // Not awaited: a close awaits its user subscription's cancel, which
+    // forge_auth's asynchronous user stream finishes only in the test's
+    // zone, gone by now.
+    for (final cubit in <BlocBase<Object?>>[
+      auth,
+      settings,
+      profile,
+      entitlement,
+      catalogue,
+      favorites,
+      equipment,
+      bodyModel,
+    ]) {
+      unawaited(cubit.close());
+    }
     await sl.reset();
-    await catalogue.close();
-    await favorites.close();
-    await equipment.close();
-    await bodyModel.close();
     await exerciseFeed.close();
     await backedUp.close();
     deletionUnderway.dispose();

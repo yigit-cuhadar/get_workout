@@ -23,6 +23,7 @@ import 'package:get_workout/features/workout/domain/workout_usecases.dart';
 import 'package:get_workout/features/workout/presentation/active_workout_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import '../../fake_analytics.dart';
 import '../../features/programs/fixtures.dart' show FixedPremium;
 import 'fixtures.dart';
@@ -70,7 +71,7 @@ void main() {
   const first = (exercise: 0, set: 0);
   const second = (exercise: 0, set: 1);
 
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late _Store store;
   late _Workouts repository;
   late _Settings settingsRepository;
@@ -85,7 +86,7 @@ void main() {
 
   setUp(() {
     clock = now;
-    users = StreamController<AuthUser?>();
+    users = AuthUsers();
     store = _Store();
     repository = _Workouts();
     settingsRepository = _Settings();

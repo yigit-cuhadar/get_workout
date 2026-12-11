@@ -5,6 +5,7 @@ import 'package:forge_purchases/forge_purchases.dart';
 
 import '../../cardio/domain/cardio_type.dart';
 import '../../exercises/domain/vocabulary.dart';
+import '../../profile/domain/obstacle.dart';
 import '../../programs/domain/program.dart';
 import '../../subscription/domain/paywall_moment.dart';
 import '../../workout/domain/exercise_stats.dart';
@@ -13,6 +14,7 @@ import '../../workout/domain/exercise_stats.dart';
 enum OnboardingStep {
   welcome('welcome'),
   goal('goal'),
+  obstacle('obstacle'),
   level('level'),
   days('days'),
   equipment('equipment'),
@@ -21,8 +23,9 @@ enum OnboardingStep {
   height('height'),
   weight('weight'),
   targetWeight('target_weight'),
-  permissions('permissions'),
-  program('program');
+  program('program'),
+  tour('tour'),
+  permissions('permissions');
 
   const OnboardingStep(this.code);
   final String code;
@@ -118,6 +121,10 @@ class Analytics implements AccountEvents {
 
   Future<void> onboardingStep(OnboardingStep step) =>
       _log('onboarding_step', {'step': step.code, 'index': step.index});
+
+  /// The answer to the obstacle question, each time it is left forward.
+  Future<void> onboardingObstacle(Obstacle obstacle) =>
+      _log('onboarding_obstacle', {'obstacle': obstacle.code});
 
   /// [programId]: the ready-made program saved from the suggestion.
   Future<void> onboardingComplete({String? programId}) =>

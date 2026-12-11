@@ -18,6 +18,8 @@ import 'package:get_workout/features/volume/domain/volume_usecases.dart';
 import 'package:get_workout/features/volume/domain/weekly_volume.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
+
 class MockAuthRepository extends Mock implements AuthRepository {}
 
 class MockBodyList extends MockCubit<BodyListState> implements BodyListCubit {}
@@ -99,7 +101,7 @@ void main() {
   );
 
   late MockAuthRepository auth;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late MockBodyList body;
   late StreamController<BodyListState> bodyStates;
   late MemoryChartStore stored;
@@ -119,7 +121,7 @@ void main() {
 
   setUp(() {
     auth = MockAuthRepository();
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     when(() => auth.watchUser()).thenAnswer((_) => users.stream);
     body = MockBodyList();
     bodyStates = StreamController<BodyListState>.broadcast();

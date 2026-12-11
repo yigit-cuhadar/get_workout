@@ -59,7 +59,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(paywall(tester), isNotNull);
 
-    await app.tapText(tester, 'Start 7-day free trial');
+    await app.tapText(tester, r'Try for $0');
     expect(paywall(tester), isNull);
     expect(app.entitlement.isActive, isTrue);
 
@@ -119,7 +119,7 @@ void main() {
     await identify(tester);
     app.store.failure = const PurchaseFailure(PurchaseFailureReason.pending);
 
-    await app.tapText(tester, 'Start 7-day free trial');
+    await app.tapText(tester, r'Try for $0');
     expect(find.textContaining('waiting for approval'), findsOneWidget);
     expect(find.text('Got it'), findsNothing);
 

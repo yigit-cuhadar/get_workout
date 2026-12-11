@@ -10,6 +10,7 @@ import 'package:forge_ui/forge_ui.dart';
 import '../../../app/legal_links.dart';
 import '../../../core/open_link.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../notifications/presentation/notifications_cubit.dart';
 import '../domain/paywall_moment.dart';
 import 'premium_paywall_cubit.dart';
 import 'subscription_text.dart';
@@ -159,7 +160,13 @@ class _PaywallViewState extends State<_PaywallView> {
     final other = layout == PaywallLayout.single && plans.length > 1
         ? plans[(plans.indexOf(selected!) + 1) % plans.length]
         : null;
+    final mayNotify = context.select(
+      (NotificationsCubit cubit) => cubit.state.allowed == true,
+    );
     return SubscriptionPlans(
+      timeline: selected == null
+          ? null
+          : l10n.trialSteps(selected, DateTime.now(), mayNotify: mayNotify),
       onClose: cubit.closable ? () => _close(null, premium: false) : null,
       title: l10n.premiumTitle,
       lead: l10n.paywallLead,

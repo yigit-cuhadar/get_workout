@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/widgets/muscle_model.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../calculators/domain/target_weight.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../exercises/presentation/body_model_cubit.dart';
 import '../../exercises/presentation/vocabulary_labels.dart';
@@ -119,6 +120,12 @@ extension ProfileLabels on AppLocalizations {
 
   String weightText(double kg, WeightUnit unit) => profileValueWithUnit(
     formatProfileNumber(unit.fromKg(kg)),
+    weightUnitName(unit),
+  );
+
+  /// A weekly rate of change: 0.25 kg, not rounded to 0.3.
+  String weeklyRateText(double kg, WeightUnit unit) => profileValueWithUnit(
+    NumberFormat('0.##').format(unit.fromKg(kg)),
     weightUnitName(unit),
   );
 
@@ -251,6 +258,7 @@ class ProfileQuestion extends StatelessWidget {
             field,
             state.answers.targetWeightKg,
             nowKg: state.answers.weightKg,
+            estimate: onboarding,
           ),
         };
       },
@@ -630,13 +638,16 @@ class _HeightAnswer extends StatelessWidget {
 /// The body weight or the target weight, the target's ruler marking the
 /// weight [nowKg] when known ("Now 70 kg").
 class _WeightAnswer extends StatelessWidget {
-  const _WeightAnswer(this.field, this.kg, {this.nowKg});
+  const _WeightAnswer(this.field, this.kg, {this.nowKg, this.estimate = false});
 
   final ProfileField field;
 
   /// Answered as soon as the question shows.
   final double? kg;
   final double? nowKg;
+
+  /// Under the ruler, when the target is reached from [nowKg].
+  final bool estimate;
 
   static const _step = 0.1;
 
@@ -658,7 +669,11 @@ class _WeightAnswer extends StatelessWidget {
       _step,
     );
     final title = l10n.fieldName(field);
+    final nowKg = this.nowKg;
     return _NumberAnswer(
+      below: estimate && nowKg != null
+          ? _TargetEstimate(weightKg: nowKg, targetKg: kg, unit: unit)
+          : null,
       unitSwitch: _UnitSwitch<WeightUnit>(
         values: WeightUnit.values,
         selected: unit,
@@ -737,10 +752,17 @@ void _openEntry(BuildContext context, _Entry entry) =>
 /// The unit switch, narrow and centred, over the [picker] and, once, the
 /// tip that its value can be typed.
 class _NumberAnswer extends StatelessWidget {
-  const _NumberAnswer({required this.unitSwitch, required this.picker});
+  const _NumberAnswer({
+    required this.unitSwitch,
+    required this.picker,
+    this.below,
+  });
 
   final Widget unitSwitch;
   final Widget picker;
+
+  /// Under the [picker].
+  final Widget? below;
 
   static const _switchWidth = 180.0;
 
@@ -755,8 +777,84 @@ class _NumberAnswer extends StatelessWidget {
           child: SizedBox(width: _switchWidth, child: unitSwitch),
         ),
         picker,
+        ?below,
         OnceTip(Tip.ruler, l10n.profileRulerHint),
       ],
+    );
+  }
+}
+
+/// When [targetKg] is reached from [weightKg] at the calories calculator's
+/// pace ([estimateTargetWeight]), with a note that it is an estimate;
+/// nothing while they are the same.
+class _TargetEstimate extends StatelessWidget {
+  const _TargetEstimate({
+    required this.weightKg,
+    required this.targetKg,
+    required this.unit,
+  });
+
+  final double weightKg;
+  final double targetKg;
+  final WeightUnit unit;
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final estimate = estimateTargetWeight(
+      weightKg: weightKg,
+      targetKg: targetKg,
+      unit: unit,
+      today: now,
+    );
+    if (estimate == null) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context);
+    final style = ForgeStyle.of(context);
+    final text = Theme.of(context).textTheme;
+    final losing = targetKg < weightKg;
+    final change = l10n.weightText((targetKg - weightKg).abs(), unit);
+    final rate = l10n.weeklyRateText(estimate.rateKg, unit);
+    final date = estimate.date.year == now.year
+        ? DateFormat.MMMMd(l10n.localeName)
+        : DateFormat.yMMMMd(l10n.localeName);
+    return SurfaceCard(
+      child: Padding(
+        padding: const EdgeInsets.all(Gap.md),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 12,
+          children: [
+            ForgeIcon(
+              losing ? ForgeIcons.trendingDown : ForgeIcons.trendingUp,
+              color: style.colors.accent,
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: Gap.xs,
+                children: [
+                  Text(
+                    l10n.targetEstimateDate(date.format(estimate.date)),
+                    style: text.titleSmall,
+                  ),
+                  Text(
+                    losing
+                        ? l10n.targetEstimateLose(change, rate, estimate.weeks)
+                        : l10n.targetEstimateGain(change, rate, estimate.weeks),
+                    style: text.bodyMedium,
+                  ),
+                  Text(
+                    l10n.targetEstimateNote,
+                    style: text.bodySmall!.copyWith(
+                      color: style.colors.inkMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

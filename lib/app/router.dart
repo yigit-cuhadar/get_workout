@@ -44,7 +44,7 @@ import '../features/generator/presentation/generator_profile_question_page.dart'
 import '../features/notifications/data/notification_payloads.dart';
 import '../features/profile/domain/user_profile.dart';
 import '../features/profile/presentation/onboarding_page.dart';
-import '../features/profile/presentation/onboarding_permissions_page.dart';
+import '../features/profile/presentation/onboarding_tour.dart';
 import '../features/profile/presentation/profile_cubit.dart';
 import '../features/profile/presentation/profile_details_page.dart';
 import '../features/profile/presentation/profile_page.dart';
@@ -97,6 +97,10 @@ abstract final class Routes {
   /// Where finishing onboarding lands: a suggested program, which goes on
   /// to Today. Skipping it lands on Today.
   static const afterOnboarding = '/suggested-program';
+
+  /// An exercise of the suggested program's first workout, above it.
+  static String suggestedExercise(String id) =>
+      '$afterOnboarding/exercises/${Uri.encodeComponent(id)}';
 
   static const today = '/today';
 
@@ -319,7 +323,7 @@ abstract final class Routes {
 }
 
 /// Whether [location] is past the start (splash, retry, onboarding and the
-/// program suggested after it), where the app leads the way and a
+/// pages after it), where the app leads the way and a
 /// notification tap waits.
 bool isPastStart(String location) =>
     location.isNotEmpty &&
@@ -327,6 +331,7 @@ bool isPastStart(String location) =>
     location != Routes.startFailed &&
     location != Routes.verifyEmail &&
     location != Routes.afterOnboarding &&
+    !location.startsWith('${Routes.afterOnboarding}/') &&
     location != Routes.onboarding &&
     !location.startsWith('${Routes.onboarding}/');
 
@@ -560,12 +565,19 @@ GoRouter buildRouter(
       _route(
         'after_onboarding',
         path: Routes.afterOnboarding,
-        builder: (_, _) => OnboardingPermissionsPage(
-          next: ProgramSuggestionPage(
-            beforeLeaving: (context) =>
-                context.paywallMoment(PaywallMoment.onboarding),
-          ),
+        builder: (_, _) => ProgramSuggestionPage(
+          beforeLeaving: (context) =>
+              context.paywallMoment(PaywallMoment.onboarding),
+          interlude: (obstacle, done) =>
+              OnboardingTour(obstacle: obstacle, onDone: done),
         ),
+        routes: [
+          _workoutExercise(
+            Routes.suggestedExercise,
+            ExerciseViewSource.catalogue,
+            preview: true,
+          ),
+        ],
       ),
       _route(
         'workout',
@@ -1195,8 +1207,9 @@ List<GoRoute> _pickerRoutes({
 /// where it opens other exercises.
 GoRoute _workoutExercise(
   String Function(String id) exerciseRoute,
-  ExerciseViewSource from,
-) => _route(
+  ExerciseViewSource from, {
+  bool preview = false,
+}) => _route(
   'exercise_detail',
   path: 'exercises/:exerciseId',
   pageBuilder: (_, state) => _pushed(
@@ -1205,6 +1218,7 @@ GoRoute _workoutExercise(
       exerciseId: state.pathParameters['exerciseId']!,
       exerciseRoute: exerciseRoute,
       from: from,
+      preview: preview,
     ),
   ),
 );

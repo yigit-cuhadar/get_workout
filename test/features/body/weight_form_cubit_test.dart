@@ -9,6 +9,7 @@ import 'package:get_workout/features/body/presentation/weight_form_cubit.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import 'body_fakes.dart';
 import '../../fake_analytics.dart';
 
@@ -19,12 +20,12 @@ void main() {
   final now = DateTime(2026, 11, 12, 9, 30);
 
   late MockAuthRepository auth;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late BodyPhotoWorld world;
 
   setUp(() {
     auth = MockAuthRepository();
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     world = BodyPhotoWorld();
     when(() => auth.currentUser).thenReturn(user);
     when(() => auth.watchUser()).thenAnswer((_) => users.stream);

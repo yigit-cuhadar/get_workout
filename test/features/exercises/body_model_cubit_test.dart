@@ -8,6 +8,8 @@ import 'package:get_workout/features/profile/domain/profile_usecases.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
+
 class MockModel3D extends Mock implements Model3D {}
 
 class MockWatchAuthUser extends Mock implements WatchAuthUser {}
@@ -17,7 +19,7 @@ class MockWatchProfile extends Mock implements WatchProfile {}
 void main() {
   final male = MockModel3D();
   final female = MockModel3D();
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late StreamController<UserProfile> profiles;
   late List<Sex> loads;
   late int failuresLeft;
@@ -44,7 +46,7 @@ void main() {
   Future<void> settle() => Future<void>.delayed(Duration.zero);
 
   setUp(() {
-    users = StreamController<AuthUser?>();
+    users = AuthUsers();
     profiles = StreamController<UserProfile>();
     loads = [];
     failuresLeft = 0;

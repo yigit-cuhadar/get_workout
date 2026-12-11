@@ -28,6 +28,7 @@ import 'package:get_workout/features/programs/presentation/program_catalogue_cub
 import 'package:get_workout/features/programs/presentation/program_list_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import 'fixtures.dart';
 import '../../fake_analytics.dart';
 
@@ -73,7 +74,7 @@ void main() {
   late StreamController<UserProfile> profile;
   late StreamController<Set<Equipment>?> owned;
   late StreamController<List<Program>> userPrograms;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late FakePremium premiumStatus;
   late ProfileCubit profileCubit;
   late EquipmentCubit equipmentCubit;
@@ -94,7 +95,7 @@ void main() {
     );
   });
 
-  setUp(() {
+  setUp(() async {
     auth = MockAuthRepository();
     catalogueRepository = MockCatalogueRepository();
     programRepository = MockProgramRepository();
@@ -104,7 +105,7 @@ void main() {
     profile = StreamController.broadcast();
     owned = StreamController.broadcast();
     userPrograms = StreamController.broadcast();
-    users = StreamController.broadcast();
+    users = AuthUsers();
     premiumStatus = FakePremium();
 
     when(() => auth.currentUser).thenReturn(member);
@@ -175,6 +176,8 @@ void main() {
       ),
       syncExercises: SyncExercises(exerciseRepository),
     );
+    // The cubits follow the user once it arrives, a microtask on.
+    await pumpEventQueue();
   });
 
   tearDown(() async {

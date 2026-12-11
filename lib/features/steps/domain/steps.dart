@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:forge_core/forge_core.dart';
-import 'package:forge_health/forge_health.dart';
+import 'package:forge_health/domain.dart';
 
 import '../../programs/domain/calendar_date.dart';
 

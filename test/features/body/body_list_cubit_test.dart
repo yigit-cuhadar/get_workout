@@ -15,6 +15,7 @@ import 'package:get_workout/features/profile/domain/user_profile.dart';
 import 'package:get_workout/features/strength/domain/strength.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import 'body_fakes.dart';
 
 import 'package:get_workout/features/programs/domain/program_usecases.dart';
@@ -45,7 +46,7 @@ void main() {
   late FakePhotoStore store;
   late FakeBackup backup;
   late FakeBackupQueue queue;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late StreamController<List<BodyEntry>> entries;
   late StreamController<Failure> rejected;
   late StreamController<UserProfile> profiles;
@@ -63,7 +64,7 @@ void main() {
     repository = MockBodyRepository();
     store = FakePhotoStore();
     backup = FakeBackup();
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     entries = StreamController<List<BodyEntry>>.broadcast();
     rejected = StreamController<Failure>.broadcast();
     profiles = StreamController<UserProfile>.broadcast();

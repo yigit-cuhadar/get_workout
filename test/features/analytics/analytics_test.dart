@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_purchases/forge_purchases.dart';
+import 'package:get_workout/features/profile/domain/obstacle.dart';
 import 'package:get_workout/features/analytics/domain/analytics.dart';
 import 'package:get_workout/features/cardio/domain/cardio_type.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
@@ -37,7 +38,7 @@ void main() {
       await logged(() => analytics.onboardingStep(OnboardingStep.birthYear)),
       [
         'onboarding_step',
-        {'step': 'birth_year', 'index': 6},
+        {'step': 'birth_year', 'index': 7},
       ],
     );
     telemetry.events.clear();
@@ -48,6 +49,13 @@ void main() {
         {'step': 'program', 'index': 11},
       ],
     );
+  });
+
+  test('the obstacle answer carries its code', () async {
+    expect(await logged(() => analytics.onboardingObstacle(Obstacle.time)), [
+      'onboarding_obstacle',
+      {'obstacle': 'time'},
+    ]);
   });
 
   test('onboarding completes with the saved program or without one', () async {

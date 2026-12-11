@@ -10,6 +10,7 @@ import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/exercises/presentation/equipment_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import '../../fake_time.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -26,7 +27,7 @@ void main() {
 
   late MockAuthRepository auth;
   late MockUserLibraryRepository library;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
 
   /// Every subscription to a user's equipment, oldest first.
   late Map<String, List<StreamController<Set<Equipment>?>>> watched;
@@ -38,7 +39,7 @@ void main() {
   setUp(() {
     auth = MockAuthRepository();
     library = MockUserLibraryRepository();
-    users = StreamController<AuthUser?>();
+    users = AuthUsers();
     watched = {};
     when(() => auth.watchUser()).thenAnswer((_) => users.stream);
     when(() => library.watchEquipment(any())).thenAnswer((call) {

@@ -65,6 +65,31 @@ void main() {
 
   Future<void> next(WidgetTester tester) => tapText(tester, 'Continue');
 
+  /// From the welcome through every question and info page to the plan,
+  /// with the stored choices; the obstacle, never stored, is answered.
+  Future<void> answerAll(WidgetTester tester) async {
+    await tapText(tester, 'Get started');
+    for (var i = 0; i < 20; i++) {
+      if (find.text('Your plan is ready').evaluate().isNotEmpty) return;
+      if (find.text('What stopped you before?').evaluate().isNotEmpty) {
+        await tapText(tester, 'I had little time');
+      }
+      await next(tester);
+    }
+    fail('The plan never showed');
+  }
+
+  /// Continue with this plan, then through the three tour pages.
+  Future<void> continueThroughTour(
+    WidgetTester tester, {
+    String choice = 'Continue with this plan',
+  }) async {
+    await tapText(tester, choice);
+    await tapText(tester, 'Next');
+    await tapText(tester, 'Next');
+    await next(tester);
+  }
+
   testWidgets('the splash shows its slow line after 2 s; a failed start '
       'retries onto the welcome', (tester) async {
     app.start();
@@ -101,10 +126,9 @@ void main() {
     expect(find.text('Get started'), findsOneWidget);
   });
 
-  testWidgets('a new user answers the nine questions, going back once, turns '
-      'on reminders, skips health and starts the suggested program', (
-    tester,
-  ) async {
+  testWidgets('a new user answers the ten questions with their info pages, '
+      'going back once, sees the plan and the tour, turns on reminders, skips '
+      'health and starts the suggested program', (tester) async {
     await app.startAs(tester, guest);
     when(() => app.notifications.allow()).thenAnswer((_) async => true);
     expect(find.text('I already have an account'), findsOneWidget);
@@ -114,26 +138,55 @@ void main() {
     await tapText(tester, 'Build muscle');
     await next(tester);
     expect(question(tester), 2);
+    expect(find.text('What stopped you before?'), findsOneWidget);
+    await tapText(tester, "I wasn't sure about my form");
+    // Each info page keeps its question's counter.
+    await next(tester);
+    expect(question(tester), 2);
+    await next(tester);
+    expect(question(tester), 3);
     await tapText(tester, 'Beginner');
     await next(tester);
+    await next(tester);
     await tapText(tester, '3 days');
+    await next(tester);
     await next(tester);
     await tapText(tester, 'Dumbbells and a bench');
     await next(tester);
     expect(question(tester), 5);
+    await next(tester);
+    expect(question(tester), 6);
     await tapText(tester, 'Female');
 
-    // Back keeps the answers on both sides.
+    // Back keeps the answers on both sides; going on shows the info page
+    // again.
     await app.tapBack(tester);
-    expect(question(tester), 4);
-    await next(tester);
     expect(question(tester), 5);
     await next(tester);
+    expect(find.text('Dumbbells and a bench'), findsNothing);
+    expect(question(tester), 5);
+    await app.tapBack(tester);
+    expect(find.text('Dumbbells and a bench'), findsOneWidget);
+    await next(tester);
+    await next(tester);
+    expect(question(tester), 6);
+    await next(tester);
     // The number questions start answered.
-    for (final step in [6, 7, 8, 9]) {
+    for (final step in [7, 8, 9, 10]) {
       expect(question(tester), step);
       await next(tester);
     }
+
+    expect(find.text('Your plan is ready'), findsOneWidget);
+    expect(find.text('Program pr_free'), findsOneWidget);
+    when(() => app.programs.startProgram(any(), any()))
+        .thenAnswer((_) async => const Ok(null));
+    // The tour opens with the page answering the obstacle.
+    await tapText(tester, 'Continue with this plan');
+    expect(find.text('Every exercise, animated'), findsOneWidget);
+    await tapText(tester, 'Next');
+    await tapText(tester, 'Next');
+    await next(tester);
 
     expect(find.text('Remind you on training days?'), findsOneWidget);
     await tapText(tester, 'Turn on reminders');
@@ -143,8 +196,6 @@ void main() {
     await tapText(tester, 'Skip');
     verifyNever(app.health.allow);
 
-    expect(find.text('Your plan is ready'), findsOneWidget);
-    expect(find.text('Program pr_free'), findsOneWidget);
     final saved =
         verify(() => app.profiles.completeOnboarding('u1', captureAny()))
                 .captured
@@ -155,12 +206,8 @@ void main() {
     expect(saved.daysPerWeek, 3);
     expect(saved.sex, Sex.female);
 
-    when(() => app.programs.startProgram(any(), any()))
-        .thenAnswer((_) async => const Ok(null));
-    await tapText(tester, 'Start this program');
-
-    // Start asks the weekdays, then the copy it makes is active: the step
-    // promised a program to start today.
+    // Continue asks the weekdays, then the copy it makes is active: the
+    // step promised a program to start today.
     expect(find.text('Training days'), findsOneWidget);
     await tapText(tester, 'Start program');
 
@@ -171,7 +218,7 @@ void main() {
             as Program;
     expect(copy.name, 'Program pr_free');
     verify(() => app.programs.startProgram(any(), any())).called(1);
-    expect(app.path(), Routes.program('p1'));
+    expect(app.path(), Routes.today);
     expect(find.byType(ForgeNavigationBar), findsOneWidget);
   });
 
@@ -182,14 +229,12 @@ void main() {
       ..notificationsAllowed = true
       ..healthAccess = StepsAccess.granted;
     await app.startAs(tester, guest);
-    await tapText(tester, 'Get started');
-    for (var i = 0; i < ProfileField.values.length; i++) {
-      await next(tester);
-    }
+    await answerAll(tester);
+    await continueThroughTour(tester);
 
     expect(find.text('Remind you on training days?'), findsNothing);
     expect(find.text('Bring in steps and cardio?'), findsNothing);
-    expect(find.text('Your plan is ready'), findsOneWidget);
+    expect(find.text('Training days'), findsOneWidget);
     verifyNever(() => app.notifications.allow());
   });
 
@@ -200,23 +245,21 @@ void main() {
       ..storedProfile = choicesAnswered
       ..notificationsAllowed = true;
     await app.startAs(tester, guest);
-    await tapText(tester, 'Get started');
-    for (var i = 0; i < ProfileField.values.length; i++) {
-      await next(tester);
-    }
+    await answerAll(tester);
+    await continueThroughTour(tester);
 
     expect(find.text('Remind you on training days?'), findsNothing);
     expect(find.text('Bring in steps and cardio?'), findsOneWidget);
   });
 
-  testWidgets('Not now skips the reminders; Connect asks for health access; '
-      'See other programs opens the catalogue', (tester) async {
+  testWidgets('See other programs goes through the tour; Not now skips the '
+      'reminders; Connect asks for health access; then the catalogue', (
+    tester,
+  ) async {
     app.storedProfile = choicesAnswered;
     await app.startAs(tester, guest);
-    await tapText(tester, 'Get started');
-    for (var i = 0; i < ProfileField.values.length; i++) {
-      await next(tester);
-    }
+    await answerAll(tester);
+    await continueThroughTour(tester, choice: 'See other programs');
 
     await tapText(tester, 'Not now');
     verifyNever(() => app.notifications.allow());
@@ -225,9 +268,6 @@ void main() {
     await tester.tap(find.textContaining('Connect '));
     await tester.pumpAndSettle();
     verify(app.health.allow).called(1);
-
-    expect(find.text('Your plan is ready'), findsOneWidget);
-    await tapText(tester, 'See other programs');
 
     expect(find.byType(CataloguePage), findsOneWidget);
     expect(app.path(), Routes.catalogue);
@@ -238,10 +278,8 @@ void main() {
       'second tap asks nothing more', (tester) async {
     app.storedProfile = choicesAnswered;
     await app.startAs(tester, guest);
-    await tapText(tester, 'Get started');
-    for (var i = 0; i < ProfileField.values.length; i++) {
-      await next(tester);
-    }
+    await answerAll(tester);
+    await continueThroughTour(tester);
     await tapText(tester, 'Not now');
     // The health step's cubit exists once the step shows.
     final prompt = Completer<void>();
@@ -262,6 +300,6 @@ void main() {
 
     prompt.complete();
     await tester.pumpAndSettle();
-    expect(find.text('Your plan is ready'), findsOneWidget);
+    expect(find.text('Training days'), findsOneWidget);
   });
 }

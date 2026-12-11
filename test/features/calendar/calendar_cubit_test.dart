@@ -23,6 +23,7 @@ import 'package:get_workout/features/workout/domain/workout.dart';
 import 'package:get_workout/features/workout/domain/workout_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import '../programs/fixtures.dart';
 import '../workout/fixtures.dart' show workout;
 
@@ -60,7 +61,7 @@ void main() {
     duration: const Duration(minutes: 30),
   );
 
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late MockWorkoutRepository workouts;
   late StreamController<Failure> rejected;
   late FakeHealthSteps health;
@@ -79,7 +80,7 @@ void main() {
   setUpAll(() => registerFallbackValue(d(2026, 1, 1)));
 
   setUp(() {
-    users = StreamController<AuthUser?>();
+    users = AuthUsers();
     workouts = MockWorkoutRepository();
     rejected = StreamController<Failure>.broadcast();
     health = FakeHealthSteps(clock: () => now);

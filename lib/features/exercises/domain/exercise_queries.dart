@@ -15,6 +15,15 @@ extension ExerciseEquipment on Exercise {
   }
 }
 
+/// The catalogue's [exercises] that can be done with [owned], in their
+/// order; the user's own exercises are left out.
+List<Exercise> doableExercises(
+  Iterable<Exercise> exercises,
+  Set<Equipment> owned,
+) => exercises
+    .where((exercise) => !exercise.isCustom && exercise.isDoableWith(owned))
+    .toList();
+
 /// The [exercises] whose name or an alias contains [query], ignoring case,
 /// diacritics, spaces and punctuation ("push up" finds "Push-Up"). Names that
 /// start with the query come first, then by popularity. A blank query

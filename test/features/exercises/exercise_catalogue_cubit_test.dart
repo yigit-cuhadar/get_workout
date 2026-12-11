@@ -13,6 +13,8 @@ import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/exercises/presentation/exercise_catalogue_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
+
 class MockAuthRepository extends Mock implements AuthRepository {}
 
 class MockExerciseRepository extends Mock implements ExerciseRepository {}
@@ -51,7 +53,7 @@ void main() {
   late MockAuthRepository auth;
   late MockExerciseRepository repository;
   late MockCustomExerciseRepository customRepository;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late StreamController<List<Exercise>> exercises;
   late Map<String, StreamController<List<CustomExercise>>> custom;
 
@@ -65,7 +67,7 @@ void main() {
     repository = MockExerciseRepository();
     customRepository = MockCustomExerciseRepository();
     // Followed for the sync and for the custom exercises.
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     exercises = StreamController<List<Exercise>>();
     custom = {};
     cached = {'g1': [], 'u1': [], 'u2': []};

@@ -16,6 +16,7 @@ import 'package:get_workout/features/workout/domain/workout.dart';
 import 'package:get_workout/features/workout/domain/workout_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import '../workout/fixtures.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -41,7 +42,7 @@ void main() {
   late MockAuthRepository auth;
   late MockWorkoutRepository workouts;
   late MockCatalogueCubit catalogue;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late StreamController<ExerciseCatalogueState> catalogueStates;
 
   /// The stream of each range asked for, by user, first and last date.
@@ -54,7 +55,7 @@ void main() {
     auth = MockAuthRepository();
     workouts = MockWorkoutRepository();
     catalogue = MockCatalogueCubit();
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     catalogueStates = StreamController<ExerciseCatalogueState>.broadcast();
     ranges = {};
     when(() => auth.watchUser()).thenAnswer((_) => users.stream);

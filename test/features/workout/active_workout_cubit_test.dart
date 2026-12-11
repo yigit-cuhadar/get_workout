@@ -32,6 +32,7 @@ import 'package:get_workout/features/workout/presentation/active_workout_cubit.d
 import 'package:get_workout/features/workout/presentation/workout_editor.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import '../../features/programs/fixtures.dart' show FixedPremium;
 import '../../fake_time.dart';
 import 'fixtures.dart';
@@ -91,7 +92,7 @@ void main() {
     exercise('squat', [lift(100, 5)]),
   ]);
 
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late MockStore store;
   late MockWorkoutRepository repository;
   late MockProgramRepository programRepository;
@@ -123,7 +124,7 @@ void main() {
     pickedSteps = [];
     stepFails = false;
     telemetry = RecordingTelemetry();
-    users = StreamController<AuthUser?>();
+    users = AuthUsers();
     store = MockStore();
     repository = MockWorkoutRepository();
     programRepository = MockProgramRepository();

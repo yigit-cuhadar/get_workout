@@ -40,9 +40,15 @@ class ExerciseDetailPage extends StatelessWidget {
     required this.exerciseId,
     required this.exerciseRoute,
     required this.from,
+    this.preview = false,
   });
 
   final String exerciseId;
+
+  /// Only the exercise itself, its motion, How to do it and Details: no
+  /// favourite, no menu and no Performance, so nothing leaves the flow it
+  /// was opened from (onboarding's plan).
+  final bool preview;
 
   /// Where the page was opened, for analytics.
   final ExerciseViewSource from;
@@ -53,14 +59,15 @@ class ExerciseDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (_) => sl<ExerciseDetailCubit>(param1: exerciseId, param2: from),
-    child: _DetailView(exerciseRoute),
+    child: _DetailView(exerciseRoute, preview: preview),
   );
 }
 
 class _DetailView extends StatelessWidget {
-  const _DetailView(this.exerciseRoute);
+  const _DetailView(this.exerciseRoute, {required this.preview});
 
   final String Function(String id) exerciseRoute;
+  final bool preview;
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +92,7 @@ class _DetailView extends StatelessWidget {
               ? state.exercise.localized(context).name
               : '',
           actions: [
-            if (state is DetailReady) ...[
+            if (state is DetailReady && !preview) ...[
               _FavoriteAction(state.exercise),
               _MoreAction(state),
             ],
@@ -115,7 +122,7 @@ class _DetailView extends StatelessWidget {
               ),
             ],
           ),
-          DetailReady() => _DetailBody(state, exerciseRoute),
+          DetailReady() => _DetailBody(state, exerciseRoute, preview: preview),
         },
       ),
     );
@@ -224,10 +231,11 @@ class _MoreAction extends StatelessWidget {
 }
 
 class _DetailBody extends StatelessWidget {
-  const _DetailBody(this.detail, this.exerciseRoute);
+  const _DetailBody(this.detail, this.exerciseRoute, {required this.preview});
 
   final DetailReady detail;
   final String Function(String id) exerciseRoute;
+  final bool preview;
 
   @override
   Widget build(BuildContext context) {
@@ -247,7 +255,7 @@ class _DetailBody extends StatelessWidget {
                 ..selectRange(StrengthRange.all),
         ),
       ],
-      child: _CatalogueBody(detail, exerciseRoute),
+      child: _CatalogueBody(detail, exerciseRoute, preview: preview),
     );
   }
 }
@@ -368,10 +376,17 @@ enum _Tab { howTo, details, performance }
 /// then the How to do it, Details and Performance tabs, their bar pinned
 /// under the app bar once it reaches it.
 class _CatalogueBody extends StatefulWidget {
-  const _CatalogueBody(this.detail, this.exerciseRoute);
+  const _CatalogueBody(
+    this.detail,
+    this.exerciseRoute, {
+    required this.preview,
+  });
 
   final DetailReady detail;
   final String Function(String id) exerciseRoute;
+
+  /// Without the Performance tab.
+  final bool preview;
 
   @override
   State<_CatalogueBody> createState() => _CatalogueBodyState();
@@ -379,7 +394,12 @@ class _CatalogueBody extends StatefulWidget {
 
 class _CatalogueBodyState extends State<_CatalogueBody>
     with SingleTickerProviderStateMixin {
-  late final _tabs = TabController(length: _Tab.values.length, vsync: this)
+  late final _shown = [
+    for (final tab in _Tab.values)
+      if (!widget.preview || tab != _Tab.performance) tab,
+  ];
+
+  late final _tabs = TabController(length: _shown.length, vsync: this)
     ..addListener(() => setState(() {}));
 
   @override
@@ -404,7 +424,7 @@ class _CatalogueBodyState extends State<_CatalogueBody>
     final detail = widget.detail;
     final exercise = detail.exercise;
     final text = exercise.localized(context);
-    final tab = _Tab.values[_tabs.index];
+    final tab = _shown[_tabs.index];
     const side = EdgeInsets.symmetric(horizontal: Gap.md);
     final content = switch (tab) {
       _Tab.howTo => [
@@ -465,9 +485,14 @@ class _CatalogueBodyState extends State<_CatalogueBody>
             TabBar(
               controller: _tabs,
               tabs: [
-                Tab(text: l10n.detailExecution),
-                Tab(text: l10n.detailDetailsTab),
-                Tab(text: l10n.detailPerformanceTab),
+                for (final tab in _shown)
+                  Tab(
+                    text: switch (tab) {
+                      _Tab.howTo => l10n.detailExecution,
+                      _Tab.details => l10n.detailDetailsTab,
+                      _Tab.performance => l10n.detailPerformanceTab,
+                    },
+                  ),
               ],
             ),
             ForgeStyle.of(context).colors.ground,

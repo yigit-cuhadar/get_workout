@@ -9,6 +9,7 @@ import 'package:get_workout/features/exercises/domain/user_library_repository.da
 import 'package:get_workout/features/exercises/presentation/favorites_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import '../../fake_time.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -23,7 +24,7 @@ void main() {
 
   late MockAuthRepository auth;
   late MockUserLibraryRepository library;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
 
   /// Every subscription to a user's favourites, oldest first.
   late Map<String, List<StreamController<Set<String>>>> watched;
@@ -33,7 +34,7 @@ void main() {
   setUp(() {
     auth = MockAuthRepository();
     library = MockUserLibraryRepository();
-    users = StreamController<AuthUser?>();
+    users = AuthUsers();
     watched = {};
     when(() => auth.watchUser()).thenAnswer((_) => users.stream);
     when(() => library.watchFavorites(any())).thenAnswer((call) {

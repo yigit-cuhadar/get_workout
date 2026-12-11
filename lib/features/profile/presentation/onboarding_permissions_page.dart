@@ -12,30 +12,30 @@ import '../../notifications/presentation/notifications_cubit.dart';
 import '../../settings/presentation/settings_cubit.dart';
 import '../../steps/domain/steps.dart';
 import '../../steps/presentation/health_access_cubit.dart';
-import '../domain/user_profile.dart';
+import 'profile_form_cubit.dart';
 
-/// After the last onboarding question: the workout reminder unless the
-/// device already lets the app notify, then the health store unless access
-/// is granted, was already asked for on this device, or there is none, then
-/// [next] (the program suggestion). A refused permission moves on silently.
+/// After onboarding's tour: the workout reminder unless the device already
+/// lets the app notify, then the health store unless access is granted,
+/// was already asked for on this device, or there is none, then [onDone].
+/// A refused permission moves on silently.
 class OnboardingPermissionsPage extends StatelessWidget {
-  const OnboardingPermissionsPage({super.key, required this.next});
+  const OnboardingPermissionsPage({super.key, required this.onDone});
 
-  final Widget next;
+  final VoidCallback onDone;
 
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (_) => sl<HealthAccessCubit>(),
-    child: _Steps(next: next),
+    child: _Steps(onDone: onDone),
   );
 }
 
 enum _Step { reminders, health, done }
 
 class _Steps extends StatefulWidget {
-  const _Steps({required this.next});
+  const _Steps({required this.onDone});
 
-  final Widget next;
+  final VoidCallback onDone;
 
   @override
   State<_Steps> createState() => _StepsState();
@@ -73,6 +73,18 @@ class _StepsState extends State<_Steps> {
 
   void _go(_Step step) {
     if (mounted) setState(() => _step = step);
+  }
+
+  bool _done = false;
+
+  /// Calls [_Steps.onDone] once, after this frame; meanwhile the steps'
+  /// page stays.
+  Widget _finish() {
+    if (!_done) {
+      _done = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) => widget.onDone());
+    }
+    return const _StepPage(LoadingView());
   }
 
   /// Runs [ask] once at a time, showing the prompt as asking meanwhile.
@@ -125,7 +137,7 @@ class _StepsState extends State<_Steps> {
     };
     switch (step) {
       case _Step.done:
-        return widget.next;
+        return _finish();
       case _Step.reminders:
         return _permissionStep(
           PermissionPrompt.ask(
@@ -149,7 +161,7 @@ class _StepsState extends State<_Steps> {
             }
             // Asked wherever a store exists and steps may not be read.
             if (!_asksHealth(context.read<HealthAccessCubit>().state)) {
-              return widget.next;
+              return _finish();
             }
             final store = Theme.of(context).platform == TargetPlatform.iOS
                 ? l10n.stepsStoreApple
@@ -185,7 +197,7 @@ bool _asksHealth(StepsAccess? access) => switch (access) {
   null => false,
 };
 
-/// A step after the questions: their progress, full, over the [prompt].
+/// A permission step: the questions' progress, full, over the [prompt].
 class _StepPage extends StatelessWidget {
   const _StepPage(this.prompt);
 
@@ -200,8 +212,8 @@ class _StepPage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, Gap.lg, 20, 0),
             child: StepProgress(
-              count: ProfileField.values.length,
-              current: ProfileField.values.length,
+              count: onboardingQuestions.length,
+              current: onboardingQuestions.length,
             ),
           ),
           Expanded(child: prompt),

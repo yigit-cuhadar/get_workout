@@ -9,6 +9,8 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/theme.dart';
 import 'package:get_workout/features/analytics/domain/analytics.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
+import 'package:get_workout/features/exercises/presentation/exercise_catalogue_cubit.dart';
+import 'package:get_workout/features/profile/domain/obstacle.dart';
 import 'package:get_workout/features/programs/domain/catalogue_program.dart';
 import 'package:get_workout/features/programs/domain/catalogue_queries.dart';
 import 'package:get_workout/features/programs/presentation/catalogue_detail_cubit.dart';
@@ -27,6 +29,11 @@ class _CatalogueCubit extends MockCubit<ProgramCatalogueState>
 
 class _DetailCubit extends MockCubit<CatalogueDetailState>
     implements CatalogueDetailCubit {}
+
+class _ExerciseCatalogue extends MockCubit<ExerciseCatalogueState>
+    implements ExerciseCatalogueCubit {}
+
+const _continue = 'Continue with this plan';
 
 void main() {
   // The best match for the profile below, and premium.
@@ -59,12 +66,17 @@ void main() {
   late List<bool> paywallAnswers;
   late int paywalls;
   late int onboardingPaywalls;
+  late int interludes;
+  late _ExerciseCatalogue exercises;
 
   setUpAll(() => registerFallbackValue(CopyIntent.keep));
 
   setUp(() {
     paywalls = 0;
     onboardingPaywalls = 0;
+    interludes = 0;
+    exercises = _ExerciseCatalogue();
+    when(() => exercises.state).thenReturn(const CatalogueLoading());
     paywallAnswers = [];
     catalogue = _CatalogueCubit();
     detail = _DetailCubit();
@@ -78,6 +90,7 @@ void main() {
       ..registerFactoryParam<CatalogueDetailCubit, String, String>(
         (_, _) => detail,
       )
+      ..registerSingleton(OnboardingObstacle())
       ..registerSingleton(
         PremiumPrompt((_) async {
           paywalls++;
@@ -118,6 +131,15 @@ void main() {
           path: '/suggestion',
           builder: (_, _) => ProgramSuggestionPage(
             beforeLeaving: (_) async => onboardingPaywalls++,
+            interlude: (_, done) => Scaffold(
+              body: TextButton(
+                onPressed: () {
+                  interludes++;
+                  done();
+                },
+                child: const Text('Interlude done'),
+              ),
+            ),
           ),
         ),
         GoRoute(
@@ -137,15 +159,36 @@ void main() {
     await tester.pumpWidget(
       RepositoryProvider<Analytics>.value(
         value: fakeAnalytics(),
-        child: MaterialApp.router(
-          theme: AppPreset.slate.lightTheme(),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          routerConfig: router,
+        child: BlocProvider<ExerciseCatalogueCubit>.value(
+          value: exercises,
+          child: MaterialApp.router(
+            theme: AppPreset.slate.lightTheme(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: router,
+          ),
         ),
       ),
     );
+    // "Plan being prepared" runs its course.
     await tester.pumpAndSettle();
+  }
+
+  /// Taps Continue, then ends the interlude if it shows. Pumps rather
+  /// than settles: Continue spins while the program is being saved.
+  Future<void> continueWithPlan(WidgetTester tester) async {
+    Future<void> frames() async {
+      for (var i = 0; i < 3; i++) {
+        await tester.pump();
+      }
+    }
+
+    await tester.tap(find.text(_continue));
+    await frames();
+    if (find.text('Interlude done').evaluate().isNotEmpty) {
+      await tester.tap(find.text('Interlude done'));
+      await frames();
+    }
   }
 
   CatalogueDetailState locked() =>
@@ -189,10 +232,27 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.text('Start this program'));
-    await tester.pump();
+    await continueWithPlan(tester);
+    expect(interludes, 1);
+    expect(onboardingPaywalls, 1);
     verify(() => detail.copyOnceReady(CopyIntent.keep)).called(1);
     expect(paywalls, 0);
+  });
+
+  testWidgets('See other programs goes through the interlude and the '
+      'onboarding paywall to the catalogue', (tester) async {
+    await pump(tester, programs: [free], detailState: ready(free));
+
+    await tester.tap(find.text('See other programs'));
+    await tester.pumpAndSettle();
+    expect(find.text('Interlude done'), findsOneWidget);
+    expect(onboardingPaywalls, 0);
+
+    await tester.tap(find.text('Interlude done'));
+    await tester.pumpAndSettle();
+    expect(onboardingPaywalls, 1);
+    expect(find.text('at /programs/catalogue'), findsOneWidget);
+    verifyNever(() => detail.copyOnceReady(any()));
   });
 
   /// The user is at the free limit: the paywall opens when asked.
@@ -206,16 +266,16 @@ void main() {
     paywallAnswers = [false];
     await pump(tester, programs: [free], detailState: ready(free));
 
-    await tester.tap(find.text('Start this program'));
-    await tester.pumpAndSettle();
+    await continueWithPlan(tester);
 
     expect(paywalls, 1);
     verifyNever(() => detail.copyOnceReady(any()));
-    expect(find.text('Start this program'), findsOneWidget);
+    expect(find.text(_continue), findsOneWidget);
 
+    // Back on the plan, Continue leaves without the interlude.
     paywallAnswers = [true];
-    await tester.tap(find.text('Start this program'));
-    await tester.pumpAndSettle();
+    await continueWithPlan(tester);
+    expect(interludes, 1);
     expect(paywalls, 2);
     verify(() => detail.copyOnceReady(CopyIntent.keep)).called(1);
   });
@@ -226,8 +286,7 @@ void main() {
     paywallAnswers = [true];
     await pump(tester, programs: [paid], detailState: locked());
 
-    await tester.tap(find.text('Start this program'));
-    await tester.pumpAndSettle();
+    await continueWithPlan(tester);
 
     expect(paywalls, 1);
     verify(() => detail.copyOnceReady(CopyIntent.keep)).called(1);
@@ -238,7 +297,7 @@ void main() {
     paywallAnswers = [false];
     await pump(tester, programs: [paid], detailState: locked());
 
-    await tester.tap(find.text('Start this program'));
+    await continueWithPlan(tester);
     await tester.pumpAndSettle();
 
     expect(paywalls, 1);
@@ -247,21 +306,20 @@ void main() {
     verifyNever(() => detail.copyOnceReady(any()));
   });
 
-  ForgeButton startButton(WidgetTester tester) => tester.widget<ForgeButton>(
-    find.widgetWithText(ForgeButton, 'Start this program'),
-  );
+  ForgeButton startButton(WidgetTester tester) =>
+      tester.widget<ForgeButton>(find.widgetWithText(ForgeButton, _continue));
 
   testWidgets('subscribed on that paywall, the program is saved once it '
       'unlocks and opens', (tester) async {
     paywallAnswers = [true];
     await pump(tester, programs: [paid], detailState: locked());
 
-    await tester.tap(find.text('Start this program'));
+    await continueWithPlan(tester);
     await tester.pump();
     expect(paywalls, 1);
     verify(() => detail.copyOnceReady(CopyIntent.keep)).called(1);
 
-    // Start spins while the copy waits for the program to unlock.
+    // Continue spins while the copy waits for the program to unlock.
     details.add(locked().copyWith(queuedCopy: () => CopyIntent.keep));
     await tester.pump();
     await tester.pump();
@@ -277,16 +335,32 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('at /programs/c1?created=true&from=onboarding'), findsOne);
-    // Leaving as Start does: the onboarding paywall's turn (not due for a
-    // subscriber).
-    expect(onboardingPaywalls, 1);
+    // Just subscribed: no onboarding paywall.
+    expect(onboardingPaywalls, 0);
+  });
+
+  testWidgets('a copy saved and started lands on Today', (tester) async {
+    paywallAnswers = [true];
+    await pump(tester, programs: [paid], detailState: locked());
+    await continueWithPlan(tester);
+
+    details.add(
+      ready(paid).copyWith(
+        copyStatus: CopyStatus.copied,
+        copyIntent: () => CopyIntent.start,
+        copyId: () => 'c1',
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('at /today'), findsOneWidget);
+    verify(detail.copyHandled).called(1);
   });
 
   testWidgets('subscribed, but the server never unlocks the program: '
       'Start stops spinning, says so and tries again', (tester) async {
     paywallAnswers = [true];
     await pump(tester, programs: [paid], detailState: locked());
-    await tester.tap(find.text('Start this program'));
+    await continueWithPlan(tester);
     await tester.pump();
     details.add(
       CatalogueDetailState(
@@ -327,19 +401,23 @@ void main() {
     expect(startButton(tester).loading, isFalse);
     expect(find.text('at /suggestion'), findsNothing);
 
-    await tester.tap(find.text('Start this program'));
+    await tester.tap(find.text(_continue));
     await tester.pump();
     verify(() => detail.copyOnceReady(CopyIntent.keep)).called(2);
     expect(paywalls, 1);
   });
 
-  testWidgets('nothing to suggest goes straight to Today', (tester) async {
+  testWidgets('nothing to suggest goes through the interlude and the '
+      'onboarding paywall to Today', (tester) async {
     await pump(
       tester,
       programs: [card('home', profile: EquipmentProfile.homeGym)],
       detailState: locked(),
     );
 
+    expect(find.text(_continue), findsNothing);
+    await tester.tap(find.text('Interlude done'));
+    await tester.pumpAndSettle();
     expect(find.text('at /today'), findsOneWidget);
     expect(onboardingPaywalls, 1);
   });

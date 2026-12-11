@@ -5,7 +5,7 @@ the sections they point to.
 
 ## Now
 
-Updated 2026-12-03. Keep this block and Open true with every change.
+Updated 2026-12-11. Keep this block and Open true with every change.
 
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
   1.0.0 is in App Review with build 326 (Forge v0.80.0, all of Group 16
@@ -52,7 +52,12 @@ Updated 2026-12-03. Keep this block and Open true with every change.
   and Slate+ (the eight picks of
   `design/canvas/slate-plus.html`) is built on Forge v0.87.0 (2026-12-04),
   in no store build; checked on the simulator with demo data except the
-  summary and large text (Open › Waits on the owner).
+  summary and large text (Open › Waits on the owner). The onboarding
+  rework (the picks of `design/canvas/onboarding-rework.html`: obstacle
+  question, info pages, target-weight estimate, "plan being prepared", plan
+  page, tour, trial timeline and reminder) is built on Forge v0.111.0
+  (2026-12-11), checked on the iOS simulator from welcome to Today the
+  same day; in no store build.
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
@@ -288,6 +293,19 @@ Everything still open, each item once; an item goes when done. Settled
 behaviour and traps are under Feature notes.
 
 ### An agent can do now
+
+- **Onboarding rework in the studio** (2026-12-11): the obstacle question,
+  info pages, target-weight card, "plan being prepared", plan page, tour
+  and trial timeline are not drawn in `design/studio.html` yet.
+- **forge_functions upgrade** (2026-12-11): `functions/` is still on
+  forge_functions v0.71.0 while the Dart packages are on Forge v0.111.0;
+  apply the upgrade steps in between and deploy.
+- **Firebase custom dimension `obstacle`** (2026-12-11): register the
+  `onboarding_obstacle` event's `obstacle` parameter as an event-scoped
+  custom dimension, so reports can split by it.
+- **`program_start` from the suggestion** (2026-12-11): the program saved
+  from onboarding's plan logs `program_start` with `onboarding` false (the
+  catalogue detail cubit's copy logs it); it should say `onboarding`.
 
 - **Slate+ widgets that belong in forge_ui** (2026-12-04): the Body card's
   change tag (a success and a danger tone ForgeTag lacks), `UnitFigure` and
@@ -881,7 +899,8 @@ Looks and screen text are in the studio and ARB files.
 - **Paywall moments**: besides `requirePremium` and Profile's card, the app
   offers the paywall at two moments.
   - `onboarding`, once per user: when the program suggestion is left, any
-    way (Start, See other programs, nothing to suggest). Marked shown at
+    way (Continue with this plan, See other programs, nothing to suggest),
+    after the tour and the permission steps. Marked shown at
     once in `settings.seenTips` (`onboardingPaywall`), so it follows the
     account across devices and reinstalls.
   - `workoutDone`: when the summary of every third workout from the first
@@ -968,6 +987,16 @@ Looks and screen text are in the studio and ARB files.
   unclosable paywall the card has no dismissal and the paywall stays until
   approval. A successful restore closes the paywall; the result shows in a
   snackbar.
+- **Trial timeline**: while the selected plan has a trial (no win-back),
+  every paywall shows in place of the benefits: today (Premium unlocks),
+  two days before the end "we'll remind you" (only while the app may
+  notify and the trial is longer than that), and the day the price is
+  charged. Its button reads "Try for" zero in the plan's currency.
+- **Trial reminder**: a purchase starting a trial schedules one local
+  notification two days before the trial ends at 10:00 (none without
+  notification permission or for a trial of two days or less), in the
+  settings' language. It is cancelled once Premium is known not to be in a
+  trial (bought, ended, never started).
 - **Win-back offer**: a lapsed subscriber the App Store offers a win-back
   (iOS 18+, Apple decides) sees the free month on every plan carrying one,
   replacing any trial or intro offer (`Plan.winBack`, set only when
@@ -1413,9 +1442,21 @@ Decided 2026-12-01 for Group 16; looks in
   - Not routed: Android channel names (made at start, phone's language),
     week start (phone's region), support details' `locale` (phone's).
 - **Onboarding questions**: a welcome page, then one question per page, all
-  nine required: goal, level, days per week, equipment, sex, birth year,
-  height, weight, target weight. No skipping, no closing summary; the last
-  question's button ends the questions. A ruler or wheel must start
+  ten required: goal, obstacle ("What stopped you before?", five choices),
+  level, days per week, equipment, sex, birth year, height, weight, target
+  weight. No skipping, no closing summary; the last question's button ends
+  the questions. The obstacle is not stored: it lives in memory
+  (`OnboardingObstacle`) for the tour and is unknown after a restart.
+  - Info pages: Continue on the obstacle, level, days and equipment shows a
+    page about the answer in the same frame (counter and Back stay; Back
+    returns to the question): what the app does about the obstacle, how
+    the level progresses, what that many days give, and the exercises the
+    equipment allows (counted from the catalogue once loaded, else without
+    a number).
+  - Target weight: while it differs from the weight, a card under the ruler
+    estimates the date at the calories calculator's pace (0.5 kg a week
+    down, 0.25 up; 1 lb and 0.5 lb for pound users), in whole weeks, marked
+    as an estimate (`estimateTargetWeight`). A ruler or wheel must start
   somewhere (170 cm, 70 kg, age 30), so a number question counts as answered
   when shown; target weight follows weight until the user picks one. The
   link to an existing account shows on the welcome page for a guest only.
@@ -1426,7 +1467,16 @@ Decided 2026-12-01 for Group 16; looks in
     equipment with its item count (bodyweight aside), editable in the same
     sheet; items that now match a set select its row; picking a set replaces
     them. The generator's equipment question is the same.
-  - Permission steps after the last question: training-day reminders, only
+  - After the last question, "plan being prepared" ticks the answers for
+    about 3 s and moves on once the recommendation is known or known absent.
+    The first choice on the plan page (or, with nothing to suggest, right
+    away) goes through a three-page tour, the permission steps and the
+    onboarding paywall; a later choice (after the days sheet was closed, a
+    save failed) skips the tour and the permissions. The tour's first page
+    answers the obstacle and names the answer under its picture; the rest
+    follow form, progress, tools (`tourFeatures`). "Plan being prepared"
+    runs once, whenever the catalogue arrives.
+  - Permission steps after the tour: training-day reminders, only
     while the device does not yet let the app notify (if allowed the step is
     skipped and the reminder unchanged): accepting asks the system and, if
     allowed, turns the workout reminder on at its default time; refused or
@@ -1436,16 +1486,21 @@ Decided 2026-12-01 for Group 16; looks in
     asked; Android refused asks again), otherwise opens the store's or app's
     settings; Skip moves on. While a step waits on the system prompt
     neither button takes a tap, so a slow prompt is never asked twice.
-  - Suggestion page: the recommended program with why it fits (the user's
-    goal, days and equipment set it matches; unmatched answers left out),
-    no "Not now". Start asks the training days, then saves a copy among the
-    user's programs and starts it, opening its page; an existing copy opens
-    instead. With the days not loaded yet it keeps the copy unstarted, as
-    before, and its page starts it. On a
-    locked premium program Start opens the paywall: subscribed, Start waits
+  - Plan page: the recommended program with its muscles on the body model
+    (main and assisting), why it fits (the user's goal, days and equipment
+    set it matches; unmatched answers left out) and its first day's first
+    three exercises with how many more follow; each opens its page as a
+    preview (motion, How to do it, Details; no favourite, menu or
+    Performance, so nothing leaves onboarding); no
+    "Not now". Continue with this plan asks the training days after the
+    onboarding paywall, then saves a copy among the user's programs, starts
+    it and lands on Today; an existing copy opens instead. With the days not
+    loaded yet it keeps the copy unstarted and opens its page, which starts
+    it. See other programs goes to the catalogue. On a
+    locked premium program Continue opens the paywall: subscribed, it waits
     until it unlocks, then saves and goes on. If the server has not unlocked
     it by the end of the detail cubit's retries (~14 s; the webhook can take
-    longer, the fake store never reaches it), or the days cannot load, Start
+    longer, the fake store never reaches it), or the days cannot load, it
     stops waiting with a snackbar and a tap reads the days again. Closed
     without subscribing, the suggestion is passed like leaving it
     (onboarding completes, Today, nothing saved) without the onboarding
@@ -2774,16 +2829,19 @@ Dashboard rather than a separate tool.
     pre-workout count plus one, omitted when the server does not answer; then
     `first_workout_complete` follows the summary's first-ever.
     `personal_record` is one per record kind beaten.
-  - `onboarding_step` fires each time a step shows, Back included; permission
-    prompts precede the program suggestion, `permissions` fires once at the
-    first prompt. `onboarding_complete` fires when the suggestion is left.
+  - `onboarding_step` fires each time a step shows, Back included (info
+    pages and "plan being prepared" are not steps); `program` when the plan
+    shows, then `tour`, and `permissions` once at the first prompt.
+    `onboarding_obstacle` {`obstacle`} logs the answer when its info page
+    shows. `onboarding_complete` fires when the suggestion is left.
   - `sign_up` is a guest linking (fires before email verification), `login`
     signing in to an existing account; an account with several methods names
     one (Apple, then Google, then email). `sign_out` is logged before signing
     out so it is still the user's; `account_delete` once the server deleted
     the data, before collection stops. Deletion resets Analytics, so the next
     guest is a new `first_open`.
-  - `program_start` is `onboarding` when opened from the suggestion;
+  - `program_start` is `onboarding` when the program page opened from the
+    suggestion starts it; the plan's own start logs it `false` (Open);
     `program_generate` counts every generation, Regenerate included.
     `exercise_search` is a search typed into an empty field, library or picker.
     `steps_connect`'s `granted` is whether steps can be read (iOS never tells a

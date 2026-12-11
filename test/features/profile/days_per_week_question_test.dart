@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/profile/domain/profile_usecases.dart';
+import 'package:get_workout/features/profile/domain/obstacle.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';
 import 'package:get_workout/features/profile/presentation/profile_form_cubit.dart';
 import 'package:get_workout/features/profile/presentation/profile_questions.dart';
@@ -118,6 +119,7 @@ void main() {
       uid: 'uid',
       initial: const UserProfile(),
       completeOnboarding: _CompleteOnboarding(),
+      obstacle: OnboardingObstacle(),
     )..setLevel(Level.intermediate);
     addTearDown(form.close);
     await pump(tester, form, onboarding: true);

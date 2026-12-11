@@ -8,11 +8,13 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 import '../../../core/widgets/app_mark.dart';
 import '../../../l10n/app_localizations.dart';
+import 'onboarding_info.dart';
 import 'profile_cubit.dart';
 import 'profile_form_cubit.dart';
 import 'profile_questions.dart';
 
-/// A welcome, then the first-run questions, one per screen. The router
+/// A welcome, then the first-run questions, one per screen, some answers
+/// followed by a page about them. The router
 /// shows it until the profile records completion, and moves on by itself
 /// once it does; this page never navigates away.
 class OnboardingPage extends StatelessWidget {
@@ -39,6 +41,7 @@ class OnboardingPage extends StatelessWidget {
         initial: context.read<ProfileCubit>().state.profile,
         completeOnboarding: sl(),
         analytics: sl(),
+        obstacle: sl(),
       ),
       child: const _OnboardingView(),
     );
@@ -86,13 +89,18 @@ class _OnboardingView extends StatelessWidget {
               state.step + 1,
               state.questions.length,
             ),
+            // An info page follows its question as a page of its own.
             body: _StepSlide(
-              step: state.step,
-              child: ProfileQuestion(
-                state.question,
-                key: ValueKey(state.question),
-                onboarding: true,
-              ),
+              step: state.step * 2 + (state.info ? 1 : 0),
+              child: switch (state) {
+                ProfileFormState(info: true) => OnboardingInfo(state.question),
+                ProfileFormState(:final field?) => ProfileQuestion(
+                  field,
+                  key: ValueKey(field),
+                  onboarding: true,
+                ),
+                _ => const ObstacleQuestionBody(),
+              },
             ),
             actionLabel: l10n.onboardingContinue,
             loading: submitted,

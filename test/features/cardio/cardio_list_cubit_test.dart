@@ -14,6 +14,8 @@ import 'package:get_workout/features/cardio/domain/cardio_week.dart';
 import 'package:get_workout/features/cardio/presentation/cardio_list_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
+
 class MockAuthRepository extends Mock implements AuthRepository {}
 
 class MockCardioRepository extends Mock implements CardioRepository {}
@@ -37,14 +39,14 @@ void main() {
 
   late MockAuthRepository auth;
   late MockCardioRepository cardio;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late Map<String, StreamController<List<CardioSession>>> stored;
   late StreamController<Failure> rejected;
 
   setUp(() {
     auth = MockAuthRepository();
     cardio = MockCardioRepository();
-    users = StreamController<AuthUser?>();
+    users = AuthUsers();
     stored = {};
     rejected = StreamController<Failure>.broadcast();
     now = DateTime(2026, 11, 11, 12);

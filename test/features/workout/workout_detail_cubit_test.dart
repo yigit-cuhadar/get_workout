@@ -9,6 +9,7 @@ import 'package:get_workout/features/workout/domain/workout_repository.dart';
 import 'package:get_workout/features/workout/presentation/workout_detail_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import 'fixtures.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -22,7 +23,7 @@ void main() {
     exercise('squat', [lift(100, 5)]),
   ], finishedAt: DateTime(2026, 11, 11, 19));
 
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late StreamController<StoredWorkout?> stored;
   late MockWorkoutRepository repository;
   late List<({String uid, String id, bool deleted, Set<String> stale})> changes;
@@ -32,7 +33,7 @@ void main() {
   });
 
   setUp(() {
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     stored = StreamController<StoredWorkout?>.broadcast();
     repository = MockWorkoutRepository();
     changes = [];

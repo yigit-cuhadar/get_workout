@@ -15,6 +15,7 @@ import 'package:get_workout/features/workout/domain/workout_usecases.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:get_workout/features/programs/domain/program_usecases.dart';
 
+import '../../auth_users.dart';
 import '../programs/fixtures.dart' show FakePremium;
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -60,13 +61,13 @@ void main() {
   );
 
   late FakePremium premium;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late StreamController<ExerciseStats?> stats;
   late MockWorkoutRepository repository;
 
   setUp(() {
     premium = FakePremium();
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     stats = StreamController<ExerciseStats?>.broadcast();
     repository = MockWorkoutRepository();
     when(() => repository.watchStats(any(), 'squat'))

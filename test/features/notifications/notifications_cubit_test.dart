@@ -23,6 +23,7 @@ import 'package:get_workout/features/settings/domain/settings_usecases.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import '../programs/fixtures.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -81,7 +82,7 @@ void main() {
       );
 
   late MockAuthRepository auth;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late Map<String, StreamController<UserSettings>> settings;
   late MockProgramListCubit programs;
   late StreamController<ProgramListState> programStates;
@@ -109,7 +110,7 @@ void main() {
   });
 
   setUp(() {
-    users = StreamController.broadcast(sync: true);
+    users = AuthUsers();
     settings = {};
     auth = MockAuthRepository();
     when(auth.watchUser).thenAnswer((_) => users.stream);
@@ -210,7 +211,11 @@ void main() {
     );
   }
 
-  void signIn(String uid) => users.add(AuthUser(id: uid));
+  /// Signs in [uid] and lets the cubit follow them.
+  Future<void> signIn(String uid) async {
+    users.add(AuthUser(id: uid));
+    await pumpEventQueue();
+  }
 
   void emitSettings(String uid, UserSettings value) =>
       settings[uid]!.add(value);
@@ -227,7 +232,7 @@ void main() {
     'plans both kinds once the user\'s settings and programs are known',
     () async {
       final cubit = build();
-      signIn('u1');
+      await signIn('u1');
       emitPrograms(ready());
       await pumpEventQueue();
       expect(syncs, isEmpty, reason: 'settings still loading');
@@ -259,7 +264,7 @@ void main() {
         BodyEntry(id: 'w', date: DateTime(2026, 12, 9, 6), weightKg: 80),
       ];
       final cubit = build();
-      signIn('u1');
+      await signIn('u1');
       emitSettings('u1', reminding);
       await pumpEventQueue();
 
@@ -274,7 +279,7 @@ void main() {
 
     test('reminders are planned again when the entries change', () async {
       final cubit = build();
-      signIn('u1');
+      await signIn('u1');
       emitSettings('u1', reminding);
       await pumpEventQueue();
       expect(CalendarDate.of(lastOf(ReminderKind.measurement).first.at), today);
@@ -294,7 +299,7 @@ void main() {
       () async {
         knownEntries['u1'] = null;
         final cubit = build();
-        signIn('u1');
+        await signIn('u1');
         emitSettings('u1', reminding);
         await pumpEventQueue();
         expect(
@@ -312,7 +317,7 @@ void main() {
 
   test('leaves workout reminders alone while programs load', () async {
     final cubit = build();
-    signIn('u1');
+    await signIn('u1');
     await pumpEventQueue();
     emitSettings('u1', reminding);
     await pumpEventQueue();
@@ -323,7 +328,7 @@ void main() {
 
   test('a premium copy waits for the premium status, then is locked', () async {
     final cubit = build();
-    signIn('u1');
+    await signIn('u1');
     emitPrograms(ready(premiumCopy: true, premium: null));
     emitSettings('u1', reminding);
     await pumpEventQueue();
@@ -338,7 +343,7 @@ void main() {
 
   test('a schedule or settings change plans again', () async {
     final cubit = build();
-    signIn('u1');
+    await signIn('u1');
     emitPrograms(ready());
     emitSettings('u1', reminding);
     await pumpEventQueue();
@@ -375,13 +380,13 @@ void main() {
     'a change of user drops the previous user\'s reminders at once',
     () async {
       final cubit = build();
-      signIn('u1');
+      await signIn('u1');
       emitPrograms(ready());
       emitSettings('u1', reminding);
       await pumpEventQueue();
       syncs.clear();
 
-      signIn('u2');
+      await signIn('u2');
       await pumpEventQueue();
 
       expect(syncs, [
@@ -404,7 +409,7 @@ void main() {
 
   test('the first user at start keeps the reminders until planned', () async {
     final cubit = build();
-    signIn('u1');
+    await signIn('u1');
     await pumpEventQueue();
 
     expect(syncs, isEmpty);
@@ -413,7 +418,7 @@ void main() {
 
   test('resuming refreshes the time zone and plans again', () async {
     final cubit = build();
-    signIn('u1');
+    await signIn('u1');
     emitPrograms(ready());
     emitSettings('u1', reminding);
     await pumpEventQueue();
@@ -447,7 +452,7 @@ void main() {
     ]) {
       test(name, () async {
         final cubit = build();
-        signIn('u1');
+        await signIn('u1');
         emitPrograms(programState);
         emitSettings('u1', off);
         await pumpEventQueue();
@@ -462,7 +467,7 @@ void main() {
     'a time changed while programs load applies once they are known',
     () async {
       final cubit = build();
-      signIn('u1');
+      await signIn('u1');
       emitSettings(
         'u1',
         reminding.copyWith(
@@ -487,7 +492,7 @@ void main() {
     'changes during a running sync are planned once, on the latest',
     () async {
       final cubit = build();
-      signIn('u1');
+      await signIn('u1');
       emitPrograms(ready());
       gate = Completer();
       emitSettings('u1', reminding);
@@ -520,13 +525,13 @@ void main() {
     'a user change during a running sync ends with nothing pending',
     () async {
       final cubit = build();
-      signIn('u1');
+      await signIn('u1');
       emitPrograms(ready());
       gate = Completer();
       emitSettings('u1', reminding);
       await pumpEventQueue();
 
-      signIn('u2');
+      await signIn('u2');
       emitPrograms(const ProgramListState());
       gate!.complete();
       gate = null;
@@ -540,7 +545,7 @@ void main() {
 
   test('switching to another program reminds of that one', () async {
     final cubit = build();
-    signIn('u1');
+    await signIn('u1');
     emitPrograms(ready());
     emitSettings('u1', reminding);
     await pumpEventQueue();
@@ -573,7 +578,7 @@ void main() {
 
   test('deleting the active program drops its reminders', () async {
     final cubit = build();
-    signIn('u1');
+    await signIn('u1');
     emitPrograms(ready());
     emitSettings('u1', reminding);
     await pumpEventQueue();
@@ -593,7 +598,7 @@ void main() {
 
   test('writes reminders in the language of the user\'s settings', () async {
     final cubit = build();
-    signIn('u1');
+    await signIn('u1');
     emitPrograms(ready());
     emitSettings('u1', reminding);
     await pumpEventQueue();
@@ -756,7 +761,7 @@ void main() {
       await pumpEventQueue();
       verify(() => announcements(_en)).called(1);
 
-      signIn('u1');
+      await signIn('u1');
       await pumpEventQueue();
       verifyNever(() => announcements(any()));
 

@@ -11,6 +11,7 @@ import 'package:get_workout/features/workout/domain/workout_repository.dart';
 import 'package:get_workout/features/workout/domain/workout_usecases.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import '../programs/fixtures.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -36,14 +37,14 @@ void main() {
     'ex_retired': doneOn(DateTime(2026, 10, 1)),
   };
 
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late StreamController<Map<String, ExerciseStats>> stats;
   late StreamController<ExerciseCatalogueState> catalogueStates;
   late MockWorkoutRepository repository;
   late MockCatalogueCubit catalogue;
 
   setUp(() {
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     stats = StreamController<Map<String, ExerciseStats>>.broadcast();
     catalogueStates = StreamController<ExerciseCatalogueState>.broadcast();
     repository = MockWorkoutRepository();

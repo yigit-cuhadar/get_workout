@@ -11,6 +11,7 @@ import 'package:get_workout/features/profile/domain/user_profile.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import 'body_fakes.dart';
 import '../../fake_analytics.dart';
 
@@ -29,12 +30,12 @@ void main() {
   );
 
   late MockAuthRepository auth;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late BodyPhotoWorld world;
 
   setUp(() {
     auth = MockAuthRepository();
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     world = BodyPhotoWorld();
     world.repository.entries['old'] = previous;
     when(() => auth.currentUser).thenReturn(user);

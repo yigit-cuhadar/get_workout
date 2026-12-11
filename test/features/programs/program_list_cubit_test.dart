@@ -14,6 +14,7 @@ import 'package:get_workout/features/programs/domain/program_usecases.dart';
 import 'package:get_workout/features/programs/presentation/program_list_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import 'fixtures.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -40,7 +41,7 @@ void main() {
   late MockAuthRepository auth;
   late MockProgramRepository repository;
   late MockCompletedDays completedDays;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late Map<String, StreamController<List<Program>>> programs;
   late Map<String, StreamController<ActiveProgram?>> actives;
   late StreamController<List<CompletedDay>> completed;
@@ -56,7 +57,7 @@ void main() {
     auth = MockAuthRepository();
     repository = MockProgramRepository();
     completedDays = MockCompletedDays();
-    users = StreamController<AuthUser?>();
+    users = AuthUsers();
     programs = {};
     actives = {};
     completed = StreamController<List<CompletedDay>>.broadcast();

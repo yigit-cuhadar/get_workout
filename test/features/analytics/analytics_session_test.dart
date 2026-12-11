@@ -15,6 +15,7 @@ import 'package:get_workout/features/programs/domain/program.dart';
 import 'package:get_workout/features/programs/presentation/program_list_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../auth_users.dart';
 import '../../fake_analytics.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -29,7 +30,7 @@ class MockProgramListCubit extends MockCubit<ProgramListState>
     implements ProgramListCubit {}
 
 void main() {
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late StreamController<ProfileState> profiles;
   late StreamController<EntitlementState> entitlements;
   late StreamController<ProgramListState> programLists;
@@ -39,7 +40,7 @@ void main() {
   const guest = AuthUser(id: 'g1', isAnonymous: true);
 
   setUp(() {
-    users = StreamController();
+    users = AuthUsers();
     profiles = StreamController();
     entitlements = StreamController();
     programLists = StreamController();

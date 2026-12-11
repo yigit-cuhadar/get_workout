@@ -13,6 +13,8 @@ import 'package:mocktail/mocktail.dart';
 
 import 'package:get_workout/features/analytics/domain/analytics.dart';
 
+import '../../fake_trial_reminder.dart';
+
 class MockTelemetry extends Mock implements Telemetry {}
 
 void main() {
@@ -35,6 +37,8 @@ void main() {
   PremiumPaywallCubit build(List<Plan> plans, {PaywallMoment? moment}) {
     store = FakePurchasesRepository(plans: plans, purchaseDelay: Duration.zero);
     return PremiumPaywallCubit(
+      scheduleTrialReminder: noTrialReminder(),
+      trialReminderText: testTrialReminderText,
       analytics: Analytics(telemetry),
       getOffering: GetPaywallOffering(store),
       purchasePlan: PurchasePlan(store),
@@ -103,6 +107,8 @@ void main() {
 
   test("a view names the store's offering", () async {
     final cubit = PremiumPaywallCubit(
+      scheduleTrialReminder: noTrialReminder(),
+      trialReminderText: testTrialReminderText,
       analytics: Analytics(telemetry),
       getOffering: _NamedOffering(),
       purchasePlan: PurchasePlan(FakePurchasesRepository(plans: fakePlans)),
@@ -162,6 +168,55 @@ void main() {
       }),
     ).called(1);
     await cubit.close();
+  });
+
+  test('a trial purchase schedules its reminder; another plan none', () async {
+    final reminder = FakeTrialReminder();
+    PremiumPaywallCubit reminding() {
+      store = FakePurchasesRepository(
+        plans: fakePlans,
+        purchaseDelay: Duration.zero,
+      );
+      return PremiumPaywallCubit(
+        scheduleTrialReminder: ScheduleTrialReminder(
+          reminder,
+          FixedNotificationAccess(granted: true),
+        ),
+        trialReminderText: testTrialReminderText,
+        analytics: Analytics(telemetry),
+        getOffering: GetPaywallOffering(store),
+        purchasePlan: PurchasePlan(store),
+        restorePurchases: RestorePurchases(store),
+        getLayout: GetPaywallLayout(readPaywallLayout(config)),
+        isPremium: () => premium,
+        now: () => DateTime(2026, 12, 11, 15),
+      );
+    }
+
+    final cubit = reminding();
+    await store.configure();
+    await cubit.load();
+    expect(cubit.state.selected!.trial, isNotNull);
+    await cubit.purchase();
+    await pumpEventQueue();
+    expect(reminder.scheduled, [
+      (
+        at: DateTime(2026, 12, 16, 10),
+        title: testTrialReminderText().title,
+        body: testTrialReminderText().body,
+      ),
+    ]);
+    await cubit.close();
+
+    final monthly = reminding();
+    await store.configure();
+    await monthly.load();
+    final plan = monthly.state.plans.firstWhere((plan) => plan.trial == null);
+    monthly.select(plan);
+    await monthly.purchase();
+    await pumpEventQueue();
+    expect(reminder.scheduled, hasLength(1));
+    await monthly.close();
   });
 
   test('logs a restore with whether it found Premium', () async {
@@ -240,7 +295,7 @@ void main() {
       final yearly = hard.state.selected!;
       expect(yearly.trial, const OfferPeriod(7, PeriodUnit.day));
       final l10n = AppLocalizationsEn();
-      expect(l10n.purchaseButton(yearly), 'Start 7-day free trial');
+      expect(l10n.purchaseButton(yearly), r'Try for $0');
       expect(
         l10n.purchaseTerms(yearly),
         contains(r'7 days free, then $39.99 per year'),

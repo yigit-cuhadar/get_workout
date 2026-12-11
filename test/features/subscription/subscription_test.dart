@@ -101,7 +101,7 @@ void main() {
 
     test('names the trial on the button', () {
       expect(l10n.purchaseButton(monthly), 'Subscribe');
-      expect(l10n.purchaseButton(yearly), 'Start 7-day free trial');
+      expect(l10n.purchaseButton(yearly), r'Try for $0');
     });
 
     test('a row has the price per period, a month and the saving', () {
@@ -285,7 +285,7 @@ void main() {
           trial: const OfferPeriod(7, PeriodUnit.day),
           intro: intro.intro,
         );
-        expect(l10n.purchaseButton(both), 'Start 7-day free trial');
+        expect(l10n.purchaseButton(both), r'Try for $0');
         expect(
           l10n.purchaseTerms(both),
           startsWith(

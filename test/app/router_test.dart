@@ -60,13 +60,13 @@ import 'package:get_workout/features/notifications/presentation/notifications_cu
 import 'package:get_workout/features/steps/domain/steps.dart';
 import 'package:get_workout/features/steps/presentation/health_access_cubit.dart';
 import 'package:get_workout/features/profile/domain/profile_repository.dart';
+import 'package:get_workout/features/profile/domain/obstacle.dart';
 import 'package:get_workout/features/profile/domain/profile_usecases.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';
 import 'package:get_workout/features/profile/presentation/onboarding_page.dart';
 import 'package:get_workout/features/profile/presentation/profile_cubit.dart';
 import 'package:get_workout/features/profile/presentation/profile_details_page.dart';
 import 'package:get_workout/features/profile/presentation/profile_page.dart';
-import 'package:get_workout/features/profile/presentation/profile_questions.dart';
 import 'package:get_workout/features/programs/domain/catalogue_program.dart';
 import 'package:get_workout/features/programs/domain/catalogue_repository.dart';
 import 'package:get_workout/features/programs/domain/active_program.dart';
@@ -115,6 +115,7 @@ import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../auth_users.dart';
 import '../features/programs/fixtures.dart' show FixedPremium, card;
 import 'answered_consent.dart';
 import 'body_stand_in.dart';
@@ -127,6 +128,7 @@ import 'package:get_workout/features/analytics/domain/analytics.dart';
 
 import '../fake_body_model.dart';
 import '../features/body/body_fakes.dart';
+import '../fake_trial_reminder.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
@@ -210,7 +212,7 @@ void main() {
   const guest = AuthUser(id: 'u1', isAnonymous: true);
   const member = AuthUser(id: 'u1', email: 'a@b.co');
   late MockAuthRepository repository;
-  late StreamController<AuthUser?> users;
+  late AuthUsers users;
   late AuthCubit auth;
   late SettingsCubit settings;
   late MockProfileRepository profiles;
@@ -283,7 +285,7 @@ void main() {
   void setUpAuth() {
     repository = MockAuthRepository();
     // The auth and profile cubits both follow the user.
-    users = StreamController<AuthUser?>.broadcast();
+    users = AuthUsers();
     when(() => repository.watchUser()).thenAnswer((_) => users.stream);
     when(() => repository.currentUser).thenReturn(guest);
     auth = AuthCubit(
@@ -532,6 +534,7 @@ void main() {
           FakeLogWeighIn(),
         ),
       )
+      ..registerLazySingleton(OnboardingObstacle.new)
       ..registerFactory(
         () => UpdateProfile(profiles, SaveOwnedEquipment(userLibrary)),
       );
@@ -578,6 +581,8 @@ void main() {
     });
     sl.registerFactoryParam<PremiumPaywallCubit, PaywallMoment?, void>(
       (moment, _) => PremiumPaywallCubit(
+        scheduleTrialReminder: noTrialReminder(),
+        trialReminderText: testTrialReminderText,
         analytics: Analytics(paywallTelemetry),
         getOffering: GetPaywallOffering(store),
         purchasePlan: PurchasePlan(store),
@@ -592,15 +597,22 @@ void main() {
   }
 
   tearDown(() async {
-    await auth.close();
-    await settings.close();
-    await profile.close();
-    await entitlement.close();
+    // Not awaited: a close awaits its user subscription's cancel, which
+    // forge_auth's asynchronous user stream finishes only in the test's
+    // zone, gone by now.
+    for (final cubit in <BlocBase<Object?>>[
+      auth,
+      settings,
+      profile,
+      entitlement,
+      catalogue,
+      favorites,
+      equipment,
+      bodyModel,
+    ]) {
+      unawaited(cubit.close());
+    }
     await sl.reset();
-    await catalogue.close();
-    await favorites.close();
-    await equipment.close();
-    await bodyModel.close();
     await exerciseFeed.close();
     holdCatalogue = false;
     readyMade = [];
@@ -648,18 +660,47 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  /// From the welcome through every question, each already answered, and
-  /// past the reminder step.
-  Future<void> finishOnboarding(WidgetTester tester) async {
+  /// From the welcome through every question and info page, each choice
+  /// already answered but the obstacle, which is never stored; stops at
+  /// [until] when given.
+  Future<void> answerQuestions(WidgetTester tester, {Finder? until}) async {
     await tester.tap(find.text('Get started'));
     await tester.pumpAndSettle();
-    for (var i = 0; i < ProfileField.values.length; i++) {
+    for (var i = 0; i < 20; i++) {
+      if (find.byType(OnboardingPage).evaluate().isEmpty) return;
+      if (until != null && until.evaluate().isNotEmpty) return;
+      if (find.text('What stopped you before?').evaluate().isNotEmpty) {
+        await tester.tap(find.text('I had little time'));
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+    }
+    fail('Onboarding never ended');
+  }
+
+  /// Through the tour, if it shows, and past the reminder step.
+  Future<void> passTour(WidgetTester tester) async {
+    if (find.text('Next').evaluate().isNotEmpty) {
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
     }
     if (find.text('Remind you on training days?').evaluate().isNotEmpty) {
       await tester.tap(find.text('Not now'));
       await tester.pumpAndSettle();
+    }
+  }
+
+  /// Through the questions; then, with nothing suggested, the tour and
+  /// past the reminder step. A suggestion stays on its plan.
+  Future<void> finishOnboarding(WidgetTester tester) async {
+    await answerQuestions(tester);
+    if (find.text('Your plan is ready').evaluate().isEmpty) {
+      await passTour(tester);
     }
   }
 
@@ -1740,6 +1781,7 @@ void main() {
 
       await tester.tap(find.text('See other programs'));
       await tester.pumpAndSettle();
+      await passTour(tester);
       expect(find.byType(CataloguePage), findsOneWidget);
     });
 
@@ -1771,18 +1813,19 @@ void main() {
       when(() => programs.startProgram(any(), any()))
           .thenAnswer((_) async => const Ok(null));
 
-      await tester.tap(find.text('Start this program'));
+      await tester.tap(find.text('Continue with this plan'));
       await tester.pumpAndSettle();
+      await passTour(tester);
 
-      // Onboarding promised a program to start today, so Start asks the
-      // weekdays and the copy it makes is active.
+      // Onboarding promised a program to start today, so Continue asks the
+      // weekdays and the copy it makes is active, and lands on Today.
       expect(find.text('Training days'), findsOneWidget);
       await tester.tap(find.text('Start program'));
       await tester.pumpAndSettle();
 
       verify(() => programs.createProgram(any(), any())).called(1);
       verify(() => programs.startProgram(any(), any())).called(1);
-      expect(path(), Routes.program('p1'));
+      expect(path(), Routes.today);
     });
 
     testWidgets('the target weight asks as its own step, naming the weight', (
@@ -1790,12 +1833,7 @@ void main() {
     ) async {
       storedProfile = choicesAnswered;
       await startAsGuest(tester);
-      await tester.tap(find.text('Get started'));
-      await tester.pumpAndSettle();
-      for (var i = 0; i < ProfileField.values.length - 1; i++) {
-        await tester.tap(find.text('Continue'));
-        await tester.pumpAndSettle();
-      }
+      await answerQuestions(tester, until: find.text('Your goal'));
 
       expect(find.text('Your goal'), findsOneWidget);
       expect(
@@ -1823,7 +1861,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       // Midway: the first leaves to the left, the second comes from the right.
       expect(tester.getTopLeft(first).dx, lessThan(startX));
-      final second = find.byType(ProfileQuestion).last;
+      final second = find.text('What stopped you before?');
       expect(tester.getTopLeft(second).dx, greaterThan(startX));
       await tester.pumpAndSettle();
       expect(first, findsNothing);
@@ -1846,12 +1884,13 @@ void main() {
       when(() => notifications.state)
           .thenReturn(const NotificationAccessState(allowed: false));
       when(() => notifications.allow()).thenAnswer((_) async => false);
-      await tester.tap(find.text('Get started'));
+      await answerQuestions(tester);
+      await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();
-      for (var i = 0; i < ProfileField.values.length; i++) {
-        await tester.tap(find.text('Continue'));
-        await tester.pumpAndSettle();
-      }
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
 
       expect(find.text('Remind you on training days?'), findsOneWidget);
       await tester.tap(find.text('Turn on reminders'));
@@ -2180,7 +2219,9 @@ void main() {
         applyConsent: ApplyAnalyticsConsent(telemetry),
         collectUnanswered: true,
       );
-      addTearDown(consent!.close);
+      // Not awaited, as the other cubits in tearDown.
+      final made = consent!;
+      addTearDown(() => unawaited(made.close()));
       await pumpApp(tester);
       users.add(guest);
       await tester.pumpAndSettle();
@@ -2204,17 +2245,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(OnboardingPage), findsOneWidget);
 
-      await tester.tap(find.text('Get started'));
-      await tester.pumpAndSettle();
-      for (var i = 0; i < ProfileField.values.length; i++) {
-        await tester.tap(find.text('Continue'));
-        await tester.pumpAndSettle();
-      }
+      await answerQuestions(tester);
       expect(page, findsNothing);
-      if (find.text('Remind you on training days?').evaluate().isNotEmpty) {
-        await tester.tap(find.text('Not now'));
-        await tester.pumpAndSettle();
-      }
+      await passTour(tester);
 
       expect(find.byType(TodayPage), findsOneWidget);
       expect(page, findsNothing);
@@ -2459,7 +2492,7 @@ void main() {
       expect(find.text('Terms of Use'), findsOneWidget);
       expect(find.text('Privacy Policy'), findsOneWidget);
 
-      await tapVisible(tester, 'Start 7-day free trial');
+      await tapVisible(tester, r'Try for $0');
 
       expect(find.byType(PaywallPage), findsNothing);
       expect(find.text('Welcome to Premium!'), findsOneWidget);
@@ -2582,7 +2615,7 @@ void main() {
       await tapVisible(tester, 'Get Premium');
       store.failure = const PurchaseFailure(PurchaseFailureReason.pending);
 
-      await tapVisible(tester, 'Start 7-day free trial');
+      await tapVisible(tester, r'Try for $0');
       expect(find.byType(PaywallPage), findsOneWidget);
       expect(find.textContaining('waiting for approval'), findsOneWidget);
 
@@ -2609,7 +2642,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(PaywallPage), findsOneWidget);
 
-      await tapVisible(tester, 'Start 7-day free trial');
+      await tapVisible(tester, r'Try for $0');
       expect(find.byType(PaywallPage), findsNothing);
     });
 
@@ -2642,7 +2675,7 @@ void main() {
       await tester.pumpAndSettle();
       store.failure = const PurchaseFailure(PurchaseFailureReason.pending);
 
-      await tapVisible(tester, 'Start 7-day free trial');
+      await tapVisible(tester, r'Try for $0');
       expect(find.textContaining('waiting for approval'), findsOneWidget);
       expect(find.text('Got it'), findsNothing);
       expect(find.bySemanticsLabel('Close'), findsNothing);
