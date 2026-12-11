@@ -66,6 +66,11 @@ Updated 2026-12-11. Keep this block and Open true with every change.
   Last change shown empty when there is none, the Users table when
   narrow); both deployed to dev and prod (functions and admin panel,
   2026-12-11), not checked on a device yet (Open › An agent can do now).
+  The onboarding redesign (`design/canvas/onboarding-redesign.html`:
+  staged welcome, info pages and tour, "plan being prepared", plan page,
+  paywall hero, benefits A/B test, trial timeline) is built against forge
+  PR #221 and waits on its tag and a device check (Open › An agent can do
+  now).
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
@@ -304,9 +309,9 @@ behaviour and traps are under Feature notes.
 
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in
-  `design/decisions.md`) are not built: the forge_ui parts first, then the
-  app, then a device check; the paywall's benefits A/B test needs its Remote
-  Config parameter and experiment. The onboarding of
+  `design/decisions.md`) are built on branch `onboarding-redesign` against
+  the forge_ui parts of forge PR #221; left: pin the forge tag once it is
+  out, then the device check. The onboarding of
   `design/canvas/onboarding-rework.html` and the redesign are not drawn in
   `design/studio.html` yet.
 - **Forge v0.112.0 and v0.113.0 on devices and in the panels**
@@ -375,6 +380,13 @@ behaviour and traps are under Feature notes.
   Strength, Body, the exercise page's Performance. Not looked at: the
   workout summary's figures, large text, Weekly volume's 12-week trend and
   a chart range beyond 2 weeks.
+
+- **Paywall benefits test in the console** (2026-12-11): create the
+  `paywall_benefits` Remote Config parameter (`rows`, default) and its A/B
+  Testing experiment (arms `rows` and `table`, goal `paywall_purchase`) on
+  dev and prod once the redesign is released. The admin panel can set the
+  parameter after its next deploy (no tool in `tools/` does); experiments
+  are console-only.
 
 - **Universal Links / App Links** (2026-11-29, later): web links such as a
   shared program opening the app there. Needs a domain (Firebase Hosting can
@@ -1015,10 +1027,12 @@ Looks and screen text are in the studio and ARB files.
   approval. A successful restore closes the paywall; the result shows in a
   snackbar.
 - **Trial timeline**: while the selected plan has a trial (no win-back),
-  every paywall shows in place of the benefits: today (Premium unlocks),
-  two days before the end "we'll remind you" (only while the app may
-  notify and the trial is longer than that), and the day the price is
-  charged. Its button reads "Try for" zero in the plan's currency.
+  every paywall shows it under the benefits, which always show: today
+  (full access), two days before the end "we remind you" (only while the
+  app may notify and the trial is longer than that), and the day the price
+  is charged with the price per period. Dates are short, with the year
+  only when it is not this year's. Its button reads "Try for" zero in the
+  plan's currency.
 - **Trial reminder**: a purchase starting a trial schedules one local
   notification two days before the trial ends at 10:00 (none without
   notification permission or for a trial of two days or less), in the
@@ -1060,6 +1074,19 @@ Looks and screen text are in the studio and ARB files.
     Config is fetched for every user regardless: an opted-out user gets a
     layout but is never measured, and the privacy policy says so. Parameter
     and experiment are set up in the console.
+- **Paywall benefits A/B test**: string `paywall_benefits` = `rows`
+  (default; empty or unknown = rows) or `table`, fetched and kept per
+  session like `paywall_layout`, crossed with it; both events carry
+  {`benefits`}. Debug fake store: "Paywall benefits" row; the admin panel's
+  App settings lists it under Paywall.
+  - Rows: strength, smart progression, recovery, pictured. The row answering
+    the onboarding obstacle comes first and is tagged "You said: …"
+    (`benefitOrder`: progress or motivation strength, don't know what or
+    form progression, time recovery); without an obstacle (any paywall
+    after a restart) that order, untagged.
+  - Table: Free against Premium; the free program count comes from the
+    catalogue (a row without the number while it loads), the limit from
+    `freeProgramLimit`.
 - **Store set-up**. App Store: group "GetWorkout Premium" with
   `getworkout.premium.monthly` (7.99 USD) and `getworkout.premium.yearly`
   (39.99 USD, 7-day free trial), 175 territories, equalized prices; Paid
@@ -1484,7 +1511,15 @@ Decided 2026-12-01 for Group 16; looks in
     returns to the question): what the app does about the obstacle, how
     the level progresses, what that many days give, and the exercises the
     equipment allows (counted from the catalogue once loaded, else without
-    a number).
+    a number). Each names the answer ("You said: …") over a title and
+    three numbered steps; no paragraph. A step only promises what the app
+    does today (the rest timer on the lock screen, reminders at a chosen
+    time, records marked, a target from the last sets); one that stops
+    being true is reworded in the same change.
+  - Sample figures on a stage (welcome, info pages, tour, paywall hero:
+    "62.5 kg × 8", the e1RM line) are fixed illustrations per locale
+    (`StageSamples`), in the user's weight unit once known, kg before;
+    never the user's data.
   - Target weight: while it differs from the weight, a card under the ruler
     estimates the date at the calories calculator's pace (0.5 kg a week
     down, 0.25 up; 1 lb and 0.5 lb for pound users), in whole weeks, marked
@@ -1501,6 +1536,13 @@ Decided 2026-12-01 for Group 16; looks in
     them. The generator's equipment question is the same.
   - After the last question, "plan being prepared" ticks the answers for
     about 3 s and moves on once the recommendation is known or known absent.
+    Its lines (`PlanAnswers.preparingLines`): goal, level, equipment with
+    its doable exercise count, obstacle, each over what the plan does
+    about it, then the program's name ("Choosing your program…" until
+    known); an answer missing after a restart drops its line, the
+    equipment's too until the exercises are read. The title counts the
+    catalogue's exercises once read. The program's muscles fill in on the
+    body model as the checklist runs, once its days are read.
     The first choice on the plan page (or, with nothing to suggest, right
     away) goes through a three-page tour, the permission steps and the
     onboarding paywall; a later choice (after the days sheet was closed, a
@@ -1518,18 +1560,26 @@ Decided 2026-12-01 for Group 16; looks in
     asked; Android refused asks again), otherwise opens the store's or app's
     settings; Skip moves on. While a step waits on the system prompt
     neither button takes a tap, so a slow prompt is never asked twice.
-  - Plan page: the recommended program with its muscles on the body model
-    (main and assisting), why it fits (the user's goal, days and equipment
-    set it matches; unmatched answers left out) and its first day's first
-    three exercises with how many more follow; each opens its page as a
-    preview (motion, How to do it, Details; no favourite, menu or
+  - Plan page: a stage with the program's name, the answers as chips
+    (plus Premium on a locked program), its week and three figures
+    (`planHeader`): the week places the program's days as the training
+    days sheet's default would, each by its name's initials and numbers
+    ("U1"); minutes per workout and weeks come from the card, each shown
+    only when the card has it; sets a week are the read days' sets summed,
+    each day once (Weekly volume's count), shown once the days are read.
+    Under it: why it fits (`PlanAnswers.fitLines`: the goal, days and
+    equipment set it matches, the level only beside matched days,
+    unmatched answers left out, then the obstacle's line), its sets per
+    muscle on the body model (main and assisting) and its first day's
+    first three exercises with how many more follow; each opens its page
+    as a preview (motion, How to do it, Details; no favourite, menu or
     Performance, so nothing leaves onboarding); no
-    "Not now". Continue with this plan asks the training days after the
+    "Not now". Start this plan asks the training days after the
     onboarding paywall, then saves a copy among the user's programs, starts
     it and lands on Today; an existing copy opens instead. With the days not
     loaded yet it keeps the copy unstarted and opens its page, which starts
     it. See other programs goes to the catalogue. On a
-    locked premium program Continue opens the paywall: subscribed, it waits
+    locked premium program Start this plan opens the paywall: subscribed, it waits
     until it unlocks, then saves and goes on. If the server has not unlocked
     it by the end of the detail cubit's retries (~14 s; the webhook can take
     longer, the fake store never reaches it), or the days cannot load, it
@@ -2986,10 +3036,11 @@ Dashboard rather than a separate tool.
   the Functions secret `SUPPORT_GMAIL_APP_PASSWORD`, also in the keychain
   under that name.
 - **App settings** (`/app-settings`): the app's Remote Config keys in two
-  groups: Paywall (`paywall_layout`) and Update and maintenance
+  groups: Paywall (`paywall_layout`, `paywall_benefits`) and Update and maintenance
   (`maintenance`, `maintenance_message` and the four version keys, checked as
   versions). Apps fetch within 12 hours.
-  - `paywall_layout` stays editable while its A/B test runs; the page warns a
+  - `paywall_layout` and `paywall_benefits` stay editable while their A/B
+    tests run; the page warns a
     change also reaches users outside the test, since A/B Testing's
     experiments are not in the template.
   - A key on the in-app default shows the app's default; editing publishes an
