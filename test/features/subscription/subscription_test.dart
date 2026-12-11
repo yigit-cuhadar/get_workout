@@ -119,19 +119,19 @@ void main() {
       expect(row.terms, l10n.purchaseTerms(yearly));
     });
 
-    test('a tile has the price, then the trial or the billing', () {
+    test('a tile has the price, its month and the trial, and the saving', () {
       final yearlyTile = l10n.paywallPlan(
         yearly,
         PaywallLayout.cards,
         monthly: monthly,
       );
       expect(yearlyTile.price, r'$39.99');
-      expect(yearlyTile.detail, '7 days free');
-      expect(yearlyTile.tag, isNull);
-      expect(
-        l10n.paywallPlan(monthly, PaywallLayout.cards).detail,
-        'billed monthly',
-      );
+      expect(yearlyTile.detail, '\$3.33 a month\n7 days free');
+      expect(yearlyTile.tag, 'Save 58%');
+      expect(l10n.paywallPlan(yearly, PaywallLayout.cards).tag, isNull);
+      final monthlyTile = l10n.paywallPlan(monthly, PaywallLayout.cards);
+      expect(monthlyTile.detail, 'per month');
+      expect(monthlyTile.tag, isNull);
       const lifetime = Plan(
         id: 'l',
         period: PlanPeriod.lifetime,
@@ -186,7 +186,8 @@ void main() {
           PaywallLayout.cards,
           monthly: monthly,
         );
-        expect(tile.detail, '1 month free');
+        expect(tile.detail, '\$3.33 a month\n1 month free');
+        expect(tile.tag, 'Save 58%');
         expect(tile.offer, row.offer);
         final single = l10n.paywallPlan(
           lapsed,
@@ -250,7 +251,7 @@ void main() {
         expect(l10n.purchaseButton(intro), r'Start for $0.99');
         expect(
           l10n.paywallPlan(intro, PaywallLayout.cards).detail,
-          r'$0.99 per month for 3 months',
+          'per month\n\$0.99 per month for 3 months',
         );
         final terms = l10n.purchaseTerms(intro);
         expect(

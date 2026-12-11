@@ -22,9 +22,10 @@ extension SubscriptionText on AppLocalizations {
   };
 
   /// [plan] worded for the paywall's [layout]. Beside a [monthly] plan, a
-  /// yearly row says what it costs a month and what it saves. A win-back
-  /// offer (W2) tags the plan in every layout and takes the trial's place
-  /// in its lines.
+  /// yearly row or card says what it saves; a yearly plan says what it
+  /// costs a month. A card's second line is its trial, intro price or
+  /// win-back offer. A win-back offer (W2) tags the plan in every layout
+  /// and takes the trial's place in its lines.
   SubscriptionPlan paywallPlan(
     Plan plan,
     PaywallLayout layout, {
@@ -44,29 +45,28 @@ extension SubscriptionText on AppLocalizations {
         detail: plan.period == PlanPeriod.yearly
             ? paywallAMonth(_perMonth(plan))
             : null,
-        tag: switch ((plan.period, monthly)) {
-          (PlanPeriod.yearly, final monthly?) when _saving(plan, monthly) > 0 =>
-            paywallSave(_saving(plan, monthly)),
-          _ => null,
-        },
+        tag: _saveTag(plan, monthly),
         offer: offer,
       ),
       PaywallLayout.cards => SubscriptionPlan(
         name: planName(plan),
         price: plan.price,
         terms: terms,
+        tag: _saveTag(plan, monthly),
         offer: offer,
-        detail:
-            winBack ??
-            (trial != null
-                ? paywallCardTrial(offerPeriod(trial))
-                : plan.intro != null
-                ? introOffer(plan.intro!)
-                : switch (plan.period) {
-                    PlanPeriod.monthly => paywallBilledMonthly,
-                    PlanPeriod.yearly => paywallBilledYearly,
-                    PlanPeriod.lifetime => paywallCardOnce,
-                  }),
+        detail: [
+          switch (plan.period) {
+            PlanPeriod.monthly => paywallCardPerMonth,
+            PlanPeriod.yearly => paywallAMonth(_perMonth(plan)),
+            PlanPeriod.lifetime => paywallCardOnce,
+          },
+          ?(winBack ??
+              (trial != null
+                  ? paywallCardTrial(offerPeriod(trial))
+                  : plan.intro == null
+                  ? null
+                  : introOffer(plan.intro!))),
+        ].join('\n'),
       ),
       PaywallLayout.single => SubscriptionPlan(
         name: winBack != null
@@ -92,6 +92,15 @@ extension SubscriptionText on AppLocalizations {
     locale: localeName,
     name: plan.currencyCode,
   ).format(plan.priceAmount / 12);
+
+  /// "Save 58%" on a yearly [plan] that saves against twelve months of
+  /// [monthly].
+  String? _saveTag(Plan plan, Plan? monthly) =>
+      switch ((plan.period, monthly)) {
+        (PlanPeriod.yearly, final monthly?) when _saving(plan, monthly) > 0 =>
+          paywallSave(_saving(plan, monthly)),
+        _ => null,
+      };
 
   /// How much a yearly [plan] saves against twelve months of [monthly], in
   /// whole percent.

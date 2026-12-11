@@ -54,7 +54,7 @@ void main() {
 
     expect(paywall(tester)?.moment, PaywallMoment.appOpen);
     expect(find.bySemanticsLabel('Close'), findsNothing);
-    expect(find.text('Restore purchases'), findsOneWidget);
+    expect(find.text('Restore'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(paywall(tester), isNotNull);

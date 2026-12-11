@@ -38,9 +38,10 @@ void main() {
   testWidgets('Get Premium lists Yearly first and selected', (tester) async {
     await openPaywall(tester);
 
-    final yearly = tester.getTopLeft(planText(r'$39.99 / year'));
-    final monthly = tester.getTopLeft(find.text(r'$7.99 / month'));
-    expect(yearly.dy, lessThan(monthly.dy));
+    // The default layout's cards, side by side.
+    final yearly = tester.getTopLeft(planText(r'$39.99'));
+    final monthly = tester.getTopLeft(find.text(r'$7.99'));
+    expect(yearly.dx, lessThan(monthly.dx));
     // The purchase button is the yearly plan's trial.
     expect(find.text(r'Try for $0'), findsOneWidget);
     expect(button(tester, r'Try for $0').onPressed, isNotNull);
@@ -70,7 +71,7 @@ void main() {
   ) async {
     await openPaywall(tester);
 
-    await tapText(tester, 'Restore purchases');
+    await tapText(tester, 'Restore');
 
     expect(find.text('Nothing to restore.'), findsOneWidget);
     expect(find.byType(PaywallPage), findsOneWidget);
@@ -119,8 +120,8 @@ void main() {
   });
 
   for (final layout in ['a', 'b', 'c']) {
-    testWidgets('layout $layout shows the benefits as rows over the yearly '
-        "trial's timeline, and the benefits alone for a plan without one", (
+    testWidgets('layout $layout shows the benefits as rows and the yearly '
+        "trial's timeline, and no timeline for a plan without one", (
       tester,
     ) async {
       await openProfile(tester);
@@ -167,14 +168,7 @@ void main() {
     expect((table.first, table.second), ('Free', 'Premium'));
     expect(
       [for (final row in table.features) (row.first, row.second)],
-      [
-        (true, true),
-        (true, true),
-        (false, true),
-        (false, true),
-        (false, true),
-        (false, true),
-      ],
+      [(true, true), (false, true), (false, true), (false, true)],
     );
   });
 }

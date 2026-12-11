@@ -2486,13 +2486,15 @@ void main() {
 
       await tapVisible(tester, 'Get Premium');
       expect(find.byType(PaywallPage), findsOneWidget);
-      expect(find.text(r'$7.99 / month'), findsOneWidget);
-      expect(planText(r'$39.99 / year'), findsOneWidget);
+      // The default layout: cards.
+      expect(find.text(r'$7.99'), findsOneWidget);
+      expect(planText(r'$39.99'), findsOneWidget);
       expect(find.text('Save 58%'), findsOneWidget);
-      expect(find.text(r'$3.33 a month'), findsOneWidget);
-      expect(find.text('Restore purchases'), findsOneWidget);
-      expect(find.text('Terms of Use'), findsOneWidget);
-      expect(find.text('Privacy Policy'), findsOneWidget);
+      expect(find.text('\$3.33 a month\n7 days free'), findsOneWidget);
+      expect(find.text('per month'), findsOneWidget);
+      expect(find.text('Restore'), findsOneWidget);
+      expect(find.text('Terms'), findsOneWidget);
+      expect(find.text('Privacy'), findsOneWidget);
 
       await tapVisible(tester, r'Try for $0');
 
@@ -2501,7 +2503,7 @@ void main() {
       expect(find.textContaining('Free trial until'), findsOneWidget);
       verify(
         () => paywallTelemetry.logEvent('paywall_view', {
-          'layout': 'a',
+          'layout': 'b',
           'benefits': 'rows',
           'moment': 'user',
         }),
@@ -2509,22 +2511,22 @@ void main() {
       verify(
         () => paywallTelemetry.logEvent('paywall_purchase', {
           'plan': 'yearly',
-          'layout': 'a',
+          'layout': 'b',
           'benefits': 'rows',
           'moment': 'user',
         }),
       ).called(1);
     });
 
-    testWidgets('layout B shows the plans as cards', (tester) async {
+    testWidgets('layout A shows the plans as rows', (tester) async {
       await openProfileAsFreeGuest(tester);
-      remoteConfig.values['paywall_layout'] = 'b';
+      remoteConfig.values['paywall_layout'] = 'a';
 
       await tapVisible(tester, 'Get Premium');
-      expect(find.text(r'$7.99'), findsOneWidget);
-      expect(find.text(r'$39.99'), findsOneWidget);
-      expect(find.text('7 days free'), findsOneWidget);
-      expect(planText(r'$39.99 / year'), findsNothing);
+      expect(find.text(r'$7.99 / month'), findsOneWidget);
+      expect(planText(r'$39.99 / year'), findsOneWidget);
+      expect(find.text('Save 58%'), findsOneWidget);
+      expect(find.text(r'$3.33 a month'), findsOneWidget);
 
       await tester.ensureVisible(find.text('Monthly'));
       await tester.pump();
@@ -2533,7 +2535,7 @@ void main() {
       expect(find.text('Subscribe'), findsOneWidget);
       verify(
         () => paywallTelemetry.logEvent('paywall_view', {
-          'layout': 'b',
+          'layout': 'a',
           'benefits': 'rows',
           'moment': 'user',
         }),
@@ -2587,12 +2589,12 @@ void main() {
         scrollable: page,
       );
       await tester.scrollUntilVisible(
-        find.text('Restore purchases'),
+        find.text('Restore'),
         200,
         scrollable: page,
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Restore purchases'));
+      await tester.tap(find.text('Restore'));
       await tester.pumpAndSettle();
       expect(find.text('Nothing to restore.'), findsOneWidget);
     });
@@ -2607,7 +2609,7 @@ void main() {
       expect(find.text('Subscribe'), findsOneWidget);
 
       store.failure = null;
-      await tapVisible(tester, 'Restore purchases');
+      await tapVisible(tester, 'Restore');
 
       expect(find.text('Nothing to restore.'), findsOneWidget);
       expect(find.text("Couldn't load plans"), findsOneWidget);
