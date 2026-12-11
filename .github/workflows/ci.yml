@@ -28,6 +28,7 @@ jobs:
           forge="https://raw.githubusercontent.com/yigit-cuhadar/MobileAppForge/$ref"
           curl -fsSL "$forge/AGENTS.md" -o "$RUNNER_TEMP/AGENTS.md"
           curl -fsSL "$forge/tools/docs_check.py" | python3 - . --rules "$RUNNER_TEMP/AGENTS.md"
+          if [ -d lib/l10n ]; then curl -fsSL "$forge/tools/arb_check.py" | python3 - lib/l10n; fi
       - name: Validate content
         run: dart run tool/validate_content.dart
       - name: Test

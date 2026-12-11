@@ -38,18 +38,21 @@ class NotificationsModule implements FeatureModule {
   @override
   void register(GetIt sl) {
     final taps = NotificationTaps();
+    // At start, before any user's settings: the phone's language.
+    final l10n = localizationsIn(AppLanguage.automatic);
+    // Also the channel of pushes shown in front of the app: the manifest
+    // names it FCM's default.
+    final channel = NotificationChannel(
+      id: 'workout',
+      name: l10n.notificationChannelName,
+      description: l10n.notificationChannelDescription,
+      importance: Importance.high,
+    );
     sl
       ..registerSingleton(taps)
       ..registerSingletonAsync<Notifications>(() async {
-        // At start, before any user's settings: the phone's language.
-        final l10n = localizationsIn(AppLanguage.automatic);
         final notifications = LocalNotifications(
-          channel: NotificationChannel(
-            id: 'workout',
-            name: l10n.notificationChannelName,
-            description: l10n.notificationChannelDescription,
-            importance: Importance.high,
-          ),
+          channel: channel,
           // The workout in progress and its rests on the lock screen; its
           // id is from when it showed rests only. Default importance: lower
           // ones may be hidden there. Silent, unlike `workout`.
@@ -136,6 +139,7 @@ class NotificationsModule implements FeatureModule {
         segments: const [AnnouncementTopics.free, AnnouncementTopics.premium],
       ),
       notificationId: _announcementNotificationId,
+      channel: channel,
       tapPayload: NotificationPayloads.announcement,
     ).register(sl);
   }

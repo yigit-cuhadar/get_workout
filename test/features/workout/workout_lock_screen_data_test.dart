@@ -4,6 +4,7 @@ import 'package:forge_live_activity/forge_live_activity.dart';
 import 'package:forge_notifications/forge_notifications.dart';
 import 'package:get_workout/features/workout/data/android_workout_lock_screen.dart';
 import 'package:get_workout/features/workout/data/ios_workout_lock_screen.dart';
+import 'package:get_workout/features/workout/domain/workout_end_notice.dart';
 import 'package:get_workout/features/workout/domain/workout_lock_screen.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -65,6 +66,7 @@ void main() {
   setUpAll(() {
     registerFallbackValue(DateTime(2000));
     registerFallbackValue(<String, Object?>{});
+    registerFallbackValue(Duration.zero);
   });
 
   group('Android', () {
@@ -387,7 +389,7 @@ void main() {
     });
 
     test('stopwatch presses become actions too', () async {
-      when(activity.presses).thenAnswer(
+      when(() => activity.presses(maxAge: any(named: 'maxAge'))).thenAnswer(
         (_) => Stream.fromIterable([
           for (final action in ['pause', 'resume', 'stop'])
             LiveActivityPress(
@@ -407,12 +409,21 @@ void main() {
       );
     });
 
+    test('presses are kept as long as a workout can stay open', () async {
+      when(() => activity.presses(maxAge: any(named: 'maxAge')))
+          .thenAnswer((_) => const Stream.empty());
+
+      await ios.restActions().toList();
+
+      verify(() => activity.presses(maxAge: workoutIdleLimit)).called(1);
+    });
+
     test('rest presses become rest actions, answered when handled; '
         'unknown ones are answered and dropped', () async {
       final handled = <String>[];
       LiveActivityPress press(String action) =>
           LiveActivityPress(action, onHandled: () => handled.add(action));
-      when(activity.presses).thenAnswer(
+      when(() => activity.presses(maxAge: any(named: 'maxAge'))).thenAnswer(
         (_) => Stream.fromIterable([press('extend'), press('unknown')]),
       );
 

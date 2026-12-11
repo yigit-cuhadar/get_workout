@@ -145,7 +145,7 @@ void main() {
       await gate?.future;
       return const Ok(null);
     });
-    when(() => announcements(any())).thenAnswer((_) async => const Ok(null));
+    when(() => announcements(any())).thenAnswer((_) async => const Ok(true));
   });
 
   tearDown(() async {
@@ -650,7 +650,7 @@ void main() {
 
     test('allowing does not wait for announcements to be followed', () async {
       allowed = false;
-      final following = Completer<Result<void>>();
+      final following = Completer<Result<bool>>();
       when(() => announcements(any())).thenAnswer((_) => following.future);
       final cubit = build();
       await pumpEventQueue();
@@ -659,7 +659,7 @@ void main() {
 
       await pumpEventQueue();
       verify(() => announcements(_en)).called(1);
-      following.complete(const Ok(null));
+      following.complete(const Ok(true));
       await cubit.close();
     });
 
@@ -714,6 +714,27 @@ void main() {
       await cubit.resumed();
 
       verify(() => announcements(_en)).called(2);
+      await cubit.close();
+    });
+
+    test('a follow without an APNs token is tried again on resume', () async {
+      when(() => announcements(any())).thenAnswer((_) async => const Ok(false));
+      final cubit = build();
+      await pumpEventQueue();
+
+      await cubit.resumed();
+
+      verify(() => announcements(_en)).called(2);
+      await cubit.close();
+    });
+
+    test('a follow that took is not repeated on resume', () async {
+      final cubit = build();
+      await pumpEventQueue();
+
+      await cubit.resumed();
+
+      verify(() => announcements(_en)).called(1);
       await cubit.close();
     });
 
@@ -783,11 +804,11 @@ void main() {
     });
 
     test('topic changes of two Premium states never overlap', () async {
-      final first = Completer<Result<void>>();
+      final first = Completer<Result<bool>>();
       var calls = 0;
       when(() => announcements(any())).thenAnswer((_) {
         calls++;
-        return calls == 1 ? first.future : Future.value(const Ok(null));
+        return calls == 1 ? first.future : Future.value(const Ok(true));
       });
       final cubit = build();
       await pumpEventQueue();
@@ -796,7 +817,7 @@ void main() {
       await pumpEventQueue();
       expect(calls, 1, reason: 'waits for the first follow');
 
-      first.complete(const Ok(null));
+      first.complete(const Ok(true));
       await pumpEventQueue();
       expect(calls, 2);
       await cubit.close();

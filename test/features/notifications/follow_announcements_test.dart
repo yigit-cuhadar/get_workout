@@ -15,7 +15,7 @@ void main() {
     topics = MockTopicRepository();
     follow = FollowAnnouncements(topics);
     when(() => topics.follow(any(), segment: any(named: 'segment')))
-        .thenAnswer((_) async => const Ok(null));
+        .thenAnswer((_) async => const Ok(true));
   });
 
   test('while Premium is unknown it follows the language only', () async {
@@ -32,6 +32,16 @@ void main() {
       () => topics.follow('en', segment: 'free'),
       () => topics.follow('en', segment: 'premium'),
     ]);
+  });
+
+  test('says whether anything was followed', () async {
+    when(() => topics.follow(any(), segment: any(named: 'segment')))
+        .thenAnswer((_) async => const Ok(false));
+
+    expect(
+      await follow((language: 'en', premium: null)),
+      isA<Ok<bool>>().having((ok) => ok.value, 'value', false),
+    );
   });
 
   test('names the topics sendAnnouncement sends to', () {

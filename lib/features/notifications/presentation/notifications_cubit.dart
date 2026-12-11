@@ -182,8 +182,11 @@ class NotificationsCubit extends NotificationAccessCubit {
     if (_followed == audience) return;
     _followed = audience;
     final result = await _followAnnouncements(audience);
+    if (result case Ok(value: true)) return;
+    // Failed, or iOS had no APNs token yet and nothing was followed: the
+    // next resume tries again.
+    _followed = null;
     if (result.failureOrNull case final failure?) {
-      _followed = null;
       Log.e('notifications', 'announcements not followed: ${failure.message}');
     }
   }

@@ -196,6 +196,10 @@ class RestTimerCubit extends Cubit<RestTimerState> {
   /// tick.
   int? _restTotalS;
 
+  /// When the current rest started in this run of the app; null for one
+  /// that came with the loaded workout, so from before.
+  DateTime? _restSince;
+
   /// The workout as last seen, to tell which set was ticked.
   Workout? _seen;
 
@@ -231,8 +235,7 @@ class RestTimerCubit extends Cubit<RestTimerState> {
   int _lockScreenSync = 0;
 
   /// Whether the latest lock screen call failed (e.g. Live Activities off).
-  /// The same content is not tried again until the app shows again, and the
-  /// failure is logged once until a call succeeds.
+  /// The failure is logged once until a call succeeds.
   bool _lockScreenFailing = false;
 
   /// Lock screen calls run one after another, so the last one wins.
@@ -256,6 +259,11 @@ class RestTimerCubit extends Cubit<RestTimerState> {
       return;
     }
     _restTotalS = _totalAfter(_rest, workout.rest);
+    if (!_workoutLoaded) {
+      _restSince = null;
+    } else if (_isNewRest(_rest, workout.rest)) {
+      _restSince = _clock();
+    }
     _rest = workout.rest;
     _settleNotification();
     _tick();
@@ -305,16 +313,22 @@ class RestTimerCubit extends Cubit<RestTimerState> {
     _syncLockScreen();
   }
 
+  /// Whether [next] is another rest than [previous], not the same one
+  /// moved (±15 s, or unlinked from its set).
+  static bool _isNewRest(Rest? previous, Rest? next) =>
+      next != null &&
+      (previous == null ||
+          (next.after != previous.after && next.after != null));
+
   /// The whole of [next] once it replaces [previous]: the same rest moved
-  /// (±15 s, or unlinked from its set) keeps its start; any other counts
-  /// from its first tick (null).
+  /// keeps its start; any other counts from its first tick (null).
   int? _totalAfter(Rest? previous, Rest? next) {
     final total = _restTotalS;
     if (total == null ||
         previous == null ||
         next == null ||
-        state.phase != RestPhase.running ||
-        (next.after != previous.after && next.after != null)) {
+        _isNewRest(previous, next) ||
+        state.phase != RestPhase.running) {
       return null;
     }
     final moved = total + next.endsAt.difference(previous.endsAt).inSeconds;
@@ -324,7 +338,9 @@ class RestTimerCubit extends Cubit<RestTimerState> {
   /// A rest button on the lock screen, pressed maybe before the app ran:
   /// applied once the workout is loaded, and handled once the rest
   /// notification follows the moved rest, as the app may be put back to
-  /// sleep as soon as the press is handled.
+  /// sleep as soon as the press is handled. A rest button counts only for
+  /// the rest that ran when it was pressed: none for a press on a stale
+  /// activity, after the rest ended, or before the current rest began.
   Future<void> _onRestPress(LockScreenRestPress press) async {
     try {
       if (_workout.state.status == WorkoutStatus.loading) {
@@ -334,12 +350,16 @@ class RestTimerCubit extends Cubit<RestTimerState> {
       }
       if (isClosed) return;
       switch (press.action) {
-        case LockScreenRestAction.shorten:
+        case LockScreenRestAction.shorten when _restRanAt(press.at):
           _workout.shortenRest();
-        case LockScreenRestAction.extend:
+        case LockScreenRestAction.extend when _restRanAt(press.at):
           _workout.extendRest();
-        case LockScreenRestAction.skip:
+        case LockScreenRestAction.skip when _restRanAt(press.at):
           _workout.skipRest();
+        case LockScreenRestAction.shorten ||
+            LockScreenRestAction.extend ||
+            LockScreenRestAction.skip:
+          return;
         case LockScreenRestAction.pause:
           _workout.pauseStopwatch(at: press.at);
         case LockScreenRestAction.resume:
@@ -353,6 +373,16 @@ class RestTimerCubit extends Cubit<RestTimerState> {
     } finally {
       press.handled();
     }
+  }
+
+  /// Whether the current rest is the one that ran at [at]. Read from the
+  /// workout itself, which an earlier press may just have moved.
+  bool _restRanAt(DateTime at) {
+    final rest = _workout.state.rest;
+    final since = _restSince;
+    return rest != null &&
+        rest.endsAt.isAfter(at) &&
+        (since == null || !since.isAfter(at));
   }
 
   /// Puts the workout in progress, or its running rest, on the lock
@@ -475,11 +505,13 @@ class RestTimerCubit extends Cubit<RestTimerState> {
     _settleNotification();
   }
 
-  /// The app is in front again.
+  /// The app is in front again. What the lock screen shows is shown again
+  /// even when unchanged: the user may have swiped the Live Activity away,
+  /// or iOS ended it, and only a show from the front brings it back.
   void shown() {
     _hidden = false;
     _settleNotification();
-    if (_lockScreenFailing) _lockScreenKnown = false;
+    _lockScreenKnown = false;
     _tick();
   }
 

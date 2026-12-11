@@ -124,6 +124,9 @@ class SubscriptionModule implements FeatureModule {
 
   @override
   void register(GetIt sl) {
+    // Without `customerCenter: true` Manage subscription opens the store's
+    // page; it is turned on with Customer Center's setup in RevenueCat
+    // (SPEC › Open › Waits on the owner).
     PurchasesModule(
       entitlementId: premiumEntitlementId,
       backend: backend,

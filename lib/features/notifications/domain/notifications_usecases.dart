@@ -25,13 +25,14 @@ class SyncReminders implements UseCase<void, ReminderSync> {
 
 /// Takes the announcements of [AnnouncementAudience]'s language, and once
 /// the Premium state is known, of the free or the Premium users, leaving
-/// the other and every other language's.
-class FollowAnnouncements implements UseCase<void, AnnouncementAudience> {
+/// the other and every other language's. False when nothing was followed
+/// (iOS has no APNs token yet).
+class FollowAnnouncements implements UseCase<bool, AnnouncementAudience> {
   const FollowAnnouncements(this._topics);
   final TopicRepository _topics;
 
   @override
-  Future<Result<void>> call(AnnouncementAudience audience) => _topics.follow(
+  Future<Result<bool>> call(AnnouncementAudience audience) => _topics.follow(
     audience.language,
     segment: switch (audience.premium) {
       null => null,
