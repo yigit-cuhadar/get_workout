@@ -64,8 +64,8 @@ Updated 2026-12-11. Keep this block and Open true with every change.
   forge_functions v0.112.0 with the RevenueCat-synced webhook), then
   v0.113.0 (`0999d07`: admin Premium for users RevenueCat has not seen,
   Last change shown empty when there is none, the Users table when
-  narrow); not deployed or checked on a device yet (Open › An agent can
-  do now).
+  narrow); both deployed to dev and prod (functions and admin panel,
+  2026-12-11), not checked on a device yet (Open › An agent can do now).
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
@@ -305,21 +305,16 @@ behaviour and traps are under Feature notes.
 - **Onboarding rework in the studio** (2026-12-11): the obstacle question,
   info pages, target-weight card, "plan being prepared", plan page, tour
   and trial timeline are not drawn in `design/studio.html` yet.
-- **Forge v0.112.0 on devices and in Functions** (2026-12-11): deploy
-  `functions/` (now forge_functions v0.112.0, from v0.71.0: the synced
-  webhook, `adminSyncPremium`, `dashboardBilling`) to dev, then prod:
-  `firebase deploy --only functions --project getworkout-dev` (then
-  `getworkout-prod`) from the app root; and the admin panel
-  (`tool/deploy_admin.sh <dev|prod>`), which calls the two new callables.
-  Then the device checks: announcements followed on the resume after the
-  APNs token arrived (allow, then background and back); the Live Activity:
-  a rest button pressed after the rest's stale date changes nothing,
-  swiped away then back to the app it returns, a press with the app killed
-  applies when the app is opened within 4 h (`workoutIdleLimit`) and is
-  dropped after; Manage subscription opens the store's page. v0.113.0's
-  functions (`adminGrantPremium` and `adminRevokePremium` for customers
-  RevenueCat has not seen) and admin panel need the same deploy to dev,
-  then prod (the Architect).
+- **Forge v0.112.0 and v0.113.0 on devices and in the panels**
+  (2026-12-11): their functions and admin panel are deployed to dev and
+  prod. Left, the device checks: announcements followed on the resume
+  after the APNs token arrived (allow, then background and back); the
+  Live Activity: a rest button pressed after the rest's stale date
+  changes nothing, swiped away then back to the app it returns, a press
+  with the app killed applies when the app is opened within 4 h
+  (`workoutIdleLimit`) and is dropped after; Manage subscription opens
+  the store's page. In the panels: Sync from RevenueCat and the refunds
+  and billing issues card.
 - **Firebase custom dimension `obstacle`** (2026-12-11): register the
   `onboarding_obstacle` event's `obstacle` parameter as an event-scoped
   custom dimension, so reports can split by it.
