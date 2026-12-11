@@ -7,6 +7,7 @@ import '../../cardio/domain/cardio_type.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../profile/domain/obstacle.dart';
 import '../../programs/domain/program.dart';
+import '../../subscription/domain/paywall_benefits.dart';
 import '../../subscription/domain/paywall_moment.dart';
 import '../../workout/domain/exercise_stats.dart';
 
@@ -234,10 +235,12 @@ class Analytics implements AccountEvents {
   /// of the store's [offering] (null: the store named none).
   Future<void> paywallView({
     required PaywallLayout layout,
+    required PaywallBenefits benefits,
     required PaywallMoment? moment,
     required String? offering,
   }) => _log('paywall_view', {
     'layout': layout.code,
+    'benefits': benefits.code,
     'moment': _moment(moment),
     'offering': ?offering,
   });
@@ -251,10 +254,12 @@ class Analytics implements AccountEvents {
   Future<void> paywallPurchase({
     required PlanPeriod plan,
     required PaywallLayout layout,
+    required PaywallBenefits benefits,
     required PaywallMoment? moment,
   }) => _log('paywall_purchase', {
     'plan': plan.name,
     'layout': layout.code,
+    'benefits': benefits.code,
     'moment': _moment(moment),
   });
 

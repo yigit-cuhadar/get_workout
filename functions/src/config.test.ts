@@ -47,6 +47,11 @@ describe("config", () => {
         valueType: "STRING",
         choices: ["a", "b", "c"],
       },
+      paywall_benefits: {
+        kind: "choice",
+        valueType: "STRING",
+        choices: ["rows", "table"],
+      },
       maintenance: { kind: "boolean", valueType: "BOOLEAN" },
       maintenance_message: { kind: "text", valueType: "STRING" },
       min_version_ios: { kind: "version", valueType: "STRING" },

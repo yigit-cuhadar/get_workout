@@ -17,7 +17,8 @@ import '../exercise_motion_cubit.dart';
 /// mistake's region ringed in danger. It starts from the recipe's view; one
 /// finger turns it and a pinch zooms. Two
 /// buttons in the stage's top corner pause and resume the loop and switch half
-/// speed; both hold while another clip is picked.
+/// speed; both hold while another clip is picked. Not [interactive], it
+/// only plays: no buttons, and touches pass through.
 class ExerciseMotionView extends StatefulWidget {
   const ExerciseMotionView({
     super.key,
@@ -25,12 +26,14 @@ class ExerciseMotionView extends StatefulWidget {
     required this.main,
     required this.secondary,
     required this.height,
+    this.interactive = true,
   });
 
   final MotionReady motion;
   final List<Muscle> main;
   final List<Muscle> secondary;
   final double height;
+  final bool interactive;
 
   @override
   State<ExerciseMotionView> createState() => _ExerciseMotionViewState();
@@ -93,6 +96,12 @@ class _ExerciseMotionViewState extends State<ExerciseMotionView> {
       groundParts: const {'floor', 'floor_mark', 'shadow'},
       markerColor: p.danger,
     );
+    if (!widget.interactive) {
+      return SizedBox(
+        height: widget.height,
+        child: IgnorePointer(child: viewer),
+      );
+    }
     return SizedBox(
       height: widget.height,
       child: Stack(

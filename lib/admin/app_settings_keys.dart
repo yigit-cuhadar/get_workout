@@ -1,6 +1,7 @@
 import 'package:forge_admin/forge_admin.dart';
 import 'package:forge_purchases/paywall.dart';
 
+import '../features/subscription/domain/paywall_benefits.dart';
 import '../features/subscription/domain/paywall_layout.dart';
 
 String _layoutLabel(PaywallLayout layout) => switch (layout) {
@@ -28,6 +29,19 @@ final settingGroups = [
       choices: {
         for (final layout in PaywallLayout.values)
           layout.code: _layoutLabel(layout),
+      },
+    ),
+    SettingSpec(
+      paywallBenefitsKey,
+      kind: SettingKind.choice,
+      appDefault: paywallBenefitsDefault,
+      description:
+          'Paywall benefits for new sessions: rows, or a Free / Premium '
+          'table. A running A/B test sets it for its own users.',
+      warning: 'A change also reaches users outside its A/B test.',
+      choices: {
+        for (final benefits in PaywallBenefits.values)
+          benefits.code: benefits.code,
       },
     ),
   ]),

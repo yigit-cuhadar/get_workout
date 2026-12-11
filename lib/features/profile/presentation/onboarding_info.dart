@@ -2,15 +2,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/widgets/stage_samples.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../exercises/domain/exercise.dart';
 import '../../exercises/domain/exercise_queries.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../exercises/presentation/exercise_catalogue_cubit.dart';
+import '../../exercises/presentation/widgets/exercise_stage_motion.dart';
 import '../../exercises/presentation/widgets/exercise_thumbnail.dart';
+import '../../programs/domain/calendar_date.dart';
+import '../../programs/domain/program_schedule.dart';
+import '../../settings/presentation/first_weekday.dart';
 import '../domain/obstacle.dart';
 import '../domain/user_profile.dart';
 import 'profile_form_cubit.dart';
+import 'profile_questions.dart';
+import '../../exercises/presentation/vocabulary_labels.dart';
 
 /// Display names of the obstacles.
 extension ObstacleLabels on AppLocalizations {
@@ -31,6 +38,15 @@ extension ObstacleLabels on AppLocalizations {
   };
 }
 
+/// The icon of each obstacle's choice.
+ForgeIconData obstacleIcon(Obstacle obstacle) => switch (obstacle) {
+  Obstacle.dontKnowWhat => ForgeIcons.help,
+  Obstacle.form => ForgeIcons.person,
+  Obstacle.motivation => ForgeIcons.emojiEvents,
+  Obstacle.progress => ForgeIcons.showChart,
+  Obstacle.time => ForgeIcons.timer,
+};
+
 /// Onboarding's obstacle question, answered into the [ProfileFormCubit]
 /// above it: one choice, each with a line on what it means.
 class ObstacleQuestionBody extends StatelessWidget {
@@ -49,6 +65,7 @@ class ObstacleQuestionBody extends StatelessWidget {
           selected: state.obstacle,
           title: l10n.obstacleName,
           subtitle: l10n.obstacleHint,
+          icon: obstacleIcon,
           onChanged: cubit.setObstacle,
         ),
       ),
@@ -56,75 +73,115 @@ class ObstacleQuestionBody extends StatelessWidget {
   }
 }
 
+/// The catalogue's exercises [owned] equipment can do, by popularity; null
+/// while the catalogue loads.
+List<Exercise>? watchDoable(BuildContext context, Set<Equipment> owned) {
+  final catalogue = context.select(
+    (ExerciseCatalogueCubit cubit) => switch (cubit.state) {
+      CatalogueReady(:final exercises) => exercises,
+      _ => null,
+    },
+  );
+  // Catalogue exercises come by popularity.
+  return catalogue == null ? null : doableExercises(catalogue, owned);
+}
+
+/// The most popular compound exercise of [doable], else its most popular.
+Exercise? leadExercise(List<Exercise>? doable) =>
+    doable?.where((e) => e.mechanic == Mechanic.compound).firstOrNull ??
+    doable?.firstOrNull;
+
 /// The page about the answer to [question] that onboarding shows before the
-/// next question ([ProfileFormState.hasInfo]): what the app does with it.
+/// next question ([ProfileFormState.hasInfo]): a real part of the app on
+/// the stage, the answer, and how the app goes about it in three steps.
+/// [page] lays the slide out; nothing shows while the answer is missing.
 class OnboardingInfo extends StatelessWidget {
-  const OnboardingInfo(this.question, {super.key});
+  const OnboardingInfo(this.question, {super.key, required this.page});
 
   final FormQuestion question;
+  final Widget Function(IntroSlide slide) page;
 
-  /// Exercise pictures shown with the equipment.
-  static const _pictures = 3;
-
-  static const double _iconSize = 64;
+  /// Exercise pictures in the equipment's grid.
+  static const _pictures = 6;
+  static const _pictureColumns = 3;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final state = context.read<ProfileFormCubit>().state;
     final answers = state.answers;
-    final owned = answers.equipment ?? const <Equipment>{};
-    final catalogue = context.select(
-      (ExerciseCatalogueCubit cubit) => switch (cubit.state) {
-        CatalogueReady(:final exercises) => exercises,
-        _ => null,
-      },
-    );
-    // Catalogue exercises come by popularity.
-    final doable = catalogue == null ? null : doableExercises(catalogue, owned);
-    Widget icon(ForgeIconData data) => ForgeIcon(
-      data,
-      size: _iconSize,
-      color: ForgeStyle.of(context).colors.accent,
-    );
+    final doable = watchDoable(context, answers.equipment ?? const {});
+    final firstWeekday = context.watchFirstWeekday();
     final slide = switch (question) {
       ObstacleQuestion() => switch (state.obstacle) {
-        final obstacle? => _obstacle(l10n, obstacle, doable, icon),
+        final obstacle? => _obstacle(l10n, obstacle, doable, answers),
         null => null,
       },
       FieldQuestion(:final field) => switch (field) {
         ProfileField.level => switch (answers.level) {
-          final level? => IntroSlide(
-            visual: icon(ForgeIcons.trendingUp),
-            title: switch (level) {
-              Level.beginner => l10n.levelInfoBeginnerTitle,
-              Level.intermediate => l10n.levelInfoIntermediateTitle,
-              Level.advanced => l10n.levelInfoAdvancedTitle,
-            },
-            body: switch (level) {
-              Level.beginner => l10n.levelInfoBeginnerBody,
-              Level.intermediate => l10n.levelInfoIntermediateBody,
-              Level.advanced => l10n.levelInfoAdvancedBody,
-            },
-          ),
+          final level? => _level(l10n, level),
           null => null,
         },
         ProfileField.daysPerWeek => switch (answers.daysPerWeek) {
           final days? => IntroSlide(
-            visual: _BigNumber('$days', l10n.daysInfoUnit(days)),
+            visual: Center(
+              child: StageWeek(
+                weekdays: weekdaysFrom(firstWeekday),
+                // The sheet's default: the program's days in turn.
+                training: {
+                  for (final (index, weekday)
+                      in ProgramSchedule.suggestedWeekdays(days).indexed)
+                    weekday: l10n.programDayDefault(index + 1),
+                },
+                restLabel: l10n.planWeekRest,
+              ),
+            ),
+            answer: l10n.onboardingYouSaid(l10n.profileDays(days)),
             title: _daysTitle(l10n, days),
-            body: _daysBody(l10n, days),
+            steps: [
+              (
+                title: l10n.infoDaysStep1(days),
+                detail: days == 2
+                    ? l10n.infoDaysStep1DetailTwo
+                    : l10n.infoDaysStep1Detail,
+              ),
+              (title: l10n.infoDaysStep2, detail: l10n.infoDaysStep2Detail),
+              (title: l10n.infoDaysStep3, detail: l10n.infoDaysStep3Detail),
+            ],
           ),
           null => null,
         },
         ProfileField.equipment => IntroSlide(
-          visual: doable == null
-              ? icon(ForgeIcons.fitnessCenter)
-              : ExercisePictures(doable.take(_pictures).toList()),
+          answer: switch (answers.equipment) {
+            final owned? => l10n.onboardingYouSaid(
+              l10n.ownedEquipmentName(owned),
+            ),
+            null => null,
+          },
+          visual: _EquipmentVisual(
+            pictures: doable?.take(_pictures).toList() ?? const [],
+            columns: _pictureColumns,
+            count: doable == null
+                ? null
+                : l10n.equipmentInfoCount(doable.length),
+          ),
           title: doable == null
               ? l10n.equipmentInfoTitle
               : l10n.equipmentInfoCount(doable.length),
-          body: l10n.equipmentInfoBody,
+          steps: [
+            (
+              title: l10n.infoEquipmentStep1,
+              detail: l10n.infoEquipmentStep1Detail,
+            ),
+            (
+              title: l10n.infoEquipmentStep2,
+              detail: l10n.infoEquipmentStep2Detail,
+            ),
+            (
+              title: l10n.infoEquipmentStep3,
+              detail: l10n.infoEquipmentStep3Detail,
+            ),
+          ],
         ),
         ProfileField.goal ||
         ProfileField.sex ||
@@ -134,42 +191,97 @@ class OnboardingInfo extends StatelessWidget {
         ProfileField.targetWeight => null,
       },
     };
-    return slide ?? const SizedBox.shrink();
+    return slide == null ? const SizedBox.shrink() : page(slide);
   }
+
+  static IntroSlide _level(AppLocalizations l10n, Level level) => IntroSlide(
+    visual: const Center(child: NextSetNote(next: true)),
+    answer: l10n.onboardingYouSaid(l10n.levelName(level)),
+    title: switch (level) {
+      Level.beginner => l10n.infoBeginnerTitle,
+      Level.intermediate => l10n.infoIntermediateTitle,
+      Level.advanced => l10n.infoAdvancedTitle,
+    },
+    steps: switch (level) {
+      Level.beginner => [
+        (title: l10n.infoBeginnerStep1, detail: l10n.infoBeginnerStep1Detail),
+        (title: l10n.infoBeginnerStep2, detail: l10n.infoBeginnerStep2Detail),
+        (title: l10n.infoBeginnerStep3, detail: l10n.infoBeginnerStep3Detail),
+      ],
+      Level.intermediate => [
+        (
+          title: l10n.infoIntermediateStep1,
+          detail: l10n.infoIntermediateStep1Detail,
+        ),
+        (
+          title: l10n.infoIntermediateStep2,
+          detail: l10n.infoIntermediateStep2Detail,
+        ),
+        (
+          title: l10n.infoIntermediateStep3,
+          detail: l10n.infoIntermediateStep3Detail,
+        ),
+      ],
+      Level.advanced => [
+        (title: l10n.infoAdvancedStep1, detail: l10n.infoAdvancedStep1Detail),
+        (title: l10n.infoAdvancedStep2, detail: l10n.infoAdvancedStep2Detail),
+        (title: l10n.infoAdvancedStep3, detail: l10n.infoAdvancedStep3Detail),
+      ],
+    },
+  );
 
   static IntroSlide _obstacle(
     AppLocalizations l10n,
     Obstacle obstacle,
     List<Exercise>? doable,
-    Widget Function(ForgeIconData icon) icon,
-  ) {
-    final picture = doable?.firstOrNull;
-    return IntroSlide(
-      visual: switch (obstacle) {
-        Obstacle.dontKnowWhat || Obstacle.form when picture != null =>
-          ExercisePictures([picture], side: ExercisePictures.large),
-        Obstacle.dontKnowWhat => icon(ForgeIcons.lightbulb),
-        Obstacle.form => icon(ForgeIcons.fitnessCenter),
-        Obstacle.motivation => icon(ForgeIcons.emojiEvents),
-        Obstacle.progress => icon(ForgeIcons.showChart),
-        Obstacle.time => icon(ForgeIcons.timer),
-      },
-      title: switch (obstacle) {
-        Obstacle.dontKnowWhat => l10n.obstacleInfoDontKnowTitle,
-        Obstacle.form => l10n.obstacleInfoFormTitle,
-        Obstacle.motivation => l10n.obstacleInfoMotivationTitle,
-        Obstacle.progress => l10n.obstacleInfoProgressTitle,
-        Obstacle.time => l10n.obstacleInfoTimeTitle,
-      },
-      body: switch (obstacle) {
-        Obstacle.dontKnowWhat => l10n.obstacleInfoDontKnowBody,
-        Obstacle.form => l10n.obstacleInfoFormBody,
-        Obstacle.motivation => l10n.obstacleInfoMotivationBody,
-        Obstacle.progress => l10n.obstacleInfoProgressBody,
-        Obstacle.time => l10n.obstacleInfoTimeBody,
-      },
-    );
-  }
+    UserProfile answers,
+  ) => IntroSlide(
+    visual: obstacleVisual(obstacle.answer, doable, answers.daysPerWeek),
+    answer: l10n.onboardingYouSaid(l10n.obstacleName(obstacle)),
+    title: switch (obstacle) {
+      Obstacle.dontKnowWhat => l10n.infoDontKnowTitle,
+      Obstacle.form => l10n.infoFormTitle,
+      Obstacle.motivation => l10n.infoMotivationTitle,
+      Obstacle.progress => l10n.infoProgressTitle,
+      Obstacle.time => l10n.infoTimeTitle,
+    },
+    steps: switch (obstacle) {
+      Obstacle.dontKnowWhat => [
+        (title: l10n.infoDontKnowStep1, detail: l10n.infoDontKnowStep1Detail),
+        (title: l10n.infoDontKnowStep2, detail: l10n.infoDontKnowStep2Detail),
+        (title: l10n.infoDontKnowStep3, detail: l10n.infoDontKnowStep3Detail),
+      ],
+      Obstacle.form => [
+        (title: l10n.infoFormStep1, detail: l10n.infoFormStep1Detail),
+        (title: l10n.infoFormStep2, detail: l10n.infoFormStep2Detail),
+        (title: l10n.infoFormStep3, detail: l10n.infoFormStep3Detail),
+      ],
+      Obstacle.motivation => [
+        (
+          title: l10n.infoMotivationStep1,
+          detail: l10n.infoMotivationStep1Detail,
+        ),
+        (
+          title: l10n.infoMotivationStep2,
+          detail: l10n.infoMotivationStep2Detail,
+        ),
+        (
+          title: l10n.infoMotivationStep3,
+          detail: l10n.infoMotivationStep3Detail,
+        ),
+      ],
+      Obstacle.progress => [
+        (title: l10n.infoProgressStep1, detail: l10n.infoProgressStep1Detail),
+        (title: l10n.infoProgressStep2, detail: l10n.infoProgressStep2Detail),
+        (title: l10n.infoProgressStep3, detail: l10n.infoProgressStep3Detail),
+      ],
+      Obstacle.time => [
+        (title: l10n.infoTimeStep1, detail: l10n.infoTimeStep1Detail),
+        (title: l10n.infoTimeStep2, detail: l10n.infoTimeStep2Detail),
+        (title: l10n.infoTimeStep3, detail: l10n.infoTimeStep3Detail),
+      ],
+    },
+  );
 
   static String _daysTitle(AppLocalizations l10n, int days) => switch (days) {
     2 => l10n.daysInfoTitle2,
@@ -178,59 +290,197 @@ class OnboardingInfo extends StatelessWidget {
     5 => l10n.daysInfoTitle5,
     _ => l10n.daysInfoTitle6,
   };
-
-  static String _daysBody(AppLocalizations l10n, int days) => switch (days) {
-    2 => l10n.daysInfoBody2,
-    3 => l10n.daysInfoBody3,
-    4 => l10n.daysInfoBody4,
-    5 => l10n.daysInfoBody5,
-    _ => l10n.daysInfoBody6,
-  };
 }
 
-/// A large [figure] in the accent colour over its [unit].
-class _BigNumber extends StatelessWidget {
-  const _BigNumber(this.figure, this.unit);
+/// What the stage shows for [feature], an obstacle's answer, on its info
+/// page and its tour page: [doable] the exercises the user can do (null
+/// while they load) and [daysPerWeek] their training days.
+Widget obstacleVisual(
+  TourFeature feature,
+  List<Exercise>? doable,
+  int? daysPerWeek,
+) => switch (feature) {
+  TourFeature.plan => switch (doable) {
+    final doable? when doable.isNotEmpty => Center(
+      child: SingleChildScrollView(
+        child: FirstWorkoutSample(doable.take(_firstShown).toList()),
+      ),
+    ),
+    _ => const SizedBox.shrink(),
+  },
+  TourFeature.form => switch (leadExercise(doable)) {
+    final exercise? => _FormVisual(exercise),
+    null => const SizedBox.shrink(),
+  },
+  TourFeature.motivation => _MotivationVisual(daysPerWeek),
+  TourFeature.progress => const _ProgressVisual(),
+  TourFeature.tools => const _ToolsVisual(),
+};
 
-  final String figure;
-  final String unit;
+/// Exercises the first workout's sample lists.
+const _firstShown = 3;
+
+/// The strength card, and two notes under it: a lift's gain and the body
+/// weight's average.
+class _ProgressVisual extends StatelessWidget {
+  const _ProgressVisual();
 
   @override
   Widget build(BuildContext context) {
-    final style = ForgeStyle.of(context);
-    final text = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context);
+    final unit = watchSampleUnit(context);
     return Column(
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisAlignment: MainAxisAlignment.center,
+      spacing: Gap.md,
       children: [
-        Text(
-          figure,
-          style: text.displayLarge!.copyWith(color: style.colors.accent),
+        const E1rmSampleCard(),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: StageNote(
+            leading: const StageIconTile(ForgeIcons.trendingUp),
+            text: l10n.stageSampleSquat(
+              '+${l10n.sampleWeight(StageSamples.squatGain, unit)}',
+            ),
+          ),
         ),
-        Text(
-          unit,
-          style: text.bodyMedium!.copyWith(color: style.colors.inkMuted),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: StageNote(
+            caption: l10n.stageSampleBodyWeight,
+            text:
+                '${l10n.sampleWeight(StageSamples.bodyWeight, unit)}  '
+                '${l10n.bodyDecrease(l10n.sampleNumber(StageSamples.bodyWeightChange, unit))}',
+          ),
         ),
       ],
     );
   }
 }
 
-/// [exercises]' still pictures in a row, [side] each.
-class ExercisePictures extends StatelessWidget {
-  const ExercisePictures(this.exercises, {super.key, this.side = _small});
+/// [exercise] moving, with its first common mistake.
+class _FormVisual extends StatelessWidget {
+  const _FormVisual(this.exercise);
 
-  final List<Exercise> exercises;
-  final double side;
-
-  static const double _small = 88;
-  static const double large = 160;
+  final Exercise exercise;
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    spacing: Gap.sm,
+  Widget build(BuildContext context) {
+    final mistake = exercise.localized(context).mistakes.firstOrNull;
+    return Stack(
+      children: [
+        Positioned.fill(child: ExerciseStageMotion(exercise)),
+        if (mistake != null)
+          Align(
+            alignment: AlignmentDirectional.bottomStart,
+            child: StageNote(
+              leading: const StageIconTile(ForgeIcons.warning),
+              caption: AppLocalizations.of(context).stageCommonMistake,
+              text: mistake,
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// The training week, its [daysPerWeek] on the training days sheet's
+/// weekdays, and a new record.
+class _MotivationVisual extends StatelessWidget {
+  const _MotivationVisual(this.daysPerWeek);
+
+  final int? daysPerWeek;
+
+  @override
+  Widget build(BuildContext context) {
+    final days = daysPerWeek;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisAlignment: MainAxisAlignment.center,
+      spacing: Gap.lg,
+      children: [
+        StageWeek(
+          weekdays: weekdaysFrom(context.watchFirstWeekday()),
+          training: {
+            if (days != null)
+              for (final weekday in ProgramSchedule.suggestedWeekdays(days))
+                weekday: null,
+          },
+        ),
+        const Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: RecordNote(),
+        ),
+      ],
+    );
+  }
+}
+
+/// A workout with its minutes and the rest countdown.
+class _ToolsVisual extends StatelessWidget {
+  const _ToolsVisual();
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisAlignment: MainAxisAlignment.center,
+    spacing: Gap.md,
     children: [
-      for (final exercise in exercises) ExerciseThumbnail(exercise, side: side),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: StageNote(
+          leading: const StageIconTile(ForgeIcons.event),
+          text: AppLocalizations.of(context).stageSampleWorkoutTime,
+        ),
+      ),
+      const Align(alignment: AlignmentDirectional.centerEnd, child: RestNote()),
     ],
   );
+}
+
+/// The [pictures] of exercises the equipment allows in a grid of
+/// [columns], and the [count] line under them once known.
+class _EquipmentVisual extends StatelessWidget {
+  const _EquipmentVisual({
+    required this.pictures,
+    required this.columns,
+    required this.count,
+  });
+
+  final List<Exercise> pictures;
+  final int columns;
+  final String? count;
+
+  @override
+  Widget build(BuildContext context) {
+    final count = this.count;
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      spacing: Gap.md,
+      children: [
+        Flexible(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final rows = (pictures.length / columns).ceil();
+              final side = [
+                (constraints.maxWidth - Gap.sm * (columns - 1)) / columns,
+                if (rows > 0)
+                  (constraints.maxHeight - Gap.sm * (rows - 1)) / rows,
+              ].reduce((a, b) => a < b ? a : b);
+              return Wrap(
+                alignment: WrapAlignment.center,
+                spacing: Gap.sm,
+                runSpacing: Gap.sm,
+                children: [
+                  for (final exercise in pictures)
+                    ExerciseThumbnail(exercise, side: side),
+                ],
+              );
+            },
+          ),
+        ),
+        if (count != null) StageNote(text: count),
+      ],
+    );
+  }
 }

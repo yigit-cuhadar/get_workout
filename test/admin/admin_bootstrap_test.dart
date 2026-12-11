@@ -185,6 +185,7 @@ void main() {
         {for (final spec in specs) spec.key: spec.kind},
         {
           'paywall_layout': SettingKind.choice,
+          'paywall_benefits': SettingKind.choice,
           'maintenance': SettingKind.toggle,
           'maintenance_message': SettingKind.text,
           'min_version_ios': SettingKind.version,
@@ -197,7 +198,8 @@ void main() {
         for (final layout in PaywallLayout.values) layout.code,
       ]);
       expect(specs.first.choices.values, ['list', 'cards', 'one plan']);
-      expect(specs[2].maxLength, 300);
+      expect(specs[1].choices.keys, ['rows', 'table']);
+      expect(specs[3].maxLength, 300);
       expect(
         [for (final group in appSettingsSetup.groups) group.title],
         ['Paywall', 'Update and maintenance'],

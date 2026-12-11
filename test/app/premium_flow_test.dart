@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_purchases/forge_purchases.dart';
@@ -37,7 +38,7 @@ void main() {
   testWidgets('Get Premium lists Yearly first and selected', (tester) async {
     await openPaywall(tester);
 
-    final yearly = tester.getTopLeft(find.text(r'$39.99 / year'));
+    final yearly = tester.getTopLeft(planText(r'$39.99 / year'));
     final monthly = tester.getTopLeft(find.text(r'$7.99 / month'));
     expect(yearly.dy, lessThan(monthly.dy));
     // The purchase button is the yearly plan's trial.
@@ -118,47 +119,70 @@ void main() {
   });
 
   for (final layout in ['a', 'b', 'c']) {
-    testWidgets('layout $layout shows the yearly trial as a timeline under '
-        'the lead, and the five benefits for a plan without one', (
+    testWidgets('layout $layout shows the benefits as rows over the yearly '
+        "trial's timeline, and the benefits alone for a plan without one", (
       tester,
     ) async {
       await openProfile(tester);
       app.remoteConfig.values['paywall_layout'] = layout;
       await tapText(tester, 'Get Premium');
 
+      final steps = tester
+          .widget<TrialTimeline>(find.byType(TrialTimeline))
+          .steps;
+      expect(steps.first.title, 'Today');
       expect(
-        find.text('Logging and your workout history stay free.'),
-        findsOneWidget,
+        [for (final step in steps) step.detail],
+        ['Full access', 'We remind you', r'$39.99 / year'],
       );
-      expect(
-        [
-          for (final step
-              in tester.widget<TrialTimeline>(find.byType(TrialTimeline)).steps)
-            (step.title, step.done),
-        ],
-        [('Today', true), ('Day 5', false), ('Day 7', false)],
-      );
-      expect(find.byType(BenefitList), findsNothing);
+      List<String> benefits() => [
+        for (final benefit
+            in tester.widget<BenefitList>(find.byType(BenefitList)).pictured)
+          benefit.title,
+      ];
+      expect(benefits(), [
+        'See your strength climb',
+        'Your next weight, worked out',
+        "Know what's ready to train",
+      ]);
 
       final paywall = tester.element(find.byType(SubscriptionPlans));
       final cubit = BlocProvider.of<PaywallCubit>(paywall);
       cubit.select(cubit.state.plans.firstWhere((plan) => plan.trial == null));
       await tester.pumpAndSettle();
       expect(find.byType(TrialTimeline), findsNothing);
-      expect(
-        [
-          for (final benefit
-              in tester.widget<BenefitList>(find.byType(BenefitList)).described)
-            benefit.title,
-        ],
-        [
-          'Program generator',
-          '23 more ready-made programs',
-          'Your full progress',
-          'Unlimited programs',
-          'Plates and calculators',
-        ],
-      );
+      expect(benefits(), hasLength(3));
     });
   }
+
+  testWidgets('paywall_benefits table compares Free with Premium', (
+    tester,
+  ) async {
+    await openProfile(tester);
+    app.remoteConfig.values['paywall_benefits'] = 'table';
+    await tapText(tester, 'Get Premium');
+
+    expect(find.byType(BenefitList), findsNothing);
+    final table = tester.widget<PlanComparison>(find.byType(PlanComparison));
+    expect((table.first, table.second), ('Free', 'Premium'));
+    expect(
+      [for (final row in table.features) (row.first, row.second)],
+      [
+        (true, true),
+        (true, true),
+        (false, true),
+        (false, true),
+        (false, true),
+        (false, true),
+      ],
+    );
+  });
 }
+
+/// [text] in the plans, not in the trial timeline's charge.
+Finder planText(String text) => find.byElementPredicate(
+  (element) =>
+      element.widget is Text &&
+      (element.widget as Text).data == text &&
+      element.findAncestorWidgetOfExactType<TrialTimeline>() == null,
+);

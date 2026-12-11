@@ -6,6 +6,7 @@ import 'package:get_workout/features/analytics/domain/analytics.dart';
 import 'package:get_workout/features/cardio/domain/cardio_type.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/programs/domain/program.dart';
+import 'package:get_workout/features/subscription/domain/paywall_benefits.dart';
 import 'package:get_workout/features/subscription/domain/paywall_moment.dart';
 import 'package:get_workout/features/workout/domain/exercise_stats.dart';
 
@@ -281,32 +282,45 @@ void main() {
   test('paywall events keep the A/B names and name the moment', () async {
     await analytics.paywallView(
       layout: PaywallLayout.cards,
+      benefits: PaywallBenefits.rows,
       moment: null,
       offering: null,
     );
     await analytics.paywallView(
       layout: PaywallLayout.list,
+      benefits: PaywallBenefits.table,
       moment: PaywallMoment.workoutDone,
       offering: 'default',
     );
     await analytics.paywallPurchase(
       plan: PlanPeriod.yearly,
       layout: PaywallLayout.single,
+      benefits: PaywallBenefits.rows,
       moment: PaywallMoment.appOpen,
     );
     await analytics.paywallClose(PaywallMoment.onboarding);
     expect(telemetry.logged, [
       [
         'paywall_view',
-        {'layout': 'b', 'moment': 'user'},
+        {'layout': 'b', 'benefits': 'rows', 'moment': 'user'},
       ],
       [
         'paywall_view',
-        {'layout': 'a', 'moment': 'workout_done', 'offering': 'default'},
+        {
+          'layout': 'a',
+          'benefits': 'table',
+          'moment': 'workout_done',
+          'offering': 'default',
+        },
       ],
       [
         'paywall_purchase',
-        {'plan': 'yearly', 'layout': 'c', 'moment': 'app_open'},
+        {
+          'plan': 'yearly',
+          'layout': 'c',
+          'benefits': 'rows',
+          'moment': 'app_open',
+        },
       ],
       [
         'paywall_close',

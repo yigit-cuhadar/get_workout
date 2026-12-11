@@ -8,8 +8,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/widgets/exercise_row.dart';
-import '../../../core/widgets/featured_card.dart';
+import '../../../core/widgets/stage_samples.dart';
 import '../../../core/widgets/muscle_model.dart';
+import '../../../app/theme.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../analytics/domain/analytics.dart';
 import '../../exercises/domain/exercise.dart';
@@ -22,13 +23,15 @@ import '../../exercises/presentation/widgets/exercise_thumbnail.dart';
 import '../../profile/domain/obstacle.dart';
 import '../../profile/presentation/profile_questions.dart';
 import '../../settings/presentation/settings_cubit.dart';
-import '../domain/catalogue_program.dart';
+import '../../settings/presentation/first_weekday.dart';
+import '../domain/calendar_date.dart';
 import '../domain/catalogue_queries.dart';
+import '../domain/plan_header.dart';
 import '../domain/program.dart';
 import '../domain/program_schedule.dart';
 import '../domain/program_volume.dart';
 import 'catalogue_detail_cubit.dart';
-import 'catalogue_text.dart';
+import 'plan_answers.dart';
 import 'premium_prompt.dart';
 import 'program_catalogue_cubit.dart';
 import 'program_text.dart';
@@ -136,33 +139,44 @@ class _FlowViewState extends State<_FlowView> {
     flow.suggested(state.recommended.firstOrNull);
   }
 
+  /// Keeps "plan being prepared" running when the suggestion's cubit
+  /// comes in above it.
+  final _page = GlobalKey();
+
   @override
   Widget build(BuildContext context) =>
       BlocListener<ProgramCatalogueCubit, ProgramCatalogueState>(
         listener: (context, state) => _decide(state),
         // "Plan being prepared" stays in place, so it runs once, whenever
-        // the suggestion arrives; it ends only once that is known.
+        // the suggestion arrives; it ends only once that is known. The
+        // suggestion's program is read from when it is known, so the page
+        // can draw its muscles meanwhile.
         child: BlocBuilder<SuggestionFlowCubit, SuggestionFlowState>(
           buildWhen: (previous, current) =>
+              previous.suggestion != current.suggestion ||
               (previous.phase == SuggestionPhase.preparing) !=
-              (current.phase == SuggestionPhase.preparing),
-          builder: (context, flow) => switch (flow) {
-            SuggestionFlowState(phase: SuggestionPhase.preparing) =>
-              const _Preparing(),
-            SuggestionFlowState(suggestion: null) => _Phases(
-              interlude: widget.interlude,
-            ),
-            SuggestionFlowState(:final suggestion?) => BlocProvider(
+                  (current.phase == SuggestionPhase.preparing),
+          builder: (context, flow) {
+            final suggestion = flow.suggestion;
+            final page = KeyedSubtree(
+              key: _page,
+              child: flow.phase == SuggestionPhase.preparing
+                  ? _Preparing(suggestion)
+                  : _Phases(
+                      interlude: widget.interlude,
+                      suggestion: suggestion,
+                      premium: suggestion == null ? null : widget.premium,
+                    ),
+            );
+            if (suggestion == null) return page;
+            return BlocProvider(
+              key: ValueKey(suggestion.program.id),
               create: (_) => sl<CatalogueDetailCubit>(
                 param1: suggestion.program.id,
                 param2: Localizations.localeOf(context).languageCode,
               ),
-              child: _Phases(
-                interlude: widget.interlude,
-                suggestion: suggestion,
-                premium: widget.premium,
-              ),
-            ),
+              child: page,
+            );
           },
         ),
       );
@@ -357,16 +371,21 @@ class _PhasesState extends State<_Phases> {
   }
 }
 
-/// "Plan being prepared": the answers ticked one by one, then the choice
-/// of the program, for [duration].
+/// "Plan being prepared" on a stage: the answers ticked one by one, each
+/// with what follows from it, then the program chosen, for [duration],
+/// while the program's muscles fill in on the body model once its days are
+/// read ([suggestion] known).
 class _Preparing extends StatelessWidget {
-  const _Preparing();
+  const _Preparing(this.suggestion);
+
+  final Recommendation? suggestion;
 
   static const duration = Duration(seconds: 3);
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final language = Localizations.localeOf(context).languageCode;
     final profile = context.select(
       (ProgramCatalogueCubit cubit) => cubit.state.profile,
     );
@@ -376,42 +395,128 @@ class _Preparing extends StatelessWidget {
         _ => null,
       },
     );
-    final TrainingProfile(:goal, :level, :daysPerWeek, :equipment) = profile;
-    final equipmentName = switch (equipment) {
-      null => null,
-      final owned => switch (EquipmentProfile.matching(owned)) {
-        final preset? => l10n.presetName(preset),
-        null => l10n.profileEquipmentCustom,
-      },
-    };
+    final owned = profile.equipment;
+    final program = suggestion?.program;
+    final muscles = program == null ? null : _watchMuscles(context);
     return Scaffold(
-      body: SafeArea(
-        child: ProgressChecklist(
-          title: l10n.planPreparingTitle,
-          items: [
-            if (goal != null) l10n.planPreparingGoal(l10n.goalName(goal)),
-            if (daysPerWeek != null && level != null)
-              l10n.planPreparingDays(daysPerWeek, l10n.levelName(level)),
-            if (equipmentName != null)
-              exercises == null || equipment == null
-                  ? equipmentName
-                  : l10n.planPreparingEquipment(
-                      equipmentName,
-                      doableExercises(exercises, equipment).length,
-                    ),
-            l10n.planPreparingChoosing,
-          ],
-          duration: duration,
-          onDone: context.read<SuggestionFlowCubit>().prepared,
+      body: ProgressChecklist(
+        eyebrow: l10n.planPreparingEyebrow,
+        title: exercises == null
+            ? l10n.planPreparingTitle
+            : l10n.planPreparingMatching(
+                exercises.where((e) => !e.isCustom).length,
+              ),
+        visual: (context, progress) => muscles == null
+            ? const SizedBox.shrink()
+            : _Filling(muscles, progress: progress),
+        items: l10n.preparingLines(
+          profile: profile,
+          obstacle: sl<OnboardingObstacle>().value,
+          choices: exercises == null || owned == null
+              ? null
+              : doableExercises(exercises, owned).length,
+          program: program?.text(language).name,
         ),
+        duration: duration,
+        onDone: context.read<SuggestionFlowCubit>().prepared,
       ),
     );
   }
 }
 
-/// The plan: the suggested program's card, its muscles, why it fits and
-/// its first workout, with Continue with this plan and See other programs
-/// fixed at the bottom.
+/// The suggested program's [muscles], front and back, coloured in as
+/// [progress] goes from 0 to 1.
+class _Filling extends StatefulWidget {
+  const _Filling(this.muscles, {required this.progress});
+
+  final WorkedMuscles muscles;
+  final double progress;
+
+  @override
+  State<_Filling> createState() => _FillingState();
+}
+
+class _FillingState extends State<_Filling> {
+  /// How finely the colours follow the progress, so the models are not
+  /// painted anew every frame.
+  static const _steps = 20;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(context.read<BodyModelCubit>().load());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final model = switch (context.watch<BodyModelCubit>().state) {
+      BodyModelReady(:final model) => model,
+      _ => null,
+    };
+    if (model == null) return const SizedBox.shrink();
+    final p = ForgeStyle.of(context).colors;
+    final gw = GwColors.of(context);
+    final base = Color.lerp(p.surface, p.lineStrong, 0.25)!;
+    final shown = (widget.progress * _steps).round() / _steps;
+    Color fill(Color color) => Color.lerp(base, color, shown)!;
+    final colors = muscleMeshColors({
+      for (final muscle in widget.muscles.secondary)
+        muscle: fill(gw.muscleSecondary),
+      for (final muscle in widget.muscles.main) muscle: fill(gw.heatHigh),
+    });
+    return Row(
+      spacing: Gap.lg,
+      children: [
+        for (final back in [false, true])
+          Expanded(
+            child: StillMuscleModel(
+              model: model,
+              back: back,
+              base: base,
+              colors: colors,
+              zoom: MuscleFigures.fill,
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// The main and assisting muscles of a program's week.
+typedef WorkedMuscles = ({List<Muscle> main, List<Muscle> secondary});
+
+/// The suggested program's main and assisting muscles in a week, once its
+/// days and the exercises are read; null before.
+WorkedMuscles? _watchMuscles(BuildContext context) {
+  final language = Localizations.localeOf(context).languageCode;
+  final program = context.select(
+    (CatalogueDetailCubit cubit) => switch (cubit.state) {
+      CatalogueDetailState(status: CatalogueDetailStatus.ready, :final days)
+          when days.isNotEmpty =>
+        (cubit.state.program, days),
+      _ => null,
+    },
+  );
+  final catalogue = context.select(
+    (ExerciseCatalogueCubit cubit) => switch (cubit.state) {
+      CatalogueReady(:final exercises) => exercises,
+      _ => null,
+    },
+  );
+  if (program == null || catalogue == null) return null;
+  final (card, days) = program;
+  if (card == null) return null;
+  return workedMuscles(
+    programVolume(card.copy(days, language), {
+      for (final exercise in catalogue) exercise.id: exercise,
+    }),
+  );
+}
+
+/// The plan: a stage with the program built from the answers (its name,
+/// the answers, its week and three figures), then why it fits, its sets
+/// per muscle and its first workout, with Start this plan and See other
+/// programs fixed at the bottom.
 class _Plan extends StatelessWidget {
   const _Plan(this.suggestion);
 
@@ -423,10 +528,7 @@ class _Plan extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final text = Theme.of(context).textTheme;
     final colors = ForgeStyle.of(context).colors;
-    final program = suggestion.program;
-    final language = Localizations.localeOf(context).languageCode;
     final profile = context.select(
       (ProgramCatalogueCubit cubit) => cubit.state.profile,
     );
@@ -435,6 +537,11 @@ class _Plan extends StatelessWidget {
           cubit.state.phase == SuggestionPhase.leaving,
     );
     final flow = context.read<SuggestionFlowCubit>();
+    final fit = l10n.fitLines(
+      profile: profile,
+      reasons: suggestion.reasons,
+      obstacle: sl<OnboardingObstacle>().value,
+    );
     return BlocBuilder<CatalogueDetailCubit, CatalogueDetailState>(
       builder: (context, state) {
         final locked = state.status == CatalogueDetailStatus.locked;
@@ -456,58 +563,30 @@ class _Plan extends StatelessWidget {
             ? state.days
             : null;
         return Scaffold(
-          body: SafeArea(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(Gap.md, 40, Gap.md, Gap.md),
-              children: [
-                Text(
-                  l10n.suggestionTitle,
-                  style: ForgeStyle.of(context).heading,
+          body: ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              _PlanHeader(
+                suggestion: suggestion,
+                profile: profile,
+                days: days,
+                locked: locked,
+              ),
+              Padding(
+                padding: const EdgeInsets.all(Gap.md),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 10,
+                  children: [
+                    if (fit.isNotEmpty) _Fit(fit),
+                    if (days != null && days.isNotEmpty) ...[
+                      const _WeeklySets(),
+                      _FirstWorkout(days.first, shown: _firstShown),
+                    ],
+                  ],
                 ),
-                const SizedBox(height: 10),
-                FeaturedCard(
-                  form: FeaturedCardForm.outline,
-                  eyebrow: program.premium
-                      ? l10n.catalogueRecommended
-                      : l10n.suggestionEyebrow,
-                  title: program.text(language).name,
-                  premiumTag: locked ? l10n.cataloguePremium : null,
-                  line: FeaturedLine(
-                    l10n.catalogueRowFacts(program),
-                    data: switch (program.minutes) {
-                      null => null,
-                      final minutes when minutes.min == minutes.max =>
-                        l10n.programEstimate(minutes.min),
-                      final minutes => l10n.catalogueMinutesSpan(
-                        minutes.min,
-                        minutes.max,
-                      ),
-                    },
-                  ),
-                  rows: _dayRows(l10n, program, state),
-                ),
-                if (days != null && days.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  _Muscles(program.copy(days, language)),
-                ],
-                const SizedBox(height: 10),
-                SectionCard.plain(
-                  title: l10n.suggestionWhy,
-                  child: Text(
-                    l10n.suggestionReason(
-                      profile,
-                      suggestion.reasons,
-                      program.text(language).summary,
-                    ),
-                    style: text.bodyMedium,
-                  ),
-                ),
-                if (days != null && days.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  _FirstWorkout(days.first, shown: _firstShown),
-                ],
-              ],
-            ),
+              ),
+            ],
           ),
           // In the bar, so a snackbar shows above it rather than over it.
           bottomNavigationBar: DecoratedBox(
@@ -547,51 +626,240 @@ class _Plan extends StatelessWidget {
       },
     );
   }
+}
 
-  /// Each day on the weekday it starts on, its name and exercise count:
-  /// from the days once read, else from the card's list.
-  List<Widget> _dayRows(
-    AppLocalizations l10n,
-    CatalogueProgram program,
-    CatalogueDetailState state,
-  ) {
-    final days = state.status == CatalogueDetailStatus.ready
-        ? [
-            for (final (index, day) in state.days.indexed)
-              (l10n.dayName(day, index), day.items.length),
-          ]
-        : [
-            for (final (index, day) in (program.dayList ?? []).indexed)
-              (
-                day.name.trim().isEmpty
-                    ? l10n.programDayDefault(index + 1)
-                    : day.name.trim(),
-                day.exercises,
-              ),
-          ];
-    final weekdays = ProgramSchedule.suggestedWeekdays(days.length);
-    return [
-      for (final (index, (name, exercises)) in days.indexed)
-        ListRow(
-          leading: ForgeTag(l10n.weekdayShort(weekdays[index])),
-          title: '$name · ${l10n.programExerciseCount(exercises)}',
-        ),
+/// The plan page's stage, from the top of the screen: "Built from your
+/// answers", the program's name, the answers as chips (and Premium when
+/// [locked]), its week as the training days sheet would place it, and its
+/// minutes, weeks and weekly sets, each once known.
+class _PlanHeader extends StatelessWidget {
+  const _PlanHeader({
+    required this.suggestion,
+    required this.profile,
+    required this.days,
+    required this.locked,
+  });
+
+  final Recommendation suggestion;
+  final TrainingProfile profile;
+
+  /// Null until read.
+  final List<ProgramDay>? days;
+  final bool locked;
+
+  /// Muted text's opacity on the stage.
+  static const double _muted = 0.65;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final style = ForgeStyle.of(context);
+    final colors = style.colors;
+    final text = Theme.of(context).textTheme;
+    final program = suggestion.program;
+    final language = Localizations.localeOf(context).languageCode;
+    final header = planHeader(
+      program,
+      days: days,
+      defaultName: (index) => l10n.programDayDefault(index + 1),
+    );
+    final muted = colors.onFeatured.withValues(alpha: _muted);
+    final chips = [
+      if (profile.goal case final goal?) l10n.goalName(goal),
+      if (profile.daysPerWeek case final days?) l10n.profileDays(days),
+      if (profile.level case final level?) l10n.levelName(level),
+      if (profile.equipment case final owned?) l10n.ownedEquipmentName(owned),
+      if (locked) l10n.cataloguePremium,
     ];
+    final figures = [
+      if (header.minutes case final minutes?)
+        (
+          minutes.min == minutes.max
+              ? l10n.programEstimate(minutes.min)
+              : l10n.catalogueMinutesSpan(minutes.min, minutes.max),
+          l10n.planPerWorkout,
+        ),
+      if (header.weeks case final weeks?)
+        (l10n.progressWeeks(weeks), l10n.planProgramLength),
+      if (header.weeklySets case final sets?)
+        ('$sets', l10n.planSetsAWeek(sets)),
+    ];
+    return HeroStage(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          Gap.md,
+          MediaQuery.paddingOf(context).top + Gap.md,
+          Gap.md,
+          Gap.lg,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 12,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: Gap.xs,
+              children: [
+                Text(
+                  l10n.planEyebrow,
+                  style: text.labelSmall!.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: muted,
+                  ),
+                ),
+                Text(
+                  program.text(language).name,
+                  style: text.headlineMedium!.copyWith(
+                    color: colors.onFeatured,
+                  ),
+                ),
+              ],
+            ),
+            if (chips.isNotEmpty)
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [for (final chip in chips) _StageChip(chip)],
+              ),
+            if (header.week.isNotEmpty)
+              StageWeek(
+                weekdays: weekdaysFrom(context.watchFirstWeekday()),
+                training: header.week,
+                restLabel: l10n.planWeekRest,
+              ),
+            if (figures.isNotEmpty)
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (i, (figure, caption)) in figures.indexed) ...[
+                      if (i > 0)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: Gap.sm,
+                          ),
+                          child: Container(
+                            width: 1,
+                            color: colors.onFeatured.withValues(alpha: 0.2),
+                          ),
+                        ),
+                      Expanded(
+                        child: MergeSemantics(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                figure,
+                                style: style.data.copyWith(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w600,
+                                  color: colors.onFeatured,
+                                ),
+                              ),
+                              Text(
+                                caption,
+                                style: text.labelSmall!.copyWith(
+                                  fontWeight: FontWeight.w400,
+                                  color: muted,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
-/// The muscles a week of [program] trains on the body model, main and
-/// assisting apart, front and back.
-class _Muscles extends StatefulWidget {
-  const _Muscles(this.program);
+/// An answer as a pill on the stage.
+class _StageChip extends StatelessWidget {
+  const _StageChip(this.label);
 
-  final Program program;
+  final String label;
 
   @override
-  State<_Muscles> createState() => _MusclesState();
+  Widget build(BuildContext context) {
+    final colors = ForgeStyle.of(context).colors;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: Gap.xs),
+      decoration: BoxDecoration(
+        color: colors.onFeatured.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(Gap.md),
+      ),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.labelMedium!
+            .copyWith(fontWeight: FontWeight.w600, color: colors.onFeatured),
+      ),
+    );
+  }
 }
 
-class _MusclesState extends State<_Muscles> {
+/// "Why this plan fits you": each of [lines] with a check, the answer
+/// small over what the plan does about it.
+class _Fit extends StatelessWidget {
+  const _Fit(this.lines);
+
+  final List<AnswerLine> lines;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ForgeStyle.of(context).colors;
+    final text = Theme.of(context).textTheme;
+    return SectionCard.plain(
+      title: AppLocalizations.of(context).planFitTitle,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (i, line) in lines.indexed) ...[
+            if (i > 0) Divider(height: Gap.md, color: colors.line),
+            MergeSemantics(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 12,
+                children: [
+                  const StageCheck(),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(line.caption, style: text.bodySmall),
+                        Text(
+                          line.title,
+                          style: text.bodyMedium!.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// "Sets per muscle a week": the program's weekly sets in all, its main
+/// and assisting muscles on the body model, and their key.
+class _WeeklySets extends StatefulWidget {
+  const _WeeklySets();
+
+  @override
+  State<_WeeklySets> createState() => _WeeklySetsState();
+}
+
+class _WeeklySetsState extends State<_WeeklySets> {
   @override
   void initState() {
     super.initState();
@@ -600,40 +868,71 @@ class _MusclesState extends State<_Muscles> {
 
   @override
   Widget build(BuildContext context) {
-    final program = widget.program;
     final l10n = AppLocalizations.of(context);
-    final catalogue = context.select(
-      (ExerciseCatalogueCubit cubit) => switch (cubit.state) {
-        CatalogueReady(:final exercises) => exercises,
-        _ => null,
-      },
-    );
-    if (catalogue == null) return const SizedBox.shrink();
-    final muscles = workedMuscles(
-      programVolume(program, {
-        for (final exercise in catalogue) exercise.id: exercise,
-      }),
-    );
-    final title = l10n.planMuscles;
-    return switch (context.watch<BodyModelCubit>().state) {
-      BodyModelLoading() => MuscleModelPair.loading(
-        title: title,
-        main: muscles.main,
-        secondary: muscles.secondary,
+    final text = Theme.of(context).textTheme;
+    final colors = ForgeStyle.of(context).colors;
+    final gw = GwColors.of(context);
+    final muscles = _watchMuscles(context);
+    final total = context.select(
+      (CatalogueDetailCubit cubit) => cubit.state.days.fold<int>(
+        0,
+        (total, day) =>
+            total + day.items.fold(0, (sets, item) => sets + item.sets),
       ),
-      BodyModelFailed() => MuscleModelPair.failed(
+    );
+    if (muscles == null) return const SizedBox.shrink();
+    final title = l10n.planSetsTitle;
+    final model = context.watch<BodyModelCubit>().state;
+    if (model is BodyModelFailed) {
+      return MuscleModelPair.failed(
         title: title,
         main: muscles.main,
         secondary: muscles.secondary,
         onRetry: context.read<BodyModelCubit>().load,
+      );
+    }
+    Widget key(Color color, String label) => Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 6,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+        ),
+        Text(label, style: text.bodySmall),
+      ],
+    );
+    return SectionCard.plain(
+      title: title,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 12,
+        children: [
+          Text(
+            l10n.planSetsTotal(total),
+            style: text.bodySmall!.copyWith(color: colors.inkMuted),
+          ),
+          MuscleFigures(
+            model: switch (model) {
+              BodyModelReady(:final model) => model,
+              _ => null,
+            },
+            main: muscles.main,
+            secondary: muscles.secondary,
+          ),
+          Wrap(
+            spacing: Gap.md,
+            runSpacing: Gap.xs,
+            children: [
+              key(gw.heatHigh, l10n.muscleModelMain),
+              if (muscles.secondary.isNotEmpty)
+                key(gw.muscleSecondary, l10n.planSetsAlsoWorks),
+            ],
+          ),
+        ],
       ),
-      BodyModelReady(:final model) => MuscleModelPair(
-        model: model,
-        title: title,
-        main: muscles.main,
-        secondary: muscles.secondary,
-      ),
-    };
+    );
   }
 }
 

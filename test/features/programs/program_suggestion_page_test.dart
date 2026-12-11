@@ -33,7 +33,7 @@ class _DetailCubit extends MockCubit<CatalogueDetailState>
 class _ExerciseCatalogue extends MockCubit<ExerciseCatalogueState>
     implements ExerciseCatalogueCubit {}
 
-const _continue = 'Continue with this plan';
+const _continue = 'Start this plan';
 
 void main() {
   // The best match for the profile below, and premium.
@@ -205,32 +205,33 @@ void main() {
   ) async {
     await pump(tester, programs: [free, paid], detailState: locked());
 
+    expect(find.text('Built from your answers'), findsOneWidget);
     expect(find.text('Program paid'), findsOneWidget);
     expect(find.text('Program free'), findsNothing);
-    expect(find.text('Recommended for you'), findsOneWidget);
-    expect(find.text('Recommended for you · free'), findsNothing);
-    final tag = find.widgetWithText(ForgeTag, 'Premium');
-    expect(tester.widget<ForgeTag>(tag).kind, ForgeTagKind.premium);
-    expect(
-      find.text(
-        'You want to get stronger, train 4 days and use a full gym. '
-        'For paid.',
-      ),
-      findsOneWidget,
-    );
+    // The answers, then the tag; the equipment is a fit row's answer too.
+    for (final chip in ['Get stronger', '4 days', 'Intermediate', 'Premium']) {
+      expect(find.text(chip), findsOneWidget);
+    }
+    expect(find.text('Full gym'), findsNWidgets(2));
+    expect(find.text('Why this plan fits you'), findsOneWidget);
+    expect(find.text('The big lifts come first, heavy'), findsOneWidget);
+    expect(find.text('4 days a week · Intermediate'), findsOneWidget);
+    expect(find.text('4 workouts a week, each muscle twice'), findsOneWidget);
+    expect(find.text('Only exercises your equipment allows'), findsOneWidget);
   });
 
-  testWidgets('a free suggestion says so, and why names only what matches', (
+  testWidgets('a free suggestion has no tag, and why names only what matches', (
     tester,
   ) async {
     await pump(tester, programs: [free], detailState: ready(free));
 
-    expect(find.text('Recommended for you · free'), findsOneWidget);
-    expect(find.widgetWithText(ForgeTag, 'Premium'), findsNothing);
-    expect(
-      find.text('You want to train 4 days and use a full gym. For free.'),
-      findsOneWidget,
-    );
+    expect(find.text('Premium'), findsNothing);
+    // Only the days and the equipment match: the level stays out of the
+    // days' line.
+    expect(find.text('The big lifts come first, heavy'), findsNothing);
+    expect(find.text('4 days a week · Intermediate'), findsNothing);
+    expect(find.text('4 workouts a week, each muscle twice'), findsOneWidget);
+    expect(find.text('Only exercises your equipment allows'), findsOneWidget);
 
     await continueWithPlan(tester);
     expect(interludes, 1);

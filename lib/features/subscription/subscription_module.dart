@@ -13,6 +13,7 @@ import '../programs/domain/premium_status.dart' as programs;
 import '../settings/presentation/app_language.dart';
 import '../settings/presentation/settings_cubit.dart';
 import 'data/device_trial_reminder.dart';
+import 'domain/paywall_benefits.dart';
 import 'domain/paywall_layout.dart';
 import 'domain/paywall_moment.dart';
 import 'domain/subscription_usecases.dart';
@@ -46,6 +47,11 @@ PurchasesBackend purchasesBackend({
 /// Reads the paywall layout's code from [config], for [GetPaywallLayout].
 String Function() readPaywallLayout(RemoteConfigRepository config) =>
     () => config.getString(paywallLayoutKey);
+
+/// Reads the paywall benefits' code from [config], for
+/// [GetPaywallBenefits].
+String Function() readPaywallBenefits(RemoteConfigRepository config) =>
+    () => config.getString(paywallBenefitsKey);
 
 /// The fake store's plans, as SPEC's monetization decision describes them,
 /// each with the App Store's win-back offer of a free month.
@@ -94,13 +100,14 @@ class SubscriptionModule implements FeatureModule {
   /// The Remote Config keys this feature reads, with their defaults.
   static const remoteConfigDefaults = <String, Object>{
     paywallLayoutKey: paywallLayoutDefault,
+    paywallBenefitsKey: paywallBenefitsDefault,
   };
 
-  /// The fake store's controls, with the paywall layout's, in a debug build
-  /// running on the fake.
+  /// The fake store's controls, with the paywall layout's and benefits',
+  /// in a debug build running on the fake.
   static Widget? debugControls(GetIt sl) =>
       kDebugMode && sl.isRegistered<FakePurchasesRepository>()
-      ? FakeStoreControls(sl(), paywallLayout: sl())
+      ? FakeStoreControls(sl(), paywallLayout: sl(), paywallBenefits: sl())
       : null;
 
   /// The programs feature's premium status: the entitlement's.
@@ -148,6 +155,12 @@ class SubscriptionModule implements FeatureModule {
           override: kDebugMode ? sl<PaywallLayoutOverride>() : null,
         ),
       )
+      ..registerFactory(
+        () => GetPaywallBenefits(
+          readPaywallBenefits(sl()),
+          override: kDebugMode ? sl<PaywallBenefitsOverride>() : null,
+        ),
+      )
       ..registerFactory(() => GetPaywallOffering(sl()))
       ..registerFactory(() => GetTrial(sl<GetPaywallOffering>()))
       ..registerFactory(() => GetOfferingHard(sl<GetPaywallOffering>()))
@@ -167,6 +180,7 @@ class SubscriptionModule implements FeatureModule {
           purchasePlan: sl(),
           restorePurchases: sl(),
           getLayout: sl(),
+          getBenefits: sl(),
           analytics: sl(),
           isPremium: () => sl<EntitlementCubit>().isActive,
           scheduleTrialReminder: sl(),
@@ -184,6 +198,10 @@ class SubscriptionModule implements FeatureModule {
           moment: moment,
         ),
       );
-    if (kDebugMode) sl.registerLazySingleton(PaywallLayoutOverride.new);
+    if (kDebugMode) {
+      sl
+        ..registerLazySingleton(PaywallLayoutOverride.new)
+        ..registerLazySingleton(PaywallBenefitsOverride.new);
+    }
   }
 }

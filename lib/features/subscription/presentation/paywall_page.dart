@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,7 +11,18 @@ import 'package:forge_ui/forge_ui.dart';
 import '../../../app/legal_links.dart';
 import '../../../core/open_link.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../app/theme.dart';
+import '../../../core/widgets/muscle_heat.dart';
+import '../../../core/widgets/muscle_model.dart';
+import '../../../core/widgets/stage_samples.dart';
+import '../../exercises/domain/vocabulary.dart';
+import '../../exercises/presentation/body_model_cubit.dart';
 import '../../notifications/presentation/notifications_cubit.dart';
+import '../../profile/domain/obstacle.dart';
+import '../../profile/presentation/onboarding_info.dart';
+import '../../programs/domain/program_limit.dart';
+import '../../programs/presentation/program_catalogue_cubit.dart';
+import '../domain/paywall_benefits.dart';
 import '../domain/paywall_moment.dart';
 import 'premium_paywall_cubit.dart';
 import 'subscription_text.dart';
@@ -60,6 +72,8 @@ class _PaywallViewState extends State<_PaywallView> {
   @override
   void initState() {
     super.initState();
+    // For the recovery benefit's picture.
+    unawaited(context.read<BodyModelCubit>().load());
     if (context.read<EntitlementCubit>().isActive) {
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => _close(AppLocalizations.of(context).paywallPremiumActive),
@@ -169,34 +183,11 @@ class _PaywallViewState extends State<_PaywallView> {
           : l10n.trialSteps(selected, DateTime.now(), mayNotify: mayNotify),
       onClose: cubit.closable ? () => _close(null, premium: false) : null,
       title: l10n.premiumTitle,
-      lead: l10n.paywallLead,
-      benefits: [
-        (
-          icon: ForgeIcons.autoAwesome,
-          title: l10n.paywallBenefitGenerator,
-          detail: null,
-        ),
-        (
-          icon: ForgeIcons.description,
-          title: l10n.paywallBenefitPrograms,
-          detail: null,
-        ),
-        (
-          icon: ForgeIcons.showChart,
-          title: l10n.paywallBenefitProgress,
-          detail: null,
-        ),
-        (
-          icon: ForgeIcons.list,
-          title: l10n.paywallBenefitUnlimited,
-          detail: null,
-        ),
-        (
-          icon: ForgeIcons.fitnessCenter,
-          title: l10n.paywallBenefitCalculators,
-          detail: null,
-        ),
-      ],
+      hero: const _Hero(),
+      benefits: switch (cubit.benefits) {
+        PaywallBenefits.rows => const _BenefitRows(),
+        PaywallBenefits.table => const _BenefitTable(),
+      },
       layout: switch (layout) {
         PaywallLayout.list => SubscriptionLayout.rows,
         PaywallLayout.cards => SubscriptionLayout.tiles,
@@ -258,6 +249,167 @@ class _PaywallViewState extends State<_PaywallView> {
                 : null,
           ),
         _ => null,
+      },
+    );
+  }
+}
+
+/// What Premium looks like, on the stage: the strength card and the
+/// recovery note, with sample figures.
+class _Hero extends StatelessWidget {
+  const _Hero();
+
+  /// The height the card and the note need side by side; a shorter stage
+  /// shows them scaled down.
+  static const double _height = 230;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    // A picture, hidden from screen readers: it keeps its size whatever
+    // the text size, and shrinks to a short stage.
+    return LayoutBuilder(
+      builder: (context, constraints) => MediaQuery.withNoTextScaling(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: SizedBox(
+            width: constraints.maxWidth,
+            height: math.max(constraints.maxHeight, _height),
+            child: Stack(
+              children: [
+                const Align(
+                  alignment: Alignment.topCenter,
+                  child: E1rmSampleCard(),
+                ),
+                Align(
+                  alignment: AlignmentDirectional.bottomEnd,
+                  child: StageNote(
+                    leading: const StageIconTile(ForgeIcons.person),
+                    caption: l10n.recoveryTitle,
+                    text: l10n.stageRecoveryLine,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The benefits as three pictured rows, the one answering the obstacle
+/// given in onboarding first and naming it ([benefitOrder]).
+class _BenefitRows extends StatelessWidget {
+  const _BenefitRows();
+
+  /// The weekly sets the recovery picture's muscles are painted by.
+  static const _sampleSets = <Muscle, num>{
+    Muscle.pec: 16,
+    Muscle.frontDelt: 12,
+    Muscle.triceps: 10,
+    Muscle.biceps: 6,
+    Muscle.abdominal: 8,
+    Muscle.quads: 18,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final style = ForgeStyle.of(context);
+    final obstacle = sl<OnboardingObstacle>().value;
+    final model = switch (context.watch<BodyModelCubit>().state) {
+      BodyModelReady(:final model) => model,
+      _ => null,
+    };
+    Widget icon(ForgeIconData data) =>
+        ForgeIcon(data, size: 28, color: style.colors.accent);
+    final order = benefitOrder(obstacle);
+    return BenefitList.pictured([
+      for (final (i, benefit) in order.indexed)
+        (
+          picture: switch (benefit) {
+            PaywallBenefit.strength => const Padding(
+              padding: EdgeInsets.all(Gap.sm),
+              child: TrendLine(values: StageSamples.e1rmTrend),
+            ),
+            PaywallBenefit.progression => icon(ForgeIcons.autoAwesome),
+            PaywallBenefit.recovery => switch (model) {
+              final model? => StillMuscleModel(
+                model: model,
+                back: false,
+                base: Color.lerp(
+                  style.colors.surface,
+                  style.colors.lineStrong,
+                  0.35,
+                )!,
+                colors: muscleMeshColors(
+                  muscleHeatColors(GwColors.of(context), _sampleSets),
+                ),
+                zoom: MuscleFigures.fill,
+              ),
+              null => icon(ForgeIcons.person),
+            },
+          },
+          title: switch (benefit) {
+            PaywallBenefit.strength => l10n.paywallBenefitStrength,
+            PaywallBenefit.progression => l10n.paywallBenefitProgression,
+            PaywallBenefit.recovery => l10n.paywallBenefitRecovery,
+          },
+          detail: switch (benefit) {
+            PaywallBenefit.strength => l10n.paywallBenefitStrengthDetail,
+            PaywallBenefit.progression => l10n.paywallBenefitProgressionDetail,
+            PaywallBenefit.recovery => l10n.paywallBenefitRecoveryDetail,
+          },
+          tag: i == 0 && obstacle != null
+              ? l10n.onboardingYouSaid(l10n.obstacleName(obstacle))
+              : null,
+        ),
+    ]);
+  }
+}
+
+/// The benefits as a Free / Premium table, the free programs counted from
+/// the catalogue once it is read.
+class _BenefitTable extends StatelessWidget {
+  const _BenefitTable();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return BlocBuilder<ProgramCatalogueCubit, ProgramCatalogueState>(
+      bloc: sl<ProgramCatalogueCubit>(),
+      buildWhen: (previous, current) =>
+          previous.status != current.status ||
+          previous.programs != current.programs,
+      builder: (context, catalogue) {
+        final free = catalogue.status == ProgramCatalogueStatus.ready
+            ? catalogue.programs.where((program) => !program.premium).length
+            : null;
+        return PlanComparison(
+          first: l10n.catalogueFree,
+          second: l10n.cataloguePremium,
+          yesLabel: l10n.paywallCompareYes,
+          noLabel: l10n.paywallCompareNo,
+          features: [
+            (label: l10n.paywallCompareLog, first: true, second: true),
+            (
+              label: free == null
+                  ? l10n.paywallComparePrograms
+                  : l10n.paywallCompareProgramsCount(free),
+              first: true,
+              second: true,
+            ),
+            (
+              label: l10n.paywallCompareAllPrograms(freeProgramLimit),
+              first: false,
+              second: true,
+            ),
+            (label: l10n.paywallCompareCharts, first: false, second: true),
+            (label: l10n.paywallCompareProgression, first: false, second: true),
+            (label: l10n.paywallCompareRecovery, first: false, second: true),
+          ],
+        );
       },
     );
   }
