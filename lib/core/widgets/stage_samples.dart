@@ -112,7 +112,9 @@ class E1rmSampleCard extends StatelessWidget {
         ),
         figure: l10n.sampleNumber(StageSamples.e1rm, unit),
         unit: l10n.weightUnitLabel(unit),
-        change: '+${l10n.sampleWeight(StageSamples.e1rmGain, unit)}',
+        change: l10n.summaryChangeUp(
+          l10n.sampleWeight(StageSamples.e1rmGain, unit),
+        ),
         changeIsGood: true,
         chart: TrendLine(
           values: [for (final share in StageSamples.e1rmTrend) top * share],
