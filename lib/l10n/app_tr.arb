@@ -697,7 +697,7 @@
   "programsStartDetail": "Hazır bir plan seç, oluşturucuyla hazırla ya da kendi programını oluştur.",
   "programsCatalogueInfo": "Her hedef ve seviye için planlar",
   "programsLoadFailedTitle": "Programların yüklenemedi.",
-  "programDaysThisWeek": "Bu hafta {done} / {total} kaldı",
+  "programDaysThisWeek": "Bu hafta {done} / {total} tamamlandı",
   "programFinishedWeeks": "Tamamlandı · {weeks}/{weeks} hafta",
   "programWorkoutCount": "{count, plural, =1{1 antrenman} other{{count} antrenman}}",
   "programRunAgain": "Yeniden başlat",

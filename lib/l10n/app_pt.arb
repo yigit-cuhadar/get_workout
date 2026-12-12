@@ -697,7 +697,7 @@
   "programsStartDetail": "Escolha um plano pronto, gere um ou monte o seu.",
   "programsCatalogueInfo": "Planos para todo objetivo e nível",
   "programsLoadFailedTitle": "Não foi possível carregar seus programas.",
-  "programDaysThisWeek": "Esta semana {done} de {total} restantes",
+  "programDaysThisWeek": "Esta semana {done} de {total} feitos",
   "programFinishedWeeks": "Concluído · {weeks} de {weeks} semanas",
   "programWorkoutCount": "{count, plural, =1{1 treino} one{{count} treino} other{{count} treinos}}",
   "programRunAgain": "Fazer de novo",

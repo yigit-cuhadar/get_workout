@@ -697,7 +697,7 @@
   "programsStartDetail": "เลือกแผนสำเร็จรูป ให้แอปสร้างให้ หรือสร้างเอง",
   "programsCatalogueInfo": "แผนสำหรับทุกเป้าหมายและทุกระดับ",
   "programsLoadFailedTitle": "โหลดโปรแกรมของคุณไม่ได้",
-  "programDaysThisWeek": "สัปดาห์นี้เหลือ {done} จาก {total} วัน",
+  "programDaysThisWeek": "สัปดาห์นี้ทำแล้ว {done} จาก {total} วัน",
   "programFinishedWeeks": "จบแล้ว · {weeks} จาก {weeks} สัปดาห์",
   "programWorkoutCount": "{count, plural, other{ฝึก {count} ครั้ง}}",
   "programRunAgain": "เริ่มใหม่อีกรอบ",
