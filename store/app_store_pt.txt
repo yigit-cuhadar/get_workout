@@ -1,41 +1,47 @@
-App Store listing, Portuguese (pt, Brazil). Not yet approved; enter it once 1.0.0's
-review ends, with Brazil and Portugal added to the countries and Portuguese
-screenshots. "Programa" means a training program throughout, as in the app; the
-subtitle says "fichas" because that is the word Brazilians search for.
-The text says "420+" and "422" exercises; 419 are live.
+App Store listing, Portuguese (pt, Brazil), for the version after 1.0.0. Enter
+it with that version, for Brazil (Portugal gets app_store_pt-PT.txt), and the
+screenshots in Portuguese. "Programa" means a training program throughout, as in the app; the
+subtitle says "fichas" because that is the word Brazilians search for. The
+keywords repeat no word of the name or subtitle: the App Store already matches
+those.
 
 NAME
 GetWorkout: Treino e Academia
 
 SUBTITLE
-Musculação, fichas e progresso
+Fichas de musculação em 3D
 
 KEYWORDS
-exercícios,hipertrofia,gym,halteres,força,workout,fitness,cardio,plano,rotina,registro,personal
+hipertrofia,exercícios,força,halteres,gym,workout,fitness,plano,registro,maromba,personal,rotina
 
 PROMOTIONAL TEXT
-Para treinar na academia: 420+ exercícios, 29 programas prontos ou seu próprio plano, e um registro que mostra em cada set o que você fez da última vez.
+Responda dez perguntas e receba o programa que cabe na sua semana. Cada exercício em 3D, erros comuns destacados no modelo e uma força que você vê crescer.
 
 SUBSCRIPTION DESCRIPTION
 Programas, progresso completo, anilhas e calculadoras
 
+WHAT'S NEW
+- Um novo começo: responda dez perguntas e receba o programa que combina com seu objetivo, seus dias e seu equipamento, distribuído ao longo da sua semana.
+- Recuperação: veja quais músculos estão prontos, se recuperando ou cansados, na frente e nas costas de um corpo 3D.
+- Telas mais limpas e muitas correções em todo o app.
+
 DESCRIPTION
-Encontre o exercício certo, siga um programa de treino que cabe na sua semana e registre cada set.
+Receba o programa que cabe na sua semana, aprenda cada exercício em 3D e registre cada set.
 
-420+ EXERCÍCIOS
-422 exercícios com equipamento, nível, preparação, execução passo a passo, erros comuns e dicas. Pesquise, filtre, salve seus favoritos, adicione seus próprios exercícios ou encontre exercícios tocando em um músculo em um modelo 3D do corpo que se parece com você.
+UM PLANO FEITO PARA VOCÊ
+Responda dez perguntas rápidas sobre seu objetivo, seu nível, seus dias e seu equipamento, e receba o programa certo para você, distribuído ao longo da sua semana, para começar hoje. Ou escolha um dos 29 programas prontos para academia, casa, halteres, kettlebell, elásticos e peso corporal, deixe o gerador de programas montar um ou crie o seu, com supersets e circuits.
 
-29 PROGRAMAS OU SEU PRÓPRIO PLANO
-Responda nove perguntas rápidas e receba um programa para começar hoje. Escolha um dos 29 programas prontos para academia, casa, halteres, kettlebell, elásticos e peso corporal, deixe o gerador de programas montar um para você ou crie o seu, com supersets e circuits.
+CADA EXERCÍCIO EM 3D
+419 exercícios, cada um animado em um corpo 3D parecido com você, com os músculos trabalhados em cores. 795 erros comuns aparecem no modelo com a área do problema circulada em vermelho, ao lado da preparação, do passo a passo e das dicas de execução.
 
 REGISTRO DE TREINO
-Em cada set, você vê o que levantou da última vez. Botões de mais e menos para peso e reps, esforço com um toque e timer de descanso na tela de bloqueio.
+Em cada set, você vê o que levantou da última vez e a meta de hoje. Botões de mais e menos para peso e reps, esforço com um toque, sets de aquecimento, as anilhas para colocar de cada lado, um cronômetro para sets por tempo e o timer de descanso na tela de bloqueio, com −15 s, +15 s e Pular.
 
 PROGRESSO
-Recordes pessoais, 1RM estimado, sets semanais por músculo, peso corporal, medidas e fotos de progresso sobrepostas à foto anterior. Passos e cardio vêm do app Saúde.
+1RM estimado e recordes pessoais de cada exercício, sets semanais por músculo comparados à sua meta, um mapa de recuperação, peso corporal com média de 7 dias rumo ao seu objetivo, gordura corporal, medidas e fotos de progresso com a anterior sobreposta em transparência. Passos e cardio vêm do app Saúde.
 
 GRÁTIS
-Registro, histórico e calendário, a biblioteca de exercícios com animações 3D, 6 programas prontos e até 3 programas salvos, recordes, as últimas 2 semanas dos gráficos de força e corpo, seus 3 músculos mais treinados, peso e gordura corporal, medidas e fotos de progresso comparadas com o seu dia anterior, cardio, passos, e o treino e o cronômetro de descanso na tela de bloqueio.
+Registro, histórico e calendário, a biblioteca de exercícios com animações 3D e erros comuns, 6 programas prontos e até 3 programas salvos, recordes, as últimas 2 semanas dos gráficos de força e corpo, seus 3 músculos mais treinados, peso e gordura corporal, medidas e fotos de progresso comparadas com o seu dia anterior, cardio, passos, e o treino e o timer de descanso na tela de bloqueio.
 
 PREMIUM
 - Gerador de programas e mais 23 programas prontos
@@ -45,7 +51,7 @@ PREMIUM
 - Divisão das anilhas e calculadoras
 - Aquecimentos avançados, progressão inteligente e o mapa de recuperação
 
-O GetWorkout Premium é uma assinatura com renovação automática, com planos Mensal e Anual; o plano Anual começa com um teste grátis de 7 dias. O pagamento é cobrado no seu Apple ID quando você confirma a compra ou quando o teste termina. A assinatura é renovada automaticamente, a menos que seja cancelada pelo menos 24 horas antes do fim do período atual, e a renovação é cobrada na sua conta nas 24 horas antes do fim do período. Para não ser cobrado, cancele o teste pelo menos 24 horas antes do fim. Gerencie ou cancele sua assinatura quando quiser em Apple ID › Assinaturas. Ao assinar, a parte não usada do teste grátis é perdida.
+O GetWorkout Premium é uma assinatura com renovação automática, com planos Mensal e Anual; o plano Anual começa com um teste grátis de 7 dias. O pagamento é cobrado na sua Conta Apple quando você confirma a compra ou quando o teste termina. A assinatura é renovada automaticamente, a menos que seja cancelada pelo menos 24 horas antes do fim do período atual, e a renovação é cobrada na sua conta nas 24 horas antes do fim do período. Para não ser cobrado, cancele o teste pelo menos 24 horas antes do fim. Gerencie ou cancele sua assinatura quando quiser em Conta Apple › Assinaturas. Ao assinar, a parte não usada do teste grátis é perdida.
 
 Política de Privacidade: https://getworkout-prod.web.app/privacy
 Termos de Uso: https://getworkout-prod.web.app/terms

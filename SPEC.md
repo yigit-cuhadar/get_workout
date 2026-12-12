@@ -74,6 +74,12 @@ Updated 2026-12-12. Keep this block and Open true with every change.
   console). The paywall fold (`design/canvas/paywall-fold.html`: plans,
   price and button on the first screen; cards the default layout) is on
   Forge v0.115.0 and checked on the iOS simulator in every layout.
+  Store content for the next version (2026-12-12): the screenshot and
+  name picks of `design/canvas/store-screenshots-next.html` and the
+  texts in nine languages in `store/`; the screenshots of all nine and
+  Google Play's feature graphics are in `store/screenshots/`
+  (`workflow/store-screenshots.md`), to enter with the next version
+  (Open › An agent can do now).
   Fifteen more languages (Decisions › Language) are built on Forge
   v0.117.0 (right-to-left forge_ui since v0.116.0), their content imported to dev and
   their generator texts published there as rules version 7 (2026-12-12);
@@ -343,6 +349,14 @@ behaviour and traps are under Feature notes.
   prod so announcements take the new topics; the store screenshots in
   these languages, by the store screenshots procedure. Also: English
   `programDaysThisWeek` says "left" but is passed the days done.
+- **Store content for the next version** (2026-12-12): the owner's picks
+  of `design/canvas/store-screenshots-next.html` (its row in
+  `design/decisions.md`), the App Store and Google Play texts in
+  `store/` (nine languages and the regional listings) and the
+  screenshots and Play feature graphics of the nine in
+  `store/screenshots/` are done. Left: entering it all with the next
+  version. Italian's exercise-page tab "Come si esegue" is clipped in the
+  app and so in its screenshot.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in
   `design/decisions.md`) are built on Forge v0.114.0 and checked on the
@@ -500,9 +514,9 @@ behaviour and traps are under Feature notes.
   subscriptions, manual release, through the API (the version, the
   subscription group version and both subscription versions as review
   submission items). Record the result here and in Now.
-- **Turkish App Store listing**, once the review ends: the approved text is
-  `store/app_store_tr.txt`; enter it with Turkey added and Turkish
-  screenshots.
+- **Turkish App Store listing**, once the review ends: the text is
+  `store/app_store_tr.txt`, written for the next version; enter it with
+  Turkey added and Turkish screenshots.
 - **Countries and the other listings**, once the review ends and the
   version with the new languages is live: the countries of Decisions ›
   Countries (EU after trader status), and a listing per language from
@@ -1164,7 +1178,10 @@ Looks and screen text are in the studio and ARB files.
   plates and calculators"; App Store Server Notifications (V2, production
   and sandbox) go to RevenueCat.
   Sold in US, UK, Canada, Australia, New Zealand, Ireland only until the
-  countries of Decisions › Countries are entered; iPhone only.
+  countries of Decisions › Countries are entered; iPhone only. The next
+  version's listing is `store/app_store_en.txt` (name "GetWorkout:
+  Fitness & Gym Plan") with the screenshots of
+  `design/canvas/store-screenshots-next.html`.
 - **App Store submission**: 1.0.0 with both subscriptions, manual release;
   free, content rights "no third-party content", regulated medical device
   "No". The medical device declaration and attaching an app's first

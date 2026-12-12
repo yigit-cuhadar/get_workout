@@ -1,0 +1,101 @@
+{
+  "en": {
+    "premium": "Premium",
+    "benchm": ["Spot form mistakes in 3D", "419 exercises animated, with common mistakes marked on the model"],
+    "strength": ["Watch your strength climb", "Estimated 1RM and records for every lift"],
+    "sets": ["Enough sets for every muscle", "Your week’s sets on a 3D body, muscle by muscle"],
+    "logger": ["Your next weight, worked out", "Last time, today’s target and the plates to load"],
+    "plan": ["A plan built for you", "From your goal, your days and your equipment"],
+    "today": ["Know what’s ready to train", "Recovery for every muscle after each workout"],
+    "body": ["Weight, body fat, measurements", "Progress photos and a 7-day average"],
+    "lock": ["Rest timer on your lock screen", "Skip or add time without opening the app"]
+  },
+  "tr": {
+    "premium": "Premium",
+    "benchm": ["Form hatalarını 3D’de yakala", "419 egzersiz animasyonlu, sık yapılan hatalar modelde işaretli"],
+    "strength": ["Gücünün arttığını izle", "Her hareket için tahmini 1RM ve rekorlar"],
+    "sets": ["Her kasa yeterli set", "Bu haftaki setlerin 3D vücutta, kas kas"],
+    "logger": ["Sonraki ağırlığın hesaplandı", "Geçen sefer, bugünkü hedef ve takılacak plakalar"],
+    "plan": ["Sana özel bir plan", "Hedefine, günlerine ve ekipmanına göre"],
+    "today": ["Hangi kas hazır, hemen gör", "Her antrenmandan sonra her kasın toparlanması"],
+    "body": ["Kilo, vücut yağı, ölçüler", "İlerleme fotoğrafları ve 7 günlük ortalama"],
+    "lock": ["Kilit ekranında dinlenme sayacı", "Uygulamayı açmadan atla ya da süre ekle"]
+  },
+  "de": {
+    "premium": "Premium",
+    "benchm": ["Technikfehler in 3D erkennen", "419 animierte Übungen, häufige Fehler direkt am Modell markiert"],
+    "strength": ["Sieh deine Kraft wachsen", "Geschätztes 1RM und Rekorde für jede Übung"],
+    "sets": ["Genug Sätze für jeden Muskel", "Deine Wochensätze am 3D-Körper, Muskel für Muskel"],
+    "logger": ["Nächstes Gewicht? Berechnet.", "Letztes Mal, heutiges Ziel und die Scheiben zum Auflegen"],
+    "plan": ["Ein Plan, gemacht für dich", "Passend zu deinem Ziel, deinen Tagen und deinem Equipment"],
+    "today": ["Sieh, was trainingsbereit ist", "Die Erholung jedes Muskels nach jedem Workout"],
+    "body": ["Gewicht, Körperfett, Maße", "Fortschrittsfotos und ein 7-Tage-Durchschnitt"],
+    "lock": ["Pausentimer auf dem Sperrbildschirm", "Überspringen oder Zeit hinzufügen, ohne die App zu öffnen"]
+  },
+  "es": {
+    "premium": "Premium",
+    "benchm": ["Detecta tus errores en 3D", "419 ejercicios animados y los errores comunes marcados en el modelo"],
+    "strength": ["Mira cómo sube tu fuerza", "1RM estimado y récords de cada ejercicio"],
+    "sets": ["Suficientes sets por músculo", "Los sets de tu semana en un cuerpo 3D, músculo a músculo"],
+    "logger": ["Tu próximo peso, ya calculado", "La última vez, el objetivo de hoy y los discos que cargar"],
+    "plan": ["Un plan hecho para ti", "Según tu objetivo, tus días y tu equipo"],
+    "today": ["Descubre qué músculo está listo", "La recuperación de cada músculo después de cada entrenamiento"],
+    "body": ["Peso, grasa corporal, medidas", "Fotos de progreso y la media de 7 días"],
+    "lock": ["Descanso en la pantalla de bloqueo", "Sáltalo o añade tiempo sin abrir la app"]
+  },
+  "fr": {
+    "premium": "Premium",
+    "benchm": ["Repère tes erreurs en 3D", "419 exercices animés, erreurs fréquentes entourées sur le modèle"],
+    "strength": ["Regarde ta force grimper", "1RM estimé et records pour chaque mouvement"],
+    "sets": ["Assez de séries par muscle", "Tes séries de la semaine sur un corps 3D, muscle par muscle"],
+    "logger": ["Ta prochaine charge, calculée", "La dernière fois, l’objectif du jour et les disques à charger"],
+    "plan": ["Un plan fait pour toi", "Selon ton objectif, tes jours et ton matériel"],
+    "today": ["Vois quels muscles sont prêts", "La récupération de chaque muscle après chaque séance"],
+    "body": ["Poids, masse grasse, mensurations", "Photos de progrès et moyenne sur 7 jours"],
+    "lock": ["Ton repos sur l’écran verrouillé", "Passe ou ajoute du temps sans ouvrir l’app"]
+  },
+  "pt": {
+    "premium": "Premium",
+    "benchm": ["Corrija a execução em 3D", "419 exercícios animados, com os erros comuns destacados no modelo"],
+    "strength": ["Veja sua força subir", "1RM estimado e recordes de cada exercício"],
+    "sets": ["Sets suficientes por músculo", "Os sets da sua semana em um corpo 3D, músculo por músculo"],
+    "logger": ["Seu próximo peso, já calculado", "Última vez, meta de hoje e as anilhas para colocar"],
+    "plan": ["Um plano feito para você", "Para o seu objetivo, seus dias e seu equipamento"],
+    "today": ["Saiba qual músculo está pronto", "A recuperação de cada músculo depois de cada treino"],
+    "body": ["Peso, gordura corporal, medidas", "Fotos de progresso e média de 7 dias"],
+    "lock": ["Timer de descanso na tela de bloqueio", "Pule ou adicione tempo sem abrir o app"]
+  },
+  "it": {
+    "premium": "Premium",
+    "benchm": ["Correggi la tecnica in 3D", "419 esercizi animati, con gli errori comuni cerchiati sul modello"],
+    "strength": ["Guarda la tua forza crescere", "1RM stimato e record per ogni esercizio"],
+    "sets": ["Set giusti per ogni muscolo", "I set della tua settimana su un corpo 3D, muscolo per muscolo"],
+    "logger": ["Il prossimo peso, già calcolato", "L’ultima volta, l’obiettivo di oggi e i dischi da caricare"],
+    "plan": ["Un piano su misura per te", "In base al tuo obiettivo, ai tuoi giorni e alla tua attrezzatura"],
+    "today": ["Scopri cosa è pronto da allenare", "Il recupero di ogni muscolo dopo ogni allenamento"],
+    "body": ["Peso, grasso corporeo, misure", "Foto dei progressi e media di 7 giorni"],
+    "lock": ["Il recupero, a schermo bloccato", "Salta o aggiungi tempo senza aprire l’app"]
+  },
+  "ja": {
+    "premium": "Premium",
+    "benchm": ["フォームのミスを3Dで確認", "419種目をアニメーションで。よくあるミスはモデル上に表示"],
+    "strength": ["伸びていく筋力を実感", "すべての種目の推定1RMと自己ベスト"],
+    "sets": ["筋肉ごとに十分なセット数を", "今週のセット数を3D人体で筋肉ごとに表示"],
+    "logger": ["次の重量を自動で算出", "前回の記録、今日の目標、付けるプレートまで"],
+    "plan": ["あなた専用のプラン", "目標、トレーニングする曜日、器具に合わせて"],
+    "today": ["鍛えられる部位が分かる", "ワークアウトのたびに筋肉ごとの回復を表示"],
+    "body": ["体重・体脂肪率・計測値", "進捗写真と7日間平均"],
+    "lock": ["ロック画面にレストタイマー", "アプリを開かずにスキップや時間追加"]
+  },
+  "ko": {
+    "premium": "Premium",
+    "benchm": ["자세 실수를 3D로 확인", "운동 419개를 애니메이션으로, 흔한 실수는 모델 위에 표시"],
+    "strength": ["근력이 오르는 걸 보세요", "모든 운동의 예상 1RM과 개인 기록"],
+    "sets": ["모든 근육에 충분한 세트", "이번 주 세트를 3D 인체에서 근육별로"],
+    "logger": ["다음 무게, 계산해 드려요", "지난번 기록, 오늘의 목표, 끼울 원판까지"],
+    "plan": ["나만을 위한 플랜", "목표, 운동하는 요일, 장비에 맞춰"],
+    "today": ["준비된 근육을 한눈에", "운동할 때마다 근육별 회복 상태를 확인"],
+    "body": ["체중, 체지방, 신체 치수", "진행 사진과 7일 평균"],
+    "lock": ["잠금 화면에 휴식 타이머", "앱을 열지 않고 건너뛰거나 시간 추가"]
+  }
+}

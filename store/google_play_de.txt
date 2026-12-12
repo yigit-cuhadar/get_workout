@@ -1,0 +1,40 @@
+Google Play listing, German (de), for the version after 1.0.0. Set it through
+the Play API with German screenshots. "Program" is "Trainingsplan" (in the app
+"Plan").
+
+TITLE
+GetWorkout: Fitness & Gym Plan
+
+SHORT DESCRIPTION
+Ein Trainingsplan für deine Woche, 419 Übungen in 3D und sichtbarer Fortschritt.
+
+FULL DESCRIPTION
+Hol dir den Trainingsplan, der zu deiner Woche passt, lerne jede Übung in 3D und tracke jeden Satz.
+
+EIN PLAN, DER ZU DIR PASST
+Beantworte zehn kurze Fragen zu deinem Ziel, deinem Level, deinen Trainingstagen und deinem Equipment und erhalte den passenden Trainingsplan, verteilt auf deine Woche, damit du noch heute startest. Oder wähle aus 29 fertigen Trainingsplänen für Gym, Zuhause, Kurzhanteln, Kettlebells, Bänder und Körpergewicht, lass dir vom Plangenerator einen erstellen oder bau deinen eigenen mit Supersets und Circuits.
+
+JEDE ÜBUNG IN 3D
+419 Übungen, jede an einem 3D-Körper animiert, der zu dir passt, mit den beanspruchten Muskeln in Farbe. 795 häufige Fehler laufen direkt am Modell ab, die Problemstelle rot eingekreist, daneben Aufbau, Ausführung und Technik-Tipps.
+
+WORKOUT-TRACKER
+Bei jedem Satz siehst du, was du letztes Mal bewegt hast, und dein Ziel für heute. Plus-Minus-Tasten für Gewicht und Wiederholungen, Anstrengung mit einem Tippen, Aufwärmsätze, die Scheiben pro Seite, eine Stoppuhr für Zeitsätze und ein Pausentimer in deinen Benachrichtigungen.
+
+FORTSCHRITT
+Geschätztes One-Rep-Max (1RM) und persönliche Rekorde für jede Übung, Wochensätze pro Muskel an einem 3D-Körper, eine Erholungskarte, Körpergewicht mit 7-Tage-Schnitt auf dem Weg zu deinem Zielgewicht, Körperfett, Maße und Fortschrittsfotos, über die sich dein früheres Foto halbtransparent legt. Schritte und Cardio kommen aus Health Connect.
+
+GRATIS
+Logging, Verlauf und Kalender, die Übungsbibliothek mit 3D-Animationen und häufigen Fehlern, 6 fertige Trainingspläne und bis zu 3 gespeicherte Pläne, Rekorde, die letzten 2 Wochen der Kraft- und Körperdiagramme, deine 3 meisttrainierten Muskeln, Gewicht und Körperfett, Maße und Fortschrittsfotos im Vergleich zum vorherigen Tag, Cardio und Schritte.
+
+PREMIUM
+- Plangenerator und 23 weitere fertige Trainingspläne
+- Unbegrenzt viele Pläne
+- Dein ganzer Fortschritt: jeder Diagrammzeitraum, jeder Muskel, der 12-Wochen-Volumentrend und jede Körperreihe
+- Fotos und Maße mit jedem beliebigen Tag vergleichen
+- Scheibenaufteilung und Rechner
+- Erweiterte Aufwärmsätze, smarte Progression und die Erholungskarte
+
+GetWorkout Premium ist ein sich automatisch verlängerndes Abo mit Monats- und Jahresabo; das Jahresabo beginnt mit einer 7-tägigen Gratis-Testphase. Die Zahlung wird deinem Google-Play-Konto bei Bestätigung des Kaufs oder am Ende der Testphase belastet. Das Abo verlängert sich automatisch, sofern es nicht vor Ende des aktuellen Zeitraums gekündigt wird. Verwalte oder kündige es jederzeit in Google Play unter Abos.
+
+Datenschutzerklärung: https://getworkout-prod.web.app/privacy
+Nutzungsbedingungen: https://getworkout-prod.web.app/terms

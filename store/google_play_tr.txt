@@ -1,0 +1,40 @@
+Google Play listing, Turkish (tr), for the version after 1.0.0. Set it through
+the Play API with Turkish screenshots. "Program" is always "antrenman
+programı".
+
+TITLE
+GetWorkout: Spor ve Fitness
+
+SHORT DESCRIPTION
+Haftana uyan antrenman programı, 3D'de 419 egzersiz ve gözle görülen ilerleme.
+
+FULL DESCRIPTION
+Haftana uyan antrenman programını al, her egzersizi 3D'de öğren ve her seti kaydet.
+
+SANA UYAN BİR PLAN
+Hedefin, seviyen, antrenman günlerin ve ekipmanın hakkında on kısa soruyu cevapla; sana uyan antrenman programı haftana yerleşmiş olarak gelsin, bugün başla. Ya da salon, ev, dambıl, kettlebell, bant ve vücut ağırlığı için 29 hazır antrenman programından birini seç, antrenman programı oluşturucuya bir tane hazırlat ya da superset ve circuit'lerle kendi antrenman programını kur.
+
+HER EGZERSİZ 3D'DE
+419 egzersizin her biri, sana benzeyen 3D bir vücut üzerinde canlandırılır ve çalıştırdığı kaslar renkli gösterilir. Sık yapılan 795 hata da modelin üzerinde oynatılır, sorunlu bölge kırmızı bir halkayla işaretlenir; yanında hazırlık, adımlar ve ipuçları yer alır.
+
+ANTRENMAN TAKİBİ
+Her sette geçen sefer ne kaldırdığını ve bugünkü hedefini görürsün. Ağırlık ve tekrar için artı-eksi düğmeleri, tek dokunuşla zorluk, ısınma setleri, barın her bir yanına takılacak plakalar, süreli setler için kronometre ve bildirimlerinde dinlenme sayacı.
+
+İLERLEME
+Her hareket için tahmini tek tekrar maksimumu (1RM) ve kişisel rekorlar, 3D bir vücut üzerinde kas başına haftalık setler, toparlanma haritası, hedef kilona doğru 7 günlük ortalamasıyla vücut ağırlığı, yağ oranı, ölçüler ve önceki fotoğrafın yarı saydam olarak üstüne bindirildiği ilerleme fotoğrafları. Adım ve kardiyo Health Connect'ten gelir.
+
+ÜCRETSİZ
+Kayıt, geçmiş ve takvim, 3D animasyonları ve sık yapılan hatalarıyla egzersiz kütüphanesi, 6 hazır antrenman programı ve en fazla 3 kayıtlı antrenman programı, rekorlar, kuvvet ve vücut grafiklerinin son 2 haftası, en çok çalıştırdığın 3 kas, kilo ve yağ oranı, bir önceki günle karşılaştırılan ölçüler ve ilerleme fotoğrafları, kardiyo ve adımlar.
+
+PREMIUM
+- Antrenman programı oluşturucu ve 23 hazır antrenman programı daha
+- Sınırsız antrenman programı
+- Tüm ilerlemen: her grafik aralığı, her kas, 12 haftalık hacim trendi ve her vücut serisi
+- Fotoğraf ve ölçüleri istediğin günle karşılaştırma
+- Plaka dağılımı ve hesaplayıcılar
+- Gelişmiş ısınma setleri, akıllı ilerleme ve toparlanma haritası
+
+GetWorkout Premium, Aylık ve Yıllık planı olan, otomatik yenilenen bir aboneliktir; Yıllık plan 7 günlük ücretsiz denemeyle başlar. Ödeme, satın almayı onayladığında ya da deneme bittiğinde Google Play hesabından alınır. Abonelik, geçerli dönem bitmeden iptal edilmezse kendiliğinden yenilenir. İstediğin zaman Google Play'deki Abonelikler bölümünden yönetebilir ya da iptal edebilirsin.
+
+Gizlilik Politikası: https://getworkout-prod.web.app/privacy
+Kullanım Şartları: https://getworkout-prod.web.app/terms

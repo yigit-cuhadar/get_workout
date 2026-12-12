@@ -1,0 +1,42 @@
+Google Play listing, Spanish (es-419), for Mexico and Latin America, adapted
+from google_play_es.txt in Latin American usage (tú, "gym", "promedio",
+"administrar"). Set it through the Play API with the version after 1.0.0 and
+the Spanish (es) screenshots. "Programa" means a training program throughout,
+as in the app; "rutinas de gym" is what Latin Americans search for.
+
+TITLE
+GetWorkout: Rutinas de Gym
+
+SHORT DESCRIPTION
+Un programa a tu medida, 419 ejercicios en 3D y tu progreso a la vista.
+
+FULL DESCRIPTION
+Recibe el programa que se ajusta a tu semana, aprende cada ejercicio en 3D y registra cada set.
+
+UN PLAN A TU MEDIDA
+Responde diez preguntas cortas sobre tu objetivo, tu nivel, tus días y tu equipo, y recibe el programa ideal para ti, repartido a lo largo de tu semana, para empezar hoy. O elige entre 29 programas listos, con rutinas para el gym, la casa, mancuernas, kettlebell, ligas de resistencia y peso corporal, deja que el generador de programas cree uno o arma el tuyo con supersets y circuits.
+
+CADA EJERCICIO EN 3D
+419 ejercicios, cada uno animado en un cuerpo 3D que se parece a ti, con los músculos que trabaja a color. 795 errores comunes se reproducen en el modelo con la zona del problema encerrada en rojo, junto a la preparación, los pasos y las claves de la técnica.
+
+SEGUIMIENTO DE ENTRENAMIENTOS
+En cada set ves cuánto levantaste la última vez y el objetivo de hoy. Botones de más y menos para el peso y las reps, el esfuerzo con un toque, sets de calentamiento, los discos que debes poner de cada lado, un cronómetro para los sets por tiempo y un temporizador de descanso en tus notificaciones.
+
+PROGRESO
+1RM estimado y récords personales de cada ejercicio, sets semanales por músculo en un cuerpo 3D, un mapa de recuperación, peso corporal con el promedio de 7 días rumbo a tu meta, grasa corporal, medidas y fotos de progreso con la anterior superpuesta en transparencia. Los pasos y el cardio llegan desde Health Connect.
+
+GRATIS
+Registro, historial y calendario, la biblioteca de ejercicios con animaciones 3D y errores comunes, 6 programas listos y hasta 3 programas guardados, récords, las últimas 2 semanas de las gráficas de fuerza y cuerpo, tus 3 músculos más trabajados, peso y grasa corporal, medidas y fotos de progreso comparadas con tu día anterior, cardio y pasos.
+
+PREMIUM
+- Generador de programas y 23 programas listos más
+- Programas ilimitados
+- Todo tu progreso: cada rango de las gráficas, cada músculo, la tendencia de volumen de 12 semanas y cada serie corporal
+- Compara fotos y medidas con cualquier día
+- Desglose de discos y calculadoras
+- Calentamientos avanzados, progresión inteligente y el mapa de recuperación
+
+GetWorkout Premium es una suscripción de renovación automática con un plan mensual y un plan anual; el plan anual empieza con una prueba gratuita de 7 días. El pago se cobra a tu cuenta de Google Play al confirmar la compra o al terminar la prueba. Se renueva automáticamente a menos que se cancele antes del final del periodo actual. Puedes administrar o cancelar cuando quieras en Suscripciones de Google Play.
+
+Política de privacidad: https://getworkout-prod.web.app/privacy
+Términos de uso: https://getworkout-prod.web.app/terms

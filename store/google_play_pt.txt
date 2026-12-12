@@ -1,0 +1,41 @@
+Google Play listing, Portuguese (pt-BR), for the version after 1.0.0. Set it
+through the Play API with that version and the screenshots in Portuguese.
+"Programa" means a training program throughout, as in the app; "fichas" is
+what Brazilians search for. Health Connect is "Conexão Saúde", as in the app.
+
+TITLE
+GetWorkout: Treino e Academia
+
+SHORT DESCRIPTION
+Um programa que cabe na sua semana, 419 exercícios em 3D e progresso visível.
+
+FULL DESCRIPTION
+Receba o programa que cabe na sua semana, aprenda cada exercício em 3D e registre cada set.
+
+UM PLANO FEITO PARA VOCÊ
+Responda dez perguntas rápidas sobre seu objetivo, seu nível, seus dias e seu equipamento, e receba o programa certo para você, distribuído ao longo da sua semana, para começar hoje. Ou escolha um dos 29 programas prontos, com fichas para academia, casa, halteres, kettlebell, elásticos e peso corporal, deixe o gerador de programas montar um ou crie o seu, com supersets e circuits.
+
+CADA EXERCÍCIO EM 3D
+419 exercícios, cada um animado em um corpo 3D parecido com você, com os músculos trabalhados em cores. 795 erros comuns aparecem no modelo com a área do problema circulada em vermelho, ao lado da preparação, do passo a passo e das dicas de execução.
+
+ACOMPANHAMENTO DE TREINO
+Em cada set, você vê o que levantou da última vez e a meta de hoje. Botões de mais e menos para peso e reps, esforço com um toque, sets de aquecimento, as anilhas para colocar de cada lado, um cronômetro para sets por tempo e um timer de descanso nas suas notificações.
+
+PROGRESSO
+1RM estimado e recordes pessoais de cada exercício, sets semanais por músculo em um corpo 3D, um mapa de recuperação, peso corporal com média de 7 dias rumo ao seu objetivo, gordura corporal, medidas e fotos de progresso com a anterior sobreposta em transparência. Passos e cardio vêm da Conexão Saúde.
+
+GRÁTIS
+Registro, histórico e calendário, a biblioteca de exercícios com animações 3D e erros comuns, 6 programas prontos e até 3 programas salvos, recordes, as últimas 2 semanas dos gráficos de força e corpo, seus 3 músculos mais treinados, peso e gordura corporal, medidas e fotos de progresso comparadas com o seu dia anterior, cardio e passos.
+
+PREMIUM
+- Gerador de programas e mais 23 programas prontos
+- Programas ilimitados
+- Todo o seu progresso: todos os períodos dos gráficos, todos os músculos, a tendência de volume de 12 semanas e todas as séries do corpo
+- Comparação de fotos e medidas com qualquer dia
+- Divisão das anilhas e calculadoras
+- Aquecimentos avançados, progressão inteligente e o mapa de recuperação
+
+O GetWorkout Premium é uma assinatura com renovação automática, com planos Mensal e Anual; o plano Anual começa com um teste grátis de 7 dias. O pagamento é cobrado na sua conta do Google Play quando você confirma a compra ou quando o teste termina. A assinatura é renovada automaticamente, a menos que seja cancelada antes do fim do período atual. Gerencie ou cancele quando quiser em Assinaturas do Google Play.
+
+Política de Privacidade: https://getworkout-prod.web.app/privacy
+Termos de Uso: https://getworkout-prod.web.app/terms
