@@ -86,6 +86,21 @@ def crop(src, box, x, y, w):
             f'background-size:{720 * k}px auto;background-position:{-cx * k}px {-cy * k}px;box-shadow:0 26px 60px rgba(0,0,0,.55);border-radius:18px"></div>')
 
 
+def plan_card():
+    """The plan page's first card, found below the dark header: its height
+    changes with how each language wraps the header and the card's lines."""
+    im = Image.open(f'{CAPS}/plan.png').convert('RGB').crop((0, 175, 1206, 2622))
+    im = im.resize((720, round(im.height * 720 / 1206)))
+    px = im.load()
+    y = max(i for i in range(im.height * 2 // 3) if sum(px[12, i]) < 300) + 1
+    while min(px[40, y]) < 252:
+        y += 1
+    top = y
+    while min(px[40, y]) >= 252:
+        y += 1
+    return [29, top - 7, 691, y + 11]
+
+
 def glow(top, h, a):
     return (f'<div style="position:absolute;z-index:4;left:-10px;top:{top}px;width:410px;height:{h}px;'
             f'background:radial-gradient(50% 50% at 50% 50%,rgba(170,190,215,{a}),rgba(170,190,215,0))"></div>')
@@ -97,6 +112,8 @@ def fig(src, style):
 
 def stage(scr, i):
     cap, box, prem = SCREENS[scr]
+    if scr == 'plan' and scr not in OVR:
+        box = plan_card()
     box = OVR.get(scr, box)
     head, sub = CAP[scr]
     pill = f'<span class="pill">{CAP["premium"]}</span>' if prem else ''
