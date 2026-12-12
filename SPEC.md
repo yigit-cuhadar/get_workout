@@ -76,8 +76,11 @@ Updated 2026-12-11. Keep this block and Open true with every change.
   Forge v0.115.0 and checked on the iOS simulator in every layout.
   Store content for the next version (2026-12-12): the screenshot and
   name picks of `design/canvas/store-screenshots-next.html` and the
-  texts in nine languages in `store/`; the final screenshots are left
-  (Open › An agent can do now).
+  texts in nine languages in `store/`. Screenshots in progress
+  (`workflow/store-screenshots.md`): en and tr finished in
+  `store/screenshots/`; de captured but `lock`, with its `plan` crop
+  still to fix in `tool/store/crops.json`; es, fr, pt, it, ja, ko and the
+  Play feature graphics left (Open › An agent can do now).
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
@@ -112,7 +115,13 @@ App-wide decisions only. How each feature behaves is under Feature notes.
 - **Platforms**: iOS + Android. Admin panel is Flutter web from this repo.
 - **Language**: en, tr, es, de, fr, pt (Brazilian, code `pt`), it, ja, ko;
   the seven beyond en/tr are the largest paying markets, machine-translated,
-  no native review. UI strings via `gen_l10n` ARB files; exercise and
+  no native review. Fifteen more are decided (2026-12-12), not yet built:
+  zh-Hant, pl, nl, ar, he, id, vi, th, sv, da, nb, cs, ro, uk, hu; ar and he
+  are right to left. Left out on purpose: zh-Hans for mainland China (ICP
+  filing, Google services blocked) and ru (App Store payments closed in
+  Russia). The App Store also gets regional listings that reuse an app
+  language's screenshots: en-GB, en-AU, en-CA, es-MX, fr-CA, pt-PT (Apple
+  indexes a second locale's keywords in some countries, es-MX in the US). UI strings via `gen_l10n` ARB files; exercise and
   program text per language (`l10n.<code>`), missing falls back to English.
   Generator texts live in the rules (publish a new rules version with
   `import` when they change; the import otherwise leaves published rules to
@@ -134,7 +143,10 @@ App-wide decisions only. How each feature behaves is under Feature notes.
 - **Countries**: sold where an app language is the main language, both
   stores. en: US, GB, CA, AU, NZ, IE. tr: TR. es: ES, MX, AR, CO, CL, PE,
   EC, VE, GT, CR, PA, UY, PY, BO, DO, SV, HN, NI. de: DE, AT, CH, LU, LI. fr:
-  FR, BE. pt: BR, PT. it: IT. ja: JP. ko: KR. The EU ones need Apple's
+  FR, BE. pt: BR, PT. it: IT. ja: JP. ko: KR. With the fifteen new
+  languages: zh-Hant: TW, HK, MO. pl: PL. nl: NL (BE has fr). ar: SA, AE,
+  QA, KW, BH, OM, EG, JO, MA. he: IL. id: ID. vi: VN. th: TH. sv: SE. da:
+  DK. nb: NO. cs: CZ. ro: RO, MD. uk: UA. hu: HU. The EU ones need Apple's
   trader status (EU DSA), whose address, phone and email are public on the
   App Store.
 - **Accounts**: starts as an anonymous Firebase user. Linking email, Google
@@ -314,16 +326,22 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
+- **Fifteen more languages** (2026-12-12): Decisions › Language's
+  zh-Hant, pl, nl, ar, he, id, vi, th, sv, da, nb, cs, ro, uk, hu in the
+  app (ARB files, exercise, mistake, program and generator texts,
+  notifications, the Live Activity and the platforms' own strings) with
+  right-to-left checked on the simulator for ar and he; then their store
+  texts and screenshots as `store/` and the store content item do them.
 - **Store content for the next version** (2026-12-12): the owner's picks
   of `design/canvas/store-screenshots-next.html` (its row in
   `design/decisions.md`) and the App Store and Google Play texts in
-  `store/`, nine languages. Left: the eight 1320x2868 screenshots in
-  each language, captured from a release build over `tool/seed_demo.dart`
-  data (no DEBUG banner) and laid out as the canvas draws them, the first
-  one's figure drawn by `tool/store/render_mistake_test.dart` and the
-  third's body by `tool/store/render_volume_test.dart`, in place of
-  captures; Google Play's feature graphic per language; entering it all
-  with the next version.
+  `store/`, nine languages, and the regional listings. Done: en and tr
+  screenshots in `store/screenshots/`, de's captures but `lock`. Left,
+  by `workflow/store-screenshots.md`: de's `lock` and `plan` crop, then
+  es, fr, pt, it, ja, ko; Google Play's 1024x500 feature graphic per
+  language; narrowing the opening notes of `store/app_store_es.txt` and
+  `store/app_store_pt.txt` now that es-MX and pt-PT have their own files;
+  entering it all with the next version.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in
   `design/decisions.md`) are built on Forge v0.114.0 and checked on the
