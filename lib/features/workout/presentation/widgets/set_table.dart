@@ -474,7 +474,10 @@ class _SetNote extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = ForgeStyle.of(context).colors;
     return Padding(
-      padding: const EdgeInsetsDirectional.only(start: SetTable._indent, bottom: 10),
+      padding: const EdgeInsetsDirectional.only(
+        start: SetTable._indent,
+        bottom: 10,
+      ),
       child: Row(
         spacing: 6,
         children: [
@@ -677,7 +680,10 @@ class _EditDropRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = ForgeStyle.of(context).colors;
     return Padding(
-      padding: const EdgeInsetsDirectional.only(start: SetTable._indent, bottom: 6),
+      padding: const EdgeInsetsDirectional.only(
+        start: SetTable._indent,
+        bottom: 6,
+      ),
       child: Row(
         spacing: Gap.sm,
         children: [

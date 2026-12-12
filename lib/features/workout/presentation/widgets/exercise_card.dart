@@ -251,7 +251,9 @@ class ExerciseCard extends StatelessWidget {
                     InkWell(
                       onTap: item.onTap,
                       child: Padding(
-                        padding: const EdgeInsetsDirectional.only(start: Gap.md),
+                        padding: const EdgeInsetsDirectional.only(
+                          start: Gap.md,
+                        ),
                         child: grouped
                             ? Row(
                                 spacing: 10,
@@ -336,7 +338,12 @@ class ExerciseCard extends StatelessWidget {
           if (grouped && items.every((item) => item.sets != null))
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsetsDirectional.fromSTEB(20, Gap.xs, Gap.md, 0),
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                20,
+                Gap.xs,
+                Gap.md,
+                0,
+              ),
               clipBehavior: Clip.none,
               child: _RoundGrid(
                 letters: [for (final item in items) item.letter ?? ''],

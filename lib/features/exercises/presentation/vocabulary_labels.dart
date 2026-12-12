@@ -111,6 +111,5 @@ extension VocabularyLabels on AppLocalizations {
 
 extension LocalizedExercise on Exercise {
   /// The text in the app's current language, or English when it has none.
-  ExerciseText localized(BuildContext context) =>
-      text(context.appLanguageCode);
+  ExerciseText localized(BuildContext context) => text(context.appLanguageCode);
 }

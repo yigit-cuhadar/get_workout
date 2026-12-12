@@ -45,9 +45,7 @@ class _ExercisesViewState extends State<_ExercisesView> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    context.read<LibraryCubit>().setLanguage(
-      context.appLanguageCode,
-    );
+    context.read<LibraryCubit>().setLanguage(context.appLanguageCode);
   }
 
   @override

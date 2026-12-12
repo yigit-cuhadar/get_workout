@@ -188,7 +188,9 @@ class BuilderRow extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: colors.accentSoft,
-        border: BorderDirectional(start: BorderSide(color: colors.accent, width: 3)),
+        border: BorderDirectional(
+          start: BorderSide(color: colors.accent, width: 3),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

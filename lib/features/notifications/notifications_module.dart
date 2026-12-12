@@ -4,7 +4,6 @@ import 'package:forge_notifications/forge_notifications.dart';
 import 'package:get_it/get_it.dart';
 import 'package:path_provider/path_provider.dart';
 
-import '../../l10n/app_localizations.dart';
 import '../programs/presentation/program_text.dart';
 import '../settings/domain/user_settings.dart';
 import '../settings/presentation/app_language.dart';

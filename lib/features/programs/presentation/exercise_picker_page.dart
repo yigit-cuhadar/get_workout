@@ -196,9 +196,7 @@ class _PickerViewState extends State<_PickerView> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    context.read<LibraryCubit>().setLanguage(
-      context.appLanguageCode,
-    );
+    context.read<LibraryCubit>().setLanguage(context.appLanguageCode);
   }
 
   /// Creates [name] as a custom exercise above the picker, then chooses it

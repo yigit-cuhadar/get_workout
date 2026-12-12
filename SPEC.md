@@ -5,7 +5,7 @@ the sections they point to.
 
 ## Now
 
-Updated 2026-12-11. Keep this block and Open true with every change.
+Updated 2026-12-12. Keep this block and Open true with every change.
 
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
   1.0.0 is in App Review with build 326 (Forge v0.80.0, all of Group 16
@@ -74,6 +74,11 @@ Updated 2026-12-11. Keep this block and Open true with every change.
   console). The paywall fold (`design/canvas/paywall-fold.html`: plans,
   price and button on the first screen; cards the default layout) is on
   Forge v0.115.0 and checked on the iOS simulator in every layout.
+  Fifteen more languages (Decisions › Language) are built on Forge
+  v0.116.0 (right-to-left forge_ui), their content imported to dev and
+  their generator texts published there as rules version 7 (2026-12-12);
+  not on prod, and ar and he are not checked on the simulator yet (Open ›
+  An agent can do now).
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
@@ -121,9 +126,10 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   dates and Material's texts are Traditional; every Chinese phone, mainland
   ones too, gets it. UI strings via `gen_l10n` ARB files; exercise and
   program text per language (`l10n.<code>`), missing falls back to English.
-  Generator texts live in the rules (publish a new rules version with
-  `import` when they change; the import otherwise leaves published rules to
-  the panel). The app follows the phone's language (unsupported gives
+  Generator texts live in the rules: new texts go into the seed and, on a
+  project that already has rules, are published as its next version on top
+  of that project's own rules (the import leaves published rules to the
+  panel; dev's version 7 added the fifteen languages this way). The app follows the phone's language (unsupported gives
   English); Profile › Appearance › Language overrides it.
   - Every language: exercise names, training terms, split terms and day
     names stay English; set marks W and D stay; muscles follow that
@@ -327,25 +333,15 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Fifteen more languages** (2026-12-12, in progress on branch
-  `fifteen-languages`, with the forge's `forge-ui-rtl`): Decisions ›
-  Language's fifteen languages. Done: the wiring (language list, content
-  validator, announcement topics, iOS project and `Info.plist`, Android
-  `supportsRtl`), zh-Hant as locale `zh_TW`, accent-blind Vietnamese
-  search, right-to-left fixes in the app and in forge_ui's icons; ARB, iOS
-  and store texts for zh-Hant, id, nb, sv, da, nl, uk, hu, vi, he (and a
-  first `store/app_store_th.txt`); the first half of the exercises in all
-  fifteen. The translators' brief, per-language output, `check.py`,
-  `arb_merge.py` and `merge_content.py` are in `.l10n_work/`, committed
-  only on this branch and removed before it merges. Left: ar, pl, cs, ro,
-  th UI texts and the exercises' second half (`.l10n_work/BRIEF.txt`),
-  each checked with `check.py`; `merge_content.py <code>...`, then
-  `tool/validate_content.dart` and the dev import; the `=1`/`one` plural
-  clash gen_l10n reports in uk (and maybe ar); a script check that no
-  language's file holds another's alphabet; format, analyze, test;
-  forge_ui's charts and sliders in right to left, its check, PR, tag and
-  the pin here; ar and he on the simulator; then the store texts and
-  screenshots as the store content item does them. Also: English
+- **Fifteen more languages, left** (2026-12-12; Decisions › Language):
+  ar and he on the iOS simulator (onboarding, Today, workout logger,
+  Programs, Exercises, exercise page, Progress, Body, paywall, settings;
+  skipped by the owner when they were built), fixing what does not
+  mirror; on prod, the content import and the fifteen languages' generator
+  texts published as the next rules version on top of prod's own rules
+  (dev's and the seed differ in places); functions deployed to dev and
+  prod so announcements take the new topics; the store screenshots in
+  these languages, by the store screenshots procedure. Also: English
   `programDaysThisWeek` says "left" but is passed the days done.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in
@@ -1543,6 +1539,10 @@ Decided 2026-12-01 for Group 16; looks in
     while a signed-in user's settings load nothing is followed.
   - Not routed: Android channel names (made at start, phone's language),
     week start (phone's region), support details' `locale` (phone's).
+  - Right to left (ar, he): layout uses directional insets and positions,
+    and back and forward arrows mirror; charts do not: their plots, bars
+    and end labels run left to right in every language, as their painters
+    and taps are physical.
 - **Onboarding questions**: a welcome page, then one question per page, all
   ten required: goal, obstacle ("What stopped you before?", five choices),
   level, days per week, equipment, sex, birth year, height, weight, target

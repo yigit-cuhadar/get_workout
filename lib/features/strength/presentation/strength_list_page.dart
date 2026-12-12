@@ -52,9 +52,7 @@ class _StrengthSearchState extends State<StrengthSearch> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    context.read<StrengthListCubit>().setLanguage(
-      context.appLanguageCode,
-    );
+    context.read<StrengthListCubit>().setLanguage(context.appLanguageCode);
   }
 
   @override
