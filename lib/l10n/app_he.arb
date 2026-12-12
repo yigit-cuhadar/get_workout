@@ -697,7 +697,7 @@
   "programsStartDetail": "אפשר לבחור תוכנית מוכנה, ליצור אחת אוטומטית או לבנות אחת משלך.",
   "programsCatalogueInfo": "תוכניות לכל מטרה ולכל רמה",
   "programsLoadFailedTitle": "לא ניתן לטעון את התוכניות.",
-  "programDaysThisWeek": "השבוע: {done} מתוך {total} שנותרו",
+  "programDaysThisWeek": "השבוע: {done} מתוך {total} בוצעו",
   "programFinishedWeeks": "הסתיימה · {weeks} מתוך {weeks} שבועות",
   "programWorkoutCount": "{count, plural, =1{אימון אחד} other{{count} אימונים}}",
   "programRunAgain": "להתחיל שוב",

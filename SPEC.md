@@ -12,8 +12,10 @@ Updated 2026-12-12. Keep this block and Open true with every change.
   2026-12-01 findings) and both subscriptions passed App Review; the owner
   had it released by hand 2026-12-12, in US, GB, CA, AU and NZ (Ireland
   sells nothing until Apple verifies the trader status). Version 1.1.0
-  (everything below that is in no store build, and the fifteen new
-  languages) is next (Next). All 419 live exercises have an approved animation, on dev and
+  (build 356: Forge v0.118.0, 24 languages) went to App Review
+  2026-12-12 with the subscriptions' descriptions in every language, its
+  store content entered; the same content is on Google Play, where 356 is
+  on Closed testing (alpha). All 419 live exercises have an approved animation, on dev and
   prod (2026-11-30). Google Play
   (2026-12-01): version code 326 is on Internal testing, and its Closed
   testing (alpha) rollout went to Google's review 2026-12-01 together with
@@ -91,15 +93,15 @@ Updated 2026-12-12. Keep this block and Open true with every change.
   Western digits, and the charts' date labels stay under their ends
   (Forge v0.118.0).
 - **Next**:
-  1. Version 1.1.0 (Open › An agent can do now).
+  1. Release 1.1.0 once Apple approves it (Open › Waits outside).
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
      the owner › Google Play).
 - **Waits on the owner**: trying Slate+ on the phone; rest alert and rest card on the phone; two playback details to
   draw and ask; real-device checks; the closed test's testers joining once
   it is approved (all under Open).
-- **Waits outside**: Google's review of the Play closed test; Apple's
-  verification of the trader status (Open).
+- **Waits outside**: App Review of 1.1.0; Google's review of the Play
+  closed test; Apple's verification of the trader status (Open).
 
 ## Product
 
@@ -344,18 +346,8 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Version 1.1.0** (owner, 2026-12-12): build it from main (iOS and
-  Android), enter the store content of `store/` in all 24 languages and the
-  regional listings, with the screenshots of `store/screenshots/` for the
-  nine that have them and the English ones elsewhere, the subscriptions'
-  descriptions per language, and submit it for review with manual
-  release, everyone at once (no phased release). At its release add the
-  countries of Decisions › Countries outside the EU (the EU waits on the
-  trader status); Google Play gets the same listings and countries.
-  Italian's exercise-page tab "Come si esegue" is clipped in the app and so
-  in its screenshot.
-- **English `programDaysThisWeek`** says "left" but is passed the days
-  done.
+- **Italian's exercise-page tab** "Come si esegue" is clipped in the app
+  and so in its screenshot.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in
   `design/decisions.md`) are built on Forge v0.114.0 and checked on the
@@ -498,6 +490,13 @@ behaviour and traps are under Feature notes.
 
 ### Waits outside
 
+- **App Review of 1.1.0** (sent 2026-12-12; manual release, no phased
+  release): with it, the second versions of the subscription group and
+  both subscriptions (their descriptions in every language). Once approved,
+  release it by hand for everyone at once and add the countries of
+  Decisions › Countries outside the EU to the app (the EU waits on the
+  trader status); Google Play gets the same countries at its production
+  release.
 - **Apple's verification of the trader status** (EU DSA), sent by the
   owner 2026-12-01, before the EU countries of Decisions › Countries: App Store Connect › Business › Complete Compliance
   Requirements, as a trader with the Apple account's address (Altınay Cad.,

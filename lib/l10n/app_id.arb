@@ -697,7 +697,7 @@
   "programsStartDetail": "Pilih rencana siap pakai, buat otomatis, atau susun sendiri.",
   "programsCatalogueInfo": "Rencana untuk setiap tujuan dan level",
   "programsLoadFailedTitle": "Gagal memuat programmu.",
-  "programDaysThisWeek": "Tersisa {done} dari {total} minggu ini",
+  "programDaysThisWeek": "Selesai {done} dari {total} minggu ini",
   "programFinishedWeeks": "Selesai · {weeks} dari {weeks} minggu",
   "programWorkoutCount": "{count, plural, =1{1 latihan} other{{count} latihan}}",
   "programRunAgain": "Jalankan lagi",

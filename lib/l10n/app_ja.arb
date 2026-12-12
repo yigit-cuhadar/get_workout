@@ -697,7 +697,7 @@
   "programsStartDetail": "既成のプランを選ぶか、自動生成するか、自分で作成しましょう。",
   "programsCatalogueInfo": "あらゆる目標とレベルに対応したプラン",
   "programsLoadFailedTitle": "プログラムを読み込めませんでした。",
-  "programDaysThisWeek": "今週 {total}日中 残り{done}日",
+  "programDaysThisWeek": "今週 {total}日中 {done}日完了",
   "programFinishedWeeks": "完了・{weeks}/{weeks}週",
   "programWorkoutCount": "{count, plural, =1{ワークアウト1回} other{ワークアウト{count}回}}",
   "programRunAgain": "もう一度実行",

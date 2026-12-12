@@ -697,7 +697,7 @@
   "programsStartDetail": "Velg en ferdig plan, generer en eller lag din egen.",
   "programsCatalogueInfo": "Planer for alle mål og nivåer",
   "programsLoadFailedTitle": "Kunne ikke laste inn programmene dine.",
-  "programDaysThisWeek": "{done} av {total} igjen denne uken",
+  "programDaysThisWeek": "{done} av {total} fullført denne uken",
   "programFinishedWeeks": "Fullført · {weeks} av {weeks} uker",
   "programWorkoutCount": "{count, plural, =1{1 økt} other{{count} økter}}",
   "programRunAgain": "Kjør det på nytt",

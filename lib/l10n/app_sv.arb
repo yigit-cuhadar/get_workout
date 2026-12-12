@@ -697,7 +697,7 @@
   "programsStartDetail": "Välj ett färdigt program, generera ett eller bygg ditt eget.",
   "programsCatalogueInfo": "Program för alla mål och nivåer",
   "programsLoadFailedTitle": "Kunde inte ladda dina program.",
-  "programDaysThisWeek": "{done} av {total} kvar den här veckan",
+  "programDaysThisWeek": "{done} av {total} klara den här veckan",
   "programFinishedWeeks": "Klart · {weeks} av {weeks} veckor",
   "programWorkoutCount": "{count, plural, =1{1 pass} other{{count} pass}}",
   "programRunAgain": "Kör det igen",

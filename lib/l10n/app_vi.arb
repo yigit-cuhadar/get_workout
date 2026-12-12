@@ -697,7 +697,7 @@
   "programsStartDetail": "Chọn một kế hoạch có sẵn, tạo tự động hoặc tự xây dựng.",
   "programsCatalogueInfo": "Kế hoạch cho mọi mục tiêu và trình độ",
   "programsLoadFailedTitle": "Không thể tải các chương trình.",
-  "programDaysThisWeek": "Tuần này còn {done}/{total} ngày",
+  "programDaysThisWeek": "Tuần này đã xong {done}/{total} ngày",
   "programFinishedWeeks": "Đã hoàn thành · {weeks}/{weeks} tuần",
   "programWorkoutCount": "{count, plural, other{{count} buổi tập}}",
   "programRunAgain": "Tập lại từ đầu",
