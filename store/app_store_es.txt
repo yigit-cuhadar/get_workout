@@ -1,6 +1,6 @@
 App Store listing, Spanish (es), for the version after 1.0.0. Enter it with
-that version, for Spain, Mexico and the other Spanish-speaking countries, and
-the screenshots in Spanish. "Programa" means a training program throughout, as
+that version, as Spain's Spanish (Mexico and Latin America get
+app_store_es-MX.txt), and the screenshots in Spanish. "Programa" means a training program throughout, as
 in the app; the subtitle says "rutinas" because that is the word Spanish
 speakers search for. The keywords repeat no word of the name or subtitle: the
 App Store already matches those.

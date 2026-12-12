@@ -1,6 +1,6 @@
 App Store listing, Portuguese (pt, Brazil), for the version after 1.0.0. Enter
-it with that version, for Brazil and Portugal, and the screenshots in
-Portuguese. "Programa" means a training program throughout, as in the app; the
+it with that version, for Brazil (Portugal gets app_store_pt-PT.txt), and the
+screenshots in Portuguese. "Programa" means a training program throughout, as in the app; the
 subtitle says "fichas" because that is the word Brazilians search for. The
 keywords repeat no word of the name or subtitle: the App Store already matches
 those.
