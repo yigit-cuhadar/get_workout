@@ -120,7 +120,11 @@ describe("optionsOf", () => {
     assert.deepEqual(options.sessionMinutes, [30, 45, 60, 75, 90]);
     assert.equal(options.maxFocusAreas, 2);
     assert.equal(options.maxSkipAreas, 3);
-    assert.deepEqual(options.focusAreas.shoulders, ["mid_delt", "rear_delt"]);
+    assert.deepEqual(options.focusAreas.shoulders, [
+      "mid_delt",
+      "rear_delt",
+      "front_delt",
+    ]);
     assert.ok(options.skipAreas.legs.includes("calf"));
     assert.deepEqual(
       options.splits.map((split) => split.id),

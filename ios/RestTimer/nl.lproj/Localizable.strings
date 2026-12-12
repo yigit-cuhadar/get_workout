@@ -1,0 +1,7 @@
+/* Dutch titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Rust verkorten";
+"Extend rest" = "Rust verlengen";
+"Skip rest" = "Rust overslaan";
+"Pause timed set" = "Getimede set pauzeren";
+"Resume timed set" = "Getimede set hervatten";
+"Stop timed set" = "Getimede set stoppen";

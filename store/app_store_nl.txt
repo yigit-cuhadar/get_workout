@@ -1,0 +1,56 @@
+App Store listing, Dutch (nl-NL), for the first version with Dutch. Enter it
+with that version and Dutch screenshots. "Program" is "programma" (in the app
+also "schema" where the English says "plan"). Apple Health is called
+"Gezondheid" in Dutch. The keywords repeat no word of the name or subtitle:
+the App Store already matches those.
+
+NAME
+GetWorkout: Gym & Fitness
+
+SUBTITLE
+Trainingsschema, 3D-oefeningen
+
+KEYWORDS
+krachttraining,sportschool,workout,tracker,spieropbouw,bodybuilding,schema,logboek,afvallen,halter
+
+PROMOTIONAL TEXT
+Beantwoord tien vragen en krijg het programma dat bij je week past. Elke oefening in 3D, veelgemaakte fouten omcirkeld op het model en kracht die je ziet groeien.
+
+SUBSCRIPTION DESCRIPTION
+Programma's, alle voortgang, schijven en calculators
+
+WHAT'S NEW
+- Een nieuwe start: beantwoord tien vragen en krijg het programma dat past bij je doel, je dagen en je materiaal, verdeeld over je week.
+- Herstel: zie op de voor- en achterkant van een 3D-lichaam welke spieren klaar zijn, herstellen of vermoeid zijn.
+- Overzichtelijkere schermen en veel verbeteringen in de hele app.
+
+DESCRIPTION
+Krijg het programma dat bij je week past, leer elke oefening in 3D en log elke set.
+
+EEN SCHEMA DAT BIJ JE PAST
+Beantwoord tien korte vragen over je doel, je niveau, je dagen en je materiaal, en krijg het programma dat past, verdeeld over je week, zodat je vandaag nog begint. Of kies uit 29 kant-en-klare programma's voor de sportschool, thuis, dumbbells, kettlebells, weerstandsbanden en lichaamsgewicht, laat de programmagenerator er een maken, of bouw je eigen met supersets en circuits.
+
+ELKE OEFENING IN 3D
+419 oefeningen, elk geanimeerd op een 3D-lichaam dat bij jou past, met de getrainde spieren in kleur. 795 veelgemaakte fouten spelen af op het model met de probleemzone rood omcirkeld, naast de uitgangshouding, de stappen en de aandachtspunten.
+
+TRAININGSLOGBOEK
+Bij elke set zie je wat je vorige keer tilde en je doel voor vandaag. Plus- en minknoppen voor gewicht en herhalingen, inspanning met één tik, opwarmsets, de schijven per kant, een stopwatch voor getimede sets en de rusttimer op je vergrendelscherm met −15 s, +15 s en Overslaan.
+
+VOORTGANG
+Geschatte one-rep max en persoonlijke records voor elke oefening, sets per spier per week naast je doel, een herstelkaart, lichaamsgewicht met een 7-daags gemiddelde richting je doel, vetpercentage, maten en voortgangsfoto's met je vorige foto als schim eroverheen. Stappen en cardio komen binnen uit Gezondheid.
+
+GRATIS
+Loggen, geschiedenis en kalender, de oefeningenbibliotheek met 3D-animaties en fouten, 6 kant-en-klare programma's en tot 3 opgeslagen programma's, records, de laatste 2 weken van de kracht- en lichaamsgrafieken, je 3 meest getrainde spieren, gewicht en vetpercentage, maten en voortgangsfoto's vergeleken met je vorige meetdag, cardio, stappen, en de trainings- en rusttimer op je vergrendelscherm.
+
+PREMIUM
+- Programmagenerator en 23 extra kant-en-klare programma's
+- Onbeperkt programma's
+- Al je voortgang: elke grafiekperiode, elke spier, de volumetrend over 12 weken en elke lichaamsreeks
+- Foto's en maten vergelijken met elke willekeurige dag
+- Schijvenverdeling en calculators
+- Geavanceerde opwarmsets, slimme progressie en de herstelkaart
+
+GetWorkout Premium is een automatisch verlengend abonnement met een maand- en een jaarabonnement; het jaarabonnement begint met een gratis proefperiode van 7 dagen. De betaling wordt via je Apple-account in rekening gebracht wanneer je de aankoop bevestigt of wanneer de proefperiode afloopt. Het abonnement wordt automatisch verlengd, tenzij het minstens 24 uur voor het einde van de huidige periode wordt opgezegd, en de verlenging wordt binnen 24 uur voor het einde van de periode via je account in rekening gebracht. Zeg de proefperiode minstens 24 uur voor het einde op om te voorkomen dat er kosten in rekening worden gebracht. Beheer of annuleer je abonnement op elk moment via Apple-account › Abonnementen. Een ongebruikt deel van de gratis proefperiode vervalt wanneer je een abonnement neemt.
+
+Privacybeleid: https://getworkout-prod.web.app/privacy
+Gebruiksvoorwaarden: https://getworkout-prod.web.app/terms

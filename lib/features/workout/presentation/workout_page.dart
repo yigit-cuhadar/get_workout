@@ -30,6 +30,7 @@ import 'workout_editor.dart';
 import 'workout_editor_view.dart';
 import 'workout_summary_view.dart';
 import 'workout_text.dart';
+import '../../settings/presentation/app_language.dart';
 
 /// The workout in progress, risen from the bottom over the tabs; ⌄, back
 /// or a drag down on its header minimizes it to the bar, or ends it while
@@ -349,7 +350,7 @@ class _ActiveWorkout extends StatelessWidget {
 
   Future<void> _addExercises(BuildContext context, Workout workout) async {
     final cubit = context.read<ActiveWorkoutCubit>();
-    final language = Localizations.localeOf(context).languageCode;
+    final language = context.appLanguageCode;
     final picked = await context.push<List<Exercise>>(
       Routes.workoutPicker(
         max: WorkoutLimits.maxExercises - workout.exercises.length,

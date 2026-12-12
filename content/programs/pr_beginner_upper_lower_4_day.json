@@ -73,6 +73,66 @@
     "ko": {
       "name": "초급 Upper/Lower 주 4일",
       "summary": "머신, 케이블, 덤벨로 하는 상체 세션 두 번과 하체 세션 두 번이 매주 있어서, 간단한 운동으로 모든 근육을 두 번씩 운동해요. 주 4일 운동할 수 있고 전신 플랜보다 더 많은 걸 원하는 초보자에게 맞아요."
+    },
+    "zh-Hant": {
+      "name": "新手 Upper/Lower 每週 4 天",
+      "summary": "每週兩次上半身、兩次下半身，使用器械、滑輪和啞鈴，每個肌群都用簡單的動作練兩次。適合每週能練四天、想要比全身課表更進一步的新手。"
+    },
+    "pl": {
+      "name": "Upper/Lower dla początkujących 4 dni",
+      "summary": "Dwie sesje na górę i dwie na dół ciała w tygodniu na maszynach, wyciągach i hantlach, więc każdy mięsień pracuje dwa razy w prostych ćwiczeniach. Dla początkujących, którzy mogą trenować cztery dni i chcą czegoś więcej niż Full Body."
+    },
+    "nl": {
+      "name": "Upper/Lower voor beginners 4 dagen",
+      "summary": "Twee bovenlichaam- en twee onderlichaamsessies per week op machines, kabels en dumbbells, zodat elke spier twee keer wordt getraind met eenvoudige oefeningen. Voor beginners die vier dagen kunnen trainen en meer willen dan een full-body schema."
+    },
+    "ar": {
+      "name": "Upper/Lower للمبتدئين · 4 أيام",
+      "summary": "حصتان للجزء العلوي وحصتان للجزء السفلي أسبوعيًا على الأجهزة والكابلات والدمبل، فتُدرب كل عضلة مرتين بتمارين بسيطة. للمبتدئين الذين يستطيعون التدرب أربعة أيام ويريدون أكثر من خطة للجسم كله."
+    },
+    "he": {
+      "name": "Upper/Lower למתחילים, 4 ימים",
+      "summary": "שני אימוני פלג גוף עליון ושניים של פלג גוף תחתון בשבוע על מכונות, כבלים ומשקולות יד, כך שכל שריר מאומן פעמיים בתרגילים פשוטים. למתחילים שיכולים להתאמן ארבעה ימים ורוצים יותר מתוכנית גוף מלא."
+    },
+    "id": {
+      "name": "Upper/Lower Pemula 4 Hari",
+      "summary": "Dua sesi tubuh bagian atas dan dua sesi tubuh bagian bawah seminggu dengan mesin, kabel, dan dumbel, jadi setiap otot dilatih dua kali dengan gerakan sederhana. Untuk pemula yang bisa berlatih empat hari dan ingin lebih dari rencana full body."
+    },
+    "vi": {
+      "name": "Upper/Lower cho người mới 4 buổi/tuần",
+      "summary": "Hai buổi thân trên và hai buổi thân dưới mỗi tuần với máy, cáp và tạ đơn, để mọi nhóm cơ được tập hai lần bằng các bài đơn giản. Dành cho người mới có thể tập bốn ngày và muốn nhiều hơn một kế hoạch toàn thân."
+    },
+    "th": {
+      "name": "Upper/Lower สำหรับมือใหม่ 4 วัน/สัปดาห์",
+      "summary": "ฝึกร่างกายส่วนบนสองครั้งและส่วนล่างสองครั้งต่อสัปดาห์ ด้วยเครื่อง เคเบิล และดัมเบล ทุกกล้ามเนื้อจึงได้ฝึกสองครั้งด้วยท่าง่ายๆ สำหรับมือใหม่ที่ฝึกได้สี่วันและอยากได้มากกว่าแผนทั้งร่างกาย"
+    },
+    "sv": {
+      "name": "Upper/Lower för nybörjare 4 dagar",
+      "summary": "Två överkropps- och två underkroppspass i veckan i maskiner, kabel och med hantlar, så att varje muskel tränas två gånger med enkla övningar. För nybörjare som kan träna fyra dagar och vill ha mer än ett helkroppsprogram."
+    },
+    "da": {
+      "name": "Upper/Lower for begyndere 4 dage",
+      "summary": "To overkrops- og to underkropstræninger om ugen i maskiner, kabler og med håndvægte, så hver muskel trænes to gange med enkle løft. Til begyndere, der kan træne fire dage og vil have mere end en helkropsplan."
+    },
+    "nb": {
+      "name": "Upper/Lower for nybegynnere 4 dager",
+      "summary": "To overkroppsøkter og to underkroppsøkter i uken i maskiner, kabel og med manualer, så hver muskel trenes to ganger med enkle løft. For nybegynnere som kan trene fire dager og vil ha mer enn en helkroppsplan."
+    },
+    "cs": {
+      "name": "Upper/Lower pro začátečníky – 4 dny",
+      "summary": "Dva tréninky horní a dva dolní poloviny těla týdně na strojích, kladkách a s jednoručkami, takže každý sval trénuješ dvakrát jednoduchými cviky. Pro začátečníky, kteří můžou trénovat čtyři dny a chtějí víc než celotělový plán."
+    },
+    "ro": {
+      "name": "Upper/Lower pentru începători, 4 zile",
+      "summary": "Două antrenamente pentru partea de sus și două pentru partea de jos pe săptămână, la aparate, scripeți și gantere, așa că fiecare mușchi e lucrat de două ori cu exerciții simple. Pentru începătorii care se pot antrena patru zile și vor mai mult decât un plan full body."
+    },
+    "uk": {
+      "name": "Upper/Lower для початківців, 4 дні",
+      "summary": "Два тренування на верх і два на низ тіла на тиждень у тренажерах, блоках і з гантелями, тож кожен мʼяз працює двічі в простих вправах. Для початківців, які можуть тренуватися чотири дні й хочуть більше, ніж план на все тіло."
+    },
+    "hu": {
+      "name": "Kezdő Upper/Lower, heti 4 nap",
+      "summary": "Heti két felsőtest- és két alsótest-edzés gépeken, csigán és kézisúlyzóval, így minden izom kétszer kap terhelést egyszerű gyakorlatokkal. Azoknak a kezdőknek, akik heti négy napot tudnak edzeni, és többet szeretnének egy teljes testes tervnél."
     }
   },
   "days": [

@@ -23,6 +23,7 @@ import 'widgets/exercise_card.dart';
 import 'workout_editor.dart';
 import 'workout_editor_view.dart';
 import 'workout_text.dart';
+import '../../settings/presentation/app_language.dart';
 
 /// The exercises of the workout [editor] edits, as a sliver: a card for
 /// each one or each superset or circuit. Only the card of the selected set
@@ -645,7 +646,7 @@ class ExerciseMenu {
   /// The picked exercise takes its place; done sets stay (see
   /// [WorkoutEditor.swapExercise]).
   Future<void> _swap(BuildContext context) async {
-    final language = Localizations.localeOf(context).languageCode;
+    final language = context.appLanguageCode;
     final exercise = state.workout!.exercises[index];
     final id = await pickSwap(
       context,

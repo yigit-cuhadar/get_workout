@@ -1,0 +1,4 @@
+/* Vietnamese texts of Info.plist. */
+"NSCameraUsageDescription" = "GetWorkout dùng camera để chụp ảnh tiến độ của bạn. Ảnh được giữ riêng tư trong ứng dụng và không bao giờ được lưu vào thư viện ảnh.";
+"NSHealthShareUsageDescription" = "GetWorkout đọc số bước, bài tập và nhịp tim của bạn từ ứng dụng Sức khỏe để hiển thị hoạt động. Ứng dụng không bao giờ ghi vào Sức khỏe.";
+"NSHealthUpdateUsageDescription" = "GetWorkout chỉ đọc từ ứng dụng Sức khỏe để hiển thị hoạt động của bạn. Ứng dụng không lưu hay thay đổi bất kỳ dữ liệu Sức khỏe nào của bạn.";

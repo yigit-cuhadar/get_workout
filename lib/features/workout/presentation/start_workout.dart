@@ -15,6 +15,7 @@ import '../../subscription/presentation/premium.dart';
 import '../domain/workout.dart';
 import 'active_workout_cubit.dart';
 import 'rest_timer_cubit.dart';
+import '../../settings/presentation/app_language.dart';
 
 enum _InProgressChoice { resume, discard }
 
@@ -121,7 +122,7 @@ Future<void> startProgramDay(
   }
   if (!context.mounted) return;
   final l10n = AppLocalizations.of(context);
-  final language = Localizations.localeOf(context).languageCode;
+  final language = context.appLanguageCode;
   final name = l10n.workoutProgramDayName(
     program.name,
     l10n.dayName(program.days[dayIndex], dayIndex),
@@ -151,7 +152,7 @@ Future<void> startFreeWorkout(BuildContext context) {
 Future<void> addToWorkout(BuildContext context, Exercise exercise) async {
   final l10n = AppLocalizations.of(context);
   final cubit = context.read<ActiveWorkoutCubit>();
-  final language = Localizations.localeOf(context).languageCode;
+  final language = context.appLanguageCode;
   final name = exercise.localized(context).name;
   final workout = cubit.state.workout;
   if (cubit.state.inProgress && workout != null) {

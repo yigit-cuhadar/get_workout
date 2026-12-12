@@ -20,6 +20,7 @@ import 'program_detail_page.dart';
 import 'program_text.dart';
 import 'program_volume_section.dart';
 import 'training_days_sheet.dart';
+import '../../settings/presentation/app_language.dart';
 
 /// One ready-made program: its name, tags and summary, its facts as rows,
 /// its weekly sets and its days, which open in place; Start this program
@@ -33,7 +34,7 @@ class CatalogueDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Read here: a provider's create may not depend on inherited widgets.
-    final language = Localizations.localeOf(context).languageCode;
+    final language = context.appLanguageCode;
     // The catalogue's own route provides the app-wide catalogue only to
     // itself; this page is a route of its own.
     return MultiBlocProvider(
@@ -203,7 +204,7 @@ class _ProgramState extends State<_Program> {
     final cubit = context.read<CatalogueDetailCubit>();
     final program = widget.program;
     final state = widget.state;
-    final language = Localizations.localeOf(context).languageCode;
+    final language = context.appLanguageCode;
     final copy = program.text(language);
     final catalogue = context.watch<ProgramCatalogueCubit>().state;
     final locked = state.status == CatalogueDetailStatus.locked;

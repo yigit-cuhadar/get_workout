@@ -11,6 +11,7 @@ import '../domain/workout_editing.dart';
 import 'past_workout_pickers.dart';
 import 'workout_edit_cubit.dart';
 import 'workout_text.dart';
+import '../../settings/presentation/app_language.dart';
 
 /// Asks what a past workout starts from (date, start time, duration and,
 /// with an active program, one of its days to fill the exercises from) and
@@ -60,7 +61,7 @@ class _PastWorkoutSheetState extends State<_PastWorkoutSheet> {
           duration: _duration,
           program: dayIndex == null ? null : program,
           dayIndex: dayIndex,
-          language: Localizations.localeOf(context).languageCode,
+          language: context.appLanguageCode,
         )),
       ),
       child: ListRowCard(

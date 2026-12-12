@@ -1,0 +1,7 @@
+/* Hebrew titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "קיצור המנוחה";
+"Extend rest" = "הארכת המנוחה";
+"Skip rest" = "דילוג על המנוחה";
+"Pause timed set" = "השהיית הסט המתוזמן";
+"Resume timed set" = "המשך הסט המתוזמן";
+"Stop timed set" = "עצירת הסט המתוזמן";

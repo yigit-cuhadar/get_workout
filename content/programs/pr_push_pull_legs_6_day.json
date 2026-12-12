@@ -83,6 +83,66 @@
     "ko": {
       "name": "Push Pull Legs 주 6일",
       "summary": "push, pull, 하체를 주 2회 해요: 첫 바퀴는 저반복 복합 운동 중심으로 무겁게, 두 번째 바퀴는 볼륨과 고립 운동을 늘려요. 주 6회 세션에서도 회복이 잘 되는 경험 많은 리프터를 위한 프로그램이에요."
+    },
+    "zh-Hant": {
+      "name": "Push Pull Legs 每週 6 天",
+      "summary": "推、拉、腿每週各兩次：第一輪以低次數的多關節動作為主、重量較重，第二輪訓練量更大，並加入更多單關節動作。適合能從每週六次訓練中良好恢復的資深訓練者。"
+    },
+    "pl": {
+      "name": "Push Pull Legs 6 dni",
+      "summary": "Push, pull i nogi dwa razy w tygodniu: cięższa pierwsza runda oparta na wielostawowych z małą liczbą powtórzeń i druga z większą objętością i izolacją. Dla doświadczonych, którzy dobrze regenerują się po sześciu sesjach."
+    },
+    "nl": {
+      "name": "Push Pull Legs 6 dagen",
+      "summary": "Push, pull en legs twee keer per week: een zwaardere eerste ronde met compound-oefeningen van weinig herhalingen en een tweede ronde met meer volume en isolatiewerk. Geschreven voor ervaren lifters die goed herstellen van zes sessies."
+    },
+    "ar": {
+      "name": "Push Pull Legs · 6 أيام",
+      "summary": "الدفع والسحب والأرجل مرتين أسبوعيًا: جولة أولى أثقل مبنية على تمارين مركبة بتكرارات قليلة، وجولة ثانية بحجم أكبر وتمارين عزل. مكتوب لأصحاب الخبرة الذين يتعافون جيدًا من ست حصص."
+    },
+    "he": {
+      "name": "Push Pull Legs, 6 ימים",
+      "summary": "Push, Pull ו-Legs פעמיים בשבוע: סבב ראשון כבד יותר שמבוסס על תרגילים מורכבים עם מעט חזרות, וסבב שני עם יותר נפח ועבודה מבודדת. נכתב למתאמנים מנוסים שמתאוששים היטב משישה אימונים."
+    },
+    "id": {
+      "name": "Push Pull Legs 6 Hari",
+      "summary": "Push, pull, dan legs dua kali seminggu: putaran pertama lebih berat dengan compound rep rendah, dan putaran kedua dengan volume serta gerakan isolasi lebih banyak. Dibuat untuk lifter berpengalaman yang pulih dengan baik dari enam sesi."
+    },
+    "vi": {
+      "name": "Push Pull Legs 6 buổi/tuần",
+      "summary": "Push, pull và chân hai lần mỗi tuần: vòng đầu nặng hơn với các bài đa khớp ít rep, vòng thứ hai nhiều khối lượng và bài cô lập hơn. Dành cho người tập có kinh nghiệm, hồi phục tốt với sáu buổi tập."
+    },
+    "th": {
+      "name": "Push Pull Legs 6 วัน/สัปดาห์",
+      "summary": "Push, Pull และขา สัปดาห์ละสองรอบ: รอบแรกหนักกว่า เน้นท่าหลายข้อต่อจำนวนครั้งต่ำ และรอบที่สองวอลุ่มมากขึ้นพร้อมท่าข้อต่อเดียว สำหรับผู้ที่ฝึกมาอย่างมีประสบการณ์และฟื้นตัวได้ดีจากการฝึกหกครั้ง"
+    },
+    "sv": {
+      "name": "Push Pull Legs 6 dagar",
+      "summary": "Push, pull och ben två gånger i veckan: en tyngre första runda byggd på basövningar med få reps och en andra runda med mer volym och isolationsövningar. För erfarna lyftare som återhämtar sig bra från sex pass."
+    },
+    "da": {
+      "name": "Push Pull Legs 6 dage",
+      "summary": "Push, pull og legs to gange om ugen: en tungere første runde med flerledsløft på få reps og en anden runde med mere volumen og isolationsøvelser. Lavet til erfarne løftere, der restituerer godt fra seks træninger."
+    },
+    "nb": {
+      "name": "Push Pull Legs 6 dager",
+      "summary": "Push, pull og bein to ganger i uken: en tyngre første runde med flerleddsløft og få reps, og en andre runde med mer volum og isolasjonsøvelser. Laget for erfarne løftere som restituerer godt fra seks økter."
+    },
+    "cs": {
+      "name": "Push Pull Legs – 6 dní",
+      "summary": "Push, pull a nohy dvakrát týdně: těžší první kolo s vícekloubovými cviky o malém počtu opakování a druhé kolo s větším objemem a izolovanými cviky. Pro zkušené cvičence, kteří po šesti trénincích týdně dobře regenerují."
+    },
+    "ro": {
+      "name": "Push Pull Legs, 6 zile",
+      "summary": "Push, pull și picioare de două ori pe săptămână: o primă tură mai grea, cu exerciții compuse cu puține repetări, și o a doua cu mai mult volum și izolare. Pentru cei cu experiență care se recuperează bine după șase antrenamente."
+    },
+    "uk": {
+      "name": "Push Pull Legs, 6 днів",
+      "summary": "Жими, тяги та ноги двічі на тиждень: важче перше коло з базовими вправами на малу кількість повторів і друге коло з більшим обʼємом та ізолюючими вправами. Для досвідчених атлетів, які добре відновлюються після шести тренувань."
+    },
+    "hu": {
+      "name": "Push Pull Legs, heti 6 nap",
+      "summary": "Push, pull és láb hetente kétszer: egy nehezebb első kör alacsony ismétlésszámú összetett gyakorlatokkal, és egy második kör több volumennel és izoláló munkával. Tapasztalt edzőknek, akik jól regenerálódnak heti hat edzésből."
     }
   },
   "days": [

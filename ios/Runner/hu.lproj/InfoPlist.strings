@@ -1,0 +1,4 @@
+/* Hungarian texts of Info.plist. */
+"NSCameraUsageDescription" = "A GetWorkout a kamerát a fejlődési fotóidhoz használja. A fotók privátak maradnak az appban, és soha nem kerülnek a fotókönyvtáradba.";
+"NSHealthShareUsageDescription" = "A GetWorkout az Egészség appból olvassa a lépéseidet, edzéseidet és pulzusodat, hogy megmutassa az aktivitásodat. Az Egészség appba soha nem ír.";
+"NSHealthUpdateUsageDescription" = "A GetWorkout az Egészség appból csak olvas, hogy megmutassa az aktivitásodat. Egyetlen Egészség-adatodat sem menti el és nem módosítja.";

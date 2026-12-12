@@ -1,0 +1,41 @@
+Google Play listing, Hungarian (hu-HU), for the first version with Hungarian.
+Set it through the Play API with Hungarian screenshots. "Program" means a
+training program throughout; "sorozat" is a set. Health Connect keeps its
+name in Hungarian.
+
+TITLE
+GetWorkout: Edzésterv & Kondi
+
+SHORT DESCRIPTION
+Hetedhez illő program, 419 gyakorlat 3D-ben és látható fejlődés.
+
+FULL DESCRIPTION
+Kapd meg a hetedhez illő programot, tanuld meg 3D-ben minden gyakorlatot, és rögzíts minden sorozatot.
+
+HOZZÁD ILLŐ TERV
+Válaszolj tíz rövid kérdésre a célodról, a szintedről, a napjaidról és az eszközeidről, és megkapod a hozzád illő programot a hetedre elosztva, már ma kezdheted. Vagy válassz 29 kész program közül edzőterembe, otthonra, kézisúlyzóhoz, kettlebellhez, gumiszalaghoz és saját testsúlyhoz, generáltass egyet a programgenerátorral, vagy építsd meg a sajátodat supersetekkel és circuitekkel.
+
+MINDEN GYAKORLAT 3D-BEN
+419 gyakorlat, mindegyik egy hozzád igazított 3D testen animálva, a dolgozó izmok kiszínezve. 795 gyakori hiba játszódik le a modellen, a problémás terület pirossal bekarikázva, az előkészület, a lépések és a tippek mellett.
+
+EDZÉSNAPLÓ
+Minden sorozatnál látod, mennyit emeltél legutóbb, és mi a mai cél. Léptetők a súlyhoz és az ismétléshez, terhelés egy koppintással, bemelegítő sorozatok, az oldalanként felteendő tárcsák, stopper az időre végzett sorozatokhoz, és pihenőidő-mérő az értesítéseid között.
+
+FEJLŐDÉS
+Becsült 1RM és egyéni rekordok minden gyakorlatra, heti sorozatok izmonként egy 3D testen, regenerációs térkép, testsúly 7 napos átlaggal a célod felé, testzsír, testméretek és fejlődési fotók áttetsző előző képpel. A lépések és a kardió a Health Connectből érkeznek.
+
+INGYENES
+Edzésrögzítés, előzmények és naptár, a gyakorlatkönyvtár 3D animációkkal és hibákkal, 6 kész program és legfeljebb 3 mentett program, rekordok, az erő- és testgrafikonok utolsó 2 hete, a 3 legtöbbet edzett izmod, testsúly és testzsír, testméretek és fejlődési fotók az előző napodhoz mérve, kardió és lépések.
+
+PREMIUM
+- Programgenerátor és további 23 kész program
+- Korlátlan programok
+- A teljes fejlődésed: minden grafikonidőszak, minden izom, a 12 hetes volumentrend és minden testadatsor
+- Fotók és testméretek összehasonlítása bármelyik nappal
+- Tárcsabontás és kalkulátorok
+- Haladó bemelegítés, okos progresszió és a regenerációs térkép
+
+A GetWorkout Premium automatikusan megújuló előfizetés havi és éves csomaggal; az éves csomag 7 napos ingyenes próbaidővel indul. A díjat a Google Play-fiókodra terheljük a vásárlás megerősítésekor, illetve a próbaidő végén. Automatikusan megújul, hacsak az aktuális időszak vége előtt le nem mondod. Bármikor kezelheted vagy lemondhatod a Google Play Előfizetések menüjében.
+
+Adatvédelmi irányelvek: https://getworkout-prod.web.app/privacy
+Felhasználási feltételek: https://getworkout-prod.web.app/terms

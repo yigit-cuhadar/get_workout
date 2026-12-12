@@ -17,6 +17,7 @@ import '../../exercises/presentation/widgets/exercise_tile.dart';
 import '../../exercises/presentation/widgets/library_list_view.dart';
 import '../programs_module.dart';
 import 'exercise_picker_cubit.dart';
+import '../../settings/presentation/app_language.dart';
 
 /// Where a page's exercise picker opens: the route for picking up to
 /// `max` exercises, or with `multiple` off one.
@@ -195,9 +196,7 @@ class _PickerViewState extends State<_PickerView> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    context.read<LibraryCubit>().setLanguage(
-      Localizations.localeOf(context).languageCode,
-    );
+    context.read<LibraryCubit>().setLanguage(context.appLanguageCode);
   }
 
   /// Creates [name] as a custom exercise above the picker, then chooses it

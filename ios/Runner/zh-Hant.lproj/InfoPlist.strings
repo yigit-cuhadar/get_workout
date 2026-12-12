@@ -1,0 +1,4 @@
+/* Traditional Chinese texts of Info.plist. */
+"NSCameraUsageDescription" = "GetWorkout 會使用相機拍攝你的進度照片。照片只會私密保存在 App 中，絕不會存入你的照片圖庫。";
+"NSHealthShareUsageDescription" = "GetWorkout 會從「健康」讀取你的步數、體能訓練和心率，以顯示你的活動。GetWorkout 絕不會寫入「健康」。";
+"NSHealthUpdateUsageDescription" = "GetWorkout 只會從「健康」讀取資料來顯示你的活動，不會儲存或更改你的任何「健康」資料。";

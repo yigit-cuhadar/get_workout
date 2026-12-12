@@ -84,6 +84,66 @@
     "ko": {
       "name": "고급 근비대 주 6일",
       "summary": "주 2회 돌리는 길항근 분할이에요: 가슴과 등, 하체, 그리고 어깨와 팔. 두 번째 가슴 날은 플라이 위주라서 미는 근육에 이틀 연속 무거운 부하가 걸리지 않아요."
+    },
+    "zh-Hant": {
+      "name": "進階增肌 每週 6 天",
+      "summary": "拮抗肌分化，每週循環兩次：胸配背、腿，然後肩配手臂。第二次胸日以飛鳥類動作為主，推的肌群不會連續兩天承受大重量。"
+    },
+    "pl": {
+      "name": "Hipertrofia zaawansowana 6 dni",
+      "summary": "Split antagonistyczny dwa razy w tygodniu: klatka z plecami, nogi, potem barki z rękami. Drugi dzień klatki opiera się na rozpiętkach, więc mięśnie pchające nigdy nie dostają ciężko dwa dni z rzędu."
+    },
+    "nl": {
+      "name": "Hypertrofie gevorderd 6 dagen",
+      "summary": "Een antagonistensplit die je twee keer per week doorloopt: borst met rug, benen, dan schouders met armen. De tweede borstdag draait om flyes, zodat je duwspieren nooit twee dagen achter elkaar zwaar belast worden."
+    },
+    "ar": {
+      "name": "تضخيم للمتقدمين · 6 أيام",
+      "summary": "تقسيم للعضلات المتقابلة يتكرر مرتين أسبوعيًا: الصدر مع الظهر، ثم الأرجل، ثم الأكتاف مع الذراعين. يعتمد يوم الصدر الثاني على تمارين الفلاي، فلا تتحمل عضلات الدفع حملًا ثقيلًا يومين متتاليين."
+    },
+    "he": {
+      "name": "היפרטרופיה למתקדמים, 6 ימים",
+      "summary": "חלוקה של שרירים מנוגדים שרצה פעמיים בשבוע: חזה עם גב, רגליים, ואז כתפיים עם ידיים. יום החזה השני מבוסס על פרפרים, כך ששרירי הדחיקה אף פעם לא מקבלים עומס כבד יומיים ברצף."
+    },
+    "id": {
+      "name": "Hipertrofi Lanjutan 6 Hari",
+      "summary": "Split antagonis yang dijalankan dua kali seminggu: dada dengan punggung, kaki, lalu bahu dengan lengan. Hari dada kedua berfokus pada fly, jadi otot pendorong tidak pernah dibebani berat dua hari berturut-turut."
+    },
+    "vi": {
+      "name": "Tăng cơ nâng cao 6 buổi/tuần",
+      "summary": "Lịch chia cặp cơ đối kháng, lặp hai lần mỗi tuần: ngực với lưng, chân, rồi vai với tay. Ngày ngực thứ hai thiên về bài fly, nên các nhóm cơ đẩy không bao giờ phải chịu tạ nặng hai ngày liền."
+    },
+    "th": {
+      "name": "สร้างกล้ามขั้นสูง 6 วัน/สัปดาห์",
+      "summary": "ตารางแบบกล้ามเนื้อคู่ตรงข้ามวนสองรอบต่อสัปดาห์: อกกับหลัง ขา แล้วไหล่กับแขน วันอกวันที่สองเน้นท่าฟลาย กล้ามเนื้อที่ใช้ดันจึงไม่ถูกโหลดหนักสองวันติดกัน"
+    },
+    "sv": {
+      "name": "Avancerad hypertrofi 6 dagar",
+      "summary": "En antagonistsplit som körs två gånger i veckan: bröst med rygg, ben, sedan axlar med armar. Den andra bröstdagen bygger på flyes, så att de tryckande musklerna aldrig belastas tungt två dagar i rad."
+    },
+    "da": {
+      "name": "Avanceret hypertrofi 6 dage",
+      "summary": "Et antagonist-split, der køres to gange om ugen: bryst med ryg, ben og derefter skuldre med arme. Den anden brystdag bygger på flyes, så de pressende muskler aldrig belastes tungt to dage i træk."
+    },
+    "nb": {
+      "name": "Avansert hypertrofi 6 dager",
+      "summary": "En antagonist-split kjørt to ganger i uken: bryst med rygg, bein, deretter skuldre med armer. Den andre brystdagen bygger på flyes, så pressmusklene aldri belastes tungt to dager på rad."
+    },
+    "cs": {
+      "name": "Pokročilá hypertrofie – 6 dní",
+      "summary": "Antagonistický split dvakrát týdně: prsa se zády, nohy, pak ramena s rukama. Druhý den na prsa stojí na rozpažování, takže tlakové svaly nikdy nedostanou těžkou zátěž dva dny po sobě."
+    },
+    "ro": {
+      "name": "Hipertrofie avansată, 6 zile",
+      "summary": "Un split pe mușchi antagoniști, parcurs de două ori pe săptămână: piept cu spate, picioare, apoi umeri cu brațe. A doua zi de piept se bazează pe fluturări, așa că mușchii de împins nu sunt încărcați greu două zile la rând."
+    },
+    "uk": {
+      "name": "Гіпертрофія для просунутих, 6 днів",
+      "summary": "Спліт на мʼязи-антагоністи двічі на тиждень: груди зі спиною, ноги, потім плечі з руками. Другий день грудей зосереджений на розведеннях, тож жимові мʼязи ніколи не отримують важкого навантаження два дні поспіль."
+    },
+    "hu": {
+      "name": "Haladó hipertrófia, heti 6 nap",
+      "summary": "Antagonista split hetente kétszer: mell a háttal, láb, aztán váll a karral. A második mellnap tárogatásokra épül, így a nyomó izmok soha nem kapnak nehéz terhelést két egymást követő napon."
     }
   },
   "days": [

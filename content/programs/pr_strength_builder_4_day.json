@@ -77,6 +77,66 @@
     "ko": {
       "name": "근력 키우기 주 4일",
       "summary": "주 4회 세션마다 스쿼트, 벤치프레스, 데드리프트, 오버헤드 프레스 중 하나를 3-5회의 무거운 세트로 시작해요. 목표에 맞춘 보조 운동이 그날의 메인 리프트를 받쳐 줘요."
+    },
+    "zh-Hant": {
+      "name": "力量養成 每週 4 天",
+      "summary": "每週四次訓練，每次分別以 Squat、Bench Press、Deadlift 或 Overhead Press 為主，做 3–5 下的大重量組。針對性的輔助訓練用來支援當天的主項。"
+    },
+    "pl": {
+      "name": "Budowa siły 4 dni",
+      "summary": "Cztery sesje w tygodniu, każda z jednym głównym bojem: przysiad, wyciskanie na ławce, martwy ciąg lub wyciskanie nad głowę w ciężkich seriach po 3-5 powtórzeń. Dobrane ćwiczenia pomocnicze wspierają główny bój dnia."
+    },
+    "nl": {
+      "name": "Krachtopbouw 4 dagen",
+      "summary": "Vier sessies per week, elk geleid door de squat, bench press, deadlift of overhead press in zware sets van 3-5. Gericht hulpwerk ondersteunt de hoofdoefening van de dag."
+    },
+    "ar": {
+      "name": "بناء القوة · 4 أيام",
+      "summary": "أربع حصص أسبوعيًا، تتصدر كلًا منها أحد التمارين الأربعة: السكوات أو البنش برس أو الديدلفت أو الضغط فوق الرأس، بمجموعات ثقيلة من 3-5 تكرارات. تدعم تمارين مساعدة موجهة التمرين الرئيسي لليوم."
+    },
+    "he": {
+      "name": "בניית כוח, 4 ימים",
+      "summary": "ארבעה אימונים בשבוע, כל אחד נפתח באחד מהתרגילים סקוואט, לחיצת חזה, דדליפט ולחיצת כתפיים בסטים כבדים של 3-5. עבודת עזר ממוקדת תומכת בתרגיל המרכזי של היום."
+    },
+    "id": {
+      "name": "Pembangun Kekuatan 4 Hari",
+      "summary": "Empat sesi seminggu, masing-masing dipimpin salah satu dari squat, bench press, deadlift, dan overhead press dalam set berat 3-5 rep. Latihan pendukung yang terarah membantu gerakan utama hari itu."
+    },
+    "vi": {
+      "name": "Xây dựng sức mạnh 4 buổi/tuần",
+      "summary": "Bốn buổi mỗi tuần, mỗi buổi dẫn đầu bởi một trong các bài squat, bench press, deadlift và overhead press với set nặng 3-5 rep. Các bài bổ trợ có chủ đích hỗ trợ bài chính của ngày."
+    },
+    "th": {
+      "name": "สร้างความแข็งแรง 4 วัน/สัปดาห์",
+      "summary": "ฝึกสัปดาห์ละสี่ครั้ง แต่ละครั้งนำด้วยท่าหนึ่งใน Squat, Bench Press, Deadlift และ Overhead Press แบบเซ็ตหนัก 3-5 ครั้ง ท่าเสริมที่ตรงจุดช่วยสนับสนุนท่าหลักของวันนั้น"
+    },
+    "sv": {
+      "name": "Styrkebyggare 4 dagar",
+      "summary": "Fyra pass i veckan, vart och ett inlett med knäböj, bänkpress, marklyft eller axelpress i tunga set på 3-5 reps. Riktade assistansövningar stöttar dagens huvudlyft."
+    },
+    "da": {
+      "name": "Styrkeopbygning 4 dage",
+      "summary": "Fire træninger om ugen, hver ledet af enten squat, bænkpres, dødløft eller skulderpres i tunge sæt på 3-5 reps. Målrettede hjælpeøvelser støtter dagens hovedløft."
+    },
+    "nb": {
+      "name": "Styrkebygger 4 dager",
+      "summary": "Fire økter i uken, hver ledet av enten knebøy, benkpress, markløft eller skulderpress i tunge sett på 3-5. Målrettede støtteøvelser bygger opp under dagens hovedløft."
+    },
+    "cs": {
+      "name": "Budování síly – 4 dny",
+      "summary": "Čtyři tréninky týdně, každý vede jeden z cviků dřep, bench press, mrtvý tah a tlak nad hlavu v těžkých sériích po 3–5 opakováních. Cílené doplňkové cviky podpoří hlavní cvik dne."
+    },
+    "ro": {
+      "name": "Construiește forța, 4 zile",
+      "summary": "Patru antrenamente pe săptămână, fiecare deschis de unul dintre squat, împins la bancă, îndreptări și împins deasupra capului, în seturi grele de 3-5. Exercițiile auxiliare țintite susțin exercițiul principal al zilei."
+    },
+    "uk": {
+      "name": "Набір сили, 4 дні",
+      "summary": "Чотири тренування на тиждень, кожне починається з присідання, жиму лежачи, станової тяги або жиму стоячи у важких підходах по 3-5 повторів. Цільові допоміжні вправи підсилюють головну вправу дня."
+    },
+    "hu": {
+      "name": "Erőépítő, heti 4 nap",
+      "summary": "Heti négy edzés, mindegyiket a guggolás, a fekvenyomás, a felhúzás vagy a vállból nyomás egyike vezeti, nehéz, 3-5 ismétléses sorozatokkal. Célzott kiegészítő gyakorlatok segítik a nap fő gyakorlatát."
     }
   },
   "days": [

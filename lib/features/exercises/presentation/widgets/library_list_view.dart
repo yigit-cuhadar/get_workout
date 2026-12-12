@@ -438,7 +438,7 @@ class _CountAndSort extends StatelessWidget {
     final library = context.read<LibraryCubit>();
     final text = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Gap.md, 0, Gap.sm, Gap.xs),
+      padding: const EdgeInsetsDirectional.fromSTEB(Gap.md, 0, Gap.sm, Gap.xs),
       child: Row(
         children: [
           Expanded(

@@ -132,14 +132,18 @@ class FirestoreRest {
   }
 
   /// Commits [units] of writes in order, in batches of at most [batchSize]
-  /// writes; the writes of one unit always share a commit, so they succeed
+  /// writes and [maxBytesPerCommit] of JSON; the writes of one unit always share a commit, so they succeed
   /// or fail together.
   Future<void> commitInBatches(
     List<List<Map<String, Object?>>> units, {
     int batchSize = maxWritesPerCommit,
   }) async {
     var written = 0;
-    for (final batch in packUnits(units, size: batchSize)) {
+    for (final batch in packUnits(
+      units,
+      size: batchSize,
+      weight: (write) => utf8.encode(jsonEncode(write)).length,
+    )) {
       try {
         await commit(batch);
       } on FirestoreException catch (e) {

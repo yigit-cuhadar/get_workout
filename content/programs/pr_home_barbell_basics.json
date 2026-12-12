@@ -68,6 +68,66 @@
     "ko": {
       "name": "홈 바벨 기초 주 3일",
       "summary": "스쿼트, 프레스, 힌지, 당기기를 주 3회 전신 세션으로 하면서 무게를 조금씩 늘려요. 바벨과 원판, 스쿼트 랙, 벤치, 덤벨 한 쌍, 철봉이 필요해요."
+    },
+    "zh-Hant": {
+      "name": "居家槓鈴基礎 每週 3 天",
+      "summary": "每週三次全身訓練，涵蓋深蹲、推、髖關節鉸鏈和拉，以小幅度逐步加重。你需要槓鈴、槓片和深蹲架、一張訓練椅、一對啞鈴和一根單槓。"
+    },
+    "pl": {
+      "name": "Podstawy ze sztangą w domu 3 dni",
+      "summary": "Przysiad, wyciskanie, skłon i przyciąganie w trzech sesjach na całe ciało w tygodniu, z ciężarem rosnącym małymi krokami. Potrzebujesz sztangi z talerzami i stojakami, ławki, pary hantli i drążka."
+    },
+    "nl": {
+      "name": "Barbell basis thuis 3 dagen",
+      "summary": "Squat, press, hinge en pull in drie full-body sessies per week waarin het gewicht in kleine stappen omhooggaat. Je hebt een barbell met schijven en een squatrek nodig, een bank, een paar dumbbells en een optrekstang."
+    },
+    "ar": {
+      "name": "أساسيات البار في المنزل · 3 أيام",
+      "summary": "سكوات وضغط وHinge وسحب في ثلاث حصص للجسم كله أسبوعيًا تزيد الوزن بخطوات صغيرة. تحتاج إلى بار وأقراص مع حامل سكوات، وبنش، وزوج دمبل، وبار عقلة."
+    },
+    "he": {
+      "name": "יסודות מוט בבית, 3 ימים",
+      "summary": "סקוואט, דחיקה, Hinge ומשיכה בשלושה אימוני גוף מלא בשבוע שמוסיפים משקל בצעדים קטנים. צריך מוט ופלטות עם מתקן סקוואט, ספסל, זוג משקולות יד ומוט מתח."
+    },
+    "id": {
+      "name": "Dasar Barbel di Rumah 3 Hari",
+      "summary": "Squat, press, hinge, dan pull dalam tiga sesi seluruh tubuh seminggu dengan kenaikan beban sedikit demi sedikit. Kamu butuh barbel dan piringan dengan squat rack, bangku, sepasang dumbel, dan palang pull-up."
+    },
+    "vi": {
+      "name": "Tạ đòn cơ bản tại nhà 3 buổi/tuần",
+      "summary": "Squat, press, hinge và pull trong ba buổi toàn thân mỗi tuần, tăng tạ từng bước nhỏ. Bạn cần tạ đòn và bánh tạ cùng giá squat, ghế tập, một đôi tạ đơn và xà đơn."
+    },
+    "th": {
+      "name": "บาร์เบลที่บ้านพื้นฐาน 3 วัน/สัปดาห์",
+      "summary": "Squat ท่าดัน ท่า Hinge และท่าดึง ในการฝึกทั้งร่างกายสัปดาห์ละสามครั้งที่เพิ่มน้ำหนักทีละขั้นเล็กๆ ต้องมีบาร์เบลและแผ่นน้ำหนักพร้อมแร็กสควอท ม้านั่ง ดัมเบลหนึ่งคู่ และบาร์โหน"
+    },
+    "sv": {
+      "name": "Skivstångsgrunder hemma 3 dagar",
+      "summary": "Knäböj, press, hinge och drag i tre helkroppspass i veckan som ökar vikten i små steg. Du behöver en skivstång med viktskivor och ett knäböjsställ, en bänk, ett par hantlar och en chinsstång."
+    },
+    "da": {
+      "name": "Vægtstang hjemme basis 3 dage",
+      "summary": "Squat, pres, hinge og træk i tre helkropstræninger om ugen, der lægger vægt på i små skridt. Du skal bruge en vægtstang og skiver med et squatstativ, en bænk, et par håndvægte og en pull-up-stang."
+    },
+    "nb": {
+      "name": "Vektstang hjemme grunnleggende 3 dager",
+      "summary": "Knebøy, press, hinge og drag i tre helkroppsøkter i uken som øker vekten i små steg. Du trenger vektstang og skiver med knebøystativ, en benk, et par manualer og en chinsstang."
+    },
+    "cs": {
+      "name": "Základy s velkou činkou doma – 3 dny",
+      "summary": "Dřep, tlak, hinge a tah ve třech celotělových trénincích týdně, které přidávají váhu po malých krocích. Potřebuješ velkou činku s kotouči a stojany na dřep, lavici, pár jednoruček a hrazdu."
+    },
+    "ro": {
+      "name": "Bazele cu bara acasă, 3 zile",
+      "summary": "Squat, împins, hinge și tras în trei antrenamente full body pe săptămână, cu greutatea crescută în pași mici. Ai nevoie de o bară cu discuri și un rack, o bancă, o pereche de gantere și o bară de tracțiuni."
+    },
+    "uk": {
+      "name": "Основи зі штангою вдома, 3 дні",
+      "summary": "Присідання, жим, нахил і тяга в трьох тренуваннях на все тіло на тиждень із поступовим додаванням ваги. Потрібні штанга з дисками й стійки для присідань, лава, пара гантелей і турнік."
+    },
+    "hu": {
+      "name": "Otthoni rudas alapok, heti 3 nap",
+      "summary": "Guggolás, nyomás, csípőhajlítás és húzás heti három teljes testes edzésen, amelyek kis lépésekben növelik a súlyt. Kell hozzá rúd és tárcsák guggolóállvánnyal, egy pad, egy pár kézisúlyzó és egy húzódzkodó rúd."
     }
   },
   "days": [

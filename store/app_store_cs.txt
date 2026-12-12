@@ -1,0 +1,56 @@
+App Store listing, Czech (cs), for the version after 1.0.0, the first version
+with Czech. Enter it with that version and Czech screenshots. "Program"
+means a training program throughout. Apple Health is called "Zdraví" in
+Czech. The keywords repeat no word of the name or subtitle: the App Store
+already matches those.
+
+NAME
+GetWorkout: Posilovna, fitness
+
+SUBTITLE
+Tréninkový plán a 3D cviky
+
+KEYWORDS
+cvičení,trénink,deník,činky,síla,svaly,kulturistika,workout,split,jednoručky,kalistenika,hubnutí
+
+PROMOTIONAL TEXT
+Odpověz na deset otázek a dostaneš program, který sedí k tvému týdnu. Každý cvik ve 3D, časté chyby zakroužkované na modelu a síla, která viditelně roste.
+
+SUBSCRIPTION DESCRIPTION
+Programy, celý pokrok, kotouče a kalkulačky
+
+WHAT'S NEW
+- Nový začátek: odpověz na deset otázek a dostaneš program, který sedí k tvému cíli, dnům a vybavení, rozvržený do tvého týdne.
+- Regenerace: na přední a zadní straně 3D těla uvidíš, které svaly jsou připravené, regenerují nebo jsou unavené.
+- Přehlednější obrazovky a spousta oprav v celé aplikaci.
+
+DESCRIPTION
+Získej program, který sedí k tvému týdnu, nauč se každý cvik ve 3D a zapisuj každou sérii.
+
+PLÁN, KTERÝ TI SEDÍ
+Odpověz na deset krátkých otázek o svém cíli, úrovni, dnech a vybavení a dostaneš program na míru, rozvržený do tvého týdne, a můžeš začít ještě dnes. Nebo si vyber z 29 hotových programů do posilovny, na doma, s jednoručkami, kettlebelly, gumami i s vlastní vahou, nech si program vygenerovat, nebo si sestav vlastní se supersety a circuity.
+
+KAŽDÝ CVIK VE 3D
+419 cviků, každý animovaný na 3D těle, které odpovídá tobě, se zapojenými svaly barevně. 795 častých chyb se přehrává přímo na modelu s problémovým místem zakroužkovaným červeně, vedle přípravy, postupu a pokynů.
+
+TRÉNINKOVÝ DENÍK
+U každé série vidíš minulý výkon a dnešní cíl. Tlačítka pro váhu a opakování, námaha jedním klepnutím, zahřívací série, kotouče na každou stranu, stopky pro časované série a časovač pauzy na zamčené obrazovce s −15 s, +15 s a Přeskočit.
+
+POKROK
+Odhadované maximum na 1 opakování (1RM) a osobní rekordy u každého cviku, týdenní série na sval v porovnání s cílem, mapa regenerace, tělesná váha se 7denním průměrem na cestě k cíli, tělesný tuk, míry a fotky pokroku s průhledným překryvem předchozí fotky. Kroky a kardio se načítají ze Zdraví.
+
+ZDARMA
+Zápis tréninků, historie a kalendář, knihovna cviků s 3D animacemi a chybami, 6 hotových programů a až 3 uložené programy, rekordy, poslední 2 týdny grafů síly a těla, tvé 3 nejtrénovanější svaly, váha a tělesný tuk, míry a fotky pokroku v porovnání s předchozím dnem, kardio, kroky a časovač tréninku a pauzy na zamčené obrazovce.
+
+PREMIUM
+- Generátor programů a 23 dalších hotových programů
+- Neomezený počet programů
+- Celý tvůj pokrok: každé období grafů, každý sval, 12týdenní trend objemu a každá řada tělesných údajů
+- Porovnání fotek a měr s libovolným dnem
+- Rozpis kotoučů a kalkulačky
+- Pokročilé zahřívací série, chytrá progrese a mapa regenerace
+
+GetWorkout Premium je automaticky obnovované předplatné s měsíčním a ročním plánem; roční plán začíná 7denní zkušební verzí zdarma. Platba se strhne z tvého Apple Accountu při potvrzení nákupu nebo na konci zkušební verze. Předplatné se automaticky obnoví, pokud ho nezrušíš alespoň 24 hodin před koncem aktuálního období, a obnovení se tvému účtu naúčtuje během 24 hodin před koncem období. Pokud nechceš, aby ti byla naúčtována platba, zruš zkušební verzi alespoň 24 hodin před jejím koncem. Předplatné můžeš kdykoli spravovat nebo zrušit v Apple Account › Předplatné. Nevyužitá část zkušební verze zdarma propadá, jakmile si předplatné pořídíš.
+
+Zásady ochrany osobních údajů: https://getworkout-prod.web.app/privacy
+Podmínky použití: https://getworkout-prod.web.app/terms

@@ -67,6 +67,66 @@
     "ko": {
       "name": "초급 체지방 감량 Circuit 주 3일",
       "summary": "덤벨, 벤치, 맨몸으로 하는 짧은 전신 circuit을 주 3회 하고, 매번 가벼운 유산소 동작으로 마무리해요. 꾸준히 움직이게 해 주는 부담 없는 시작이고, 적당한 식단과 함께하면 좋아요."
+    },
+    "zh-Hant": {
+      "name": "新手減脂 Circuit 每週 3 天",
+      "summary": "每週三次簡短的全身 Circuit，使用啞鈴、訓練椅和自身體重，每次最後加上輕鬆的有氧動作。溫和的起步，讓你持續動起來，搭配合理飲食效果更好。"
+    },
+    "pl": {
+      "name": "Obwody na redukcję dla początkujących 3 dni",
+      "summary": "Trzy krótkie circuity na całe ciało w tygodniu z hantlami, ławką i masą ciała, każdy zakończony lekkim cardio. Łagodny start, który trzyma Cię w ruchu i dobrze współgra z rozsądną dietą."
+    },
+    "nl": {
+      "name": "Vetverbrandingscircuits voor beginners 3 dagen",
+      "summary": "Drie korte full-body circuits per week met dumbbells, een bank en je eigen lichaamsgewicht, elk afgesloten met lichte cardio-oefeningen. Een rustige start die je in beweging houdt en goed samengaat met verstandig eten."
+    },
+    "ar": {
+      "name": "سيركت حرق الدهون للمبتدئين · 3 أيام",
+      "summary": "ثلاث حصص سيركت قصيرة للجسم كله أسبوعيًا بالدمبل والبنش ووزن جسمك، تنتهي كل منها بحركات كارديو سهلة. بداية لطيفة تبقيك نشيطًا وتتماشى جيدًا مع أكل متوازن."
+    },
+    "he": {
+      "name": "סירקיטים לחיטוב למתחילים, 3 ימים",
+      "summary": "שלושה סירקיטים קצרים של גוף מלא בשבוע עם משקולות יד, ספסל ומשקל גוף, וכל אחד מסתיים בתרגילי קרדיו קלים. התחלה עדינה ששומרת אותך בתנועה ומשתלבת היטב עם תזונה נבונה."
+    },
+    "id": {
+      "name": "Circuit Bakar Lemak Pemula 3 Hari",
+      "summary": "Tiga circuit seluruh tubuh yang singkat setiap minggu dengan dumbel, bangku, dan berat badanmu sendiri, masing-masing ditutup dengan gerakan kardio ringan. Awal yang santai agar kamu tetap aktif, dan cocok dipadukan dengan pola makan yang baik."
+    },
+    "vi": {
+      "name": "Circuit giảm mỡ cho người mới 3 buổi/tuần",
+      "summary": "Ba circuit toàn thân ngắn mỗi tuần với tạ đơn, ghế tập và trọng lượng cơ thể, mỗi buổi kết thúc bằng vài động tác cardio nhẹ. Khởi đầu nhẹ nhàng giúp bạn luôn vận động và rất hợp với chế độ ăn hợp lý."
+    },
+    "th": {
+      "name": "เซอร์กิตลดไขมันสำหรับมือใหม่ 3 วัน/สัปดาห์",
+      "summary": "เซอร์กิตทั้งร่างกายสั้นๆ สัปดาห์ละสามครั้ง ด้วยดัมเบล ม้านั่ง และน้ำหนักตัว ปิดท้ายแต่ละครั้งด้วยท่าคาร์ดิโอเบาๆ เป็นการเริ่มต้นแบบค่อยเป็นค่อยไปที่ทำให้คุณได้ขยับตัว และเข้ากันดีกับการกินอย่างพอดี"
+    },
+    "sv": {
+      "name": "Fettförbränningscircuits för nybörjare 3 dagar",
+      "summary": "Tre korta helkroppscircuits i veckan med hantlar, en bänk och din egen kroppsvikt, var och en avslutad med lätta konditionsövningar. En mjuk start som håller dig i rörelse och passar bra ihop med vettig kost."
+    },
+    "da": {
+      "name": "Fedttab-circuits for begyndere 3 dage",
+      "summary": "Tre korte helkropscircuits om ugen med håndvægte, en bænk og din egen kropsvægt, hver afsluttet med lette cardioøvelser. En blid start, der holder dig i gang og passer godt sammen med fornuftig kost."
+    },
+    "nb": {
+      "name": "Fettforbrenning med circuits for nybegynnere 3 dager",
+      "summary": "Tre korte helkroppscircuits i uken med manualer, benk og egen kroppsvekt, hver avsluttet med lette kondisjonsøvelser. En skånsom start som holder deg i bevegelse og passer godt sammen med fornuftig kosthold."
+    },
+    "cs": {
+      "name": "Circuity na hubnutí pro začátečníky – 3 dny",
+      "summary": "Tři krátké celotělové circuity týdně s jednoručkami, lavicí a vlastní vahou, každý zakončený lehkými kardio cviky. Šetrný začátek, který tě udrží v pohybu a dobře se doplní s rozumným jídlem."
+    },
+    "ro": {
+      "name": "Circuite de slăbire pentru începători, 3 zile",
+      "summary": "Trei circuite full body scurte pe săptămână, cu gantere, o bancă și greutatea corpului, fiecare încheiat cu mișcări cardio ușoare. Un început blând care te ține în mișcare și merge bine cu o alimentație echilibrată."
+    },
+    "uk": {
+      "name": "Кругові на схуднення для початківців, 3 дні",
+      "summary": "Три короткі кругові тренування на все тіло на тиждень із гантелями, лавою та власною вагою, кожне завершується легким кардіо. Мʼякий старт, що тримає в русі й добре поєднується з розумним харчуванням."
+    },
+    "hu": {
+      "name": "Kezdő zsírégető circuitek, heti 3 nap",
+      "summary": "Heti három rövid, teljes testes circuit kézisúlyzóval, paddal és saját testsúllyal, mindegyik könnyű kardiós gyakorlatokkal zárul. Kíméletes kezdés, ami mozgásban tart, és jól kiegészíti a tudatos étkezést."
     }
   },
   "days": [

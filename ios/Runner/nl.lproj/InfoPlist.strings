@@ -1,0 +1,4 @@
+/* Dutch texts of Info.plist. */
+"NSCameraUsageDescription" = "GetWorkout gebruikt de camera voor je voortgangsfoto's. Ze blijven privé in de app en worden nooit in je fotobibliotheek bewaard.";
+"NSHealthShareUsageDescription" = "GetWorkout leest je stappen, trainingen en hartslag uit Gezondheid om je activiteit te tonen. Het schrijft nooit iets naar Gezondheid.";
+"NSHealthUpdateUsageDescription" = "GetWorkout leest alleen uit Gezondheid om je activiteit te tonen. Het bewaart of wijzigt geen van je gegevens in Gezondheid.";

@@ -186,7 +186,8 @@ class _MuscleModelState extends State<MuscleModel> {
       content = Stack(
         children: [
           Positioned.fill(child: widget.frame?.call(viewer) ?? viewer),
-          if (widget.sides) Positioned(top: 10, right: 10, child: segments),
+          if (widget.sides)
+            PositionedDirectional(top: 10, end: 10, child: segments),
           if (scrubbed != null)
             Positioned(
               left: 12,
@@ -210,9 +211,9 @@ class _MuscleModelState extends State<MuscleModel> {
         children: [
           const Center(child: _SkeletonFigure()),
           if (widget.sides)
-            Positioned(
+            PositionedDirectional(
               top: 10,
-              right: 10,
+              end: 10,
               child: IgnorePointer(
                 child: Opacity(opacity: 0.5, child: segments),
               ),

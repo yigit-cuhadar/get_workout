@@ -5,7 +5,7 @@ the sections they point to.
 
 ## Now
 
-Updated 2026-12-11. Keep this block and Open true with every change.
+Updated 2026-12-12. Keep this block and Open true with every change.
 
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
   1.0.0 is in App Review with build 326 (Forge v0.80.0, all of Group 16
@@ -76,11 +76,15 @@ Updated 2026-12-11. Keep this block and Open true with every change.
   Forge v0.115.0 and checked on the iOS simulator in every layout.
   Store content for the next version (2026-12-12): the screenshot and
   name picks of `design/canvas/store-screenshots-next.html` and the
-  texts in nine languages in `store/`. Screenshots in progress
-  (`workflow/store-screenshots.md`): en and tr finished in
-  `store/screenshots/`; de captured but `lock`, with its `plan` crop
-  still to fix in `tool/store/crops.json`; es, fr, pt, it, ja, ko and the
-  Play feature graphics left (Open › An agent can do now).
+  texts in nine languages in `store/`; the screenshots of all nine and
+  Google Play's feature graphics are in `store/screenshots/`
+  (`workflow/store-screenshots.md`), to enter with the next version
+  (Open › An agent can do now).
+  Fifteen more languages (Decisions › Language) are built on Forge
+  v0.117.0 (right-to-left forge_ui since v0.116.0), their content imported to dev and
+  their generator texts published there as rules version 7 (2026-12-12);
+  not on prod, and ar and he are not checked on the simulator yet (Open ›
+  An agent can do now).
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
@@ -113,25 +117,34 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   committed. Firebase client config files are not secrets; security rests on
   Firestore and Storage rules.
 - **Platforms**: iOS + Android. Admin panel is Flutter web from this repo.
-- **Language**: en, tr, es, de, fr, pt (Brazilian, code `pt`), it, ja, ko;
-  the seven beyond en/tr are the largest paying markets, machine-translated,
-  no native review. Fifteen more are decided (2026-12-12), not yet built:
-  zh-Hant, pl, nl, ar, he, id, vi, th, sv, da, nb, cs, ro, uk, hu; ar and he
-  are right to left. Left out on purpose: zh-Hans for mainland China (ICP
-  filing, Google services blocked) and ru (App Store payments closed in
-  Russia). The App Store also gets regional listings that reuse an app
-  language's screenshots: en-GB, en-AU, en-CA, es-MX, fr-CA, pt-PT (Apple
-  indexes a second locale's keywords in some countries, es-MX in the US). UI strings via `gen_l10n` ARB files; exercise and
+- **Language**: en, tr, es, de, fr, pt (Brazilian, code `pt`), it, ja, ko,
+  and since 2026-12-12 zh-Hant, pl, nl, ar, he, id, vi, th, sv, da, nb, cs,
+  ro, uk, hu; everything beyond en/tr is machine-translated, no native
+  review. ar and he are right to left. Left out on purpose: zh-Hans for
+  mainland China (ICP filing, Google services blocked) and ru (App Store
+  payments closed in Russia). The App Store also gets regional listings
+  that reuse an app language's screenshots: en-GB, en-AU, en-CA, es-MX,
+  fr-CA, pt-PT (Apple indexes a second locale's keywords in some
+  countries, es-MX in the US). Traditional Chinese is code `zh-Hant`
+  (settings, `l10n.zh-Hant`, the generator's `lang`, topic
+  `announcements_zh-Hant`) and runs as locale `zh_TW` (`app_zh.arb` holds
+  the text, gen_l10n requires it beside the empty `app_zh_TW.arb`), so
+  dates and Material's texts are Traditional; every Chinese phone, mainland
+  ones too, gets it. UI strings via `gen_l10n` ARB files; exercise and
   program text per language (`l10n.<code>`), missing falls back to English.
-  Generator texts live in the rules (publish a new rules version with
-  `import` when they change; the import otherwise leaves published rules to
-  the panel). The app follows the phone's language (unsupported gives
+  Generator texts live in the rules: new texts go into the seed and, on a
+  project that already has rules, are published as its next version on top
+  of that project's own rules (the import leaves published rules to the
+  panel; dev's version 7 added the fifteen languages this way). The app follows the phone's language (unsupported gives
   English); Profile › Appearance › Language overrides it.
   - Every language: exercise names, training terms, split terms and day
     names stay English; set marks W and D stay; muscles follow that
     language's gym usage; aliases add local search names after the English
     ones. Address: tr sen, es tú (neutral), de du, fr tu, pt você, it tu,
-    ja です/ます, ko 해요체.
+    ja です/ます, ko 해요체, zh-Hant 你 (Taiwan usage), pl ty, nl je, ar
+    neutral wording, else the masculine singular, he the infinitive for
+    instructions, else the masculine singular, id kamu, vi bạn, th คุณ
+    without gendered particles, sv/da/nb du, cs ty, ro tu, uk ти, hu te.
   - Turkish: exercise texts Turkish; program/split names keep the English
     split term ("Upper/Lower 4 Gün"); day names as stored; muscles in gym
     usage (biceps "Ön kol", lats "Sırt"; body measurements keep "Ön kol" for
@@ -143,10 +156,10 @@ App-wide decisions only. How each feature behaves is under Feature notes.
 - **Countries**: sold where an app language is the main language, both
   stores. en: US, GB, CA, AU, NZ, IE. tr: TR. es: ES, MX, AR, CO, CL, PE,
   EC, VE, GT, CR, PA, UY, PY, BO, DO, SV, HN, NI. de: DE, AT, CH, LU, LI. fr:
-  FR, BE. pt: BR, PT. it: IT. ja: JP. ko: KR. With the fifteen new
-  languages: zh-Hant: TW, HK, MO. pl: PL. nl: NL (BE has fr). ar: SA, AE,
-  QA, KW, BH, OM, EG, JO, MA. he: IL. id: ID. vi: VN. th: TH. sv: SE. da:
-  DK. nb: NO. cs: CZ. ro: RO, MD. uk: UA. hu: HU. The EU ones need Apple's
+  FR, BE. pt: BR, PT. it: IT. ja: JP. ko: KR. zh-Hant: TW, HK, MO. pl: PL.
+  nl: NL (BE has fr). ar: SA, AE, QA, KW, BH, OM, EG, JO, MA. he: IL. id:
+  ID. vi: VN. th: TH. sv: SE. da: DK. nb: NO. cs: CZ. ro: RO, MD. uk: UA.
+  hu: HU. The EU ones need Apple's
   trader status (EU DSA), whose address, phone and email are public on the
   App Store.
 - **Accounts**: starts as an anonymous Firebase user. Linking email, Google
@@ -326,22 +339,24 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Fifteen more languages** (2026-12-12): Decisions › Language's
-  zh-Hant, pl, nl, ar, he, id, vi, th, sv, da, nb, cs, ro, uk, hu in the
-  app (ARB files, exercise, mistake, program and generator texts,
-  notifications, the Live Activity and the platforms' own strings) with
-  right-to-left checked on the simulator for ar and he; then their store
-  texts and screenshots as `store/` and the store content item do them.
+- **Fifteen more languages, left** (2026-12-12; Decisions › Language):
+  ar and he on the iOS simulator (onboarding, Today, workout logger,
+  Programs, Exercises, exercise page, Progress, Body, paywall, settings;
+  skipped by the owner when they were built), fixing what does not
+  mirror; on prod, the content import and the fifteen languages' generator
+  texts published as the next rules version on top of prod's own rules
+  (dev's and the seed differ in places); functions deployed to dev and
+  prod so announcements take the new topics; the store screenshots in
+  these languages, by the store screenshots procedure. Also: English
+  `programDaysThisWeek` says "left" but is passed the days done.
 - **Store content for the next version** (2026-12-12): the owner's picks
   of `design/canvas/store-screenshots-next.html` (its row in
-  `design/decisions.md`) and the App Store and Google Play texts in
-  `store/`, nine languages, and the regional listings. Done: en and tr
-  screenshots in `store/screenshots/`, de's captures but `lock`. Left,
-  by `workflow/store-screenshots.md`: de's `lock` and `plan` crop, then
-  es, fr, pt, it, ja, ko; Google Play's 1024x500 feature graphic per
-  language; narrowing the opening notes of `store/app_store_es.txt` and
-  `store/app_store_pt.txt` now that es-MX and pt-PT have their own files;
-  entering it all with the next version.
+  `design/decisions.md`), the App Store and Google Play texts in
+  `store/` (nine languages and the regional listings) and the
+  screenshots and Play feature graphics of the nine in
+  `store/screenshots/` are done. Left: entering it all with the next
+  version. Italian's exercise-page tab "Come si esegue" is clipped in the
+  app and so in its screenshot.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in
   `design/decisions.md`) are built on Forge v0.114.0 and checked on the
@@ -416,8 +431,8 @@ behaviour and traps are under Feature notes.
 - **Paywall benefits test in the console** (2026-12-11): create the
   `paywall_benefits` Remote Config parameter (`rows`, default) and its A/B
   Testing experiment (arms `rows` and `table`, goal `paywall_purchase`) on
-  dev and prod once the redesign is released. Where `paywall_layout` has a
-  console default, make it `b`, the app's default since the paywall fold. The admin panel can set the
+  dev and prod once the redesign is released (`paywall_layout`'s console
+  default is `b` on both since 2026-12-12). The admin panel can set the
   parameter after its next deploy (no tool in `tools/` does); experiments
   are console-only.
 
@@ -473,8 +488,8 @@ behaviour and traps are under Feature notes.
   lands on a device.
 - **Legal pages** are not reviewed by a lawyer.
 - **Native check of the new languages** (optional): a native speaker's pass
-  over the ARB file, store text and a sample of exercises for es, de, fr,
-  pt, it, ja, ko.
+  over the ARB file, store text and a sample of exercises for every
+  language but en and tr.
 - **Google Play** (Decisions › Google Play Console): the 12 testers of the
   email list "GetWorkout testers" (13 with the owner; all are license
   testers, so their purchases are test purchases) join the closed test from
@@ -1541,6 +1556,10 @@ Decided 2026-12-01 for Group 16; looks in
     while a signed-in user's settings load nothing is followed.
   - Not routed: Android channel names (made at start, phone's language),
     week start (phone's region), support details' `locale` (phone's).
+  - Right to left (ar, he): layout uses directional insets and positions,
+    and back and forward arrows mirror; charts do not: their plots, bars
+    and end labels run left to right in every language, as their painters
+    and taps are physical.
 - **Onboarding questions**: a welcome page, then one question per page, all
   ten required: goal, obstacle ("What stopped you before?", five choices),
   level, days per week, equipment, sex, birth year, height, weight, target
@@ -1673,8 +1692,7 @@ Decided 2026-12-01 for Group 16; looks in
     both platforms; per platform only via a console condition),
     `maintenance_message` (string, default `''` = the app's own text;
     languages later via a console condition on device language). Created on
-    getworkout-dev (group "App gate", "use in-app default"); not on prod
-    yet.
+    dev and prod (group "App gate", "use in-app default").
   - Order: maintenance (an update does not help), then minimum, then
     recommended.
   - Below minimum: a page whose only action opens the store
@@ -2077,7 +2095,9 @@ Decided 2026-12-01 for Group 16; looks in
     `functions/lib/generator/cli.js` (Node; a problem refuses the import).
     The import writes the seed as version 1 (rules, their version copy and
     `generator/options`, each only if absent) when the project has no
-    rules; after that the panel owns them.
+    rules; after that the panel owns them. The seed follows the panel's
+    edits on prod (focus areas: `front_delt` on shoulders, `trap` on back,
+    2026-11-23); dev's version 6 (2026-12-12) brought dev to the same.
   - Engine codes are in `functions/src/generator/vocabulary.ts`; a Dart
     test holds them equal to `vocabulary.dart`.
   - Seed rules, known gaps (rules version 1): 69 of the 140 standard

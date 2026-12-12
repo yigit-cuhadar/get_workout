@@ -1,0 +1,7 @@
+/* Czech titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Zkrátit pauzu";
+"Extend rest" = "Prodloužit pauzu";
+"Skip rest" = "Přeskočit pauzu";
+"Pause timed set" = "Pozastavit časovanou sérii";
+"Resume timed set" = "Pokračovat v časované sérii";
+"Stop timed set" = "Zastavit časovanou sérii";

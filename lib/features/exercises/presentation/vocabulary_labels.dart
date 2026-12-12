@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/exercise.dart';
 import '../domain/vocabulary.dart';
+import '../../settings/presentation/app_language.dart';
 
 /// Display names of the stored vocabulary.
 extension VocabularyLabels on AppLocalizations {
@@ -110,6 +111,5 @@ extension VocabularyLabels on AppLocalizations {
 
 extension LocalizedExercise on Exercise {
   /// The text in the app's current language, or English when it has none.
-  ExerciseText localized(BuildContext context) =>
-      text(Localizations.localeOf(context).languageCode);
+  ExerciseText localized(BuildContext context) => text(context.appLanguageCode);
 }

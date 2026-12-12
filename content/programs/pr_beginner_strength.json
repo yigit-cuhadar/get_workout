@@ -70,6 +70,66 @@
     "ko": {
       "name": "초급 근력 주 3일",
       "summary": "저반복 세트로 구성된 전신 세션 세 번으로 큰 바벨 리프트를 배우고 늘려 가요. 매 세션 스쿼트, 프레스 또는 풀 운동에 무게를 조금씩 더하고, 나머지는 단순하게 유지해요."
+    },
+    "zh-Hant": {
+      "name": "新手力量 每週 3 天",
+      "summary": "透過每週三次低次數的全身訓練，學會並逐步進步槓鈴大項。每次訓練都在深蹲、推或拉的動作上加一點重量，其他部分則保持簡單。"
+    },
+    "pl": {
+      "name": "Siła dla początkujących 3 dni",
+      "summary": "Naucz się i rozwijaj podstawowe boje ze sztangą w trzech sesjach na całe ciało z seriami o małej liczbie powtórzeń. Każda sesja dokłada trochę ciężaru w przysiadzie, wyciskaniu lub martwym ciągu, a reszta pozostaje prosta."
+    },
+    "nl": {
+      "name": "Kracht voor beginners 3 dagen",
+      "summary": "Leer de grote barbell-oefeningen en word er sterker in met drie full-body sessies met sets van weinig herhalingen. Elke sessie voeg je wat gewicht toe aan de squat, press of pull, terwijl de rest simpel blijft."
+    },
+    "ar": {
+      "name": "قوة للمبتدئين · 3 أيام",
+      "summary": "تعلّم التمارين الأساسية الكبيرة بالبار وتقدّم فيها عبر ثلاث حصص للجسم كله بمجموعات قليلة التكرار. تضيف كل حصة وزنًا بسيطًا إلى السكوات أو الضغط أو السحب، ويبقى الباقي بسيطًا."
+    },
+    "he": {
+      "name": "כוח למתחילים, 3 ימים",
+      "summary": "לומדים את תרגילי המוט הגדולים ומתקדמים בהם בשלושה אימוני גוף מלא עם סטים של מעט חזרות. בכל אימון מוסיפים קצת משקל לסקוואט, לדחיקה או למשיכה, ושאר האימון נשאר פשוט."
+    },
+    "id": {
+      "name": "Kekuatan Pemula 3 Hari",
+      "summary": "Pelajari dan tingkatkan gerakan barbel utama dengan tiga sesi seluruh tubuh berisi set rep rendah. Setiap sesi menambah sedikit beban pada squat, press, atau pull, sementara sisanya tetap sederhana."
+    },
+    "vi": {
+      "name": "Sức mạnh cho người mới 3 buổi/tuần",
+      "summary": "Học và tiến bộ ở các bài tạ đòn chính qua ba buổi toàn thân với set ít rep. Mỗi buổi tăng một chút tạ cho squat, press hoặc pull, còn lại giữ đơn giản."
+    },
+    "th": {
+      "name": "ความแข็งแรงสำหรับมือใหม่ 3 วัน/สัปดาห์",
+      "summary": "เรียนรู้และพัฒนาท่าบาร์เบลหลักด้วยการฝึกทั้งร่างกายสัปดาห์ละสามครั้งแบบเซ็ตจำนวนครั้งต่ำ แต่ละครั้งเพิ่มน้ำหนักทีละนิดในท่า Squat ท่าดัน หรือท่าดึง ส่วนท่าอื่นๆ คงความเรียบง่าย"
+    },
+    "sv": {
+      "name": "Styrka för nybörjare 3 dagar",
+      "summary": "Lär dig och utveckla de stora skivstångslyften med tre helkroppspass med set på få reps. Varje pass lägger på lite vikt i knäböj, press eller drag, medan resten hålls enkelt."
+    },
+    "da": {
+      "name": "Styrke for begyndere 3 dage",
+      "summary": "Lær og udvikl de store vægtstangsløft med tre helkropstræninger med sæt på få reps. Hver træning lægger lidt vægt på squat, pres eller træk, mens resten holdes enkelt."
+    },
+    "nb": {
+      "name": "Styrke for nybegynnere 3 dager",
+      "summary": "Lær og øk de store stangløftene med tre helkroppsøkter med få reps per sett. Hver økt legger litt mer vekt på knebøy, press eller drag, mens resten holdes enkelt."
+    },
+    "cs": {
+      "name": "Síla pro začátečníky – 3 dny",
+      "summary": "Nauč se hlavní cviky s velkou činkou a zlepšuj se v nich ve třech celotělových trénincích se sériemi o malém počtu opakování. Každý trénink přidá trochu váhy na dřep, tlak nebo tah, zbytek zůstává jednoduchý."
+    },
+    "ro": {
+      "name": "Forță pentru începători, 3 zile",
+      "summary": "Învață și progresează la exercițiile mari cu bara în trei antrenamente full body cu seturi de puține repetări. La fiecare antrenament adaugi puțină greutate la genuflexiune, împins sau tras, iar restul rămâne simplu."
+    },
+    "uk": {
+      "name": "Сила для початківців, 3 дні",
+      "summary": "Опануй і прогресуй у базових вправах зі штангою: три тренування на все тіло з підходами на невелику кількість повторів. Щоразу трохи більше ваги в присіданні, жимі чи тязі, а решта залишається простою."
+    },
+    "hu": {
+      "name": "Kezdő erőedzés, heti 3 nap",
+      "summary": "Tanuld meg és fejleszd a nagy rudas alapgyakorlatokat heti három teljes testes edzésen, alacsony ismétlésszámú sorozatokkal. Minden edzésen kicsit nő a súly a guggolásban, a nyomásban vagy a húzásban, a többi pedig egyszerű marad."
     }
   },
   "days": [

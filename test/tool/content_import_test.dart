@@ -585,6 +585,35 @@ void main() {
       );
     });
 
+    test('closes a batch before it outweighs the limit', () {
+      expect(
+        packUnits(
+          [
+            [3],
+            [4],
+            [5, 1],
+            [2],
+          ],
+          weight: (item) => item,
+          maxWeight: 8,
+        ),
+        [
+          [3, 4],
+          [5, 1, 2],
+        ],
+      );
+      expect(
+        () => packUnits(
+          [
+            [9],
+          ],
+          weight: (item) => item,
+          maxWeight: 8,
+        ),
+        throwsArgumentError,
+      );
+    });
+
     test('rejects a unit larger than a batch', () {
       expect(
         () => packUnits([

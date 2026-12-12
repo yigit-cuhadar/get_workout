@@ -35,7 +35,7 @@ screenshot, since longer languages wrap.
 3. The plan page: capture `plan`.
 4. Start the plan (360,1341), Next ×3 (360,1435), reminders "Not now" and
    Health "Skip" (360,1439).
-5. Paywall: tap the trial button (360,1295) for Premium.
+5. Paywall: tap the trial button (360,1295; ko 360,1320) for Premium.
 6. The newest guest's uid (Identity Toolkit `accounts:query`, sorted by
    `CREATED_AT` descending, with `tools/google_token.sh`), then
    `tool/store/prep_user.sh <uid>`; terminate, relaunch, wait 35 s.
@@ -52,9 +52,15 @@ screenshot, since longer languages wrap.
      the two warm-ups (360,1426).
    - `lock`: log one more set, LOCK; the lock screen asks once to allow
      Live Activities (517,1258); capture once the rest timer is under
-     1:00 (above it shows "M:--"), about 95 s later.
+     1:00 (above it shows "M:--"), about 95 s later. Do it while the
+     machine is idle and without rebooting the simulator in between: under
+     heavy load SpringBoard froze, and after a reboot no Live Activity
+     appeared and the lock clock showed the real time. A fresh install
+     brings the activity back; the clock can then be pasted from another
+     language's `lock` capture (same wallpaper, y 370–690).
 8. `python3 tool/store/compose.py <lang>` and check all eight on a contact
-   sheet: crops, wrapped captions, no tip or dialog in view.
+   sheet: crops, wrapped captions, no tip or dialog in view. It blanks the
+   app's own model behind the `benchm` figure.
 9. `python3 tool/store/feature.py <lang>` for the Play feature graphic.
 
 ## Afterwards

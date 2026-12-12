@@ -1,0 +1,7 @@
+/* Titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Forkort pausen";
+"Extend rest" = "Forlæng pausen";
+"Skip rest" = "Spring pausen over";
+"Pause timed set" = "Pausér tidsbestemt sæt";
+"Resume timed set" = "Genoptag tidsbestemt sæt";
+"Stop timed set" = "Stop tidsbestemt sæt";

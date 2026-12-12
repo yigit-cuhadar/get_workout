@@ -1,0 +1,4 @@
+/* Romanian texts of Info.plist. */
+"NSCameraUsageDescription" = "GetWorkout folosește camera pentru fotografiile tale de progres. Acestea rămân private în aplicație și nu sunt salvate niciodată în biblioteca foto.";
+"NSHealthShareUsageDescription" = "GetWorkout citește pașii, antrenamentele și pulsul din Sănătate ca să-ți arate activitatea. Nu scrie niciodată în Sănătate.";
+"NSHealthUpdateUsageDescription" = "GetWorkout doar citește din Sănătate ca să-ți arate activitatea. Nu salvează și nu modifică niciuna dintre datele tale din Sănătate.";

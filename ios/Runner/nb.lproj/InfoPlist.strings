@@ -1,0 +1,4 @@
+/* Norwegian Bokmål texts of Info.plist. */
+"NSCameraUsageDescription" = "GetWorkout bruker kameraet til fremgangsbildene dine. De forblir private i appen og lagres aldri i bildebiblioteket ditt.";
+"NSHealthShareUsageDescription" = "GetWorkout leser skritt, treningsøkter og puls fra Helse for å vise aktiviteten din. Appen skriver aldri til Helse.";
+"NSHealthUpdateUsageDescription" = "GetWorkout leser bare fra Helse for å vise aktiviteten din. Appen lagrer eller endrer ingen av Helse-dataene dine.";

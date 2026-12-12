@@ -1,0 +1,7 @@
+/* Indonesian titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Persingkat istirahat";
+"Extend rest" = "Perpanjang istirahat";
+"Skip rest" = "Lewati istirahat";
+"Pause timed set" = "Jeda set berwaktu";
+"Resume timed set" = "Lanjutkan set berwaktu";
+"Stop timed set" = "Hentikan set berwaktu";

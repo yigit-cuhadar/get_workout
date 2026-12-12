@@ -1,0 +1,4 @@
+/* Arabic texts of Info.plist. */
+"NSCameraUsageDescription" = "يستخدم GetWorkout الكاميرا لالتقاط صور تقدمك. تبقى الصور خاصة داخل التطبيق ولا تُحفظ أبدًا في مكتبة الصور.";
+"NSHealthShareUsageDescription" = "يقرأ GetWorkout خطواتك وتمارينك ونبض قلبك من صحتي لعرض نشاطك. ولا يكتب في صحتي أبدًا.";
+"NSHealthUpdateUsageDescription" = "يقرأ GetWorkout من صحتي فقط لعرض نشاطك. ولا يحفظ أو يغير أيًا من بياناتك في صحتي.";

@@ -70,6 +70,66 @@
     "ko": {
       "name": "헬스장 입문: Full Body 주 3일",
       "summary": "머신, 케이블, 덤벨로 주요 동작 패턴을 모두 다루는 전신 세션을 주 3회 해요. 헬스장에 익숙해지고 습관을 만드는 안정적인 첫 프로그램이에요."
+    },
+    "zh-Hant": {
+      "name": "健身房入門：Full Body 每週 3 天",
+      "summary": "每週三次全身訓練，使用器械、滑輪和啞鈴，涵蓋所有主要動作模式。穩紮穩打的第一份課表，幫你熟悉健身房並養成習慣。"
+    },
+    "pl": {
+      "name": "Start na siłowni: Full Body 3 dni",
+      "summary": "Trzy sesje na całe ciało w tygodniu na maszynach, wyciągach i hantlach, obejmujące wszystkie główne wzorce ruchu. Spokojny pierwszy plan, by poznać siłownię i wyrobić nawyk."
+    },
+    "nl": {
+      "name": "Gym starter: Full Body 3 dagen",
+      "summary": "Drie full-body sessies per week op machines, kabels en dumbbells, met alle belangrijke bewegingspatronen. Een stabiel eerste programma om de gym te leren kennen en de gewoonte op te bouwen."
+    },
+    "ar": {
+      "name": "بداية في الجيم: Full Body · 3 أيام",
+      "summary": "ثلاث حصص للجسم كله أسبوعيًا على الأجهزة والكابلات والدمبل، تغطي كل أنماط الحركة الأساسية. برنامج أول ثابت لتتعرف على الجيم وتبني العادة."
+    },
+    "he": {
+      "name": "מתחילים בחדר כושר: Full Body, 3 ימים",
+      "summary": "שלושה אימוני גוף מלא בשבוע על מכונות, כבלים ומשקולות יד, שמכסים את כל דפוסי התנועה העיקריים. תוכנית ראשונה יציבה כדי להכיר את חדר הכושר ולבנות הרגל."
+    },
+    "id": {
+      "name": "Pemula Gym: Full Body 3 Hari",
+      "summary": "Tiga sesi seluruh tubuh seminggu dengan mesin, kabel, dan dumbel, mencakup setiap pola gerakan utama. Program pertama yang stabil untuk mengenal area gym dan membangun kebiasaan."
+    },
+    "vi": {
+      "name": "Khởi đầu phòng gym: Full Body 3 buổi/tuần",
+      "summary": "Ba buổi toàn thân mỗi tuần với máy, cáp và tạ đơn, bao quát mọi kiểu chuyển động chính. Chương trình đầu tiên vững chắc để làm quen phòng gym và tạo thói quen."
+    },
+    "th": {
+      "name": "เริ่มต้นในยิม: Full Body 3 วัน/สัปดาห์",
+      "summary": "ฝึกทั้งร่างกายสัปดาห์ละสามครั้งด้วยเครื่อง เคเบิล และดัมเบล ครอบคลุมทุกรูปแบบการเคลื่อนไหวหลัก โปรแกรมแรกที่มั่นคงสำหรับทำความคุ้นเคยกับยิมและสร้างนิสัยการฝึก"
+    },
+    "sv": {
+      "name": "Gymstart: Full Body 3 dagar",
+      "summary": "Tre helkroppspass i veckan i maskiner, kabel och med hantlar, som täcker alla viktiga rörelsemönster. Ett stabilt första program för att lära dig gymmet och bygga vanan."
+    },
+    "da": {
+      "name": "Fitnessstart: Full Body 3 dage",
+      "summary": "Tre helkropstræninger om ugen i maskiner, kabler og med håndvægte, der dækker alle de vigtigste bevægelsesmønstre. Et stabilt første program til at lære fitnesscentret at kende og opbygge vanen."
+    },
+    "nb": {
+      "name": "Gymstart: Full Body 3 dager",
+      "summary": "Tre helkroppsøkter i uken i maskiner, kabel og med manualer, som dekker alle de viktigste bevegelsesmønstrene. Et stødig første program for å bli kjent på treningssenteret og bygge vanen."
+    },
+    "cs": {
+      "name": "Start v posilovně: Full Body – 3 dny",
+      "summary": "Tři celotělové tréninky týdně na strojích, kladkách a s jednoručkami, které pokryjí všechny hlavní pohybové vzory. Klidný první program, se kterým se v posilovně zorientuješ a vybuduješ si návyk."
+    },
+    "ro": {
+      "name": "Start la sală: Full Body, 3 zile",
+      "summary": "Trei antrenamente full body pe săptămână la aparate, scripeți și gantere, care acoperă toate tipurile principale de mișcare. Un prim program stabil ca să înveți sala și să-ți faci obiceiul."
+    },
+    "uk": {
+      "name": "Старт у залі: Full Body, 3 дні",
+      "summary": "Три тренування на все тіло на тиждень у тренажерах, блоках і з гантелями, з усіма основними типами рухів. Надійна перша програма, щоб освоїтися в залі й виробити звичку."
+    },
+    "hu": {
+      "name": "Edzőtermi kezdés: Full Body, heti 3 nap",
+      "summary": "Heti három teljes testes edzés gépeken, csigán és kézisúlyzóval, minden fő mozgásmintát lefedve. Kiegyensúlyozott első program, hogy kiismerd a termet, és kialakuljon a szokás."
     }
   },
   "days": [

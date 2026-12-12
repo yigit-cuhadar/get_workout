@@ -1,0 +1,7 @@
+/* Swedish titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Korta vilan";
+"Extend rest" = "Förläng vilan";
+"Skip rest" = "Hoppa över vilan";
+"Pause timed set" = "Pausa tidsatt set";
+"Resume timed set" = "Återuppta tidsatt set";
+"Stop timed set" = "Stoppa tidsatt set";

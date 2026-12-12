@@ -191,7 +191,7 @@ class _PoseCameraState extends State<PoseCamera> {
                     children: [
                       Expanded(
                         child: Align(
-                          alignment: Alignment.centerLeft,
+                          alignment: AlignmentDirectional.centerStart,
                           child: _TimerToggle(
                             on: _timerOn,
                             onTap: () => setState(() => _timerOn = !_timerOn),
@@ -206,7 +206,7 @@ class _PoseCameraState extends State<PoseCamera> {
                       ),
                       Expanded(
                         child: Align(
-                          alignment: Alignment.centerRight,
+                          alignment: AlignmentDirectional.centerEnd,
                           child: _camera.canSwitch
                               ? _SwitchButton(
                                   label: l10n.bodySwitchCamera,
@@ -261,7 +261,7 @@ class _PoseCameraState extends State<PoseCamera> {
                             horizontal: Gap.md,
                           ),
                           child: Align(
-                            alignment: Alignment.centerLeft,
+                            alignment: AlignmentDirectional.centerStart,
                             child: Text(
                               widget.pose,
                               style: text.bodyMedium!.copyWith(

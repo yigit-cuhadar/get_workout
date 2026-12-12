@@ -1,0 +1,4 @@
+/* Czech texts of Info.plist. */
+"NSCameraUsageDescription" = "GetWorkout používá fotoaparát pro tvoje fotky pokroku. Zůstanou soukromé v aplikaci a nikdy se neukládají do tvé knihovny fotek.";
+"NSHealthShareUsageDescription" = "GetWorkout načítá ze Zdraví tvoje kroky, tréninky a tepovou frekvenci, aby ukázal tvoji aktivitu. Do Zdraví nikdy nic nezapisuje.";
+"NSHealthUpdateUsageDescription" = "GetWorkout ze Zdraví jen čte, aby ukázal tvoji aktivitu. Žádná tvoje data ve Zdraví neukládá ani nemění.";

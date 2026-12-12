@@ -16,6 +16,7 @@ import '../domain/program.dart';
 import 'catalogue_text.dart';
 import 'program_catalogue_cubit.dart';
 import 'program_list_cubit.dart';
+import '../../settings/presentation/app_language.dart';
 
 /// The ready-made programs: a search by name, the filters as one sideways
 /// line of chips (the user's equipment type chosen on every open), then
@@ -136,7 +137,7 @@ class _CatalogueViewState extends State<_CatalogueView> {
 
   List<Widget> _programs(BuildContext context, ProgramCatalogueState state) {
     final l10n = AppLocalizations.of(context);
-    final language = Localizations.localeOf(context).languageCode;
+    final language = context.appLanguageCode;
     final plain = state.recommending;
     final active = context.select(
       (ProgramListCubit cubit) => _activeCopyOf(cubit.state),
@@ -160,7 +161,7 @@ class _CatalogueViewState extends State<_CatalogueView> {
       _FilterChips(state),
       if (state.filtering)
         Padding(
-          padding: const EdgeInsets.only(left: Gap.xs, top: Gap.xs),
+          padding: const EdgeInsetsDirectional.only(start: Gap.xs, top: Gap.xs),
           child: Row(
             children: [
               Expanded(
@@ -277,7 +278,7 @@ class _CatalogueViewState extends State<_CatalogueView> {
     String? copyId,
   }) {
     final l10n = AppLocalizations.of(context);
-    final language = Localizations.localeOf(context).languageCode;
+    final language = context.appLanguageCode;
     return ProgramCard.row(
       name: program.text(language).name,
       facts: copyId == null

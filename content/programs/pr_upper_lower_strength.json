@@ -76,6 +76,66 @@
     "ko": {
       "name": "Upper/Lower 근력 주 4일",
       "summary": "상체와 하체의 고중량 날에는 벤치프레스, 오버헤드 프레스, 스쿼트, 데드리프트를 3-6회 세트로 긴 휴식과 함께 해요. 이어지는 볼륨 날에는 관련 운동을 5-10회 세트로 해요."
+    },
+    "zh-Hant": {
+      "name": "Upper/Lower 力量 每週 4 天",
+      "summary": "上半身和下半身各有一天大重量日，以 3–6 下、長休息的組數練 Bench Press、Overhead Press、Squat 和 Deadlift。接著各有一天訓練量日，用相關動作做 5–10 下的組。"
+    },
+    "pl": {
+      "name": "Upper/Lower na siłę 4 dni",
+      "summary": "Ciężki dzień na górę i na dół ciała to wyciskanie na ławce, wyciskanie nad głowę, przysiad i martwy ciąg w seriach po 3-6 powtórzeń z długimi przerwami. Potem dla każdej części dzień objętościowy z pokrewnymi ćwiczeniami w seriach po 5-10."
+    },
+    "nl": {
+      "name": "Upper/Lower kracht 4 dagen",
+      "summary": "Een zware dag voor boven- en onderlichaam zet bench press, overhead press, squat en deadlift in sets van 3-6 met lange rust. Daarna volgt voor elk een volumedag met verwante oefeningen in sets van 5-10."
+    },
+    "ar": {
+      "name": "Upper/Lower للقوة · 4 أيام",
+      "summary": "يوم ثقيل للجزء العلوي وآخر للسفلي يضعان البنش برس والضغط فوق الرأس والسكوات والديدلفت في مجموعات من 3-6 تكرارات مع راحة طويلة. ويليهما يوم حجم لكل منهما بتمارين قريبة في مجموعات من 5-10 تكرارات."
+    },
+    "he": {
+      "name": "Upper/Lower כוח, 4 ימים",
+      "summary": "יום כבד לפלג הגוף העליון ולתחתון כולל לחיצת חזה, לחיצת כתפיים, סקוואט ודדליפט בסטים של 3-6 עם מנוחות ארוכות. אחריהם יום נפח לכל אחד עם תרגילים קרובים בסטים של 5-10."
+    },
+    "id": {
+      "name": "Kekuatan Upper/Lower 4 Hari",
+      "summary": "Satu hari berat untuk tubuh bagian atas dan satu untuk bagian bawah berisi bench press, overhead press, squat, dan deadlift dalam set 3-6 rep dengan istirahat panjang. Setelahnya, satu hari volume untuk masing-masing dengan gerakan terkait dalam set 5-10 rep."
+    },
+    "vi": {
+      "name": "Upper/Lower sức mạnh 4 buổi/tuần",
+      "summary": "Một ngày nặng cho thân trên và một cho thân dưới với bench press, overhead press, squat và deadlift theo set 3-6 rep, nghỉ dài. Tiếp theo là một ngày khối lượng cho mỗi phần với các bài liên quan theo set 5-10 rep."
+    },
+    "th": {
+      "name": "Upper/Lower ความแข็งแรง 4 วัน/สัปดาห์",
+      "summary": "วันหนักของร่างกายส่วนบนและส่วนล่างใช้ Bench Press, Overhead Press, Squat และ Deadlift แบบเซ็ตละ 3-6 ครั้งพร้อมพักนาน แล้วตามด้วยวันวอลุ่มของแต่ละส่วนด้วยท่าที่เกี่ยวข้องแบบเซ็ตละ 5-10 ครั้ง"
+    },
+    "sv": {
+      "name": "Upper/Lower styrka 4 dagar",
+      "summary": "En tung dag för överkroppen och en för underkroppen ger bänkpress, axelpress, knäböj och marklyft i set på 3-6 reps med långa vilor. Därefter följer en volymdag för vardera med besläktade övningar i set på 5-10 reps."
+    },
+    "da": {
+      "name": "Upper/Lower styrke 4 dage",
+      "summary": "En tung dag for overkroppen og en for underkroppen med bænkpres, skulderpres, squat og dødløft i sæt på 3-6 reps med lange pauser. Derefter følger en volumendag for hver med beslægtede løft i sæt på 5-10 reps."
+    },
+    "nb": {
+      "name": "Upper/Lower styrke 4 dager",
+      "summary": "En tung dag for overkropp og en for underkropp gir benkpress, skulderpress, knebøy og markløft i sett på 3-6 med lange pauser. Deretter følger en volumdag for hver med beslektede løft i sett på 5-10."
+    },
+    "cs": {
+      "name": "Upper/Lower na sílu – 4 dny",
+      "summary": "Těžký den pro horní a pro dolní polovinu těla dává bench press, tlak nad hlavu, dřep a mrtvý tah v sériích po 3–6 opakováních s dlouhými pauzami. Následuje objemový den pro každou polovinu s příbuznými cviky v sériích po 5–10 opakováních."
+    },
+    "ro": {
+      "name": "Upper/Lower pentru forță, 4 zile",
+      "summary": "O zi grea pentru partea de sus și una pentru partea de jos pun împinsul la bancă, împinsul deasupra capului, genuflexiunea și îndreptările în seturi de 3-6, cu pauze lungi. Urmează câte o zi de volum pentru fiecare, cu exerciții înrudite în seturi de 5-10."
+    },
+    "uk": {
+      "name": "Upper/Lower на силу, 4 дні",
+      "summary": "У важкий день на верх і на низ тіла жим лежачи, жим стоячи, присідання й станова тяга виконуються в підходах по 3-6 повторів із довгим відпочинком. Далі для кожного йде обʼємний день зі спорідненими вправами в підходах по 5-10 повторів."
+    },
+    "hu": {
+      "name": "Upper/Lower erőedzés, heti 4 nap",
+      "summary": "Egy nehéz felsőtest- és egy nehéz alsótestnapon fekvenyomás, vállból nyomás, guggolás és felhúzás jön 3-6 ismétléses sorozatokban, hosszú pihenőkkel. Utána mindkettőnek van egy volumennapja rokon gyakorlatokkal, 5-10 ismétléses sorozatokban."
     }
   },
   "days": [

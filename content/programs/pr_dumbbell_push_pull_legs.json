@@ -66,6 +66,66 @@
     "ko": {
       "name": "덤벨 Push Pull Legs 주 3일",
       "summary": "덤벨과 벤치만으로 하는 push, pull, 하체 날이에요. 모든 근육을 매주 한 번씩 집중해서 운동하고, 복합 운동을 먼저 한 뒤 고립 운동을 해요."
+    },
+    "zh-Hant": {
+      "name": "啞鈴 Push Pull Legs 每週 3 天",
+      "summary": "只用啞鈴和訓練椅完成推日、拉日和腿日。每個肌群每週有一次專門訓練，先做多關節動作，再做單關節動作。"
+    },
+    "pl": {
+      "name": "Push Pull Legs z hantlami 3 dni",
+      "summary": "Dzień push, pull i nóg tylko z hantlami i ławką. Każdy mięsień dostaje jedną ukierunkowaną sesję w tygodniu: najpierw ćwiczenia wielostawowe, potem izolacja."
+    },
+    "nl": {
+      "name": "Dumbbell Push Pull Legs 3 dagen",
+      "summary": "Een push-, een pull- en een beendag met alleen dumbbells en een bank. Elke spier krijgt één gerichte sessie per week, met compound-oefeningen eerst en isolatiewerk daarna."
+    },
+    "ar": {
+      "name": "Push Pull Legs بالدمبل · 3 أيام",
+      "summary": "يوم دفع ويوم سحب ويوم أرجل بالدمبل والبنش فقط. تحصل كل عضلة على حصة مركزة واحدة أسبوعيًا، بالتمارين المركبة أولًا ثم تمارين العزل."
+    },
+    "he": {
+      "name": "Push Pull Legs עם משקולות יד, 3 ימים",
+      "summary": "יום דחיקה, יום משיכה ויום רגליים עם משקולות יד וספסל בלבד. כל שריר מקבל אימון ממוקד אחד בשבוע, עם תרגילים מורכבים קודם ועבודה מבודדת אחריהם."
+    },
+    "id": {
+      "name": "Push Pull Legs Dumbel 3 Hari",
+      "summary": "Satu hari push, satu hari pull, dan satu hari kaki hanya dengan dumbel dan bangku. Setiap otot mendapat satu sesi terfokus seminggu, dengan gerakan compound lebih dulu dan gerakan isolasi sesudahnya."
+    },
+    "vi": {
+      "name": "Push Pull Legs tạ đơn 3 buổi/tuần",
+      "summary": "Một ngày push, một ngày pull và một ngày chân, chỉ cần tạ đơn và ghế tập. Mỗi nhóm cơ có một buổi tập trung mỗi tuần, bài đa khớp trước và bài cô lập sau."
+    },
+    "th": {
+      "name": "Push Pull Legs ดัมเบล 3 วัน/สัปดาห์",
+      "summary": "วัน Push วัน Pull และวันขา โดยใช้แค่ดัมเบลและม้านั่ง ทุกกล้ามเนื้อได้ฝึกแบบเน้นสัปดาห์ละครั้ง เริ่มด้วยท่าหลายข้อต่อแล้วตามด้วยท่าข้อต่อเดียว"
+    },
+    "sv": {
+      "name": "Hantel Push Pull Legs 3 dagar",
+      "summary": "En push-, en pull- och en bendag med bara hantlar och en bänk. Varje muskel får ett fokuserat pass i veckan, med basövningar först och isolationsövningar efter."
+    },
+    "da": {
+      "name": "Håndvægt Push Pull Legs 3 dage",
+      "summary": "En push-, en pull- og en bendag med kun håndvægte og en bænk. Hver muskel får én fokuseret træning om ugen med flerledsøvelser først og isolationsøvelser bagefter."
+    },
+    "nb": {
+      "name": "Manual Push Pull Legs 3 dager",
+      "summary": "En push-dag, en pull-dag og en beindag med bare manualer og en benk. Hver muskel får én fokusert økt i uken, med flerleddsøvelser først og isolasjonsøvelser etterpå."
+    },
+    "cs": {
+      "name": "Push Pull Legs s jednoručkami – 3 dny",
+      "summary": "Den push, den pull a den nohou jen s jednoručkami a lavicí. Každý sval dostane jeden cílený trénink týdně, nejdřív vícekloubové cviky, pak izolované."
+    },
+    "ro": {
+      "name": "Push Pull Legs cu gantere, 3 zile",
+      "summary": "O zi de push, una de pull și una de picioare, doar cu gantere și o bancă. Fiecare mușchi primește un antrenament țintit pe săptămână, cu exercițiile compuse la început și izolarea după."
+    },
+    "uk": {
+      "name": "Push Pull Legs з гантелями, 3 дні",
+      "summary": "День жимів, день тяг і день ніг лише з гантелями та лавою. Кожен мʼяз отримує одне цільове тренування на тиждень: спершу базові вправи, потім ізолюючі."
+    },
+    "hu": {
+      "name": "Kézisúlyzós Push Pull Legs, heti 3 nap",
+      "summary": "Egy push-, egy pull- és egy lábnap, csak kézisúlyzókkal és egy paddal. Minden izom heti egy célzott edzést kap, előbb összetett, utána izoláló gyakorlatokkal."
     }
   },
   "days": [

@@ -1,0 +1,40 @@
+Google Play listing, Czech (cs-CZ), for the version after 1.0.0, the first
+version with Czech. Set it through the Play API with Czech screenshots.
+"Program" means a training program throughout.
+
+TITLE
+GetWorkout: Posilovna, fitness
+
+SHORT DESCRIPTION
+Program na míru tvému týdnu, 419 cviků ve 3D a pokrok, který uvidíš.
+
+FULL DESCRIPTION
+Získej program, který sedí k tvému týdnu, nauč se každý cvik ve 3D a zapisuj každou sérii.
+
+PLÁN, KTERÝ TI SEDÍ
+Odpověz na deset krátkých otázek o svém cíli, úrovni, dnech a vybavení a dostaneš program na míru, rozvržený do tvého týdne, a můžeš začít ještě dnes. Nebo si vyber z 29 hotových programů do posilovny, na doma, s jednoručkami, kettlebelly, gumami i s vlastní vahou, nech si program vygenerovat, nebo si sestav vlastní se supersety a circuity.
+
+KAŽDÝ CVIK VE 3D
+419 cviků, každý animovaný na 3D těle, které odpovídá tobě, se zapojenými svaly barevně. 795 častých chyb se přehrává přímo na modelu s problémovým místem zakroužkovaným červeně, vedle přípravy, postupu a pokynů.
+
+TRÉNINKOVÝ DENÍK
+U každé série vidíš minulý výkon a dnešní cíl. Tlačítka pro váhu a opakování, námaha jedním klepnutím, zahřívací série, kotouče na každou stranu, stopky pro časované série a časovač pauzy v oznámeních.
+
+POKROK
+Odhadované maximum na 1 opakování (1RM) a osobní rekordy u každého cviku, týdenní série na sval na 3D těle, mapa regenerace, tělesná váha se 7denním průměrem na cestě k cíli, tělesný tuk, míry a fotky pokroku s průhledným překryvem předchozí fotky. Kroky a kardio se načítají z Health Connect.
+
+ZDARMA
+Zápis tréninků, historie a kalendář, knihovna cviků s 3D animacemi a chybami, 6 hotových programů a až 3 uložené programy, rekordy, poslední 2 týdny grafů síly a těla, tvé 3 nejtrénovanější svaly, váha a tělesný tuk, míry a fotky pokroku v porovnání s předchozím dnem, kardio a kroky.
+
+PREMIUM
+- Generátor programů a 23 dalších hotových programů
+- Neomezený počet programů
+- Celý tvůj pokrok: každé období grafů, každý sval, 12týdenní trend objemu a každá řada tělesných údajů
+- Porovnání fotek a měr s libovolným dnem
+- Rozpis kotoučů a kalkulačky
+- Pokročilé zahřívací série, chytrá progrese a mapa regenerace
+
+GetWorkout Premium je automaticky obnovované předplatné s měsíčním a ročním plánem; roční plán začíná 7denní zkušební verzí zdarma. Platba se strhne z tvého účtu Google Play při potvrzení nákupu nebo na konci zkušební verze. Předplatné se automaticky obnoví, pokud ho nezrušíš před koncem aktuálního období. Spravovat nebo zrušit ho můžeš kdykoli v sekci Předplatná v Google Play.
+
+Zásady ochrany osobních údajů: https://getworkout-prod.web.app/privacy
+Podmínky použití: https://getworkout-prod.web.app/terms

@@ -66,6 +66,66 @@
     "ko": {
       "name": "맨몸 운동 기초 주 3일",
       "summary": "맨몸과 철봉으로 스쿼트, 런지, 푸시업, 당기기 동작을 배워요. 집이나 공원에서 할 수 있는 짧은 세션을 주 3회 해요."
+    },
+    "zh-Hant": {
+      "name": "徒手基礎 每週 3 天",
+      "summary": "只用自身體重和一根單槓，學會深蹲、弓步、伏地挺身和拉的動作。每週三次簡短訓練，在家或公園都能練。"
+    },
+    "pl": {
+      "name": "Podstawy z masą ciała 3 dni",
+      "summary": "Naucz się przysiadów, wykroków, pompek i podciągania z masą własnego ciała i drążkiem. Trzy krótkie sesje w tygodniu, które zrobisz w domu albo w parku."
+    },
+    "nl": {
+      "name": "Lichaamsgewicht basis 3 dagen",
+      "summary": "Leer squats, lunges, push-ups en trekoefeningen met je eigen lichaamsgewicht en een optrekstang. Drie korte sessies per week die je thuis of in het park kunt doen."
+    },
+    "ar": {
+      "name": "أساسيات وزن الجسم · 3 أيام",
+      "summary": "تعلّم السكوات والطعنات والضغط والسحب بوزن جسمك وبار عقلة. ثلاث حصص قصيرة أسبوعيًا يمكنك أداؤها في المنزل أو في الحديقة."
+    },
+    "he": {
+      "name": "יסודות משקל גוף, 3 ימים",
+      "summary": "לומדים סקוואטים, לאנג׳ים, שכיבות סמיכה ומשיכות עם משקל הגוף ומוט מתח. שלושה אימונים קצרים בשבוע שאפשר לעשות בבית או בפארק."
+    },
+    "id": {
+      "name": "Dasar Berat Badan 3 Hari",
+      "summary": "Pelajari squat, lunge, push-up, dan gerakan menarik dengan berat badanmu sendiri dan palang pull-up. Tiga sesi singkat seminggu yang bisa kamu lakukan di rumah atau di taman."
+    },
+    "vi": {
+      "name": "Trọng lượng cơ thể cơ bản 3 buổi/tuần",
+      "summary": "Học squat, lunge, chống đẩy và các động tác kéo với trọng lượng cơ thể và một xà đơn. Ba buổi ngắn mỗi tuần, tập được ở nhà hoặc ngoài công viên."
+    },
+    "th": {
+      "name": "บอดี้เวทพื้นฐาน 3 วัน/สัปดาห์",
+      "summary": "เรียนรู้ท่า Squat, Lunge, Push-up และท่าดึงด้วยน้ำหนักตัวและบาร์โหน ฝึกสั้นๆ สัปดาห์ละสามครั้ง ทำได้ทั้งที่บ้านหรือในสวนสาธารณะ"
+    },
+    "sv": {
+      "name": "Kroppsviktsgrunder 3 dagar",
+      "summary": "Lär dig knäböj, utfall, armhävningar och drag med din egen kroppsvikt och en chinsstång. Tre korta pass i veckan som du kan göra hemma eller i parken."
+    },
+    "da": {
+      "name": "Kropsvægt basis 3 dage",
+      "summary": "Lær squats, lunges, armstrækninger og træk med din egen kropsvægt og en pull-up-stang. Tre korte træninger om ugen, som du kan lave derhjemme eller i en park."
+    },
+    "nb": {
+      "name": "Kroppsvekt grunnleggende 3 dager",
+      "summary": "Lær knebøy, utfall, push-ups og drag med egen kroppsvekt og en chinsstang. Tre korte økter i uken som du kan gjøre hjemme eller i parken."
+    },
+    "cs": {
+      "name": "Základy s vlastní vahou – 3 dny",
+      "summary": "Nauč se dřepy, výpady, kliky a přítahy s vlastní vahou a hrazdou. Tři krátké tréninky týdně, které zvládneš doma nebo v parku."
+    },
+    "ro": {
+      "name": "Bazele greutății corporale, 3 zile",
+      "summary": "Învață genuflexiuni, fandări, flotări și tracțiuni cu greutatea corpului și o bară de tracțiuni. Trei antrenamente scurte pe săptămână, pe care le poți face acasă sau în parc."
+    },
+    "uk": {
+      "name": "Основи з власною вагою, 3 дні",
+      "summary": "Опануй присідання, випади, віджимання й тяги з власною вагою та турніком. Три короткі тренування на тиждень, які можна робити вдома або в парку."
+    },
+    "hu": {
+      "name": "Saját testsúlyos alapok, heti 3 nap",
+      "summary": "Tanuld meg a guggolást, a kitörést, a fekvőtámaszt és a húzó mozgásokat saját testsúllyal és egy húzódzkodó rúddal. Heti három rövid edzés, amit otthon vagy egy parkban is megcsinálhatsz."
     }
   },
   "days": [

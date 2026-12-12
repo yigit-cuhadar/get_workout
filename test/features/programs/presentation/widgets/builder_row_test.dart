@@ -98,9 +98,9 @@ void main() {
         .whereType<BoxDecoration>()
         .where(
           (d) =>
-              d.border is Border &&
-              (d.border! as Border).left.color == accent &&
-              (d.border! as Border).left.width == 3,
+              d.border is BorderDirectional &&
+              (d.border! as BorderDirectional).start.color == accent &&
+              (d.border! as BorderDirectional).start.width == 3,
         );
     expect(rules, hasLength(2));
   });

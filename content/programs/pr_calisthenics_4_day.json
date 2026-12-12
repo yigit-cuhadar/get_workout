@@ -71,6 +71,66 @@
     "ko": {
       "name": "고급 맨몸 운동 주 4일",
       "summary": "철봉과 딥스 바에서 하는 고강도 맨몸 근력 운동으로, 핸드스탠드 푸시업과 아처 풀업부터 머슬업과 피스톨 스쿼트까지 해요. 링이 있다면 대체 운동으로 쓸 수 있어요. 맨몸 운동으로는 부하를 줄 방법이 적어서 측면 삼각근은 직접 자극이 적어요."
+    },
+    "zh-Hant": {
+      "name": "高階徒手訓練 每週 4 天",
+      "summary": "在單槓和雙槓上進行高難度的徒手力量訓練，從倒立伏地挺身、射箭式引體向上到 Muscle-up 和單腳蹲；有吊環的話也能替換使用。側三角的直接訓練較少，因為徒手訓練很難對它加負荷。"
+    },
+    "pl": {
+      "name": "Kalistenika zaawansowana 4 dni",
+      "summary": "Ciężka siła z masą ciała na drążku i poręczach, od pompek w staniu na rękach i podciągań łuczniczych po muscle-upy i pistolety, z kółkami jako alternatywą, jeśli je masz. Boczne barki dostają mało bezpośredniej pracy, bo z masą ciała trudno je obciążyć."
+    },
+    "nl": {
+      "name": "Calisthenics gevorderd 4 dagen",
+      "summary": "Zware krachttraining met lichaamsgewicht aan een optrekstang en dipbars, van handstand push-ups en archer pull-ups tot muscle-ups en pistol squats, met ringen als alternatief als je die hebt. Zijkant schouders krijgen weinig direct werk, omdat je ze met lichaamsgewicht maar op weinig manieren kunt belasten."
+    },
+    "ar": {
+      "name": "كاليسثنكس للمتقدمين · 4 أيام",
+      "summary": "قوة صعبة بوزن الجسم على بار العقلة وبار المتوازي، من ضغط الوقوف على اليدين وعقلة الرامي إلى المسل أب والبيستول سكوات، مع حلقات الجمباز كبدائل إن توفرت لديك. يحصل الكتف الجانبي على عمل مباشر قليل، لأن تمارين وزن الجسم توفر طرقًا قليلة لتحميله."
+    },
+    "he": {
+      "name": "קליסתניקס מתקדם, 4 ימים",
+      "summary": "כוח קשה במשקל גוף על מוט מתח ומקבילים, משכיבות סמיכה בעמידת ידיים ועליות מתח ארצ׳ר ועד מאסל־אפים וסקוואט פיסטול, עם טבעות כחלופה אם יש לך. הכתף האמצעית מקבלת מעט עבודה ישירה, כי באימון משקל גוף יש מעט דרכים להעמיס עליה."
+    },
+    "id": {
+      "name": "Calisthenics Lanjutan 4 Hari",
+      "summary": "Latihan kekuatan berat badan yang berat di palang pull-up dan palang dip, dari handstand push-up dan archer pull-up hingga muscle-up dan pistol squat, dengan ring sebagai alternatif kalau kamu punya. Bahu samping mendapat sedikit latihan langsung, karena latihan berat badan punya sedikit cara untuk membebaninya."
+    },
+    "vi": {
+      "name": "Calisthenics nâng cao 4 buổi/tuần",
+      "summary": "Sức mạnh trọng lượng cơ thể ở mức khó trên xà đơn và xà kép, từ chống đẩy trồng chuối và hít xà archer đến muscle-up và pistol squat, với vòng treo làm lựa chọn thay thế nếu bạn có. Vai giữa được tập trực tiếp ít, vì tập trọng lượng cơ thể có ít cách để tạo tải cho chúng."
+    },
+    "th": {
+      "name": "คาลิสเธนิกส์ขั้นสูง 4 วัน/สัปดาห์",
+      "summary": "ความแข็งแรงแบบบอดี้เวทระดับยากบนบาร์โหนและบาร์ดิป ตั้งแต่ Handstand Push-up และ Archer Pull-up ไปจนถึง Muscle-up และ Pistol Squat โดยใช้ห่วงยิมนาสติกเป็นทางเลือกหากคุณมี ไหล่ข้างได้งานตรงน้อย เพราะการฝึกบอดี้เวทมีวิธีโหลดส่วนนี้ไม่มาก"
+    },
+    "sv": {
+      "name": "Avancerad calisthenics 4 dagar",
+      "summary": "Tung kroppsviktsstyrka på chinsstång och dipsstänger, från armhävningar i handstående och archer pull-ups till muscle-ups och pistol squats, med ringar som alternativ om du har sådana. Sidodelta får lite direkt arbete, eftersom kroppsviktsträning har få sätt att belasta dem."
+    },
+    "da": {
+      "name": "Avanceret calisthenics 4 dage",
+      "summary": "Hård kropsvægtsstyrke på en pull-up-stang og et dipstativ, fra håndstandsarmstrækninger og archer pull-ups til muscle-ups og pistol squats, med ringe som alternativ, hvis du har dem. Sideskuldrene får kun lidt direkte arbejde, da kropsvægtstræning har få måder at belaste dem på."
+    },
+    "nb": {
+      "name": "Avansert calisthenics 4 dager",
+      "summary": "Tung kroppsvektstyrke på chinsstang og dipsstativ, fra håndstående push-ups og archer pull-ups til muscle-ups og pistol squats, med ringer som alternativ hvis du har det. Sideskuldrene får lite direkte arbeid, siden kroppsvekttrening har få måter å belaste dem på."
+    },
+    "cs": {
+      "name": "Pokročilá kalistenika – 4 dny",
+      "summary": "Náročná síla s vlastní vahou na hrazdě a bradlech, od kliků ve stojce a lukostřeleckých shybů po muscle-upy a pistol dřepy, s kruhy jako alternativou, pokud je máš. Boční ramena dostanou málo přímé práce, protože s vlastní vahou je jde zatížit jen málo způsoby."
+    },
+    "ro": {
+      "name": "Calisthenics avansat, 4 zile",
+      "summary": "Forță grea cu greutatea corpului pe bară de tracțiuni și paralele, de la flotări în stand pe mâini și tracțiuni archer la muscle-up și pistol squat, cu inele ca alternativă dacă le ai. Deltoizii laterali primesc puțin lucru direct, pentru că antrenamentul cu greutatea corpului are puține moduri de a-i încărca."
+    },
+    "uk": {
+      "name": "Калістенікс для просунутих, 4 дні",
+      "summary": "Важка силова робота з власною вагою на турніку й брусах: від віджимань у стійці на руках і підтягувань лучника до виходів сили та пістолетиків, із кільцями як альтернативою, якщо вони є. Середні дельти отримують мало прямої роботи, бо з власною вагою їх важко навантажити."
+    },
+    "hu": {
+      "name": "Haladó calisthenics, heti 4 nap",
+      "summary": "Kemény saját testsúlyos erőedzés húzódzkodó rúdon és tolódzkodó korláton, a kézenállásos fekvőtámasztól és az íjász húzódzkodástól a muscle-upig és a pisztolyguggolásig, gyűrűs alternatívákkal, ha van gyűrűd. Az oldalsó váll kevés közvetlen munkát kap, mert saját testsúllyal kevés módon lehet terhelni."
     }
   },
   "days": [
