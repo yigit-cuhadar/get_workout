@@ -1,0 +1,56 @@
+App Store listing, Romanian (ro), for the first version with Romanian. Enter
+it with that version and Romanian screenshots. "Program" means a training
+program throughout. Apple Health is called "Sănătate" in Romanian.
+The keywords repeat no word of the name or subtitle: the App Store already
+matches those.
+
+NAME
+GetWorkout: Antrenament & Sală
+
+SUBTITLE
+Plan de forță și exerciții 3D
+
+KEYWORDS
+fitness,gym,mușchi,culturism,jurnal,greutăți,gantere,bară,program,split,acasă,tracker,progres
+
+PROMOTIONAL TEXT
+Răspunde la zece întrebări și primești programul potrivit săptămânii tale. Fiecare exercițiu în 3D, greșelile frecvente încercuite pe model și forța care crește.
+
+SUBSCRIPTION DESCRIPTION
+Programe, progres complet, discuri și calculatoare
+
+WHAT'S NEW
+- Un nou început: răspunde la zece întrebări și primești programul potrivit obiectivului, zilelor și echipamentului tău, așezat pe săptămâna ta.
+- Recuperare: vezi ce mușchi sunt gata, în recuperare sau obosiți, pe fața și spatele unui corp 3D.
+- Ecrane mai clare și multe remedieri în toată aplicația.
+
+DESCRIPTION
+Primește programul potrivit săptămânii tale, învață fiecare exercițiu în 3D și notează fiecare set.
+
+UN PLAN POTRIVIT ȚIE
+Răspunde la zece întrebări scurte despre obiectivul, nivelul, zilele și echipamentul tău și primești programul potrivit, așezat pe săptămâna ta, gata de început azi. Sau alege dintre 29 de programe gata făcute pentru sală, acasă, gantere, kettlebell, benzi elastice și greutatea corpului, lasă generatorul de programe să-ți construiască unul sau creează-ți propriul program cu superseturi și circuite.
+
+FIECARE EXERCIȚIU ÎN 3D
+419 exerciții, fiecare animat pe un corp 3D care îți seamănă, cu mușchii lucrați colorați. 795 de greșeli frecvente rulează pe model, cu zona problemă încercuită cu roșu, alături de poziționare, pași și indicații.
+
+JURNAL DE ANTRENAMENT
+Fiecare set îți arată ce ai ridicat data trecută și ținta de azi. Butoane pentru greutate și repetări, efortul dintr-o atingere, seturi de încălzire, discurile de pus pe fiecare parte, cronometru pentru seturile pe timp și cronometrul de pauză pe ecranul de blocare, cu −15 s, +15 s și Sari peste.
+
+PROGRES
+1RM estimat și recorduri personale pentru fiecare exercițiu, seturi săptămânale pe mușchi față de țintă, o hartă de recuperare, greutatea corporală cu medie pe 7 zile spre obiectiv, grăsime corporală, măsurători și fotografii de progres cu suprapunere transparentă. Pașii și cardio vin din Sănătate.
+
+GRATUIT
+Notarea antrenamentelor, istoric și calendar, biblioteca de exerciții cu animații 3D și greșeli, 6 programe gata făcute și până la 3 programe salvate, recorduri, ultimele 2 săptămâni din graficele de forță și corp, cei 3 mușchi pe care îi lucrezi cel mai mult, greutate și grăsime corporală, măsurători și fotografii de progres comparate cu ziua anterioară, cardio, pași, plus antrenamentul și cronometrul de pauză pe ecranul de blocare.
+
+PREMIUM
+- Generatorul de programe și încă 23 de programe gata făcute
+- Programe nelimitate
+- Progresul complet: toate intervalele graficelor, toți mușchii, tendința volumului pe 12 săptămâni și toate seriile corporale
+- Comparația fotografiilor și măsurătorilor cu orice zi
+- Calculul discurilor și calculatoarele
+- Încălzire avansată, progresie inteligentă și harta de recuperare
+
+GetWorkout Premium este un abonament cu reînnoire automată, cu un plan Lunar și unul Anual; planul Anual începe cu o perioadă de probă gratuită de 7 zile. Plata se percepe din contul tău Apple când confirmi achiziția sau când se încheie perioada de probă. Abonamentul se reînnoiește automat dacă nu este anulat cu cel puțin 24 de ore înainte de sfârșitul perioadei curente, iar reînnoirea se percepe din cont în cele 24 de ore dinaintea încheierii perioadei. Ca să nu fii taxat, anulează perioada de probă cu cel puțin 24 de ore înainte să se termine. Poți gestiona sau anula abonamentul oricând din Cont Apple › Abonamente. Orice parte nefolosită a perioadei de probă gratuite se pierde când te abonezi.
+
+Politica de confidențialitate: https://getworkout-prod.web.app/privacy
+Termeni de utilizare: https://getworkout-prod.web.app/terms

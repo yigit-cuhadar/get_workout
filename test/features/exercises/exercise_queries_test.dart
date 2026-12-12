@@ -130,6 +130,28 @@ void main() {
         ),
         ['cafe'],
       );
+      // Vietnamese letters, stacked marks included, fold to plain ones.
+      expect(
+        ids(
+          searchExercises(
+            [
+              exercise(
+                'squat',
+                name: 'Squat',
+                translations: {
+                  'vi': const ExerciseText(
+                    name: 'Squat',
+                    aliases: ['Gánh tạ đùi sau'],
+                  ),
+                },
+              ),
+            ],
+            'ganh ta dui sau',
+            language: 'vi',
+          ),
+        ),
+        ['squat'],
+      );
       // A decomposed é (e + combining acute) folds the same way.
       expect(
         ids(

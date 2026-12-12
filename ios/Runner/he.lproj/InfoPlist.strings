@@ -1,0 +1,4 @@
+/* Hebrew texts of Info.plist. */
+"NSCameraUsageDescription" = "GetWorkout משתמשת במצלמה לתמונות ההתקדמות שלך. הן נשארות פרטיות באפליקציה ואף פעם לא נשמרות בספריית התמונות.";
+"NSHealthShareUsageDescription" = "GetWorkout קוראת את הצעדים, האימונים והדופק שלך מאפליקציית בריאות כדי להציג את הפעילות שלך. היא אף פעם לא כותבת לבריאות.";
+"NSHealthUpdateUsageDescription" = "GetWorkout רק קוראת מאפליקציית בריאות כדי להציג את הפעילות שלך. היא לא שומרת ולא משנה שום נתון שלך בבריאות.";

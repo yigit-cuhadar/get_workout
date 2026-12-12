@@ -1,0 +1,41 @@
+Google Play listing, Vietnamese (vi), for the first version with Vietnamese
+(the version after 1.0.0). Set it through the Play API with Vietnamese
+screenshots. "Program" is "chương trình" throughout; "giáo án tập" is the
+gym word for it that people search. Health Connect keeps its name.
+
+TITLE
+GetWorkout: Tập Gym & Thể Hình
+
+SHORT DESCRIPTION
+Chương trình hợp với tuần của bạn, 419 bài tập 3D và tiến độ thấy rõ.
+
+FULL DESCRIPTION
+Nhận chương trình hợp với tuần của bạn, học mọi bài tập qua hoạt ảnh 3D và ghi lại từng set.
+
+KẾ HOẠCH HỢP VỚI BẠN
+Trả lời mười câu hỏi ngắn về mục tiêu, trình độ, số ngày tập và dụng cụ của bạn, rồi nhận chương trình phù hợp, xếp sẵn theo tuần, để bắt đầu ngay hôm nay. Hoặc chọn trong 29 chương trình có sẵn cho phòng gym, tại nhà, tạ đơn, kettlebell, dây kháng lực và trọng lượng cơ thể, để công cụ tạo chương trình xây dựng giúp bạn, hoặc tự tạo giáo án tập riêng với superset và circuit.
+
+MỌI BÀI TẬP ĐỀU CÓ 3D
+419 bài tập, mỗi bài được mô phỏng trên một cơ thể 3D giống bạn, với các nhóm cơ được tác động tô màu. 795 lỗi thường gặp được diễn lại trên mô hình, vùng có vấn đề khoanh đỏ, ngay bên cạnh phần chuẩn bị, các bước thực hiện và lưu ý kỹ thuật.
+
+THEO DÕI BUỔI TẬP
+Mỗi set hiện mức bạn đã nâng lần trước và mục tiêu hôm nay. Nút tăng giảm cho mức tạ và số rep, mức gắng sức chỉ với một lần chạm, set khởi động, số bánh tạ cần lắp mỗi bên, đồng hồ bấm giờ cho set tính giờ, và hẹn giờ nghỉ ngay trong thông báo.
+
+TIẾN ĐỘ
+1RM ước tính và kỷ lục cá nhân cho mọi bài, số set hằng tuần của từng nhóm cơ trên cơ thể 3D, bản đồ hồi phục, cân nặng với trung bình 7 ngày hướng tới mục tiêu, tỷ lệ mỡ, số đo cơ thể và ảnh tiến độ với lớp ảnh mờ để căn chỉnh. Số bước và cardio được lấy từ Health Connect.
+
+MIỄN PHÍ
+Ghi buổi tập, lịch sử và lịch, thư viện bài tập với hoạt ảnh 3D và lỗi thường gặp, 6 chương trình có sẵn và tối đa 3 chương trình đã lưu, kỷ lục, biểu đồ sức mạnh và cơ thể trong 2 tuần gần nhất, 3 nhóm cơ bạn tập nhiều nhất, cân nặng và tỷ lệ mỡ, số đo và ảnh tiến độ so với ngày đo trước, cardio và số bước.
+
+PREMIUM
+- Công cụ tạo chương trình và thêm 23 chương trình có sẵn
+- Chương trình không giới hạn
+- Toàn bộ tiến độ: mọi khoảng thời gian của biểu đồ, mọi nhóm cơ, xu hướng khối lượng tập 12 tuần và mọi chỉ số cơ thể
+- So sánh ảnh và số đo với bất kỳ ngày nào
+- Phân bổ bánh tạ và các công cụ tính
+- Set khởi động nâng cao, tăng tiến thông minh và bản đồ hồi phục
+
+GetWorkout Premium là gói đăng ký tự động gia hạn với gói Hằng tháng và gói Hằng năm; gói Hằng năm bắt đầu với 7 ngày dùng thử miễn phí. Khoản thanh toán được tính vào tài khoản Google Play của bạn khi xác nhận giao dịch mua, hoặc khi thời gian dùng thử kết thúc. Gói tự động gia hạn trừ khi được hủy trước khi kỳ hiện tại kết thúc. Quản lý hoặc hủy bất cứ lúc nào trong mục Gói đăng ký của Google Play.
+
+Chính sách quyền riêng tư: https://getworkout-prod.web.app/privacy
+Điều khoản sử dụng: https://getworkout-prod.web.app/terms

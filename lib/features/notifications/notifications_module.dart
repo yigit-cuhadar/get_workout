@@ -4,7 +4,6 @@ import 'package:forge_notifications/forge_notifications.dart';
 import 'package:get_it/get_it.dart';
 import 'package:path_provider/path_provider.dart';
 
-import '../../l10n/app_localizations.dart';
 import '../programs/presentation/program_text.dart';
 import '../settings/domain/user_settings.dart';
 import '../settings/presentation/app_language.dart';
@@ -126,16 +125,13 @@ class NotificationsModule implements FeatureModule {
               body: l10n.measurementReminderBody,
             );
           },
-          language: (language) => localizationsIn(language).localeName,
+          language: languageCodeIn,
         ),
       );
     MessagingModule(
       topics: LanguageTopics(
         AnnouncementTopics.prefix,
-        languages: [
-          for (final locale in AppLocalizations.supportedLocales)
-            locale.toString(),
-        ],
+        languages: [for (final locale in appLocales) languageCodeOf(locale)],
         segments: const [AnnouncementTopics.free, AnnouncementTopics.premium],
       ),
       notificationId: _announcementNotificationId,

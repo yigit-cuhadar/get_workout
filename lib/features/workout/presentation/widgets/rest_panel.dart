@@ -129,7 +129,7 @@ class RestTrack extends StatelessWidget {
         color: colors.surfaceSunken,
         borderRadius: radius,
       ),
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: FractionallySizedBox(
         widthFactor: progress.clamp(0.0, 1.0),
         heightFactor: 1,

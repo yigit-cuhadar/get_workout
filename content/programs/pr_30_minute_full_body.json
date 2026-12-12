@@ -68,6 +68,66 @@
     "ko": {
       "name": "30분 Full Body 주 3일",
       "summary": "약 30분 안에 끝나는 전신 세션 세 개예요. 하체 운동과 상체 운동을 짝지어 superset 두 개로 하고, 어깨, 팔 또는 코어를 위한 짧은 circuit으로 마무리해요."
+    },
+    "zh-Hant": {
+      "name": "30 分鐘 Full Body 每週 3 天",
+      "summary": "三次全身訓練，每次大約半小時就能完成。每次都以兩組 Superset 搭配一個下半身和一個上半身動作，最後用針對肩膀、手臂或核心的短 Circuit 收尾。"
+    },
+    "pl": {
+      "name": "30-minutowy Full Body 3 dni",
+      "summary": "Trzy sesje na całe ciało, które mieszczą się w około pół godziny. W każdej dwa supersety łączą ćwiczenie na dół i górę ciała, a na koniec krótki circuit na barki, ręce lub core."
+    },
+    "nl": {
+      "name": "30 minuten Full Body 3 dagen",
+      "summary": "Drie full-body sessies van ongeveer een halfuur. Elke sessie combineert een onderlichaam- en een bovenlichaamoefening in twee supersets en eindigt met een kort circuit voor schouders, armen of core."
+    },
+    "ar": {
+      "name": "Full Body في 30 دقيقة · 3 أيام",
+      "summary": "ثلاث حصص للجسم كله تستغرق نحو نصف ساعة. تجمع كل حصة تمرينًا للجزء السفلي وآخر للجزء العلوي في 2 سوبر سيت، ثم تنتهي بسيركت قصير للأكتاف أو الذراعين أو الجذع."
+    },
+    "he": {
+      "name": "Full Body ב-30 דקות, 3 ימים",
+      "summary": "שלושה אימוני גוף מלא שנכנסים בכחצי שעה. כל אימון מצמד תרגיל פלג גוף תחתון ותרגיל פלג גוף עליון בשני סופרסטים, ומסתיים בסירקיט קצר לכתפיים, לידיים או לליבה."
+    },
+    "id": {
+      "name": "Full Body 30 Menit 3 Hari",
+      "summary": "Tiga sesi seluruh tubuh yang selesai dalam sekitar setengah jam. Setiap sesi memasangkan gerakan tubuh bagian bawah dan atas dalam dua superset, lalu ditutup dengan circuit singkat untuk bahu, lengan, atau core."
+    },
+    "vi": {
+      "name": "Full Body 30 phút 3 buổi/tuần",
+      "summary": "Ba buổi tập toàn thân gói gọn trong khoảng nửa tiếng. Mỗi buổi ghép một bài thân dưới với một bài thân trên thành hai superset, rồi kết thúc bằng một circuit ngắn cho vai, tay hoặc core."
+    },
+    "th": {
+      "name": "Full Body 30 นาที 3 วัน/สัปดาห์",
+      "summary": "ฝึกทั้งร่างกายสามครั้ง ครั้งละประมาณครึ่งชั่วโมง แต่ละครั้งจับคู่ท่าร่างกายส่วนล่างกับท่าร่างกายส่วนบนเป็นซูเปอร์เซ็ตสองชุด แล้วปิดท้ายด้วยเซอร์กิตสั้นๆ สำหรับไหล่ แขน หรือแกนกลางลำตัว"
+    },
+    "sv": {
+      "name": "30 minuter Full Body 3 dagar",
+      "summary": "Tre helkroppspass som ryms på ungefär en halvtimme. Varje pass kombinerar en underkropps- och en överkroppsövning i två superset och avslutas med en kort circuit för axlar, armar eller core."
+    },
+    "da": {
+      "name": "30 minutters Full Body 3 dage",
+      "summary": "Tre helkropstræninger, der kan klares på cirka en halv time. Hver træning parrer en underkrops- og en overkropsøvelse i to supersets og slutter med et kort circuit for skuldre, arme eller core."
+    },
+    "nb": {
+      "name": "30-minutters Full Body 3 dager",
+      "summary": "Tre helkroppsøkter som tar rundt en halvtime. Hver økt kobler en underkroppsøvelse og en overkroppsøvelse i to supersets, og avslutter med en kort circuit for skuldre, armer eller core."
+    },
+    "cs": {
+      "name": "Full Body za 30 minut – 3 dny",
+      "summary": "Tři celotělové tréninky, které zvládneš zhruba za půl hodiny. Každý spojí cvik na spodní a horní polovinu těla do dvou supersetů a zakončí ho krátký circuit na ramena, ruce nebo střed těla."
+    },
+    "ro": {
+      "name": "Full Body în 30 de minute, 3 zile",
+      "summary": "Trei antrenamente full body care încap în circa o jumătate de oră. Fiecare combină un exercițiu pentru partea de jos și unul pentru partea de sus în două superseturi, apoi se încheie cu un circuit scurt pentru umeri, brațe sau core."
+    },
+    "uk": {
+      "name": "Full Body за 30 хвилин, 3 дні",
+      "summary": "Три тренування на все тіло приблизно по пів години. У кожному вправа на низ і вправа на верх тіла поєднані у два суперсети, а наприкінці коротке коло на плечі, руки або кор."
+    },
+    "hu": {
+      "name": "30 perces Full Body, heti 3 nap",
+      "summary": "Három teljes testes edzés, mindegyik nagyjából fél óra alatt megvan. Mindegyikben két superset párosít egy alsótest- és egy felsőtest-gyakorlatot, a végén pedig egy rövid circuit jön vállra, karra vagy törzsre."
     }
   },
   "days": [

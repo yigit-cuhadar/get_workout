@@ -84,7 +84,11 @@ export const revenueCatWebhookConfig: RevenueCatWebhookConfig = {
  */
 export const announcementsConfig: AnnouncementsConfig = {
   region: REGION,
-  locales: ["en", "tr", "es", "de", "fr", "pt", "it", "ja", "ko"],
+  locales: [
+    "en", "tr", "es", "de", "fr", "pt", "it", "ja", "ko",
+    "zh-Hant", "pl", "nl", "ar", "he", "id", "vi", "th",
+    "sv", "da", "nb", "cs", "ro", "uk", "hu",
+  ],
   topicPrefix: "announcements",
   androidChannel: "workout",
   collection: "announcements",

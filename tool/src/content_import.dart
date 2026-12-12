@@ -12,6 +12,11 @@ export 'package:get_workout/features/exercises/data/exercise_content.dart'
 /// Firestore allows at most 500 writes in one commit.
 const maxWritesPerCommit = 500;
 
+/// Firestore refuses a commit it counts as too big, index entries
+/// included, well before 10 MiB of JSON; 8 MiB of exercises in 24
+/// languages was refused, 2 MiB batches pass.
+const maxBytesPerCommit = 2 * 1024 * 1024;
+
 /// JSON with map keys sorted at every level, so equal content always gives
 /// the same string.
 String canonicalJson(Object? value) => jsonEncode(_sortKeys(value));
@@ -307,23 +312,33 @@ List<List<String>> groupByUnit(List<String> paths) {
   return units.values.toList();
 }
 
-/// Packs [units] in order into batches of at most [size] items, never
-/// splitting a unit, so each unit is committed atomically.
+/// Packs [units] in order into batches of at most [size] items and, when
+/// [weight] is given, at most [maxWeight] in weight, never splitting a
+/// unit, so each unit is committed atomically.
 List<List<T>> packUnits<T>(
   List<List<T>> units, {
   int size = maxWritesPerCommit,
+  int Function(T item)? weight,
+  int maxWeight = maxBytesPerCommit,
 }) {
+  int weightOf(List<T> items) =>
+      weight == null ? 0 : items.fold(0, (sum, item) => sum + weight(item));
   final result = <List<T>>[];
   var batch = <T>[];
+  var batchWeight = 0;
   for (final unit in units) {
-    if (unit.length > size) {
-      throw ArgumentError.value(unit.length, 'units', 'a unit exceeds $size');
+    final unitWeight = weightOf(unit);
+    if (unit.length > size || unitWeight > maxWeight) {
+      throw ArgumentError.value(unit.length, 'units', 'a unit exceeds a batch');
     }
-    if (batch.length + unit.length > size) {
+    if (batch.length + unit.length > size ||
+        batchWeight + unitWeight > maxWeight) {
       result.add(batch);
       batch = [];
+      batchWeight = 0;
     }
     batch.addAll(unit);
+    batchWeight += unitWeight;
   }
   if (batch.isNotEmpty) result.add(batch);
   return result;

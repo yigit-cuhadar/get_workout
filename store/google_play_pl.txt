@@ -1,0 +1,40 @@
+Google Play listing, Polish (pl-PL), for the first version with Polish. Set
+it through the Play API with Polish screenshots. "Plan" means a training
+program throughout. Health Connect keeps its English name in Polish.
+
+TITLE
+GetWorkout: Trening na siłowni
+
+SHORT DESCRIPTION
+Plan dopasowany do Twojego tygodnia, 419 ćwiczeń w 3D i widoczne postępy.
+
+FULL DESCRIPTION
+Dostań plan dopasowany do Twojego tygodnia, poznaj każde ćwiczenie w 3D i zapisuj każdą serię.
+
+PLAN DLA CIEBIE
+Odpowiedz na dziesięć krótkich pytań o cel, poziom, dni i sprzęt, a dostaniesz pasujący plan rozpisany na Twój tydzień, gotowy do startu jeszcze dziś. Możesz też wybrać jeden z 29 gotowych planów na siłownię, do domu, z hantlami, kettlebell, gumami lub z masą ciała, pozwolić generatorowi ułożyć plan albo stworzyć własny z supersetami i circuitami.
+
+KAŻDE ĆWICZENIE W 3D
+419 ćwiczeń, każde animowane na modelu 3D dopasowanym do Ciebie, z pracującymi mięśniami w kolorze. 795 częstych błędów odtwarzanych na modelu, z problematycznym miejscem zaznaczonym na czerwono, obok przygotowania, kolejnych kroków i wskazówek.
+
+DZIENNIK TRENINGOWY
+Każda seria pokazuje, ile podniesiono ostatnio, i dzisiejszy cel. Przyciski do ciężaru i powtórzeń, ocena wysiłku jednym stuknięciem, serie rozgrzewkowe, talerze do założenia na każdą stronę, stoper do serii na czas i timer przerwy w powiadomieniach.
+
+POSTĘPY
+Szacowany ciężar maksymalny i rekordy dla każdego ćwiczenia, tygodniowe serie na mięsień na modelu 3D, mapa regeneracji, waga ze średnią 7-dniową na drodze do celu, tkanka tłuszczowa, obwody i zdjęcia postępów z półprzezroczystą nakładką. Kroki i cardio są pobierane z Health Connect.
+
+ZA DARMO
+Zapis treningów, historia i kalendarz, biblioteka ćwiczeń z animacjami 3D i błędami, 6 gotowych planów i do 3 zapisanych planów, rekordy, wykresy siły i sylwetki z ostatnich 2 tygodni, Twoje 3 najczęściej trenowane mięśnie, waga i tkanka tłuszczowa, obwody i zdjęcia postępów porównane z poprzednim dniem, cardio i kroki.
+
+PREMIUM
+- Generator planów i 23 kolejne gotowe plany
+- Nielimitowane plany
+- Pełne postępy: każdy zakres wykresu, każdy mięsień, 12-tygodniowy trend objętości i wszystkie dane sylwetki
+- Porównanie zdjęć i obwodów z dowolnym dniem
+- Rozkład talerzy i kalkulatory
+- Zaawansowana rozgrzewka, inteligentna progresja i mapa regeneracji
+
+GetWorkout Premium to automatycznie odnawiana subskrypcja z opcją miesięczną i roczną; opcja roczna zaczyna się od 7-dniowego darmowego okresu próbnego. Płatność zostaje pobrana z Twojego konta Google Play po potwierdzeniu zakupu lub po zakończeniu okresu próbnego. Subskrypcja odnawia się automatycznie, chyba że zostanie anulowana przed końcem bieżącego okresu. Możesz nią zarządzać lub ją anulować w dowolnym momencie w sekcji Subskrypcje w Google Play.
+
+Polityka prywatności: https://getworkout-prod.web.app/privacy
+Warunki korzystania: https://getworkout-prod.web.app/terms

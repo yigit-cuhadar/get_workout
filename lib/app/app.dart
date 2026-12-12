@@ -307,7 +307,7 @@ class _AppState extends State<App> {
                         AppLocalizations.delegate,
                         ...GlobalMaterialLocalizations.delegates,
                       ],
-                      supportedLocales: AppLocalizations.supportedLocales,
+                      supportedLocales: appLocales,
                       theme: AppPreset.shipped.lightTheme(),
                       darkTheme: AppPreset.shipped.darkTheme(),
                       themeMode: switch (appearance.$1) {

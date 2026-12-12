@@ -22,6 +22,7 @@ import 'widgets/set_type_menu.dart';
 import 'workout_edit_cubit.dart';
 import 'workout_editor_view.dart';
 import 'workout_text.dart';
+import '../../settings/presentation/app_language.dart';
 
 /// Where a stored workout's edit page and the pages above it live, so they
 /// stay in the tab it was opened from: the calendar's or Today's.
@@ -49,7 +50,7 @@ class WorkoutEditPage extends StatelessWidget {
         WorkoutEditCubit.defaultPlan(
           AppLocalizations.of(context).workoutFreeName,
           DateTime.now(),
-          Localizations.localeOf(context).languageCode,
+          context.appLanguageCode,
         );
     return BlocProvider(
       create: (_) => sl<WorkoutEditCubit>(param1: id, param2: plan),
@@ -525,7 +526,7 @@ class _FormState extends State<_Form> {
 
   Future<void> _addExercises(BuildContext context, Workout workout) async {
     final cubit = context.read<WorkoutEditCubit>();
-    final language = Localizations.localeOf(context).languageCode;
+    final language = context.appLanguageCode;
     final picked = await context.push<List<Exercise>>(
       widget.routes.picker(
         max: WorkoutLimits.maxExercises - workout.exercises.length,

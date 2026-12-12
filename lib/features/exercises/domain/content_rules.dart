@@ -29,7 +29,11 @@ final gripWidths = _codes(GripWidth.values);
 final statuses = _codes(ExerciseStatus.values);
 final generatorTiers = _codes(GeneratorTier.values);
 final sensitiveAreas = _codes(SensitiveArea.values);
-const languages = {'en', 'tr', 'es', 'de', 'fr', 'pt', 'it', 'ja', 'ko'};
+const languages = {
+  'en', 'tr', 'es', 'de', 'fr', 'pt', 'it', 'ja', 'ko', //
+  'zh-Hant', 'pl', 'nl', 'ar', 'he', 'id', 'vi', 'th', //
+  'sv', 'da', 'nb', 'cs', 'ro', 'uk', 'hu', //
+};
 
 // Per-exercise limits.
 const maxEquipmentAlternatives = 3;

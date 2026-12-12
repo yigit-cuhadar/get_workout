@@ -152,7 +152,7 @@ class ProgramCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(Gap.md, 14, 12, 14),
+          padding: const EdgeInsetsDirectional.fromSTEB(Gap.md, 14, 12, 14),
           child: Row(
             spacing: 14,
             children: [

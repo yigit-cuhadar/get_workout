@@ -71,6 +71,66 @@
     "ko": {
       "name": "덤벨 Upper/Lower 주 4일",
       "summary": "덤벨과 벤치로 하는 상체 세션 두 번과 하체 세션 두 번이 매주 있어서 모든 근육을 두 번씩 운동해요. 먼저 횟수를, 그다음 무게를 늘려 가는 완성형 홈트 플랜이에요."
+    },
+    "zh-Hant": {
+      "name": "啞鈴 Upper/Lower 每週 4 天",
+      "summary": "每週兩次上半身、兩次下半身，使用啞鈴和訓練椅，每個肌群練兩次。完整的居家課表，先增加次數，再增加重量。"
+    },
+    "pl": {
+      "name": "Upper/Lower z hantlami 4 dni",
+      "summary": "Dwie sesje na górę i dwie na dół ciała w tygodniu z hantlami i ławką, więc każdy mięsień pracuje dwa razy. Kompletny plan domowy, w którym najpierw rosną powtórzenia, a potem ciężar."
+    },
+    "nl": {
+      "name": "Dumbbell Upper/Lower 4 dagen",
+      "summary": "Twee bovenlichaam- en twee onderlichaamsessies per week met dumbbells en een bank, zodat elke spier twee keer wordt getraind. Een compleet thuisschema dat eerst in herhalingen en daarna in gewicht opbouwt."
+    },
+    "ar": {
+      "name": "Upper/Lower بالدمبل · 4 أيام",
+      "summary": "حصتان للجزء العلوي وحصتان للجزء السفلي أسبوعيًا بالدمبل والبنش، فتُدرب كل عضلة مرتين. خطة منزلية كاملة تتقدم بالتكرارات أولًا ثم بالوزن."
+    },
+    "he": {
+      "name": "Upper/Lower עם משקולות יד, 4 ימים",
+      "summary": "שני אימוני פלג גוף עליון ושניים של פלג גוף תחתון בשבוע עם משקולות יד וספסל, כך שכל שריר מאומן פעמיים. תוכנית ביתית מלאה שמתקדמת קודם בחזרות ואחר כך במשקל."
+    },
+    "id": {
+      "name": "Upper/Lower Dumbel 4 Hari",
+      "summary": "Dua sesi tubuh bagian atas dan dua sesi tubuh bagian bawah seminggu dengan dumbel dan bangku, jadi setiap otot dilatih dua kali. Rencana lengkap di rumah yang naik lewat rep dulu, baru kemudian beban."
+    },
+    "vi": {
+      "name": "Upper/Lower tạ đơn 4 buổi/tuần",
+      "summary": "Hai buổi thân trên và hai buổi thân dưới mỗi tuần với tạ đơn và ghế tập, để mọi nhóm cơ được tập hai lần. Kế hoạch tập tại nhà trọn vẹn, tăng tiến bằng số rep trước rồi đến mức tạ."
+    },
+    "th": {
+      "name": "Upper/Lower ดัมเบล 4 วัน/สัปดาห์",
+      "summary": "ฝึกร่างกายส่วนบนสองครั้งและส่วนล่างสองครั้งต่อสัปดาห์ด้วยดัมเบลและม้านั่ง ทุกกล้ามเนื้อจึงได้ฝึกสองครั้ง แผนฝึกที่บ้านแบบครบถ้วนที่เพิ่มจำนวนครั้งก่อน แล้วจึงเพิ่มน้ำหนัก"
+    },
+    "sv": {
+      "name": "Hantel Upper/Lower 4 dagar",
+      "summary": "Två överkropps- och två underkroppspass i veckan med hantlar och en bänk, så att varje muskel tränas två gånger. Ett komplett hemmaprogram som ökar reps först och sedan vikt."
+    },
+    "da": {
+      "name": "Håndvægt Upper/Lower 4 dage",
+      "summary": "To overkrops- og to underkropstræninger om ugen med håndvægte og en bænk, så hver muskel trænes to gange. En komplet hjemmeplan, der først øger reps og derefter vægten."
+    },
+    "nb": {
+      "name": "Manual Upper/Lower 4 dager",
+      "summary": "To overkroppsøkter og to underkroppsøkter i uken med manualer og en benk, så hver muskel trenes to ganger. En komplett hjemmeplan som øker først i reps, så i vekt."
+    },
+    "cs": {
+      "name": "Upper/Lower s jednoručkami – 4 dny",
+      "summary": "Dva tréninky horní a dva dolní poloviny těla týdně s jednoručkami a lavicí, takže každý sval trénuješ dvakrát. Kompletní domácí plán, který zvyšuje nejdřív opakování, pak váhu."
+    },
+    "ro": {
+      "name": "Upper/Lower cu gantere, 4 zile",
+      "summary": "Două antrenamente pentru partea de sus și două pentru partea de jos pe săptămână, cu gantere și o bancă, așa că fiecare mușchi e lucrat de două ori. Un plan complet pentru acasă care progresează întâi prin repetări, apoi prin greutate."
+    },
+    "uk": {
+      "name": "Upper/Lower з гантелями, 4 дні",
+      "summary": "Два тренування на верх і два на низ тіла на тиждень із гантелями та лавою, тож кожен мʼяз працює двічі. Повноцінний домашній план, де спершу зростають повтори, а потім вага."
+    },
+    "hu": {
+      "name": "Kézisúlyzós Upper/Lower, heti 4 nap",
+      "summary": "Heti két felsőtest- és két alsótest-edzés kézisúlyzókkal és paddal, így minden izom kétszer kap terhelést. Teljes otthoni terv, ami előbb az ismétlésszámot, aztán a súlyt növeli."
     }
   },
   "days": [

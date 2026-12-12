@@ -8,6 +8,7 @@ import '../../../app/router.dart';
 import '../../../l10n/app_localizations.dart';
 import 'strength_list_cubit.dart';
 import 'widgets/strength_exercises.dart';
+import '../../settings/presentation/app_language.dart';
 
 /// The exercises the user has done, most recently trained first, each
 /// opening its records and e1RM chart.
@@ -51,9 +52,7 @@ class _StrengthSearchState extends State<StrengthSearch> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    context.read<StrengthListCubit>().setLanguage(
-      Localizations.localeOf(context).languageCode,
-    );
+    context.read<StrengthListCubit>().setLanguage(context.appLanguageCode);
   }
 
   @override

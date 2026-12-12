@@ -1,0 +1,7 @@
+/* Titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Scurtează pauza";
+"Extend rest" = "Prelungește pauza";
+"Skip rest" = "Sari peste pauză";
+"Pause timed set" = "Pune pe pauză setul cronometrat";
+"Resume timed set" = "Reia setul cronometrat";
+"Stop timed set" = "Oprește setul cronometrat";

@@ -1,0 +1,7 @@
+/* Arabic texts of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "تقصير الراحة";
+"Extend rest" = "تمديد الراحة";
+"Skip rest" = "تخطي الراحة";
+"Pause timed set" = "إيقاف المجموعة الموقوتة مؤقتًا";
+"Resume timed set" = "استئناف المجموعة الموقوتة";
+"Stop timed set" = "إيقاف المجموعة الموقوتة";

@@ -77,6 +77,66 @@
     "ko": {
       "name": "어깨·등 집중 주 4일",
       "summary": "로우, 풀다운, 프레스, 레이즈로 시작하는 상체 날 이틀과 하체를 계속 발전시키는 하체 날 이틀이에요. 등과 어깨 볼륨은 일부러 일반 프로그램보다 높게 잡았어요."
+    },
+    "zh-Hant": {
+      "name": "肩背強化 每週 4 天",
+      "summary": "兩天上半身以划船、下拉、推舉和平舉為主，另有兩天下半身讓腿部持續進步。背部和肩膀的訓練量刻意設得比一般課表高。"
+    },
+    "pl": {
+      "name": "Priorytet barków i pleców 4 dni",
+      "summary": "Dwa dni na górę zaczynające się od wiosłowań, ściągań, wyciskań i wznosów oraz dwa dni na dół, by nogi dalej robiły postępy. Objętość na plecy i barki jest celowo wyższa niż w standardowym planie."
+    },
+    "nl": {
+      "name": "Schouder- en rugfocus 4 dagen",
+      "summary": "Twee upperdagen die openen met rows, pulldowns, presses en raises, en twee lowerdagen om ook de benen vooruit te laten gaan. Het volume voor rug en schouders ligt bewust boven een standaard programma."
+    },
+    "ar": {
+      "name": "تركيز على الأكتاف والظهر · 4 أيام",
+      "summary": "يومان للجزء العلوي يبدآن بالتجديف والسحب العلوي والضغط والرفرفة، ويومان للجزء السفلي لتواصل الأرجل التقدم. حجم الظهر والأكتاف أعلى من البرنامج القياسي عن قصد."
+    },
+    "he": {
+      "name": "פוקוס כתפיים וגב, 4 ימים",
+      "summary": "שני ימי עליון שנפתחים בחתירות, פולי עליון, לחיצות והרחקות, ושני ימי תחתון כדי שגם הרגליים ימשיכו להתקדם. נפח הגב והכתפיים גבוה מתוכנית רגילה בכוונה."
+    },
+    "id": {
+      "name": "Fokus Bahu dan Punggung 4 Hari",
+      "summary": "Dua hari upper yang dibuka dengan row, pulldown, press, dan raise, plus dua hari lower agar kaki tetap berkembang. Volume punggung dan bahu sengaja dibuat di atas program standar."
+    },
+    "vi": {
+      "name": "Tập trung vai và lưng 4 buổi/tuần",
+      "summary": "Hai ngày thân trên mở đầu bằng row, pulldown, press và raise, cùng hai ngày thân dưới để chân vẫn tiến bộ. Khối lượng cho lưng và vai được đặt cao hơn chương trình tiêu chuẩn một cách có chủ đích."
+    },
+    "th": {
+      "name": "เน้นไหล่และหลัง 4 วัน/สัปดาห์",
+      "summary": "วันร่างกายส่วนบนสองวันที่เริ่มด้วยท่าโรว์ ท่าดึงลง ท่าดัน และท่ายก พร้อมวันร่างกายส่วนล่างสองวันเพื่อให้ขายังพัฒนาต่อ วอลุ่มของหลังและไหล่สูงกว่าโปรแกรมมาตรฐานโดยตั้งใจ"
+    },
+    "sv": {
+      "name": "Axel- och ryggfokus 4 dagar",
+      "summary": "Två överkroppsdagar som inleds med rodd, latsdrag, press och raises, och två underkroppsdagar som håller benen i utveckling. Volymen för rygg och axlar ligger medvetet över ett vanligt program."
+    },
+    "da": {
+      "name": "Skulder- og rygfokus 4 dage",
+      "summary": "To overkropsdage, der starter med roninger, pulldowns, pres og raises, og to underkropsdage, der holder benene i udvikling. Volumen for ryg og skuldre ligger bevidst over et normalt program."
+    },
+    "nb": {
+      "name": "Skulder- og ryggfokus 4 dager",
+      "summary": "To overkroppsdager som starter med roing, nedtrekk, press og raises, og to underkroppsdager som holder beina i utvikling. Rygg- og skuldervolumet ligger med vilje over et vanlig program."
+    },
+    "cs": {
+      "name": "Důraz na ramena a záda – 4 dny",
+      "summary": "Dva dny horní poloviny, které začínají přítahy, stahováním kladky, tlaky a upažováním, a dva dny dolní poloviny, aby nohy dál dělaly pokroky. Objem na záda a ramena je záměrně vyšší než ve standardním programu."
+    },
+    "ro": {
+      "name": "Accent pe umeri și spate, 4 zile",
+      "summary": "Două zile pentru partea de sus care încep cu ramat, tracțiuni la helcometru, împinsuri și ridicări, și două zile pentru partea de jos ca picioarele să progreseze în continuare. Volumul pentru spate și umeri e intenționat peste un program standard."
+    },
+    "uk": {
+      "name": "Акцент на плечі та спину, 4 дні",
+      "summary": "Два дні на верх, що починаються з тяг, тяг блока, жимів і махів, і два дні на низ, щоб ноги теж прогресували. Обʼєм на спину й плечі свідомо вищий, ніж у стандартній програмі."
+    },
+    "hu": {
+      "name": "Váll- és hátfókusz, heti 4 nap",
+      "summary": "Két felsőtestnap evezésekkel, lehúzásokkal, nyomásokkal és emelésekkel az elején, és két alsótestnap, hogy a láb is tovább fejlődjön. A hát és a váll volumene szándékosan egy átlagos program felett van."
     }
   },
   "days": [

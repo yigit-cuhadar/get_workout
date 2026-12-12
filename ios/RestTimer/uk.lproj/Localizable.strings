@@ -1,0 +1,7 @@
+/* Ukrainian titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Скоротити відпочинок";
+"Extend rest" = "Подовжити відпочинок";
+"Skip rest" = "Пропустити відпочинок";
+"Pause timed set" = "Призупинити підхід на час";
+"Resume timed set" = "Продовжити підхід на час";
+"Stop timed set" = "Зупинити підхід на час";

@@ -38,6 +38,66 @@
         "ko": {
           "name": "Full Body",
           "info": "매 세션마다 전신을 운동해요."
+        },
+        "zh-Hant": {
+          "name": "Full Body",
+          "info": "每次訓練都練全身。"
+        },
+        "pl": {
+          "name": "Full Body",
+          "info": "Każda sesja trenuje całe ciało."
+        },
+        "nl": {
+          "name": "Full Body",
+          "info": "Elke sessie traint het hele lichaam."
+        },
+        "ar": {
+          "name": "Full Body",
+          "info": "كل حصة تدرب الجسم كله."
+        },
+        "he": {
+          "name": "Full Body",
+          "info": "כל אימון מאמן את כל הגוף."
+        },
+        "id": {
+          "name": "Full Body",
+          "info": "Setiap sesi melatih seluruh tubuh."
+        },
+        "vi": {
+          "name": "Full Body",
+          "info": "Mỗi buổi tập toàn thân."
+        },
+        "th": {
+          "name": "Full Body",
+          "info": "ทุกครั้งที่ฝึกจะฝึกทั้งร่างกาย"
+        },
+        "sv": {
+          "name": "Full Body",
+          "info": "Varje pass tränar hela kroppen."
+        },
+        "da": {
+          "name": "Full Body",
+          "info": "Hver træning træner hele kroppen."
+        },
+        "nb": {
+          "name": "Full Body",
+          "info": "Hver økt trener hele kroppen."
+        },
+        "cs": {
+          "name": "Full Body",
+          "info": "Každý trénink procvičí celé tělo."
+        },
+        "ro": {
+          "name": "Full Body",
+          "info": "Fiecare antrenament lucrează tot corpul."
+        },
+        "uk": {
+          "name": "Full Body",
+          "info": "Кожне тренування навантажує все тіло."
+        },
+        "hu": {
+          "name": "Full Body",
+          "info": "Minden edzés az egész testet dolgoztatja."
         }
       }
     },
@@ -79,6 +139,66 @@
         "ko": {
           "name": "Upper / Lower",
           "info": "상체 세션과 하체 세션을 번갈아 해요."
+        },
+        "zh-Hant": {
+          "name": "Upper / Lower",
+          "info": "上半身和下半身訓練輪流進行。"
+        },
+        "pl": {
+          "name": "Upper / Lower",
+          "info": "Sesje na górę i dół ciała na zmianę."
+        },
+        "nl": {
+          "name": "Upper / Lower",
+          "info": "Sessies voor boven- en onderlichaam wisselen elkaar af."
+        },
+        "ar": {
+          "name": "Upper / Lower",
+          "info": "تتناوب حصص الجزء العلوي وحصص الجزء السفلي من الجسم."
+        },
+        "he": {
+          "name": "Upper / Lower",
+          "info": "אימוני פלג גוף עליון ותחתון מתחלפים."
+        },
+        "id": {
+          "name": "Upper / Lower",
+          "info": "Sesi tubuh bagian atas dan bawah dilakukan bergantian."
+        },
+        "vi": {
+          "name": "Upper / Lower",
+          "info": "Các buổi thân trên và thân dưới luân phiên nhau."
+        },
+        "th": {
+          "name": "Upper / Lower",
+          "info": "สลับวันฝึกร่างกายส่วนบนกับส่วนล่าง"
+        },
+        "sv": {
+          "name": "Upper / Lower",
+          "info": "Pass för överkroppen och underkroppen varvas."
+        },
+        "da": {
+          "name": "Upper / Lower",
+          "info": "Overkrops- og underkropstræninger skifter."
+        },
+        "nb": {
+          "name": "Upper / Lower",
+          "info": "Overkroppsøkter og underkroppsøkter går på omgang."
+        },
+        "cs": {
+          "name": "Upper / Lower",
+          "info": "Tréninky horní a dolní poloviny těla se střídají."
+        },
+        "ro": {
+          "name": "Upper / Lower",
+          "info": "Antrenamentele pentru partea de sus și cea de jos a corpului alternează."
+        },
+        "uk": {
+          "name": "Upper / Lower",
+          "info": "Тренування верху й низу тіла чергуються."
+        },
+        "hu": {
+          "name": "Upper / Lower",
+          "info": "Felsőtest- és alsótest-edzések váltják egymást."
         }
       }
     },
@@ -120,6 +240,66 @@
         "ko": {
           "name": "Push / Pull / Legs",
           "info": "미는 근육, 당기는 근육, 하체를 각각 한 세션씩 운동해요."
+        },
+        "zh-Hant": {
+          "name": "Push / Pull / Legs",
+          "info": "推的肌群、拉的肌群和腿各有一次專門訓練。"
+        },
+        "pl": {
+          "name": "Push / Pull / Legs",
+          "info": "Mięśnie pchające, mięśnie ciągnące i nogi mają osobne sesje."
+        },
+        "nl": {
+          "name": "Push / Pull / Legs",
+          "info": "Duwspieren, trekspieren en benen krijgen elk een eigen sessie."
+        },
+        "ar": {
+          "name": "Push / Pull / Legs",
+          "info": "لعضلات الدفع وعضلات السحب والأرجل حصة لكل منها."
+        },
+        "he": {
+          "name": "Push / Pull / Legs",
+          "info": "שרירי הדחיקה, שרירי המשיכה והרגליים מקבלים כל אחד אימון משלו."
+        },
+        "id": {
+          "name": "Push / Pull / Legs",
+          "info": "Otot pendorong, otot penarik, dan kaki masing-masing mendapat sesi sendiri."
+        },
+        "vi": {
+          "name": "Push / Pull / Legs",
+          "info": "Nhóm cơ đẩy, nhóm cơ kéo và chân, mỗi nhóm có một buổi riêng."
+        },
+        "th": {
+          "name": "Push / Pull / Legs",
+          "info": "กล้ามเนื้อที่ใช้ดัน กล้ามเนื้อที่ใช้ดึง และขา ได้วันฝึกของตัวเองอย่างละวัน"
+        },
+        "sv": {
+          "name": "Push / Pull / Legs",
+          "info": "Tryckande muskler, dragande muskler och ben får var sitt pass."
+        },
+        "da": {
+          "name": "Push / Pull / Legs",
+          "info": "Pressende muskler, trækkende muskler og ben får hver deres træning."
+        },
+        "nb": {
+          "name": "Push / Pull / Legs",
+          "info": "Pressmuskler, dragmuskler og bein får hver sin økt."
+        },
+        "cs": {
+          "name": "Push / Pull / Legs",
+          "info": "Tlakové svaly, tahové svaly a nohy mají každé svůj trénink."
+        },
+        "ro": {
+          "name": "Push / Pull / Legs",
+          "info": "Mușchii de împins, mușchii de tras și picioarele au fiecare antrenamentul lor."
+        },
+        "uk": {
+          "name": "Push / Pull / Legs",
+          "info": "Жимові мʼязи, тягові мʼязи та ноги мають кожні своє тренування."
+        },
+        "hu": {
+          "name": "Push / Pull / Legs",
+          "info": "A nyomó izmok, a húzó izmok és a láb külön-külön edzést kapnak."
         }
       }
     },
@@ -161,6 +341,66 @@
         "ko": {
           "name": "Upper / Lower + Push / Pull / Legs",
           "info": "넓게 운동하는 세션 두 번에 이어 집중 세션 세 번으로, 모든 근육을 두 번씩 운동해요."
+        },
+        "zh-Hant": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "先兩次全面的訓練，再三次針對性的訓練，讓每個肌群都練到兩次。"
+        },
+        "pl": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "Dwie ogólne sesje, potem trzy ukierunkowane, więc każdy mięsień pracuje dwa razy."
+        },
+        "nl": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "Twee brede sessies, dan drie gerichte, zodat elke spier twee keer wordt getraind."
+        },
+        "ar": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "حصتان شاملتان، ثم ثلاث حصص مركزة، فتُدرب كل عضلة مرتين."
+        },
+        "he": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "שני אימונים רחבים ואז שלושה ממוקדים, כך שכל שריר מאומן פעמיים."
+        },
+        "id": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "Dua sesi umum, lalu tiga sesi terfokus, sehingga setiap otot dilatih dua kali."
+        },
+        "vi": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "Hai buổi tổng quát, rồi ba buổi chuyên sâu, để mọi nhóm cơ được tập hai lần."
+        },
+        "th": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "ฝึกแบบกว้างสองวัน แล้วฝึกแบบเน้นสามวัน ทุกกล้ามเนื้อจึงได้ฝึกสองครั้ง"
+        },
+        "sv": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "Två breda pass, sedan tre fokuserade, så att varje muskel tränas två gånger."
+        },
+        "da": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "To brede træninger og derefter tre fokuserede, så hver muskel trænes to gange."
+        },
+        "nb": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "To brede økter, deretter tre fokuserte, så hver muskel trenes to ganger."
+        },
+        "cs": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "Dva širší tréninky a pak tři cílené, takže každý sval trénuješ dvakrát."
+        },
+        "ro": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "Două antrenamente generale, apoi trei țintite, așa că fiecare mușchi e lucrat de două ori."
+        },
+        "uk": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "Два загальні тренування, потім три цільові, тож кожен мʼяз тренується двічі."
+        },
+        "hu": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "Két átfogó edzés, aztán három célzott, így minden izom kétszer kap terhelést."
         }
       }
     },
@@ -202,6 +442,66 @@
         "ko": {
           "name": "부위별 분할",
           "info": "가슴, 등, 하체, 어깨, 팔을 한 세션씩 운동해요."
+        },
+        "zh-Hant": {
+          "name": "部位分化",
+          "info": "胸、背、腿、肩和手臂各練一次。"
+        },
+        "pl": {
+          "name": "Split na partie",
+          "info": "Po jednej sesji na klatkę, plecy, nogi, barki i ręce."
+        },
+        "nl": {
+          "name": "Body Part Split",
+          "info": "Eén sessie elk voor borst, rug, benen, schouders en armen."
+        },
+        "ar": {
+          "name": "تقسيم حسب العضلات",
+          "info": "حصة لكل من الصدر والظهر والأرجل والأكتاف والذراعين."
+        },
+        "he": {
+          "name": "פיצול לפי קבוצות שרירים",
+          "info": "אימון אחד לכל אחד: חזה, גב, רגליים, כתפיים וידיים."
+        },
+        "id": {
+          "name": "Split per bagian tubuh",
+          "info": "Masing-masing satu sesi untuk dada, punggung, kaki, bahu, dan lengan."
+        },
+        "vi": {
+          "name": "Chia theo nhóm cơ",
+          "info": "Mỗi buổi một nhóm: ngực, lưng, chân, vai và tay."
+        },
+        "th": {
+          "name": "แยกตามส่วนกล้ามเนื้อ",
+          "info": "อก หลัง ขา ไหล่ และแขน ได้วันฝึกอย่างละหนึ่งวัน"
+        },
+        "sv": {
+          "name": "Kroppsdelssplit",
+          "info": "Ett pass vardera för bröst, rygg, ben, axlar och armar."
+        },
+        "da": {
+          "name": "Kropsdelssplit",
+          "info": "Én træning hver for bryst, ryg, ben, skuldre og arme."
+        },
+        "nb": {
+          "name": "Kroppsdelsplitt",
+          "info": "Én økt hver for bryst, rygg, bein, skuldre og armer."
+        },
+        "cs": {
+          "name": "Split podle partií",
+          "info": "Po jednom tréninku na prsa, záda, nohy, ramena a ruce."
+        },
+        "ro": {
+          "name": "Split pe grupe musculare",
+          "info": "Câte un antrenament pentru piept, spate, picioare, umeri și brațe."
+        },
+        "uk": {
+          "name": "Спліт за групами мʼязів",
+          "info": "По одному тренуванню на груди, спину, ноги, плечі та руки."
+        },
+        "hu": {
+          "name": "Izomcsoport split",
+          "info": "Külön edzés a mellnek, a hátnak, a lábnak, a vállnak és a karnak."
         }
       }
     }
@@ -245,6 +545,51 @@
               "name": "Full Body A"
             },
             "ko": {
+              "name": "Full Body A"
+            },
+            "zh-Hant": {
+              "name": "Full Body A"
+            },
+            "pl": {
+              "name": "Full Body A"
+            },
+            "nl": {
+              "name": "Full Body A"
+            },
+            "ar": {
+              "name": "Full Body A"
+            },
+            "he": {
+              "name": "Full Body A"
+            },
+            "id": {
+              "name": "Full Body A"
+            },
+            "vi": {
+              "name": "Full Body A"
+            },
+            "th": {
+              "name": "Full Body A"
+            },
+            "sv": {
+              "name": "Full Body A"
+            },
+            "da": {
+              "name": "Full Body A"
+            },
+            "nb": {
+              "name": "Full Body A"
+            },
+            "cs": {
+              "name": "Full Body A"
+            },
+            "ro": {
+              "name": "Full Body A"
+            },
+            "uk": {
+              "name": "Full Body A"
+            },
+            "hu": {
               "name": "Full Body A"
             }
           },
@@ -395,6 +740,51 @@
               "name": "Full Body B"
             },
             "ko": {
+              "name": "Full Body B"
+            },
+            "zh-Hant": {
+              "name": "Full Body B"
+            },
+            "pl": {
+              "name": "Full Body B"
+            },
+            "nl": {
+              "name": "Full Body B"
+            },
+            "ar": {
+              "name": "Full Body B"
+            },
+            "he": {
+              "name": "Full Body B"
+            },
+            "id": {
+              "name": "Full Body B"
+            },
+            "vi": {
+              "name": "Full Body B"
+            },
+            "th": {
+              "name": "Full Body B"
+            },
+            "sv": {
+              "name": "Full Body B"
+            },
+            "da": {
+              "name": "Full Body B"
+            },
+            "nb": {
+              "name": "Full Body B"
+            },
+            "cs": {
+              "name": "Full Body B"
+            },
+            "ro": {
+              "name": "Full Body B"
+            },
+            "uk": {
+              "name": "Full Body B"
+            },
+            "hu": {
               "name": "Full Body B"
             }
           },
@@ -571,6 +961,51 @@
             },
             "ko": {
               "name": "Full Body A"
+            },
+            "zh-Hant": {
+              "name": "Full Body A"
+            },
+            "pl": {
+              "name": "Full Body A"
+            },
+            "nl": {
+              "name": "Full Body A"
+            },
+            "ar": {
+              "name": "Full Body A"
+            },
+            "he": {
+              "name": "Full Body A"
+            },
+            "id": {
+              "name": "Full Body A"
+            },
+            "vi": {
+              "name": "Full Body A"
+            },
+            "th": {
+              "name": "Full Body A"
+            },
+            "sv": {
+              "name": "Full Body A"
+            },
+            "da": {
+              "name": "Full Body A"
+            },
+            "nb": {
+              "name": "Full Body A"
+            },
+            "cs": {
+              "name": "Full Body A"
+            },
+            "ro": {
+              "name": "Full Body A"
+            },
+            "uk": {
+              "name": "Full Body A"
+            },
+            "hu": {
+              "name": "Full Body A"
             }
           },
           "slots": [
@@ -708,6 +1143,51 @@
               "name": "Full Body B"
             },
             "ko": {
+              "name": "Full Body B"
+            },
+            "zh-Hant": {
+              "name": "Full Body B"
+            },
+            "pl": {
+              "name": "Full Body B"
+            },
+            "nl": {
+              "name": "Full Body B"
+            },
+            "ar": {
+              "name": "Full Body B"
+            },
+            "he": {
+              "name": "Full Body B"
+            },
+            "id": {
+              "name": "Full Body B"
+            },
+            "vi": {
+              "name": "Full Body B"
+            },
+            "th": {
+              "name": "Full Body B"
+            },
+            "sv": {
+              "name": "Full Body B"
+            },
+            "da": {
+              "name": "Full Body B"
+            },
+            "nb": {
+              "name": "Full Body B"
+            },
+            "cs": {
+              "name": "Full Body B"
+            },
+            "ro": {
+              "name": "Full Body B"
+            },
+            "uk": {
+              "name": "Full Body B"
+            },
+            "hu": {
               "name": "Full Body B"
             }
           },
@@ -849,6 +1329,51 @@
               "name": "Full Body C"
             },
             "ko": {
+              "name": "Full Body C"
+            },
+            "zh-Hant": {
+              "name": "Full Body C"
+            },
+            "pl": {
+              "name": "Full Body C"
+            },
+            "nl": {
+              "name": "Full Body C"
+            },
+            "ar": {
+              "name": "Full Body C"
+            },
+            "he": {
+              "name": "Full Body C"
+            },
+            "id": {
+              "name": "Full Body C"
+            },
+            "vi": {
+              "name": "Full Body C"
+            },
+            "th": {
+              "name": "Full Body C"
+            },
+            "sv": {
+              "name": "Full Body C"
+            },
+            "da": {
+              "name": "Full Body C"
+            },
+            "nb": {
+              "name": "Full Body C"
+            },
+            "cs": {
+              "name": "Full Body C"
+            },
+            "ro": {
+              "name": "Full Body C"
+            },
+            "uk": {
+              "name": "Full Body C"
+            },
+            "hu": {
               "name": "Full Body C"
             }
           },
@@ -1017,6 +1542,51 @@
             },
             "ko": {
               "name": "Full Body A"
+            },
+            "zh-Hant": {
+              "name": "Full Body A"
+            },
+            "pl": {
+              "name": "Full Body A"
+            },
+            "nl": {
+              "name": "Full Body A"
+            },
+            "ar": {
+              "name": "Full Body A"
+            },
+            "he": {
+              "name": "Full Body A"
+            },
+            "id": {
+              "name": "Full Body A"
+            },
+            "vi": {
+              "name": "Full Body A"
+            },
+            "th": {
+              "name": "Full Body A"
+            },
+            "sv": {
+              "name": "Full Body A"
+            },
+            "da": {
+              "name": "Full Body A"
+            },
+            "nb": {
+              "name": "Full Body A"
+            },
+            "cs": {
+              "name": "Full Body A"
+            },
+            "ro": {
+              "name": "Full Body A"
+            },
+            "uk": {
+              "name": "Full Body A"
+            },
+            "hu": {
+              "name": "Full Body A"
             }
           },
           "slots": [
@@ -1147,6 +1717,51 @@
             },
             "ko": {
               "name": "Full Body B"
+            },
+            "zh-Hant": {
+              "name": "Full Body B"
+            },
+            "pl": {
+              "name": "Full Body B"
+            },
+            "nl": {
+              "name": "Full Body B"
+            },
+            "ar": {
+              "name": "Full Body B"
+            },
+            "he": {
+              "name": "Full Body B"
+            },
+            "id": {
+              "name": "Full Body B"
+            },
+            "vi": {
+              "name": "Full Body B"
+            },
+            "th": {
+              "name": "Full Body B"
+            },
+            "sv": {
+              "name": "Full Body B"
+            },
+            "da": {
+              "name": "Full Body B"
+            },
+            "nb": {
+              "name": "Full Body B"
+            },
+            "cs": {
+              "name": "Full Body B"
+            },
+            "ro": {
+              "name": "Full Body B"
+            },
+            "uk": {
+              "name": "Full Body B"
+            },
+            "hu": {
+              "name": "Full Body B"
             }
           },
           "slots": [
@@ -1273,6 +1888,51 @@
               "name": "Full Body C"
             },
             "ko": {
+              "name": "Full Body C"
+            },
+            "zh-Hant": {
+              "name": "Full Body C"
+            },
+            "pl": {
+              "name": "Full Body C"
+            },
+            "nl": {
+              "name": "Full Body C"
+            },
+            "ar": {
+              "name": "Full Body C"
+            },
+            "he": {
+              "name": "Full Body C"
+            },
+            "id": {
+              "name": "Full Body C"
+            },
+            "vi": {
+              "name": "Full Body C"
+            },
+            "th": {
+              "name": "Full Body C"
+            },
+            "sv": {
+              "name": "Full Body C"
+            },
+            "da": {
+              "name": "Full Body C"
+            },
+            "nb": {
+              "name": "Full Body C"
+            },
+            "cs": {
+              "name": "Full Body C"
+            },
+            "ro": {
+              "name": "Full Body C"
+            },
+            "uk": {
+              "name": "Full Body C"
+            },
+            "hu": {
               "name": "Full Body C"
             }
           },
@@ -1414,6 +2074,51 @@
             },
             "ko": {
               "name": "Push"
+            },
+            "zh-Hant": {
+              "name": "Push"
+            },
+            "pl": {
+              "name": "Push"
+            },
+            "nl": {
+              "name": "Push"
+            },
+            "ar": {
+              "name": "Push"
+            },
+            "he": {
+              "name": "Push"
+            },
+            "id": {
+              "name": "Push"
+            },
+            "vi": {
+              "name": "Push"
+            },
+            "th": {
+              "name": "Push"
+            },
+            "sv": {
+              "name": "Push"
+            },
+            "da": {
+              "name": "Push"
+            },
+            "nb": {
+              "name": "Push"
+            },
+            "cs": {
+              "name": "Push"
+            },
+            "ro": {
+              "name": "Push"
+            },
+            "uk": {
+              "name": "Push"
+            },
+            "hu": {
+              "name": "Push"
             }
           },
           "slots": [
@@ -1541,6 +2246,51 @@
             },
             "ko": {
               "name": "Pull"
+            },
+            "zh-Hant": {
+              "name": "Pull"
+            },
+            "pl": {
+              "name": "Pull"
+            },
+            "nl": {
+              "name": "Pull"
+            },
+            "ar": {
+              "name": "Pull"
+            },
+            "he": {
+              "name": "Pull"
+            },
+            "id": {
+              "name": "Pull"
+            },
+            "vi": {
+              "name": "Pull"
+            },
+            "th": {
+              "name": "Pull"
+            },
+            "sv": {
+              "name": "Pull"
+            },
+            "da": {
+              "name": "Pull"
+            },
+            "nb": {
+              "name": "Pull"
+            },
+            "cs": {
+              "name": "Pull"
+            },
+            "ro": {
+              "name": "Pull"
+            },
+            "uk": {
+              "name": "Pull"
+            },
+            "hu": {
+              "name": "Pull"
             }
           },
           "slots": [
@@ -1667,6 +2417,51 @@
             },
             "ko": {
               "name": "Legs"
+            },
+            "zh-Hant": {
+              "name": "腿"
+            },
+            "pl": {
+              "name": "Nogi"
+            },
+            "nl": {
+              "name": "Benen"
+            },
+            "ar": {
+              "name": "الأرجل"
+            },
+            "he": {
+              "name": "רגליים"
+            },
+            "id": {
+              "name": "Kaki"
+            },
+            "vi": {
+              "name": "Chân"
+            },
+            "th": {
+              "name": "ขา"
+            },
+            "sv": {
+              "name": "Ben"
+            },
+            "da": {
+              "name": "Ben"
+            },
+            "nb": {
+              "name": "Bein"
+            },
+            "cs": {
+              "name": "Nohy"
+            },
+            "ro": {
+              "name": "Picioare"
+            },
+            "uk": {
+              "name": "Ноги"
+            },
+            "hu": {
+              "name": "Láb"
             }
           },
           "slots": [
@@ -1827,6 +2622,51 @@
             },
             "ko": {
               "name": "Upper A"
+            },
+            "zh-Hant": {
+              "name": "Upper A"
+            },
+            "pl": {
+              "name": "Upper A"
+            },
+            "nl": {
+              "name": "Upper A"
+            },
+            "ar": {
+              "name": "Upper A"
+            },
+            "he": {
+              "name": "Upper A"
+            },
+            "id": {
+              "name": "Upper A"
+            },
+            "vi": {
+              "name": "Upper A"
+            },
+            "th": {
+              "name": "Upper A"
+            },
+            "sv": {
+              "name": "Upper A"
+            },
+            "da": {
+              "name": "Upper A"
+            },
+            "nb": {
+              "name": "Upper A"
+            },
+            "cs": {
+              "name": "Upper A"
+            },
+            "ro": {
+              "name": "Upper A"
+            },
+            "uk": {
+              "name": "Upper A"
+            },
+            "hu": {
+              "name": "Upper A"
             }
           },
           "slots": [
@@ -1968,6 +2808,51 @@
               "name": "Lower A"
             },
             "ko": {
+              "name": "Lower A"
+            },
+            "zh-Hant": {
+              "name": "Lower A"
+            },
+            "pl": {
+              "name": "Lower A"
+            },
+            "nl": {
+              "name": "Lower A"
+            },
+            "ar": {
+              "name": "Lower A"
+            },
+            "he": {
+              "name": "Lower A"
+            },
+            "id": {
+              "name": "Lower A"
+            },
+            "vi": {
+              "name": "Lower A"
+            },
+            "th": {
+              "name": "Lower A"
+            },
+            "sv": {
+              "name": "Lower A"
+            },
+            "da": {
+              "name": "Lower A"
+            },
+            "nb": {
+              "name": "Lower A"
+            },
+            "cs": {
+              "name": "Lower A"
+            },
+            "ro": {
+              "name": "Lower A"
+            },
+            "uk": {
+              "name": "Lower A"
+            },
+            "hu": {
               "name": "Lower A"
             }
           },
@@ -2104,6 +2989,51 @@
             },
             "ko": {
               "name": "Upper B"
+            },
+            "zh-Hant": {
+              "name": "Upper B"
+            },
+            "pl": {
+              "name": "Upper B"
+            },
+            "nl": {
+              "name": "Upper B"
+            },
+            "ar": {
+              "name": "Upper B"
+            },
+            "he": {
+              "name": "Upper B"
+            },
+            "id": {
+              "name": "Upper B"
+            },
+            "vi": {
+              "name": "Upper B"
+            },
+            "th": {
+              "name": "Upper B"
+            },
+            "sv": {
+              "name": "Upper B"
+            },
+            "da": {
+              "name": "Upper B"
+            },
+            "nb": {
+              "name": "Upper B"
+            },
+            "cs": {
+              "name": "Upper B"
+            },
+            "ro": {
+              "name": "Upper B"
+            },
+            "uk": {
+              "name": "Upper B"
+            },
+            "hu": {
+              "name": "Upper B"
             }
           },
           "slots": [
@@ -2245,6 +3175,51 @@
               "name": "Lower B"
             },
             "ko": {
+              "name": "Lower B"
+            },
+            "zh-Hant": {
+              "name": "Lower B"
+            },
+            "pl": {
+              "name": "Lower B"
+            },
+            "nl": {
+              "name": "Lower B"
+            },
+            "ar": {
+              "name": "Lower B"
+            },
+            "he": {
+              "name": "Lower B"
+            },
+            "id": {
+              "name": "Lower B"
+            },
+            "vi": {
+              "name": "Lower B"
+            },
+            "th": {
+              "name": "Lower B"
+            },
+            "sv": {
+              "name": "Lower B"
+            },
+            "da": {
+              "name": "Lower B"
+            },
+            "nb": {
+              "name": "Lower B"
+            },
+            "cs": {
+              "name": "Lower B"
+            },
+            "ro": {
+              "name": "Lower B"
+            },
+            "uk": {
+              "name": "Lower B"
+            },
+            "hu": {
               "name": "Lower B"
             }
           },
@@ -2394,6 +3369,51 @@
             },
             "ko": {
               "name": "Upper"
+            },
+            "zh-Hant": {
+              "name": "Upper"
+            },
+            "pl": {
+              "name": "Upper"
+            },
+            "nl": {
+              "name": "Upper"
+            },
+            "ar": {
+              "name": "Upper"
+            },
+            "he": {
+              "name": "Upper"
+            },
+            "id": {
+              "name": "Upper"
+            },
+            "vi": {
+              "name": "Upper"
+            },
+            "th": {
+              "name": "Upper"
+            },
+            "sv": {
+              "name": "Upper"
+            },
+            "da": {
+              "name": "Upper"
+            },
+            "nb": {
+              "name": "Upper"
+            },
+            "cs": {
+              "name": "Upper"
+            },
+            "ro": {
+              "name": "Upper"
+            },
+            "uk": {
+              "name": "Upper"
+            },
+            "hu": {
+              "name": "Upper"
             }
           },
           "slots": [
@@ -2536,6 +3556,51 @@
             },
             "ko": {
               "name": "Lower"
+            },
+            "zh-Hant": {
+              "name": "Lower"
+            },
+            "pl": {
+              "name": "Lower"
+            },
+            "nl": {
+              "name": "Lower"
+            },
+            "ar": {
+              "name": "Lower"
+            },
+            "he": {
+              "name": "Lower"
+            },
+            "id": {
+              "name": "Lower"
+            },
+            "vi": {
+              "name": "Lower"
+            },
+            "th": {
+              "name": "Lower"
+            },
+            "sv": {
+              "name": "Lower"
+            },
+            "da": {
+              "name": "Lower"
+            },
+            "nb": {
+              "name": "Lower"
+            },
+            "cs": {
+              "name": "Lower"
+            },
+            "ro": {
+              "name": "Lower"
+            },
+            "uk": {
+              "name": "Lower"
+            },
+            "hu": {
+              "name": "Lower"
             }
           },
           "slots": [
@@ -2671,6 +3736,51 @@
             },
             "ko": {
               "name": "Push"
+            },
+            "zh-Hant": {
+              "name": "Push"
+            },
+            "pl": {
+              "name": "Push"
+            },
+            "nl": {
+              "name": "Push"
+            },
+            "ar": {
+              "name": "Push"
+            },
+            "he": {
+              "name": "Push"
+            },
+            "id": {
+              "name": "Push"
+            },
+            "vi": {
+              "name": "Push"
+            },
+            "th": {
+              "name": "Push"
+            },
+            "sv": {
+              "name": "Push"
+            },
+            "da": {
+              "name": "Push"
+            },
+            "nb": {
+              "name": "Push"
+            },
+            "cs": {
+              "name": "Push"
+            },
+            "ro": {
+              "name": "Push"
+            },
+            "uk": {
+              "name": "Push"
+            },
+            "hu": {
+              "name": "Push"
             }
           },
           "slots": [
@@ -2796,6 +3906,51 @@
               "name": "Pull"
             },
             "ko": {
+              "name": "Pull"
+            },
+            "zh-Hant": {
+              "name": "Pull"
+            },
+            "pl": {
+              "name": "Pull"
+            },
+            "nl": {
+              "name": "Pull"
+            },
+            "ar": {
+              "name": "Pull"
+            },
+            "he": {
+              "name": "Pull"
+            },
+            "id": {
+              "name": "Pull"
+            },
+            "vi": {
+              "name": "Pull"
+            },
+            "th": {
+              "name": "Pull"
+            },
+            "sv": {
+              "name": "Pull"
+            },
+            "da": {
+              "name": "Pull"
+            },
+            "nb": {
+              "name": "Pull"
+            },
+            "cs": {
+              "name": "Pull"
+            },
+            "ro": {
+              "name": "Pull"
+            },
+            "uk": {
+              "name": "Pull"
+            },
+            "hu": {
               "name": "Pull"
             }
           },
@@ -2923,6 +4078,51 @@
             },
             "ko": {
               "name": "Legs"
+            },
+            "zh-Hant": {
+              "name": "腿"
+            },
+            "pl": {
+              "name": "Nogi"
+            },
+            "nl": {
+              "name": "Benen"
+            },
+            "ar": {
+              "name": "الأرجل"
+            },
+            "he": {
+              "name": "רגליים"
+            },
+            "id": {
+              "name": "Kaki"
+            },
+            "vi": {
+              "name": "Chân"
+            },
+            "th": {
+              "name": "ขา"
+            },
+            "sv": {
+              "name": "Ben"
+            },
+            "da": {
+              "name": "Ben"
+            },
+            "nb": {
+              "name": "Bein"
+            },
+            "cs": {
+              "name": "Nohy"
+            },
+            "ro": {
+              "name": "Picioare"
+            },
+            "uk": {
+              "name": "Ноги"
+            },
+            "hu": {
+              "name": "Láb"
             }
           },
           "slots": [
@@ -3080,6 +4280,51 @@
             },
             "ko": {
               "name": "가슴"
+            },
+            "zh-Hant": {
+              "name": "胸"
+            },
+            "pl": {
+              "name": "Klatka"
+            },
+            "nl": {
+              "name": "Borst"
+            },
+            "ar": {
+              "name": "الصدر"
+            },
+            "he": {
+              "name": "חזה"
+            },
+            "id": {
+              "name": "Dada"
+            },
+            "vi": {
+              "name": "Ngực"
+            },
+            "th": {
+              "name": "อก"
+            },
+            "sv": {
+              "name": "Bröst"
+            },
+            "da": {
+              "name": "Bryst"
+            },
+            "nb": {
+              "name": "Bryst"
+            },
+            "cs": {
+              "name": "Prsa"
+            },
+            "ro": {
+              "name": "Piept"
+            },
+            "uk": {
+              "name": "Груди"
+            },
+            "hu": {
+              "name": "Mell"
             }
           },
           "slots": [
@@ -3208,6 +4453,51 @@
             },
             "ko": {
               "name": "등"
+            },
+            "zh-Hant": {
+              "name": "背"
+            },
+            "pl": {
+              "name": "Plecy"
+            },
+            "nl": {
+              "name": "Rug"
+            },
+            "ar": {
+              "name": "الظهر"
+            },
+            "he": {
+              "name": "גב"
+            },
+            "id": {
+              "name": "Punggung"
+            },
+            "vi": {
+              "name": "Lưng"
+            },
+            "th": {
+              "name": "หลัง"
+            },
+            "sv": {
+              "name": "Rygg"
+            },
+            "da": {
+              "name": "Ryg"
+            },
+            "nb": {
+              "name": "Rygg"
+            },
+            "cs": {
+              "name": "Záda"
+            },
+            "ro": {
+              "name": "Spate"
+            },
+            "uk": {
+              "name": "Спина"
+            },
+            "hu": {
+              "name": "Hát"
             }
           },
           "slots": [
@@ -3333,6 +4623,51 @@
             },
             "ko": {
               "name": "하체"
+            },
+            "zh-Hant": {
+              "name": "腿"
+            },
+            "pl": {
+              "name": "Nogi"
+            },
+            "nl": {
+              "name": "Benen"
+            },
+            "ar": {
+              "name": "الأرجل"
+            },
+            "he": {
+              "name": "רגליים"
+            },
+            "id": {
+              "name": "Kaki"
+            },
+            "vi": {
+              "name": "Chân"
+            },
+            "th": {
+              "name": "ขา"
+            },
+            "sv": {
+              "name": "Ben"
+            },
+            "da": {
+              "name": "Ben"
+            },
+            "nb": {
+              "name": "Bein"
+            },
+            "cs": {
+              "name": "Nohy"
+            },
+            "ro": {
+              "name": "Picioare"
+            },
+            "uk": {
+              "name": "Ноги"
+            },
+            "hu": {
+              "name": "Láb"
             }
           },
           "slots": [
@@ -3480,6 +4815,51 @@
             },
             "ko": {
               "name": "어깨"
+            },
+            "zh-Hant": {
+              "name": "肩"
+            },
+            "pl": {
+              "name": "Barki"
+            },
+            "nl": {
+              "name": "Schouders"
+            },
+            "ar": {
+              "name": "الأكتاف"
+            },
+            "he": {
+              "name": "כתפיים"
+            },
+            "id": {
+              "name": "Bahu"
+            },
+            "vi": {
+              "name": "Vai"
+            },
+            "th": {
+              "name": "ไหล่"
+            },
+            "sv": {
+              "name": "Axlar"
+            },
+            "da": {
+              "name": "Skuldre"
+            },
+            "nb": {
+              "name": "Skuldre"
+            },
+            "cs": {
+              "name": "Ramena"
+            },
+            "ro": {
+              "name": "Umeri"
+            },
+            "uk": {
+              "name": "Плечі"
+            },
+            "hu": {
+              "name": "Váll"
             }
           },
           "slots": [
@@ -3607,6 +4987,51 @@
             },
             "ko": {
               "name": "팔"
+            },
+            "zh-Hant": {
+              "name": "手臂"
+            },
+            "pl": {
+              "name": "Ręce"
+            },
+            "nl": {
+              "name": "Armen"
+            },
+            "ar": {
+              "name": "الذراعان"
+            },
+            "he": {
+              "name": "ידיים"
+            },
+            "id": {
+              "name": "Lengan"
+            },
+            "vi": {
+              "name": "Tay"
+            },
+            "th": {
+              "name": "แขน"
+            },
+            "sv": {
+              "name": "Armar"
+            },
+            "da": {
+              "name": "Arme"
+            },
+            "nb": {
+              "name": "Armer"
+            },
+            "cs": {
+              "name": "Ruce"
+            },
+            "ro": {
+              "name": "Brațe"
+            },
+            "uk": {
+              "name": "Руки"
+            },
+            "hu": {
+              "name": "Kar"
             }
           },
           "slots": [
@@ -3748,6 +5173,51 @@
             },
             "ko": {
               "name": "Push A"
+            },
+            "zh-Hant": {
+              "name": "Push A"
+            },
+            "pl": {
+              "name": "Push A"
+            },
+            "nl": {
+              "name": "Push A"
+            },
+            "ar": {
+              "name": "Push A"
+            },
+            "he": {
+              "name": "Push A"
+            },
+            "id": {
+              "name": "Push A"
+            },
+            "vi": {
+              "name": "Push A"
+            },
+            "th": {
+              "name": "Push A"
+            },
+            "sv": {
+              "name": "Push A"
+            },
+            "da": {
+              "name": "Push A"
+            },
+            "nb": {
+              "name": "Push A"
+            },
+            "cs": {
+              "name": "Push A"
+            },
+            "ro": {
+              "name": "Push A"
+            },
+            "uk": {
+              "name": "Push A"
+            },
+            "hu": {
+              "name": "Push A"
             }
           },
           "slots": [
@@ -3875,6 +5345,51 @@
             },
             "ko": {
               "name": "Pull A"
+            },
+            "zh-Hant": {
+              "name": "Pull A"
+            },
+            "pl": {
+              "name": "Pull A"
+            },
+            "nl": {
+              "name": "Pull A"
+            },
+            "ar": {
+              "name": "Pull A"
+            },
+            "he": {
+              "name": "Pull A"
+            },
+            "id": {
+              "name": "Pull A"
+            },
+            "vi": {
+              "name": "Pull A"
+            },
+            "th": {
+              "name": "Pull A"
+            },
+            "sv": {
+              "name": "Pull A"
+            },
+            "da": {
+              "name": "Pull A"
+            },
+            "nb": {
+              "name": "Pull A"
+            },
+            "cs": {
+              "name": "Pull A"
+            },
+            "ro": {
+              "name": "Pull A"
+            },
+            "uk": {
+              "name": "Pull A"
+            },
+            "hu": {
+              "name": "Pull A"
             }
           },
           "slots": [
@@ -4000,6 +5515,51 @@
               "name": "Legs A"
             },
             "ko": {
+              "name": "Legs A"
+            },
+            "zh-Hant": {
+              "name": "Legs A"
+            },
+            "pl": {
+              "name": "Legs A"
+            },
+            "nl": {
+              "name": "Legs A"
+            },
+            "ar": {
+              "name": "Legs A"
+            },
+            "he": {
+              "name": "Legs A"
+            },
+            "id": {
+              "name": "Legs A"
+            },
+            "vi": {
+              "name": "Legs A"
+            },
+            "th": {
+              "name": "Legs A"
+            },
+            "sv": {
+              "name": "Legs A"
+            },
+            "da": {
+              "name": "Legs A"
+            },
+            "nb": {
+              "name": "Legs A"
+            },
+            "cs": {
+              "name": "Legs A"
+            },
+            "ro": {
+              "name": "Legs A"
+            },
+            "uk": {
+              "name": "Legs A"
+            },
+            "hu": {
               "name": "Legs A"
             }
           },
@@ -4148,6 +5708,51 @@
             },
             "ko": {
               "name": "Push B"
+            },
+            "zh-Hant": {
+              "name": "Push B"
+            },
+            "pl": {
+              "name": "Push B"
+            },
+            "nl": {
+              "name": "Push B"
+            },
+            "ar": {
+              "name": "Push B"
+            },
+            "he": {
+              "name": "Push B"
+            },
+            "id": {
+              "name": "Push B"
+            },
+            "vi": {
+              "name": "Push B"
+            },
+            "th": {
+              "name": "Push B"
+            },
+            "sv": {
+              "name": "Push B"
+            },
+            "da": {
+              "name": "Push B"
+            },
+            "nb": {
+              "name": "Push B"
+            },
+            "cs": {
+              "name": "Push B"
+            },
+            "ro": {
+              "name": "Push B"
+            },
+            "uk": {
+              "name": "Push B"
+            },
+            "hu": {
+              "name": "Push B"
             }
           },
           "slots": [
@@ -4274,6 +5879,51 @@
             },
             "ko": {
               "name": "Pull B"
+            },
+            "zh-Hant": {
+              "name": "Pull B"
+            },
+            "pl": {
+              "name": "Pull B"
+            },
+            "nl": {
+              "name": "Pull B"
+            },
+            "ar": {
+              "name": "Pull B"
+            },
+            "he": {
+              "name": "Pull B"
+            },
+            "id": {
+              "name": "Pull B"
+            },
+            "vi": {
+              "name": "Pull B"
+            },
+            "th": {
+              "name": "Pull B"
+            },
+            "sv": {
+              "name": "Pull B"
+            },
+            "da": {
+              "name": "Pull B"
+            },
+            "nb": {
+              "name": "Pull B"
+            },
+            "cs": {
+              "name": "Pull B"
+            },
+            "ro": {
+              "name": "Pull B"
+            },
+            "uk": {
+              "name": "Pull B"
+            },
+            "hu": {
+              "name": "Pull B"
             }
           },
           "slots": [
@@ -4399,6 +6049,51 @@
               "name": "Legs B"
             },
             "ko": {
+              "name": "Legs B"
+            },
+            "zh-Hant": {
+              "name": "Legs B"
+            },
+            "pl": {
+              "name": "Legs B"
+            },
+            "nl": {
+              "name": "Legs B"
+            },
+            "ar": {
+              "name": "Legs B"
+            },
+            "he": {
+              "name": "Legs B"
+            },
+            "id": {
+              "name": "Legs B"
+            },
+            "vi": {
+              "name": "Legs B"
+            },
+            "th": {
+              "name": "Legs B"
+            },
+            "sv": {
+              "name": "Legs B"
+            },
+            "da": {
+              "name": "Legs B"
+            },
+            "nb": {
+              "name": "Legs B"
+            },
+            "cs": {
+              "name": "Legs B"
+            },
+            "ro": {
+              "name": "Legs B"
+            },
+            "uk": {
+              "name": "Legs B"
+            },
+            "hu": {
               "name": "Legs B"
             }
           },

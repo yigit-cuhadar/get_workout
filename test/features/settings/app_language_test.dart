@@ -3,7 +3,6 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/settings/presentation/app_language.dart';
-import 'package:get_workout/l10n/app_localizations.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -15,15 +14,14 @@ void main() {
     expect(appLocale(AppLanguage.english), const Locale('en'));
     expect(appLocale(AppLanguage.turkish), const Locale('tr'));
     expect(appLocale(AppLanguage.korean), const Locale('ko'));
+    expect(appLocale(AppLanguage.hebrew), const Locale('he'));
+    expect(appLocale(AppLanguage.chineseTraditional), const Locale('zh', 'TW'));
   });
 
   test('every language has its strings', () {
     expect(
       {for (final language in AppLanguage.values) ?language.code},
-      {
-        for (final locale in AppLocalizations.supportedLocales)
-          locale.languageCode,
-      },
+      {for (final locale in appLocales) languageCodeOf(locale)},
     );
   });
 
@@ -36,6 +34,35 @@ void main() {
     expect(devicePickedLocale(), const Locale('tr'));
     expect(localizationsIn(AppLanguage.automatic).localeName, 'tr');
     expect(localizationsIn(AppLanguage.english).localeName, 'en');
+  });
+
+  test('every Chinese phone gets Traditional Chinese', () {
+    for (final phone in const [
+      Locale.fromSubtags(
+        languageCode: 'zh',
+        scriptCode: 'Hant',
+        countryCode: 'TW',
+      ),
+      Locale.fromSubtags(
+        languageCode: 'zh',
+        scriptCode: 'Hant',
+        countryCode: 'HK',
+      ),
+      Locale.fromSubtags(
+        languageCode: 'zh',
+        scriptCode: 'Hans',
+        countryCode: 'CN',
+      ),
+    ]) {
+      dispatcher.localesTestValue = [phone, const Locale('en', 'US')];
+      expect(devicePickedLocale(), const Locale('zh', 'TW'));
+      expect(languageCodeIn(AppLanguage.automatic), 'zh-Hant');
+      expect(localizationsIn(AppLanguage.automatic).localeName, 'zh_TW');
+    }
+    expect(
+      languageOwnName(AppLanguage.automatic, const Locale('zh', 'TW')),
+      '繁體中文',
+    );
   });
 
   test('a phone in none of the app\'s languages gets English', () {

@@ -73,6 +73,66 @@
     "ko": {
       "name": "홈짐 Upper/Lower 주 4일",
       "summary": "바벨, 랙, 덤벨, 벤치, 철봉이 있는 홈짐을 위한 상체 세션 두 번과 하체 세션 두 번이 매주 있어요. 네 날 중 세 날은 무거운 바벨 리프트로 시작하고, 나머지는 덤벨 운동으로 채워요."
+    },
+    "zh-Hant": {
+      "name": "居家健身房 Upper/Lower 每週 4 天",
+      "summary": "每週兩次上半身、兩次下半身，適合有槓鈴、深蹲架、啞鈴、訓練椅和單槓的居家健身房。四天中有三天以大重量槓鈴動作開場，其餘由啞鈴動作補足。"
+    },
+    "pl": {
+      "name": "Upper/Lower w domowej siłowni 4 dni",
+      "summary": "Dwie sesje na górę i dwie na dół ciała w tygodniu dla domowej siłowni ze sztangą, stojakami, hantlami, ławką i drążkiem. Ciężkie boje ze sztangą otwierają trzy z czterech dni, a resztę uzupełniają hantle."
+    },
+    "nl": {
+      "name": "Thuisgym Upper/Lower 4 dagen",
+      "summary": "Twee bovenlichaam- en twee onderlichaamsessies per week voor een thuisgym met een barbell, een rek, dumbbells, een bank en een optrekstang. Zware barbell-oefeningen openen drie van de vier dagen en dumbbellwerk vult de rest aan."
+    },
+    "ar": {
+      "name": "Upper/Lower للصالة المنزلية · 4 أيام",
+      "summary": "حصتان للجزء العلوي وحصتان للجزء السفلي أسبوعيًا لصالة منزلية فيها بار وحامل ودمبل وبنش وبار عقلة. تتصدر تمارين البار الثقيلة ثلاثة من الأيام الأربعة، وتكمل تمارين الدمبل الباقي."
+    },
+    "he": {
+      "name": "Upper/Lower לחדר כושר ביתי, 4 ימים",
+      "summary": "שני אימוני פלג גוף עליון ושניים של פלג גוף תחתון בשבוע לחדר כושר ביתי עם מוט, מתקן, משקולות יד, ספסל ומוט מתח. תרגילי מוט כבדים פותחים שלושה מתוך ארבעת הימים, ומשקולות היד משלימות את השאר."
+    },
+    "id": {
+      "name": "Upper/Lower Home Gym 4 Hari",
+      "summary": "Dua sesi tubuh bagian atas dan dua sesi tubuh bagian bawah seminggu untuk home gym dengan barbel, rack, dumbel, bangku, dan palang pull-up. Gerakan barbel berat membuka tiga dari empat hari, dan latihan dumbel melengkapi sisanya."
+    },
+    "vi": {
+      "name": "Upper/Lower phòng tập tại nhà 4 buổi/tuần",
+      "summary": "Hai buổi thân trên và hai buổi thân dưới mỗi tuần cho phòng tập tại nhà có tạ đòn, giá squat, tạ đơn, ghế tập và xà đơn. Các bài tạ đòn nặng dẫn đầu ba trong bốn ngày, tạ đơn bổ sung phần còn lại."
+    },
+    "th": {
+      "name": "Upper/Lower โฮมยิม 4 วัน/สัปดาห์",
+      "summary": "ฝึกร่างกายส่วนบนสองครั้งและส่วนล่างสองครั้งต่อสัปดาห์ สำหรับโฮมยิมที่มีบาร์เบล แร็ก ดัมเบล ม้านั่ง และบาร์โหน ท่าบาร์เบลหนักๆ นำในสามจากสี่วัน และท่าดัมเบลเติมส่วนที่เหลือ"
+    },
+    "sv": {
+      "name": "Hemmagym Upper/Lower 4 dagar",
+      "summary": "Två överkropps- och två underkroppspass i veckan för ett hemmagym med skivstång, ställning, hantlar, bänk och chinsstång. Tunga skivstångslyft inleder tre av fyra dagar och hantelövningar fyller i resten."
+    },
+    "da": {
+      "name": "Hjemmegym Upper/Lower 4 dage",
+      "summary": "To overkrops- og to underkropstræninger om ugen til et hjemmegym med vægtstang, stativ, håndvægte, bænk og pull-up-stang. Tunge vægtstangsløft leder tre af de fire dage, og håndvægtsarbejde fylder resten ud."
+    },
+    "nb": {
+      "name": "Hjemmegym Upper/Lower 4 dager",
+      "summary": "To overkroppsøkter og to underkroppsøkter i uken for et hjemmegym med vektstang, stativ, manualer, benk og chinsstang. Tunge stangløft leder tre av de fire dagene, og manualøvelser fyller ut resten."
+    },
+    "cs": {
+      "name": "Upper/Lower v domácí posilovně – 4 dny",
+      "summary": "Dva tréninky horní a dva dolní poloviny těla týdně pro domácí posilovnu s velkou činkou, stojany, jednoručkami, lavicí a hrazdou. Těžké cviky s velkou činkou vedou tři ze čtyř dnů, zbytek doplní jednoručky."
+    },
+    "ro": {
+      "name": "Upper/Lower pentru sala de acasă, 4 zile",
+      "summary": "Două antrenamente pentru partea de sus și două pentru partea de jos pe săptămână, pentru o sală acasă cu bară, rack, gantere, bancă și bară de tracțiuni. Exercițiile grele cu bara deschid trei din cele patru zile, iar ganterele completează restul."
+    },
+    "uk": {
+      "name": "Upper/Lower для домашнього залу, 4 дні",
+      "summary": "Два тренування на верх і два на низ тіла на тиждень для домашнього залу зі штангою, стійками, гантелями, лавою й турніком. Три з чотирьох днів починаються з важких вправ зі штангою, решту заповнюють гантелі."
+    },
+    "hu": {
+      "name": "Otthoni edzőterem Upper/Lower, heti 4 nap",
+      "summary": "Heti két felsőtest- és két alsótest-edzés otthoni edzőterembe rúddal, állvánnyal, kézisúlyzókkal, paddal és húzódzkodó rúddal. A négy napból hármat nehéz rudas gyakorlat nyit, a többit kézisúlyzós munka egészíti ki."
     }
   },
   "days": [

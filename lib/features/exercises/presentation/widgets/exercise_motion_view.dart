@@ -107,8 +107,8 @@ class _ExerciseMotionViewState extends State<ExerciseMotionView> {
       child: Stack(
         children: [
           Positioned.fill(child: viewer),
-          Positioned(
-            right: Gap.xs,
+          PositionedDirectional(
+            end: Gap.xs,
             top: Gap.xs,
             child: Row(
               spacing: Gap.xs,

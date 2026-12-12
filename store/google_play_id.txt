@@ -1,0 +1,40 @@
+Google Play listing, Indonesian (id), for the first version with Indonesian.
+Set it through the Play API with Indonesian screenshots. "Latihan" means a
+workout and "gerakan" an exercise throughout; Health Connect keeps its name.
+
+TITLE
+GetWorkout: Latihan Gym
+
+SHORT DESCRIPTION
+Program yang pas untuk minggumu, 419 gerakan 3D, dan progres yang terlihat.
+
+FULL DESCRIPTION
+Dapatkan program yang pas untuk minggumu, pelajari setiap gerakan dalam 3D, dan catat setiap set.
+
+RENCANA YANG PAS UNTUKMU
+Jawab sepuluh pertanyaan singkat tentang tujuan, level, hari latihan, dan alatmu, lalu dapatkan program yang cocok, tersusun di sepanjang minggumu, siap dimulai hari ini. Atau pilih dari 29 program siap pakai untuk gym, rumah, dumbel, kettlebell, resistance band, dan berat badan, biarkan pembuat program menyusunnya, atau buat sendiri dengan superset dan circuit.
+
+SETIAP GERAKAN DALAM 3D
+419 gerakan, masing-masing dianimasikan pada tubuh 3D yang menyerupai kamu, dengan otot yang dilatih diberi warna. 795 kesalahan umum diperagakan pada model dengan area masalah dilingkari merah, di samping persiapan, langkah-langkah, dan kunci gerakan.
+
+PENCATAT LATIHAN
+Setiap set menampilkan beban yang kamu angkat terakhir kali dan target hari ini. Tombol naik-turun untuk beban dan rep, intensitas dalam satu ketukan, set pemanasan, piringan yang dipasang per sisi, stopwatch untuk set berwaktu, dan timer istirahat di notifikasimu.
+
+PROGRES
+Estimasi one-rep max dan rekor pribadi untuk setiap gerakan, set mingguan per otot pada tubuh 3D, peta pemulihan, berat badan dengan rata-rata 7 hari menuju targetmu, lemak tubuh, ukuran tubuh, dan foto progres dengan overlay bayangan. Langkah dan kardio diambil dari Health Connect.
+
+GRATIS
+Pencatatan, riwayat dan kalender, pustaka gerakan dengan animasi 3D dan kesalahan umum, 6 program siap pakai dan hingga 3 program tersimpan, rekor, grafik kekuatan dan tubuh 2 minggu terakhir, 3 otot yang paling sering kamu latih, berat badan dan lemak tubuh, ukuran tubuh dan foto progres dibandingkan dengan hari sebelumnya, kardio, dan langkah.
+
+PREMIUM
+- Pembuat program dan 23 program siap pakai lainnya
+- Program tanpa batas
+- Progres lengkapmu: semua rentang grafik, semua otot, tren volume 12 minggu, dan semua data tubuh
+- Perbandingan foto dan ukuran tubuh dengan hari mana pun
+- Rincian piringan dan kalkulator
+- Pemanasan lanjutan, progresi pintar, dan peta pemulihan
+
+GetWorkout Premium adalah langganan yang diperpanjang otomatis dengan paket Bulanan dan Tahunan; paket Tahunan dimulai dengan uji coba gratis 7 hari. Pembayaran ditagihkan ke akun Google Play kamu saat pembelian dikonfirmasi, atau saat uji coba berakhir. Langganan diperpanjang otomatis kecuali dibatalkan sebelum periode saat ini berakhir. Kelola atau batalkan kapan saja di menu Langganan Google Play.
+
+Kebijakan Privasi: https://getworkout-prod.web.app/privacy
+Ketentuan Penggunaan: https://getworkout-prod.web.app/terms
