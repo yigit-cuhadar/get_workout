@@ -71,7 +71,7 @@ void main() {
         ..devicePixelRatio = _ratio;
       addTearDown(tester.view.reset);
       Directory(out!).createSync(recursive: true);
-      final shots = {'front': 0.0, 'back': 180.0, 'turned': -25.0};
+      final shots = {'front': 0.0};
       for (final MapEntry(key: name, value: yaw) in shots.entries) {
         final key = GlobalKey();
         final camera = ModelViewerController(
