@@ -1,0 +1,60 @@
+App Store listing, Portuguese (pt-PT), for Portugal, adapted from
+app_store_pt.txt in European Portuguese (tu, "ecrã", "ginásio", "registo",
+"subscrição"; no Brazilian gerunds). Enter it with the version after 1.0.0
+and the Portuguese (pt) screenshots. "Programa" means a training program
+throughout, as in the app; the name says "ginásio" and the subtitle
+"musculação" because that is what Portuguese users search for, where
+Brazilians search "academia" and "fichas". The keywords repeat no word of the
+name or subtitle: the App Store already matches those. They also avoid most
+of app_store_pt.txt's keywords, so this locale adds search terms.
+
+NAME
+GetWorkout: Treino e Ginásio
+
+SUBTITLE
+Musculação e exercícios em 3D
+
+KEYWORDS
+registo,plano,pesos,treinador,programa,diário,planeador,halterofilia,progresso,músculo,massa,força
+
+PROMOTIONAL TEXT
+Responde a dez perguntas e recebe o programa que se ajusta à tua semana. Cada exercício em 3D, erros comuns assinalados no modelo e uma força que vês crescer.
+
+SUBSCRIPTION DESCRIPTION
+Programas, progresso completo, discos e calculadoras
+
+WHAT'S NEW
+- Um novo começo: responde a dez perguntas e recebe o programa que se ajusta ao teu objetivo, aos teus dias e ao teu equipamento, distribuído ao longo da tua semana.
+- Recuperação: vê que músculos estão prontos, a recuperar ou cansados, de frente e de costas num corpo 3D.
+- Ecrãs mais limpos e muitas correções em toda a aplicação.
+
+DESCRIPTION
+Recebe o programa que se ajusta à tua semana, aprende cada exercício em 3D e regista cada série.
+
+UM PLANO FEITO PARA TI
+Responde a dez perguntas rápidas sobre o teu objetivo, o teu nível, os teus dias e o teu equipamento, e recebe o plano de treino certo para ti, distribuído ao longo da tua semana, para começares hoje. Ou escolhe um dos 29 programas prontos para o ginásio, casa, halteres, kettlebell, elásticos e peso corporal, deixa o gerador de programas criar um ou cria o teu, com supersets e circuits.
+
+CADA EXERCÍCIO EM 3D
+419 exercícios, cada um animado num corpo 3D parecido contigo, com os músculos trabalhados a cores. 795 erros comuns aparecem no modelo com a zona do problema assinalada a vermelho, ao lado da preparação, do passo a passo e das dicas de execução.
+
+REGISTO DE TREINO
+Em cada série, vês o que levantaste da última vez e a meta de hoje. Botões de mais e menos para o peso e as repetições, esforço com um toque, séries de aquecimento, os discos a colocar de cada lado, um cronómetro para séries por tempo e o temporizador de descanso no ecrã de bloqueio, com −15 s, +15 s e a opção de saltar.
+
+PROGRESSO
+1RM estimado e recordes pessoais de cada exercício, séries semanais por músculo comparadas com a tua meta, um mapa de recuperação, peso corporal com média de 7 dias rumo ao teu objetivo, gordura corporal, medidas e fotos de progresso com a anterior sobreposta em transparência. Os passos e o cardio chegam da app Saúde.
+
+GRÁTIS
+Registo, histórico e calendário, a biblioteca de exercícios com animações 3D e erros comuns, 6 programas prontos e até 3 programas guardados, recordes, as últimas 2 semanas dos gráficos de força e corpo, os teus 3 músculos mais treinados, peso e gordura corporal, medidas e fotos de progresso comparadas com o teu dia anterior, cardio, passos, e o treino e o temporizador de descanso no ecrã de bloqueio.
+
+PREMIUM
+- Gerador de programas e mais 23 programas prontos
+- Programas ilimitados
+- Todo o teu progresso: todos os períodos dos gráficos, todos os músculos, a tendência de volume de 12 semanas e todas as séries do corpo
+- Comparação de fotos e medidas com qualquer dia
+- Divisão dos discos e calculadoras
+- Aquecimentos avançados, progressão inteligente e o mapa de recuperação
+
+O GetWorkout Premium é uma subscrição com renovação automática, com planos Mensal e Anual; o plano Anual começa com uma avaliação gratuita de 7 dias. O pagamento é cobrado na tua Conta Apple quando confirmas a compra ou quando a avaliação termina. A subscrição é renovada automaticamente, a menos que seja cancelada pelo menos 24 horas antes do fim do período atual, e a renovação é cobrada na tua conta nas 24 horas anteriores ao fim do período. Para não seres cobrado, cancela a avaliação pelo menos 24 horas antes do fim. Gere ou cancela a tua subscrição quando quiseres em Conta Apple › Subscrições. Ao subscreveres, a parte não usada da avaliação gratuita é perdida.
+
+Política de Privacidade: https://getworkout-prod.web.app/privacy
+Termos de Utilização: https://getworkout-prod.web.app/terms

@@ -1,40 +1,45 @@
-App Store listing, French (fr). Not yet approved; enter it once 1.0.0's review ends,
-with France and the other French-speaking countries added and French screenshots.
-"Programme" means a training program throughout. The text says "420+" and "422"
-exercises; 419 are live.
+App Store listing, French (fr), for the version after 1.0.0. Enter it with
+that version and French screenshots. "Programme" means a training program
+throughout. The keywords repeat no word of the name or subtitle: the App Store
+already matches those.
 
 NAME
 GetWorkout: Muscu et Fitness
 
 SUBTITLE
-Programmes et suivi de séances
+Plan d'entraînement & exos 3D
 
 KEYWORDS
-musculation,salle,sport,exercice,carnet,entrainement,force,haltère,poids,gym,workout,cardio,abdos
+musculation,salle,programme,séance,carnet,suivi,force,haltères,poids,gym,workout,bodybuilding,coach
 
 PROMOTIONAL TEXT
-Le suivi d'entraînement pour la salle : 420+ exercices, 29 programmes prêts ou ton propre plan, et un carnet qui affiche tes valeurs de la dernière fois à chaque série.
+Réponds à dix questions et obtiens le programme qui colle à ta semaine. Chaque exercice en 3D, les erreurs entourées sur le modèle et une force qui grimpe à vue d'œil.
 
 SUBSCRIPTION DESCRIPTION
 Programmes, progrès complets, disques et calculateurs
 
+WHAT'S NEW
+- Un nouveau départ : réponds à dix questions et obtiens le programme adapté à ton objectif, à tes jours et à ton matériel, réparti sur ta semaine.
+- Récupération : vois quels muscles sont disponibles, en récupération ou fatigués, de face et de dos sur un corps en 3D.
+- Des écrans plus clairs et de nombreuses corrections dans toute l'app.
+
 DESCRIPTION
-Trouve le bon exercice, suis un programme adapté à ta semaine et note chaque série.
+Obtiens le programme qui colle à ta semaine, apprends chaque exercice en 3D et note chaque série.
 
-420+ EXERCICES
-422 exercices avec leur équipement, leur niveau, la mise en place, l'exécution pas à pas, les erreurs fréquentes et des conseils. Cherche, filtre, garde tes favoris, ajoute tes propres exercices ou trouve un exercice en touchant un muscle sur un modèle 3D du corps qui te ressemble.
+UN PLAN FAIT POUR TOI
+Réponds à dix petites questions sur ton objectif, ton niveau, tes jours et ton matériel, et obtiens le programme qui te correspond, réparti sur ta semaine, à démarrer dès aujourd'hui. Ou choisis parmi 29 programmes tout prêts pour la salle, la maison, les haltères, la kettlebell, les élastiques et le poids du corps, laisse le générateur de programmes en créer un, ou construis le tien avec des supersets et des circuits.
 
-29 PROGRAMMES OU TON PROPRE PLAN
-Réponds à neuf petites questions et obtiens un programme à démarrer aujourd'hui. Choisis parmi 29 programmes tout prêts pour la salle, la maison, les haltères, la kettlebell, les élastiques et le poids du corps, laisse le générateur de programmes en créer un pour toi, ou construis le tien avec des supersets et des circuits.
+CHAQUE EXERCICE EN 3D
+419 exercices, chacun animé sur un corps en 3D qui te ressemble, avec les muscles sollicités en couleur. 795 erreurs fréquentes s'animent sur le modèle, la zone à problème entourée de rouge, à côté de la mise en place, des étapes et des consignes.
 
-SUIVI DES SÉANCES
-À chaque série, tu vois ce que tu as soulevé la dernière fois. Des boutons plus et moins pour la charge et les reps, l'effort en une touche et le minuteur de repos sur l'écran verrouillé.
+CARNET D'ENTRAÎNEMENT
+À chaque série, tu vois ce que tu as soulevé la dernière fois et l'objectif du jour. Des boutons plus et moins pour la charge et les reps, l'effort en une touche, des séries d'échauffement, les disques à charger de chaque côté, un chrono pour les séries en durée, et le minuteur de repos sur l'écran verrouillé avec −15 s, +15 s et Passer.
 
 PROGRÈS
-Records personnels, 1RM estimé, séries hebdo par muscle, poids du corps, mensurations et photos de progrès superposées à la précédente. Les pas et le cardio viennent d'Apple Santé.
+1RM estimé et records personnels pour chaque mouvement, séries hebdo par muscle face à ta cible, une carte de récupération, poids du corps avec une moyenne sur 7 jours vers ton objectif, masse grasse, mensurations et photos de progrès avec la précédente en transparence. Les pas et le cardio arrivent depuis Apple Santé.
 
 GRATUIT
-Suivi, historique et calendrier, la bibliothèque d'exercices avec animations 3D, 6 programmes tout prêts et jusqu'à 3 programmes enregistrés, records, les 2 dernières semaines des graphiques de force et du corps, tes 3 muscles les plus travaillés, poids et masse grasse, mensurations et photos de progrès comparées à ton jour précédent, cardio, pas, ainsi que la séance et le minuteur de repos sur l'écran verrouillé.
+Suivi, historique et calendrier, la bibliothèque d'exercices avec animations 3D et erreurs fréquentes, 6 programmes tout prêts et jusqu'à 3 programmes enregistrés, records, les 2 dernières semaines des graphiques de force et du corps, tes 3 muscles les plus travaillés, poids et masse grasse, mensurations et photos de progrès comparées à ton jour précédent, cardio, pas, ainsi que le minuteur de séance et de repos sur l'écran verrouillé.
 
 PREMIUM
 - Générateur de programmes et 23 programmes tout prêts en plus
@@ -44,7 +49,7 @@ PREMIUM
 - Répartition des disques et calculateurs
 - Échauffements avancés, progression intelligente et carte de récupération
 
-GetWorkout Premium est un abonnement à renouvellement automatique, avec une formule mensuelle et une formule annuelle ; la formule annuelle commence par un essai gratuit de 7 jours. Le paiement est débité sur ton identifiant Apple quand tu confirmes l'achat ou à la fin de l'essai. L'abonnement se renouvelle automatiquement sauf s'il est résilié au moins 24 heures avant la fin de la période en cours, et le renouvellement est débité sur ton compte dans les 24 heures précédant la fin de la période. Pour ne pas être débité, résilie l'essai au moins 24 heures avant sa fin. Tu peux gérer ou résilier ton abonnement à tout moment dans Identifiant Apple › Abonnements. Toute partie inutilisée de l'essai gratuit est perdue lorsque tu t'abonnes.
+GetWorkout Premium est un abonnement à renouvellement automatique, avec une formule mensuelle et une formule annuelle ; la formule annuelle commence par un essai gratuit de 7 jours. Le paiement est débité sur ton compte Apple quand tu confirmes l'achat ou à la fin de l'essai. L'abonnement se renouvelle automatiquement sauf s'il est résilié au moins 24 heures avant la fin de la période en cours, et le renouvellement est débité sur ton compte dans les 24 heures précédant la fin de la période. Pour ne pas être débité, résilie l'essai au moins 24 heures avant sa fin. Tu peux gérer ou résilier ton abonnement à tout moment dans Compte Apple › Abonnements. Toute partie inutilisée de l'essai gratuit est perdue lorsque tu t'abonnes.
 
-Politique de confidentialité : https://getworkout-prod.web.app/privacy
-Conditions d'utilisation : https://getworkout-prod.web.app/terms
+Politique de confidentialité : https://getworkout-prod.web.app/privacy
+Conditions d'utilisation : https://getworkout-prod.web.app/terms

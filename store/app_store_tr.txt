@@ -1,39 +1,45 @@
-App Store listing, Turkish (tr). Approved 2026-11-25; enter it once 1.0.0's review ends,
-with Turkey added to the countries and Turkish screenshots. "Program" is always
-"antrenman programı". The text says "420+" and "422" exercises; 419 are live.
+App Store listing, Turkish (tr), for the version after 1.0.0. Enter it with that
+version and Turkish screenshots, with Turkey added to the countries. "Program" is
+always "antrenman programı". The keywords repeat no word of the name or
+subtitle: the App Store already matches those.
 
 NAME
 GetWorkout: Spor ve Fitness
 
 SUBTITLE
-Antrenman programı ve takibi
+Antrenman planı ve 3D egzersiz
 
 KEYWORDS
-egzersiz,vücut geliştirme,kas,ağırlık,güç,kayıt,takip,plan,halter,dambıl,gym,workout,pazu,kardiyo
+takip,kayıt,ağırlık,kuvvet,güç,kas,vücut geliştirme,program,salon,gym,halter,dambıl,workout,split
 
 PROMOTIONAL TEXT
-Spor salonu için antrenman takibi: 420+ egzersiz, 29 hazır antrenman programı ya da kendi planın ve her sette geçen seferki değerleri gösteren kayıt.
+On soruyu cevapla, haftana uyan antrenman programını al. Her egzersiz 3D'de, sık yapılan hatalar modelde halkayla işaretli; gücünün arttığını da gözünle gör.
 
 SUBSCRIPTION DESCRIPTION
 Programlar, tüm ilerleme, plakalar ve hesaplayıcılar
 
+WHAT'S NEW
+- Yeni bir başlangıç: on soruyu cevapla, hedefine, günlerine ve ekipmanına uyan antrenman programını haftana yerleşmiş olarak al.
+- Toparlanma: hangi kasların hazır, toparlanıyor ya da yorgun olduğunu 3D bir vücudun önünde ve arkasında gör.
+- Daha sade ekranlar ve uygulamanın her yerinde pek çok düzeltme.
+
 DESCRIPTION
-Doğru egzersizi bul, haftana uyan bir antrenman programını takip et ve her seti kaydet.
+Haftana uyan antrenman programını al, her egzersizi 3D'de öğren ve her seti kaydet.
 
-420+ EGZERSİZ
-Ekipmanı, seviyesi, kurulumu, adım adım yapılışı, sık yapılan hataları ve ipuçlarıyla 422 egzersiz. Ara, filtrele, favorilerini kaydet, kendi egzersizini ekle ya da sana benzeyen 3D vücut modelinde kasa dokunarak egzersiz bul.
+SANA UYAN BİR PLAN
+Hedefin, seviyen, antrenman günlerin ve ekipmanın hakkında on kısa soruyu cevapla; sana uyan antrenman programı haftana yerleşmiş olarak gelsin, bugün başla. Ya da salon, ev, dambıl, kettlebell, bant ve vücut ağırlığı için 29 hazır antrenman programından birini seç, antrenman programı oluşturucuya bir tane hazırlat ya da superset ve circuit'lerle kendi antrenman programını kur.
 
-29 ANTRENMAN PROGRAMI YA DA KENDİ PLANIN
-Dokuz kısa soruyu cevapla, bugün başlayacağın bir antrenman programı al. Salon, ev, dambıl, kettlebell, bant ve vücut ağırlığı için 29 hazır antrenman programından birini seç, antrenman programı oluşturucuya kendine göre bir tane hazırlat ya da superset ve circuit'lerle kendi antrenman programını kur.
+HER EGZERSİZ 3D'DE
+419 egzersizin her biri, sana benzeyen 3D bir vücut üzerinde canlandırılır ve çalıştırdığı kaslar renkli gösterilir. Sık yapılan 795 hata da modelin üzerinde oynatılır, sorunlu bölge kırmızı bir halkayla işaretlenir; yanında hazırlık, adımlar ve ipuçları yer alır.
 
-ANTRENMAN TAKİBİ
-Her sette geçen sefer ne kaldırdığını görürsün. Ağırlık ve tekrar için artı-eksi düğmeleri, tek dokunuşla zorluk ve kilit ekranında dinlenme sayacı.
+ANTRENMAN KAYDI
+Her sette geçen sefer ne kaldırdığını ve bugünkü hedefini görürsün. Ağırlık ve tekrar için artı-eksi düğmeleri, tek dokunuşla zorluk, ısınma setleri, barın her bir yanına takılacak plakalar, süreli setler için kronometre ve kilit ekranında −15 sn, +15 sn ve Atla düğmeleriyle dinlenme sayacı.
 
 İLERLEME
-Kişisel rekorlar, tahmini 1RM, kas başına haftalık set, vücut ağırlığı, ölçüler ve önceki fotoğrafın üstüne bindirmeli ilerleme fotoğrafları. Adım ve kardiyo Apple Sağlık'tan gelir.
+Her hareket için tahmini tek tekrar maksimumu (1RM) ve kişisel rekorlar, kas başına haftalık setlerin hedefinle karşılaştırması, toparlanma haritası, hedef kilona doğru 7 günlük ortalamasıyla vücut ağırlığı, yağ oranı, ölçüler ve önceki fotoğrafın yarı saydam olarak üstüne bindirildiği ilerleme fotoğrafları. Adım ve kardiyo Apple Sağlık'tan gelir.
 
 ÜCRETSİZ
-Kayıt, geçmiş ve takvim, 3D animasyonlu egzersiz kütüphanesi, 6 hazır antrenman programı ve en fazla 3 kayıtlı antrenman programı, rekorlar, kuvvet ve vücut grafiklerinin son 2 haftası, en çok çalıştırdığın 3 kas, kilo ve yağ oranı, bir önceki günle karşılaştırılan ölçüler ve ilerleme fotoğrafları, kardiyo, adım, kilit ekranında antrenman ve dinlenme sayacı.
+Kayıt, geçmiş ve takvim, 3D animasyonları ve sık yapılan hatalarıyla egzersiz kütüphanesi, 6 hazır antrenman programı ve en fazla 3 kayıtlı antrenman programı, rekorlar, kuvvet ve vücut grafiklerinin son 2 haftası, en çok çalıştırdığın 3 kas, kilo ve yağ oranı, bir önceki günle karşılaştırılan ölçüler ve ilerleme fotoğrafları, kardiyo, adımlar, kilit ekranında antrenman ve dinlenme sayacı.
 
 PREMIUM
 - Antrenman programı oluşturucu ve 23 hazır antrenman programı daha
@@ -43,7 +49,7 @@ PREMIUM
 - Plaka dağılımı ve hesaplayıcılar
 - Gelişmiş ısınma setleri, akıllı ilerleme ve toparlanma haritası
 
-GetWorkout Premium, Aylık ve Yıllık planı olan, otomatik yenilenen bir aboneliktir; Yıllık plan 7 günlük ücretsiz denemeyle başlar. Ödeme, satın almayı onayladığında ya da deneme bittiğinde Apple Kimliğinden alınır. Abonelik, geçerli dönemin bitiminden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir ve yenileme ücreti dönemin bitiminden önceki 24 saat içinde hesabından alınır. Ücret ödememek için denemeyi bitiminden en az 24 saat önce iptal et. Aboneliğini istediğin zaman Apple Kimliği › Abonelikler'den yönetebilir ya da iptal edebilirsin. Abone olduğunda ücretsiz denemenin kullanılmayan kısmı geçersiz olur.
+GetWorkout Premium, Aylık ve Yıllık planı olan, otomatik yenilenen bir aboneliktir; Yıllık plan 7 günlük ücretsiz denemeyle başlar. Ödeme, satın almayı onayladığında ya da deneme bittiğinde Apple Hesabından alınır. Abonelik, geçerli dönemin bitiminden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir ve yenileme ücreti dönemin bitiminden önceki 24 saat içinde hesabından alınır. Ücret ödememek için denemeyi bitiminden en az 24 saat önce iptal et. Aboneliğini istediğin zaman Apple Hesabı › Abonelikler'den yönetebilir ya da iptal edebilirsin. Abone olduğunda ücretsiz denemenin kullanılmayan kısmı geçersiz olur.
 
 Gizlilik Politikası: https://getworkout-prod.web.app/privacy
 Kullanım Şartları: https://getworkout-prod.web.app/terms
