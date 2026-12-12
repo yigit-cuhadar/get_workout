@@ -320,8 +320,9 @@ behaviour and traps are under Feature notes.
   `store/`, nine languages. Left: the eight 1320x2868 screenshots in
   each language, captured from a release build over `tool/seed_demo.dart`
   data (no DEBUG banner) and laid out as the canvas draws them, the first
-  one's figure drawn by `tool/store/render_mistake_test.dart` in place of
-  a capture; Google Play's feature graphic per language; entering it all
+  one's figure drawn by `tool/store/render_mistake_test.dart` and the
+  third's body by `tool/store/render_volume_test.dart`, in place of
+  captures; Google Play's feature graphic per language; entering it all
   with the next version.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in
