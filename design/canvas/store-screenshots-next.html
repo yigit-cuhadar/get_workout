@@ -71,7 +71,7 @@ const S={
   bench:{img:'exercise_bench',crop:[85,284,640,718]},
   benchm:{img:'exercise_bench',fig:'fig_bench'},
   bodychart:{img:'body',crop:[29,457,691,1044]},
-  sets:{img:'volume',crop:[30,940,690,1265]},
+  sets:{img:'volume',crop:[150,240,570,820]},
   plan:{img:'plan',crop:[29,476,691,989]},
   logger:{img:'logger',crop:[30,1029,690,1254],prem:1},
   today:{img:'today',crop:[30,624,690,1245],prem:1},
@@ -88,7 +88,7 @@ const CAP={
     bench:['Every exercise in 3D','419 exercises, each animated with the muscles it works'],
     benchm:['Spot form mistakes in 3D','419 exercises animated, with common mistakes marked on the model'],
     bodychart:['See your weight trend','Daily weight under a 7-day average, toward your target'],
-    sets:['Enough sets for every muscle','Weekly sets against the 10–20 target'],
+    sets:['Enough sets for every muscle','Your week’s sets on a 3D body, muscle by muscle'],
     plan:['A plan built for you','From your goal, your days and your equipment'],
     logger:['Your next weight, worked out','Last time, today’s target and the plates to load'],
     today:['Know what’s ready to train','Recovery for every muscle after each workout'],
@@ -160,8 +160,8 @@ function shot(dir,scr,i,style){
   if(dir==='A'){
     const bg='radial-gradient(130% 75% at 50% 70%,#3B4B63 0%,#1C2431 48%,#0D1117 100%)';
     const side=i%2===0?1:-1;
-    const cw=['bench','benchm'].includes(scr)?370:scr==='body'?350:330;
-    const cx=['bench','benchm'].includes(scr)?10:side>0?40:20, cy=scr==='bench'?370:scr==='benchm'?360:scr==='bodychart'?360:scr==='sets'?470:scr==='lock'?560:scr==='body'?430:scr==='plan'?470:500;
+    const cw=scr==='sets'?300:['bench','benchm'].includes(scr)?370:scr==='body'?350:330;
+    const cx=scr==='sets'?45:['bench','benchm'].includes(scr)?10:side>0?40:20, cy=scr==='bench'?370:scr==='benchm'?360:scr==='bodychart'?360:scr==='sets'?300:scr==='lock'?560:scr==='body'?430:scr==='plan'?470:500;
     const sh='box-shadow:0 26px 60px rgba(0,0,0,.55);border-radius:18px';
     return `<div class="ss" style="background:${bg}">${capHTML(style,scr,c,'#fff','#AEB8C6','top:40px')}${S[scr].fig?phone(img,62,220,266)+`<div style="position:absolute;z-index:4;left:-10px;top:590px;width:410px;height:90px;background:radial-gradient(50% 50% at 50% 50%,rgba(170,190,215,.28),rgba(170,190,215,0))"></div><img src="${I[S[scr].fig]}" alt="" style="position:absolute;z-index:5;left:-6px;top:350px;width:402px;filter:drop-shadow(0 22px 26px rgba(0,0,0,.6))">`:S[scr].crop?phone(img,62,style==='number'?250:220,266)+crop(scr,cx,cy,cw,sh):phone(img,30,200,330)}</div>`;
   }

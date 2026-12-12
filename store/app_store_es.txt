@@ -1,41 +1,47 @@
-App Store listing, Spanish (es). Not yet approved; enter it once 1.0.0's review ends,
-with Spain, Mexico and the other Spanish-speaking countries added and Spanish
-screenshots. "Programa" means a training program throughout, as in the app; the
-subtitle says "rutinas" because that is the word Spanish speakers search for.
-The text says "420+" and "422" exercises; 419 are live.
+App Store listing, Spanish (es), for the version after 1.0.0. Enter it with
+that version, for Spain, Mexico and the other Spanish-speaking countries, and
+the screenshots in Spanish. "Programa" means a training program throughout, as
+in the app; the subtitle says "rutinas" because that is the word Spanish
+speakers search for. The keywords repeat no word of the name or subtitle: the
+App Store already matches those.
 
 NAME
 GetWorkout: Gimnasio y Fitness
 
 SUBTITLE
-Rutinas, registro y progreso
+Rutinas de gym y ejercicios 3D
 
 KEYWORDS
-ejercicios,pesas,musculación,gym,entrenamiento,mancuernas,fuerza,hipertrofia,plan,workout,cardio
+pesas,musculación,entrenamiento,fuerza,hipertrofia,culturismo,programa,registro,plan,workout,músculo
 
 PROMOTIONAL TEXT
-Para entrenar en el gimnasio: 420+ ejercicios, 29 programas ya hechos o tu propio plan, y un registro que muestra en cada set lo que hiciste la última vez.
+Responde diez preguntas y recibe el programa que encaja con tu semana. Cada ejercicio en 3D, los errores comunes marcados en el modelo y una fuerza que ves crecer.
 
 SUBSCRIPTION DESCRIPTION
 Programas, progreso completo, discos y calculadoras
 
+WHAT'S NEW
+- Un nuevo comienzo: responde diez preguntas y recibe el programa que encaja con tu objetivo, tus días y tu equipo, repartido a lo largo de tu semana.
+- Recuperación: mira qué músculos están listos, recuperándose o cansados, de frente y de espalda en un cuerpo 3D.
+- Pantallas más limpias y muchas correcciones en toda la app.
+
 DESCRIPTION
-Encuentra el ejercicio adecuado, sigue un programa que encaje en tu semana y registra cada set.
+Recibe el programa que encaja con tu semana, aprende cada ejercicio en 3D y registra cada set.
 
-420+ EJERCICIOS
-422 ejercicios con su equipo, nivel, preparación, ejecución paso a paso, errores comunes y consejos. Busca, filtra, guarda tus favoritos, añade tus propios ejercicios o encuentra uno tocando un músculo en un modelo corporal 3D que se parece a ti.
+UN PLAN A TU MEDIDA
+Responde diez preguntas cortas sobre tu objetivo, tu nivel, tus días y tu equipo, y recibe el programa que encaja contigo, repartido a lo largo de tu semana, para empezar hoy. O elige entre 29 programas ya hechos para gimnasio, casa, mancuernas, kettlebell, bandas elásticas y peso corporal, deja que el generador de programas cree uno o arma el tuyo con supersets y circuits.
 
-29 PROGRAMAS O TU PROPIO PLAN
-Responde nueve preguntas cortas y recibe un programa para empezar hoy. Elige entre 29 programas ya hechos para gimnasio, casa, mancuernas, kettlebell, bandas elásticas y peso corporal, deja que el generador de programas cree uno para ti o arma el tuyo con supersets y circuits.
+CADA EJERCICIO EN 3D
+419 ejercicios, cada uno animado en un cuerpo 3D que se parece a ti, con los músculos que trabaja en color. 795 errores comunes se reproducen en el modelo con la zona del problema rodeada en rojo, junto a la preparación, los pasos y las claves de la técnica.
 
 REGISTRO DE ENTRENAMIENTOS
-En cada set ves lo que levantaste la última vez. Botones de más y menos para el peso y las reps, el esfuerzo con un toque y el temporizador de descanso en la pantalla de bloqueo.
+En cada set ves lo que levantaste la última vez y el objetivo de hoy. Botones de más y menos para el peso y las reps, el esfuerzo con un toque, sets de calentamiento, los discos que cargar por lado, un cronómetro para los sets por tiempo y el temporizador de descanso en la pantalla de bloqueo con −15 s, +15 s y Saltar.
 
 PROGRESO
-Récords personales, 1RM estimado, sets semanales por músculo, peso corporal, medidas y fotos de progreso superpuestas a la anterior. Los pasos y el cardio llegan desde Apple Salud.
+1RM estimado y récords personales de cada ejercicio, sets semanales por músculo frente a tu objetivo, un mapa de recuperación, peso corporal con la media de 7 días camino de tu meta, grasa corporal, medidas y fotos de progreso con la anterior superpuesta en transparencia. Los pasos y el cardio llegan desde Apple Salud.
 
 GRATIS
-Registro, historial y calendario, la biblioteca de ejercicios con animaciones 3D, 6 programas ya hechos y hasta 3 programas guardados, récords, las últimas 2 semanas de las gráficas de fuerza y cuerpo, tus 3 músculos más trabajados, peso y grasa corporal, medidas y fotos de progreso comparadas con tu día anterior, cardio, pasos, y el entrenamiento y el temporizador de descanso en la pantalla de bloqueo.
+Registro, historial y calendario, la biblioteca de ejercicios con animaciones 3D y errores comunes, 6 programas ya hechos y hasta 3 programas guardados, récords, las últimas 2 semanas de las gráficas de fuerza y cuerpo, tus 3 músculos más trabajados, peso y grasa corporal, medidas y fotos de progreso comparadas con tu día anterior, cardio, pasos, y el entrenamiento y el temporizador de descanso en la pantalla de bloqueo.
 
 PREMIUM
 - Generador de programas y 23 programas ya hechos más

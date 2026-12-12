@@ -1,0 +1,41 @@
+Google Play listing, Italian (it-IT), for the version after 1.0.0. Set it
+through the Play API with that version and Italian screenshots. "Programma"
+means a training program throughout; "scheda" (what Italian gyms call a
+program) is used in the short description for search.
+
+TITLE
+GetWorkout: Palestra e Fitness
+
+SHORT DESCRIPTION
+La scheda adatta alla tua settimana, 419 esercizi in 3D e progressi visibili.
+
+FULL DESCRIPTION
+Ottieni il programma su misura per la tua settimana, impara ogni esercizio in 3D e registra ogni set.
+
+UN PIANO SU MISURA PER TE
+Rispondi a dieci domande veloci su obiettivo, livello, giorni e attrezzatura, e ottieni il programma giusto per te, distribuito sulla tua settimana, da iniziare oggi stesso. Oppure scegli tra 29 programmi già pronti per palestra, casa, manubri, kettlebell, elastici e corpo libero, lascia che il generatore di programmi ne crei uno, o costruisci il tuo con superset e circuiti.
+
+OGNI ESERCIZIO IN 3D
+419 esercizi, ognuno animato su un corpo 3D simile a te, con i muscoli coinvolti a colori. 795 errori comuni si animano sul modello con la zona critica cerchiata in rosso, accanto a preparazione, passaggi e consigli di esecuzione.
+
+REGISTRAZIONE DEGLI ALLENAMENTI
+A ogni set vedi cosa hai sollevato l'ultima volta e l'obiettivo di oggi. Pulsanti più e meno per peso e ripetizioni, lo sforzo con un tocco, set di riscaldamento, i dischi da caricare per lato, un cronometro per i set a tempo e un timer di recupero nelle notifiche.
+
+PROGRESSI
+Massimale stimato e record personali per ogni esercizio, set settimanali per muscolo su un corpo in 3D, la mappa del recupero, peso corporeo con media su 7 giorni verso il tuo obiettivo, massa grassa, misure e foto dei progressi con la precedente in trasparenza. Passi e cardio arrivano da Connessione Salute.
+
+GRATIS
+Registrazione, storico e calendario, la libreria di esercizi con animazioni 3D ed errori comuni, 6 programmi già pronti e fino a 3 programmi salvati, record, le ultime 2 settimane dei grafici di forza e del corpo, i tuoi 3 muscoli più allenati, peso e massa grassa, misure e foto dei progressi confrontate con il giorno precedente, cardio e passi.
+
+PREMIUM
+- Generatore di programmi e altri 23 programmi già pronti
+- Programmi illimitati
+- Tutti i tuoi progressi: ogni intervallo dei grafici, ogni muscolo, l'andamento del volume su 12 settimane e ogni serie del corpo
+- Confronto di foto e misure con qualsiasi giorno
+- Suddivisione dei dischi e calcolatori
+- Riscaldamenti avanzati, progressione intelligente e mappa del recupero
+
+GetWorkout Premium è un abbonamento a rinnovo automatico, con un piano mensile e uno annuale; il piano annuale inizia con una prova gratuita di 7 giorni. Il pagamento viene addebitato sul tuo account Google Play alla conferma dell'acquisto o alla fine della prova. Si rinnova automaticamente se non viene annullato prima della fine del periodo in corso. Puoi gestirlo o annullarlo in qualsiasi momento negli abbonamenti di Google Play.
+
+Informativa sulla privacy: https://getworkout-prod.web.app/privacy
+Termini di utilizzo: https://getworkout-prod.web.app/terms
