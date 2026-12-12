@@ -10,6 +10,7 @@ import 'package:forge_firebase/forge_firebase.dart';
 import 'package:forge_messaging/forge_messaging.dart';
 import 'package:forge_remote_config/forge_remote_config.dart';
 import 'package:forge_review/forge_review.dart';
+import 'package:intl/intl.dart';
 
 import '../features/body/body_module.dart';
 import '../features/account/account_module.dart';
@@ -38,6 +39,8 @@ import 'remote_config_fetch.dart';
 /// Composition root: every feature module is registered here.
 Future<void> bootstrap(AppEnv env, FirebaseOptions options) async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Arabic dates in the Western digits every other figure of the app uses.
+  DateFormat.useNativeDigitsByDefaultFor('ar', false);
   final telemetry = await initFirebase(
     options: options,
     env: env,

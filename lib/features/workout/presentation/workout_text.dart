@@ -19,6 +19,11 @@ import '../domain/workout_editing.dart' as editing;
 import 'widgets/set_bubble.dart';
 
 extension WorkoutText on AppLocalizations {
+  /// [figure] kept left to right in a right-to-left language, so a set such
+  /// as `62.5 kg × 8` does not come apart around its operator.
+  String ltrFigure(String figure) =>
+      Bidi.isRtlLanguage(localeName) ? '\u2066$figure\u2069' : figure;
+
   /// Set [set] of [exercise] as the set column labels it: a warm-up as
   /// such, else its number among the working sets, marked for a drop set.
   String setLabel(WorkoutExercise exercise, int set) {
@@ -480,7 +485,7 @@ extension WorkoutText on AppLocalizations {
       LoggingType.assistedBodyweight => setPanelAssist(weight),
       _ => weight,
     };
-    return '$load × $work';
+    return ltrFigure('$load × $work');
   }
 
   /// [setWithUnitText] followed by a drop set's drops, e.g. `80 kg × 6 ·
@@ -568,7 +573,7 @@ extension WorkoutText on AppLocalizations {
         ? ''
         : reps.low == reps.high
         ? '${reps.low}'
-        : '${reps.low}–${reps.high}';
+        : ltrFigure('${reps.low}–${reps.high}');
     final weight = target.weightKg;
     if (type.logsWeight && weight != null) {
       return progressionTodayLoad(liftedWeightText(weight, unit), work);

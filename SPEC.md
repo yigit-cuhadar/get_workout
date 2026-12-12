@@ -5,14 +5,15 @@ the sections they point to.
 
 ## Now
 
-Updated 2026-12-12. Keep this block and Open true with every change.
+Updated 2026-12-13. Keep this block and Open true with every change.
 
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
-  1.0.0 is in App Review with build 326 (Forge v0.80.0, all of Group 16
-  and the owner's 2026-12-01 findings), resubmitted 2026-12-01 in place of
-  build 298 after the owner tried 326 on TestFlight and approved it, and
-  resubmitted again the same day with the description, review notes and
-  subscription descriptions brought to Group 16's Premium scope. All 419 live exercises have an approved animation, on dev and
+  1.0.0 (build 326: Forge v0.80.0, all of Group 16 and the owner's
+  2026-12-01 findings) and both subscriptions passed App Review; the owner
+  had it released by hand 2026-12-12, in US, GB, CA, AU and NZ (Ireland
+  sells nothing until Apple verifies the trader status). Version 1.1.0
+  (everything below that is in no store build, and the fifteen new
+  languages) is next (Next). All 419 live exercises have an approved animation, on dev and
   prod (2026-11-30). Google Play
   (2026-12-01): version code 326 is on Internal testing, and its Closed
   testing (alpha) rollout went to Google's review 2026-12-01 together with
@@ -84,18 +85,21 @@ Updated 2026-12-12. Keep this block and Open true with every change.
   v0.117.0 (right-to-left forge_ui since v0.116.0); their content, their
   generator texts (rules version 7 on dev, 6 on prod) and the functions
   with their announcement topics are on dev and prod (2026-12-12). ar and
-  he are not checked on the simulator yet (Open › An agent can do now).
+  he are checked on the iOS simulator (2026-12-12): a figure such as
+  `62.5 kg × 8`, a range, a sign or a Latin name next to a number keeps its
+  order through Unicode isolates in their ARB files, Arabic dates use
+  Western digits, and the charts' date labels stay under their ends
+  (Forge v0.118.0).
 - **Next**:
-  1. The App Review result, then what waits on it (Open › Waits outside).
-     The UX batch is not in build 326; it rides the next build.
+  1. Version 1.1.0 (Open › An agent can do now › Version 1.1.0).
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
      the owner › Google Play).
 - **Waits on the owner**: trying Slate+ on the phone; rest alert and rest card on the phone; two playback details to
   draw and ask; real-device checks; the closed test's testers joining once
   it is approved (all under Open).
-- **Waits outside**: App Review of 1.0.0; Google's review of the Play
-  closed test; Apple's verification of the trader status (Open).
+- **Waits outside**: Google's review of the Play closed test; Apple's
+  verification of the trader status (Open).
 
 ## Product
 
@@ -340,21 +344,18 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Fifteen more languages, left** (2026-12-12; Decisions › Language):
-  ar and he on the iOS simulator (onboarding, Today, workout logger,
-  Programs, Exercises, exercise page, Progress, Body, paywall, settings;
-  skipped by the owner when they were built), fixing what does not
-  mirror; the store screenshots in these languages, by the store
-  screenshots procedure. Also: English
-  `programDaysThisWeek` says "left" but is passed the days done.
-- **Store content for the next version** (2026-12-12): the owner's picks
-  of `design/canvas/store-screenshots-next.html` (its row in
-  `design/decisions.md`), the App Store and Google Play texts in
-  `store/` (nine languages and the regional listings) and the
-  screenshots and Play feature graphics of the nine in
-  `store/screenshots/` are done. Left: entering it all with the next
-  version. Italian's exercise-page tab "Come si esegue" is clipped in the
-  app and so in its screenshot.
+- **Version 1.1.0** (owner, 2026-12-12): build it from main (iOS and
+  Android), enter the store content of `store/` in all 24 languages and the
+  regional listings, with the screenshots of `store/screenshots/` for the
+  nine that have them and the English ones elsewhere, the subscriptions'
+  descriptions per language, and submit it for review with manual
+  release, everyone at once (no phased release). At its release add the
+  countries of Decisions › Countries outside the EU (the EU waits on the
+  trader status); Google Play gets the same listings and countries.
+  Italian's exercise-page tab "Come si esegue" is clipped in the app and so
+  in its screenshot.
+- **English `programDaysThisWeek`** says "left" but is passed the days
+  done.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in
   `design/decisions.md`) are built on Forge v0.114.0 and checked on the
@@ -508,20 +509,8 @@ behaviour and traps are under Feature notes.
 - **Google's review of the Play closed test** (sent 2026-12-01): the alpha
   rollout of 326 and the first App content declarations, store listing
   and store settings. Record the result here and in Now.
-- **App Review of 1.0.0 (build 326)**: resubmitted 2026-12-01 with both
-  subscriptions, manual release, through the API (the version, the
-  subscription group version and both subscription versions as review
-  submission items). Record the result here and in Now.
-- **Turkish App Store listing**, once the review ends: the text is
-  `store/app_store_tr.txt`, written for the next version; enter it with
-  Turkey added and Turkish screenshots.
-- **Countries and the other listings**, once the review ends and the
-  version with the new languages is live: the countries of Decisions ›
-  Countries (EU after trader status), and a listing per language from
-  `store/app_store_<code>.txt` with screenshots in that language. Google
-  Play takes the same countries and texts when its app exists.
-- **Win-back offers**, once the subscriptions are approved: one per plan
-  (Feature notes › Subscription and paywall › Win-back offer).
+- **Win-back offers**: the subscriptions are approved (2026-12-12); one
+  per plan (Feature notes › Subscription and paywall › Win-back offer).
 - **Android, unchecked**: what the emulator could not show (Feature notes ›
   App shell, settings and onboarding › Android) waits for a real Android
   phone, at the latest the closed test's.
@@ -1175,8 +1164,9 @@ Looks and screen text are in the studio and ARB files.
   to see Premium; subscriptions' description "Programs, full progress,
   plates and calculators"; App Store Server Notifications (V2, production
   and sandbox) go to RevenueCat.
-  Sold in US, UK, Canada, Australia, New Zealand, Ireland only until the
-  countries of Decisions › Countries are entered; iPhone only. The next
+  1.0.0 is sold in US, UK, Canada, Australia, New Zealand and Ireland
+  (Ireland sells nothing before the trader status) until the countries of
+  Decisions › Countries are entered; iPhone only. The next
   version's listing is `store/app_store_en.txt` (name "GetWorkout:
   Fitness & Gym Plan") with the screenshots of
   `design/canvas/store-screenshots-next.html`.

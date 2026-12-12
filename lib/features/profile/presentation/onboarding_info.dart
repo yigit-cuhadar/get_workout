@@ -346,7 +346,9 @@ class _ProgressVisual extends StatelessWidget {
           child: StageNote(
             leading: const StageIconTile(ForgeIcons.trendingUp),
             text: l10n.stageSampleSquat(
-              '+${l10n.sampleWeight(StageSamples.squatGain, unit)}',
+              l10n.summaryChangeUp(
+                l10n.sampleWeight(StageSamples.squatGain, unit),
+              ),
             ),
           ),
         ),
