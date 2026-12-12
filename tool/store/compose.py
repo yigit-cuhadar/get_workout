@@ -54,6 +54,11 @@ def screen_image(cap, bare=False):
             for x in range(x0 + 1, x1):
                 f = (x - x0) / (x1 - x0)
                 px[x, y] = tuple(round(a[i] * (1 - f) + b[i] * f) for i in range(3))
+        # the week label, which longer languages widen past the figure's head
+        bg = px[round(150 * k), round(146 * k)]
+        for y in range(round(128 * k), round(166 * k)):
+            for x in range(round(150 * k), round(570 * k)):
+                px[x, y] = bg
     path = f'{WORK}/{cap}{"_bare" if bare else ""}.png'
     im.save(path)
     return path, '#%02x%02x%02x' % top
