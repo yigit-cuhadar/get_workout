@@ -1,0 +1,336 @@
+{
+ "ex_kettlebell_swing": {
+  "name": "Kettlebell Swing",
+  "aliases": ["Russian Kettlebell Swing", "Two-Hand Swing", "KB Swing", "Kettlebellsving", "Kettlebell-sving", "Russisk sving"],
+  "setup": ["Stå med føttene litt bredere enn hoftene og kettlebellen ca. 30 cm foran deg.", "Bøy i hofta og grip håndtaket med begge hender og flat rygg."],
+  "execution": ["Sving bjella bakover som om du sender en ball bak mellom beina.", "Smekk hoftene fram og stå rakt, og la bjella flyte opp til brysthøyde.", "La den falle tilbake og bøy i hofta igjen når den passerer hoftene."],
+  "mistakes": ["Går ned i knebøy i stedet for å bøye i hofta.", "Løfter bjella med armene.", "Lener seg bakover på toppen."],
+  "cues": ["Hoftene smekker, armene er tau", "Stå stiv som en planke"]
+ },
+ "ex_farmer_s_carry": {
+  "name": "Farmer's Carry",
+  "aliases": ["Farmer's Walk", "Farmer Carry", "Dumbbell Farmer's Walk", "Bondegange", "Farmers walk", "Bærøvelse med manualer"],
+  "setup": ["Stå mellom to tunge manualer.", "Løft dem opp med flat rygg og stå rakt."],
+  "execution": ["Gå med korte, raske steg mens skuldrene holdes nede og bak.", "Sett vektene ned med flat rygg til slutt."],
+  "mistakes": ["Lar skuldrene runde seg framover.", "Lener seg til den ene siden."],
+  "cues": ["Rak og stram", "Knus håndtakene"]
+ },
+ "ex_burpee": {
+  "name": "Burpee",
+  "aliases": ["Burpees", "Hoppende armheving"],
+  "setup": ["Stå med føttene i hoftebredde.", "Rydd litt plass rundt deg."],
+  "execution": ["Gå ned i knebøy og sett hendene i gulvet.", "Hopp bakover med føttene til planke og ta en armheving.", "Hopp inn med føttene igjen og hopp opp med armene over hodet."],
+  "mistakes": ["Lar hoftene synke i planken.", "Lander med stive bein."],
+  "cues": ["Flytende, ikke slurvete"]
+ },
+ "ex_box_jump": {
+  "name": "Box Jump",
+  "aliases": ["Kassehopp", "Hopp opp på kasse", "Box jumps"],
+  "setup": ["Stå ca. 30 cm foran en stødig kasse.", "Sett føttene i hoftebredde."],
+  "execution": ["Sving armene bakover og før dem kraftig opp mens du hopper opp på kassen.", "Land mykt med begge føttene flatt og bøyde knær.", "Reis deg helt opp, og gå ned."],
+  "mistakes": ["Hopper ned fra kassen hver rep.", "Velger en så høy kasse at du lander i dyp knebøy."],
+  "safety": "Gå ned i stedet for å hoppe ned, så skåner du akillessenene.",
+  "cues": ["Myk landing", "Gå ned"]
+ },
+ "ex_power_clean": {
+  "name": "Power Clean",
+  "aliases": ["Barbell Power Clean", "Frivending", "Power clean med stang", "Vending"],
+  "setup": ["Stå med stanga over midtfoten og grip den rett utenfor beina.", "Rett ut ryggen med skuldrene litt foran stanga."],
+  "execution": ["Løft stanga jevnt fra gulvet til over knærne.", "Strekk hofter og knær eksplosivt og trekk skuldrene opp med stanga.", "Trekk deg inn under den og ta imot den på skuldrene i en kvart knebøy med albuene høyt."],
+  "mistakes": ["Drar for tidlig med armene.", "Tar imot med lave albuer.", "Lar stanga svinge bort fra kroppen."],
+  "safety": "Lær løftet med tom stang, og helst med en trener, før du legger på vekt.",
+  "cues": ["Hopp, så ta imot", "Raske albuer"]
+ },
+ "ex_jump_squat": {
+  "name": "Jump Squat",
+  "aliases": ["Squat Jump", "Hoppknebøy", "Knebøyhopp", "Spensthopp"],
+  "setup": ["Stå med føttene i ca. skulderbredde.", "Hold armene klare til å svinge."],
+  "execution": ["Gå ned i knebøy til ca. kvart eller halv dybde.", "Hopp så høyt du kan.", "Land mykt og gå rett inn i neste rep."],
+  "mistakes": ["Lander med strake, stive bein.", "Knærne faller innover i landingen."],
+  "safety": "Land mykt med bøyde knær som peker over tærne.",
+  "cues": ["Land stille"]
+ },
+ "ex_dumbbell_thruster": {
+  "name": "Dumbbell Thruster",
+  "aliases": ["Thruster", "Squat to Press", "Thruster med manualer", "Knebøy med press"],
+  "setup": ["Hold manualene ved skuldrene.", "Stå med føttene i skulderbredde."],
+  "execution": ["Gå ned i knebøy med manualene ved skuldrene.", "Press deg opp og bruk farten til å presse dem over hodet i én bevegelse.", "Senk dem til skuldrene mens du går ned i knebøy igjen."],
+  "mistakes": ["Presser før beina er ferdige.", "Brystet faller i knebøyen."],
+  "cues": ["Beina driver presset"]
+ },
+ "ex_medicine_ball_slam": {
+  "name": "Medicine Ball Slam",
+  "aliases": ["Ball Slam", "Slam Ball", "Ballslag", "Medisinballkast i gulvet", "Slamball"],
+  "setup": ["Hold en slamball over hodet.", "Stå med føttene i skulderbredde."],
+  "execution": ["Slå ballen i gulvet så hardt du kan ved å dra med armene og bøye i hofta.", "Plukk den opp og gjenta."],
+  "mistakes": ["Bruker en ball som spretter tilbake i ansiktet.", "Runder ryggen for å plukke den opp."],
+  "cues": ["Slå gjennom gulvet"]
+ },
+ "ex_hang_power_clean": {
+  "name": "Hang Power Clean",
+  "aliases": ["Hang Clean", "Frivending fra heng", "Hang clean med stang"],
+  "setup": ["Stå rakt med stanga ved lårene og grep rett utenfor dem.", "Bøy litt i hofta så stanga er rett over knærne."],
+  "execution": ["Hopp eksplosivt og trekk skuldrene opp med stanga.", "Trekk deg under og ta imot den på skuldrene med albuene høyt."],
+  "mistakes": ["Drar for tidlig med armene.", "Svinger stanga framover."],
+  "safety": "Lær løftet med tom stang før du legger på vekt.",
+  "cues": ["Hopp og ta imot"]
+ },
+ "ex_clean_and_jerk": {
+  "name": "Clean and Jerk",
+  "aliases": ["Støt", "Vending og støt", "C&J"],
+  "setup": ["Still deg opp som til en vending.", "Grip stanga rett utenfor beina."],
+  "execution": ["Vend stanga opp til skuldrene.", "Dypp og driv med beina, og skyv deg inn under stanga i saksestilling med armene låst over hodet.", "Samle føttene, og senk stanga."],
+  "mistakes": ["Presser stanga opp i stedet for å drive seg inn under den.", "For kort saksestilling."],
+  "safety": "Lær løftet med en trener, for begge fasene går fort galt med vekt.",
+  "cues": ["Driv, så inn under"]
+ },
+ "ex_turkish_get_up": {
+  "name": "Turkish Get-Up",
+  "aliases": ["Get-Up", "TGU", "Tyrkisk oppreising", "Turkish get-up med kettlebell"],
+  "setup": ["Ligg på ryggen med en kettlebell rett opp i den ene hånden og kneet på samme side bøyd.", "Hold blikket på bjella."],
+  "execution": ["Rull over på motsatt albue, og så på hånden.", "Løft hoftene og før det strake beinet inn under deg til knestående.", "Reis deg opp, og gå gjennom hvert steg baklengs for å legge deg ned igjen."],
+  "mistakes": ["Tar blikket bort fra bjella.", "Lar armen bøye seg."],
+  "safety": "Øv stegene uten vekt først.",
+  "cues": ["Armen låst, blikket på bjella"]
+ },
+ "ex_kettlebell_snatch": {
+  "name": "Kettlebell Snatch",
+  "aliases": ["Kettlebell-rykk", "Rykk med kettlebell", "KB snatch"],
+  "setup": ["Stå med en kettlebell mellom føttene.", "Bøy i hofta og grip den med én hånd."],
+  "execution": ["Sving bjella bakover, og smekk hoftene fram.", "Før bjella opp tett inntil kroppen og stikk hånden gjennom så den lander mykt på underarmen over hodet.", "Senk den ned igjen i én bue."],
+  "mistakes": ["Lar bjella vippe over og slå mot håndleddet.", "Presser den opp."],
+  "safety": "Lær svingen og vendingen først og start lett, for en bjelle som vipper over hånden kan skade håndleddet.",
+  "cues": ["Stikk gjennom på toppen"]
+ },
+ "ex_sled_push": {
+  "name": "Sled Push",
+  "aliases": ["Prowler Push", "Sledeskyv", "Skyve slede", "Prowler"],
+  "setup": ["Last sleden og grip de høye eller lave håndtakene.", "Len deg inn med strake armer og kroppen i ca. 45 grader."],
+  "execution": ["Skyv sleden framover med kraftige, korte steg.", "Hold ryggen flat og press gjennom forfoten."],
+  "mistakes": ["Står oppreist.", "Tar lange, langsomme steg."],
+  "cues": ["Lav og drivende"]
+ },
+ "ex_wall_ball": {
+  "name": "Wall Ball",
+  "aliases": ["Wall Ball Shot", "Wall balls", "Ballkast mot vegg", "Veggball"],
+  "setup": ["Stå vendt mot en vegg ca. en armlengde unna.", "Hold en medisinball foran brystet."],
+  "execution": ["Gå ned i knebøy.", "Press deg opp og kast ballen mot et mål høyt på veggen.", "Ta imot den og gå rett ned i neste knebøy."],
+  "mistakes": ["Kaster bare med armene.", "Grunne knebøy."],
+  "cues": ["Beina kaster ballen"]
+ },
+ "ex_battle_rope_waves": {
+  "name": "Battle Rope Waves",
+  "aliases": ["Battle Ropes", "Alternating Rope Waves", "Tauslag", "Battle rope", "Bølger med tau"],
+  "setup": ["Hold én tauende i hver hånd.", "Stå i halv knebøy med brystet oppe."],
+  "execution": ["Pisk armene opp og ned vekselvis så det går bølger bortover tauet.", "Hold bølgene i gang i den fastsatte tiden."],
+  "mistakes": ["Står helt oppreist.", "Bruker bare hendene."],
+  "cues": ["Lav stilling, store bølger"]
+ },
+ "ex_suitcase_carry": {
+  "name": "Suitcase Carry",
+  "aliases": ["One-Arm Farmer's Walk", "Koffertbæring", "Ensidig bondegange"],
+  "setup": ["Løft en tung manual eller kettlebell med én hånd.", "Stå rakt med skuldrene i vater."],
+  "execution": ["Gå uten å lene deg mot eller bort fra vekten.", "Bytt hånd neste sett."],
+  "mistakes": ["Lener seg til den ene siden.", "Lar skulderen synke."],
+  "cues": ["Stå rakt, skuldrene i vater"]
+ },
+ "ex_broad_jump": {
+  "name": "Broad Jump",
+  "aliases": ["Standing Long Jump", "Stille lengde", "Lengdehopp uten tilløp"],
+  "setup": ["Stå med føttene i hoftebredde.", "Sving armene bakover mens du lader hoftene."],
+  "execution": ["Hopp så langt fram du kan og sving armene fram.", "Land mykt med bøyde knær og hold landingen."],
+  "mistakes": ["Lander med strake bein.", "Faller framover."],
+  "safety": "Land mykt med bøyde knær og øk lengden gradvis.",
+  "cues": ["Sving og stå landingen"]
+ },
+ "ex_tuck_jump": {
+  "name": "Tuck Jump",
+  "aliases": ["Hopp med knær til bryst", "Krøllhopp", "Knehopp"],
+  "setup": ["Stå med føttene i hoftebredde.", "Bøy knærne litt."],
+  "execution": ["Hopp høyt og trekk knærne mot brystet.", "Land mykt og gjenta."],
+  "mistakes": ["Lander stivt.", "Runder ryggen for å nå knærne."],
+  "safety": "Land mykt på forfoten med bøyde knær, og dropp øvelsen hvis du har vondt i knær eller akillessene.",
+  "cues": ["Knærne opp, myk landing"]
+ },
+ "ex_renegade_row": {
+  "name": "Renegade Row",
+  "aliases": ["Planke med roing", "Renegade-roing", "Roing i planke"],
+  "setup": ["Gå opp i høy planke med en manual i hver hånd.", "Sett føttene bredere enn hoftene."],
+  "execution": ["Ro den ene manualen opp mot hofta uten at hoftene vrir seg.", "Sett den ned og ro med den andre siden."],
+  "mistakes": ["Roterer hoftene.", "Føttene for tett sammen."],
+  "cues": ["Hoftene rett ned"]
+ },
+ "ex_bear_crawl": {
+  "name": "Bear Crawl",
+  "aliases": ["Bjørnegange", "Bjørnekryp", "Bjørnekrabbing"],
+  "setup": ["Start på alle fire med knærne rett over gulvet.", "Hold ryggen flat."],
+  "execution": ["Kryp framover ved å flytte motsatt hånd og fot samtidig.", "Hold knærne lavt og hoftene i vater."],
+  "mistakes": ["Hoftene høyt.", "Gjør det for fort."],
+  "cues": ["Knærne svever"]
+ },
+ "ex_dumbbell_snatch": {
+  "name": "Dumbbell Snatch",
+  "aliases": ["Single-Arm Dumbbell Snatch", "Rykk med manual", "Manualrykk", "DB snatch"],
+  "setup": ["Stå med en manual mellom føttene.", "Gå ned i knebøy og grip den med én hånd."],
+  "execution": ["Driv eksplosivt opp med beina og hoftene.", "Trekk manualen opp tett inntil kroppen og stikk den opp over hodet.", "Senk den tilbake til gulvet."],
+  "mistakes": ["Presser den sakte opp.", "Runder ryggen."],
+  "cues": ["Hopp og stikk"]
+ },
+ "ex_split_jump": {
+  "name": "Split Jump",
+  "aliases": ["Jumping Lunge", "Lunge Jump", "Utfallshopp", "Hoppende utfall", "Sakshopp"],
+  "setup": ["Stå i utfallsstilling.", "Hold overkroppen oppreist."],
+  "execution": ["Hopp opp og bytt bein i lufta.", "Land mykt i utfall på den andre siden."],
+  "mistakes": ["Lander hardt.", "Fremre kne faller innover."],
+  "safety": "Land mykt og hold bakre kne unna gulvet, og start med noen få reps per side.",
+  "cues": ["Bytt og land mykt"]
+ },
+ "ex_lateral_bound": {
+  "name": "Lateral Bound",
+  "aliases": ["Skater Jump", "Skater Hop", "Sidehopp", "Skøytehopp"],
+  "setup": ["Stå på ett bein.", "Bøy ned i en kvart knebøy."],
+  "execution": ["Hopp sidelengs over på det andre beinet.", "Land mykt og hold kort før du hopper tilbake."],
+  "mistakes": ["Lander med kneet innover.", "Står ikke i landingen."],
+  "safety": "Start med korte hopp du klarer å stå i før du går for lengde.",
+  "cues": ["Stå i hver landing"]
+ },
+ "ex_dumbbell_overhead_carry": {
+  "name": "Dumbbell Overhead Carry",
+  "aliases": ["Overhead Walk", "Bæring over hodet", "Gange med manualer over hodet"],
+  "setup": ["Press opp en manual i hver hånd.", "Lås armene over hodet."],
+  "execution": ["Gå rolig med låste armer og ribbeina nede.", "Senk vektene forsiktig til slutt."],
+  "mistakes": ["Svaier i korsryggen.", "Lar armene gli framover."],
+  "cues": ["Armene ved ørene"]
+ },
+ "ex_trap_bar_carry": {
+  "name": "Trap Bar Carry",
+  "aliases": ["Trap Bar Farmer's Walk", "Bondegange med trapbar", "Bæring med trapbar"],
+  "setup": ["Stå inne i trapbaren.", "Løft den opp og stå rakt."],
+  "execution": ["Gå med korte steg.", "Sett den ned med flat rygg."],
+  "mistakes": ["Runder skuldrene.", "Lar stanga svinge."],
+  "cues": ["Stødige steg"]
+ },
+ "ex_medicine_ball_chest_pass": {
+  "name": "Medicine Ball Chest Pass",
+  "aliases": ["Brystkast med medisinball", "Brystpasning med ball"],
+  "setup": ["Stå vendt mot en solid vegg ca. to meter unna.", "Hold en medisinball foran brystet."],
+  "execution": ["Kast ballen eksplosivt mot veggen ved å strekke armene.", "Ta imot returen og gjenta."],
+  "mistakes": ["Kaster bare med hendene.", "Står for nær."],
+  "cues": ["Støt den hardt"]
+ },
+ "ex_medicine_ball_rotational_throw": {
+  "name": "Medicine Ball Rotational Throw",
+  "aliases": ["Rotational Med Ball Throw", "Side Toss", "Rotasjonskast med medisinball", "Sidekast mot vegg"],
+  "setup": ["Stå med siden mot en solid vegg med en medisinball ved hofta.", "Bøy knærne litt."],
+  "execution": ["Vri hofter og bryst og kast ballen inn i veggen.", "Ta imot og gjenta, og bytt side."],
+  "mistakes": ["Kaster bare med armene.", "Vrir i korsryggen."],
+  "cues": ["Hoftene leder"]
+ },
+ "ex_power_snatch": {
+  "name": "Power Snatch",
+  "aliases": ["Barbell Power Snatch", "Rykk", "Frirykk", "Power snatch med stang"],
+  "setup": ["Stå med stanga over midtfoten og grip den bredt.", "Rett ut ryggen."],
+  "execution": ["Løft stanga til over knærne.", "Hopp eksplosivt og trekk deg inn under, og ta imot stanga over hodet med låste armer i en kvart knebøy.", "Reis deg opp."],
+  "mistakes": ["Drar for tidlig med armene.", "Tar imot med bøyde armer."],
+  "safety": "Lær løftet med en trener og lett stang.",
+  "cues": ["Hopp, så stikk under"]
+ },
+ "ex_kettlebell_clean": {
+  "name": "Kettlebell Clean",
+  "aliases": ["Vending med kettlebell", "Kettlebell-vending", "KB clean"],
+  "setup": ["Stå med en kettlebell mellom føttene.", "Bøy i hofta og grip den med én hånd."],
+  "execution": ["Sving bjella bakover og smekk hoftene fram.", "Hold albuen inntil og la bjella lande mykt i rackposisjon på underarmen.", "Senk den ned igjen."],
+  "mistakes": ["Lar bjella slå mot underarmen.", "Curler den opp."],
+  "cues": ["Lyn opp jakka"]
+ },
+ "ex_kettlebell_front_rack_carry": {
+  "name": "Kettlebell Front Rack Carry",
+  "aliases": ["Rack Walk", "Bæring i rackposisjon", "Rackgange med kettlebells"],
+  "setup": ["Ta to kettlebells opp i rackposisjon.", "Stå rakt med albuene inntil kroppen."],
+  "execution": ["Gå med korte steg.", "Hold ribbeina nede."],
+  "mistakes": ["Lener seg bakover.", "Lar albuene sprike ut."],
+  "cues": ["Albuene inntil"]
+ },
+ "ex_kettlebell_waiter_s_walk": {
+  "name": "Kettlebell Waiter's Walk",
+  "aliases": ["Waiter's Walk", "Servitørgange", "Kelnergange"],
+  "setup": ["Press en kettlebell over hodet med én arm.", "Lås armen med bjella over skulderen."],
+  "execution": ["Gå rolig med låst arm.", "Bytt arm."],
+  "mistakes": ["Lener seg bort.", "Bøyer armen."],
+  "cues": ["Armen låst"]
+ },
+ "ex_backward_sled_drag": {
+  "name": "Backward Sled Drag",
+  "aliases": ["Reverse Sled Drag", "Baklengs sledetrekk", "Sledetrekk bakover"],
+  "setup": ["Fest stropper eller et tau til sleden.", "Stå vendt mot den og len deg litt bakover med strake armer."],
+  "execution": ["Gå baklengs med korte steg og press gjennom forfoten.", "Hold stroppen stram."],
+  "mistakes": ["Lener seg for langt bakover.", "Lange steg."],
+  "cues": ["Korte steg"]
+ },
+ "ex_forward_sled_drag": {
+  "name": "Forward Sled Drag",
+  "aliases": ["Sled Pull", "Harness Drag", "Sledetrekk", "Sledetrekk med sele"],
+  "setup": ["Fest sleden til en sele eller hold stroppene over skuldrene.", "Len deg fram."],
+  "execution": ["Gå framover med kraftige steg.", "Hold jevnt tempo."],
+  "mistakes": ["Oppreist holdning.", "Subber med føttene."],
+  "cues": ["Len deg og driv"]
+ },
+ "ex_sled_rope_pull": {
+  "name": "Sled Rope Pull",
+  "aliases": ["Hand-Over-Hand Sled Pull", "Tautrekk med slede", "Dra slede med tau"],
+  "setup": ["Fest et tau til sleden og gå ut med det.", "Stå i halv knebøy vendt mot sleden."],
+  "execution": ["Dra i tauet hånd over hånd så sleden kommer mot deg.", "Hold ryggen flat."],
+  "mistakes": ["Runder ryggen.", "Korte drag."],
+  "cues": ["Lange drag"]
+ },
+ "ex_single_arm_kettlebell_swing": {
+  "name": "Single-Arm Kettlebell Swing",
+  "aliases": ["One-Arm KB Swing", "Enarms kettlebellsving", "Kettlebellsving med én arm"],
+  "setup": ["Still deg opp som til sving med to hender.", "Grip håndtaket med én hånd."],
+  "execution": ["Sving bakover og smekk hoftene fram.", "La bjella flyte opp til brysthøyde.", "Stå imot vridningen."],
+  "mistakes": ["Roterer overkroppen.", "Løfter med armen."],
+  "cues": ["Hoftene rett fram"]
+ },
+ "ex_zercher_carry": {
+  "name": "Zercher Carry",
+  "aliases": ["Zercher-bæring", "Bæring i albuekroken"],
+  "setup": ["Legg stanga i stativet i midjehøyde.", "Hold den i albuekrokene."],
+  "execution": ["Reis deg og gå med korte steg.", "Hold brystet oppe."],
+  "mistakes": ["Runder ryggen.", "Lar stanga gli."],
+  "safety": "Sett stanga ned så snart øvre del av ryggen begynner å runde seg.",
+  "cues": ["Brystet opp"]
+ },
+ "ex_plate_pinch_carry": {
+  "name": "Plate Pinch Carry",
+  "aliases": ["Skiveklype-gange", "Bæring med klypegrep", "Plate pinch"],
+  "setup": ["Klyp to skiver sammen i hver hånd.", "Stå rakt."],
+  "execution": ["Gå mens du klyper om skivene.", "Sett dem ned før de glipper."],
+  "mistakes": ["Bruker håndflaten.", "Subber med føttene."],
+  "cues": ["Klem med fingertuppene"]
+ },
+ "ex_trap_bar_jump": {
+  "name": "Trap Bar Jump",
+  "aliases": ["Hex Bar Jump", "Hopp med trapbar", "Trapbar-hopp"],
+  "setup": ["Stå i trapbaren med lett vekt.", "Føttene i hoftebredde."],
+  "execution": ["Dypp og hopp eksplosivt.", "Land mykt og still deg opp på nytt."],
+  "mistakes": ["For mye vekt.", "Lander stivt."],
+  "safety": "Bruk ikke mer enn ca. en fjerdedel av markløftvekten din i trapbar og land med myke knær, og avslutt settet når hoppene blir trege.",
+  "cues": ["Lett og raskt"]
+ },
+ "ex_jumping_jack": {
+  "name": "Jumping Jack",
+  "aliases": ["Star Jump", "Sprellemann", "Sprellemenn", "Jumping jacks"],
+  "setup": ["Stå rakt med føttene samlet.", "La armene henge langs sidene."],
+  "execution": ["Hopp ut med føttene bredt mens du svinger armene over hodet.", "Hopp tilbake til start mens armene kommer ned, og hold jevn rytme."],
+  "mistakes": ["Lander på flate føtter.", "Lar knærne falle innover i landingen."],
+  "cues": ["Lett og spenstig"]
+ },
+ "ex_high_knees": {
+  "name": "High Knees",
+  "aliases": ["Running in Place", "High Knee Run", "Høye kneløft", "Kneløft på stedet", "Løp på stedet"],
+  "setup": ["Stå rakt med føttene i hoftebredde.", "Bøy albuene til ca. 90 grader."],
+  "execution": ["Løp på stedet og driv ett kne om gangen opp til hoftehøyde.", "Hold deg på forfoten og pump armene i takt med beina."],
+  "mistakes": ["Lener seg bakover.", "Knærne kommer ikke høyt nok."],
+  "cues": ["Knærne til hofta", "Raske føtter"]
+ }
+}

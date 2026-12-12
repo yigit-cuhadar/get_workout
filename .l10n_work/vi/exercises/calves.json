@@ -1,0 +1,208 @@
+{
+ "ex_standing_calf_raise": {
+  "name": "Standing Calf Raise",
+  "aliases": ["Machine Calf Raise", "Standing Calf Raise Machine", "Nhón gót đứng", "Nhón bắp chân máy"],
+  "setup": [
+   "Đứng với nửa trước bàn chân trên mép bục, đệm tì lên vai.",
+   "Duỗi thẳng chân, gối hơi chùng."
+  ],
+  "execution": [
+   "Hạ gót xuống sâu hết mức để giãn căng hoàn toàn.",
+   "Nhón lên mũi chân cao nhất có thể và giữ một nhịp."
+  ],
+  "mistakes": [
+   "Nhún bật ở điểm thấp nhất.",
+   "Gập gối để đẩy tạ."
+  ],
+  "cues": ["Giãn, giữ, siết"]
+ },
+ "ex_seated_calf_raise": {
+  "name": "Seated Calf Raise",
+  "aliases": ["Seated Calf Machine", "Nhón gót ngồi", "Nhón bắp chân ngồi máy"],
+  "setup": [
+   "Ngồi vào máy, đặt nửa trước bàn chân lên bục.",
+   "Chỉnh đệm ôm sát phần đùi dưới."
+  ],
+  "execution": [
+   "Hạ gót xuống thật sâu để giãn căng.",
+   "Đẩy lên mũi chân và giữ một nhịp."
+  ],
+  "mistakes": [
+   "Rep ngắn, nhún bật.",
+   "Dùng tay để nâng tạ."
+  ],
+  "cues": ["Giãn hết mỗi rep"]
+ },
+ "ex_bodyweight_calf_raise": {
+  "name": "Bodyweight Calf Raise",
+  "aliases": ["Calf Raise", "Heel Raise", "Nhón gót", "Nhón chân tại chỗ"],
+  "setup": [
+   "Đứng trên mép bậc thang với gót chân thả ra ngoài, hoặc đứng trên nền phẳng.",
+   "Vịn tường hoặc tay vịn để giữ thăng bằng."
+  ],
+  "execution": [
+   "Hạ gót xuống sâu hết mức.",
+   "Nhón lên mũi chân cao nhất có thể và giữ một nhịp."
+  ],
+  "mistakes": [
+   "Làm quá vội.",
+   "Lật bàn chân ra mép ngoài."
+  ],
+  "cues": ["Nhón cao trên ngón cái"]
+ },
+ "ex_single_leg_calf_raise": {
+  "name": "Single-Leg Calf Raise",
+  "aliases": ["Nhón gót một chân", "Nhón bắp chân một chân"],
+  "setup": [
+   "Đứng một chân trên mép bậc thang.",
+   "Vịn vào điểm tựa để giữ thăng bằng."
+  ],
+  "execution": [
+   "Hạ gót xuống chậm rãi.",
+   "Nhón lên cao hết mức."
+  ],
+  "mistakes": [
+   "Gập gối để nhún bật.",
+   "Chỉ làm nửa biên độ."
+  ],
+  "cues": ["Xuống chậm, lên cao"]
+ },
+ "ex_leg_press_calf_raise": {
+  "name": "Leg Press Calf Raise",
+  "aliases": ["Calf Press", "Nhón bắp chân máy đạp đùi", "Đẩy bắp chân trên máy leg press"],
+  "setup": [
+   "Ngồi vào máy leg press, đặt nửa trước bàn chân lên mép dưới của bàn đạp.",
+   "Duỗi thẳng chân nhưng không khóa gối."
+  ],
+  "execution": [
+   "Để bàn đạp đẩy mũi chân về phía bạn cho bắp chân giãn ra.",
+   "Dùng mũi chân đẩy bàn đạp đi."
+  ],
+  "mistakes": [
+   "Để bàn chân trượt.",
+   "Gập gối."
+  ],
+  "safety": "Giữ bàn chân thật chắc để bàn đạp không thể trượt khỏi mũi chân.",
+  "cues": ["Mũi chân đẩy, gối yên"]
+ },
+ "ex_dumbbell_single_leg_calf_raise": {
+  "name": "Dumbbell Single-Leg Calf Raise",
+  "aliases": ["Nhón gót một chân với tạ đơn", "Nhón bắp chân tạ đơn"],
+  "setup": [
+   "Cầm tạ đơn ở một tay và đứng bằng chân cùng bên trên bậc thang.",
+   "Tay còn lại vịn vào điểm tựa."
+  ],
+  "execution": [
+   "Hạ gót xuống.",
+   "Nhón lên cao và giữ một nhịp."
+  ],
+  "mistakes": [
+   "Nhún bật.",
+   "Tì quá nhiều vào điểm tựa."
+  ],
+  "cues": ["Hết biên độ"]
+ },
+ "ex_smith_machine_calf_raise": {
+  "name": "Smith Machine Calf Raise",
+  "aliases": ["Nhón gót máy Smith", "Nhón bắp chân Smith"],
+  "setup": [
+   "Đặt bánh tạ hoặc bục bước dưới thanh Smith, đứng lên đó với gót chân thả ra ngoài.",
+   "Đặt thanh đòn lên lưng trên."
+  ],
+  "execution": [
+   "Hạ gót xuống.",
+   "Nhón lên mũi chân và giữ một nhịp."
+  ],
+  "mistakes": [
+   "Biên độ ngắn.",
+   "Gập gối."
+  ],
+  "cues": ["Giữ ở đỉnh"]
+ },
+ "ex_tibialis_raise": {
+  "name": "Tibialis Raise",
+  "aliases": ["Tib Raise", "Nâng mũi chân dựa tường", "Kéo mũi chân"],
+  "setup": [
+   "Tựa lưng vào tường, bàn chân cách tường khoảng 30 cm.",
+   "Giữ chân thẳng."
+  ],
+  "execution": [
+   "Kéo mũi chân lên về phía ống chân cao hết mức.",
+   "Hạ xuống chậm rãi."
+  ],
+  "mistakes": [
+   "Gập gối.",
+   "Làm quá vội."
+  ],
+  "cues": ["Mũi chân về ống chân"]
+ },
+ "ex_seated_dumbbell_calf_raise": {
+  "name": "Seated Dumbbell Calf Raise",
+  "aliases": ["Nhón gót ngồi với tạ đơn", "Nhón bắp chân ngồi tạ đơn"],
+  "setup": [
+   "Ngồi trên ghế, đặt nửa trước bàn chân lên bánh tạ hoặc bục bước.",
+   "Đặt tạ đơn lên phần đùi dưới."
+  ],
+  "execution": [
+   "Hạ gót xuống.",
+   "Nhón lên mũi chân."
+  ],
+  "mistakes": [
+   "Biên độ ngắn.",
+   "Dùng tay để nâng tạ."
+  ],
+  "cues": ["Giãn thật sâu"]
+ },
+ "ex_pogo_hop": {
+  "name": "Pogo Hop",
+  "aliases": ["Pogo Jump", "Ankle Hop", "Bật nhảy cổ chân", "Nhảy pogo"],
+  "setup": [
+   "Đứng thẳng, hai chân rộng bằng hông.",
+   "Giữ gối gần như thẳng."
+  ],
+  "execution": [
+   "Bật nhanh bằng nửa trước bàn chân, cổ chân giữ cứng.",
+   "Giữ mỗi lần chạm đất càng ngắn càng tốt."
+  ],
+  "mistakes": [
+   "Gập gối quá nhiều.",
+   "Tiếp đất bằng gót."
+  ],
+  "safety": "Tăng khối lượng từ từ để bảo vệ gân Achilles.",
+  "cues": ["Chạm nhanh, nảy như lò xo"]
+ },
+ "ex_band_calf_press": {
+  "name": "Band Calf Press",
+  "aliases": ["Band Plantar Flexion", "Đạp dây kháng lực bắp chân", "Duỗi cổ chân với dây"],
+  "setup": [
+   "Ngồi trên sàn, hai chân duỗi thẳng.",
+   "Vòng dây kháng lực qua nửa trước bàn chân và cầm hai đầu dây."
+  ],
+  "execution": [
+   "Duỗi mũi chân ra xa, chống lại lực dây.",
+   "Trở về chậm rãi."
+  ],
+  "mistakes": [
+   "Gập gối.",
+   "Để dây bật mạnh về."
+  ],
+  "cues": ["Duỗi rồi về"]
+ },
+ "ex_jump_rope": {
+  "name": "Jump Rope",
+  "aliases": ["Skipping Rope", "Nhảy dây"],
+  "setup": [
+   "Cầm hai tay cầm của dây ngang hông.",
+   "Đặt dây sau gót chân."
+  ],
+  "execution": [
+   "Quay dây bằng cổ tay và bật qua dây bằng nửa trước bàn chân.",
+   "Giữ các cú bật thấp và đều."
+  ],
+  "mistakes": [
+   "Nhảy quá cao.",
+   "Quay dây bằng cả cánh tay."
+  ],
+  "cues": ["Bật thấp, cổ tay quay"]
+ }
+}

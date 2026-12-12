@@ -1,0 +1,6 @@
+ios/Runner/<lproj>/InfoPlist.strings (English values from Info.plist; ios/Runner/tr.lproj/InfoPlist.strings shows the format):
+NSCameraUsageDescription = GetWorkout uses the camera for your progress photos. They stay private in the app and are never saved to your photo library.
+NSHealthShareUsageDescription = GetWorkout reads your steps, workouts and heart rate from Apple Health to show your activity. It never writes to Apple Health.
+NSHealthUpdateUsageDescription = GetWorkout only reads from Apple Health to show your activity. It does not save or change any of your Apple Health data.
+
+ios/RestTimer/<lproj>/Localizable.strings: the format of ios/RestTimer/tr.lproj/Localizable.strings; keys stay English, translate the values.

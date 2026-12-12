@@ -1,0 +1,500 @@
+{
+  "ex_kneeling_hip_flexor_stretch": {
+    "name": "Kneeling Hip Flexor Stretch",
+    "aliases": ["Half-Kneeling Hip Flexor Stretch", "Lunge Stretch", "Giãn cơ gập hông", "Giãn hông tư thế quỳ"],
+    "setup": [
+      "Quỳ một gối, bàn chân kia đặt phẳng phía trước.",
+      "Cuộn khung chậu xuống và siết mông chân sau."
+    ],
+    "execution": [
+      "Đẩy hông nhẹ về trước đến khi thấy căng ở mặt trước hông chân sau.",
+      "Giữ và hít thở, rồi đổi bên."
+    ],
+    "mistakes": [
+      "Ưỡn lưng dưới thay vì cuộn khung chậu.",
+      "Đổ người quá xa về trước."
+    ],
+    "cues": [
+      "Cuộn chậu và siết"
+    ]
+  },
+  "ex_pigeon_stretch": {
+    "name": "Pigeon Stretch",
+    "aliases": ["Pigeon Pose", "Tư thế bồ câu", "Giãn hông bồ câu"],
+    "setup": [
+      "Từ tư thế bò bốn chân, đưa một gối ra trước và đặt sau cổ tay cùng bên.",
+      "Duỗi thẳng chân kia ra sau."
+    ],
+    "execution": [
+      "Hạ hông về phía sàn và gập người qua chân trước nếu thấy thoải mái.",
+      "Giữ, rồi đổi bên."
+    ],
+    "mistakes": [
+      "Ép gối trước đến mức đau.",
+      "Dồn người lệch về một bên hông."
+    ],
+    "cues": [
+      "Hông vuông"
+    ],
+    "safety": "Nới bớt nếu bạn thấy đau ở gối trước."
+  },
+  "ex_cat_cow": {
+    "name": "Cat-Cow",
+    "aliases": ["Cat-Camel", "Mèo bò", "Tư thế mèo bò"],
+    "setup": [
+      "Quỳ bốn chân, tay dưới vai, gối dưới hông.",
+      "Bắt đầu với lưng thẳng."
+    ],
+    "execution": [
+      "Cong lưng lên phía trần và thu cằm.",
+      "Sau đó thả bụng võng xuống, nâng ngực và xương cụt lên.",
+      "Chuyển chậm giữa hai tư thế."
+    ],
+    "mistakes": [
+      "Làm quá vội.",
+      "Chỉ cử động cổ."
+    ],
+    "cues": [
+      "Từng đốt sống một"
+    ]
+  },
+  "ex_standing_hamstring_stretch": {
+    "name": "Standing Hamstring Stretch",
+    "aliases": ["Giãn đùi sau đứng", "Giãn cơ đùi sau"],
+    "setup": [
+      "Đặt một gót chân lên bậc thấp, chân duỗi thẳng.",
+      "Đứng thẳng, tay chống hông."
+    ],
+    "execution": [
+      "Gập người từ hông về trước đến khi thấy căng phía sau đùi.",
+      "Giữ, rồi đổi bên."
+    ],
+    "mistakes": [
+      "Cong lưng để với xa hơn.",
+      "Khóa cứng gối."
+    ],
+    "cues": [
+      "Gập hông, đừng gù"
+    ]
+  },
+  "ex_child_s_pose": {
+    "name": "Child's Pose",
+    "aliases": ["Child Pose", "Tư thế em bé", "Tư thế đứa trẻ"],
+    "setup": [
+      "Quỳ với hai ngón chân cái chạm nhau, gối mở rộng.",
+      "Ngồi lùi về phía gót chân."
+    ],
+    "execution": [
+      "Bò tay về trước và hạ ngực về phía sàn.",
+      "Thở chậm vào lưng."
+    ],
+    "mistakes": [
+      "Ép hông xuống.",
+      "Nín thở."
+    ],
+    "cues": [
+      "Thở vào lưng"
+    ]
+  },
+  "ex_world_s_greatest_stretch": {
+    "name": "World's Greatest Stretch",
+    "aliases": ["Bài giãn cơ toàn thân", "Lunge xoay người giãn cơ"],
+    "setup": [
+      "Bước vào tư thế lunge dài, gối sau duỗi thẳng.",
+      "Đặt hai tay xuống sàn ở phía trong bàn chân trước."
+    ],
+    "execution": [
+      "Hạ khuỷu tay phía trong về phía mu bàn chân trước.",
+      "Xoay người và vươn tay đó lên trần.",
+      "Đặt tay lại, duỗi thẳng chân trước để giãn đùi sau, rồi đổi bên."
+    ],
+    "mistakes": [
+      "Làm vội qua các tư thế.",
+      "Để gối sau bị gập."
+    ],
+    "cues": [
+      "Lunge dài, vươn xa"
+    ]
+  },
+  "ex_butterfly_stretch": {
+    "name": "Butterfly Stretch",
+    "aliases": ["Seated Groin Stretch", "Tư thế con bướm", "Giãn háng ngồi"],
+    "setup": [
+      "Ngồi áp hai lòng bàn chân vào nhau, gối mở sang hai bên.",
+      "Dùng tay giữ bàn chân."
+    ],
+    "execution": [
+      "Ngồi thẳng và nhẹ nhàng đổ người về trước từ hông.",
+      "Giữ và hít thở."
+    ],
+    "mistakes": [
+      "Cong lưng.",
+      "Ấn mạnh gối xuống."
+    ],
+    "cues": [
+      "Ngồi thẳng, đổ từ hông"
+    ]
+  },
+  "ex_doorway_chest_stretch": {
+    "name": "Doorway Chest Stretch",
+    "aliases": ["Doorway Pec Stretch", "Giãn ngực ở khung cửa", "Giãn cơ ngực"],
+    "setup": [
+      "Đứng ở khung cửa, đặt cẳng tay lên khung, khuỷu tay ngang vai.",
+      "Bước chân cùng bên qua khung cửa."
+    ],
+    "execution": [
+      "Xoay ngực nhẹ nhàng ra xa đến khi thấy căng ở ngực.",
+      "Giữ, rồi đổi bên."
+    ],
+    "mistakes": [
+      "Ép đến mức đau ở mặt trước vai.",
+      "Nhún vai."
+    ],
+    "cues": [
+      "Xoay ra nhẹ nhàng"
+    ]
+  },
+  "ex_couch_stretch": {
+    "name": "Couch Stretch",
+    "aliases": ["Giãn đùi trước dựa tường", "Giãn cơ sofa"],
+    "setup": [
+      "Quỳ quay lưng về tường hoặc ghế sofa, áp một ống chân dựng lên đó.",
+      "Đưa chân kia ra trước về tư thế quỳ một gối."
+    ],
+    "execution": [
+      "Nâng thân người thẳng đứng và siết mông chân sau.",
+      "Giữ, rồi đổi bên."
+    ],
+    "mistakes": [
+      "Ưỡn lưng dưới.",
+      "Ép vào tư thế khiến bạn không thở nổi."
+    ],
+    "cues": [
+      "Thân thẳng, siết mông"
+    ]
+  },
+  "ex_wall_calf_stretch": {
+    "name": "Wall Calf Stretch",
+    "aliases": ["Standing Calf Stretch", "Giãn bắp chân với tường", "Giãn bắp chân"],
+    "setup": [
+      "Đặt hai tay lên tường và lùi một chân ra sau.",
+      "Giữ chân sau duỗi thẳng và gót chạm sàn."
+    ],
+    "execution": [
+      "Đẩy hông về phía tường đến khi thấy căng ở bắp chân.",
+      "Giữ, rồi đổi bên."
+    ],
+    "mistakes": [
+      "Nhấc gót chân sau.",
+      "Xoay bàn chân sau ra ngoài."
+    ],
+    "cues": [
+      "Gót chạm sàn"
+    ]
+  },
+  "ex_90_90_hip_switch": {
+    "name": "90/90 Hip Switch",
+    "aliases": ["90-90 Hip Stretch", "Xoay hông 90/90", "Giãn hông 90/90"],
+    "setup": [
+      "Ngồi với hai gối gập 90 độ, một chân phía trước và một chân sang bên.",
+      "Ngồi thẳng, chống tay phía sau nếu cần."
+    ],
+    "execution": [
+      "Xoay cả hai gối sang bên kia mà không nhấc bàn chân.",
+      "Ngồi thẳng ở mỗi tư thế trước khi xoay về."
+    ],
+    "mistakes": [
+      "Cong lưng.",
+      "Vung gối quá nhanh."
+    ],
+    "cues": [
+      "Ngồi thẳng, xoay chậm"
+    ]
+  },
+  "ex_thoracic_open_book": {
+    "name": "Thoracic Open Book",
+    "aliases": ["Open Book Stretch", "Mở sách", "Xoay lưng trên nằm nghiêng"],
+    "setup": [
+      "Nằm nghiêng, gối gập 90 độ, hai tay duỗi thẳng phía trước.",
+      "Giữ hai gối chạm nhau trên sàn."
+    ],
+    "execution": [
+      "Mở tay trên qua người, xoay ngực hướng lên trần.",
+      "Trở về chậm và lặp lại, rồi đổi bên."
+    ],
+    "mistakes": [
+      "Để gối bị nhấc lên.",
+      "Cố ép tay chạm sàn."
+    ],
+    "cues": [
+      "Gối ghim, ngực xoay"
+    ]
+  },
+  "ex_wrist_flexor_stretch": {
+    "name": "Wrist Flexor Stretch",
+    "aliases": ["Forearm Flexor Stretch", "Giãn cổ tay ngửa", "Giãn cơ cẳng tay trong"],
+    "setup": [
+      "Duỗi thẳng một tay ra trước, lòng bàn tay ngửa lên.",
+      "Dùng tay kia nhẹ nhàng kéo các ngón tay xuống và về sau."
+    ],
+    "execution": [
+      "Giữ đến khi thấy căng ở mặt trong cẳng tay.",
+      "Đổi tay."
+    ],
+    "mistakes": [
+      "Gập khuỷu tay.",
+      "Kéo quá mạnh."
+    ],
+    "cues": [
+      "Kéo nhẹ nhàng"
+    ]
+  },
+  "ex_wrist_extensor_stretch": {
+    "name": "Wrist Extensor Stretch",
+    "aliases": ["Forearm Extensor Stretch", "Giãn cổ tay úp", "Giãn cơ cẳng tay ngoài"],
+    "setup": [
+      "Duỗi thẳng một tay ra trước, lòng bàn tay úp xuống.",
+      "Dùng tay kia nhẹ nhàng ấn mu bàn tay xuống."
+    ],
+    "execution": [
+      "Giữ đến khi thấy căng ở mặt trên cẳng tay.",
+      "Đổi tay."
+    ],
+    "mistakes": [
+      "Gập khuỷu tay.",
+      "Ấn quá mạnh."
+    ],
+    "cues": [
+      "Ấn nhẹ nhàng"
+    ]
+  },
+  "ex_arm_circles": {
+    "name": "Arm Circles",
+    "aliases": ["Xoay tay", "Xoay vòng cánh tay"],
+    "setup": [
+      "Đứng thẳng, dang hai tay sang ngang ngang vai.",
+      "Giữ vai xa khỏi tai."
+    ],
+    "execution": [
+      "Xoay vòng nhỏ về trước, rồi lớn dần.",
+      "Đổi chiều ở giữa chừng."
+    ],
+    "mistakes": [
+      "Nhún vai.",
+      "Vung tay loạn xạ."
+    ],
+    "cues": [
+      "Từ nhỏ đến lớn"
+    ]
+  },
+  "ex_band_shoulder_pass_through": {
+    "name": "Band Shoulder Pass-Through",
+    "aliases": ["Shoulder Dislocate", "Band Pass-Through", "Xoay vai với dây", "Vòng dây qua đầu"],
+    "setup": [
+      "Cầm dây nhẹ với tay rộng trước đùi.",
+      "Đứng thẳng, sườn hạ xuống."
+    ],
+    "execution": [
+      "Đưa hai tay thẳng lên qua đầu rồi ra sau theo một đường vòng cung.",
+      "Đưa tay trở về phía trước."
+    ],
+    "mistakes": [
+      "Nắm tay quá hẹp.",
+      "Ưỡn lưng dưới."
+    ],
+    "cues": [
+      "Nắm rộng, tay thẳng"
+    ]
+  },
+  "ex_frog_stretch": {
+    "name": "Frog Stretch",
+    "aliases": ["Tư thế con ếch", "Giãn háng kiểu ếch"],
+    "setup": [
+      "Quỳ bốn chân và trượt hai gối mở rộng ra.",
+      "Giữ cổ chân thẳng hàng với gối."
+    ],
+    "execution": [
+      "Đẩy hông lùi về sau thật chậm đến khi thấy căng ở đùi trong.",
+      "Giữ và hít thở."
+    ],
+    "mistakes": [
+      "Ép gối mở quá rộng.",
+      "Ưỡn lưng."
+    ],
+    "cues": [
+      "Lùi về thật chậm"
+    ]
+  },
+  "ex_cross_body_shoulder_stretch": {
+    "name": "Cross-Body Shoulder Stretch",
+    "aliases": ["Giãn vai kéo tay ngang ngực", "Giãn vai sau"],
+    "setup": [
+      "Đưa một tay thẳng ngang qua ngực.",
+      "Dùng tay kia giữ phía trên khuỷu tay."
+    ],
+    "execution": [
+      "Nhẹ nhàng kéo tay sát vào ngực hơn.",
+      "Giữ, rồi đổi bên."
+    ],
+    "mistakes": [
+      "Nhún vai.",
+      "Vặn thân người."
+    ],
+    "cues": [
+      "Vai hạ xuống"
+    ]
+  },
+  "ex_overhead_triceps_stretch": {
+    "name": "Overhead Triceps Stretch",
+    "aliases": ["Giãn tay sau", "Giãn cơ tay sau qua đầu"],
+    "setup": [
+      "Đưa một tay lên qua đầu và gập khuỷu để bàn tay thả xuống sau đầu.",
+      "Dùng tay kia giữ khuỷu tay."
+    ],
+    "execution": [
+      "Nhẹ nhàng kéo khuỷu tay về phía sau đầu.",
+      "Giữ, rồi đổi bên."
+    ],
+    "mistakes": [
+      "Ưỡn lưng.",
+      "Kéo mạnh khuỷu tay."
+    ],
+    "cues": [
+      "Kéo thật nhẹ"
+    ]
+  },
+  "ex_jefferson_curl": {
+    "name": "Jefferson Curl",
+    "aliases": ["Cuộn cột sống Jefferson", "Gập người cuộn lưng"],
+    "setup": [
+      "Đứng trên bục, cầm một tạ đơn rất nhẹ.",
+      "Giữ hai chân thẳng."
+    ],
+    "execution": [
+      "Thu cằm và cuộn người xuống chậm từng đốt sống, để tạ hạ xuống qua mũi chân.",
+      "Cuộn người lên lại thật chậm."
+    ],
+    "mistakes": [
+      "Dùng tạ nặng.",
+      "Làm quá vội."
+    ],
+    "cues": [
+      "Cuộn chậm"
+    ],
+    "safety": "Bắt đầu không tạ hoặc tạ rất nhẹ, bỏ qua nếu bạn đau lưng hoặc từng chấn thương đĩa đệm, và không bao giờ tập đến kiệt sức."
+  },
+  "ex_deep_squat_hold": {
+    "name": "Deep Squat Hold",
+    "aliases": ["Squat Hold", "Giữ squat sâu", "Ngồi xổm giữ"],
+    "setup": [
+      "Đứng hai chân rộng bằng vai, mũi chân hơi xoay ra ngoài.",
+      "Vịn vào chỗ tựa nếu cần."
+    ],
+    "execution": [
+      "Ngồi xuống sâu nhất có thể với gót chạm sàn.",
+      "Dùng khuỷu tay đẩy gối ra ngoài và giữ."
+    ],
+    "mistakes": [
+      "Gót bị nhấc lên.",
+      "Để lưng sụp xuống."
+    ],
+    "cues": [
+      "Gót ghim, ngực mở"
+    ]
+  },
+  "ex_knee_to_wall_ankle_mobilization": {
+    "name": "Knee-to-Wall Ankle Mobilization",
+    "aliases": ["Ankle Dorsiflexion Drill", "Gối chạm tường", "Linh hoạt cổ chân"],
+    "setup": [
+      "Quỳ một gối đối diện tường, bàn chân trước cách tường vài centimet.",
+      "Giữ gót chạm sàn."
+    ],
+    "execution": [
+      "Đẩy gối trước về phía tường, đi qua mũi chân.",
+      "Trở về và lặp lại."
+    ],
+    "mistakes": [
+      "Nhấc gót.",
+      "Để gối đổ vào trong."
+    ],
+    "cues": [
+      "Gót chạm sàn"
+    ]
+  },
+  "ex_cobra_stretch": {
+    "name": "Cobra Stretch",
+    "aliases": ["Cobra Pose", "Tư thế rắn hổ mang", "Giãn bụng rắn hổ mang"],
+    "setup": [
+      "Nằm sấp, tay đặt dưới vai.",
+      "Giữ hông áp sàn."
+    ],
+    "execution": [
+      "Nhẹ nhàng đẩy ngực lên trong khi hông vẫn áp sàn.",
+      "Giữ và hít thở."
+    ],
+    "mistakes": [
+      "Nhún vai.",
+      "Ép đến mức đau lưng dưới."
+    ],
+    "cues": [
+      "Kéo dài cột sống"
+    ]
+  },
+  "ex_supine_hamstring_band_stretch": {
+    "name": "Supine Hamstring Band Stretch",
+    "aliases": ["Giãn đùi sau nằm với dây", "Nằm ngửa giãn đùi sau"],
+    "setup": [
+      "Nằm ngửa, vòng dây quanh một bàn chân.",
+      "Giữ chân kia duỗi phẳng."
+    ],
+    "execution": [
+      "Nâng thẳng chân có dây lên đến khi thấy căng.",
+      "Giữ, rồi đổi bên."
+    ],
+    "mistakes": [
+      "Gập gối.",
+      "Nhấc hông lên."
+    ],
+    "cues": [
+      "Chân thẳng"
+    ]
+  },
+  "ex_lying_spinal_twist": {
+    "name": "Lying Spinal Twist",
+    "aliases": ["Supine Twist", "Vặn cột sống nằm ngửa", "Nằm vặn người"],
+    "setup": [
+      "Nằm ngửa và kéo một gối về phía ngực.",
+      "Dang rộng hai tay."
+    ],
+    "execution": [
+      "Thả gối đang co đổ ngang qua người.",
+      "Giữ, rồi đổi bên."
+    ],
+    "mistakes": [
+      "Nhấc vai lên.",
+      "Ép gối xuống."
+    ],
+    "cues": [
+      "Vai áp sàn"
+    ]
+  },
+  "ex_inchworm": {
+    "name": "Inchworm",
+    "aliases": ["Hand Walkout", "Sâu đo", "Bò tay ra plank"],
+    "setup": [
+      "Đứng thẳng, hai chân rộng bằng hông.",
+      "Với tay xuống sàn, chỉ chùng gối khi cần."
+    ],
+    "execution": [
+      "Bò tay về trước đến tư thế plank cao.",
+      "Bò tay về lại và đứng lên."
+    ],
+    "mistakes": [
+      "Hông võng xuống khi ở tư thế plank.",
+      "Làm quá vội."
+    ],
+    "cues": [
+      "Chân thẳng hết mức"
+    ]
+  }
+}

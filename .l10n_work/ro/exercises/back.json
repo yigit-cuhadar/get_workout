@@ -1,0 +1,1218 @@
+{
+ "ex_pull_up": {
+  "name": "Pull-Up",
+  "aliases": [
+   "Pullup",
+   "Overhand Pull-Up",
+   "Weighted Pull-Up",
+   "Tracțiuni la bară",
+   "Tracțiuni priză pronată"
+  ],
+  "setup": [
+   "Apucă bara cu palmele spre înainte, mâinile puțin mai larg decât umerii.",
+   "Atârnă cu brațele întinse și contractă abdomenul."
+  ],
+  "execution": [
+   "Trage omoplații în jos, apoi trage pieptul spre bară.",
+   "Urcă până când bărbia trece peste bară.",
+   "Coboară complet, până la brațe întinse."
+  ],
+  "mistakes": [
+   "Lovituri din picioare sau balans ca să urci.",
+   "Oprirea înainte de brațe întinse, jos.",
+   "Întinderea bărbiei în față în loc să ridici pieptul."
+  ],
+  "cues": [
+   "Coatele spre buzunare",
+   "Pieptul la bară"
+  ]
+ },
+ "ex_barbell_row": {
+  "name": "Barbell Row",
+  "aliases": [
+   "Bent-Over Row",
+   "Barbell Bent-Over Row",
+   "BB Row",
+   "Ramat cu bara",
+   "Ramat din aplecat cu haltera"
+  ],
+  "setup": [
+   "Ține bara cu priză pronată, cu mâinile puțin în afara genunchilor.",
+   "Apleacă-te din șolduri până când trunchiul ajunge la circa 45 de grade sau mai jos.",
+   "Ține spatele drept și genunchii ușor îndoiți."
+  ],
+  "execution": [
+   "Trage bara spre coastele de jos, ducând coatele în spate.",
+   "Strânge omoplații unul spre altul sus.",
+   "Coboară bara până când brațele sunt întinse."
+  ],
+  "mistakes": [
+   "Ridicarea trunchiului tot mai mult la fiecare repetare.",
+   "Rotunjirea zonei lombare.",
+   "Smulgerea greutății din șolduri."
+  ],
+  "safety": "Ține spatele drept; poziția asta încarcă puternic zona lombară.",
+  "cues": [
+   "Spatele drept",
+   "Coatele în spate, nu în lateral"
+  ]
+ },
+ "ex_lat_pulldown": {
+  "name": "Lat Pulldown",
+  "aliases": [
+   "Wide-Grip Lat Pulldown",
+   "Cable Pulldown",
+   "Pulldown",
+   "Tras la helcometru",
+   "Helcometru priză largă"
+  ],
+  "setup": [
+   "Reglează perna pentru coapse astfel încât picioarele să fie blocate.",
+   "Apucă bara mai larg decât umerii, cu palmele spre înainte.",
+   "Stai drept, ușor lăsat pe spate."
+  ],
+  "execution": [
+   "Trage bara spre partea de sus a pieptului, ducând coatele în jos.",
+   "Fă o pauză, apoi lasă bara să urce până când brațele sunt întinse."
+  ],
+  "mistakes": [
+   "Tragerea barei la ceafă.",
+   "Lăsarea mult pe spate, care transformă mișcarea în ramat.",
+   "Greutatea care îți smucește brațele în sus."
+  ],
+  "cues": [
+   "Coatele jos, spre coaste",
+   "Pieptul sus"
+  ]
+ },
+ "ex_seated_cable_row": {
+  "name": "Seated Cable Row",
+  "aliases": [
+   "Cable Row",
+   "Low Row",
+   "Seated Row",
+   "Ramat la helcometru",
+   "Ramat din șezut la scripete"
+  ],
+  "setup": [
+   "Așază-te la aparatul de ramat, cu tălpile pe platformă și genunchii ușor îndoiți.",
+   "Ține mânerul cu brațele întinse și stai drept."
+  ],
+  "execution": [
+   "Trage mânerul spre abdomen, cu trunchiul nemișcat.",
+   "Strânge omoplații unul spre altul.",
+   "Lasă mânerul să meargă în față până când brațele sunt întinse și umerii se întind și ei."
+  ],
+  "mistakes": [
+   "Legănarea trunchiului înainte și înapoi.",
+   "Rotunjirea spatelui în partea din față a mișcării."
+  ],
+  "cues": [
+   "Stai drept",
+   "Trage spre buric"
+  ]
+ },
+ "ex_chin_up": {
+  "name": "Chin-Up",
+  "aliases": [
+   "Chinup",
+   "Underhand Pull-Up",
+   "Weighted Chin-Up",
+   "Tracțiuni priză supinată",
+   "Tracțiuni cu palmele spre tine"
+  ],
+  "setup": [
+   "Apucă bara cu palmele spre tine, mâinile cam la lățimea umerilor.",
+   "Atârnă cu brațele întinse și contractă abdomenul."
+  ],
+  "execution": [
+   "Trage până când bărbia trece de bară.",
+   "Coboară încet, până la brațe întinse."
+  ],
+  "mistakes": [
+   "Repetări pe jumătate.",
+   "Balansarea picioarelor pentru elan."
+  ],
+  "cues": [
+   "Pieptul la bară",
+   "Atârnare completă mereu"
+  ]
+ },
+ "ex_one_arm_dumbbell_row": {
+  "name": "One-Arm Dumbbell Row",
+  "aliases": [
+   "Single-Arm Dumbbell Row",
+   "DB Row",
+   "One-Arm DB Row",
+   "Ramat cu gantera",
+   "Ramat cu o mână la bancă"
+  ],
+  "setup": [
+   "Sprijină un genunchi și mâna de aceeași parte pe bancă.",
+   "Ține o ganteră în cealaltă mână, cu brațul întins.",
+   "Ține spatele drept și paralel cu solul."
+  ],
+  "execution": [
+   "Trage gantera spre șold, cu cotul aproape de corp.",
+   "Coboar-o până când brațul e întins și umărul se întinde."
+  ],
+  "mistakes": [
+   "Răsucirea trunchiului ca să ridici greutatea.",
+   "Tragerea spre piept în loc de șold."
+  ],
+  "cues": [
+   "Cotul spre șold",
+   "Umerii paraleli cu solul"
+  ]
+ },
+ "ex_dumbbell_shrug": {
+  "name": "Dumbbell Shrug",
+  "aliases": [
+   "DB Shrug",
+   "Ridicări de umeri cu gantere",
+   "Shrug cu gantere"
+  ],
+  "setup": [
+   "Stai drept cu câte o ganteră în fiecare mână, pe lângă corp.",
+   "Lasă brațele să atârne drept, cu palmele spre interior."
+  ],
+  "execution": [
+   "Ridică umerii drept în sus, spre urechi.",
+   "Menține o secundă sus, apoi coboară încet."
+  ],
+  "mistakes": [
+   "Rotirea umerilor în cerc.",
+   "Îndoirea coatelor ca să ajuți."
+  ],
+  "cues": [
+   "Drept sus, drept jos"
+  ]
+ },
+ "ex_barbell_shrug": {
+  "name": "Barbell Shrug",
+  "aliases": [
+   "BB Shrug",
+   "Ridicări de umeri cu bara",
+   "Shrug cu haltera"
+  ],
+  "setup": [
+   "Ține bara în fața coapselor, cu priză pronată, mâinile puțin în afara șoldurilor.",
+   "Stai drept, cu brațele întinse."
+  ],
+  "execution": [
+   "Ridică umerii drept în sus, cât de sus poți.",
+   "Fă o pauză, apoi coboară bara încet."
+  ],
+  "mistakes": [
+   "Rotirea umerilor.",
+   "Elanul luat din genunchi."
+  ],
+  "cues": [
+   "Umerii spre urechi"
+  ]
+ },
+ "ex_back_extension": {
+  "name": "Back Extension",
+  "aliases": [
+   "Hyperextension",
+   "45-Degree Back Extension",
+   "Roman Chair Back Extension",
+   "Hiperextensii",
+   "Extensii lombare"
+  ],
+  "setup": [
+   "Reglează perna chiar sub oasele șoldului și prinde călcâiele sub pernițele pentru picioare.",
+   "Încrucișează brațele pe piept sau ține un disc la piept pentru greutate în plus."
+  ],
+  "execution": [
+   "Coboară trunchiul îndoind din șolduri până simți întinderea în femurali.",
+   "Ridică trunchiul până când corpul e în linie dreaptă."
+  ],
+  "mistakes": [
+   "Arcuirea mult peste linia dreaptă, sus.",
+   "Perna reglată atât de sus încât șoldurile nu se pot îndoi."
+  ],
+  "cues": [
+   "Pliază din șolduri",
+   "Oprește-te în linie dreaptă"
+  ]
+ },
+ "ex_t_bar_row": {
+  "name": "T-Bar Row",
+  "aliases": [
+   "Landmine Row",
+   "T Bar Row",
+   "Ramat la bara T",
+   "Ramat la landmine"
+  ],
+  "setup": [
+   "Încarcă un capăt al unei bare fixate în landmine și încalec-o.",
+   "Prinde un mâner în V sub bară, lângă discuri.",
+   "Apleacă-te până când trunchiul e la circa 45 de grade, cu spatele drept."
+  ],
+  "execution": [
+   "Trage mânerul spre piept, ducând coatele în spate.",
+   "Coboară până când brațele sunt întinse."
+  ],
+  "mistakes": [
+   "Rotunjirea zonei lombare.",
+   "Folosirea picioarelor ca să smulgi greutatea."
+  ],
+  "safety": "Ține spatele drept; poziția asta încarcă puternic zona lombară.",
+  "cues": [
+   "Pieptul mândru",
+   "Trage spre stern"
+  ]
+ },
+ "ex_close_grip_lat_pulldown": {
+  "name": "Close-Grip Lat Pulldown",
+  "aliases": [
+   "V-Bar Pulldown",
+   "Neutral-Grip Pulldown",
+   "Tras la helcometru priză îngustă",
+   "Helcometru cu mâner V"
+  ],
+  "setup": [
+   "Prinde un mâner în V și așază-te cu coapsele sub pernă.",
+   "Ține mânerul cu palmele față în față."
+  ],
+  "execution": [
+   "Trage mânerul spre partea de sus a pieptului, lăsându-te ușor pe spate.",
+   "Lasă-l să urce până când brațele sunt întinse."
+  ],
+  "mistakes": [
+   "Tragerea doar din brațe.",
+   "Legănarea trunchiului."
+  ],
+  "cues": [
+   "Coatele strânse și în jos"
+  ]
+ },
+ "ex_machine_assisted_pull_up": {
+  "name": "Machine-Assisted Pull-Up",
+  "aliases": [
+   "Assisted Pull-Up",
+   "Gravitron",
+   "Tracțiuni asistate la aparat",
+   "Tracțiuni asistate"
+  ],
+  "setup": [
+   "Alege greutatea de asistență; cu cât e mai mare, cu atât e mai ușor.",
+   "Îngenunchează sau stai pe platformă și apucă mânerele."
+  ],
+  "execution": [
+   "Trage pieptul în sus, spre mânere.",
+   "Coboară încet, până la brațe întinse."
+  ],
+  "mistakes": [
+   "Revenirea în arc din platformă.",
+   "Atâta asistență încât repetările nu mai cer efort."
+  ],
+  "cues": [
+   "Amplitudine completă, pieptul sus"
+  ]
+ },
+ "ex_dumbbell_bent_over_row": {
+  "name": "Dumbbell Bent-Over Row",
+  "aliases": [
+   "Two-Arm Dumbbell Row",
+   "DB Bent-Over Row",
+   "Ramat cu gantere din aplecat",
+   "Ramat cu două gantere"
+  ],
+  "setup": [
+   "Ține câte o ganteră în fiecare mână și apleacă-te din șolduri, cu genunchii relaxați.",
+   "Ține spatele drept, cu ganterele atârnând sub umeri."
+  ],
+  "execution": [
+   "Trage ambele gantere spre șolduri.",
+   "Coboară-le până când brațele sunt întinse."
+  ],
+  "mistakes": [
+   "Rotunjirea spatelui.",
+   "Ridicarea trunchiului pe parcursul setului."
+  ],
+  "cues": [
+   "Spatele drept",
+   "Trage spre șolduri"
+  ]
+ },
+ "ex_machine_row": {
+  "name": "Machine Row",
+  "aliases": [
+   "Chest-Supported Machine Row",
+   "Seated Machine Row",
+   "Ramat la aparat",
+   "Ramat cu sprijin pe piept la aparat"
+  ],
+  "setup": [
+   "Reglează scaunul astfel încât mânerele să fie la nivelul pieptului de jos.",
+   "Așază-te cu pieptul pe pernă și apucă mânerele."
+  ],
+  "execution": [
+   "Trage mânerele înapoi până când coatele trec de trunchi.",
+   "Strânge omoplații, apoi revino încet."
+  ],
+  "mistakes": [
+   "Desprinderea pieptului de pe pernă.",
+   "Ridicarea umerilor."
+  ],
+  "cues": [
+   "Pieptul pe pernă",
+   "Strânge spatele"
+  ]
+ },
+ "ex_chest_supported_dumbbell_row": {
+  "name": "Chest-Supported Dumbbell Row",
+  "aliases": [
+   "Incline Dumbbell Row",
+   "Prone Dumbbell Row",
+   "Ramat cu gantere pe banca înclinată",
+   "Ramat cu pieptul pe bancă"
+  ],
+  "setup": [
+   "Reglează banca la o înclinare mică și întinde-te pe ea cu fața în jos.",
+   "Lasă câte o ganteră să atârne din fiecare mână, sub umeri."
+  ],
+  "execution": [
+   "Trage ganterele în sus până când coatele trec de trunchi.",
+   "Coboară-le până când brațele sunt întinse."
+  ],
+  "mistakes": [
+   "Desprinderea pieptului de pe bancă.",
+   "Tragerea greutății cu bicepșii."
+  ],
+  "cues": [
+   "Pieptul rămâne jos"
+  ]
+ },
+ "ex_straight_arm_pulldown": {
+  "name": "Straight-Arm Pulldown",
+  "aliases": [
+   "Straight-Arm Cable Pulldown",
+   "Cable Pullover",
+   "Lat Pushdown",
+   "Pullover la helcometru",
+   "Tras cu brațele întinse la scripete"
+  ],
+  "setup": [
+   "Prinde o bară dreaptă sau o frânghie la scripetele de sus.",
+   "Fă un pas înapoi, apleacă-te puțin și ține bara cu brațele întinse, la nivelul ochilor."
+  ],
+  "execution": [
+   "Coboară bara în arc până la coapse, cu brațele întinse.",
+   "Las-o să urce încet înapoi, la nivelul ochilor."
+  ],
+  "mistakes": [
+   "Îndoirea coatelor, care transformă mișcarea în împins triceps.",
+   "Ridicarea umerilor."
+  ],
+  "cues": [
+   "Brațele lungi",
+   "Împinge spre coapse"
+  ]
+ },
+ "ex_inverted_row": {
+  "name": "Inverted Row",
+  "aliases": [
+   "Bodyweight Row",
+   "Australian Pull-Up",
+   "Tracțiuni australiene",
+   "Ramat inversat"
+  ],
+  "setup": [
+   "Pune o bară în rack sau la Smith, cam la înălțimea taliei.",
+   "Atârnă sub ea cu brațele întinse și călcâiele pe sol, corpul drept."
+  ],
+  "execution": [
+   "Trage pieptul la bară.",
+   "Coboară până când brațele sunt întinse."
+  ],
+  "mistakes": [
+   "Șoldurile lăsate în jos.",
+   "Întinderea bărbiei în loc de piept."
+  ],
+  "cues": [
+   "Corpul drept",
+   "Pieptul la bară"
+  ]
+ },
+ "ex_neutral_grip_pull_up": {
+  "name": "Neutral-Grip Pull-Up",
+  "aliases": [
+   "Hammer-Grip Pull-Up",
+   "Parallel-Grip Pull-Up",
+   "Tracțiuni priză neutră",
+   "Tracțiuni cu palmele față în față"
+  ],
+  "setup": [
+   "Apucă mânerele paralele cu palmele față în față.",
+   "Atârnă cu brațele întinse."
+  ],
+  "execution": [
+   "Trage până când bărbia trece peste mânere.",
+   "Coboară complet."
+  ],
+  "mistakes": [
+   "Kipping.",
+   "Scurtarea părții de jos a repetării."
+  ],
+  "cues": [
+   "Pieptul sus, coatele jos"
+  ]
+ },
+ "ex_wide_grip_pull_up": {
+  "name": "Wide-Grip Pull-Up",
+  "aliases": [
+   "Wide Pull-Up",
+   "Tracțiuni priză largă",
+   "Tracțiuni largi"
+  ],
+  "setup": [
+   "Apucă bara mult mai larg decât umerii, cu palmele spre înainte.",
+   "Atârnă cu brațele întinse și contractă abdomenul."
+  ],
+  "execution": [
+   "Trage pieptul spre bară până când bărbia trece de ea.",
+   "Coboară controlat, până la brațe întinse."
+  ],
+  "mistakes": [
+   "Priza atât de largă încât amplitudinea devine minusculă.",
+   "Balansul."
+  ],
+  "cues": [
+   "Coatele în jos și în spate"
+  ]
+ },
+ "ex_pendlay_row": {
+  "name": "Pendlay Row",
+  "aliases": [
+   "Dead-Stop Row",
+   "Ramat Pendlay",
+   "Ramat cu oprire la sol"
+  ],
+  "setup": [
+   "Pune bara pe sol și apleacă-te până când trunchiul e aproape paralel cu solul.",
+   "Apucă bara puțin mai larg decât umerii, cu spatele drept."
+  ],
+  "execution": [
+   "Trage bara exploziv spre partea de jos a pieptului.",
+   "Pune-o înapoi pe sol și las-o să se așeze înainte de repetarea următoare."
+  ],
+  "mistakes": [
+   "Ridicarea trunchiului odată cu bara.",
+   "Rotunjirea spatelui ca să ajungi la bară."
+  ],
+  "safety": "Ține spatele drept; poziția asta încarcă puternic zona lombară.",
+  "cues": [
+   "Trunchiul nemișcat",
+   "Reia de pe sol"
+  ]
+ },
+ "ex_superman": {
+  "name": "Superman",
+  "aliases": [
+   "Prone Back Extension",
+   "Superman Raise",
+   "Extensii lombare pe burtă",
+   "Exercițiul superman"
+  ],
+  "setup": [
+   "Întinde-te pe burtă, cu brațele întinse deasupra capului și picioarele drepte.",
+   "Ține fruntea chiar deasupra solului."
+  ],
+  "execution": [
+   "Ridică deodată brațele, pieptul și picioarele câțiva centimetri de pe sol.",
+   "Menține cât o respirație, apoi coboară încet."
+  ],
+  "mistakes": [
+   "Ridicarea forțată a capului ca să privești înainte.",
+   "Ridicarea prin balans în loc de contracție."
+  ],
+  "cues": [
+   "Lung și jos",
+   "Strânge fesierii"
+  ]
+ },
+ "ex_reverse_grip_lat_pulldown": {
+  "name": "Reverse-Grip Lat Pulldown",
+  "aliases": [
+   "Underhand Lat Pulldown",
+   "Supinated Pulldown",
+   "Tras la helcometru priză supinată",
+   "Helcometru priză inversă"
+  ],
+  "setup": [
+   "Așază-te cu coapsele sub pernă.",
+   "Apucă bara cam la lățimea umerilor, cu palmele spre tine."
+  ],
+  "execution": [
+   "Trage bara spre partea de sus a pieptului.",
+   "Las-o să revină până când brațele sunt întinse."
+  ],
+  "mistakes": [
+   "Lăsarea mult pe spate.",
+   "Coatele deschise în lateral."
+  ],
+  "cues": [
+   "Coatele spre coaste"
+  ]
+ },
+ "ex_negative_pull_up": {
+  "name": "Negative Pull-Up",
+  "aliases": [
+   "Eccentric Pull-Up",
+   "Pull-Up Negative",
+   "Tracțiuni negative",
+   "Tracțiuni excentrice"
+  ],
+  "setup": [
+   "Folosește o cutie sau un salt ca să ajungi cu bărbia peste bară.",
+   "Apucă bara cu palmele spre înainte, la lățimea umerilor."
+  ],
+  "execution": [
+   "Coboară cât de încet poți, țintind trei până la cinci secunde.",
+   "Urcă din nou pe cutie și repetă."
+  ],
+  "mistakes": [
+   "Căderea rapidă în jumătatea de jos.",
+   "Umerii care se ridică spre urechi jos."
+  ],
+  "cues": [
+   "Lent până jos"
+  ]
+ },
+ "ex_underhand_barbell_row": {
+  "name": "Underhand Barbell Row",
+  "aliases": [
+   "Reverse-Grip Barbell Row",
+   "Yates Row",
+   "Ramat cu bara priză supinată",
+   "Ramat Yates"
+  ],
+  "setup": [
+   "Ține bara cu palmele spre înainte, mâinile la lățimea umerilor.",
+   "Apleacă-te la circa 45 de grade, cu spatele drept."
+  ],
+  "execution": [
+   "Trage bara spre partea de jos a abdomenului, cu coatele aproape de corp.",
+   "Coboară până când brațele sunt întinse."
+  ],
+  "mistakes": [
+   "Smulgerea din șolduri.",
+   "Tragerea greutății cu bicepșii."
+  ],
+  "safety": "Ține spatele drept și nu smuci bara; ramatul greu cu priză supinată solicită zona lombară și tendonul bicepsului.",
+  "cues": [
+   "Coatele aproape",
+   "Trage spre abdomen"
+  ]
+ },
+ "ex_band_assisted_pull_up": {
+  "name": "Band-Assisted Pull-Up",
+  "aliases": [
+   "Banded Pull-Up",
+   "Tracțiuni asistate cu banda elastică",
+   "Tracțiuni cu elastic"
+  ],
+  "setup": [
+   "Prinde o bandă elastică de bară și pune un genunchi sau o talpă în ea.",
+   "Apucă bara puțin mai larg decât umerii și atârnă."
+  ],
+  "execution": [
+   "Trage bărbia peste bară.",
+   "Coboară încet, până la brațe întinse."
+  ],
+  "mistakes": [
+   "Banda care te aruncă în sus din poziția de jos.",
+   "Folosirea la nesfârșit a aceleiași benzi groase."
+  ],
+  "cues": [
+   "Controlează partea de jos",
+   "Pieptul la bară"
+  ]
+ },
+ "ex_suspension_trainer_row": {
+  "name": "Suspension Trainer Row",
+  "aliases": [
+   "TRX Row",
+   "Suspension Row",
+   "Ramat la TRX",
+   "Ramat cu chingi"
+  ],
+  "setup": [
+   "Stai cu fața spre punctul de prindere, cu câte un mâner în fiecare mână.",
+   "Avansează cu picioarele și lasă-te pe spate, cu brațele întinse și corpul drept."
+  ],
+  "execution": [
+   "Trage pieptul spre mânere.",
+   "Coboară până când brațele sunt întinse."
+  ],
+  "mistakes": [
+   "Șoldurile lăsate în jos.",
+   "Ridicarea umerilor."
+  ],
+  "cues": [
+   "Corpul drept"
+  ]
+ },
+ "ex_scapular_pull_up": {
+  "name": "Scapular Pull-Up",
+  "aliases": [
+   "Scap Pull-Up",
+   "Tracțiuni scapulare",
+   "Retracții scapulare la bară"
+  ],
+  "setup": [
+   "Atârnă de bară cu brațele întinse.",
+   "Lasă umerii să urce spre urechi."
+  ],
+  "execution": [
+   "Fără să îndoi brațele, trage omoplații în jos, ca să urce corpul câțiva centimetri.",
+   "Revino într-o atârnare relaxată."
+  ],
+  "mistakes": [
+   "Îndoirea coatelor.",
+   "Balansarea picioarelor."
+  ],
+  "cues": [
+   "Brațele întinse, umerii jos"
+  ]
+ },
+ "ex_ring_row": {
+  "name": "Ring Row",
+  "aliases": [
+   "Ring Inverted Row",
+   "Ramat la inele",
+   "Tracțiuni australiene la inele"
+  ],
+  "setup": [
+   "Reglează inelele cam la înălțimea taliei și apucă câte unul în fiecare mână.",
+   "Avansează cu picioarele și lasă-te pe spate, cu corpul drept."
+  ],
+  "execution": [
+   "Trage pieptul spre inele, rotind palmele spre interior pe măsură ce urci.",
+   "Coboară până când brațele sunt întinse."
+  ],
+  "mistakes": [
+   "Șoldurile lăsate în jos.",
+   "Depărtarea mult a inelelor."
+  ],
+  "cues": [
+   "Corpul drept",
+   "Inelele spre coaste"
+  ]
+ },
+ "ex_close_grip_chin_up": {
+  "name": "Close-Grip Chin-Up",
+  "aliases": [
+   "Narrow Chin-Up",
+   "Tracțiuni supinate cu priză îngustă",
+   "Tracțiuni cu mâinile apropiate"
+  ],
+  "setup": [
+   "Apucă bara cu palmele spre tine și mâinile la câțiva centimetri una de alta.",
+   "Atârnă cu brațele întinse."
+  ],
+  "execution": [
+   "Trage până când bărbia trece de bară, cu coatele în fața corpului.",
+   "Coboară până la brațe întinse."
+  ],
+  "mistakes": [
+   "Repetări pe jumătate în partea de jos.",
+   "Balansul."
+  ],
+  "cues": [
+   "Coatele în față și în jos"
+  ]
+ },
+ "ex_bar_muscle_up": {
+  "name": "Bar Muscle-Up",
+  "aliases": [
+   "Muscle-Up",
+   "Muscle-up la bară",
+   "Ridicare în sprijin la bară"
+  ],
+  "setup": [
+   "Apucă bara cu palmele spre înainte, puțin mai îngust decât la tracțiuni.",
+   "Atârnă și pornește un balans mic, controlat."
+  ],
+  "execution": [
+   "Trage exploziv spre șolduri, aducând bara jos pe piept.",
+   "Apleacă pieptul peste bară în timp ce rotești încheieturile peste ea.",
+   "Împinge până la brațe întinse deasupra barei."
+  ],
+  "mistakes": [
+   "Tragerea drept în sus spre bărbie în loc de spre șolduri.",
+   "Trecerea unui braț peste bară înaintea celuilalt."
+  ],
+  "safety": "Fă întâi tracțiuni și flotări la paralele stricte, controlate, înainte să încerci muscle-up.",
+  "cues": [
+   "Trage spre șolduri",
+   "Pieptul peste bară"
+  ]
+ },
+ "ex_single_arm_cable_row": {
+  "name": "Single-Arm Cable Row",
+  "aliases": [
+   "One-Arm Cable Row",
+   "Ramat cu o mână la helcometru",
+   "Ramat unilateral la scripete"
+  ],
+  "setup": [
+   "Prinde un mâner simplu la scripetele de jos sau de la mijloc.",
+   "Stai așezat sau în picioare cu fața spre el și ține mânerul cu brațul întins."
+  ],
+  "execution": [
+   "Trage mânerul spre lateral, ducând cotul în spate.",
+   "Lasă-l să revină încet, întinzând umărul în față."
+  ],
+  "mistakes": [
+   "Răsucirea trunchiului ca să miști greutatea.",
+   "Ridicarea umărului."
+  ],
+  "cues": [
+   "Cotul spre șold"
+  ]
+ },
+ "ex_band_lat_pulldown": {
+  "name": "Band Lat Pulldown",
+  "aliases": [
+   "Resistance Band Pulldown",
+   "Tras cu banda elastică pentru dorsali",
+   "Helcometru cu elastic"
+  ],
+  "setup": [
+   "Fixează banda sus, de exemplu peste o ușă sau o bară.",
+   "Îngenunchează cu fața spre ea și ține capetele cu brațele întinse deasupra capului."
+  ],
+  "execution": [
+   "Trage mâinile în jos spre umeri, ducând coatele pe lângă corp.",
+   "Lasă brațele să urce încet."
+  ],
+  "mistakes": [
+   "Aplecarea în față din talie.",
+   "Banda care îți smucește brațele în sus."
+  ],
+  "cues": [
+   "Coatele jos, spre coaste"
+  ]
+ },
+ "ex_band_seated_row": {
+  "name": "Band Seated Row",
+  "aliases": [
+   "Resistance Band Row",
+   "Ramat cu banda elastică",
+   "Ramat din șezut cu elastic"
+  ],
+  "setup": [
+   "Așază-te cu picioarele întinse și petrece banda pe după tălpi.",
+   "Ține capetele cu brațele întinse și stai drept."
+  ],
+  "execution": [
+   "Trage mâinile spre talie, strângând omoplații.",
+   "Revino încet."
+  ],
+  "mistakes": [
+   "Lăsarea pe spate ca să tragi.",
+   "Rotunjirea spatelui la început."
+  ],
+  "cues": [
+   "Stai drept",
+   "Strânge spatele"
+  ]
+ },
+ "ex_seal_row": {
+  "name": "Seal Row",
+  "aliases": [
+   "Bench Row",
+   "Ramat culcat pe bancă",
+   "Ramat cu bara pe bancă înaltă"
+  ],
+  "setup": [
+   "Ridică o bancă plată pe suporturi, ca brațele să atârne întinse fără ca bara să atingă solul.",
+   "Întinde-te pe burtă, cu bara sub tine."
+  ],
+  "execution": [
+   "Trage bara până sub bancă.",
+   "Coboar-o până când brațele sunt întinse."
+  ],
+  "mistakes": [
+   "Desprinderea pieptului de pe bancă.",
+   "O bancă prea joasă pentru întindere completă."
+  ],
+  "cues": [
+   "Pieptul lipit de bancă"
+  ]
+ },
+ "ex_wide_grip_seated_cable_row": {
+  "name": "Wide-Grip Seated Cable Row",
+  "aliases": [
+   "Wide Cable Row",
+   "Upper-Back Row",
+   "Ramat la helcometru priză largă",
+   "Ramat pentru spatele superior"
+  ],
+  "setup": [
+   "Prinde o bară dreaptă lungă la scripetele de jos.",
+   "Stai drept și apucă bara mai larg decât umerii."
+  ],
+  "execution": [
+   "Trage bara spre partea de jos a pieptului, cu coatele deschise la circa 60 de grade.",
+   "Strânge spatele superior, apoi revino încet."
+  ],
+  "mistakes": [
+   "Legănarea trunchiului.",
+   "Ridicarea umerilor."
+  ],
+  "cues": [
+   "Coatele larg, strânge spatele"
+  ]
+ },
+ "ex_meadows_row": {
+  "name": "Meadows Row",
+  "aliases": [
+   "Ramat Meadows",
+   "Ramat lateral la landmine"
+  ],
+  "setup": [
+   "Stai lateral față de capătul unei bare landmine, cu picioarele decalate.",
+   "Apleacă-te și apucă capătul gros al barei cu priză pronată."
+  ],
+  "execution": [
+   "Trage bara în sus și înapoi, spre șold.",
+   "Coboară până când brațul e întins."
+  ],
+  "mistakes": [
+   "Rotirea trunchiului.",
+   "Rotunjirea spatelui."
+  ],
+  "cues": [
+   "Cotul sus și în spate"
+  ]
+ },
+ "ex_kettlebell_row": {
+  "name": "Kettlebell Row",
+  "aliases": [
+   "Single-Arm Kettlebell Row",
+   "Ramat cu kettlebell",
+   "Ramat cu o mână cu kettlebell"
+  ],
+  "setup": [
+   "Stai cu picioarele decalate și sprijină o mână pe coapsa din față sau pe o bancă.",
+   "Ține un kettlebell în cealaltă mână, cu brațul întins."
+  ],
+  "execution": [
+   "Trage kettlebell-ul spre șold.",
+   "Coboară-l încet până când brațul e întins."
+  ],
+  "mistakes": [
+   "Răsucirea ca să ridici.",
+   "Rotunjirea spatelui superior."
+  ],
+  "cues": [
+   "Cotul spre șold"
+  ]
+ },
+ "ex_back_extension_machine": {
+  "name": "Back Extension Machine",
+  "aliases": [
+   "Seated Back Extension",
+   "Aparat de extensii lombare",
+   "Extensii lombare din șezut"
+  ],
+  "setup": [
+   "Reglează aparatul astfel încât perna să stea pe partea de sus a spatelui.",
+   "Prinde centura sau suportul pentru picioare și stai drept."
+  ],
+  "execution": [
+   "Împinge înapoi în pernă extinzând coloana și șoldurile.",
+   "Revino încet la start."
+  ],
+  "mistakes": [
+   "Folosirea elanului.",
+   "Aruncarea capului pe spate."
+  ],
+  "cues": [
+   "Lent și controlat"
+  ]
+ },
+ "ex_single_arm_kneeling_lat_pulldown": {
+  "name": "Single-Arm Kneeling Lat Pulldown",
+  "aliases": [
+   "One-Arm Pulldown",
+   "Tras la helcometru cu o mână din genunchi",
+   "Helcometru unilateral"
+  ],
+  "setup": [
+   "Prinde un mâner la scripetele de sus și îngenunchează cu fața spre el.",
+   "Ține mânerul cu un braț întins deasupra capului."
+  ],
+  "execution": [
+   "Trage cotul în jos, pe lângă corp.",
+   "Lasă brațul să urce până simți întinderea în dorsal."
+  ],
+  "mistakes": [
+   "Rotirea trunchiului ca să tragi.",
+   "Oprirea prea devreme, sus."
+  ],
+  "cues": [
+   "Cotul spre șold"
+  ]
+ },
+ "ex_stability_ball_back_extension": {
+  "name": "Stability Ball Back Extension",
+  "aliases": [
+   "Ball Back Extension",
+   "Hiperextensii pe minge",
+   "Extensii lombare pe fitball"
+  ],
+  "setup": [
+   "Întinde-te cu fața în jos peste o minge de fitness, cu mingea sub șolduri.",
+   "Sprijină tălpile larg de un perete sau de sol."
+  ],
+  "execution": [
+   "Ridică pieptul până când corpul e în linie dreaptă.",
+   "Coboară încet peste minge."
+  ],
+  "mistakes": [
+   "Arcuirea prea mare, sus.",
+   "Mingea care se rostogolește."
+  ],
+  "cues": [
+   "Urcă până în linie dreaptă"
+  ]
+ },
+ "ex_flexed_arm_hang": {
+  "name": "Flexed-Arm Hang",
+  "aliases": [
+   "Chin-Up Hold",
+   "Top Hold",
+   "Menținere cu bărbia peste bară",
+   "Atârnare cu brațele îndoite"
+  ],
+  "setup": [
+   "Urcă pe o cutie sub bară și apuc-o cu palmele spre tine.",
+   "Urcă sau sari până când bărbia e peste bară."
+  ],
+  "execution": [
+   "Menține poziția de sus, cu pieptul aproape de bară.",
+   "Coboară încet când nu mai poți ține bărbia sus."
+  ],
+  "mistakes": [
+   "Sprijinirea bărbiei pe bară.",
+   "Lovituri din picioare."
+  ],
+  "cues": [
+   "Bărbia peste, pieptul sus"
+  ]
+ },
+ "ex_trap_bar_shrug": {
+  "name": "Trap Bar Shrug",
+  "aliases": [
+   "Hex Bar Shrug",
+   "Ridicări de umeri cu bara hexagonală",
+   "Shrug cu trap bar"
+  ],
+  "setup": [
+   "Intră în bara hexagonală și ridic-o cu priză neutră.",
+   "Stai drept, cu brațele întinse."
+  ],
+  "execution": [
+   "Ridică umerii drept în sus.",
+   "Menține, apoi coboară încet."
+  ],
+  "mistakes": [
+   "Îndoirea coatelor.",
+   "Rotirea umerilor."
+  ],
+  "cues": [
+   "Drept în sus"
+  ]
+ },
+ "ex_cable_shrug": {
+  "name": "Cable Shrug",
+  "aliases": [
+   "Ridicări de umeri la helcometru",
+   "Shrug la scripete"
+  ],
+  "setup": [
+   "Prinde o bară dreaptă la scripetele de jos.",
+   "Stai aproape și ține bara în fața coapselor."
+  ],
+  "execution": [
+   "Ridică umerii drept în sus și fă o pauză.",
+   "Coboară încet."
+  ],
+  "mistakes": [
+   "Lăsarea pe spate.",
+   "Repetări scurte, cu balans."
+  ],
+  "cues": [
+   "Pauză sus"
+  ]
+ },
+ "ex_swimmer": {
+  "name": "Swimmer",
+  "aliases": [
+   "Alternating Superman",
+   "Prone Swimmers",
+   "Înotătorul",
+   "Superman alternativ"
+  ],
+  "setup": [
+   "Întinde-te pe burtă, cu brațele deasupra capului și picioarele drepte.",
+   "Ridică puțin pieptul, brațele și picioarele de pe sol."
+  ],
+  "execution": [
+   "Ridică puțin mai sus brațul și piciorul opus, apoi alternează într-un ritm constant, ca la înot.",
+   "Ține totul deasupra solului până la finalul setului."
+  ],
+  "mistakes": [
+   "Ținerea respirației.",
+   "Ridicarea forțată a capului."
+  ],
+  "cues": [
+   "Bătăi mici și constante"
+  ]
+ },
+ "ex_band_single_arm_row": {
+  "name": "Band Single-Arm Row",
+  "aliases": [
+   "Resistance Band One-Arm Row",
+   "Ramat cu o mână cu banda elastică",
+   "Ramat unilateral cu elastic"
+  ],
+  "setup": [
+   "Fixează banda la înălțimea taliei.",
+   "Stai cu fața spre ea, cu picioarele decalate, ținând banda într-o mână."
+  ],
+  "execution": [
+   "Trage cotul în spate, dincolo de trunchi.",
+   "Revino încet, cu brațul întins."
+  ],
+  "mistakes": [
+   "Răsucirea trunchiului.",
+   "Umărul care se ridică."
+  ],
+  "cues": [
+   "Cotul spre șold"
+  ]
+ },
+ "ex_band_shrug": {
+  "name": "Band Shrug",
+  "aliases": [
+   "Ridicări de umeri cu banda elastică",
+   "Shrug cu elastic"
+  ],
+  "setup": [
+   "Calcă pe mijlocul benzii, cu tălpile la lățimea șoldurilor.",
+   "Ține capetele pe lângă corp, cu brațele întinse."
+  ],
+  "execution": [
+   "Ridică umerii drept în sus, împotriva benzii.",
+   "Fă o pauză și coboară încet."
+  ],
+  "mistakes": [
+   "Îndoirea coatelor.",
+   "Rotirea umerilor."
+  ],
+  "cues": [
+   "Umerii spre urechi"
+  ]
+ },
+ "ex_band_straight_arm_pulldown": {
+  "name": "Band Straight-Arm Pulldown",
+  "aliases": [
+   "Band Pullover",
+   "Pullover cu banda elastică",
+   "Tras cu brațele întinse cu elastic"
+  ],
+  "setup": [
+   "Fixează banda deasupra nivelului capului.",
+   "Fă un pas înapoi, apleacă-te puțin și ține banda cu brațele întinse în față."
+  ],
+  "execution": [
+   "Coboară mâinile în arc până la coapse.",
+   "Lasă-le să urce încet înapoi, la nivelul ochilor."
+  ],
+  "mistakes": [
+   "Îndoirea coatelor.",
+   "Ridicarea umerilor."
+  ],
+  "cues": [
+   "Brațele lungi, împinge în jos"
+  ]
+ },
+ "ex_archer_pull_up": {
+  "name": "Archer Pull-Up",
+  "aliases": [
+   "Tracțiuni arcaș",
+   "Tracțiuni archer"
+  ],
+  "setup": [
+   "Apucă bara foarte larg, cu palmele spre înainte.",
+   "Atârnă cu brațele întinse."
+  ],
+  "execution": [
+   "Trage spre o mână, în timp ce celălalt braț se întinde de-a lungul barei.",
+   "Coboară la mijloc și schimbă partea."
+  ],
+  "mistakes": [
+   "Îndoirea ambelor brațe la fel.",
+   "Balansarea corpului."
+  ],
+  "cues": [
+   "Trage spre o mână"
+  ]
+ },
+ "ex_ring_muscle_up": {
+  "name": "Ring Muscle-Up",
+  "aliases": [
+   "Muscle-up la inele",
+   "Ridicare în sprijin la inele"
+  ],
+  "setup": [
+   "Reglează inelele sus și apucă-le cu false grip, cu încheieturile peste inele.",
+   "Atârnă cu brațele întinse."
+  ],
+  "execution": [
+   "Trage inelele spre partea de jos a pieptului, lăsându-te pe spate.",
+   "Rotește repede pieptul peste inele și coboară în poziția de jos a unei flotări la paralele.",
+   "Împinge până la brațe întinse."
+  ],
+  "mistakes": [
+   "Pierderea false grip-ului.",
+   "Inelele care se depărtează în timpul tranziției."
+  ],
+  "safety": "Învață întâi flotările la inele și tracțiunile cu false grip; tranziția solicită coatele și umerii.",
+  "cues": [
+   "Inelele spre coaste",
+   "Tranziție rapidă"
+  ]
+ },
+ "ex_dip_shrug": {
+  "name": "Dip Shrug",
+  "aliases": [
+   "Scapular Dip",
+   "Shrug la paralele",
+   "Depresii scapulare la paralele"
+  ],
+  "setup": [
+   "Apucă barele paralele și sari în sprijin cu brațele întinse.",
+   "Îndoaie ușor genunchii și contractă abdomenul."
+  ],
+  "execution": [
+   "Lasă corpul să coboare, lăsând umerii să urce spre urechi.",
+   "Împinge barele în jos ca să ridici corpul la loc, cu brațele întinse."
+  ],
+  "mistakes": [
+   "Îndoirea coatelor.",
+   "Coborârea atât de jos încât te dor umerii."
+  ],
+  "cues": [
+   "Brațele întinse",
+   "Umerii departe de urechi"
+  ]
+ }
+}

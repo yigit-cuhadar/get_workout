@@ -1,0 +1,232 @@
+{
+ "ex_standing_calf_raise": {
+  "name": "Standing Calf Raise",
+  "aliases": ["Machine Calf Raise", "Standing Calf Raise Machine", "Výpony vestoje", "Výpony na stroji vestoje"],
+  "setup": [
+   "Postav se špičkami na okraj plošiny a opěrky si dej na ramena.",
+   "Narovnej nohy, kolena nech lehce povolená."
+  ],
+  "execution": [
+   "Spusť paty co nejníž do plného protažení.",
+   "Vytáhni se na špičky co nejvýš a zastav se."
+  ],
+  "mistakes": [
+   "Odrážení ve spodní pozici.",
+   "Pokrčování kolen, aby váha šla nahoru."
+  ],
+  "cues": [
+   "Protáhni, drž, zatni"
+  ]
+ },
+ "ex_seated_calf_raise": {
+  "name": "Seated Calf Raise",
+  "aliases": ["Seated Calf Machine", "Výpony vsedě", "Výpony vsedě na stroji"],
+  "setup": [
+   "Sedni si do stroje a špičky opři o plošinu.",
+   "Opěrku si pevně přitáhni na spodní část stehen."
+  ],
+  "execution": [
+   "Spusť paty do hlubokého protažení.",
+   "Vytlač se na špičky a zastav se."
+  ],
+  "mistakes": [
+   "Krátká, pérovaná opakování.",
+   "Pomáhání si rukama."
+  ],
+  "cues": [
+   "Plné protažení pokaždé"
+  ]
+ },
+ "ex_bodyweight_calf_raise": {
+  "name": "Bodyweight Calf Raise",
+  "aliases": ["Calf Raise", "Heel Raise", "Výpony na lýtka", "Výpony s vlastní vahou"],
+  "setup": [
+   "Postav se na okraj schodu s patami ve vzduchu, nebo na rovnou zem.",
+   "Drž se zdi nebo zábradlí kvůli rovnováze."
+  ],
+  "execution": [
+   "Spusť paty co nejníž.",
+   "Vytáhni se na špičky co nejvýš a zastav se."
+  ],
+  "mistakes": [
+   "Spěchání.",
+   "Přepadávání na vnější hranu chodidla."
+  ],
+  "cues": [
+   "Vysoko přes palec"
+  ]
+ },
+ "ex_single_leg_calf_raise": {
+  "name": "Single-Leg Calf Raise",
+  "aliases": ["Jednonožné výpony", "Výpony na jedné noze"],
+  "setup": [
+   "Postav se na jednu nohu na okraj schodu.",
+   "Drž se opory kvůli rovnováze."
+  ],
+  "execution": [
+   "Pomalu spusť patu.",
+   "Vytáhni se co nejvýš."
+  ],
+  "mistakes": [
+   "Pokrčování kolena kvůli odrazu.",
+   "Poloviční opakování."
+  ],
+  "cues": [
+   "Pomalu dolů, vysoko nahoru"
+  ]
+ },
+ "ex_leg_press_calf_raise": {
+  "name": "Leg Press Calf Raise",
+  "aliases": ["Calf Press", "Výpony na leg pressu", "Lýtka na legpressu"],
+  "setup": [
+   "Sedni si do leg pressu a špičky opři o spodní okraj plošiny.",
+   "Narovnej nohy, ale nezamykej kolena."
+  ],
+  "execution": [
+   "Nech plošinu stlačit špičky k tobě do protažení.",
+   "Odtlač ji špičkami."
+  ],
+  "mistakes": [
+   "Klouzání chodidel.",
+   "Pokrčování kolen."
+  ],
+  "safety": "Drž chodidla pevně, aby ti plošina nesjela ze špiček.",
+  "cues": [
+   "Tlačí špičky, kolena stojí"
+  ]
+ },
+ "ex_dumbbell_single_leg_calf_raise": {
+  "name": "Dumbbell Single-Leg Calf Raise",
+  "aliases": ["Jednonožné výpony s jednoručkou", "Výpony na jedné noze s činkou"],
+  "setup": [
+   "Vezmi jednoručku do jedné ruky a postav se na schod na nohu na stejné straně.",
+   "Druhou rukou se drž opory."
+  ],
+  "execution": [
+   "Spusť patu.",
+   "Vytáhni se vysoko a zastav se."
+  ],
+  "mistakes": [
+   "Odrážení.",
+   "Přílišné opírání o oporu."
+  ],
+  "cues": [
+   "Plný rozsah"
+  ]
+ },
+ "ex_smith_machine_calf_raise": {
+  "name": "Smith Machine Calf Raise",
+  "aliases": ["Výpony v multipressu", "Výpony na Smithově stroji"],
+  "setup": [
+   "Pod osu Smithova stroje dej kotouč nebo stupínek a postav se na něj s patami ve vzduchu.",
+   "Osu si opři o horní část zad."
+  ],
+  "execution": [
+   "Spusť paty.",
+   "Vytáhni se na špičky a zastav se."
+  ],
+  "mistakes": [
+   "Malý rozsah.",
+   "Pokrčování kolen."
+  ],
+  "cues": [
+   "Nahoře zastav"
+  ]
+ },
+ "ex_tibialis_raise": {
+  "name": "Tibialis Raise",
+  "aliases": ["Tib Raise", "Zvedání špiček u zdi", "Posilování holeně"],
+  "setup": [
+   "Opři se zády o zeď, chodidla měj asi 30 cm před ní.",
+   "Nohy drž rovné."
+  ],
+  "execution": [
+   "Přitáhni špičky k holeni co nejvýš.",
+   "Pomalu je spusť."
+  ],
+  "mistakes": [
+   "Pokrčování kolen.",
+   "Spěchání."
+  ],
+  "cues": [
+   "Špičky k holeni"
+  ]
+ },
+ "ex_seated_dumbbell_calf_raise": {
+  "name": "Seated Dumbbell Calf Raise",
+  "aliases": ["Výpony vsedě s jednoručkami", "Lýtka vsedě s činkami"],
+  "setup": [
+   "Sedni si na lavičku a špičky opři o kotouč nebo stupínek.",
+   "Jednoručky si polož na spodní část stehen."
+  ],
+  "execution": [
+   "Spusť paty.",
+   "Vytáhni se na špičky."
+  ],
+  "mistakes": [
+   "Malý rozsah.",
+   "Pomáhání si rukama."
+  ],
+  "cues": [
+   "Velké protažení"
+  ]
+ },
+ "ex_pogo_hop": {
+  "name": "Pogo Hop",
+  "aliases": ["Pogo Jump", "Ankle Hop", "Pogo skoky", "Poskoky z kotníků"],
+  "setup": [
+   "Stůj vzpřímeně, chodidla na šířku boků.",
+   "Kolena drž skoro propnutá."
+  ],
+  "execution": [
+   "Rychle se odrážej ze špiček s pevnými kotníky.",
+   "Každý kontakt se zemí ať je co nejkratší."
+  ],
+  "mistakes": [
+   "Výrazné pokrčování kolen.",
+   "Dopad na paty."
+  ],
+  "safety": "Objem zvyšuj postupně, ať šetříš Achillovy šlachy.",
+  "cues": [
+   "Rychle a pružně"
+  ]
+ },
+ "ex_band_calf_press": {
+  "name": "Band Calf Press",
+  "aliases": ["Band Plantar Flexion", "Výpony s gumou", "Propínání chodidel s gumou"],
+  "setup": [
+   "Sedni si na zem s nataženýma nohama.",
+   "Gumu si přehoď přes špičky a drž její konce."
+  ],
+  "execution": [
+   "Propni špičky od sebe proti odporu gumy.",
+   "Pomalu se vrať."
+  ],
+  "mistakes": [
+   "Pokrčování kolen.",
+   "Nechat gumu cuknout zpátky."
+  ],
+  "cues": [
+   "Propni a vrať"
+  ]
+ },
+ "ex_jump_rope": {
+  "name": "Jump Rope",
+  "aliases": ["Skipping Rope", "Švihadlo", "Skákání přes švihadlo"],
+  "setup": [
+   "Drž rukojeti švihadla ve výšce boků.",
+   "Švihadlo měj za patami."
+  ],
+  "execution": [
+   "Toč švihadlem zápěstími a přeskakuj ho po špičkách.",
+   "Skoky drž nízké a rovnoměrné."
+  ],
+  "mistakes": [
+   "Moc vysoké skoky.",
+   "Točení celou paží."
+  ],
+  "cues": [
+   "Nízko, točí zápěstí"
+  ]
+ }
+}

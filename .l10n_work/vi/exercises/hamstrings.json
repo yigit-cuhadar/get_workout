@@ -1,0 +1,479 @@
+{
+  "ex_barbell_deadlift": {
+    "name": "Barbell Deadlift",
+    "aliases": ["Deadlift", "Conventional Deadlift", "Deadlift tạ đòn", "Kéo tạ đòn từ sàn"],
+    "setup": [
+      "Đứng với thanh đòn nằm trên giữa bàn chân, hai chân rộng khoảng bằng hông.",
+      "Gập hông xuống và nắm thanh ngay bên ngoài hai chân.",
+      "Khuỵu gối đến khi ống chân chạm thanh, rồi nâng ngực và giữ lưng thẳng."
+    ],
+    "execution": [
+      "Gồng chặt bụng và đạp sàn ra xa, giữ thanh sát chân.",
+      "Khi thanh qua gối, đẩy hông ra trước để đứng thẳng.",
+      "Hạ thanh bằng cách đẩy hông ra sau trước, rồi mới khuỵu gối."
+    ],
+    "mistakes": [
+      "Cong lưng dưới.",
+      "Để thanh trôi xa khỏi chân.",
+      "Ngả người ra sau mạnh ở điểm cao nhất."
+    ],
+    "cues": [
+      "Đạp sàn ra xa",
+      "Thanh luôn sát người",
+      "Ngực mở, đẩy hông"
+    ],
+    "safety": "Giữ lưng thẳng; giảm tạ ngay khi lưng bắt đầu cong."
+  },
+  "ex_romanian_deadlift": {
+    "name": "Romanian Deadlift",
+    "aliases": ["RDL", "Barbell RDL", "Deadlift Romania", "RDL tạ đòn"],
+    "setup": [
+      "Đứng thẳng, cầm thanh đòn ở đùi với tay nắm sấp.",
+      "Hơi chùng gối."
+    ],
+    "execution": [
+      "Đẩy hông ra sau và trượt thanh xuống dọc đùi trong khi lưng vẫn thẳng.",
+      "Dừng lại khi thấy đùi sau căng mạnh, thường quanh giữa ống chân.",
+      "Đẩy hông ra trước để đứng thẳng."
+    ],
+    "mistakes": [
+      "Khuỵu gối nhiều hơn và biến thành squat.",
+      "Cong lưng để hạ thấp hơn."
+    ],
+    "cues": [
+      "Hông ra sau",
+      "Thanh sát chân"
+    ],
+    "safety": "Giữ lưng thẳng; giảm tạ ngay khi lưng bắt đầu cong."
+  },
+  "ex_lying_leg_curl": {
+    "name": "Lying Leg Curl",
+    "aliases": ["Prone Leg Curl", "Hamstring Curl", "Nằm móc đùi sau", "Máy đùi sau nằm"],
+    "setup": [
+      "Nằm sấp trên máy, gối nằm ngay ngoài mép đệm.",
+      "Chỉnh đệm nằm ngay trên gót chân."
+    ],
+    "execution": [
+      "Co gót chân về phía mông.",
+      "Hạ chậm đến khi chân gần duỗi thẳng."
+    ],
+    "mistakes": [
+      "Nhấc hông khỏi đệm.",
+      "Thả tạ xuống nhanh."
+    ],
+    "cues": [
+      "Hông áp xuống",
+      "Hạ chậm"
+    ]
+  },
+  "ex_seated_leg_curl": {
+    "name": "Seated Leg Curl",
+    "aliases": ["Seated Hamstring Curl", "Ngồi móc đùi sau", "Máy đùi sau ngồi"],
+    "setup": [
+      "Ngồi sao cho gối thẳng hàng với trục xoay của máy.",
+      "Khóa đệm đùi đè xuống chân."
+    ],
+    "execution": [
+      "Co gót chân vào dưới ghế.",
+      "Trở về chậm."
+    ],
+    "mistakes": [
+      "Trở về quá vội.",
+      "Đổ người về trước."
+    ],
+    "cues": [
+      "Siết, rồi chậm"
+    ]
+  },
+  "ex_dumbbell_romanian_deadlift": {
+    "name": "Dumbbell Romanian Deadlift",
+    "aliases": ["DB RDL", "RDL tạ đơn", "Deadlift Romania tạ đơn"],
+    "setup": [
+      "Đứng thẳng, mỗi tay cầm một tạ đơn trước đùi.",
+      "Hơi chùng gối."
+    ],
+    "execution": [
+      "Đẩy hông ra sau và hạ tạ dọc theo chân, lưng giữ thẳng.",
+      "Đẩy hông ra trước để đứng lên."
+    ],
+    "mistakes": [
+      "Cong lưng.",
+      "Ngồi xuống thay vì gập hông."
+    ],
+    "cues": [
+      "Hông ra sau, lưng thẳng"
+    ]
+  },
+  "ex_trap_bar_deadlift": {
+    "name": "Trap Bar Deadlift",
+    "aliases": ["Hex Bar Deadlift", "Deadlift thanh lục giác", "Deadlift trap bar"],
+    "setup": [
+      "Đứng giữa thanh trap bar, hai chân rộng bằng hông.",
+      "Gập hông và khuỵu gối để nắm tay cầm.",
+      "Giữ lưng thẳng và nâng ngực."
+    ],
+    "execution": [
+      "Đạp sàn để đứng thẳng lên.",
+      "Hạ thanh bằng cách đẩy hông ra sau và khuỵu gối."
+    ],
+    "mistakes": [
+      "Cong lưng.",
+      "Để hông bật lên trước."
+    ],
+    "cues": [
+      "Đạp sàn ra xa"
+    ],
+    "safety": "Giữ lưng thẳng; giảm tạ ngay khi lưng bắt đầu cong."
+  },
+  "ex_sumo_deadlift": {
+    "name": "Sumo Deadlift",
+    "aliases": ["Deadlift sumo", "Kéo tạ chân rộng"],
+    "setup": [
+      "Đứng hai chân rộng, mũi chân xoay ra ngoài, ống chân sát thanh.",
+      "Nắm thanh ở phía trong hai chân, tay thả thẳng xuống.",
+      "Đẩy gối ra ngoài và nâng ngực."
+    ],
+    "execution": [
+      "Đạp sàn tách ra hai bên và đứng lên, giữ thanh sát người.",
+      "Khóa ở điểm cao nhất bằng cách siết mông.",
+      "Hạ xuống có kiểm soát."
+    ],
+    "mistakes": [
+      "Gối đổ vào trong.",
+      "Hông nhô lên trước khi thanh rời sàn."
+    ],
+    "cues": [
+      "Xé sàn ra hai bên"
+    ],
+    "safety": "Giữ lưng thẳng; giảm tạ ngay khi lưng bắt đầu cong."
+  },
+  "ex_good_morning": {
+    "name": "Good Morning",
+    "aliases": ["Barbell Good Morning", "Gập người tạ đòn", "Good morning tạ đòn"],
+    "setup": [
+      "Đặt thanh đòn trên lưng trên như khi squat.",
+      "Đứng hai chân rộng bằng hông, gối hơi chùng."
+    ],
+    "execution": [
+      "Đẩy hông ra sau và hạ thân người gần song song sàn, lưng thẳng.",
+      "Đẩy hông ra trước để đứng lên."
+    ],
+    "mistakes": [
+      "Cong lưng.",
+      "Dùng tạ nặng khi động tác chưa vững."
+    ],
+    "cues": [
+      "Hông ra sau, lưng thẳng"
+    ],
+    "safety": "Bắt đầu nhẹ; bài này đặt tải lên lưng dưới với cánh tay đòn dài."
+  },
+  "ex_rack_pull": {
+    "name": "Rack Pull",
+    "aliases": ["Block Pull", "Partial Deadlift", "Deadlift trên giá", "Kéo tạ từ giá"],
+    "setup": [
+      "Đặt thanh đòn trên chốt giá hoặc bục ngay dưới gối.",
+      "Nắm thanh như khi deadlift và giữ lưng thẳng."
+    ],
+    "execution": [
+      "Đứng lên bằng cách đẩy hông ra trước.",
+      "Hạ về lại chốt giá có kiểm soát."
+    ],
+    "mistakes": [
+      "Ngả người ra sau ở điểm cao nhất.",
+      "Cong lưng."
+    ],
+    "cues": [
+      "Đẩy hông tới"
+    ],
+    "safety": "Giữ lưng thẳng; giảm tạ ngay khi lưng bắt đầu cong."
+  },
+  "ex_nordic_hamstring_curl": {
+    "name": "Nordic Hamstring Curl",
+    "aliases": ["Nordic Curl", "Nordic Hamstring Lowering", "Nordic đùi sau", "Quỳ đổ người đùi sau"],
+    "setup": [
+      "Quỳ trên đệm máy GHD hoặc ghế Nordic, gót chân móc dưới đệm chân.",
+      "Nếu không có ghế, quỳ trên thảm và nhờ người giữ cổ chân hoặc móc gót dưới một vật cố định.",
+      "Giữ người thẳng một đường từ gối đến đầu."
+    ],
+    "execution": [
+      "Hạ người về trước chậm nhất có thể.",
+      "Đỡ người bằng tay và đẩy trở lại vị trí đầu."
+    ],
+    "mistakes": [
+      "Gập ở hông.",
+      "Đổ nhanh ở phần đầu động tác."
+    ],
+    "cues": [
+      "Người thẳng, đổ chậm"
+    ],
+    "safety": "Bắt đầu với vài lần hạ chậm; ban đầu bài này gây đau mỏi cơ rất nhiều."
+  },
+  "ex_bodyweight_single_leg_romanian_deadlift": {
+    "name": "Bodyweight Single-Leg Romanian Deadlift",
+    "aliases": ["Single-Leg RDL", "Single-Leg Hip Hinge", "RDL một chân", "Gập hông một chân"],
+    "setup": [
+      "Đứng trên một chân, gối hơi chùng.",
+      "Đưa tay ra trước để giữ thăng bằng."
+    ],
+    "execution": [
+      "Gập người về trước trong khi chân tự do duỗi ra phía sau.",
+      "Dừng khi người gần song song sàn, rồi đứng lên lại."
+    ],
+    "mistakes": [
+      "Mở hông xoay lên trần.",
+      "Cong lưng."
+    ],
+    "cues": [
+      "Hông vuông"
+    ]
+  },
+  "ex_dumbbell_single_leg_romanian_deadlift": {
+    "name": "Dumbbell Single-Leg Romanian Deadlift",
+    "aliases": ["Dumbbell Single-Leg RDL", "RDL một chân tạ đơn", "Deadlift Romania một chân"],
+    "setup": [
+      "Cầm tạ đơn ở tay đối diện với chân trụ.",
+      "Đứng trên một chân, gối hơi chùng."
+    ],
+    "execution": [
+      "Gập người về trước, hạ tạ dọc theo chân trụ.",
+      "Đứng thẳng lên lại."
+    ],
+    "mistakes": [
+      "Xoay mở hông.",
+      "Cong lưng."
+    ],
+    "cues": [
+      "Hông vuông, vươn dài"
+    ]
+  },
+  "ex_stability_ball_leg_curl": {
+    "name": "Stability Ball Leg Curl",
+    "aliases": ["Swiss Ball Hamstring Curl", "Co chân với bóng", "Móc đùi sau bóng yoga"],
+    "setup": [
+      "Nằm ngửa, gót chân đặt trên bóng tập.",
+      "Nâng hông lên thành tư thế cầu."
+    ],
+    "execution": [
+      "Co gối để kéo bóng về phía bạn, giữ hông nâng cao.",
+      "Lăn bóng ra lại thật chậm."
+    ],
+    "mistakes": [
+      "Để hông tụt xuống.",
+      "Làm quá vội."
+    ],
+    "cues": [
+      "Hông luôn cao"
+    ]
+  },
+  "ex_kettlebell_deadlift": {
+    "name": "Kettlebell Deadlift",
+    "aliases": ["Deadlift tạ ấm", "Kéo tạ ấm từ sàn"],
+    "setup": [
+      "Đứng với tạ ấm đặt giữa hai chân.",
+      "Gập hông và khuỵu gối để nắm quai tạ, lưng thẳng."
+    ],
+    "execution": [
+      "Đứng lên bằng cách đạp sàn ra xa.",
+      "Hạ tạ bằng cách gập hông xuống lại."
+    ],
+    "mistakes": [
+      "Cong lưng.",
+      "Ngồi thẳng xuống mà không gập hông."
+    ],
+    "cues": [
+      "Hông ra sau, ngực mở"
+    ]
+  },
+  "ex_glute_ham_raise": {
+    "name": "Glute-Ham Raise",
+    "aliases": ["GHR", "Glute-Ham Developer Raise", "Máy GHD đùi sau", "Nâng người GHD"],
+    "setup": [
+      "Chỉnh máy GHD sao cho gối nằm ngay sau đệm và bàn chân được khóa chặt.",
+      "Bắt đầu với thân người thẳng đứng từ gối trở lên."
+    ],
+    "execution": [
+      "Hạ thân người về trước đến khi gần nằm ngang.",
+      "Kéo người lên lại bằng cách co đùi sau."
+    ],
+    "mistakes": [
+      "Gập ở hông.",
+      "Lấy đà vung lên."
+    ],
+    "cues": [
+      "Gối ép vào đệm"
+    ],
+    "safety": "Bắt đầu với vài rep; ban đầu bài này gây đau mỏi cơ rất nhiều."
+  },
+  "ex_hamstring_walkout": {
+    "name": "Hamstring Walkout",
+    "aliases": ["Bridge Walkout", "Glute Bridge Walkout", "Bước gót ra tư thế cầu", "Walkout đùi sau"],
+    "setup": [
+      "Nằm ngửa và nâng hông lên tư thế glute bridge.",
+      "Để hai tay dọc thân."
+    ],
+    "execution": [
+      "Bước gót chân ra xa vài bước nhỏ, giữ hông nâng cao.",
+      "Bước trở vào."
+    ],
+    "mistakes": [
+      "Để hông tụt xuống.",
+      "Bước quá dài."
+    ],
+    "cues": [
+      "Bước nhỏ, hông cao"
+    ]
+  },
+  "ex_bodyweight_good_morning": {
+    "name": "Bodyweight Good Morning",
+    "aliases": ["Good morning không tạ", "Gập người tay sau đầu"],
+    "setup": [
+      "Đứng hai chân rộng bằng hông.",
+      "Đặt tay sau đầu hoặc bắt chéo trước ngực."
+    ],
+    "execution": [
+      "Đẩy hông ra sau và đổ thân người về trước, lưng thẳng.",
+      "Đẩy hông ra trước để đứng lên."
+    ],
+    "mistakes": [
+      "Cong lưng.",
+      "Khuỵu gối quá nhiều."
+    ],
+    "cues": [
+      "Hông ra sau"
+    ]
+  },
+  "ex_band_good_morning": {
+    "name": "Band Good Morning",
+    "aliases": ["Good morning dây kháng lực", "Gập người với dây"],
+    "setup": [
+      "Đứng lên dây và vòng đầu kia qua lưng trên, dưới gáy.",
+      "Đứng thẳng, gối hơi chùng."
+    ],
+    "execution": [
+      "Gập người về trước chống lại dây, lưng thẳng.",
+      "Đẩy hông ra trước để đứng lên."
+    ],
+    "mistakes": [
+      "Cong lưng.",
+      "Ngồi xuống."
+    ],
+    "cues": [
+      "Đẩy hông tới"
+    ]
+  },
+  "ex_band_leg_curl": {
+    "name": "Band Leg Curl",
+    "aliases": ["Móc đùi sau với dây", "Co chân dây kháng lực"],
+    "setup": [
+      "Neo dây ở vị trí thấp, phía sau bàn chân, và vòng vào một cổ chân.",
+      "Nằm sấp, cách đủ xa để dây căng."
+    ],
+    "execution": [
+      "Co gót chân về phía mông.",
+      "Hạ xuống chậm."
+    ],
+    "mistakes": [
+      "Nhấc hông lên.",
+      "Để dây bật ngược về."
+    ],
+    "cues": [
+      "Hông áp xuống"
+    ]
+  },
+  "ex_dumbbell_leg_curl": {
+    "name": "Dumbbell Leg Curl",
+    "aliases": ["Prone Dumbbell Leg Curl", "Móc đùi sau tạ đơn", "Kẹp tạ đơn co chân"],
+    "setup": [
+      "Nằm sấp trên ghế, gối ở cuối ghế.",
+      "Nhờ người đặt tạ đơn giữa hai bàn chân, hoặc tự đặt thật cẩn thận."
+    ],
+    "execution": [
+      "Co gót chân về phía mông trong khi kẹp chặt tạ.",
+      "Hạ xuống chậm."
+    ],
+    "mistakes": [
+      "Để tạ bị tuột.",
+      "Nhấc hông lên."
+    ],
+    "cues": [
+      "Ép hai bàn chân"
+    ]
+  },
+  "ex_suspension_trainer_leg_curl": {
+    "name": "Suspension Trainer Leg Curl",
+    "aliases": ["TRX Hamstring Curl", "Móc đùi sau TRX", "Co chân với dây treo"],
+    "setup": [
+      "Nằm ngửa, gót chân đặt trong quai chân.",
+      "Nâng hông lên thành tư thế cầu."
+    ],
+    "execution": [
+      "Kéo gót chân về phía mông.",
+      "Duỗi ra chậm."
+    ],
+    "mistakes": [
+      "Hông tụt xuống.",
+      "Đung đưa người."
+    ],
+    "cues": [
+      "Hông nâng cao"
+    ]
+  },
+  "ex_stiff_leg_deadlift": {
+    "name": "Stiff-Leg Deadlift",
+    "aliases": ["Straight-Leg Deadlift", "Deadlift chân thẳng", "SLDL"],
+    "setup": [
+      "Đặt thanh đòn trên sàn và đứng hai chân rộng bằng hông.",
+      "Gập hông để nắm thanh, chân gần như thẳng và lưng thẳng."
+    ],
+    "execution": [
+      "Nhấc thanh lên bằng cách đẩy hông ra trước.",
+      "Hạ thanh bằng cách gập hông đến khi chạm sàn hoặc đùi sau không cho xuống thêm."
+    ],
+    "mistakes": [
+      "Cong lưng để chạm sàn.",
+      "Khuỵu gối."
+    ],
+    "cues": [
+      "Chân dài, lưng thẳng"
+    ],
+    "safety": "Bắt đầu nhẹ; bài này đặt tải lên lưng dưới với cánh tay đòn dài."
+  },
+  "ex_kickstand_romanian_deadlift": {
+    "name": "Kickstand Romanian Deadlift",
+    "aliases": ["B-Stance RDL", "Staggered-Stance RDL", "RDL chân chống", "RDL chân lệch"],
+    "setup": [
+      "Mỗi tay cầm một tạ đơn.",
+      "Đặt một chân hơi lùi ra sau, chỉ mũi chân chạm sàn để giữ thăng bằng."
+    ],
+    "execution": [
+      "Gập hông trên chân trước, hạ tạ xuống.",
+      "Đẩy hông chân trước ra trước để đứng lên."
+    ],
+    "mistakes": [
+      "Đẩy bằng chân sau.",
+      "Cong lưng."
+    ],
+    "cues": [
+      "Chân trước làm việc"
+    ]
+  },
+  "ex_landmine_romanian_deadlift": {
+    "name": "Landmine Romanian Deadlift",
+    "aliases": ["RDL landmine", "Deadlift Romania landmine"],
+    "setup": [
+      "Đứng đối diện đầu thanh landmine.",
+      "Cầm đầu thanh bằng hai tay ở ngang đùi."
+    ],
+    "execution": [
+      "Gập hông ra sau, để thanh trượt xuống dọc chân.",
+      "Đứng thẳng lên."
+    ],
+    "mistakes": [
+      "Cong lưng.",
+      "Ngồi xuống."
+    ],
+    "cues": [
+      "Hông ra sau"
+    ]
+  }
+}

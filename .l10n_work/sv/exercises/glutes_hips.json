@@ -1,0 +1,944 @@
+{
+ "ex_barbell_hip_thrust": {
+  "name": "Barbell Hip Thrust",
+  "aliases": [
+   "Hip Thrust",
+   "Barbell Glute Thrust",
+   "Höftlyft med skivstång",
+   "Höftlyft"
+  ],
+  "setup": [
+   "Sätt dig på golvet med övre delen av ryggen mot långsidan av en bänk.",
+   "Rulla en stång med skydd över höften.",
+   "Placera fötterna platt i golvet, ungefär i höftbredd, så att underbenen är lodräta i toppläget."
+  ],
+  "execution": [
+   "Tryck genom hälarna och lyft höften tills kroppen är rak från axlar till knän.",
+   "Spänn rumpan i toppen med hakan indragen.",
+   "Sänk höften kontrollerat."
+  ],
+  "mistakes": [
+   "Svankar i ländryggen i toppen i stället för att spänna rumpan.",
+   "Placerar fötterna så långt fram att baksida lår tar över."
+  ],
+  "cues": [
+   "Hakan in, revbenen ner",
+   "Spänn i toppen"
+  ]
+ },
+ "ex_glute_bridge": {
+  "name": "Glute Bridge",
+  "aliases": [
+   "Floor Bridge",
+   "Bridge",
+   "Bäckenlyft",
+   "Höftlyft på golvet",
+   "Rumplyft"
+  ],
+  "setup": [
+   "Ligg på rygg med böjda knän och fötterna platt i golvet, i höftbredd.",
+   "Lägg armarna längs sidorna."
+  ],
+  "execution": [
+   "Tryck genom hälarna och lyft höften tills kroppen är rak från axlar till knän.",
+   "Spänn rumpan och sänk sedan långsamt."
+  ],
+  "mistakes": [
+   "Trycker genom tårna.",
+   "Svankar för mycket i ländryggen."
+  ],
+  "cues": [
+   "Hälarna ner, höften upp"
+  ]
+ },
+ "ex_hip_abduction_machine": {
+  "name": "Hip Abduction Machine",
+  "aliases": [
+   "Seated Hip Abduction",
+   "Outer Thigh Machine",
+   "Abduktionsmaskin",
+   "Lårmaskin utsida",
+   "Sittande abduktion"
+  ],
+  "setup": [
+   "Sätt dig i maskinen med dynorna mot utsidan av knäna.",
+   "Sitt rak och håll i handtagen."
+  ],
+  "execution": [
+   "Pressa isär knäna så långt du kan.",
+   "Gå tillbaka långsamt utan att vikterna slår i."
+  ],
+  "mistakes": [
+   "Låter vikten smälla tillbaka.",
+   "Gungar med överkroppen."
+  ],
+  "cues": [
+   "Pressa ut, långsamt tillbaka"
+  ]
+ },
+ "ex_hip_adduction_machine": {
+  "name": "Hip Adduction Machine",
+  "aliases": [
+   "Seated Hip Adduction",
+   "Inner Thigh Machine",
+   "Adduktionsmaskin",
+   "Lårmaskin insida",
+   "Sittande adduktion"
+  ],
+  "setup": [
+   "Sätt dig i maskinen med dynorna mot insidan av knäna.",
+   "Ställ in ett rörelseomfång som ger en lätt stretch i början."
+  ],
+  "execution": [
+   "Pressa ihop knäna.",
+   "Öppna dem långsamt till startläget."
+  ],
+  "mistakes": [
+   "Börjar med en så bred stretch att det tar i ljumsken.",
+   "Studsar ur stretchen."
+  ],
+  "cues": [
+   "Kläm, sedan långsamt"
+  ]
+ },
+ "ex_cable_glute_kickback": {
+  "name": "Cable Glute Kickback",
+  "aliases": [
+   "Glute Kickback",
+   "Kickback i kabel",
+   "Rumpspark i kabel"
+  ],
+  "setup": [
+   "Fäst en fotledsmanschett i en låg kabel och sätt den runt ena fotleden.",
+   "Stå vänd mot viktmagasinet, håll i ramen och fäll lätt framåt i höften."
+  ],
+  "execution": [
+   "Pressa benet bakåt genom att sträcka i höften tills rumpan är helt spänd.",
+   "Gå tillbaka långsamt."
+  ],
+  "mistakes": [
+   "Svankar i ländryggen för att sparka högre.",
+   "Svingar benet."
+  ],
+  "cues": [
+   "Spänn rumpan, inte ryggen"
+  ]
+ },
+ "ex_single_leg_glute_bridge": {
+  "name": "Single-Leg Glute Bridge",
+  "aliases": [
+   "Bäckenlyft på ett ben",
+   "Enbens höftlyft på golvet"
+  ],
+  "setup": [
+   "Ligg på rygg med ena knät böjt och den foten platt i golvet.",
+   "Lyft det andra benet rakt upp eller håll det knät mot bröstet."
+  ],
+  "execution": [
+   "Tryck genom hälen i golvet och lyft höften.",
+   "Håll höften i nivå och sänk sedan långsamt."
+  ],
+  "mistakes": [
+   "Låter höften tippa åt sidan.",
+   "Trycker genom tårna."
+  ],
+  "cues": [
+   "Höften i nivå"
+  ]
+ },
+ "ex_band_lateral_walk": {
+  "name": "Band Lateral Walk",
+  "aliases": [
+   "Lateral Band Walk",
+   "Side Band Walk",
+   "Sidogång med band",
+   "Gummibandsgång i sidled"
+  ],
+  "setup": [
+   "Placera ett miniband runt benen ovanför knäna eller vid fotlederna.",
+   "Böj knäna lätt till en kvartsknäböj."
+  ],
+  "execution": [
+   "Kliv i sidled med ena foten och följ efter med den andra utan att bandet slaknar.",
+   "Gå den bestämda sträckan och gå sedan tillbaka."
+  ],
+  "mistakes": [
+   "Reser dig upp helt.",
+   "Låter knäna falla inåt."
+  ],
+  "cues": [
+   "Stanna lågt, spänt band"
+  ]
+ },
+ "ex_clamshell": {
+  "name": "Clamshell",
+  "aliases": [
+   "Clam",
+   "Musslan",
+   "Clamshells"
+  ],
+  "setup": [
+   "Ligg på sidan med böjda höfter och knän och fötterna ihop.",
+   "Vila huvudet på armen."
+  ],
+  "execution": [
+   "Håll ihop fötterna och lyft det övre knät så högt du kan utan att rulla bakåt.",
+   "Sänk långsamt."
+  ],
+  "mistakes": [
+   "Rullar höften bakåt.",
+   "Stressar igenom repsen."
+  ],
+  "cues": [
+   "Fötterna ihop, höften still"
+  ]
+ },
+ "ex_donkey_kick": {
+  "name": "Donkey Kick",
+  "aliases": [
+   "Quadruped Hip Extension",
+   "Donkey Kickback",
+   "Åsnespark",
+   "Bakåtspark på alla fyra"
+  ],
+  "setup": [
+   "Ställ dig på alla fyra med händerna under axlarna och knäna under höften.",
+   "Spänn bålen."
+  ],
+  "execution": [
+   "Lyft ena benet med böjt knä tills låret är i linje med kroppen.",
+   "Sänk det långsamt."
+  ],
+  "mistakes": [
+   "Svankar i ländryggen.",
+   "Svingar benet."
+  ],
+  "cues": [
+   "Hälen mot taket"
+  ]
+ },
+ "ex_fire_hydrant": {
+  "name": "Fire Hydrant",
+  "aliases": [
+   "Brandposten",
+   "Sidolyft på alla fyra"
+  ],
+  "setup": [
+   "Ställ dig på alla fyra med rak rygg.",
+   "Spänn bålen."
+  ],
+  "execution": [
+   "Lyft ena böjda knät ut åt sidan så högt du kan utan att tippa höften.",
+   "Sänk långsamt."
+  ],
+  "mistakes": [
+   "Lutar kroppen bort från benet.",
+   "Vrider höften."
+  ],
+  "cues": [
+   "Knät ut, höften rak"
+  ]
+ },
+ "ex_dumbbell_hip_thrust": {
+  "name": "Dumbbell Hip Thrust",
+  "aliases": [
+   "Höftlyft med hantel",
+   "Hip thrust med hantel"
+  ],
+  "setup": [
+   "Sätt dig med övre delen av ryggen mot en bänk.",
+   "Lägg en hantel över höften och håll den på plats."
+  ],
+  "execution": [
+   "Tryck genom hälarna och lyft höften i nivå med axlar och knän.",
+   "Sänk långsamt."
+  ],
+  "mistakes": [
+   "Svankar i ländryggen.",
+   "Låter knäna falla inåt."
+  ],
+  "cues": [
+   "Hakan in",
+   "Spänn i toppen"
+  ]
+ },
+ "ex_glute_kickback_machine": {
+  "name": "Glute Kickback Machine",
+  "aliases": [
+   "Machine Glute Kickback",
+   "Rumpmaskin",
+   "Kickbackmaskin"
+  ],
+  "setup": [
+   "Ställ in maskinen och sätt ena foten mot dynan.",
+   "Håll i handtagen med bröstet mot stödet."
+  ],
+  "execution": [
+   "Pressa dynan bakåt genom att sträcka i höften.",
+   "Gå tillbaka långsamt."
+  ],
+  "mistakes": [
+   "Svankar i ländryggen.",
+   "Svingar."
+  ],
+  "cues": [
+   "Spänn rumpan"
+  ]
+ },
+ "ex_side_lying_leg_raise": {
+  "name": "Side-Lying Leg Raise",
+  "aliases": [
+   "Side-Lying Hip Abduction",
+   "Lying Lateral Leg Raise",
+   "Sidliggande benlyft",
+   "Benlyft i sidoläge"
+  ],
+  "setup": [
+   "Ligg på sidan med raka benen ovanpå varandra.",
+   "Vila huvudet på armen."
+  ],
+  "execution": [
+   "Lyft det övre benet till cirka 45 grader med hälen först.",
+   "Sänk långsamt."
+  ],
+  "mistakes": [
+   "Rullar höften bakåt.",
+   "Svingar benet högt."
+  ],
+  "cues": [
+   "Hälen leder, tårna framåt"
+  ]
+ },
+ "ex_cable_pull_through": {
+  "name": "Cable Pull-Through",
+  "aliases": [
+   "Rope Pull-Through",
+   "Pull-through i kabel",
+   "Kabeldrag mellan benen"
+  ],
+  "setup": [
+   "Fäst ett rep i en låg kabel och vänd dig bort från den.",
+   "Håll repet mellan benen och gå några steg framåt."
+  ],
+  "execution": [
+   "Fäll i höften och låt repet dra händerna bakåt mellan benen.",
+   "Skjut fram höften så att du står rak och spänn rumpan."
+  ],
+  "mistakes": [
+   "Böjer i knäna i stället för att fälla i höften.",
+   "Drar med armarna."
+  ],
+  "cues": [
+   "Höften bak, höften fram"
+  ]
+ },
+ "ex_monster_walk": {
+  "name": "Monster Walk",
+  "aliases": [
+   "Monstergång",
+   "Monster walk med band"
+  ],
+  "setup": [
+   "Placera ett miniband runt fotlederna eller ovanför knäna.",
+   "Böj ner i en kvartsknäböj med fötterna i höftbredd."
+  ],
+  "execution": [
+   "Gå framåt diagonalt och kliv brett med varje fot.",
+   "Håll bandet spänt hela vägen."
+  ],
+  "mistakes": [
+   "Låter knäna falla inåt.",
+   "Står upprätt."
+  ],
+  "cues": [
+   "Breda, låga steg"
+  ]
+ },
+ "ex_copenhagen_plank": {
+  "name": "Copenhagen Plank",
+  "aliases": [
+   "Copenhagen Adductor Plank",
+   "Köpenhamnsplanka",
+   "Copenhagen-planka"
+  ],
+  "setup": [
+   "Ligg på sidan bredvid en bänk och lägg den övre foten på den.",
+   "Stöd på underarmen med det undre benet under bänken."
+  ],
+  "execution": [
+   "Lyft höften och det undre benet så att kroppen bildar en rak linje.",
+   "Håll kvar och byt sedan sida."
+  ],
+  "mistakes": [
+   "Låter höften sjunka.",
+   "Rullar framåt."
+  ],
+  "cues": [
+   "Pressa ner det övre benet"
+  ],
+  "safety": "Börja med den korta varianten med knät på bänken; avbryt om du får ont i ljumsken."
+ },
+ "ex_cossack_squat": {
+  "name": "Cossack Squat",
+  "aliases": [
+   "Kosackknäböj",
+   "Kosackböj"
+  ],
+  "setup": [
+   "Stå med fötterna mycket brett och tårna lätt utåtvridna.",
+   "Flytta tyngden mot ena sidan."
+  ],
+  "execution": [
+   "Gå ner i knäböj över ena benet medan det andra är rakt med tårna uppåt.",
+   "Tryck dig upp och flytta över till andra sidan."
+  ],
+  "mistakes": [
+   "Lyfter hälen på det böjda benet.",
+   "Rundar ryggen."
+  ],
+  "cues": [
+   "Hälen ner",
+   "Bröstet upp"
+  ]
+ },
+ "ex_smith_machine_hip_thrust": {
+  "name": "Smith Machine Hip Thrust",
+  "aliases": [
+   "Höftlyft i smithmaskin",
+   "Hip thrust i smith"
+  ],
+  "setup": [
+   "Ställ en bänk bredvid smithmaskinen och sätt dig med övre ryggen mot den.",
+   "Placera stången med skydd över höften."
+  ],
+  "execution": [
+   "Haka av stången och driv upp höften till en rak linje.",
+   "Sänk långsamt och upprepa."
+  ],
+  "mistakes": [
+   "Svankar för mycket i ländryggen.",
+   "Dålig placering av stången."
+  ],
+  "cues": [
+   "Spänn i toppen"
+  ]
+ },
+ "ex_hip_thrust_machine": {
+  "name": "Hip Thrust Machine",
+  "aliases": [
+   "Glute Drive Machine",
+   "Höftlyftmaskin",
+   "Hip thrust-maskin"
+  ],
+  "setup": [
+   "Sätt dig i maskinen med dynan över höften och övre ryggen mot ryggstödet.",
+   "Placera fötterna platt på plattan."
+  ],
+  "execution": [
+   "Driv upp höften tills den är i linje med axlar och knän.",
+   "Sänk långsamt."
+  ],
+  "mistakes": [
+   "Svankar i ryggen.",
+   "Korta reps."
+  ],
+  "cues": [
+   "Spänn i toppen"
+  ]
+ },
+ "ex_frog_pump": {
+  "name": "Frog Pump",
+  "aliases": [
+   "Grodpump",
+   "Grodlyft"
+  ],
+  "setup": [
+   "Ligg på rygg och pressa ihop fotsulorna så att knäna faller utåt.",
+   "Dra hälarna nära höften."
+  ],
+  "execution": [
+   "Driv upp höften genom att spänna rumpan.",
+   "Sänk och upprepa i snabbt tempo."
+  ],
+  "mistakes": [
+   "Svankar i ländryggen.",
+   "Låter fötterna glida isär."
+  ],
+  "cues": [
+   "Sulorna ihop, spänn"
+  ]
+ },
+ "ex_banded_glute_bridge": {
+  "name": "Banded Glute Bridge",
+  "aliases": [
+   "Bäckenlyft med band",
+   "Höftlyft med miniband"
+  ],
+  "setup": [
+   "Placera ett miniband precis ovanför knäna.",
+   "Ligg på rygg med böjda knän och fötterna platt i golvet."
+  ],
+  "execution": [
+   "Pressa ut knäna mot bandet och lyft höften.",
+   "Sänk långsamt utan att knäna faller inåt."
+  ],
+  "mistakes": [
+   "Knäna faller inåt.",
+   "Trycker genom tårna."
+  ],
+  "cues": [
+   "Knäna ut, höften upp"
+  ]
+ },
+ "ex_cable_hip_abduction": {
+  "name": "Cable Hip Abduction",
+  "aliases": [
+   "Standing Cable Abduction",
+   "Abduktion i kabel",
+   "Sidolyft i kabel"
+  ],
+  "setup": [
+   "Fäst en fotledsmanschett i en låg kabel och sätt den på den bortre fotleden.",
+   "Stå med sidan mot maskinen och håll i ramen."
+  ],
+  "execution": [
+   "Lyft benet med manschetten ut åt sidan.",
+   "Gå tillbaka långsamt."
+  ],
+  "mistakes": [
+   "Lutar överkroppen.",
+   "Svingar."
+  ],
+  "cues": [
+   "Stå rak"
+  ]
+ },
+ "ex_cable_hip_adduction": {
+  "name": "Cable Hip Adduction",
+  "aliases": [
+   "Standing Cable Adduction",
+   "Adduktion i kabel",
+   "Insida lår i kabel"
+  ],
+  "setup": [
+   "Fäst en fotledsmanschett i en låg kabel och sätt den på den närmre fotleden.",
+   "Stå med sidan mot maskinen och håll i ramen för balansen."
+  ],
+  "execution": [
+   "Dra benet med manschetten in framför det stående benet.",
+   "Gå tillbaka långsamt."
+  ],
+  "mistakes": [
+   "Lutar dig.",
+   "Svingar."
+  ],
+  "cues": [
+   "Spänn insidan av låret"
+  ]
+ },
+ "ex_reverse_hyperextension_machine": {
+  "name": "Reverse Hyperextension Machine",
+  "aliases": [
+   "Reverse Hyper",
+   "Omvänd hyperextension",
+   "Reverse hyper-maskin"
+  ],
+  "setup": [
+   "Ligg på mage på reverse hyper-dynan med höften vid kanten.",
+   "Haka in fotlederna i remmen och håll i handtagen."
+  ],
+  "execution": [
+   "Lyft benen tills de är i linje med kroppen.",
+   "Sänk dem kontrollerat."
+  ],
+  "mistakes": [
+   "Svänger okontrollerat i bottenläget.",
+   "Översträcker ryggen i toppen."
+  ],
+  "cues": [
+   "Lyft med rumpan"
+  ]
+ },
+ "ex_band_glute_kickback": {
+  "name": "Band Glute Kickback",
+  "aliases": [
+   "Kickback med band",
+   "Rumpspark med gummiband"
+  ],
+  "setup": [
+   "Fäst ett band lågt eller lägg det runt ena foten.",
+   "Stå rak och håll i ett stöd."
+  ],
+  "execution": [
+   "Pressa benet bakåt genom att spänna rumpan.",
+   "Gå tillbaka långsamt."
+  ],
+  "mistakes": [
+   "Svankar i ryggen.",
+   "Svingar."
+  ],
+  "cues": [
+   "Spänn rumpan"
+  ]
+ },
+ "ex_single_leg_hip_thrust": {
+  "name": "Single-Leg Hip Thrust",
+  "aliases": [
+   "Enbens höftlyft",
+   "Höftlyft på ett ben"
+  ],
+  "setup": [
+   "Sätt dig med övre ryggen mot en bänk och ena foten platt i golvet.",
+   "Lyft det andra benet från golvet."
+  ],
+  "execution": [
+   "Tryck genom hälen i golvet och lyft höften till rak linje.",
+   "Sänk långsamt."
+  ],
+  "mistakes": [
+   "Tippar höften.",
+   "Svankar i ryggen."
+  ],
+  "cues": [
+   "Höften i nivå"
+  ]
+ },
+ "ex_goblet_cossack_squat": {
+  "name": "Goblet Cossack Squat",
+  "aliases": [
+   "Kosackknäböj med vikt",
+   "Goblet-kosackböj"
+  ],
+  "setup": [
+   "Håll en kettlebell eller hantel vid bröstet.",
+   "Stå med fötterna mycket brett."
+  ],
+  "execution": [
+   "Gå ner i knäböj över ena benet medan det andra är rakt.",
+   "Tryck dig upp och byt sida."
+  ],
+  "mistakes": [
+   "Hälen lyfter.",
+   "Lutar dig långt framåt."
+  ],
+  "cues": [
+   "Bröstet upp"
+  ]
+ },
+ "ex_short_lever_copenhagen_plank": {
+  "name": "Short-Lever Copenhagen Plank",
+  "aliases": [
+   "Kneeling Copenhagen Plank",
+   "Kort Köpenhamnsplanka",
+   "Köpenhamnsplanka på knät"
+  ],
+  "setup": [
+   "Ligg på sidan bredvid en bänk och lägg det övre knät på den.",
+   "Stöd på underarmen."
+  ],
+  "execution": [
+   "Lyft höften och det undre benet så att kroppen blir rak.",
+   "Håll kvar och byt sedan sida."
+  ],
+  "mistakes": [
+   "Tappar höften.",
+   "Rullar framåt."
+  ],
+  "cues": [
+   "Pressa ner knät"
+  ]
+ },
+ "ex_side_lying_hip_adduction": {
+  "name": "Side-Lying Hip Adduction",
+  "aliases": [
+   "Inner Thigh Raise",
+   "Sidliggande adduktion",
+   "Insida lår-lyft"
+  ],
+  "setup": [
+   "Ligg på sidan och för det övre benet över, med foten platt framför det undre knät.",
+   "Håll det undre benet rakt."
+  ],
+  "execution": [
+   "Lyft det undre benet så högt du kan.",
+   "Sänk långsamt."
+  ],
+  "mistakes": [
+   "Rullar höften bakåt.",
+   "Svingar."
+  ],
+  "cues": [
+   "Lyft från insidan av låret"
+  ]
+ },
+ "ex_standing_band_hip_abduction": {
+  "name": "Standing Band Hip Abduction",
+  "aliases": [
+   "Stående abduktion med band",
+   "Sidolyft med gummiband"
+  ],
+  "setup": [
+   "Lägg ett band runt båda fotlederna.",
+   "Stå rak och håll i ett stöd."
+  ],
+  "execution": [
+   "Lyft ena benet ut åt sidan mot bandets motstånd.",
+   "Gå tillbaka långsamt."
+  ],
+  "mistakes": [
+   "Lutar åt sidan.",
+   "Vrider ut foten."
+  ],
+  "cues": [
+   "Stå rak"
+  ]
+ },
+ "ex_seated_band_abduction": {
+  "name": "Seated Band Abduction",
+  "aliases": [
+   "Sittande abduktion med band",
+   "Knäpress utåt med band"
+  ],
+  "setup": [
+   "Sätt dig på en bänk eller stol med ett miniband ovanför knäna.",
+   "Placera fötterna i höftbredd."
+  ],
+  "execution": [
+   "Pressa isär knäna mot bandet.",
+   "Gå tillbaka långsamt."
+  ],
+  "mistakes": [
+   "Gungar med överkroppen.",
+   "Låter bandet smälla tillbaka."
+  ],
+  "cues": [
+   "Knäna ut"
+  ]
+ },
+ "ex_banded_clamshell": {
+  "name": "Banded Clamshell",
+  "aliases": [
+   "Musslan med band",
+   "Clamshells med miniband"
+  ],
+  "setup": [
+   "Placera ett miniband ovanför knäna.",
+   "Ligg på sidan med böjda knän och fötterna ihop."
+  ],
+  "execution": [
+   "Lyft det övre knät mot bandet utan att rulla bakåt.",
+   "Sänk långsamt."
+  ],
+  "mistakes": [
+   "Rullar höften.",
+   "Stressar."
+  ],
+  "cues": [
+   "Fötterna ihop"
+  ]
+ },
+ "ex_side_plank_leg_raise": {
+  "name": "Side Plank Leg Raise",
+  "aliases": [
+   "Side Plank Abduction",
+   "Sidoplanka med benlyft",
+   "Sidoplanka abduktion"
+  ],
+  "setup": [
+   "Gå upp i sidoplanka på underarmen.",
+   "Lyft höften till en rak linje."
+  ],
+  "execution": [
+   "Lyft det övre benet mot taket.",
+   "Sänk det utan att tappa höften."
+  ],
+  "mistakes": [
+   "Höften sjunker.",
+   "Roterar."
+  ],
+  "cues": [
+   "Höften högt"
+  ]
+ },
+ "ex_bench_reverse_hyperextension": {
+  "name": "Bench Reverse Hyperextension",
+  "aliases": [
+   "Reverse Hyper on Bench",
+   "Omvänd hyperextension på bänk",
+   "Reverse hyper på bänk"
+  ],
+  "setup": [
+   "Ligg på mage på en bänk med höften vid kanten.",
+   "Håll i bänken och låt benen hänga."
+  ],
+  "execution": [
+   "Lyft de raka benen tills de är i linje med kroppen.",
+   "Sänk långsamt."
+  ],
+  "mistakes": [
+   "Svankar för mycket i toppen.",
+   "Svingar."
+  ],
+  "cues": [
+   "Spänn rumpan"
+  ]
+ },
+ "ex_band_pull_through": {
+  "name": "Band Pull-Through",
+  "aliases": [
+   "Pull-through med band",
+   "Banddrag mellan benen"
+  ],
+  "setup": [
+   "Fäst ett band lågt bakom dig.",
+   "Håll det mellan benen och gå framåt."
+  ],
+  "execution": [
+   "Fäll i höften.",
+   "Skjut fram höften så att du står rak."
+  ],
+  "mistakes": [
+   "Böjer i knäna som i en knäböj.",
+   "Drar med armarna."
+  ],
+  "cues": [
+   "Höften fram"
+  ]
+ },
+ "ex_band_hip_adduction": {
+  "name": "Band Hip Adduction",
+  "aliases": [
+   "Adduktion med band",
+   "Insida lår med gummiband"
+  ],
+  "setup": [
+   "Fäst ett band i fotledshöjd och lägg det runt den närmre fotleden.",
+   "Stå med sidan mot fästet och håll i ett stöd."
+  ],
+  "execution": [
+   "Dra benet in framför kroppen.",
+   "Gå tillbaka långsamt."
+  ],
+  "mistakes": [
+   "Lutar dig.",
+   "Svingar."
+  ],
+  "cues": [
+   "Kläm med insida lår"
+  ]
+ },
+ "ex_medicine_ball_adductor_squeeze": {
+  "name": "Medicine Ball Adductor Squeeze",
+  "aliases": [
+   "Ball Squeeze",
+   "Bollkläm mellan knäna",
+   "Adduktorkläm med boll"
+  ],
+  "setup": [
+   "Ligg på rygg med böjda knän.",
+   "Placera en medicinboll eller mjuk boll mellan knäna."
+  ],
+  "execution": [
+   "Kläm bollen hårt och håll kvar.",
+   "Släpp långsamt."
+  ],
+  "mistakes": [
+   "Lyfter höften.",
+   "Håller andan."
+  ],
+  "cues": [
+   "Jämnt tryck"
+  ]
+ },
+ "ex_cable_hip_flexion": {
+  "name": "Cable Hip Flexion",
+  "aliases": [
+   "Standing Cable Knee Raise",
+   "Höftböjning i kabel",
+   "Knälyft i kabel"
+  ],
+  "setup": [
+   "Fäst en fotledsmanschett i en låg kabel och sätt den runt ena fotleden.",
+   "Stå med ryggen mot viktmagasinet och håll i ett stöd."
+  ],
+  "execution": [
+   "Driv upp knät till höfthöjd.",
+   "Sänk långsamt."
+  ],
+  "mistakes": [
+   "Lutar dig bakåt.",
+   "Svingar."
+  ],
+  "cues": [
+   "Knät upp, stå rak"
+  ]
+ },
+ "ex_band_supine_march": {
+  "name": "Band Supine March",
+  "aliases": [
+   "Banded March",
+   "Liggande marsch med band",
+   "Marsch med miniband"
+  ],
+  "setup": [
+   "Lägg ett miniband runt fötterna.",
+   "Ligg på rygg med ländryggen pressad mot golvet."
+  ],
+  "execution": [
+   "Dra ena knät mot bröstet mot bandets motstånd.",
+   "Sänk och byt ben."
+  ],
+  "mistakes": [
+   "Svankar i ryggen.",
+   "Stressar."
+  ],
+  "cues": [
+   "Platt rygg"
+  ]
+ },
+ "ex_glute_medius_wall_press": {
+  "name": "Glute Medius Wall Press",
+  "aliases": [
+   "Väggpress för gluteus medius",
+   "Knäpress mot vägg"
+  ],
+  "setup": [
+   "Stå med sidan mot en vägg och pressa det närmre böjda knät mot väggen i höfthöjd.",
+   "Stå rak på det yttre benet."
+  ],
+  "execution": [
+   "Pressa det böjda knät mot väggen medan höften på det stående benet arbetar för att hålla dig i nivå.",
+   "Håll kvar och byt sedan sida."
+  ],
+  "mistakes": [
+   "Lutar dig mot väggen.",
+   "Låter det stående knät falla inåt."
+  ],
+  "cues": [
+   "Stå rak, pressa fast"
+  ]
+ },
+ "ex_barbell_glute_bridge": {
+  "name": "Barbell Glute Bridge",
+  "aliases": [
+   "Loaded Glute Bridge",
+   "Bäckenlyft med skivstång",
+   "Höftlyft på golvet med stång"
+  ],
+  "setup": [
+   "Sätt dig på golvet med en stång med skydd över höften.",
+   "Ligg ner med böjda knän och fötterna platt i golvet, ungefär i höftbredd."
+  ],
+  "execution": [
+   "Tryck genom hälarna och lyft höften tills kroppen är rak från axlar till knän.",
+   "Spänn rumpan i toppen och sänk sedan stången kontrollerat till golvet."
+  ],
+  "mistakes": [
+   "Svankar i ländryggen i toppen.",
+   "Trycker genom tårna."
+  ],
+  "cues": [
+   "Revbenen ner, spänn"
+  ]
+ }
+}

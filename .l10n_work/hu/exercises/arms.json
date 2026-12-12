@@ -1,0 +1,984 @@
+{
+ "ex_dumbbell_curl": {
+  "name": "Dumbbell Curl",
+  "aliases": ["Dumbbell Biceps Curl", "DB Curl", "Bicepsz kézisúlyzóval", "Kézisúlyzós bicepsz", "Súlyzós karhajlítás"],
+  "setup": [
+   "Állj egyenesen, mindkét kezedben egy kézisúlyzó, tenyér előre néz.",
+   "Tartsd a könyököd a törzsed mellett."
+  ],
+  "execution": [
+   "Hajlítsd fel a súlyzókat a vállad felé úgy, hogy a könyököd alig mozdul előre.",
+   "Fent szorítsd meg, majd lassan engedd le nyújtott karig."
+  ],
+  "mistakes": [
+   "Csípőből lendíted a súlyt.",
+   "Lerövidíted a leengedést."
+  ],
+  "cues": [
+   "Könyök fix",
+   "Lassan le"
+  ]
+ },
+ "ex_barbell_curl": {
+  "name": "Barbell Curl",
+  "aliases": ["Standing Barbell Curl", "BB Curl", "Rudas bicepsz", "Bicepsz rúddal", "Álló rudas karhajlítás"],
+  "setup": [
+   "Fogd a rudat vállszélességben, tenyérrel előre.",
+   "Állj egyenesen, a rúd a combodnál."
+  ],
+  "execution": [
+   "Hajlítsd fel a rudat mellmagasságig, a könyököd a törzsed mellett marad.",
+   "Lassan engedd le, amíg a karod ki nem nyúlik."
+  ],
+  "mistakes": [
+   "Hátradőlsz, hogy fellendítsd a rudat.",
+   "Előrecsúszik a könyököd."
+  ],
+  "cues": [
+   "Könyök a törzsnél",
+   "Lent teljes nyújtás"
+  ]
+ },
+ "ex_triceps_pushdown": {
+  "name": "Triceps Pushdown",
+  "aliases": ["Cable Pushdown", "Straight-Bar Pushdown", "Triceps Press-Down", "Tricepsz letolás", "Tricepsz csigán", "Letolás felső csigán"],
+  "setup": [
+   "Tegyél egyenes vagy hajlított rudat a felső csigára.",
+   "Fogd felülről, és szorítsd a könyököd a törzsedhez."
+  ],
+  "execution": [
+   "Told le a rudat, amíg a karod ki nem nyúlik.",
+   "Engedd vissza, amíg az alkarod kicsit a vízszintes fölé nem ér."
+  ],
+  "mistakes": [
+   "Előre-hátra mozog a könyököd.",
+   "Ráhajolsz a rúdra, és a testsúlyoddal tolod."
+  ],
+  "cues": [
+   "Könyök a bordákhoz ragasztva"
+  ]
+ },
+ "ex_rope_triceps_pushdown": {
+  "name": "Rope Triceps Pushdown",
+  "aliases": ["Rope Pushdown", "Cable Rope Pushdown", "Tricepsz letolás kötéllel", "Kötélletolás"],
+  "setup": [
+   "Tegyél kötelet a felső csigára, és fogd a végeit egymás felé néző tenyérrel.",
+   "Tartsd a könyököd a törzsed mellett."
+  ],
+  "execution": [
+   "Told le a kötelet, és lent húzd szét a végeit.",
+   "Lassan engedd vissza, amíg az alkarod épp a vízszintes fölé ér."
+  ],
+  "mistakes": [
+   "Mozog a könyököd.",
+   "Lerövidíted a mozgástartományt."
+  ],
+  "cues": [
+   "Lent húzd szét a kötelet"
+  ]
+ },
+ "ex_dumbbell_hammer_curl": {
+  "name": "Dumbbell Hammer Curl",
+  "aliases": ["Hammer Curl", "Neutral-Grip Curl", "Kalapács bicepsz", "Kalapácsfogású karhajlítás"],
+  "setup": [
+   "Állj egyenesen, a súlyzók a tested mellett, tenyér befelé néz.",
+   "Tartsd a könyököd a tested közelében."
+  ],
+  "execution": [
+   "Hajlítsd fel a súlyzókat, a tenyereid végig egymás felé néznek.",
+   "Lassan engedd le."
+  ],
+  "mistakes": [
+   "Lendítés.",
+   "Behajlik a csuklód."
+  ],
+  "cues": [
+   "Hüvelykujj felfelé"
+  ]
+ },
+ "ex_ez_bar_skull_crusher": {
+  "name": "EZ-Bar Skull Crusher",
+  "aliases": ["Skull Crusher", "Lying Triceps Extension", "Francia nyomás", "Fekvő tricepsz nyújtás", "Homlokra engedés EZ-rúddal"],
+  "setup": [
+   "Feküdj egy sík padra, és tartsd az EZ-rudat szűk fogással a mellkasod fölött.",
+   "Döntsd a karod kissé hátra, a fejed felé."
+  ],
+  "execution": [
+   "Hajlítsd be a könyököd, és engedd a rudat a fejtetőd felé.",
+   "Nyújtsd ki a könyököd, és vidd vissza a rudat a mellkasod fölé."
+  ],
+  "mistakes": [
+   "Kifelé nyílik a könyököd.",
+   "Az alkar mellett a felkarod is mozog."
+  ],
+  "safety": "Olyan súlyt használj, amit kontrollálsz; a leejtett rúd az arcodra esik.",
+  "cues": [
+   "Felkar fix",
+   "Könyök befelé"
+  ]
+ },
+ "ex_ez_bar_curl": {
+  "name": "EZ-Bar Curl",
+  "aliases": ["EZ Curl", "EZ-rudas bicepsz", "Bicepsz EZ-rúddal"],
+  "setup": [
+   "Fogd az EZ-rúd hajlított részeit tenyérrel felfelé.",
+   "Állj egyenesen, a rúd a combodnál."
+  ],
+  "execution": [
+   "Hajlítsd fel a rudat, a könyököd a törzsed mellett marad.",
+   "Lassan engedd le."
+  ],
+  "mistakes": [
+   "Ringatod a törzsed.",
+   "Fél ismétlések."
+  ],
+  "cues": [
+   "Könyök fix"
+  ]
+ },
+ "ex_close_grip_bench_press": {
+  "name": "Close-Grip Bench Press",
+  "aliases": ["CGBP", "Narrow-Grip Bench Press", "Szűk fogású fekvenyomás", "Szűk nyomás"],
+  "setup": [
+   "Feküdj egy sík padra, és fogd a rudat nagyjából vállszélességben, szűkebben, mint a sima fekvenyomásnál.",
+   "Rögzítsd a lapockáidat, és emeld ki a rudat."
+  ],
+  "execution": [
+   "Engedd le a rudat a mellkasod alsó részére, a könyököd a testedhez zárva.",
+   "Nyomd fel, amíg a karod ki nem nyúlik."
+  ],
+  "mistakes": [
+   "Olyan szűken fogod, hogy hajlik a csuklód.",
+   "Kinyílik a könyököd."
+  ],
+  "safety": "Ha bukásig dolgozol, legyen segítőd vagy biztonsági rúd.",
+  "cues": [
+   "Könyök zárva"
+  ]
+ },
+ "ex_triceps_dip": {
+  "name": "Triceps Dip",
+  "aliases": ["Upright Dip", "Parallel Bar Triceps Dip", "Tolódzkodás", "Tricepsz tolódzkodás", "Korláton tolódzkodás"],
+  "setup": [
+   "Fogd meg a korlátot, és tolj fel nyújtott karral a támaszba.",
+   "Tartsd egyenesen a törzsed, a lábad alattad."
+  ],
+  "execution": [
+   "Hajlítsd be a könyököd, amíg a felkarod nagyjából vízszintes nem lesz.",
+   "Told vissza magad nyújtott karig."
+  ],
+  "mistakes": [
+   "Erősen előredőlsz, így a mell veszi át a munkát.",
+   "Túl mélyre engedsz."
+  ],
+  "safety": "Ott állj meg, ahol a vállad még kényelmes.",
+  "cues": [
+   "Maradj egyenes",
+   "Könyök hátra"
+  ]
+ },
+ "ex_dumbbell_overhead_triceps_extension": {
+  "name": "Dumbbell Overhead Triceps Extension",
+  "aliases": ["Seated Overhead Extension", "Two-Hand Dumbbell Extension", "Tarkó mögötti tricepsz nyújtás", "Francia nyomás kézisúlyzóval", "Ülő tricepsz nyújtás"],
+  "setup": [
+   "Ülj egy egyenes háttámlás padra, és tartsd a kézisúlyzót két kézzel a fejed fölött.",
+   "A súlyzó felső tárcsáját fogd a tenyereidbe."
+  ],
+  "execution": [
+   "Hajlítsd be a könyököd, és engedd a súlyzót a fejed mögé.",
+   "Nyújtsd ki a karod, és emeld vissza."
+  ],
+  "mistakes": [
+   "Szélesre nyílik a könyököd.",
+   "Homorítasz a derekadban."
+  ],
+  "cues": [
+   "Könyök felfelé mutat"
+  ]
+ },
+ "ex_preacher_curl": {
+  "name": "Preacher Curl",
+  "aliases": ["EZ-Bar Preacher Curl", "Scott Curl", "Scott-pados bicepsz", "Bicepsz Scott-padon"],
+  "setup": [
+   "Ülj a Scott-padhoz, a felkarod simán a párnán fekszik.",
+   "Fogd az EZ-rudat tenyérrel felfelé."
+  ],
+  "execution": [
+   "Hajlítsd fel a rudat, amíg az alkarod majdnem függőleges.",
+   "Lassan engedd le, amíg a karod majdnem kinyúlik."
+  ],
+  "mistakes": [
+   "Gyorsan leejted az alsó pontra.",
+   "Felemeled a könyököd a párnáról."
+  ],
+  "cues": [
+   "Lent lassan"
+  ]
+ },
+ "ex_cable_curl": {
+  "name": "Cable Curl",
+  "aliases": ["Cable Biceps Curl", "Csigás bicepsz", "Bicepsz alsó csigán"],
+  "setup": [
+   "Tegyél egyenes rudat az alsó csigára.",
+   "Állj közel, és fogd tenyérrel felfelé."
+  ],
+  "execution": [
+   "Hajlítsd a rudat a mellkasodig, a könyököd a törzsed mellett marad.",
+   "Lassan engedd le."
+  ],
+  "mistakes": [
+   "Hátradőlsz.",
+   "Előrecsúszik a könyököd."
+  ],
+  "cues": [
+   "Folyamatos feszülés"
+  ]
+ },
+ "ex_incline_dumbbell_curl": {
+  "name": "Incline Dumbbell Curl",
+  "aliases": ["Incline Curl", "Ferde pados bicepsz", "Döntött padon bicepsz"],
+  "setup": [
+   "Állítsd a padot kb. 45 fokra, és dőlj hátra, mindkét kezedben egy kézisúlyzó.",
+   "Hagyd, hogy a karod egyenesen lelógjon a törzsed mögött."
+  ],
+  "execution": [
+   "Hajlítsd fel a súlyzókat úgy, hogy a felkarod nem mozdul előre.",
+   "Lassan engedd le a teljes nyújtásig."
+  ],
+  "mistakes": [
+   "Felemeled a vállad a padról.",
+   "Előrehozod a könyököd."
+  ],
+  "cues": [
+   "A kar hátul lóg"
+  ]
+ },
+ "ex_concentration_curl": {
+  "name": "Concentration Curl",
+  "aliases": ["Koncentrált bicepsz", "Koncentrált karhajlítás"],
+  "setup": [
+   "Ülj egy padra terpeszben.",
+   "Fogj egy kézisúlyzót, és támaszd a felkarod hátsó részét a combod belső oldalára."
+  ],
+  "execution": [
+   "Hajlítsd a súlyzót a vállad felé.",
+   "Lassan engedd le nyújtott karig."
+  ],
+  "mistakes": [
+   "Felemeled a könyököd a combodról.",
+   "Lendíted a tested."
+  ],
+  "cues": [
+   "Fent szoríts"
+  ]
+ },
+ "ex_bench_dip": {
+  "name": "Bench Dip",
+  "aliases": ["Chair Dip", "Triceps Bench Dip", "Padon tolódzkodás", "Fordított tolódzkodás", "Hátsó támasz tolódzkodás"],
+  "setup": [
+   "Ülj a pad szélére, a kezed a csípőd mellett.",
+   "Csúsztasd le a csípőd a padról, és lépj előrébb a lábaddal."
+  ],
+  "execution": [
+   "Hajlítsd be a könyököd, és engedd le a csípőd, amíg a felkarod nagyjából vízszintes.",
+   "Told vissza magad nyújtott karig."
+  ],
+  "mistakes": [
+   "Túl mélyre engedsz, és megterheled a vállad elejét.",
+   "Eltávolodik a csípőd a padtól."
+  ],
+  "safety": "Olyan mélységben állj meg, ahol a vállad eleje kényelmes; ez a helyzet könnyen megterheli.",
+  "cues": [
+   "Csípő a pad közelében"
+  ]
+ },
+ "ex_diamond_push_up": {
+  "name": "Diamond Push-Up",
+  "aliases": ["Triangle Push-Up", "Gyémánt fekvőtámasz", "Szűk tricepsz fekvőtámasz"],
+  "setup": [
+   "Tedd a kezed szorosan egymás mellé a mellkasod alá, hogy a hüvelyk- és mutatóujjaid rombuszt formázzanak.",
+   "Lépj hátra egyenes plankbe."
+  ],
+  "execution": [
+   "Engedd a mellkasod a kezed felé, a könyököd a testedhez közel.",
+   "Told vissza magad nyújtott karig."
+  ],
+  "mistakes": [
+   "Kinyílik a könyököd.",
+   "Belóg a csípőd."
+  ],
+  "cues": [
+   "Könyök súrolja a bordát"
+  ]
+ },
+ "ex_dumbbell_kickback": {
+  "name": "Dumbbell Kickback",
+  "aliases": ["Triceps Kickback", "Tricepsz lórúgás", "Lórúgás kézisúlyzóval"],
+  "setup": [
+   "Támaszd az egyik térded és kezed egy padra, a másik kezedben egy kézisúlyzó.",
+   "Emeld a felkarod a törzseddel párhuzamosra."
+  ],
+  "execution": [
+   "Nyújtsd ki a könyököd, amíg a karod teljesen kinyúlik mögötted.",
+   "Lassan hajlítsd vissza 90 fokra."
+  ],
+  "mistakes": [
+   "Leesik a felkarod.",
+   "Lendíted a súlyt."
+  ],
+  "cues": [
+   "Felkar párhuzamos marad"
+  ]
+ },
+ "ex_cable_overhead_triceps_extension": {
+  "name": "Cable Overhead Triceps Extension",
+  "aliases": ["Rope Overhead Extension", "Fej fölötti tricepsz csigán", "Tricepsz nyújtás fej fölött kötéllel"],
+  "setup": [
+   "Tegyél kötelet egy fejmagasságú vagy alacsonyabb csigára.",
+   "Fordíts neki hátat, tartsd a kötelet a fejed mögött, és lépj előre lépőállásba."
+  ],
+  "execution": [
+   "Nyújtsd ki a karod előre-felfelé, amíg egyenes nem lesz.",
+   "Lassan engedd vissza a kezed a fejed mögé."
+  ],
+  "mistakes": [
+   "Kinyílik a könyököd.",
+   "Homorítasz a derekadban."
+  ],
+  "cues": [
+   "Könyök előre mutat"
+  ]
+ },
+ "ex_dumbbell_wrist_curl": {
+  "name": "Dumbbell Wrist Curl",
+  "aliases": ["Seated Wrist Curl", "Csuklóhajlítás", "Alkar kézisúlyzóval"],
+  "setup": [
+   "Ülj egy padra, és fektesd az alkarod a combodra, tenyérrel felfelé.",
+   "Hagyd a csuklód a térded elé lógni, mindkét kezedben egy kézisúlyzó."
+  ],
+  "execution": [
+   "Hajlítsd fel a csuklód, amennyire csak tudod.",
+   "Lassan engedd le, hagyd a súlyzókat az ujjaid felé gördülni."
+  ],
+  "mistakes": [
+   "Felemeled az alkarod a combodról.",
+   "Rugóztatod a súlyt."
+  ],
+  "cues": [
+   "Csak a csukló mozog"
+  ]
+ },
+ "ex_dead_hang": {
+  "name": "Dead Hang",
+  "aliases": ["Bar Hang", "Passive Hang", "Lógás", "Lógás rúdon", "Passzív függés"],
+  "setup": [
+   "Fogd meg a húzódzkodó rudat vállszélességben, tenyérrel előre.",
+   "Lépj le egy dobozról, vagy húzd fel a lábad, hogy lógj."
+  ],
+  "execution": [
+   "Lógj nyújtott karral, laza vállal.",
+   "Lélegezz egyenletesen, amíg a fogásod majdnem fel nem adja."
+  ],
+  "mistakes": [
+   "Visszatartod a levegőt.",
+   "Csak az ujjbegyeiddel kapaszkodsz."
+  ],
+  "cues": [
+   "Laza test, szorítsd a rudat"
+  ]
+ },
+ "ex_rope_hammer_curl": {
+  "name": "Rope Hammer Curl",
+  "aliases": ["Cable Hammer Curl", "Kalapács bicepsz kötéllel", "Kalapács csigán"],
+  "setup": [
+   "Tegyél kötelet az alsó csigára.",
+   "Fogd a végeit egymás felé néző tenyérrel."
+  ],
+  "execution": [
+   "Hajlítsd a kötelet a vállad felé, a könyököd fix.",
+   "Lassan engedd le."
+  ],
+  "mistakes": [
+   "Lendítés.",
+   "Előrecsúszik a könyököd."
+  ],
+  "cues": [
+   "Hüvelykujj fel, könyök fix"
+  ]
+ },
+ "ex_spider_curl": {
+  "name": "Spider Curl",
+  "aliases": ["Pók bicepsz", "Hason fekve bicepsz ferde padon"],
+  "setup": [
+   "Állítsd a padot meredek dőlésszögre, és feküdj rá hason.",
+   "Hagyd a karod egyenesen lelógni, mindkét kezedben egy kézisúlyzó."
+  ],
+  "execution": [
+   "Hajlítsd fel a súlyzókat, a felkarod függőleges marad.",
+   "Lassan engedd le nyújtott karig."
+  ],
+  "mistakes": [
+   "Hátralendíted a karod.",
+   "Felemeled a mellkasod a padról."
+  ],
+  "cues": [
+   "Felkar függőleges marad"
+  ]
+ },
+ "ex_close_grip_push_up": {
+  "name": "Close-Grip Push-Up",
+  "aliases": ["Narrow Push-Up", "Triceps Push-Up", "Szűk fekvőtámasz", "Tricepsz fekvőtámasz"],
+  "setup": [
+   "Tedd a kezed kicsit szűkebbre, mint a vállad.",
+   "Lépj hátra egyenes plankbe."
+  ],
+  "execution": [
+   "Engedd le a mellkasod, a könyököd súrolja az oldalad.",
+   "Told vissza magad."
+  ],
+  "mistakes": [
+   "Kinyílik a könyököd.",
+   "Lerövidíted a mozgástartományt."
+  ],
+  "cues": [
+   "Könyök hátra"
+  ]
+ },
+ "ex_dumbbell_lying_triceps_extension": {
+  "name": "Dumbbell Lying Triceps Extension",
+  "aliases": ["Dumbbell Skull Crusher", "Francia nyomás fekve kézisúlyzóval", "Fekvő tricepsz kézisúlyzóval"],
+  "setup": [
+   "Feküdj egy sík padra, mindkét kezedben egy kézisúlyzó a mellkasod fölött.",
+   "Fordítsd a tenyereidet egymás felé."
+  ],
+  "execution": [
+   "Hajlítsd be a könyököd, és engedd a súlyzókat a fejed mellé.",
+   "Nyújtsd ki a könyököd, és emeld vissza őket."
+  ],
+  "mistakes": [
+   "Kinyílik a könyököd.",
+   "Mozog a felkarod."
+  ],
+  "cues": [
+   "Felkar mozdulatlan"
+  ]
+ },
+ "ex_ez_bar_reverse_curl": {
+  "name": "EZ-Bar Reverse Curl",
+  "aliases": ["Reverse Curl", "Overhand Curl", "Fordított fogású bicepsz", "Felső fogású karhajlítás"],
+  "setup": [
+   "Fogd az EZ-rudat tenyérrel lefelé.",
+   "Állj egyenesen, a rúd a combodnál."
+  ],
+  "execution": [
+   "Hajlítsd fel a rudat egyenes csuklóval.",
+   "Lassan engedd le."
+  ],
+  "mistakes": [
+   "Hátrahajlik a csuklód.",
+   "Lendítés."
+  ],
+  "cues": [
+   "Ujjperc fel, csukló egyenes"
+  ]
+ },
+ "ex_dumbbell_reverse_wrist_curl": {
+  "name": "Dumbbell Reverse Wrist Curl",
+  "aliases": ["Wrist Extension", "Fordított csuklóhajlítás", "Csuklófeszítés kézisúlyzóval"],
+  "setup": [
+   "Ülj egy padra, és fektesd az alkarod a combodra, tenyérrel lefelé.",
+   "Hagyd a kezed a térded elé lógni, könnyű kézisúlyzókkal."
+  ],
+  "execution": [
+   "Emeld a kézfejed, amilyen magasra csak tudod.",
+   "Lassan engedd le."
+  ],
+  "mistakes": [
+   "Nehéz súllyal rángatsz.",
+   "Felemeled az alkarod."
+  ],
+  "cues": [
+   "Csak a csukló dolgozik"
+  ]
+ },
+ "ex_machine_assisted_dip": {
+  "name": "Machine-Assisted Dip",
+  "aliases": ["Assisted Dip", "Gépi segített tolódzkodás", "Segített tolódzkodás"],
+  "setup": [
+   "Állítsd be a segítő súlyt; minél nagyobb, annál könnyebb.",
+   "Térdelj a párnára, és fogd a fogantyúkat nyújtott karral."
+  ],
+  "execution": [
+   "Engedd le magad, amíg a felkarod nagyjából vízszintes.",
+   "Told vissza magad."
+  ],
+  "mistakes": [
+   "Rugózol a párnáról.",
+   "Erősen előredőlsz."
+  ],
+  "cues": [
+   "Kontrollált mélység"
+  ]
+ },
+ "ex_seated_dip_machine": {
+  "name": "Seated Dip Machine",
+  "aliases": ["Machine Dip", "Triceps Dip Machine", "Ülő tolódzkodógép", "Tricepszgép"],
+  "setup": [
+   "Állítsd be az ülést úgy, hogy a fogantyúk a tested mellett legyenek.",
+   "Ülj egyenesen, és fogd meg a fogantyúkat."
+  ],
+  "execution": [
+   "Told le a fogantyúkat, amíg a karod ki nem nyúlik.",
+   "Lassan engedd vissza."
+  ],
+  "mistakes": [
+   "Előredőlsz.",
+   "Felhúzod a vállad."
+  ],
+  "cues": [
+   "Váll lent"
+  ]
+ },
+ "ex_barbell_wrist_curl": {
+  "name": "Barbell Wrist Curl",
+  "aliases": ["Rudas csuklóhajlítás", "Alkar rúddal"],
+  "setup": [
+   "Ülj egy padra, fektesd az alkarod a combodra tenyérrel felfelé, és fogj egy rudat.",
+   "Hagyd a csuklód a térded elé lógni."
+  ],
+  "execution": [
+   "Hajlítsd fel a csuklód.",
+   "Lassan engedd le, hagyd a rudat az ujjaidig gördülni."
+  ],
+  "mistakes": [
+   "Rugózás.",
+   "Felemeled az alkarod."
+  ],
+  "cues": [
+   "Legördít, felhajlít"
+  ]
+ },
+ "ex_cross_body_hammer_curl": {
+  "name": "Cross-Body Hammer Curl",
+  "aliases": ["Pinwheel Curl", "Keresztirányú kalapács bicepsz", "Test előtti kalapács"],
+  "setup": [
+   "Állj egyenesen, a súlyzók a tested mellett, tenyér befelé néz.",
+   "Tartsd a könyököd a tested közelében."
+  ],
+  "execution": [
+   "Hajlítsd az egyik súlyzót felfelé és át a tested előtt, a másik vállad felé.",
+   "Engedd le, és ismételd a másik karral."
+  ],
+  "mistakes": [
+   "Elfordítod a törzsed.",
+   "Lendítés."
+  ],
+  "cues": [
+   "Keresztbe, nem felfelé"
+  ]
+ },
+ "ex_dumbbell_preacher_curl": {
+  "name": "Dumbbell Preacher Curl",
+  "aliases": ["Scott-pados bicepsz kézisúlyzóval", "Egykezes Scott bicepsz"],
+  "setup": [
+   "Ülj a Scott-padhoz, vagy térdelj egy ferde pad mögé.",
+   "Támaszd az egyik felkarod hátsó részét a párnára, a kezedben egy kézisúlyzó."
+  ],
+  "execution": [
+   "Hajlítsd fel a súlyzót.",
+   "Lassan engedd le majdnem nyújtott karig."
+  ],
+  "mistakes": [
+   "Beleejted az alsó pontba.",
+   "Felemeled a könyököd."
+  ],
+  "cues": [
+   "Lent lassíts"
+  ]
+ },
+ "ex_machine_biceps_curl": {
+  "name": "Machine Biceps Curl",
+  "aliases": ["Biceps Curl Machine", "Bicepszgép", "Gépi bicepsz"],
+  "setup": [
+   "Állítsd be az ülést úgy, hogy a könyököd egy vonalban legyen a gép forgáspontjával.",
+   "Fektesd a felkarod a párnára, és fogd meg a fogantyúkat."
+  ],
+  "execution": [
+   "Hajlítsd fel a fogantyúkat.",
+   "Lassan engedd le."
+  ],
+  "mistakes": [
+   "Felemelkedsz az ülésről.",
+   "Rövid mozgástartomány."
+  ],
+  "cues": [
+   "Minden ismétlésnél teljes nyújtás"
+  ]
+ },
+ "ex_band_biceps_curl": {
+  "name": "Band Biceps Curl",
+  "aliases": ["Resistance Band Curl", "Gumiszalagos bicepsz", "Gumis karhajlítás"],
+  "setup": [
+   "Állj a gumiszalag közepére csípőszéles terpeszben.",
+   "Fogd a végeit tenyérrel előre."
+  ],
+  "execution": [
+   "Hajlítsd a kezed a vállad felé.",
+   "Lassan engedd le."
+  ],
+  "mistakes": [
+   "Lendítés.",
+   "Hagyod lecsapódni a gumit."
+  ],
+  "cues": [
+   "Könyök nyugton"
+  ]
+ },
+ "ex_band_triceps_pushdown": {
+  "name": "Band Triceps Pushdown",
+  "aliases": ["Resistance Band Pushdown", "Gumiszalagos tricepsz letolás", "Gumis letolás"],
+  "setup": [
+   "Rögzítsd a gumiszalagot magasan, például egy ajtó vagy rúd fölött.",
+   "Fogd a végeit, a könyököd a törzsed mellett."
+  ],
+  "execution": [
+   "Told le a kezed, amíg a karod ki nem nyúlik.",
+   "Lassan engedd vissza."
+  ],
+  "mistakes": [
+   "Mozog a könyököd.",
+   "Ráhajolsz."
+  ],
+  "cues": [
+   "Könyök a testhez szorítva"
+  ]
+ },
+ "ex_band_overhead_triceps_extension": {
+  "name": "Band Overhead Triceps Extension",
+  "aliases": ["Gumiszalagos tricepsz fej fölött", "Gumis tarkó mögötti nyújtás"],
+  "setup": [
+   "Állj lépőállásban a gumiszalag egyik végére.",
+   "Fogd a másik végét két kézzel a fejed mögött, a könyököd felfelé mutat."
+  ],
+  "execution": [
+   "Nyújtsd ki a karod a fejed fölé.",
+   "Lassan engedd vissza a kezed a fejed mögé."
+  ],
+  "mistakes": [
+   "Kinyílik a könyököd.",
+   "Homorítasz."
+  ],
+  "cues": [
+   "Könyök a plafon felé"
+  ]
+ },
+ "ex_band_hammer_curl": {
+  "name": "Band Hammer Curl",
+  "aliases": ["Gumiszalagos kalapács bicepsz", "Gumis kalapács"],
+  "setup": [
+   "Állj a gumiszalag közepére.",
+   "Fogd a végeit befelé néző tenyérrel."
+  ],
+  "execution": [
+   "Hajlítsd fel a kezed, a tenyereid egymás felé néznek.",
+   "Lassan engedd le."
+  ],
+  "mistakes": [
+   "Lendítés.",
+   "Előremozdul a könyököd."
+  ],
+  "cues": [
+   "Hüvelykujj felfelé néz"
+  ]
+ },
+ "ex_band_reverse_curl": {
+  "name": "Band Reverse Curl",
+  "aliases": ["Gumiszalagos fordított bicepsz", "Gumis felső fogású karhajlítás"],
+  "setup": [
+   "Állj a gumiszalag közepére.",
+   "Fogd a végeit hátrafelé néző tenyérrel."
+  ],
+  "execution": [
+   "Hajlítsd fel a kezed egyenes csuklóval.",
+   "Lassan engedd le."
+  ],
+  "mistakes": [
+   "Behajlítod a csuklód.",
+   "Lendítés."
+  ],
+  "cues": [
+   "Ujjpercek felfelé"
+  ]
+ },
+ "ex_zottman_curl": {
+  "name": "Zottman Curl",
+  "aliases": ["Zottman bicepsz", "Forgatásos karhajlítás"],
+  "setup": [
+   "Állj egyenesen, a súlyzók a tested mellett.",
+   "Fordítsd a tenyereidet előre."
+  ],
+  "execution": [
+   "Hajlítsd fel a súlyzókat tenyérrel felfelé.",
+   "Fent fordítsd lefelé a tenyered.",
+   "Lassan engedd le lefelé néző tenyérrel, majd lent fordítsd vissza felfelé."
+  ],
+  "mistakes": [
+   "Kapkodod a felső fogású leengedést.",
+   "Lendítés."
+  ],
+  "cues": [
+   "Fel tenyér fel, le tenyér le"
+  ]
+ },
+ "ex_cable_triceps_kickback": {
+  "name": "Cable Triceps Kickback",
+  "aliases": ["Triceps Cable Kickback", "Csigás tricepsz lórúgás", "Lórúgás csigán"],
+  "setup": [
+   "Állítsd a csigát alacsonyra, és fogd a kábelt fogantyú nélkül vagy kis fogantyúval.",
+   "Dőlj előre csípőből, és szorítsd a felkarod az oldaladhoz, behajlított könyökkel."
+  ],
+  "execution": [
+   "Nyújtsd ki a könyököd, amíg a karod egyenesen mögötted van.",
+   "Lassan engedd vissza."
+  ],
+  "mistakes": [
+   "Lendíted a felkarod.",
+   "Elforgatod a törzsed."
+  ],
+  "cues": [
+   "Felkar nem mozdul"
+  ]
+ },
+ "ex_bayesian_cable_curl": {
+  "name": "Bayesian Cable Curl",
+  "aliases": ["Behind-the-Body Cable Curl", "Bayesian bicepsz", "Test mögötti csigás bicepsz"],
+  "setup": [
+   "Állítsd a csigát alacsonyra, fordíts neki hátat, és fogd a fogantyút egy kézzel.",
+   "Lépj előre, hogy a karodat kicsit a tested mögé húzza."
+  ],
+  "execution": [
+   "Hajlítsd a fogantyút előre-felfelé, a felkarod hátul marad.",
+   "Lassan engedd vissza a nyújtásba."
+  ],
+  "mistakes": [
+   "Előrelendül a könyököd.",
+   "Bedőlés."
+  ],
+  "cues": [
+   "Könyök hátul marad"
+  ]
+ },
+ "ex_suspension_trainer_biceps_curl": {
+  "name": "Suspension Trainer Biceps Curl",
+  "aliases": ["TRX Biceps Curl", "TRX bicepsz", "Hevederes bicepsz"],
+  "setup": [
+   "Állj szemben a rögzítési ponttal, és fogd a fogantyúkat tenyérrel felfelé, nyújtott karral.",
+   "Lépj előrébb, és dőlj hátra egyenes testtel."
+  ],
+  "execution": [
+   "Hajlítsd a kezed a homlokod felé, és húzd fel magad.",
+   "Lassan engedd vissza nyújtott karig."
+  ],
+  "mistakes": [
+   "Leesik a könyököd.",
+   "Megtörik a csípőd."
+  ],
+  "cues": [
+   "Könyök magasan és fixen"
+  ]
+ },
+ "ex_suspension_trainer_triceps_extension": {
+  "name": "Suspension Trainer Triceps Extension",
+  "aliases": ["TRX Triceps Extension", "TRX tricepsz", "Hevederes tricepsz nyújtás"],
+  "setup": [
+   "Fordíts hátat a rögzítési pontnak, és tartsd a fogantyúkat a fejed fölött nyújtott karral.",
+   "Dőlj előre egyenes testtel."
+  ],
+  "execution": [
+   "Hajlítsd be a könyököd, és engedd a fejed a kezeid közé.",
+   "Nyújtsd ki a karod, és told vissza magad."
+  ],
+  "mistakes": [
+   "Belóg a csípőd.",
+   "Kinyílik a könyököd."
+  ],
+  "cues": [
+   "Egyenes test"
+  ]
+ },
+ "ex_single_arm_reverse_grip_pushdown": {
+  "name": "Single-Arm Reverse-Grip Pushdown",
+  "aliases": ["Underhand Pushdown", "Egykezes fordított fogású letolás", "Alsó fogású tricepsz letolás"],
+  "setup": [
+   "Tegyél egykezes fogantyút a felső csigára.",
+   "Fogd tenyérrel felfelé, a könyököd a törzsed mellett."
+  ],
+  "execution": [
+   "Told le a fogantyút, amíg a karod ki nem nyúlik.",
+   "Lassan engedd vissza."
+  ],
+  "mistakes": [
+   "Mozog a könyököd.",
+   "Ráhajolsz."
+  ],
+  "cues": [
+   "Könyök rögzítve"
+  ]
+ },
+ "ex_one_arm_dead_hang": {
+  "name": "One-Arm Dead Hang",
+  "aliases": ["Egykezes lógás", "Egykaros függés"],
+  "setup": [
+   "Lógj a rúdon két kézzel.",
+   "Engedd el az egyik kezed, a másik vállad maradjon aktív."
+  ],
+  "execution": [
+   "Tarts ki egy karral a megadott ideig.",
+   "Válts kart."
+  ],
+  "mistakes": [
+   "Teljesen beleereszkedsz a vállba.",
+   "Vadul forogsz."
+  ],
+  "safety": "A két kézzel lógásból építkezz, hogy megóvd a vállad és a könyököd.",
+  "cues": [
+   "Váll aktív"
+  ]
+ },
+ "ex_plate_pinch_hold": {
+  "name": "Plate Pinch Hold",
+  "aliases": ["Plate Pinch", "Tárcsacsippentés", "Tárcsatartás ujjakkal"],
+  "setup": [
+   "Tegyél össze két tárcsát, a sima oldaluk kifelé.",
+   "Csippentsd őket az ujjaid és a hüvelykujjad közé, mindkét kezedben."
+  ],
+  "execution": [
+   "Állj egyenesen, és tartsd a tárcsákat a megadott ideig.",
+   "Tedd le őket, mielőtt kicsúsznának."
+  ],
+  "mistakes": [
+   "A tenyereddel fogod.",
+   "A tárcsák hozzáérnek a lábadhoz."
+  ],
+  "cues": [
+   "Szoríts az ujjbegyekkel"
+  ]
+ },
+ "ex_wrist_roller": {
+  "name": "Wrist Roller",
+  "aliases": ["Csuklóhenger", "Alkarhenger", "Csuklótekerés"],
+  "setup": [
+   "Akassz egy könnyű tárcsát a kötélre.",
+   "Tartsd a csuklóhengert vállmagasságban, nyújtott karral."
+  ],
+  "execution": [
+   "Tekerd a nyelet csuklóról csuklóra, hogy feltekerd a kötelet.",
+   "Fordítva tekerd, és lassan engedd le."
+  ],
+  "mistakes": [
+   "Behajlítod a karod.",
+   "A válladdal segítesz."
+  ],
+  "cues": [
+   "A csukló dolgozik"
+  ]
+ },
+ "ex_ez_bar_overhead_triceps_extension": {
+  "name": "EZ-Bar Overhead Triceps Extension",
+  "aliases": ["Seated EZ-Bar French Press", "Ülő francia nyomás EZ-rúddal", "Tarkó mögötti tricepsz EZ-rúddal"],
+  "setup": [
+   "Ülj egy egyenes háttámlás padra, és tartsd az EZ-rudat szűk fogással a fejed fölött.",
+   "Tartsd a felkarod a fejed közelében."
+  ],
+  "execution": [
+   "Hajlítsd be a könyököd, és engedd a rudat a fejed mögé.",
+   "Nyújtsd ki a karod, és emeld vissza."
+  ],
+  "mistakes": [
+   "Szélesre nyílik a könyököd.",
+   "Homorítasz a derekadban."
+  ],
+  "cues": [
+   "Könyök a plafonra mutat"
+  ]
+ },
+ "ex_ring_support_hold": {
+  "name": "Ring Support Hold",
+  "aliases": ["Ring Support", "Top Ring Hold", "Támasz gyűrűn", "Gyűrűs támasz"],
+  "setup": [
+   "Állítsd a gyűrűket kb. csípőmagasságba.",
+   "Fogd meg őket, és ugorj fel nyújtott karra, a gyűrűk a csípőd mellett."
+  ],
+  "execution": [
+   "Tarts ki zárt könyökkel, lenyomott vállal, a gyűrűket az oldaladhoz szorítva.",
+   "Lépj le, amikor a gyűrűk irányíthatatlanul remegni kezdenek."
+  ],
+  "mistakes": [
+   "Eltávolodnak a gyűrűk a testedtől.",
+   "Felhúzod a vállad."
+  ],
+  "cues": [
+   "Kar zárva",
+   "Gyűrű a csípőhöz"
+  ]
+ },
+ "ex_band_wrist_curl": {
+  "name": "Band Wrist Curl",
+  "aliases": ["Gumiszalagos csuklóhajlítás", "Gumis alkar"],
+  "setup": [
+   "Ülj egy padra vagy székre, a gumiszalag közepe a talpad alatt.",
+   "Fektesd az alkarod a combodra tenyérrel felfelé, a csuklód a térded előtt."
+  ],
+  "execution": [
+   "Hajlítsd fel a csuklód, amennyire csak tudod.",
+   "Lassan engedd le a gumi ellenében."
+  ],
+  "mistakes": [
+   "Felemeled az alkarod a combodról.",
+   "Hagyod, hogy a gumi gyorsan lerántsa a csuklód."
+  ],
+  "cues": [
+   "Csak a csuklód mozog"
+  ]
+ },
+ "ex_band_reverse_wrist_curl": {
+  "name": "Band Reverse Wrist Curl",
+  "aliases": ["Band Wrist Extension", "Gumiszalagos fordított csuklóhajlítás", "Gumis csuklófeszítés"],
+  "setup": [
+   "Ülj egy padra vagy székre, a gumiszalag közepe a talpad alatt.",
+   "Fektesd az alkarod a combodra tenyérrel lefelé, a kezed a térded előtt."
+  ],
+  "execution": [
+   "Emeld a kézfejed, amilyen magasra csak tudod.",
+   "Lassan engedd le a gumi ellenében."
+  ],
+  "mistakes": [
+   "Felemeled az alkarod a combodról.",
+   "Túl erős gumit használsz ahhoz, hogy csak csuklóból emeld."
+  ],
+  "cues": [
+   "Az ujjpercek vezetnek"
+  ]
+ },
+ "ex_false_grip_hang": {
+  "name": "False Grip Hang",
+  "aliases": ["False Grip Dead Hang", "False grip lógás", "Lógás gyűrűn hamis fogással"],
+  "setup": [
+   "Állítsd a gyűrűket olyan magasra, hogy nyújtott karral lógni tudj.",
+   "Fogd meg a gyűrűket úgy, hogy a tenyered töve felül legyen, és a csuklód ráhajoljon."
+  ],
+  "execution": [
+   "Lógj nyújtott karral, a csuklód végig ráhajlik a gyűrűkre.",
+   "Lépj le, amint a fogás normál lógásba kezd csúszni."
+  ],
+  "mistakes": [
+   "Kiegyenesedik a csuklód sima fogásba.",
+   "Kitartasz, miután már elcsúszott a fogás."
+  ],
+  "safety": "Kezdd rövid tartásokkal; a false grip erősen terheli a csuklót és a könyököt.",
+  "cues": [
+   "Csukló a gyűrűn",
+   "Váll aktív"
+  ]
+ }
+}

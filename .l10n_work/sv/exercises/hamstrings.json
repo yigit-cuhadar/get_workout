@@ -1,0 +1,580 @@
+{
+ "ex_barbell_deadlift": {
+  "name": "Barbell Deadlift",
+  "aliases": [
+   "Deadlift",
+   "Conventional Deadlift",
+   "Marklyft",
+   "Marklyft med skivstång",
+   "Konventionell marklyft"
+  ],
+  "setup": [
+   "Stå med stången över mitten av fötterna, fötterna ungefär i höftbredd.",
+   "Fäll i höften och greppa stången precis utanför benen.",
+   "Böj knäna tills underbenen nuddar stången, lyft sedan bröstet och gör ryggen rak."
+  ],
+  "execution": [
+   "Spänn bålen hårt och tryck bort golvet med stången tätt mot benen.",
+   "Res dig upp genom att skjuta fram höften när stången passerat knäna.",
+   "Sänk stången genom att först föra höften bakåt och sedan böja knäna."
+  ],
+  "mistakes": [
+   "Rundar ländryggen.",
+   "Låter stången glida bort från benen.",
+   "Lutar dig kraftigt bakåt i toppen."
+  ],
+  "cues": [
+   "Tryck bort golvet",
+   "Stången nära",
+   "Bröstet upp, höften fram"
+  ],
+  "safety": "Håll ryggen rak; sänk vikten så fort ryggen börjar runda sig."
+ },
+ "ex_romanian_deadlift": {
+  "name": "Romanian Deadlift",
+  "aliases": [
+   "RDL",
+   "Barbell RDL",
+   "Rumänsk marklyft",
+   "Raka marklyft"
+  ],
+  "setup": [
+   "Stå rak med stången vid låren i överhandsgrepp.",
+   "Böj knäna lätt."
+  ],
+  "execution": [
+   "För höften bakåt och låt stången glida ner längs låren medan ryggen är rak.",
+   "Stanna när du känner en tydlig stretch i baksida lår, oftast runt mitten av underbenen.",
+   "Skjut fram höften och res dig upp."
+  ],
+  "mistakes": [
+   "Böjer knäna mer och gör det till en knäböj.",
+   "Rundar ryggen för att komma längre ner."
+  ],
+  "cues": [
+   "Höften bak",
+   "Stången nära benen"
+  ],
+  "safety": "Håll ryggen rak; sänk vikten så fort ryggen börjar runda sig."
+ },
+ "ex_lying_leg_curl": {
+  "name": "Lying Leg Curl",
+  "aliases": [
+   "Prone Leg Curl",
+   "Hamstring Curl",
+   "Liggande lårcurl",
+   "Liggande bencurl",
+   "Baksida lår-maskin"
+  ],
+  "setup": [
+   "Ligg på mage i maskinen med knäna precis utanför dynans kant.",
+   "Ställ in dynan precis ovanför hälarna."
+  ],
+  "execution": [
+   "Curla hälarna mot rumpan.",
+   "Sänk långsamt tills benen nästan är raka."
+  ],
+  "mistakes": [
+   "Lyfter höften från dynan.",
+   "Släpper ner vikten snabbt."
+  ],
+  "cues": [
+   "Höften ner",
+   "Långsam sänkning"
+  ]
+ },
+ "ex_seated_leg_curl": {
+  "name": "Seated Leg Curl",
+  "aliases": [
+   "Seated Hamstring Curl",
+   "Sittande lårcurl",
+   "Sittande bencurl"
+  ],
+  "setup": [
+   "Sätt dig med knäna i linje med maskinens vridpunkt.",
+   "Lås lårdynan över benen."
+  ],
+  "execution": [
+   "Curla hälarna in under sätet.",
+   "Gå tillbaka långsamt."
+  ],
+  "mistakes": [
+   "Stressar tillbaka.",
+   "Lutar dig framåt."
+  ],
+  "cues": [
+   "Kläm, sedan långsamt"
+  ]
+ },
+ "ex_dumbbell_romanian_deadlift": {
+  "name": "Dumbbell Romanian Deadlift",
+  "aliases": [
+   "DB RDL",
+   "Rumänsk marklyft med hantlar",
+   "Raka marklyft med hantlar"
+  ],
+  "setup": [
+   "Stå rak med en hantel i varje hand framför låren.",
+   "Böj knäna lätt."
+  ],
+  "execution": [
+   "För höften bakåt och sänk hantlarna längs benen med rak rygg.",
+   "Skjut fram höften och res dig upp."
+  ],
+  "mistakes": [
+   "Rundar ryggen.",
+   "Böjer i knäna i stället för att fälla i höften."
+  ],
+  "cues": [
+   "Höften bak, rak rygg"
+  ]
+ },
+ "ex_trap_bar_deadlift": {
+  "name": "Trap Bar Deadlift",
+  "aliases": [
+   "Hex Bar Deadlift",
+   "Marklyft med trap bar",
+   "Marklyft med hexstång"
+  ],
+  "setup": [
+   "Stå i mitten av trap bar-stången med fötterna i höftbredd.",
+   "Fäll i höften och böj knäna för att greppa handtagen.",
+   "Gör ryggen rak och lyft bröstet."
+  ],
+  "execution": [
+   "Tryck genom golvet och res dig upp helt.",
+   "Sänk stången genom att föra höften bakåt och böja knäna."
+  ],
+  "mistakes": [
+   "Rundar ryggen.",
+   "Låter höften skjuta upp först."
+  ],
+  "cues": [
+   "Tryck bort golvet"
+  ],
+  "safety": "Håll ryggen rak; sänk vikten så fort ryggen börjar runda sig."
+ },
+ "ex_sumo_deadlift": {
+  "name": "Sumo Deadlift",
+  "aliases": [
+   "Sumomarklyft",
+   "Marklyft sumo"
+  ],
+  "setup": [
+   "Stå med brett mellan fötterna och tårna utåtvridna, underbenen nära stången.",
+   "Greppa stången innanför benen med armarna rakt ner.",
+   "Pressa ut knäna och lyft bröstet."
+  ],
+  "execution": [
+   "Tryck isär golvet och res dig upp med stången nära kroppen.",
+   "Lås ut genom att spänna rumpan.",
+   "Sänk kontrollerat."
+  ],
+  "mistakes": [
+   "Knäna faller inåt.",
+   "Höften åker upp innan stången rör sig."
+  ],
+  "cues": [
+   "Tryck isär golvet"
+  ],
+  "safety": "Håll ryggen rak; sänk vikten så fort ryggen börjar runda sig."
+ },
+ "ex_good_morning": {
+  "name": "Good Morning",
+  "aliases": [
+   "Barbell Good Morning",
+   "Good morning med skivstång",
+   "Godmorgon"
+  ],
+  "setup": [
+   "Lägg en skivstång på övre ryggen som vid knäböj.",
+   "Stå med fötterna i höftbredd och lätt böjda knän."
+  ],
+  "execution": [
+   "För höften bakåt och sänk överkroppen mot parallellt läge med rak rygg.",
+   "Skjut fram höften och res dig upp."
+  ],
+  "mistakes": [
+   "Rundar ryggen.",
+   "Kör tunga vikter innan rörelsen sitter."
+  ],
+  "cues": [
+   "Höften bak, rak rygg"
+  ],
+  "safety": "Börja lätt; övningen belastar ländryggen med lång hävarm."
+ },
+ "ex_rack_pull": {
+  "name": "Rack Pull",
+  "aliases": [
+   "Block Pull",
+   "Partial Deadlift",
+   "Marklyft från rack",
+   "Partiella marklyft"
+  ],
+  "setup": [
+   "Lägg stången på säkerhetsstöd eller block precis under knäna.",
+   "Greppa den som vid marklyft och gör ryggen rak."
+  ],
+  "execution": [
+   "Res dig upp genom att skjuta fram höften.",
+   "Sänk tillbaka till stöden kontrollerat."
+  ],
+  "mistakes": [
+   "Lutar dig bakåt i toppen.",
+   "Rundar ryggen."
+  ],
+  "cues": [
+   "Höften fram"
+  ],
+  "safety": "Håll ryggen rak; sänk vikten så fort ryggen börjar runda sig."
+ },
+ "ex_nordic_hamstring_curl": {
+  "name": "Nordic Hamstring Curl",
+  "aliases": [
+   "Nordic Curl",
+   "Nordic Hamstring Lowering",
+   "Nordic curls",
+   "Nordisk hamstringscurl"
+  ],
+  "setup": [
+   "Ställ dig på knä på dynan i en GHD eller nordic-bänk med hälarna låsta under fotstöden.",
+   "Om du saknar bänk, ställ dig på knä på en matta och låt en partner hålla fotlederna eller haka fast hälarna under något fast.",
+   "Håll en rak linje från knän till huvud."
+  ],
+  "execution": [
+   "Sänk kroppen framåt så långsamt du kan.",
+   "Ta emot dig med händerna och tryck dig tillbaka till start."
+  ],
+  "mistakes": [
+   "Böjer i höften.",
+   "Faller snabbt i början av rörelsen."
+  ],
+  "cues": [
+   "Rak linje, långsamt fall"
+  ],
+  "safety": "Börja med några få långsamma sänkningar; övningen ger rejäl träningsvärk i början."
+ },
+ "ex_bodyweight_single_leg_romanian_deadlift": {
+  "name": "Bodyweight Single-Leg Romanian Deadlift",
+  "aliases": [
+   "Single-Leg RDL",
+   "Single-Leg Hip Hinge",
+   "Enbens marklyft",
+   "Rumänsk marklyft på ett ben"
+  ],
+  "setup": [
+   "Stå på ett ben med lätt böjt knä.",
+   "Sträck armarna framåt för balansen."
+  ],
+  "execution": [
+   "Fäll framåt i höften medan det fria benet sträcks ut bakom dig.",
+   "Stanna när kroppen är nästan parallell med golvet och res dig sedan upp."
+  ],
+  "mistakes": [
+   "Öppnar höften mot taket.",
+   "Rundar ryggen."
+  ],
+  "cues": [
+   "Höften rak"
+  ]
+ },
+ "ex_dumbbell_single_leg_romanian_deadlift": {
+  "name": "Dumbbell Single-Leg Romanian Deadlift",
+  "aliases": [
+   "Dumbbell Single-Leg RDL",
+   "Enbens marklyft med hantel",
+   "Enbens RDL med hantel"
+  ],
+  "setup": [
+   "Håll en hantel i handen på motsatt sida mot det stående benet.",
+   "Stå på ett ben med lätt böjt knä."
+  ],
+  "execution": [
+   "Fäll framåt i höften och sänk hanteln längs det stående benet.",
+   "Res dig upp igen."
+  ],
+  "mistakes": [
+   "Vrider upp höften.",
+   "Rundar ryggen."
+  ],
+  "cues": [
+   "Höften rak, sträck ut"
+  ]
+ },
+ "ex_stability_ball_leg_curl": {
+  "name": "Stability Ball Leg Curl",
+  "aliases": [
+   "Swiss Ball Hamstring Curl",
+   "Lårcurl på pilatesboll",
+   "Bencurl på gymboll"
+  ],
+  "setup": [
+   "Ligg på rygg med hälarna på en pilatesboll.",
+   "Lyft höften till en brygga."
+  ],
+  "execution": [
+   "Rulla bollen mot dig genom att böja knäna och håll höften uppe.",
+   "Rulla ut den långsamt igen."
+  ],
+  "mistakes": [
+   "Låter höften sjunka.",
+   "Stressar."
+  ],
+  "cues": [
+   "Höften kvar högt"
+  ]
+ },
+ "ex_kettlebell_deadlift": {
+  "name": "Kettlebell Deadlift",
+  "aliases": [
+   "Marklyft med kettlebell",
+   "KB-marklyft"
+  ],
+  "setup": [
+   "Stå med en kettlebell mellan fötterna.",
+   "Fäll i höften och böj knäna för att greppa handtaget med rak rygg."
+  ],
+  "execution": [
+   "Res dig upp genom att trycka bort golvet.",
+   "Sänk den genom att fälla i höften igen."
+  ],
+  "mistakes": [
+   "Rundar ryggen.",
+   "Böjer rakt ner i knäna utan höftfällning."
+  ],
+  "cues": [
+   "Höften bak, bröstet upp"
+  ]
+ },
+ "ex_glute_ham_raise": {
+  "name": "Glute-Ham Raise",
+  "aliases": [
+   "GHR",
+   "Glute-Ham Developer Raise",
+   "GHD-curl",
+   "Glute ham raise i GHD"
+  ],
+  "setup": [
+   "Ställ in GHD-bänken så att knäna är precis bakom dynan och fötterna är låsta.",
+   "Börja med överkroppen upprätt från knäna."
+  ],
+  "execution": [
+   "Sänk överkroppen framåt tills kroppen är nästan vågrät.",
+   "Dra dig tillbaka upp genom att curla med baksida lår."
+  ],
+  "mistakes": [
+   "Böjer i höften.",
+   "Svingar dig upp."
+  ],
+  "cues": [
+   "Knäna in i dynan"
+  ],
+  "safety": "Börja med några få reps; övningen ger rejäl träningsvärk i början."
+ },
+ "ex_hamstring_walkout": {
+  "name": "Hamstring Walkout",
+  "aliases": [
+   "Bridge Walkout",
+   "Glute Bridge Walkout",
+   "Bryggvandring",
+   "Hälvandring i brygga"
+  ],
+  "setup": [
+   "Ligg på rygg och lyft höften till ett bäckenlyft.",
+   "Håll armarna längs sidorna."
+  ],
+  "execution": [
+   "Gå ut med hälarna några små steg medan höften är uppe.",
+   "Gå tillbaka in igen."
+  ],
+  "mistakes": [
+   "Låter höften sjunka.",
+   "Tar stora steg."
+  ],
+  "cues": [
+   "Små steg, höften högt"
+  ]
+ },
+ "ex_bodyweight_good_morning": {
+  "name": "Bodyweight Good Morning",
+  "aliases": [
+   "Good morning utan vikt",
+   "Good morning med kroppsvikt"
+  ],
+  "setup": [
+   "Stå med fötterna i höftbredd.",
+   "Placera händerna bakom huvudet eller i kors över bröstet."
+  ],
+  "execution": [
+   "För höften bakåt och luta överkroppen framåt med rak rygg.",
+   "Skjut fram höften och res dig upp."
+  ],
+  "mistakes": [
+   "Rundar ryggen.",
+   "Böjer knäna för mycket."
+  ],
+  "cues": [
+   "Höften bak"
+  ]
+ },
+ "ex_band_good_morning": {
+  "name": "Band Good Morning",
+  "aliases": [
+   "Good morning med band",
+   "Good morning med gummiband"
+  ],
+  "setup": [
+   "Stå på ett band och lägg den andra änden över övre ryggen, nedanför nacken.",
+   "Stå rak med lätt böjda knän."
+  ],
+  "execution": [
+   "Fäll framåt med rak rygg mot bandets motstånd.",
+   "Skjut fram höften och res dig upp."
+  ],
+  "mistakes": [
+   "Rundar ryggen.",
+   "Böjer ner som i en knäböj."
+  ],
+  "cues": [
+   "Höften fram"
+  ]
+ },
+ "ex_band_leg_curl": {
+  "name": "Band Leg Curl",
+  "aliases": [
+   "Lårcurl med band",
+   "Bencurl med gummiband"
+  ],
+  "setup": [
+   "Fäst ett band lågt, en bit bortom fötterna, och lägg det runt ena fotleden.",
+   "Ligg på mage så långt bort att bandet blir spänt."
+  ],
+  "execution": [
+   "Curla hälen mot rumpan.",
+   "Sänk långsamt."
+  ],
+  "mistakes": [
+   "Lyfter höften.",
+   "Låter bandet smälla tillbaka."
+  ],
+  "cues": [
+   "Höften ner"
+  ]
+ },
+ "ex_dumbbell_leg_curl": {
+  "name": "Dumbbell Leg Curl",
+  "aliases": [
+   "Prone Dumbbell Leg Curl",
+   "Lårcurl med hantel",
+   "Liggande bencurl med hantel"
+  ],
+  "setup": [
+   "Ligg på mage på en bänk med knäna vid änden.",
+   "Låt en partner placera en hantel mellan fötterna eller lägg den där försiktigt själv."
+  ],
+  "execution": [
+   "Curla hälarna mot rumpan medan du klämmer om hanteln.",
+   "Sänk långsamt."
+  ],
+  "mistakes": [
+   "Låter hanteln glida.",
+   "Lyfter höften."
+  ],
+  "cues": [
+   "Kläm ihop fötterna"
+  ]
+ },
+ "ex_suspension_trainer_leg_curl": {
+  "name": "Suspension Trainer Leg Curl",
+  "aliases": [
+   "TRX Hamstring Curl",
+   "Lårcurl i slingträning",
+   "Bencurl i TRX"
+  ],
+  "setup": [
+   "Ligg på rygg med hälarna i fotöglorna.",
+   "Lyft höften till en brygga."
+  ],
+  "execution": [
+   "Dra hälarna mot rumpan.",
+   "Sträck ut långsamt."
+  ],
+  "mistakes": [
+   "Höften sjunker.",
+   "Svingar."
+  ],
+  "cues": [
+   "Höften upp"
+  ]
+ },
+ "ex_stiff_leg_deadlift": {
+  "name": "Stiff-Leg Deadlift",
+  "aliases": [
+   "Straight-Leg Deadlift",
+   "Raka ben-marklyft",
+   "Stelbent marklyft"
+  ],
+  "setup": [
+   "Lägg stången på golvet och stå med fötterna i höftbredd.",
+   "Fäll i höften och greppa den med nästan raka ben och rak rygg."
+  ],
+  "execution": [
+   "Lyft stången genom att skjuta fram höften.",
+   "Sänk den genom att fälla i höften tills den nuddar golvet eller baksida lår stoppar dig."
+  ],
+  "mistakes": [
+   "Rundar ryggen för att nå golvet.",
+   "Böjer knäna."
+  ],
+  "cues": [
+   "Långa ben, rak rygg"
+  ],
+  "safety": "Börja lätt; övningen belastar ländryggen med lång hävarm."
+ },
+ "ex_kickstand_romanian_deadlift": {
+  "name": "Kickstand Romanian Deadlift",
+  "aliases": [
+   "B-Stance RDL",
+   "Staggered-Stance RDL",
+   "Rumänsk marklyft i stödställning",
+   "Kickstand RDL"
+  ],
+  "setup": [
+   "Håll en hantel i varje hand.",
+   "Placera ena foten lite bakom dig med bara tårna i golvet för balansen."
+  ],
+  "execution": [
+   "Fäll i höften på det främre benet och sänk hantlarna.",
+   "Skjut fram den främre höften och res dig upp."
+  ],
+  "mistakes": [
+   "Trycker ifrån med den bakre foten.",
+   "Rundar ryggen."
+  ],
+  "cues": [
+   "Främre benet jobbar"
+  ]
+ },
+ "ex_landmine_romanian_deadlift": {
+  "name": "Landmine Romanian Deadlift",
+  "aliases": [
+   "Rumänsk marklyft i landmine",
+   "Landmine RDL"
+  ],
+  "setup": [
+   "Stå vänd mot änden av en landmine-stång.",
+   "Håll änden med båda händerna vid låren."
+  ],
+  "execution": [
+   "Fäll i höften och låt stången glida ner längs benen.",
+   "Res dig upp."
+  ],
+  "mistakes": [
+   "Rundar ryggen.",
+   "Böjer ner som i en knäböj."
+  ],
+  "cues": [
+   "Höften bak"
+  ]
+ }
+}

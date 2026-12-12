@@ -1,0 +1,597 @@
+{
+ "ex_kneeling_hip_flexor_stretch": {
+  "name": "Kneeling Hip Flexor Stretch",
+  "aliases": [
+   "Half-Kneeling Hip Flexor Stretch",
+   "Lunge Stretch",
+   "Csípőhajlító nyújtás",
+   "Térdelő csípőnyújtás"
+  ],
+  "setup": [
+   "Térdelj le az egyik térdedre, a másik talpad elöl a földön.",
+   "Billentsd be a medencéd, és szorítsd meg a hátsó oldali farizmod."
+  ],
+  "execution": [
+   "Told kicsit előre a csípőd, amíg nyújtást érzel a hátsó csípő elülső részén.",
+   "Tarts ki és lélegezz, majd válts oldalt."
+  ],
+  "mistakes": [
+   "Homorítasz a derekadban a medence bebillentése helyett.",
+   "Messzire előrelépsz."
+  ],
+  "cues": [
+   "Billents és szoríts"
+  ]
+ },
+ "ex_pigeon_stretch": {
+  "name": "Pigeon Stretch",
+  "aliases": [
+   "Pigeon Pose",
+   "Galamb póz",
+   "Galambnyújtás"
+  ],
+  "setup": [
+   "Négykézlábról hozd előre az egyik térded, és tedd az azonos oldali csuklód mögé.",
+   "A másik lábad nyújtsd egyenesen hátra."
+  ],
+  "execution": [
+   "Engedd a csípőd a föld felé, és ha kényelmes, hajolj rá az elülső lábadra.",
+   "Tarts ki, majd válts oldalt."
+  ],
+  "mistakes": [
+   "Fájdalomig erőlteted az elülső térded.",
+   "Az egyik csípődre dőlsz."
+  ],
+  "cues": [
+   "Csípő egyenesen"
+  ],
+  "safety": "Engedj vissza, ha fájdalmat érzel az elülső térdedben."
+ },
+ "ex_cat_cow": {
+  "name": "Cat-Cow",
+  "aliases": [
+   "Cat-Camel",
+   "Macska-tehén",
+   "Macskahát"
+  ],
+  "setup": [
+   "Helyezkedj négykézlábra, a kezed a vállad alatt, a térded a csípőd alatt.",
+   "Kezdd egyenes háttal."
+  ],
+  "execution": [
+   "Domborítsd a hátad a plafon felé, és húzd be az állad.",
+   "Aztán engedd le a hasad, és emeld a mellkasod és a farokcsontod.",
+   "Lassan mozogj a kettő között."
+  ],
+  "mistakes": [
+   "Kapkodsz.",
+   "Csak a nyakadat mozgatod."
+  ],
+  "cues": [
+   "Csigolyáról csigolyára"
+  ]
+ },
+ "ex_standing_hamstring_stretch": {
+  "name": "Standing Hamstring Stretch",
+  "aliases": [
+   "Álló combhajlító nyújtás",
+   "Combhátsó nyújtás"
+  ],
+  "setup": [
+   "Tedd az egyik sarkad egy alacsony lépcsőre, nyújtott lábbal.",
+   "Állj egyenesen, a kezed a csípődön."
+  ],
+  "execution": [
+   "Hajolj előre csípőből, amíg nyújtást érzel a combod hátsó részén.",
+   "Tarts ki, majd válts oldalt."
+  ],
+  "mistakes": [
+   "Görbíted a hátad, hogy messzebb érj.",
+   "Erősen beállítod a térded."
+  ],
+  "cues": [
+   "Csípőből, ne görnyedj"
+  ]
+ },
+ "ex_child_s_pose": {
+  "name": "Child's Pose",
+  "aliases": [
+   "Child Pose",
+   "Gyermekpóz",
+   "Gyerekpóz"
+  ],
+  "setup": [
+   "Térdelj le úgy, hogy a nagylábujjaid összeérnek, a térded szétnyílik.",
+   "Ülj hátra a sarkad felé."
+  ],
+  "execution": [
+   "Lépegesd előre a kezed, és engedd a mellkasod a föld felé.",
+   "Lassan lélegezz a hátadba."
+  ],
+  "mistakes": [
+   "Erőlteted lefelé a csípőd.",
+   "Visszatartod a levegőt."
+  ],
+  "cues": [
+   "Lélegezz a hátadba"
+  ]
+ },
+ "ex_world_s_greatest_stretch": {
+  "name": "World's Greatest Stretch",
+  "aliases": [
+   "A világ legjobb nyújtása",
+   "Kitöréses rotációs nyújtás"
+  ],
+  "setup": [
+   "Lépj hosszú kitörésbe, a hátsó térded nyújtva.",
+   "Tedd mindkét kezed a földre az elülső lábfejed belső oldalán."
+  ],
+  "execution": [
+   "Engedd a belső könyököd az elülső lábfejed belső íve felé.",
+   "Fordulj el, és nyújtsd azt a karod a plafon felé.",
+   "Tedd vissza a kezed, nyújtsd ki az elülső lábad a combhajlító nyújtásához, majd válts oldalt."
+  ],
+  "mistakes": [
+   "Átsietsz a pozíciókon.",
+   "Behajlik a hátsó térded."
+  ],
+  "cues": [
+   "Hosszú kitörés, nagy nyújtás"
+  ]
+ },
+ "ex_butterfly_stretch": {
+  "name": "Butterfly Stretch",
+  "aliases": [
+   "Seated Groin Stretch",
+   "Pillangó nyújtás",
+   "Ülő combközelítő nyújtás"
+  ],
+  "setup": [
+   "Ülj le, a talpaidat tedd össze, a térded engedd kifelé.",
+   "Fogd meg a lábfejed a kezeddel."
+  ],
+  "execution": [
+   "Ülj egyenesen, és óvatosan dőlj előre csípőből.",
+   "Tarts ki és lélegezz."
+  ],
+  "mistakes": [
+   "Görbül a hátad.",
+   "Erősen nyomod lefelé a térded."
+  ],
+  "cues": [
+   "Ülj magasan, csípőből dőlj"
+  ]
+ },
+ "ex_doorway_chest_stretch": {
+  "name": "Doorway Chest Stretch",
+  "aliases": [
+   "Doorway Pec Stretch",
+   "Mellnyújtás ajtókeretben",
+   "Ajtófélfás mellnyújtás"
+  ],
+  "setup": [
+   "Állj egy ajtókeretbe, és tedd az alkarod a keretre, a könyököd vállmagasságban.",
+   "Lépj át az azonos oldali lábaddal."
+  ],
+  "execution": [
+   "Fordítsd el óvatosan a mellkasod, amíg nyújtást érzel benne.",
+   "Tarts ki, majd válts oldalt."
+  ],
+  "mistakes": [
+   "Fájdalomig nyomod a vállad elejét.",
+   "Felhúzod a vállad."
+  ],
+  "cues": [
+   "Finoman fordulj el"
+  ]
+ },
+ "ex_couch_stretch": {
+  "name": "Couch Stretch",
+  "aliases": [
+   "Kanapés nyújtás",
+   "Falnál combnyújtás"
+  ],
+  "setup": [
+   "Térdelj háttal egy falnak vagy kanapénak, és csúsztasd fel rá az egyik sípcsontod.",
+   "A másik lábad hozd előre féltérdelésbe."
+  ],
+  "execution": [
+   "Emeld fel egyenesre a törzsed, és szorítsd meg a hátsó oldali farizmod.",
+   "Tarts ki, majd válts oldalt."
+  ],
+  "mistakes": [
+   "Homorítasz a derekadban.",
+   "Olyan pozícióba erőlteted magad, amiben nem tudsz lélegezni."
+  ],
+  "cues": [
+   "Egyenes törzs, farizom be"
+  ]
+ },
+ "ex_wall_calf_stretch": {
+  "name": "Wall Calf Stretch",
+  "aliases": [
+   "Standing Calf Stretch",
+   "Vádlinyújtás falnál",
+   "Álló vádlinyújtás"
+  ],
+  "setup": [
+   "Támaszd a kezed a falnak, és lépj hátra az egyik lábaddal.",
+   "A hátsó lábad legyen nyújtva, a sarkad lent."
+  ],
+  "execution": [
+   "Dőlj a csípőddel a fal felé, amíg nyújtást érzel a vádlidban.",
+   "Tarts ki, majd válts oldalt."
+  ],
+  "mistakes": [
+   "Felemeled a hátsó sarkad.",
+   "Kifelé fordul a hátsó lábfejed."
+  ],
+  "cues": [
+   "Sarok lent"
+  ]
+ },
+ "ex_90_90_hip_switch": {
+  "name": "90/90 Hip Switch",
+  "aliases": [
+   "90-90 Hip Stretch",
+   "90/90 csípőmobilizálás",
+   "90-90 csípőforgatás"
+  ],
+  "setup": [
+   "Ülj le, mindkét térded 90 fokban hajlítva, az egyik lábad előtted, a másik oldalt.",
+   "Ülj egyenesen, ha kell, támaszkodj hátul a kezedre."
+  ],
+  "execution": [
+   "Fordítsd át mindkét térded a másik oldalra úgy, hogy a lábfejed nem emelkedik.",
+   "Minden pozícióban ülj fel egyenesen, mielőtt visszaváltasz."
+  ],
+  "mistakes": [
+   "Görbül a hátad.",
+   "Gyorsan lendíted a térded."
+  ],
+  "cues": [
+   "Ülj magasan, forgass lassan"
+  ]
+ },
+ "ex_thoracic_open_book": {
+  "name": "Thoracic Open Book",
+  "aliases": [
+   "Open Book Stretch",
+   "Nyitott könyv nyújtás",
+   "Háti gerinc rotáció oldalfekvésben"
+  ],
+  "setup": [
+   "Feküdj az oldaladra, a térded 90 fokban hajlítva, a karod egyenesen előre.",
+   "A térded maradjon összezárva a földön."
+  ],
+  "execution": [
+   "Nyisd át a felső karod a tested fölött, a mellkasod a plafon felé fordul.",
+   "Lassan térj vissza, ismételd, majd válts oldalt."
+  ],
+  "mistakes": [
+   "Felemelkedik a térded.",
+   "Erőlteted a karod a földig."
+  ],
+  "cues": [
+   "Térd lent, mellkas fordul"
+  ]
+ },
+ "ex_wrist_flexor_stretch": {
+  "name": "Wrist Flexor Stretch",
+  "aliases": [
+   "Forearm Flexor Stretch",
+   "Alkarhajlító nyújtás",
+   "Csuklónyújtás tenyér felfelé"
+  ],
+  "setup": [
+   "Tartsd az egyik karod egyenesen előre, tenyérrel felfelé.",
+   "A másik kezeddel finoman húzd le és hátra az ujjaidat."
+  ],
+  "execution": [
+   "Tarts ki, amíg nyújtást érzel az alkarod belső oldalán.",
+   "Válts kart."
+  ],
+  "mistakes": [
+   "Behajlítod a könyököd.",
+   "Túl erősen húzod."
+  ],
+  "cues": [
+   "Finom húzás"
+  ]
+ },
+ "ex_wrist_extensor_stretch": {
+  "name": "Wrist Extensor Stretch",
+  "aliases": [
+   "Forearm Extensor Stretch",
+   "Alkarfeszítő nyújtás",
+   "Csuklónyújtás tenyér lefelé"
+  ],
+  "setup": [
+   "Tartsd az egyik karod egyenesen előre, tenyérrel lefelé.",
+   "A másik kezeddel finoman nyomd lefelé a kézfejed."
+  ],
+  "execution": [
+   "Tarts ki, amíg nyújtást érzel az alkarod felső részén.",
+   "Válts kart."
+  ],
+  "mistakes": [
+   "Behajlítod a könyököd.",
+   "Túl erősen nyomod."
+  ],
+  "cues": [
+   "Finom nyomás"
+  ]
+ },
+ "ex_arm_circles": {
+  "name": "Arm Circles",
+  "aliases": [
+   "Karkörzés",
+   "Karkörzések"
+  ],
+  "setup": [
+   "Állj egyenesen, a karod oldalra kinyújtva vállmagasságban.",
+   "A vállad maradjon távol a füledtől."
+  ],
+  "execution": [
+   "Körözz kicsiket előre, fokozatosan egyre nagyobbakat.",
+   "Félidőben válts irányt."
+  ],
+  "mistakes": [
+   "Felhúzod a vállad.",
+   "Vadul lendíted a karod."
+  ],
+  "cues": [
+   "Kicsiből nagyba"
+  ]
+ },
+ "ex_band_shoulder_pass_through": {
+  "name": "Band Shoulder Pass-Through",
+  "aliases": [
+   "Shoulder Dislocate",
+   "Band Pass-Through",
+   "Vállátfordítás gumival",
+   "Gumiszalagos vállkörzés"
+  ],
+  "setup": [
+   "Fogj egy könnyű gumiszalagot széles fogással a combod előtt.",
+   "Állj egyenesen, a bordád lent."
+  ],
+  "execution": [
+   "Emeld nyújtott karral a fejed fölé, majd ívben a hátad mögé.",
+   "Hozd vissza előre."
+  ],
+  "mistakes": [
+   "Túl szűk a fogásod.",
+   "Homorítasz a derekadban."
+  ],
+  "cues": [
+   "Széles fogás, nyújtott kar"
+  ]
+ },
+ "ex_frog_stretch": {
+  "name": "Frog Stretch",
+  "aliases": [
+   "Béka nyújtás",
+   "Békapóz"
+  ],
+  "setup": [
+   "Helyezkedj négykézlábra, és csúsztasd szélesre a térded.",
+   "A bokád legyen egy vonalban a térdeddel."
+  ],
+  "execution": [
+   "Hintázz lassan hátra a csípőddel, amíg nyújtást érzel a combod belső oldalán.",
+   "Tarts ki és lélegezz."
+  ],
+  "mistakes": [
+   "Túl szélesre erőlteted a térded.",
+   "Homorítasz."
+  ],
+  "cues": [
+   "Lassan hátra"
+  ]
+ },
+ "ex_cross_body_shoulder_stretch": {
+  "name": "Cross-Body Shoulder Stretch",
+  "aliases": [
+   "Vállnyújtás keresztben",
+   "Hátsó váll nyújtás"
+  ],
+  "setup": [
+   "Hozd át az egyik nyújtott karod a mellkasod előtt.",
+   "A másik kezeddel fogd meg könyök fölött."
+  ],
+  "execution": [
+   "Finoman húzd közelebb a karod a mellkasodhoz.",
+   "Tarts ki, majd válts."
+  ],
+  "mistakes": [
+   "Felhúzod a vállad.",
+   "Elcsavarod a törzsed."
+  ],
+  "cues": [
+   "Váll lent"
+  ]
+ },
+ "ex_overhead_triceps_stretch": {
+  "name": "Overhead Triceps Stretch",
+  "aliases": [
+   "Tricepsz nyújtás fej fölött",
+   "Tricepsznyújtás"
+  ],
+  "setup": [
+   "Emeld az egyik karod a fejed fölé, és hajlítsd be a könyököd, hogy a kezed a fejed mögé essen.",
+   "A másik kezeddel fogd meg a könyököd."
+  ],
+  "execution": [
+   "Finoman húzd a könyököd a tarkód felé.",
+   "Tarts ki, majd válts."
+  ],
+  "mistakes": [
+   "Homorítasz.",
+   "Erősen húzod a könyököd."
+  ],
+  "cues": [
+   "Finoman húzd"
+  ]
+ },
+ "ex_jefferson_curl": {
+  "name": "Jefferson Curl",
+  "aliases": [
+   "Jefferson gerinchajlítás",
+   "Gerincgördítés súllyal"
+  ],
+  "setup": [
+   "Állj egy dobozra egy nagyon könnyű kézisúlyzóval.",
+   "A lábad maradjon nyújtva."
+  ],
+  "execution": [
+   "Húzd be az állad, és csigolyáról csigolyára gördülj le lassan, a súly a lábujjaid alá ereszkedik.",
+   "Lassan gördülj vissza fel."
+  ],
+  "mistakes": [
+   "Nagy súlyt használsz.",
+   "Kapkodsz."
+  ],
+  "cues": [
+   "Lassú gördülés"
+  ],
+  "safety": "Kezdd súly nélkül vagy nagyon könnyűvel; hagyd ki, ha fáj a hátad vagy porckorongsérülésed van, és soha ne vidd bukásig."
+ },
+ "ex_deep_squat_hold": {
+  "name": "Deep Squat Hold",
+  "aliases": [
+   "Squat Hold",
+   "Mélyguggolás tartás",
+   "Guggolásban kitartás"
+  ],
+  "setup": [
+   "Állj vállszélességben, a lábfejed kicsit kifelé.",
+   "Ha kell, kapaszkodj meg valamiben."
+  ],
+  "execution": [
+   "Ereszkedj a lehető legmélyebb guggolásba, a sarkad lent.",
+   "Told ki a könyököddel a térded, és tarts ki."
+  ],
+  "mistakes": [
+   "Felemelkedik a sarkad.",
+   "Összeesik a hátad."
+  ],
+  "cues": [
+   "Sarok lent, mellkas fel"
+  ]
+ },
+ "ex_knee_to_wall_ankle_mobilization": {
+  "name": "Knee-to-Wall Ankle Mobilization",
+  "aliases": [
+   "Ankle Dorsiflexion Drill",
+   "Bokamobilizálás falnál",
+   "Térd a falhoz bokagyakorlat"
+  ],
+  "setup": [
+   "Térdelj féltérdelésbe a fallal szemben, az elülső lábfejed néhány centire a faltól.",
+   "A sarkad maradjon lent."
+  ],
+  "execution": [
+   "Told az elülső térded a lábujjaid fölött a fal felé.",
+   "Térj vissza, és ismételd."
+  ],
+  "mistakes": [
+   "Felemeled a sarkad.",
+   "Befelé esik a térded."
+  ],
+  "cues": [
+   "Sarok lent"
+  ]
+ },
+ "ex_cobra_stretch": {
+  "name": "Cobra Stretch",
+  "aliases": [
+   "Cobra Pose",
+   "Kobra póz",
+   "Kobra nyújtás"
+  ],
+  "setup": [
+   "Feküdj hasra, a kezed a vállad alatt.",
+   "A csípőd maradjon a földön."
+  ],
+  "execution": [
+   "Nyomd fel finoman a mellkasod, a csípőd lent marad.",
+   "Tarts ki és lélegezz."
+  ],
+  "mistakes": [
+   "Felhúzod a vállad.",
+   "Derékfájdalomig erőlteted."
+  ],
+  "cues": [
+   "Nyújtózz a gerinceden át"
+  ]
+ },
+ "ex_supine_hamstring_band_stretch": {
+  "name": "Supine Hamstring Band Stretch",
+  "aliases": [
+   "Fekvő combhajlító nyújtás gumival",
+   "Combhátsó nyújtás szalaggal"
+  ],
+  "setup": [
+   "Feküdj hanyatt, egy gumiszalaggal az egyik lábfejed körül.",
+   "A másik lábad maradjon a földön."
+  ],
+  "execution": [
+   "Emeld fel nyújtva a szalagos lábad, amíg nyújtást érzel.",
+   "Tarts ki, majd válts."
+  ],
+  "mistakes": [
+   "Behajlítod a térded.",
+   "Felemeled a csípőd."
+  ],
+  "cues": [
+   "Nyújtott láb"
+  ]
+ },
+ "ex_lying_spinal_twist": {
+  "name": "Lying Spinal Twist",
+  "aliases": [
+   "Supine Twist",
+   "Fekvő gerinccsavarás",
+   "Fekvő törzsrotáció"
+  ],
+  "setup": [
+   "Feküdj hanyatt, és húzd az egyik térded a mellkasodhoz.",
+   "Nyújtsd ki szélesen a karod."
+  ],
+  "execution": [
+   "Engedd a hajlított térded átesni a tested fölött.",
+   "Tarts ki, majd válts."
+  ],
+  "mistakes": [
+   "Felemeled a vállad.",
+   "Erőlteted lefelé a térded."
+  ],
+  "cues": [
+   "Váll lent"
+  ]
+ },
+ "ex_inchworm": {
+  "name": "Inchworm",
+  "aliases": [
+   "Hand Walkout",
+   "Araszoló",
+   "Kézzel kisétálás"
+  ],
+  "setup": [
+   "Állj egyenesen, csípőszélességű terpeszben.",
+   "Nyúlj le a földig, a térded csak annyira hajlítsd, amennyire kell."
+  ],
+  "execution": [
+   "Sétálj előre a kezeddel magas plankig.",
+   "Sétálj vissza, és állj fel."
+  ],
+  "mistakes": [
+   "Plankben leesik a csípőd.",
+   "Kapkodsz."
+  ],
+  "cues": [
+   "Láb amennyire lehet nyújtva"
+  ]
+ }
+}

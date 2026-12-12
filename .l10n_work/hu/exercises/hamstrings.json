@@ -1,0 +1,581 @@
+{
+ "ex_barbell_deadlift": {
+  "name": "Barbell Deadlift",
+  "aliases": [
+   "Deadlift",
+   "Conventional Deadlift",
+   "Felhúzás",
+   "Rúddal felhúzás",
+   "Klasszikus felhúzás"
+  ],
+  "setup": [
+   "Állj úgy, hogy a rúd a talpad közepe fölött legyen, a lábad kb. csípőszélességben.",
+   "Hajolj le csípőből, és fogd meg a rudat közvetlenül a lábadon kívül.",
+   "Hajlítsd be a térded, amíg a sípcsontod hozzáér a rúdhoz, majd emeld a mellkasod és egyenesítsd ki a hátad."
+  ],
+  "execution": [
+   "Feszítsd meg erősen a törzsed, és told el a talajt, a rúd maradjon a lábadon.",
+   "Amint a rúd elhagyja a térded, told előre a csípőd, és állj fel egyenesen.",
+   "Engedd le a rudat úgy, hogy előbb a csípőd tolod hátra, aztán hajlítod a térded."
+  ],
+  "mistakes": [
+   "Görbül a deréktájad.",
+   "A rúd eltávolodik a lábadtól.",
+   "Fent erősen hátradőlsz."
+  ],
+  "cues": [
+   "Told el a talajt",
+   "Rúd a lábon",
+   "Mellkas fel, csípő előre"
+  ],
+  "safety": "Tartsd egyenesen a hátad; csökkentsd a súlyt, amint görbülni kezd."
+ },
+ "ex_romanian_deadlift": {
+  "name": "Romanian Deadlift",
+  "aliases": [
+   "RDL",
+   "Barbell RDL",
+   "Román felhúzás",
+   "Rúddal román felhúzás"
+  ],
+  "setup": [
+   "Állj egyenesen, a rudat felső fogással a combod előtt tartod.",
+   "Engedd a térded enyhén lazára."
+  ],
+  "execution": [
+   "Told hátra a csípőd, és csúsztasd le a rudat a combodon, miközben a hátad egyenes marad.",
+   "Állj meg, amikor erős nyújtást érzel a combhajlítóidban, általában sípcsont közepénél.",
+   "Told előre a csípőd, és állj fel egyenesen."
+  ],
+  "mistakes": [
+   "Egyre jobban hajlítod a térded, és guggolás lesz belőle.",
+   "Görbíted a hátad, hogy lejjebb érj."
+  ],
+  "cues": [
+   "Csípő hátra",
+   "Rúd a lábhoz közel"
+  ],
+  "safety": "Tartsd egyenesen a hátad; csökkentsd a súlyt, amint görbülni kezd."
+ },
+ "ex_lying_leg_curl": {
+  "name": "Lying Leg Curl",
+  "aliases": [
+   "Prone Leg Curl",
+   "Hamstring Curl",
+   "Fekvő lábhajlítás",
+   "Combhajlító gép",
+   "Hasonfekvő lábhajlítás"
+  ],
+  "setup": [
+   "Feküdj hasra a gépen úgy, hogy a térded épp túllógjon a párna szélén.",
+   "Állítsd a görgőt közvetlenül a sarkad fölé."
+  ],
+  "execution": [
+   "Húzd a sarkad a farod felé.",
+   "Engedd vissza lassan, amíg a lábad majdnem egyenes."
+  ],
+  "mistakes": [
+   "Felemeled a csípőd a párnáról.",
+   "Gyorsan visszaejted a súlyt."
+  ],
+  "cues": [
+   "Csípő lent",
+   "Lassan vissza"
+  ]
+ },
+ "ex_seated_leg_curl": {
+  "name": "Seated Leg Curl",
+  "aliases": [
+   "Seated Hamstring Curl",
+   "Ülő lábhajlítás",
+   "Ülő combhajlító gép"
+  ],
+  "setup": [
+   "Ülj le úgy, hogy a térded egy vonalban legyen a gép forgáspontjával.",
+   "Rögzítsd a combpárnát a lábadon."
+  ],
+  "execution": [
+   "Húzd a sarkad az ülés alá.",
+   "Engedd vissza lassan."
+  ],
+  "mistakes": [
+   "Kapkodva engeded vissza.",
+   "Előredőlsz."
+  ],
+  "cues": [
+   "Szoríts, aztán lassan"
+  ]
+ },
+ "ex_dumbbell_romanian_deadlift": {
+  "name": "Dumbbell Romanian Deadlift",
+  "aliases": [
+   "DB RDL",
+   "Kézisúlyzós román felhúzás",
+   "Egykezes súlyzós RDL"
+  ],
+  "setup": [
+   "Állj egyenesen, mindkét kezedben egy-egy kézisúlyzó a combod előtt.",
+   "Engedd a térded enyhén lazára."
+  ],
+  "execution": [
+   "Told hátra a csípőd, és egyenes háttal engedd le a súlyzókat a lábad mentén.",
+   "Told előre a csípőd, és állj fel."
+  ],
+  "mistakes": [
+   "Görbül a hátad.",
+   "Leguggolsz ahelyett, hogy csípőből hajolnál."
+  ],
+  "cues": [
+   "Csípő hátra, hát egyenes"
+  ]
+ },
+ "ex_trap_bar_deadlift": {
+  "name": "Trap Bar Deadlift",
+  "aliases": [
+   "Hex Bar Deadlift",
+   "Trap bar felhúzás",
+   "Hatszögletű rúddal felhúzás"
+  ],
+  "setup": [
+   "Állj a trap bar közepére, a lábad csípőszélességben.",
+   "Hajolj le csípőből, hajlítsd a térded, és fogd meg a markolatokat.",
+   "Egyenesítsd ki a hátad, és emeld a mellkasod."
+  ],
+  "execution": [
+   "Told el a talajt, és állj fel egyenesen.",
+   "Engedd le a rudat: csípő hátra, térd hajlít."
+  ],
+  "mistakes": [
+   "Görbül a hátad.",
+   "Először a csípőd lő fel."
+  ],
+  "cues": [
+   "Told el a talajt"
+  ],
+  "safety": "Tartsd egyenesen a hátad; csökkentsd a súlyt, amint görbülni kezd."
+ },
+ "ex_sumo_deadlift": {
+  "name": "Sumo Deadlift",
+  "aliases": [
+   "Szumó felhúzás"
+  ],
+  "setup": [
+   "Állj széles terpeszben, kifelé fordított lábfejjel, a sípcsontod közel a rúdhoz.",
+   "Fogd meg a rudat a lábaid között, a karod egyenesen lóg.",
+   "Told kifelé a térded, és emeld a mellkasod."
+  ],
+  "execution": [
+   "Told szét a talajt, és állj fel úgy, hogy a rúd közel marad.",
+   "Fent szorítsd meg a farizmod a zárásnál.",
+   "Engedd le kontrolláltan."
+  ],
+  "mistakes": [
+   "Befelé esik a térded.",
+   "A csípőd előbb emelkedik, mint a rúd."
+  ],
+  "cues": [
+   "Told szét a talajt"
+  ],
+  "safety": "Tartsd egyenesen a hátad; csökkentsd a súlyt, amint görbülni kezd."
+ },
+ "ex_good_morning": {
+  "name": "Good Morning",
+  "aliases": [
+   "Barbell Good Morning",
+   "Rúddal good morning",
+   "Jó reggelt gyakorlat"
+  ],
+  "setup": [
+   "Tedd a rudat a felső hátadra, mint guggolásnál.",
+   "Állj csípőszélességű terpeszben, laza térddel."
+  ],
+  "execution": [
+   "Told hátra a csípőd, és egyenes háttal engedd a törzsed közel vízszintesig.",
+   "Told előre a csípőd, és állj fel."
+  ],
+  "mistakes": [
+   "Görbül a hátad.",
+   "Nagy súlyt használsz, mielőtt a mozgás stabil lenne."
+  ],
+  "cues": [
+   "Csípő hátra, hát egyenes"
+  ],
+  "safety": "Kezdd könnyű súllyal; ez hosszú erőkaron terheli a deréktájat."
+ },
+ "ex_rack_pull": {
+  "name": "Rack Pull",
+  "aliases": [
+   "Block Pull",
+   "Partial Deadlift",
+   "Részleges felhúzás",
+   "Felhúzás állványból",
+   "Rack pull felhúzás"
+  ],
+  "setup": [
+   "Tedd a rudat az állvány tüskéire vagy blokkokra, közvetlenül térd alá.",
+   "Fogd meg, mint felhúzásnál, és egyenesítsd ki a hátad."
+  ],
+  "execution": [
+   "Állj fel a csípőd előretolásával.",
+   "Engedd vissza kontrolláltan a tüskékre."
+  ],
+  "mistakes": [
+   "Fent hátradőlsz.",
+   "Görbül a hátad."
+  ],
+  "cues": [
+   "Csípő előre"
+  ],
+  "safety": "Tartsd egyenesen a hátad; csökkentsd a súlyt, amint görbülni kezd."
+ },
+ "ex_nordic_hamstring_curl": {
+  "name": "Nordic Hamstring Curl",
+  "aliases": [
+   "Nordic Curl",
+   "Nordic Hamstring Lowering",
+   "Nordic curl gyakorlat",
+   "Skandináv combhajlítás",
+   "Nordic combhajlító"
+  ],
+  "setup": [
+   "Térdelj a GHD vagy Nordic pad párnájára, a sarkad rögzítve a lábtartók alatt.",
+   "Ha nincs padod, térdelj szőnyegre, és egy társ fogja a bokád, vagy akaszd a sarkad egy rögzített tárgy alá.",
+   "Térdtől fejig tarts egyenes vonalat."
+  ],
+  "execution": [
+   "Engedd előre a tested, amilyen lassan csak tudod.",
+   "Kapd el magad a kezeddel, és told vissza magad a kiinduló helyzetbe."
+  ],
+  "mistakes": [
+   "Behajlik a csípőd.",
+   "A mozgás elején gyorsan zuhansz."
+  ],
+  "cues": [
+   "Egyenes vonal, lassú esés"
+  ],
+  "safety": "Kezdd néhány lassú leengedéssel; eleinte erős izomlázat okoz."
+ },
+ "ex_bodyweight_single_leg_romanian_deadlift": {
+  "name": "Bodyweight Single-Leg Romanian Deadlift",
+  "aliases": [
+   "Single-Leg RDL",
+   "Single-Leg Hip Hinge",
+   "Egylábas román felhúzás",
+   "Egylábas felhúzás saját testsúllyal"
+  ],
+  "setup": [
+   "Állj egy lábon, laza térddel.",
+   "Nyújtsd előre a karod az egyensúlyért."
+  ],
+  "execution": [
+   "Hajolj előre csípőből, miközben a szabad lábad hátranyúlik.",
+   "Állj meg, amikor a tested közel vízszintes, majd állj vissza."
+  ],
+  "mistakes": [
+   "A csípőd a plafon felé nyílik.",
+   "Görbül a hátad."
+  ],
+  "cues": [
+   "Csípő egyenesen"
+  ]
+ },
+ "ex_dumbbell_single_leg_romanian_deadlift": {
+  "name": "Dumbbell Single-Leg Romanian Deadlift",
+  "aliases": [
+   "Dumbbell Single-Leg RDL",
+   "Egylábas román felhúzás kézisúlyzóval",
+   "Egylábas súlyzós RDL"
+  ],
+  "setup": [
+   "A súlyzót a támaszlábaddal ellentétes kezedben tartsd.",
+   "Állj egy lábon, laza térddel."
+  ],
+  "execution": [
+   "Hajolj előre csípőből, a súlyzót a támaszlábad mentén engedd le.",
+   "Állj vissza egyenesen."
+  ],
+  "mistakes": [
+   "Kifordul a csípőd.",
+   "Görbül a hátad."
+  ],
+  "cues": [
+   "Csípő egyenesen, nyúlj hosszan"
+  ]
+ },
+ "ex_stability_ball_leg_curl": {
+  "name": "Stability Ball Leg Curl",
+  "aliases": [
+   "Swiss Ball Hamstring Curl",
+   "Lábhajlítás fitneszlabdán",
+   "Labdás combhajlítás"
+  ],
+  "setup": [
+   "Feküdj hanyatt, a sarkad egy fitneszlabdán.",
+   "Emeld a csípőd hídba."
+  ],
+  "execution": [
+   "Húzd magad felé a labdát a térded hajlításával, a csípőd fent marad.",
+   "Gurítsd vissza lassan."
+  ],
+  "mistakes": [
+   "Leesik a csípőd.",
+   "Kapkodsz."
+  ],
+  "cues": [
+   "Csípő fent marad"
+  ]
+ },
+ "ex_kettlebell_deadlift": {
+  "name": "Kettlebell Deadlift",
+  "aliases": [
+   "Kettlebell felhúzás",
+   "Gömbsúlyzós felhúzás"
+  ],
+  "setup": [
+   "Állj úgy, hogy a kettlebell a lábad között legyen.",
+   "Hajolj le csípőből, hajlítsd a térded, és egyenes háttal fogd meg a fület."
+  ],
+  "execution": [
+   "Állj fel a talaj eltolásával.",
+   "Engedd le csípőből visszahajolva."
+  ],
+  "mistakes": [
+   "Görbül a hátad.",
+   "Egyenesen leguggolsz csípőhajlítás nélkül."
+  ],
+  "cues": [
+   "Csípő hátra, mellkas fel"
+  ]
+ },
+ "ex_glute_ham_raise": {
+  "name": "Glute-Ham Raise",
+  "aliases": [
+   "GHR",
+   "Glute-Ham Developer Raise",
+   "GHD combhajlítás",
+   "Glute-ham emelés"
+  ],
+  "setup": [
+   "Állítsd be a GHD-t úgy, hogy a térded közvetlenül a párna mögött legyen, a lábad rögzítve.",
+   "Kezdd térdtől felfelé egyenes törzzsel."
+  ],
+  "execution": [
+   "Engedd előre a törzsed, amíg a tested közel vízszintes.",
+   "Húzd vissza magad a combhajlítóiddal."
+  ],
+  "mistakes": [
+   "Behajlik a csípőd.",
+   "Lendületből jössz fel."
+  ],
+  "cues": [
+   "Térd a párnába"
+  ],
+  "safety": "Kezdd néhány ismétléssel; eleinte erős izomlázat okoz."
+ },
+ "ex_hamstring_walkout": {
+  "name": "Hamstring Walkout",
+  "aliases": [
+   "Bridge Walkout",
+   "Glute Bridge Walkout",
+   "Híd lépegetéssel",
+   "Csípőhíd kilépegetés"
+  ],
+  "setup": [
+   "Feküdj hanyatt, és emeld a csípőd farizomhídba.",
+   "A karod a tested mellett."
+  ],
+  "execution": [
+   "Lépegesd ki a sarkad néhány apró lépéssel, a csípőd fent marad.",
+   "Lépegesd vissza."
+  ],
+  "mistakes": [
+   "Leesik a csípőd.",
+   "Túl nagyokat lépsz."
+  ],
+  "cues": [
+   "Apró lépés, csípő fent"
+  ]
+ },
+ "ex_bodyweight_good_morning": {
+  "name": "Bodyweight Good Morning",
+  "aliases": [
+   "Good morning saját testsúllyal",
+   "Jó reggelt gyakorlat súly nélkül"
+  ],
+  "setup": [
+   "Állj csípőszélességű terpeszben.",
+   "Tedd a kezed a tarkódra vagy keresztbe a mellkasodon."
+  ],
+  "execution": [
+   "Told hátra a csípőd, és egyenes háttal dőlj előre.",
+   "Told előre a csípőd, és állj fel."
+  ],
+  "mistakes": [
+   "Görbül a hátad.",
+   "Túlságosan hajlítod a térded."
+  ],
+  "cues": [
+   "Csípő hátra"
+  ]
+ },
+ "ex_band_good_morning": {
+  "name": "Band Good Morning",
+  "aliases": [
+   "Gumiszalagos good morning",
+   "Good morning gumival"
+  ],
+  "setup": [
+   "Állj rá a gumiszalagra, a másik végét vezesd át a felső hátadon, a nyakad alatt.",
+   "Állj egyenesen, laza térddel."
+  ],
+  "execution": [
+   "Hajolj előre csípőből egyenes háttal a gumi ellenében.",
+   "Told előre a csípőd, és állj fel."
+  ],
+  "mistakes": [
+   "Görbül a hátad.",
+   "Leguggolsz."
+  ],
+  "cues": [
+   "Csípő előre"
+  ]
+ },
+ "ex_band_leg_curl": {
+  "name": "Band Leg Curl",
+  "aliases": [
+   "Gumiszalagos lábhajlítás",
+   "Combhajlítás gumival"
+  ],
+  "setup": [
+   "Rögzítsd a gumit alacsonyan, a lábadon túl, és hurkold az egyik bokádra.",
+   "Feküdj hasra olyan távol, hogy feszüljön."
+  ],
+  "execution": [
+   "Húzd a sarkad a farod felé.",
+   "Engedd vissza lassan."
+  ],
+  "mistakes": [
+   "Felemeled a csípőd.",
+   "Hagyod visszacsapni a gumit."
+  ],
+  "cues": [
+   "Csípő lent"
+  ]
+ },
+ "ex_dumbbell_leg_curl": {
+  "name": "Dumbbell Leg Curl",
+  "aliases": [
+   "Prone Dumbbell Leg Curl",
+   "Kézisúlyzós lábhajlítás",
+   "Fekvő lábhajlítás súlyzóval"
+  ],
+  "setup": [
+   "Feküdj hasra a padon, a térded a pad végénél.",
+   "Egy társ tegyen egy súlyzót a lábfejeid közé, vagy tedd oda óvatosan magad."
+  ],
+  "execution": [
+   "Húzd a sarkad a farod felé, miközben szorítod a súlyzót.",
+   "Engedd vissza lassan."
+  ],
+  "mistakes": [
+   "Kicsúszik a súlyzó.",
+   "Felemeled a csípőd."
+  ],
+  "cues": [
+   "Szorítsd össze a lábfejed"
+  ]
+ },
+ "ex_suspension_trainer_leg_curl": {
+  "name": "Suspension Trainer Leg Curl",
+  "aliases": [
+   "TRX Hamstring Curl",
+   "TRX lábhajlítás",
+   "Lábhajlítás hevederrel"
+  ],
+  "setup": [
+   "Feküdj hanyatt, a sarkad a lábtartó hurkokban.",
+   "Emeld a csípőd hídba."
+  ],
+  "execution": [
+   "Húzd a sarkad a farod felé.",
+   "Nyújtsd ki lassan."
+  ],
+  "mistakes": [
+   "Leesik a csípőd.",
+   "Lengsz."
+  ],
+  "cues": [
+   "Csípő fent"
+  ]
+ },
+ "ex_stiff_leg_deadlift": {
+  "name": "Stiff-Leg Deadlift",
+  "aliases": [
+   "Straight-Leg Deadlift",
+   "Nyújtott lábas felhúzás",
+   "Merevlábas felhúzás"
+  ],
+  "setup": [
+   "Tedd a rudat a földre, és állj csípőszélességű terpeszben.",
+   "Hajolj le csípőből, és közel nyújtott lábbal, egyenes háttal fogd meg."
+  ],
+  "execution": [
+   "Emeld fel a rudat a csípőd előretolásával.",
+   "Engedd le csípőből hajolva, amíg a földet éri, vagy a combhajlítóid megállítanak."
+  ],
+  "mistakes": [
+   "Görbíted a hátad, hogy elérd a földet.",
+   "Hajlítod a térded."
+  ],
+  "cues": [
+   "Láb hosszú, hát egyenes"
+  ],
+  "safety": "Kezdd könnyű súllyal; ez hosszú erőkaron terheli a deréktájat."
+ },
+ "ex_kickstand_romanian_deadlift": {
+  "name": "Kickstand Romanian Deadlift",
+  "aliases": [
+   "B-Stance RDL",
+   "Staggered-Stance RDL",
+   "Támasztott lábas román felhúzás",
+   "Félegylábas RDL"
+  ],
+  "setup": [
+   "Mindkét kezedben tarts egy-egy kézisúlyzót.",
+   "Tedd az egyik lábad kicsit hátra, csak a lábujjad ér le az egyensúlyért."
+  ],
+  "execution": [
+   "Hajolj előre csípőből az elülső lábadon, és engedd le a súlyzókat.",
+   "Told előre az elülső csípőd, és állj fel."
+  ],
+  "mistakes": [
+   "A hátsó lábadról rugaszkodsz el.",
+   "Görbül a hátad."
+  ],
+  "cues": [
+   "Az elülső láb dolgozik"
+  ]
+ },
+ "ex_landmine_romanian_deadlift": {
+  "name": "Landmine Romanian Deadlift",
+  "aliases": [
+   "Landmine román felhúzás",
+   "Landmine RDL"
+  ],
+  "setup": [
+   "Állj szemben a landmine rúd végével.",
+   "Fogd a végét két kézzel a combod előtt."
+  ],
+  "execution": [
+   "Hajolj hátra csípőből, a rúd csússzon le a lábad mentén.",
+   "Állj fel egyenesen."
+  ],
+  "mistakes": [
+   "Görbül a hátad.",
+   "Guggolsz."
+  ],
+  "cues": [
+   "Csípő hátra"
+  ]
+ }
+}

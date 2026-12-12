@@ -1,0 +1,829 @@
+{
+ "ex_barbell_bench_press": {
+  "name": "Barbell Bench Press",
+  "aliases": ["Bench Press", "Flat Bench Press", "Flat Barbell Bench", "Bankdrukken", "Bankdrukken met stang", "Halterstang bankdrukken"],
+  "setup": [
+   "Ga op de bank liggen met je ogen onder de stang.",
+   "Zet je voeten plat neer en knijp je schouderbladen samen.",
+   "Pak de stang iets breder dan je schouders en haal hem uit het rek boven je borst."
+  ],
+  "execution": [
+   "Laat de stang gecontroleerd zakken naar het midden van je borst.",
+   "Houd je ellebogen op ongeveer 45 graden van je lichaam.",
+   "Druk de stang omhoog en iets richting je gezicht tot je armen gestrekt zijn."
+  ],
+  "mistakes": [
+   "De stang van je borst laten stuiteren.",
+   "Je ellebogen recht opzij laten wijken.",
+   "Je heupen van de bank tillen."
+  ],
+  "safety": "Gebruik een spotter of veiligheidssteunen als je dicht bij falen traint.",
+  "cues": [
+   "Schouderbladen naar achteren en omlaag",
+   "Aantikken, dan drukken"
+  ]
+ },
+ "ex_push_up": {
+  "name": "Push-Up",
+  "aliases": ["Press-Up", "Floor Push-Up", "Opdrukken", "Opdrukoefening"],
+  "setup": [
+   "Zet je handen iets breder dan je schouders op de grond.",
+   "Stap met je voeten naar achteren, zodat je lichaam van hoofd tot hielen één rechte lijn vormt."
+  ],
+  "execution": [
+   "Buig je ellebogen en laat je borst zakken tot hij de grond bijna raakt.",
+   "Houd je ellebogen schuin naar achteren, niet wijd opzij.",
+   "Duw de grond van je af tot je armen gestrekt zijn."
+  ],
+  "mistakes": [
+   "Je heupen laten doorzakken of omhoog steken.",
+   "Halve herhalingen die ruim boven de grond stoppen.",
+   "Je hoofd naar voren laten hangen."
+  ],
+  "cues": [
+   "Lichaam als een plank",
+   "Borst naar de grond"
+  ]
+ },
+ "ex_dumbbell_bench_press": {
+  "name": "Dumbbell Bench Press",
+  "aliases": ["Flat Dumbbell Press", "DB Bench Press", "Bankdrukken met dumbbells", "Dumbbell press op de vlakke bank"],
+  "setup": [
+   "Ga op het uiteinde van de bank zitten met de dumbbells op je bovenbenen.",
+   "Ga achterover liggen en breng de dumbbells naast je borst.",
+   "Zet je voeten neer en trek je schouderbladen samen."
+  ],
+  "execution": [
+   "Druk de dumbbells omhoog tot je armen gestrekt boven je borst zijn.",
+   "Laat ze langzaam zakken tot je ellebogen net onder de bank zijn.",
+   "Houd je onderarmen de hele tijd verticaal."
+  ],
+  "mistakes": [
+   "De dumbbells bovenin tegen elkaar laten kletteren.",
+   "Je ellebogen ver onder de bank laten zakken.",
+   "De dumbbells op de grond laten vallen terwijl je armen nog gebogen zijn."
+  ],
+  "cues": [
+   "Onderarmen verticaal",
+   "Langzaam omlaag"
+  ]
+ },
+ "ex_incline_dumbbell_press": {
+  "name": "Incline Dumbbell Press",
+  "aliases": ["Incline DB Press", "Incline Dumbbell Bench Press", "Schuin bankdrukken met dumbbells", "Schuine dumbbell press"],
+  "setup": [
+   "Zet de bank schuin op 30 tot 45 graden.",
+   "Ga achterover zitten met de dumbbells naast je bovenste borst.",
+   "Trek je schouderbladen naar achteren tegen de bank."
+  ],
+  "execution": [
+   "Druk de dumbbells omhoog boven je bovenste borst.",
+   "Laat ze gecontroleerd zakken tot je een stretch over je borst voelt.",
+   "Houd je ellebogen iets naar binnen."
+  ],
+  "mistakes": [
+   "De bank zo steil zetten dat het een schouderpress wordt.",
+   "Je onderrug van de bank hol trekken."
+  ],
+  "cues": [
+   "Druk boven je sleutelbeenderen",
+   "Schouderbladen vast"
+  ]
+ },
+ "ex_incline_barbell_bench_press": {
+  "name": "Incline Barbell Bench Press",
+  "aliases": ["Incline Bench Press", "Incline Barbell Press", "Schuin bankdrukken", "Schuin bankdrukken met stang"],
+  "setup": [
+   "Zet de bank op 30 tot 45 graden en ga zitten met je ogen onder de stang.",
+   "Pak de stang iets breder dan je schouders en knijp je schouderbladen samen.",
+   "Haal de stang uit het rek boven je bovenste borst."
+  ],
+  "execution": [
+   "Laat de stang zakken naar de bovenkant van je borst, net onder je sleutelbeenderen.",
+   "Druk hem in een rechte lijn omhoog tot je armen gestrekt zijn."
+  ],
+  "mistakes": [
+   "De stang van je borst laten stuiteren.",
+   "Je heupen van de zitting laten komen."
+  ],
+  "safety": "Gebruik een spotter of veiligheidssteunen als je dicht bij falen traint.",
+  "cues": [
+   "Stang naar bovenste borst",
+   "Blijf strak op de bank"
+  ]
+ },
+ "ex_machine_chest_press": {
+  "name": "Machine Chest Press",
+  "aliases": ["Seated Chest Press", "Chest Press Machine", "Borstpress machine", "Chest press"],
+  "setup": [
+   "Stel de zitting zo in dat de handvatten op één lijn liggen met het midden van je borst.",
+   "Ga zitten met je rug tegen het kussen en pak de handvatten vast."
+  ],
+  "execution": [
+   "Druk de handvatten naar voren tot je armen bijna gestrekt zijn.",
+   "Kom langzaam terug tot je een stretch in je borst voelt."
+  ],
+  "mistakes": [
+   "Aan het eind van elke herhaling je schouders naar voren laten rollen.",
+   "Het gewichtsblok tussen de herhalingen laten klappen."
+  ],
+  "cues": [
+   "Borst vooruit",
+   "Soepel en gecontroleerd"
+  ]
+ },
+ "ex_cable_crossover": {
+  "name": "Cable Crossover",
+  "aliases": ["Cable Fly", "Standing Cable Fly", "High Cable Crossover", "Kabel crossover", "Cable flyes", "Kabelflyes"],
+  "setup": [
+   "Zet beide katrollen boven schouderhoogte en houd in elke hand een handvat.",
+   "Zet een stap naar voren en leun iets voorover.",
+   "Houd je ellebogen licht gebogen."
+  ],
+  "execution": [
+   "Breng de handvatten in een wijde boog omlaag en naar elkaar toe, voor je heupen.",
+   "Span je borst even aan.",
+   "Laat je armen langzaam opengaan tot je een stretch voelt."
+  ],
+  "mistakes": [
+   "Je ellebogen buigen, waardoor het een press wordt.",
+   "Vaart uit je bovenlichaam gebruiken."
+  ],
+  "cues": [
+   "Omarm een dikke boom",
+   "Knijpen, dan stretchen"
+  ]
+ },
+ "ex_dumbbell_fly": {
+  "name": "Dumbbell Fly",
+  "aliases": ["Dumbbell Chest Fly", "Flat Dumbbell Fly", "Dumbbell flyes", "Vlinderen met dumbbells"],
+  "setup": [
+   "Ga op een vlakke bank liggen met de dumbbells boven je borst, handpalmen naar elkaar toe.",
+   "Buig je ellebogen iets en houd die hoek vast."
+  ],
+  "execution": [
+   "Open je armen in een wijde boog tot je een stretch over je borst voelt.",
+   "Breng de dumbbells via dezelfde boog weer omhoog."
+  ],
+  "mistakes": [
+   "De dumbbells zo ver laten zakken dat je schouders pijn doen.",
+   "Je armen helemaal strekken, wat je ellebogen belast."
+  ],
+  "safety": "Stop de stretch op schouderhoogte om de voorkant van je schouder te beschermen.",
+  "cues": [
+   "Zachte ellebogen",
+   "Wijde boog"
+  ]
+ },
+ "ex_pec_deck": {
+  "name": "Pec Deck",
+  "aliases": ["Machine Fly", "Pec Deck Fly", "Butterfly Machine", "Vlindermachine", "Butterfly"],
+  "setup": [
+   "Stel de zitting zo in dat de handvatten op borsthoogte zitten.",
+   "Ga zitten met je rug plat tegen het kussen en pak de handvatten vast."
+  ],
+  "execution": [
+   "Breng de handvatten voor je borst naar elkaar toe.",
+   "Houd even vast en span aan, en laat ze dan langzaam opengaan tot je een stretch voelt."
+  ],
+  "mistakes": [
+   "Je handen achter je lichaam laten komen.",
+   "De terugweg afraffelen."
+  ],
+  "cues": [
+   "Knijp in het midden",
+   "Schouders omlaag"
+  ]
+ },
+ "ex_chest_dip": {
+  "name": "Chest Dip",
+  "aliases": ["Dip", "Parallel Bar Dip", "Weighted Dip", "Borstdips", "Dips voor de borst"],
+  "setup": [
+   "Pak de bars vast en spring omhoog tot je met gestrekte armen steunt.",
+   "Leun met je bovenlichaam naar voren en buig je knieën iets."
+  ],
+  "execution": [
+   "Laat jezelf zakken tot je schouders iets onder je ellebogen zijn.",
+   "Blijf voorover leunen en druk jezelf weer omhoog tot gestrekte armen."
+  ],
+  "mistakes": [
+   "Te diep zakken en je schouders overbelasten.",
+   "Je schouders optrekken richting je oren."
+  ],
+  "safety": "Stop met zakken op een diepte die je schouders zonder pijn verdragen.",
+  "cues": [
+   "Leun voorover",
+   "Schouders omlaag"
+  ]
+ },
+ "ex_dumbbell_pullover": {
+  "name": "Dumbbell Pullover",
+  "aliases": ["DB Pullover", "Lying Dumbbell Pullover", "Pullover met dumbbell", "Liggende pullover"],
+  "setup": [
+   "Ga dwars of in de lengte op een bank liggen en houd één dumbbell met beide handen boven je borst.",
+   "Houd je ellebogen licht gebogen."
+  ],
+  "execution": [
+   "Laat de dumbbell in een boog achter je hoofd zakken tot je een stretch in je borst en lats voelt.",
+   "Trek hem via dezelfde boog terug boven je borst."
+  ],
+  "mistakes": [
+   "Je ellebogen buigen, waardoor het een tricepsstrekking wordt.",
+   "Je onderrug hol trekken om verder te reiken."
+  ],
+  "cues": [
+   "Lange armen",
+   "Stretchen, dan trekken"
+  ]
+ },
+ "ex_incline_push_up": {
+  "name": "Incline Push-Up",
+  "aliases": ["Hands-Elevated Push-Up", "Schuin opdrukken", "Opdrukken met handen verhoogd"],
+  "setup": [
+   "Zet je handen op een bank, kist of stevig aanrecht, iets breder dan je schouders.",
+   "Loop met je voeten naar achteren tot je lichaam één rechte lijn vormt."
+  ],
+  "execution": [
+   "Laat je borst zakken naar de rand van het oppervlak.",
+   "Druk jezelf weer omhoog tot je armen gestrekt zijn."
+  ],
+  "mistakes": [
+   "Je heupen laten doorzakken.",
+   "Je handen te ver voor je schouders zetten."
+  ],
+  "cues": [
+   "Rechte lijn",
+   "Borst naar de rand"
+  ]
+ },
+ "ex_knee_push_up": {
+  "name": "Knee Push-Up",
+  "aliases": ["Kneeling Push-Up", "Modified Push-Up", "Opdrukken op je knieën", "Knie-opdrukken"],
+  "setup": [
+   "Ga op je knieën zitten en zet je handen iets breder dan je schouders op de grond.",
+   "Schuif naar voren tot je lichaam van knieën tot hoofd recht is."
+  ],
+  "execution": [
+   "Laat je borst zakken richting de grond.",
+   "Druk jezelf weer omhoog tot je armen gestrekt zijn."
+  ],
+  "mistakes": [
+   "Buigen in je heupen in plaats van een rechte lijn te houden.",
+   "De bewegingsuitslag inkorten."
+  ],
+  "cues": [
+   "Knieën tot hoofd in één lijn"
+  ]
+ },
+ "ex_smith_machine_bench_press": {
+  "name": "Smith Machine Bench Press",
+  "aliases": ["Smith Bench Press", "Bankdrukken in de Smith machine", "Smith bankdrukken"],
+  "setup": [
+   "Zet een vlakke bank onder de stang, zodat die op één lijn ligt met het midden van je borst.",
+   "Ga liggen, pak de stang iets breder dan je schouders en zet je schouderbladen vast.",
+   "Zet de veiligheidsstops net onder het laagste punt van de stang.",
+   "Haak de stang los door hem te draaien."
+  ],
+  "execution": [
+   "Laat de stang zakken naar het midden van je borst.",
+   "Druk hem weer omhoog tot je armen gestrekt zijn."
+  ],
+  "mistakes": [
+   "De bank zo neerzetten dat de stang op je nek of buik terechtkomt.",
+   "Vergeten de veiligheidsstops in te stellen."
+  ],
+  "cues": [
+   "Midden van je borst",
+   "Ellebogen op 45 graden"
+  ]
+ },
+ "ex_decline_push_up": {
+  "name": "Decline Push-Up",
+  "aliases": ["Feet-Elevated Push-Up", "Opdrukken met voeten verhoogd", "Decline opdrukken"],
+  "setup": [
+   "Zet je voeten op een bank of kist en je handen onder je schouders op de grond.",
+   "Span aan, zodat je lichaam één rechte lijn vormt."
+  ],
+  "execution": [
+   "Laat je borst zakken richting de grond.",
+   "Druk jezelf weer omhoog tot je armen gestrekt zijn."
+  ],
+  "mistakes": [
+   "Je onderrug laten doorzakken.",
+   "Je voeten zo hoog zetten dat het een schouderpress wordt."
+  ],
+  "cues": [
+   "Heupen in lijn",
+   "Helemaal uitstrekken"
+  ]
+ },
+ "ex_wide_grip_push_up": {
+  "name": "Wide-Grip Push-Up",
+  "aliases": ["Wide Push-Up", "Breed opdrukken", "Opdrukken met brede handen"],
+  "setup": [
+   "Zet je handen ongeveer anderhalf keer schouderbreedte uit elkaar.",
+   "Stap naar achteren in een rechte plank."
+  ],
+  "execution": [
+   "Laat je borst zakken richting de grond.",
+   "Druk jezelf weer omhoog en houd je lichaam recht."
+  ],
+  "mistakes": [
+   "Je handen zo breed zetten dat je schouders pijn doen.",
+   "Je heupen laten doorzakken."
+  ],
+  "cues": [
+   "Brede handen, volle diepte"
+  ]
+ },
+ "ex_decline_barbell_bench_press": {
+  "name": "Decline Barbell Bench Press",
+  "aliases": ["Decline Bench Press", "Decline bankdrukken", "Bankdrukken op de declinebank"],
+  "setup": [
+   "Haak je benen onder de kussens van een declinebank en ga achterover liggen.",
+   "Pak de stang iets breder dan je schouders en haal hem met hulp of voorzichtig uit het rek."
+  ],
+  "execution": [
+   "Laat de stang zakken naar je onderste borst.",
+   "Druk hem weer omhoog tot je armen gestrekt zijn."
+  ],
+  "mistakes": [
+   "De stang van je borst laten stuiteren.",
+   "In je eentje en zonder controle de stang uit het rek halen."
+  ],
+  "safety": "Gebruik een spotter; onder een vastgelopen stang op een declinebank uitkomen is lastig.",
+  "cues": [
+   "Stang naar onderste borst"
+  ]
+ },
+ "ex_machine_incline_chest_press": {
+  "name": "Machine Incline Chest Press",
+  "aliases": ["Incline Chest Press Machine", "Incline Machine Press", "Schuine borstpress machine", "Incline chest press"],
+  "setup": [
+   "Stel de zitting zo in dat de handvatten beginnen op de hoogte van je bovenste borst.",
+   "Ga achterover zitten tegen het kussen en pak de handvatten vast."
+  ],
+  "execution": [
+   "Druk de handvatten omhoog en naar voren tot je armen bijna gestrekt zijn.",
+   "Kom langzaam terug naar het begin."
+  ],
+  "mistakes": [
+   "Je hoofd en schouders naar voren van het kussen duwen.",
+   "Het gewichtsblok laten stuiteren."
+  ],
+  "cues": [
+   "Bovenste borst duwt"
+  ]
+ },
+ "ex_low_to_high_cable_fly": {
+  "name": "Low-to-High Cable Fly",
+  "aliases": ["Low Cable Fly", "Upward Cable Fly", "Kabelflyes van laag naar hoog", "Lage cable fly"],
+  "setup": [
+   "Zet beide katrollen in de laagste stand en houd in elke hand een handvat.",
+   "Stap naar voren in spreidstand, met je ellebogen licht gebogen."
+  ],
+  "execution": [
+   "Zwaai je handen omhoog en naar elkaar toe tot de hoogte van je bovenste borst.",
+   "Laat ze langzaam via dezelfde baan zakken."
+  ],
+  "mistakes": [
+   "Met je schouders tillen en ze optrekken.",
+   "Je armen buigen tot een curl."
+  ],
+  "cues": [
+   "Schep omhoog en naar binnen"
+  ]
+ },
+ "ex_incline_smith_machine_press": {
+  "name": "Incline Smith Machine Press",
+  "aliases": ["Smith Incline Press", "Schuin bankdrukken in de Smith machine", "Schuine Smith press"],
+  "setup": [
+   "Zet een schuine bank onder de stang, zodat die op één lijn ligt met je bovenste borst.",
+   "Zet de veiligheidsstops net onder het laagste punt van de stang.",
+   "Ga achterover liggen, pak de stang iets breder dan je schouders en haak hem los."
+  ],
+  "execution": [
+   "Laat de stang zakken naar je bovenste borst.",
+   "Druk hem weer omhoog tot je armen gestrekt zijn."
+  ],
+  "mistakes": [
+   "De stang naar je nek laten zakken.",
+   "De veiligheidsstops niet instellen."
+  ],
+  "cues": [
+   "Stang naar bovenste borst"
+  ]
+ },
+ "ex_incline_dumbbell_fly": {
+  "name": "Incline Dumbbell Fly",
+  "aliases": ["Incline DB Fly", "Schuine dumbbell flyes", "Flyes op de schuine bank"],
+  "setup": [
+   "Zet de bank op ongeveer 30 graden en ga achterover liggen met de dumbbells boven je borst.",
+   "Houd je ellebogen licht gebogen."
+  ],
+  "execution": [
+   "Open je armen in een wijde boog tot je een stretch in je bovenste borst voelt.",
+   "Breng de dumbbells weer samen boven je borst."
+  ],
+  "mistakes": [
+   "Te ver zakken en je schouders belasten.",
+   "Het gewicht wegdrukken in plaats van het te omarmen."
+  ],
+  "cues": [
+   "Zachte ellebogen",
+   "Stretch je bovenste borst"
+  ]
+ },
+ "ex_clap_push_up": {
+  "name": "Clap Push-Up",
+  "aliases": ["Plyometric Clap Push-Up", "Klapopdrukken", "Opdrukken met klap"],
+  "setup": [
+   "Begin in een stevige opdrukpositie.",
+   "Span je core aan, zodat je lichaam in de lucht recht blijft."
+  ],
+  "execution": [
+   "Zak snel en duw dan zo hard af dat je handen loskomen van de grond.",
+   "Klap één keer en land met zachte ellebogen.",
+   "Zet jezelf zo nodig opnieuw neer voor de volgende herhaling."
+  ],
+  "mistakes": [
+   "Landen met gestrekte ellebogen.",
+   "Je heupen bij de landing laten doorzakken."
+  ],
+  "safety": "Beheers eerst de explosieve push-up en stop zodra je landing slordig wordt.",
+  "cues": [
+   "Snel afduwen",
+   "Zacht landen"
+  ]
+ },
+ "ex_band_chest_press": {
+  "name": "Band Chest Press",
+  "aliases": ["Resistance Band Chest Press", "Banded Chest Press", "Borstpress met elastiek", "Chest press met weerstandsband"],
+  "setup": [
+   "Zet het elastiek achter je vast op borsthoogte en houd in elke hand een uiteinde.",
+   "Stap naar voren tot het elastiek strak staat en ga in spreidstand staan."
+  ],
+  "execution": [
+   "Druk je handen naar voren tot je armen gestrekt zijn.",
+   "Kom langzaam terug tot je handen naast je borst zijn."
+  ],
+  "mistakes": [
+   "Met je bovenlichaam naar voren leunen om de herhaling af te maken.",
+   "Het elastiek terug laten schieten."
+  ],
+  "cues": [
+   "Recht naar voren drukken",
+   "Langzaam terug"
+  ]
+ },
+ "ex_explosive_push_up": {
+  "name": "Explosive Push-Up",
+  "aliases": ["Plyo Push-Up", "Plyometric Push-Up", "Explosief opdrukken", "Plyometrisch opdrukken"],
+  "setup": [
+   "Begin in een opdrukpositie met je handen onder je schouders.",
+   "Span je core aan, zodat je lichaam recht blijft."
+  ],
+  "execution": [
+   "Zak gecontroleerd en duw dan zo snel mogelijk af, zodat je handen loskomen van de grond.",
+   "Land zacht en ga meteen door met de volgende herhaling."
+  ],
+  "mistakes": [
+   "Je lichaam in het midden laten doorbuigen.",
+   "Hard landen op gestrekte armen."
+  ],
+  "cues": [
+   "Snel omhoog",
+   "Zachte landing"
+  ]
+ },
+ "ex_cable_chest_press": {
+  "name": "Cable Chest Press",
+  "aliases": ["Standing Cable Press", "Borstpress aan de kabel", "Staande kabelpress"],
+  "setup": [
+   "Zet de katrollen op borsthoogte en houd in elke hand een handvat.",
+   "Stap naar voren in spreidstand met de handvatten naast je borst."
+  ],
+  "execution": [
+   "Druk de handvatten naar voren en iets naar elkaar toe tot je armen gestrekt zijn.",
+   "Kom langzaam terug naar het begin."
+  ],
+  "mistakes": [
+   "Voorover leunen om het gewicht te bewegen.",
+   "Je ellebogen boven schouderhoogte laten komen."
+  ],
+  "cues": [
+   "Aanspannen en drukken"
+  ]
+ },
+ "ex_weighted_push_up": {
+  "name": "Weighted Push-Up",
+  "aliases": ["Plate Push-Up", "Opdrukken met gewicht", "Opdrukken met gewichtsvest"],
+  "setup": [
+   "Ga in opdrukpositie.",
+   "Laat een trainingsmaatje een schijf plat op je bovenrug leggen, of draag een gewichtsvest."
+  ],
+  "execution": [
+   "Laat je borst naar de grond zakken met het gewicht stabiel.",
+   "Druk jezelf weer omhoog tot je armen gestrekt zijn."
+  ],
+  "mistakes": [
+   "Je heupen onder het extra gewicht laten doorzakken.",
+   "De schijf richting je nek laten schuiven."
+  ],
+  "cues": [
+   "Blijf stijf",
+   "Volle uitslag"
+  ]
+ },
+ "ex_decline_dumbbell_press": {
+  "name": "Decline Dumbbell Press",
+  "aliases": ["Decline DB Press", "Decline bankdrukken met dumbbells", "Dumbbell press op de declinebank"],
+  "setup": [
+   "Haak je benen onder de kussens van een declinebank, met een dumbbell op elk bovenbeen.",
+   "Ga achterover liggen en breng de dumbbells naar je onderste borst."
+  ],
+  "execution": [
+   "Druk de dumbbells omhoog tot je armen gestrekt zijn.",
+   "Laat ze langzaam zakken naast je onderste borst."
+  ],
+  "mistakes": [
+   "De dumbbells richting je gezicht laten afdrijven.",
+   "Het laten zakken afraffelen."
+  ],
+  "cues": [
+   "Druk boven je onderste borst"
+  ]
+ },
+ "ex_dumbbell_floor_press": {
+  "name": "Dumbbell Floor Press",
+  "aliases": ["DB Floor Press", "Floor press met dumbbells", "Drukken op de grond met dumbbells"],
+  "setup": [
+   "Ga op je rug liggen met gebogen knieën en een dumbbell in elke hand.",
+   "Laat je bovenarmen op ongeveer 45 graden van je lichaam op de grond rusten."
+  ],
+  "execution": [
+   "Druk de dumbbells omhoog tot je armen gestrekt zijn.",
+   "Laat ze zakken tot je bovenarmen de grond licht raken en druk opnieuw."
+  ],
+  "mistakes": [
+   "Je ellebogen van de grond laten stuiteren.",
+   "Je ellebogen recht opzij laten wijken."
+  ],
+  "cues": [
+   "Pauze op de grond"
+  ]
+ },
+ "ex_dumbbell_squeeze_press": {
+  "name": "Dumbbell Squeeze Press",
+  "aliases": ["Hex Press", "Crush Press", "Squeeze press", "Knijppress met dumbbells"],
+  "setup": [
+   "Ga op een vlakke bank liggen en houd twee dumbbells tegen elkaar boven je borst, handpalmen naar elkaar toe.",
+   "Druk de dumbbells stevig tegen elkaar."
+  ],
+  "execution": [
+   "Laat de dumbbells naar je borst zakken terwijl je ze tegen elkaar knijpt.",
+   "Druk ze weer omhoog zonder dat ze loskomen."
+  ],
+  "mistakes": [
+   "De dumbbells uit elkaar laten drijven.",
+   "Dumbbells gebruiken die te zwaar zijn om tegen elkaar te houden."
+  ],
+  "cues": [
+   "Blijf de hele tijd knijpen"
+  ]
+ },
+ "ex_barbell_floor_press": {
+  "name": "Barbell Floor Press",
+  "aliases": ["Floor Press", "Floor press met stang", "Drukken op de grond met halterstang"],
+  "setup": [
+   "Leg de stang in een rek op een hoogte die je liggend op de grond kunt bereiken.",
+   "Ga eronder liggen met gebogen knieën en pak de stang iets breder dan je schouders."
+  ],
+  "execution": [
+   "Laat de stang zakken tot je bovenarmen op de grond rusten.",
+   "Houd even stil en druk de stang dan weer omhoog."
+  ],
+  "mistakes": [
+   "Je ellebogen van de grond laten stuiteren.",
+   "De stang richting je gezicht laten afdrijven."
+  ],
+  "cues": [
+   "Pauze, dan drukken"
+  ]
+ },
+ "ex_band_chest_fly": {
+  "name": "Band Chest Fly",
+  "aliases": ["Resistance Band Fly", "Flyes met elastiek", "Borstflyes met weerstandsband"],
+  "setup": [
+   "Zet een elastiek achter je vast op borsthoogte en houd in elke hand een uiteinde.",
+   "Stap naar voren tot het elastiek strak staat, armen open en ellebogen zacht."
+  ],
+  "execution": [
+   "Breng je handen in een wijde boog voor je borst samen.",
+   "Open je armen langzaam terug naar het begin."
+  ],
+  "mistakes": [
+   "Je ellebogen buigen tot een press.",
+   "Het elastiek je armen achter je lichaam laten trekken."
+  ],
+  "cues": [
+   "Wijde boog, zachte ellebogen"
+  ]
+ },
+ "ex_suspension_trainer_chest_press": {
+  "name": "Suspension Trainer Chest Press",
+  "aliases": ["TRX Chest Press", "TRX borstpress", "Opdrukken met TRX"],
+  "setup": [
+   "Ga met je rug naar het ophangpunt staan en houd de handvatten op borsthoogte.",
+   "Loop met je voeten naar achteren om voorover te leunen, lichaam recht."
+  ],
+  "execution": [
+   "Buig je ellebogen en laat je borst tussen de handvatten zakken.",
+   "Druk terug tot gestrekte armen zonder dat de banden langs je armen schuren."
+  ],
+  "mistakes": [
+   "Je heupen laten doorzakken.",
+   "De handvatten ver uit elkaar laten drijven."
+  ],
+  "cues": [
+   "De hele tijd planken",
+   "Ellebogen naar achteren"
+  ]
+ },
+ "ex_archer_push_up": {
+  "name": "Archer Push-Up",
+  "aliases": ["Boogschutter opdrukken", "Archer opdrukken"],
+  "setup": [
+   "Zet je handen heel breed in opdrukpositie.",
+   "Houd je lichaam recht van hoofd tot hielen."
+  ],
+  "execution": [
+   "Zak richting één hand terwijl je andere arm bijna gestrekt blijft.",
+   "Druk terug naar het midden en herhaal aan de andere kant."
+  ],
+  "mistakes": [
+   "Je heupen draaien.",
+   "Beide armen evenveel buigen, waardoor het breed opdrukken wordt."
+  ],
+  "cues": [
+   "Werkarm buigt, hulparm recht"
+  ]
+ },
+ "ex_ring_dip": {
+  "name": "Ring Dip",
+  "aliases": ["Dips aan de ringen", "Ringdips"],
+  "setup": [
+   "Hang de ringen op ongeveer heuphoogte en spring in steun met gestrekte armen.",
+   "Druk de ringen tegen je zij en draai je handpalmen iets naar voren."
+  ],
+  "execution": [
+   "Zak tot je schouders net onder je ellebogen zijn en houd de ringen dichtbij.",
+   "Druk jezelf weer omhoog tot een gestrekte steun."
+  ],
+  "mistakes": [
+   "De ringen van je lichaam weg laten drijven.",
+   "Te diep zakken voordat je schouders er klaar voor zijn."
+  ],
+  "safety": "Bouw eerst een stabiele steunhouding aan de ringen en goede dips aan de bars op voordat je ring dips probeert.",
+  "cues": [
+   "Ringen dicht bij je lichaam"
+  ]
+ },
+ "ex_scapular_push_up": {
+  "name": "Scapular Push-Up",
+  "aliases": ["Serratus Push-Up", "Push-Up Plus", "Schouderblad push-up", "Scapula opdrukken"],
+  "setup": [
+   "Ga in opdrukpositie met gestrekte armen.",
+   "Zet je handen onder je schouders en span je core aan."
+  ],
+  "execution": [
+   "Houd je armen gestrekt en laat je borst zakken, zodat je schouderbladen naar elkaar toe komen.",
+   "Duw de grond weg, zodat je bovenrug bol wordt en je schouderbladen uit elkaar gaan."
+  ],
+  "mistakes": [
+   "Je ellebogen buigen.",
+   "Je heupen laten doorzakken."
+  ],
+  "cues": [
+   "Armen gestrekt",
+   "Alleen je schouderbladen bewegen"
+  ]
+ },
+ "ex_ring_push_up": {
+  "name": "Ring Push-Up",
+  "aliases": ["Opdrukken aan de ringen", "Ring opdrukken"],
+  "setup": [
+   "Hang de ringen een paar centimeter boven de grond en pak ze vast in opdrukpositie.",
+   "Houd de ringen onder je schouders."
+  ],
+  "execution": [
+   "Laat je borst tussen de ringen zakken en houd ze stabiel.",
+   "Druk jezelf weer omhoog en draai bovenin je handpalmen iets naar voren."
+  ],
+  "mistakes": [
+   "De ringen opzij laten glijden.",
+   "Je heupen laten doorzakken."
+  ],
+  "cues": [
+   "Ringen stil, lichaam recht"
+  ]
+ },
+ "ex_svend_press": {
+  "name": "Svend Press",
+  "aliases": ["Plate Squeeze Press", "Plate Press", "Schijvenpress", "Knijppress met schijven"],
+  "setup": [
+   "Sta rechtop met je voeten op heupbreedte.",
+   "Druk twee kleine schijven op borsthoogte tussen je handpalmen tegen elkaar."
+  ],
+  "execution": [
+   "Knijp de schijven hard samen en duw ze recht naar voren tot je armen gestrekt zijn.",
+   "Breng ze terug naar je borst zonder minder hard te knijpen."
+  ],
+  "mistakes": [
+   "Tijdens de herhaling minder hard knijpen.",
+   "Achterover leunen."
+  ],
+  "cues": [
+   "Plet de schijven"
+  ]
+ },
+ "ex_one_arm_push_up": {
+  "name": "One-Arm Push-Up",
+  "aliases": ["Eenarmig opdrukken", "Opdrukken op één arm"],
+  "setup": [
+   "Zet je voeten breder dan je heupen en zet één hand onder je borst.",
+   "Leg je andere hand op je rug en span stevig aan."
+  ],
+  "execution": [
+   "Laat je borst zakken richting de grond zonder te draaien.",
+   "Druk jezelf weer omhoog tot een gestrekte arm."
+  ],
+  "mistakes": [
+   "Je heupen naar de grond laten draaien.",
+   "De bewegingsuitslag inkorten."
+  ],
+  "cues": [
+   "Heupen recht",
+   "Alles aanspannen"
+  ]
+ },
+ "ex_suspension_trainer_fly": {
+  "name": "Suspension Trainer Fly",
+  "aliases": ["TRX Fly", "TRX flyes", "Borstflyes met TRX"],
+  "setup": [
+   "Ga met je rug naar het ophangpunt staan en houd de handvatten met gestrekte armen voor je borst.",
+   "Leun naar voren met je lichaam recht."
+  ],
+  "execution": [
+   "Open je armen wijd in een boog terwijl je borst naar voren gaat.",
+   "Span je borst aan om de handvatten weer samen te brengen."
+  ],
+  "mistakes": [
+   "Je ellebogen te veel buigen.",
+   "Zo breed gaan dat je schouders overrekt raken."
+  ],
+  "safety": "Begin met weinig voorover leunen; deze oefening belast je schouders zwaar.",
+  "cues": [
+   "Omarmen, langzaam openen"
+  ]
+ },
+ "ex_pseudo_planche_push_up": {
+  "name": "Pseudo Planche Push-Up",
+  "aliases": ["Pseudo planche opdrukken", "Planche push-up"],
+  "setup": [
+   "Zet je handen ter hoogte van je middel, met je vingers naar buiten gedraaid.",
+   "Leun met je schouders naar voren voorbij je handen en zet je lichaam recht vast."
+  ],
+  "execution": [
+   "Laat je borst richting de grond zakken en blijf voorover leunen.",
+   "Druk jezelf weer omhoog zonder de voorover leunende houding te verliezen."
+  ],
+  "mistakes": [
+   "Je schouders terug boven je handen laten komen.",
+   "Je heupen laten doorzakken."
+  ],
+  "safety": "Bouw het langzaam op; het voorover leunen belast je polsen en ellebogen zwaar.",
+  "cues": [
+   "Schouders voor je handen"
+  ]
+ },
+ "ex_seated_cable_fly": {
+  "name": "Seated Cable Fly",
+  "aliases": ["Seated Cable Chest Fly", "Zittende kabelflyes", "Zittende cable fly"],
+  "setup": [
+   "Zet een bank rechtop tussen twee katrollen op schouderhoogte.",
+   "Ga zitten met je rug tegen het kussen en houd in elke hand een handvat, ellebogen licht gebogen."
+  ],
+  "execution": [
+   "Breng de handvatten in een wijde boog voor je borst samen.",
+   "Open je armen langzaam tot je een stretch over je borst voelt."
+  ],
+  "mistakes": [
+   "Je ellebogen buigen, waardoor het een press wordt.",
+   "Je schouders naar voren laten rollen."
+  ],
+  "cues": [
+   "Omarm een dikke boom"
+  ]
+ }
+}

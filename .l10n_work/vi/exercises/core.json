@@ -1,0 +1,927 @@
+{
+ "ex_plank": {
+  "name": "Plank",
+  "aliases": ["Forearm Plank", "Front Plank", "Elbow Plank", "Plank cẳng tay", "Chống cẳng tay"],
+  "setup": [
+   "Chống cẳng tay xuống sàn, khuỷu tay ngay dưới vai.",
+   "Bước chân ra sau để người thành một đường thẳng từ đầu đến gót."
+  ],
+  "execution": [
+   "Siết mông và gồng bụng như sắp bị ai chọc vào.",
+   "Giữ tư thế và thở đều."
+  ],
+  "mistakes": [
+   "Để hông võng xuống sàn.",
+   "Đẩy hông lên cao thành hình chữ V ngược.",
+   "Nín thở."
+  ],
+  "cues": ["Hạ sườn, siết mông", "Gồng bụng mà vẫn thở"]
+ },
+ "ex_crunch": {
+  "name": "Crunch",
+  "aliases": ["Floor Crunch", "Abdominal Crunch", "Gập bụng", "Gập bụng trên sàn"],
+  "setup": [
+   "Nằm ngửa, gối gập, bàn chân đặt phẳng.",
+   "Đặt đầu ngón tay cạnh đầu hoặc khoanh tay trước ngực."
+  ],
+  "execution": [
+   "Cuộn vai lên khỏi sàn bằng cách kéo sườn về phía hông.",
+   "Giữ một nhịp, rồi hạ chậm."
+  ],
+  "mistakes": [
+   "Dùng tay kéo đầu.",
+   "Lấy đà nhấc cả lưng khỏi sàn."
+  ],
+  "cues": ["Sườn về hông", "Cằm rời khỏi ngực"]
+ },
+ "ex_hanging_leg_raise": {
+  "name": "Hanging Leg Raise",
+  "aliases": ["Hanging Straight Leg Raise", "Treo xà nâng chân", "Nâng chân treo xà"],
+  "setup": [
+   "Treo người trên xà với tay thẳng, hai chân khép.",
+   "Kéo vai xuống nhẹ để người không đung đưa."
+  ],
+  "execution": [
+   "Nâng chân thẳng lên ít nhất ngang hông, cuộn xương chậu lên ở đỉnh.",
+   "Hạ chân chậm, không đung đưa."
+  ],
+  "mistakes": [
+   "Đung đưa người để hất chân lên.",
+   "Chỉ nâng bằng cơ gập hông, không hề cuộn xương chậu."
+  ],
+  "cues": ["Cuộn xương chậu", "Không đung đưa"]
+ },
+ "ex_sit_up": {
+  "name": "Sit-Up",
+  "aliases": ["Gập bụng ngồi dậy", "Ngồi dậy"],
+  "setup": [
+   "Nằm ngửa, gối gập, bàn chân đặt phẳng, móc chân nếu cần.",
+   "Khoanh tay trước ngực."
+  ],
+  "execution": [
+   "Cuộn người lên qua từng đốt sống đến khi ngực gần chạm đùi.",
+   "Cuộn xuống chậm từng đoạn một."
+  ],
+  "mistakes": [
+   "Giật cổ ra trước.",
+   "Thả người rơi nhanh xuống sàn."
+  ],
+  "cues": ["Cuộn lên, cuộn xuống"]
+ },
+ "ex_russian_twist": {
+  "name": "Russian Twist",
+  "aliases": ["Xoay người kiểu Nga", "Xoay eo ngồi"],
+  "setup": [
+   "Ngồi gập gối và ngả người ra sau đến khi thân nghiêng khoảng 45 độ.",
+   "Chắp tay trước ngực và nhấc chân lên nếu làm được."
+  ],
+  "execution": [
+   "Xoay vai sang một bên, rồi sang bên kia.",
+   "Giữ ngực ưỡn suốt động tác."
+  ],
+  "mistakes": [
+   "Chỉ di chuyển tay thay vì xoay thân.",
+   "Cong lưng."
+  ],
+  "cues": ["Xoay vai", "Ưỡn ngực"]
+ },
+ "ex_cable_crunch": {
+  "name": "Cable Crunch",
+  "aliases": ["Kneeling Cable Crunch", "Rope Crunch", "Gập bụng cáp", "Gập bụng quỳ kéo cáp"],
+  "setup": [
+   "Gắn dây thừng vào ròng rọc cao và quỳ quay mặt về máy.",
+   "Giữ dây ở hai bên đầu."
+  ],
+  "execution": [
+   "Gập người xuống bằng cách cuộn sườn về phía hông.",
+   "Trở về chậm đến khi lưng duỗi dài."
+  ],
+  "mistakes": [
+   "Ngồi lùi ra sau và kéo bằng hông.",
+   "Kéo bằng tay."
+  ],
+  "cues": ["Sườn về hông", "Hông giữ yên"]
+ },
+ "ex_mountain_climber": {
+  "name": "Mountain Climber",
+  "aliases": ["Leo núi", "Leo núi tại chỗ"],
+  "setup": [
+   "Bắt đầu ở tư thế plank cao, tay ngay dưới vai.",
+   "Gồng chặt bụng."
+  ],
+  "execution": [
+   "Đưa một gối lên về phía ngực, rồi đổi chân thật nhanh.",
+   "Giữ hông ngang và vai ngay trên tay."
+  ],
+  "mistakes": [
+   "Nhấp hông lên xuống.",
+   "Để vai lùi ra sau tay."
+  ],
+  "cues": ["Hông thấp, gối nhanh"]
+ },
+ "ex_side_plank": {
+  "name": "Side Plank",
+  "aliases": ["Plank nghiêng", "Chống nghiêng"],
+  "setup": [
+   "Nằm nghiêng, khuỷu tay ngay dưới vai, hai chân chồng lên nhau.",
+   "Nâng hông để người thành một đường thẳng."
+  ],
+  "execution": [
+   "Giữ đường thẳng đó và thở đều.",
+   "Đổi bên."
+  ],
+  "mistakes": [
+   "Để hông tụt xuống.",
+   "Xoay ngực úp về phía sàn."
+  ],
+  "cues": ["Hông cao", "Vai chồng thẳng"]
+ },
+ "ex_bicycle_crunch": {
+  "name": "Bicycle Crunch",
+  "aliases": ["Gập bụng đạp xe", "Đạp xe trên không"],
+  "setup": [
+   "Nằm ngửa, tay đặt nhẹ hai bên đầu.",
+   "Nâng vai lên và đưa gối lên trên hông."
+  ],
+  "execution": [
+   "Xoay một vai về phía gối đối diện khi chân đó co vào và chân kia duỗi ra.",
+   "Đổi bên theo nhịp đều."
+  ],
+  "mistakes": [
+   "Dùng tay kéo đầu.",
+   "Chỉ đưa khuỷu tay thay vì xoay thân."
+  ],
+  "cues": ["Vai về gối, chậm thôi"]
+ },
+ "ex_ab_wheel_rollout": {
+  "name": "Ab Wheel Rollout",
+  "aliases": ["Kneeling Ab Wheel Rollout", "Ab Roller", "Con lăn bụng", "Lăn bánh xe tập bụng"],
+  "setup": [
+   "Quỳ trên thảm, cầm con lăn ngay dưới vai.",
+   "Cuộn nhẹ xương chậu và gồng bụng."
+  ],
+  "execution": [
+   "Lăn bánh ra trước xa nhất có thể mà không để lưng dưới võng.",
+   "Dùng cơ bụng kéo bánh về vị trí ban đầu."
+  ],
+  "mistakes": [
+   "Để lưng dưới ưỡn cong.",
+   "Đẩy hông ra sau trước khi lăn về."
+  ],
+  "safety": "Dừng lăn trước khi lưng dưới bắt đầu ưỡn.",
+  "cues": ["Lưng hơi gù", "Biên độ ngắn cũng được"]
+ },
+ "ex_lying_leg_raise": {
+  "name": "Lying Leg Raise",
+  "aliases": ["Floor Leg Raise", "Nằm nâng chân", "Nâng chân bụng dưới"],
+  "setup": [
+   "Nằm ngửa, chân duỗi thẳng, tay đặt dưới hông hoặc hai bên người.",
+   "Ép lưng dưới xuống sàn."
+  ],
+  "execution": [
+   "Nâng chân lên đến khi chỉ thẳng lên trần.",
+   "Hạ chân chậm xuống thấp nhất có thể trong khi lưng dưới vẫn áp sàn."
+  ],
+  "mistakes": [
+   "Để lưng dưới ưỡn khỏi sàn.",
+   "Thả chân rơi nhanh."
+  ],
+  "cues": ["Lưng phẳng", "Hạ chậm"]
+ },
+ "ex_dead_bug": {
+  "name": "Dead Bug",
+  "aliases": ["Con bọ chết", "Bọ ngửa"],
+  "setup": [
+   "Nằm ngửa, hai tay chỉ thẳng lên trần.",
+   "Nâng gối lên trên hông, ống chân song song sàn."
+  ],
+  "execution": [
+   "Cùng lúc hạ một tay ra sau đầu và chân đối diện về phía sàn.",
+   "Trở về và đổi bên."
+  ],
+  "mistakes": [
+   "Để lưng dưới nhấc lên.",
+   "Làm quá nhanh."
+  ],
+  "cues": ["Lưng dính sàn", "Thở ra khi duỗi"]
+ },
+ "ex_bird_dog": {
+  "name": "Bird Dog",
+  "aliases": ["Chó chim", "Duỗi tay chân chéo"],
+  "setup": [
+   "Chống bốn điểm, tay dưới vai, gối dưới hông.",
+   "Giữ lưng phẳng."
+  ],
+  "execution": [
+   "Duỗi một tay ra trước và chân đối diện ra sau đến khi ngang thân.",
+   "Giữ ngắn, trở về và đổi bên."
+  ],
+  "mistakes": [
+   "Xoay hông.",
+   "Ưỡn lưng dưới để nâng chân cao hơn."
+  ],
+  "cues": ["Duỗi dài, không nâng cao", "Hông ngang"]
+ },
+ "ex_reverse_crunch": {
+  "name": "Reverse Crunch",
+  "aliases": ["Gập bụng ngược", "Cuộn hông nằm ngửa"],
+  "setup": [
+   "Nằm ngửa, tay đặt hai bên người.",
+   "Nâng gối lên trên hông, gập 90 độ."
+  ],
+  "execution": [
+   "Cuộn hông lên khỏi sàn bằng cách kéo gối về phía ngực.",
+   "Hạ hông xuống chậm."
+  ],
+  "mistakes": [
+   "Vung chân lấy đà.",
+   "Chỉ di chuyển chân mà không nhấc hông."
+  ],
+  "cues": ["Hông lên, hạ chậm"]
+ },
+ "ex_flutter_kick": {
+  "name": "Flutter Kick",
+  "aliases": ["Flutter Kicks", "Đá chân nằm", "Đập chân bụng dưới"],
+  "setup": [
+   "Nằm ngửa, chân duỗi thẳng, tay đặt dưới hông.",
+   "Nhấc gót cách sàn vài centimet."
+  ],
+  "execution": [
+   "Đá chân lên xuống luân phiên với biên độ nhỏ và nhanh.",
+   "Giữ lưng dưới ép xuống sàn."
+  ],
+  "mistakes": [
+   "Để lưng dưới ưỡn lên.",
+   "Đá chân quá cao."
+  ],
+  "cues": ["Đá nhỏ, lưng phẳng"]
+ },
+ "ex_v_up": {
+  "name": "V-Up",
+  "aliases": ["Jackknife Sit-Up", "Gập bụng chữ V", "Gập người chữ V"],
+  "setup": [
+   "Nằm thẳng, tay duỗi qua đầu, chân thẳng.",
+   "Gồng bụng."
+  ],
+  "execution": [
+   "Nâng tay và chân cùng lúc, với tay về phía bàn chân.",
+   "Hạ xuống có kiểm soát."
+  ],
+  "mistakes": [
+   "Gập gối nhiều.",
+   "Thả phịch người xuống sàn."
+  ],
+  "cues": ["Với tới mũi chân"]
+ },
+ "ex_cable_woodchop": {
+  "name": "Cable Woodchop",
+  "aliases": ["High-to-Low Woodchop", "Cable Wood Chop", "Chặt củi cáp", "Kéo cáp chéo từ trên xuống"],
+  "setup": [
+   "Đặt ròng rọc cao và đứng nghiêng cạnh máy.",
+   "Hai tay cầm tay cầm phía trên vai gần máy."
+  ],
+  "execution": [
+   "Kéo tay cầm xuống chéo qua người về phía hông đối diện, xoay thân.",
+   "Trở về chậm."
+  ],
+  "mistakes": [
+   "Chỉ kéo bằng tay.",
+   "Vặn ở lưng dưới thay vì xoay hông và ngực."
+  ],
+  "cues": ["Xoay ngực", "Xoay gót chân sau"]
+ },
+ "ex_cable_pallof_press": {
+  "name": "Cable Pallof Press",
+  "aliases": ["Pallof Press", "Anti-Rotation Press", "Đẩy chống xoay", "Đẩy Pallof cáp"],
+  "setup": [
+   "Đặt ròng rọc ngang ngực và đứng nghiêng cạnh máy.",
+   "Giữ tay cầm sát ngực và bước ra xa đến khi cáp căng."
+  ],
+  "execution": [
+   "Đẩy tay cầm thẳng ra trước mà không để thân bị xoay.",
+   "Giữ một nhịp thở, rồi kéo về."
+  ],
+  "mistakes": [
+   "Để thân xoay về phía chồng tạ.",
+   "Đứng quá gần nên cáp không căng."
+  ],
+  "cues": ["Đừng để cáp xoay bạn"]
+ },
+ "ex_hanging_knee_raise": {
+  "name": "Hanging Knee Raise",
+  "aliases": ["Treo xà nâng gối", "Nâng gối treo xà"],
+  "setup": [
+   "Treo người trên xà với tay thẳng.",
+   "Kéo vai xuống nhẹ."
+  ],
+  "execution": [
+   "Nâng gối về phía ngực, cuộn xương chậu lên.",
+   "Hạ chậm."
+  ],
+  "mistakes": [
+   "Đung đưa người.",
+   "Chỉ nâng gối ngang hông mà không cuộn xương chậu."
+  ],
+  "cues": ["Gối lên, cuộn chậu"]
+ },
+ "ex_captain_s_chair_knee_raise": {
+  "name": "Captain's Chair Knee Raise",
+  "aliases": ["Vertical Knee Raise", "Nâng gối ghế đỡ", "Nâng gối trên xà kép"],
+  "setup": [
+   "Chống cẳng tay trên ghế captain hoặc giữa hai thanh xà kép.",
+   "Ép lưng vào đệm."
+  ],
+  "execution": [
+   "Nâng gối về phía ngực.",
+   "Hạ xuống chậm."
+  ],
+  "mistakes": [
+   "Vung chân.",
+   "Rụt cổ vào vai."
+  ],
+  "cues": ["Nâng bằng cơ bụng"]
+ },
+ "ex_toes_to_bar": {
+  "name": "Toes-to-Bar",
+  "aliases": ["T2B", "Mũi chân chạm xà", "Treo xà chạm chân"],
+  "setup": [
+   "Treo người trên xà với tay thẳng, hai tay rộng khoảng bằng vai.",
+   "Gồng chặt bụng."
+  ],
+  "execution": [
+   "Ấn nhẹ xà xuống và nâng chân đến khi chạm xà.",
+   "Hạ chậm."
+  ],
+  "mistakes": [
+   "Đung đưa mạnh, mất kiểm soát.",
+   "Gập gối nhiều."
+  ],
+  "cues": ["Ấn xà xuống", "Chân chạm xà"]
+ },
+ "ex_decline_crunch": {
+  "name": "Decline Crunch",
+  "aliases": ["Gập bụng ghế dốc", "Gập bụng ghế dốc xuống"],
+  "setup": [
+   "Nằm trên ghế dốc xuống, móc chân dưới đệm.",
+   "Khoanh tay trước ngực."
+  ],
+  "execution": [
+   "Cuộn vai lên đến khi lưng trên rời ghế.",
+   "Hạ chậm."
+  ],
+  "mistakes": [
+   "Giật đầu.",
+   "Ngồi dậy hẳn."
+  ],
+  "cues": ["Cuộn, đừng ngồi dậy"]
+ },
+ "ex_hollow_body_hold": {
+  "name": "Hollow Body Hold",
+  "aliases": ["Hollow Hold", "Giữ thân lõm", "Giữ hình thuyền"],
+  "setup": [
+   "Nằm ngửa, tay duỗi qua đầu, chân thẳng.",
+   "Ép lưng dưới xuống sàn."
+  ],
+  "execution": [
+   "Nâng tay, vai và chân lên khỏi sàn thành hình quả chuối nông.",
+   "Giữ và thở đều."
+  ],
+  "mistakes": [
+   "Để lưng dưới nhấc lên.",
+   "Nín thở."
+  ],
+  "cues": ["Lưng phẳng, vươn dài"]
+ },
+ "ex_decline_sit_up": {
+  "name": "Decline Sit-Up",
+  "aliases": ["Weighted Decline Sit-Up", "Ngồi dậy ghế dốc", "Gập bụng ngồi dậy ghế dốc"],
+  "setup": [
+   "Móc chân dưới đệm của ghế dốc xuống.",
+   "Ôm bánh tạ trước ngực để tăng tải nếu cần."
+  ],
+  "execution": [
+   "Cuộn người lên đến khi thân thẳng đứng.",
+   "Hạ chậm xuống ghế."
+  ],
+  "mistakes": [
+   "Nảy người khỏi ghế.",
+   "Kéo bằng cổ."
+  ],
+  "cues": ["Chậm khi hạ xuống"]
+ },
+ "ex_machine_crunch": {
+  "name": "Machine Crunch",
+  "aliases": ["Ab Crunch Machine", "Máy gập bụng", "Gập bụng máy"],
+  "setup": [
+   "Chỉnh ghế và nắm tay cầm hoặc đệm.",
+   "Ngồi thẳng."
+  ],
+  "execution": [
+   "Gập người ra trước bằng cách cuộn sườn về phía hông.",
+   "Trở về chậm."
+  ],
+  "mistakes": [
+   "Kéo bằng tay.",
+   "Dùng quán tính."
+  ],
+  "cues": ["Cuộn cột sống"]
+ },
+ "ex_high_plank": {
+  "name": "High Plank",
+  "aliases": ["Straight-Arm Plank", "Push-Up Plank", "Plank tay thẳng", "Plank cao"],
+  "setup": [
+   "Đặt tay ngay dưới vai và duỗi thẳng tay.",
+   "Bước chân ra sau để người thẳng."
+  ],
+  "execution": [
+   "Giữ tư thế, gồng bụng và siết mông.",
+   "Thở đều."
+  ],
+  "mistakes": [
+   "Võng hông.",
+   "Khóa cứng khuỷu tay."
+  ],
+  "cues": ["Đẩy sàn ra xa"]
+ },
+ "ex_stability_ball_crunch": {
+  "name": "Stability Ball Crunch",
+  "aliases": ["Swiss Ball Crunch", "Gập bụng trên bóng", "Gập bụng bóng tập"],
+  "setup": [
+   "Ngồi trên bóng tập và bước chân ra đến khi bóng đỡ lưng dưới.",
+   "Để lưng trên ngả theo bóng."
+  ],
+  "execution": [
+   "Cuộn sườn về phía hông.",
+   "Hạ lưng chậm trở lại trên bóng."
+  ],
+  "mistakes": [
+   "Lăn bóng thay vì gập bụng.",
+   "Kéo đầu."
+  ],
+  "cues": ["Giãn rồi gập"]
+ },
+ "ex_l_sit": {
+  "name": "L-Sit",
+  "aliases": ["L-Sit Hold", "Giữ chữ L", "Ngồi chữ L"],
+  "setup": [
+   "Nắm xà kép hoặc parallettes với tay thẳng.",
+   "Ấn xuống để vai cách xa tai."
+  ],
+  "execution": [
+   "Nâng chân thẳng ra trước đến khi ngang hông.",
+   "Giữ trong thời gian đã định."
+  ],
+  "mistakes": [
+   "Gập gối.",
+   "Để vai nhún lên."
+  ],
+  "cues": ["Ấn xuống, chân dài"]
+ },
+ "ex_dragon_flag": {
+  "name": "Dragon Flag",
+  "aliases": ["Cờ rồng", "Dragon flag trên ghế"],
+  "setup": [
+   "Nằm trên ghế và bám ghế phía sau đầu.",
+   "Nâng chân và hông lên để trọng lượng dồn lên lưng trên."
+  ],
+  "execution": [
+   "Hạ thân thẳng từ từ về phía ghế, chỉ gập ở vai.",
+   "Nâng lên lại mà không gập hông."
+  ],
+  "mistakes": [
+   "Gập ở hông.",
+   "Ưỡn lưng dưới."
+  ],
+  "safety": "Tập pha hạ chậm trước; nếu sai kỹ thuật, bài này gây tải nặng lên lưng dưới.",
+  "cues": ["Thân thẳng", "Hạ chậm"]
+ },
+ "ex_dumbbell_side_bend": {
+  "name": "Dumbbell Side Bend",
+  "aliases": ["Nghiêng người tạ đơn", "Gập sườn tạ đơn"],
+  "setup": [
+   "Đứng thẳng, một tay cầm tạ đơn bên người.",
+   "Đặt tay kia lên hông."
+  ],
+  "execution": [
+   "Nghiêng người sang bên phía tạ.",
+   "Dùng bên eo đối diện để trở về tư thế thẳng."
+  ],
+  "mistakes": [
+   "Đổ người ra trước hoặc ra sau.",
+   "Cầm tạ cả hai tay, khiến tải triệt tiêu nhau."
+  ],
+  "cues": ["Nghiêng thẳng sang hai bên"]
+ },
+ "ex_heel_touch": {
+  "name": "Heel Touch",
+  "aliases": ["Alternating Heel Touch", "Chạm gót", "Gập bụng chạm gót"],
+  "setup": [
+   "Nằm ngửa, gối gập, bàn chân đặt phẳng rộng hơn hông một chút.",
+   "Nhấc vai hơi rời sàn."
+  ],
+  "execution": [
+   "Nghiêng người để một tay với tới gót cùng bên.",
+   "Đổi bên."
+  ],
+  "mistakes": [
+   "Để đầu rơi xuống sàn.",
+   "Kéo cổ."
+  ],
+  "cues": ["Qua lại, vai nhấc lên"]
+ },
+ "ex_plank_shoulder_tap": {
+  "name": "Plank Shoulder Tap",
+  "aliases": ["Plank chạm vai", "Chống đẩy chạm vai"],
+  "setup": [
+   "Bắt đầu ở tư thế plank cao, chân rộng hơn hông một chút.",
+   "Gồng chặt bụng."
+  ],
+  "execution": [
+   "Nhấc một tay lên chạm vai đối diện.",
+   "Đổi tay mà không để hông lắc lư."
+  ],
+  "mistakes": [
+   "Lắc hông sang hai bên.",
+   "Làm quá vội."
+  ],
+  "cues": ["Hông giữ yên"]
+ },
+ "ex_landmine_rotation": {
+  "name": "Landmine Rotation",
+  "aliases": ["Landmine 180", "Landmine Rainbow", "Xoay landmine", "Vẽ cầu vồng landmine"],
+  "setup": [
+   "Đứng quay mặt về thanh landmine, hai tay cầm đầu thanh, tay duỗi ra trước ngang khoảng đầu.",
+   "Đặt chân rộng hơn hông."
+  ],
+  "execution": [
+   "Hạ thanh theo vòng cung về một bên hông, xoay thân và xoay bàn chân.",
+   "Đưa thanh qua đỉnh và sang bên kia."
+  ],
+  "mistakes": [
+   "Gập tay.",
+   "Chỉ vặn ở lưng dưới."
+  ],
+  "cues": ["Tay dài", "Xoay bàn chân"]
+ },
+ "ex_lying_windshield_wiper": {
+  "name": "Lying Windshield Wiper",
+  "aliases": ["Gạt nước nằm", "Xoay chân nằm ngửa"],
+  "setup": [
+   "Nằm ngửa, hai tay dang rộng, chân nâng thẳng lên.",
+   "Ép vai xuống sàn."
+  ],
+  "execution": [
+   "Hạ chân sang một bên trong khi cả hai vai vẫn áp sàn.",
+   "Đưa chân về giữa rồi sang bên kia."
+  ],
+  "mistakes": [
+   "Để vai nhấc lên.",
+   "Thả chân rơi nhanh."
+  ],
+  "cues": ["Ghim vai xuống"]
+ },
+ "ex_side_plank_hip_dip": {
+  "name": "Side Plank Hip Dip",
+  "aliases": ["Plank nghiêng nhấp hông", "Plank nghiêng hạ hông"],
+  "setup": [
+   "Vào tư thế plank nghiêng trên cẳng tay, hai chân chồng lên nhau.",
+   "Nâng hông thành một đường thẳng."
+  ],
+  "execution": [
+   "Hạ hông về phía sàn mà không chạm sàn.",
+   "Nâng hông lên lại cao hơn đường thẳng."
+  ],
+  "mistakes": [
+   "Xoay ngực.",
+   "Làm quá nhanh."
+  ],
+  "cues": ["Xuống chậm, lên cao"]
+ },
+ "ex_weighted_plank": {
+  "name": "Weighted Plank",
+  "aliases": ["Plank mang tạ", "Plank có tạ"],
+  "setup": [
+   "Vào tư thế plank cẳng tay.",
+   "Nhờ bạn tập đặt bánh tạ lên lưng trên, dưới cổ."
+  ],
+  "execution": [
+   "Giữ người thẳng trong thời gian đã định.",
+   "Nhờ lấy bánh tạ ra trước khi bạn hạ người."
+  ],
+  "mistakes": [
+   "Võng người dưới sức nặng.",
+   "Đặt bánh tạ lên lưng dưới."
+  ],
+  "cues": ["Gồng như plank, chỉ nặng hơn"]
+ },
+ "ex_kneeling_side_plank": {
+  "name": "Kneeling Side Plank",
+  "aliases": ["Modified Side Plank", "Plank nghiêng quỳ gối", "Plank nghiêng bằng gối"],
+  "setup": [
+   "Nằm nghiêng trên cẳng tay, gối gập ra sau.",
+   "Xếp đầu, hông và gối thẳng hàng."
+  ],
+  "execution": [
+   "Nâng hông và giữ đường thẳng.",
+   "Đổi bên."
+  ],
+  "mistakes": [
+   "Để hông tụt xuống.",
+   "Đổ người ra trước."
+  ],
+  "cues": ["Hông lên"]
+ },
+ "ex_band_pallof_press": {
+  "name": "Band Pallof Press",
+  "aliases": ["Đẩy chống xoay dây kháng lực", "Pallof dây chun"],
+  "setup": [
+   "Neo dây kháng lực ngang ngực và đứng nghiêng cạnh dây.",
+   "Giữ dây sát ngực và bước ra xa đến khi dây căng."
+  ],
+  "execution": [
+   "Đẩy tay thẳng ra trước và giữ một nhịp thở.",
+   "Đưa tay về mà không xoay người."
+  ],
+  "mistakes": [
+   "Xoay về phía điểm neo.",
+   "Nghiêng người ra xa."
+  ],
+  "cues": ["Giữ người thẳng hướng"]
+ },
+ "ex_standing_ab_wheel_rollout": {
+  "name": "Standing Ab Wheel Rollout",
+  "aliases": ["Con lăn bụng đứng", "Lăn bánh xe bụng từ tư thế đứng"],
+  "setup": [
+   "Đứng hai chân rộng bằng hông, đặt con lăn xuống sàn trước bàn chân.",
+   "Gập hông xuống để nắm con lăn."
+  ],
+  "execution": [
+   "Lăn ra trước đến khi người gần song song sàn.",
+   "Kéo về vị trí ban đầu mà không gập hông trước."
+  ],
+  "mistakes": [
+   "Để lưng dưới võng xuống.",
+   "Lăn xa hơn mức bạn kéo về được."
+  ],
+  "safety": "Thành thạo lăn bụng quỳ hết biên độ trước; biến thể này gây tải nặng lên lưng dưới.",
+  "cues": ["Thân lõm suốt cả rep"]
+ },
+ "ex_rotary_torso_machine": {
+  "name": "Rotary Torso Machine",
+  "aliases": ["Seated Torso Rotation", "Máy xoay eo", "Xoay thân trên máy"],
+  "setup": [
+   "Ngồi vào máy và cố định chân.",
+   "Cầm tay cầm, ngực áp vào đệm."
+  ],
+  "execution": [
+   "Xoay thân sang một bên, chống lại lực cản.",
+   "Trở về chậm và hoàn thành set trước khi đổi bên."
+  ],
+  "mistakes": [
+   "Xoay quá nhanh.",
+   "Dùng biên độ làm đau lưng dưới."
+  ],
+  "cues": ["Xoay chậm"]
+ },
+ "ex_hanging_windshield_wiper": {
+  "name": "Hanging Windshield Wiper",
+  "aliases": ["Gạt nước treo xà", "Treo xà xoay chân"],
+  "setup": [
+   "Treo người trên xà và nâng chân thẳng đến khi bàn chân gần chạm xà.",
+   "Giữ tư thế trên cùng."
+  ],
+  "execution": [
+   "Xoay chân sang một bên, rồi sang bên kia, như cần gạt nước.",
+   "Giữ thân trên ổn định."
+  ],
+  "mistakes": [
+   "Đung đưa người.",
+   "Gập gối."
+  ],
+  "cues": ["Chân trên cao, xoay chậm"]
+ },
+ "ex_plate_russian_twist": {
+  "name": "Plate Russian Twist",
+  "aliases": ["Weighted Russian Twist", "Xoay người kiểu Nga với bánh tạ", "Xoay eo bánh tạ"],
+  "setup": [
+   "Ngồi gập gối và cầm bánh tạ trước ngực.",
+   "Ngả người ra sau khoảng 45 độ."
+  ],
+  "execution": [
+   "Xoay bánh tạ sang một bên, rồi sang bên kia.",
+   "Giữ ngực ưỡn."
+  ],
+  "mistakes": [
+   "Chỉ di chuyển tay.",
+   "Cong lưng."
+  ],
+  "cues": ["Xoay ngực"]
+ },
+ "ex_band_woodchop": {
+  "name": "Band Woodchop",
+  "aliases": ["Chặt củi dây kháng lực", "Chặt củi dây chun"],
+  "setup": [
+   "Neo dây kháng lực ở chỗ cao và đứng nghiêng cạnh dây.",
+   "Hai tay cầm dây phía trên vai gần điểm neo."
+  ],
+  "execution": [
+   "Kéo xuống chéo qua người về phía hông đối diện, xoay ngực.",
+   "Trở về chậm."
+  ],
+  "mistakes": [
+   "Chỉ kéo bằng tay.",
+   "Cong lưng."
+  ],
+  "cues": ["Xoay ngực theo"]
+ },
+ "ex_low_to_high_cable_woodchop": {
+  "name": "Low-to-High Cable Woodchop",
+  "aliases": ["Reverse Woodchop", "Cable Lift", "Chặt củi cáp từ dưới lên", "Kéo cáp chéo lên"],
+  "setup": [
+   "Đặt ròng rọc thấp và đứng nghiêng cạnh máy.",
+   "Hai tay cầm tay cầm cạnh hông gần máy."
+  ],
+  "execution": [
+   "Kéo tay cầm lên chéo qua người đến trên vai đối diện.",
+   "Trở về chậm."
+  ],
+  "mistakes": [
+   "Chỉ nâng bằng tay.",
+   "Vặn lưng dưới."
+  ],
+  "cues": ["Dùng hông dẫn lực"]
+ },
+ "ex_stability_ball_rollout": {
+  "name": "Stability Ball Rollout",
+  "aliases": ["Swiss Ball Rollout", "Lăn bóng tập bụng", "Đẩy bóng tập"],
+  "setup": [
+   "Quỳ sau bóng tập, đặt cẳng tay lên trên bóng.",
+   "Gồng bụng, người thẳng từ gối đến đầu."
+  ],
+  "execution": [
+   "Lăn bóng ra trước trên cẳng tay đến khi người duỗi dài.",
+   "Kéo về vị trí ban đầu."
+  ],
+  "mistakes": [
+   "Ưỡn lưng.",
+   "Gập ở hông."
+  ],
+  "cues": ["Một đường thẳng"]
+ },
+ "ex_ab_wheel_wall_rollout": {
+  "name": "Ab Wheel Wall Rollout",
+  "aliases": ["Con lăn bụng chạm tường", "Lăn bụng có tường chặn"],
+  "setup": [
+   "Quỳ quay mặt về tường, con lăn ở giữa bạn và tường.",
+   "Chỉnh khoảng cách để bánh dừng ở biên độ bạn kiểm soát được."
+  ],
+  "execution": [
+   "Lăn ra trước đến khi bánh chạm tường.",
+   "Kéo về vị trí ban đầu."
+  ],
+  "mistakes": [
+   "Để lưng võng xuống.",
+   "Làm quá vội."
+  ],
+  "cues": ["Tường quyết định biên độ"]
+ },
+ "ex_ab_wheel_diagonal_rollout": {
+  "name": "Ab Wheel Diagonal Rollout",
+  "aliases": ["Oblique Rollout", "Con lăn bụng chéo", "Lăn bụng xiên"],
+  "setup": [
+   "Quỳ, cầm con lăn ngay dưới vai.",
+   "Gồng bụng, xương chậu cuộn nhẹ."
+  ],
+  "execution": [
+   "Lăn bánh ra trước và chéo sang một bên.",
+   "Kéo về và lặp lại sang bên kia."
+  ],
+  "mistakes": [
+   "Vặn hông.",
+   "Để lưng võng xuống."
+  ],
+  "cues": ["Lưng hơi gù"]
+ },
+ "ex_stir_the_pot": {
+  "name": "Stir the Pot",
+  "aliases": ["Khuấy nồi", "Plank bóng khuấy tròn"],
+  "setup": [
+   "Đặt cẳng tay lên bóng tập và lùi chân vào tư thế plank.",
+   "Đặt chân rộng hơn hông một chút."
+  ],
+  "execution": [
+   "Di chuyển cẳng tay thành vòng tròn nhỏ như đang khuấy nồi.",
+   "Đổi chiều ở giữa set."
+  ],
+  "mistakes": [
+   "Để hông võng xuống.",
+   "Vẽ vòng tròn quá lớn."
+  ],
+  "cues": ["Vòng nhỏ, hông yên"]
+ },
+ "ex_stability_ball_knee_tuck": {
+  "name": "Stability Ball Knee Tuck",
+  "aliases": ["Ball Jackknife", "Co gối trên bóng", "Kéo gối bóng tập"],
+  "setup": [
+   "Đặt ống chân lên bóng tập, tay chống sàn ở tư thế hít đất.",
+   "Gồng người để thân thẳng."
+  ],
+  "execution": [
+   "Kéo gối về phía ngực, lăn bóng ra trước.",
+   "Lăn bóng ra lại vị trí ban đầu."
+  ],
+  "mistakes": [
+   "Võng hông.",
+   "Để vai lùi ra sau tay."
+  ],
+  "cues": ["Gối về ngực"]
+ },
+ "ex_suspension_trainer_knee_tuck": {
+  "name": "Suspension Trainer Knee Tuck",
+  "aliases": ["TRX Knee Tuck", "TRX Crunch", "Co gối TRX", "Kéo gối dây treo"],
+  "setup": [
+   "Đặt chân vào quai chân, mặt úp xuống sàn.",
+   "Chống tay đi ra vào tư thế hít đất."
+  ],
+  "execution": [
+   "Kéo gối về phía ngực.",
+   "Duỗi về tư thế plank."
+  ],
+  "mistakes": [
+   "Để hông võng xuống.",
+   "Đung đưa."
+  ],
+  "cues": ["Co gối mượt"]
+ },
+ "ex_stability_ball_pike": {
+  "name": "Stability Ball Pike",
+  "aliases": ["Pike trên bóng", "Gập hông bóng tập"],
+  "setup": [
+   "Đặt ống chân lên bóng tập ở tư thế hít đất.",
+   "Gồng chặt bụng."
+  ],
+  "execution": [
+   "Nâng hông lên cao, lăn bóng về phía tay với chân thẳng.",
+   "Hạ về tư thế plank."
+  ],
+  "mistakes": [
+   "Gập gối.",
+   "Sụp vai."
+  ],
+  "cues": ["Hông lên trần"]
+ },
+ "ex_suspension_trainer_pike": {
+  "name": "Suspension Trainer Pike",
+  "aliases": ["TRX Pike", "Pike dây treo", "Gập hông TRX"],
+  "setup": [
+   "Đặt chân vào quai chân, mặt úp xuống sàn.",
+   "Chống tay đi ra vào tư thế hít đất."
+  ],
+  "execution": [
+   "Nâng hông về phía trần, giữ chân thẳng.",
+   "Hạ về tư thế plank."
+  ],
+  "mistakes": [
+   "Gập gối.",
+   "Võng người ở điểm thấp."
+  ],
+  "cues": ["Hông cao, chân thẳng"]
+ },
+ "ex_ghd_sit_up": {
+  "name": "GHD Sit-Up",
+  "aliases": ["Glute-Ham Developer Sit-Up", "Gập bụng máy GHD", "Ngồi dậy GHD"],
+  "setup": [
+   "Ngồi trên đệm GHD quay mặt về tấm chân, hông nhô ra khỏi mép sau của đệm.",
+   "Khóa chân dưới con lăn, gối hơi gập."
+  ],
+  "execution": [
+   "Ngả người ra sau có kiểm soát đến khi thân gần song song sàn.",
+   "Đá thẳng gối và cuộn thân lên đến khi ngồi thẳng.",
+   "Với tay về phía tấm chân, rồi hạ xuống lại."
+  ],
+  "mistakes": [
+   "Ngả sâu dưới mức song song ngay những buổi đầu.",
+   "Để lưng dưới võng ở điểm thấp."
+  ],
+  "safety": "Bắt đầu với biên độ ngắn và ít rep; ban đầu bài này gây đau cơ nhiều và căng cơ gập hông.",
+  "cues": ["Ngả ra có kiểm soát", "Đá gối rồi cuộn"]
+ },
+ "ex_45_degree_side_bend": {
+  "name": "45-Degree Side Bend",
+  "aliases": ["Back Extension Side Bend", "Hyperextension Side Bend", "Nghiêng sườn ghế 45 độ", "Gập sườn ghế La Mã"],
+  "setup": [
+   "Đứng nghiêng trên ghế ưỡn lưng 45 độ, hông tì vào đệm.",
+   "Móc chân dưới đệm chân và khoanh tay trước ngực, hoặc ôm bánh tạ."
+  ],
+  "execution": [
+   "Nghiêng người về phía sàn đến khi thấy căng dọc sườn trên.",
+   "Nâng thân lên lại đến khi người thành một đường thẳng.",
+   "Hoàn thành set, rồi đổi bên."
+  ],
+  "mistakes": [
+   "Xoay thân về phía sàn.",
+   "Nảy người ở điểm thấp nhất."
+  ],
+  "cues": ["Nghiêng thẳng sang bên", "Nâng bằng sườn trên"]
+ }
+}

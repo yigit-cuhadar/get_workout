@@ -1,0 +1,232 @@
+{
+ "ex_standing_calf_raise": {
+  "name": "Standing Calf Raise",
+  "aliases": ["Machine Calf Raise", "Standing Calf Raise Machine", "Stående tåhev", "Tåhev i maskin", "Leggmaskin"],
+  "setup": [
+   "Stå med fremre del av føttene på kanten av plattformen og putene på skuldrene.",
+   "Strekk beina med myke knær."
+  ],
+  "execution": [
+   "Senk hælene så langt du kan for full strekk.",
+   "Gå så høyt opp på tærne som mulig og hold et øyeblikk."
+  ],
+  "mistakes": [
+   "Sprette i bunnen.",
+   "Bøye knærne for å presse vekten opp."
+  ],
+  "cues": [
+   "Strekk, hold, klem"
+  ]
+ },
+ "ex_seated_calf_raise": {
+  "name": "Seated Calf Raise",
+  "aliases": ["Seated Calf Machine", "Sittende tåhev", "Sittende leggmaskin"],
+  "setup": [
+   "Sett deg i maskinen med fremre del av føttene på plattformen.",
+   "Fest puten godt over nederste del av lårene."
+  ],
+  "execution": [
+   "Senk hælene ned i en dyp strekk.",
+   "Press deg opp på tærne og hold et øyeblikk."
+  ],
+  "mistakes": [
+   "Korte, sprettende reps.",
+   "Løfte med hendene."
+  ],
+  "cues": [
+   "Full strekk hver rep"
+  ]
+ },
+ "ex_bodyweight_calf_raise": {
+  "name": "Bodyweight Calf Raise",
+  "aliases": ["Calf Raise", "Heel Raise", "Tåhev", "Tåhev uten vekt"],
+  "setup": [
+   "Stå på kanten av et trinn med hælene utenfor, eller på flatt underlag.",
+   "Hold deg i en vegg eller et rekkverk for balanse."
+  ],
+  "execution": [
+   "Senk hælene så langt du kan.",
+   "Gå så høyt opp på tærne du kan og hold et øyeblikk."
+  ],
+  "mistakes": [
+   "Stresse gjennom repsene.",
+   "Rulle over på utsiden av foten."
+  ],
+  "cues": [
+   "Høyt opp på stortåa"
+  ]
+ },
+ "ex_single_leg_calf_raise": {
+  "name": "Single-Leg Calf Raise",
+  "aliases": ["Ettbeins tåhev", "Tåhev på ett bein"],
+  "setup": [
+   "Stå på ett bein på kanten av et trinn.",
+   "Hold deg i noe for balanse."
+  ],
+  "execution": [
+   "Senk hælen rolig.",
+   "Gå så høyt opp du kan."
+  ],
+  "mistakes": [
+   "Bøye kneet for å sprette.",
+   "Halve reps."
+  ],
+  "cues": [
+   "Rolig ned, høyt opp"
+  ]
+ },
+ "ex_leg_press_calf_raise": {
+  "name": "Leg Press Calf Raise",
+  "aliases": ["Calf Press", "Tåhev i beinpress", "Tåpress"],
+  "setup": [
+   "Sett deg i beinpressen med fremre del av føttene på nederste kant av plattformen.",
+   "Strekk beina uten å låse knærne."
+  ],
+  "execution": [
+   "La plattformen presse tærne bakover for strekk.",
+   "Press den vekk med tærne."
+  ],
+  "mistakes": [
+   "La føttene skli.",
+   "Bøye knærne."
+  ],
+  "safety": "Hold føttene stødig plassert så plattformen ikke kan gli av tærne.",
+  "cues": [
+   "Tærne presser, knærne i ro"
+  ]
+ },
+ "ex_dumbbell_single_leg_calf_raise": {
+  "name": "Dumbbell Single-Leg Calf Raise",
+  "aliases": ["Ettbeins tåhev med manual", "Tåhev med manual"],
+  "setup": [
+   "Hold en manual i én hånd og stå på foten på samme side på et trinn.",
+   "Hold deg i noe med den andre hånden."
+  ],
+  "execution": [
+   "Senk hælen.",
+   "Gå høyt opp og hold et øyeblikk."
+  ],
+  "mistakes": [
+   "Sprette.",
+   "Lene seg for mye på støtten."
+  ],
+  "cues": [
+   "Fullt bevegelsesutslag"
+  ]
+ },
+ "ex_smith_machine_calf_raise": {
+  "name": "Smith Machine Calf Raise",
+  "aliases": ["Tåhev i Smith", "Tåhev i Smith-maskin"],
+  "setup": [
+   "Legg en vektskive eller et trinn under Smith-stanga og stå på det med hælene utenfor.",
+   "Hvil stanga på øvre del av ryggen."
+  ],
+  "execution": [
+   "Senk hælene.",
+   "Gå opp på tærne og hold et øyeblikk."
+  ],
+  "mistakes": [
+   "Kort bevegelsesutslag.",
+   "Bøye knærne."
+  ],
+  "cues": [
+   "Hold på toppen"
+  ]
+ },
+ "ex_tibialis_raise": {
+  "name": "Tibialis Raise",
+  "aliases": ["Tib Raise", "Tåløft mot vegg", "Tibialis-løft"],
+  "setup": [
+   "Len ryggen mot en vegg med føttene ca. 30 cm foran deg.",
+   "Hold beina strake."
+  ],
+  "execution": [
+   "Løft tærne mot leggen så høyt du kan.",
+   "Senk rolig."
+  ],
+  "mistakes": [
+   "Bøye knærne.",
+   "Stresse gjennom repsene."
+  ],
+  "cues": [
+   "Tærne mot leggen"
+  ]
+ },
+ "ex_seated_dumbbell_calf_raise": {
+  "name": "Seated Dumbbell Calf Raise",
+  "aliases": ["Sittende tåhev med manualer"],
+  "setup": [
+   "Sitt på en benk med fremre del av føttene på en vektskive eller et trinn.",
+   "Hvil manualene på nederste del av lårene."
+  ],
+  "execution": [
+   "Senk hælene.",
+   "Gå opp på tærne."
+  ],
+  "mistakes": [
+   "Kort bevegelsesutslag.",
+   "Løfte med hendene."
+  ],
+  "cues": [
+   "Stor strekk"
+  ]
+ },
+ "ex_pogo_hop": {
+  "name": "Pogo Hop",
+  "aliases": ["Pogo Jump", "Ankle Hop", "Pogohopp", "Ankelhopp"],
+  "setup": [
+   "Stå oppreist med føttene i hoftebreddes avstand.",
+   "Hold knærne nesten strake."
+  ],
+  "execution": [
+   "Sprett raskt fra fremre del av føttene med stive ankler.",
+   "Hold hver bakkekontakt så kort som mulig."
+  ],
+  "mistakes": [
+   "Bøye knærne mye.",
+   "Lande på hælene."
+  ],
+  "safety": "Øk volumet gradvis for å beskytte akillessenene.",
+  "cues": [
+   "Raske, spenstige kontakter"
+  ]
+ },
+ "ex_band_calf_press": {
+  "name": "Band Calf Press",
+  "aliases": ["Band Plantar Flexion", "Tåpress med strikk", "Leggpress med strikk"],
+  "setup": [
+   "Sitt på gulvet med strake bein.",
+   "Legg en strikk rundt fremre del av føttene og hold i endene."
+  ],
+  "execution": [
+   "Strekk tærne fram mot motstanden i strikken.",
+   "Gå rolig tilbake."
+  ],
+  "mistakes": [
+   "Bøye knærne.",
+   "La strikken smelle tilbake."
+  ],
+  "cues": [
+   "Strekk og tilbake"
+  ]
+ },
+ "ex_jump_rope": {
+  "name": "Jump Rope",
+  "aliases": ["Skipping Rope", "Hoppetau", "Tauhopping"],
+  "setup": [
+   "Hold tauhåndtakene i hoftehøyde.",
+   "Legg tauet bak hælene."
+  ],
+  "execution": [
+   "Sving tauet med håndleddene og hopp over det på fremre del av føttene.",
+   "Hold hoppene lave og jevne."
+  ],
+  "mistakes": [
+   "Hoppe for høyt.",
+   "Svinge tauet med hele armen."
+  ],
+  "cues": [
+   "Lave hopp, håndleddene svinger"
+  ]
+ }
+}

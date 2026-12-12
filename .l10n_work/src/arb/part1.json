@@ -1,0 +1,1059 @@
+{
+ "appTitle": {
+  "en": "GetWorkout"
+ },
+ "authTagline": {
+  "en": "Plan it, log it, see it add up."
+ },
+ "retry": {
+  "en": "Retry"
+ },
+ "cancel": {
+  "en": "Cancel"
+ },
+ "dayTimeToday": {
+  "en": "Today, {time}"
+ },
+ "dayTime": {
+  "en": "{day}, {time}"
+ },
+ "startFailed": {
+  "en": "Couldn't start"
+ },
+ "appMark": {
+  "en": "GW"
+ },
+ "appStartFailed": {
+  "en": "Couldn't start. Check your connection and try again."
+ },
+ "loadFailedDetail": {
+  "en": "Check your connection and try again."
+ },
+ "offlineTitle": {
+  "en": "You're offline"
+ },
+ "tabToday": {
+  "en": "Today"
+ },
+ "tabPrograms": {
+  "en": "Programs"
+ },
+ "tabExercises": {
+  "en": "Exercises"
+ },
+ "tabProgress": {
+  "en": "Progress"
+ },
+ "tabProfile": {
+  "en": "Profile"
+ },
+ "accountTitle": {
+  "en": "Account"
+ },
+ "accountGuestInfo": {
+  "en": "You're using GetWorkout as a guest. Create an account to keep your data if you change phones."
+ },
+ "accountCreate": {
+  "en": "Create account"
+ },
+ "accountHaveOne": {
+  "en": "I already have an account"
+ },
+ "accountSignOut": {
+  "en": "Sign out"
+ },
+ "accountSignOutTitle": {
+  "en": "Sign out?"
+ },
+ "accountSignOutBody": {
+  "en": "You'll continue as a new guest on this device."
+ },
+ "accountSignOutFailed": {
+  "en": "Couldn't sign out."
+ },
+ "accountEmail": {
+  "en": "Email"
+ },
+ "accountSignedInWith": {
+  "en": "Signed in with"
+ },
+ "accountData": {
+  "en": "Data"
+ },
+ "accountBackedUp": {
+  "en": "Backed up"
+ },
+ "accountWaitingToSync": {
+  "en": "Waiting to sync"
+ },
+ "accountSubscription": {
+  "en": "Subscription"
+ },
+ "accountOnFree": {
+  "en": "You are on Free"
+ },
+ "signInMethodEmail": {
+  "en": "Email"
+ },
+ "signInMethodGoogle": {
+  "en": "Google"
+ },
+ "signInMethodApple": {
+  "en": "Apple"
+ },
+ "accountDelete": {
+  "en": "Delete account"
+ },
+ "accountDeleteGuest": {
+  "en": "Delete my data"
+ },
+ "deleteIntro": {
+  "en": "This permanently deletes from our servers, right away:"
+ },
+ "deleteItemProfile": {
+  "en": "Your profile and settings"
+ },
+ "deleteItemTraining": {
+  "en": "Your programs, workouts, records and custom exercises"
+ },
+ "deleteItemBody": {
+  "en": "Your cardio, body measurements and progress photos"
+ },
+ "deleteItemSignIn": {
+  "en": "Your sign-in ({email})"
+ },
+ "deleteSubscriptionNote": {
+  "en": "A subscription is not cancelled by this. Cancel it in your App Store or Google Play settings."
+ },
+ "deleteDeviceNote": {
+  "en": "On this device, the workout in progress, workouts waiting to sync, progress photos and scheduled notifications are cleared at once. The offline copy of your data is removed the next time the app starts."
+ },
+ "deleteOffline": {
+  "en": "You're offline, so nothing was deleted. Connect to the internet and try again."
+ },
+ "deleteAlmostDone": {
+  "en": "Almost done: your data is deleted, but your sign-in is not yet. Try again to finish."
+ },
+ "deleteFinish": {
+  "en": "Try again"
+ },
+ "deleteAfter": {
+  "en": "You'll start over as a new guest. This can't be undone."
+ },
+ "deleteConfirmTitle": {
+  "en": "Delete everything?"
+ },
+ "deleteConfirmBody": {
+  "en": "Your data will be gone for good."
+ },
+ "deleteConfirmAppleBody": {
+  "en": "Your data will be gone for good. Sign in with Apple to confirm."
+ },
+ "deleteConfirm": {
+  "en": "Delete"
+ },
+ "deletePasswordTitle": {
+  "en": "Confirm it's you"
+ },
+ "deletePasswordBody": {
+  "en": "Enter your password to delete your account."
+ },
+ "deletePasswordWrong": {
+  "en": "That password is incorrect"
+ },
+ "deleteSignInBody": {
+  "en": "Sign in again to delete your account."
+ },
+ "deleteSignInGoogleBody": {
+  "en": "Sign in with Google again to delete your account."
+ },
+ "deleteSignInAppleBody": {
+  "en": "Sign in with Apple again to delete your account."
+ },
+ "deleteSignInOr": {
+  "en": "or"
+ },
+ "deleteOtherAccount": {
+  "en": "That's a different account. Sign in with the one you use here."
+ },
+ "deleteUnavailable": {
+  "en": "Deleting accounts isn't available yet, so nothing was deleted. It will be in an update."
+ },
+ "deleteFailed": {
+  "en": "Couldn't delete your data. Try again"
+ },
+ "helpPrivacyHeader": {
+  "en": "Help and privacy"
+ },
+ "privacyShareUsage": {
+  "en": "Share usage data"
+ },
+ "privacyShareUsageInfo": {
+  "en": "Usage statistics and crash reports"
+ },
+ "privacyPolicy": {
+  "en": "Privacy policy"
+ },
+ "privacySaveFailed": {
+  "en": "Couldn't save your choice. Try again"
+ },
+ "authSignIn": {
+  "en": "Sign in"
+ },
+ "authSignUp": {
+  "en": "Create account"
+ },
+ "authEmail": {
+  "en": "Email"
+ },
+ "authPassword": {
+  "en": "Password"
+ },
+ "authForgotPassword": {
+  "en": "Forgot password?"
+ },
+ "authSwitchToSignUp": {
+  "en": "Don't have an account? Create one"
+ },
+ "authSwitchToSignIn": {
+  "en": "Already have an account? Sign in"
+ },
+ "authContinueWithGoogle": {
+  "en": "Continue with Google"
+ },
+ "authContinueWithApple": {
+  "en": "Continue with Apple"
+ },
+ "authInvalidEmail": {
+  "en": "Enter a valid email"
+ },
+ "authShortPassword": {
+  "en": "Use at least 6 characters"
+ },
+ "authResetSent": {
+  "en": "Password reset email sent"
+ },
+ "authReplaceGuestTitle": {
+  "en": "Use existing account?"
+ },
+ "authReplaceGuestBody": {
+  "en": "What you did as a guest on this device will be lost."
+ },
+ "authReplaceGuestConfirm": {
+  "en": "Continue"
+ },
+ "authErrorWrongCredentials": {
+  "en": "Email or password is incorrect"
+ },
+ "authErrorEmailInUse": {
+  "en": "This email is already registered"
+ },
+ "authErrorWeakPassword": {
+  "en": "Password is too weak"
+ },
+ "authErrorInvalidEmail": {
+  "en": "Email address is not valid"
+ },
+ "authErrorTooManyRequests": {
+  "en": "Too many attempts. Try again later"
+ },
+ "authErrorRecentLogin": {
+  "en": "Please sign in again to continue"
+ },
+ "authErrorSignIn": {
+  "en": "Could not sign in. Try again"
+ },
+ "authSignInWithEmail": {
+  "en": "Sign in with email"
+ },
+ "authUseEmail": {
+  "en": "Use email instead"
+ },
+ "authOtherOptions": {
+  "en": "Other options"
+ },
+ "authContinueAsGuest": {
+  "en": "Continue as guest"
+ },
+ "authSigningIn": {
+  "en": "Signing in…"
+ },
+ "authTerms": {
+  "en": "By continuing you agree to the {terms} and {privacy}."
+ },
+ "authTermsLink": {
+  "en": "Terms"
+ },
+ "authPrivacyLink": {
+  "en": "Privacy Policy"
+ },
+ "authSignInFailed": {
+  "en": "Sign-in didn't finish. Try again."
+ },
+ "authLinkFailed": {
+  "en": "Couldn't sign in. Try again."
+ },
+ "authNotNow": {
+  "en": "Not now"
+ },
+ "authVerifyEmailTitle": {
+  "en": "Check your email"
+ },
+ "authVerifyEmailBody": {
+  "en": "Tap the link we sent to finish creating your account. We'll continue as soon as it's confirmed."
+ },
+ "authSentTo": {
+  "en": "Sent to"
+ },
+ "authWaitingForVerification": {
+  "en": "Waiting for confirmation…"
+ },
+ "authResendEmail": {
+  "en": "Resend email"
+ },
+ "authResendIn": {
+  "en": "Resend in {seconds}s"
+ },
+ "authEmailSent": {
+  "en": "Email sent"
+ },
+ "authUseAnotherAccount": {
+  "en": "Use another email"
+ },
+ "authChangeEmailTitle": {
+  "en": "Change email"
+ },
+ "authChangeEmailBody": {
+  "en": "We will send a new link. Your workouts stay with this account."
+ },
+ "authNewEmail": {
+  "en": "New email"
+ },
+ "authSendLink": {
+  "en": "Send link"
+ },
+ "authSignOutInstead": {
+  "en": "Sign out instead"
+ },
+ "guestSheetTitle": {
+  "en": "Keep your workouts safe"
+ },
+ "guestSheetMessage": {
+  "en": "Create an account to back up and use GetWorkout on every device. Your workouts stay as they are."
+ },
+ "errorNetwork": {
+  "en": "No internet connection"
+ },
+ "errorGeneric": {
+  "en": "Something went wrong. Try again"
+ },
+ "settingsUnits": {
+  "en": "Units"
+ },
+ "settingsWeight": {
+  "en": "Weight"
+ },
+ "settingsLength": {
+  "en": "Length"
+ },
+ "settingsAppearance": {
+  "en": "Appearance"
+ },
+ "settingsWorkout": {
+  "en": "Workout"
+ },
+ "settingsEffort": {
+  "en": "Effort question"
+ },
+ "settingsEffortInfo": {
+  "en": "Asked after each set you log."
+ },
+ "settingDefault": {
+  "en": "{label} (default)"
+ },
+ "effortByFeel": {
+  "en": "By feel"
+ },
+ "effortRir": {
+  "en": "RIR · reps in reserve"
+ },
+ "effortRpe": {
+  "en": "RPE · rated effort"
+ },
+ "effortByFeelInfo": {
+  "en": "Easy, moderate, hard or max"
+ },
+ "effortRirInfo": {
+  "en": "0, 1, 2, 3 or 4+ reps left"
+ },
+ "effortRpeInfo": {
+  "en": "From 6 or less up to 10"
+ },
+ "effortOff": {
+  "en": "Off"
+ },
+ "settingsRestTimer": {
+  "en": "Rest timer"
+ },
+ "settingsRestTimerOn": {
+  "en": "Starts when you tick a set"
+ },
+ "settingsRestTimerSummary": {
+  "en": "{rest} rest · {alert}"
+ },
+ "settingsRestTimerOff": {
+  "en": "Off"
+ },
+ "settingsAutoWarmups": {
+  "en": "Automatic warm-up sets"
+ },
+ "warmupSummary": {
+  "en": "{scheme} · {scope}"
+ },
+ "warmupTitle": {
+  "en": "Warm-up sets"
+ },
+ "warmupSchemeOff": {
+  "en": "Off"
+ },
+ "warmupSchemeLight": {
+  "en": "Light"
+ },
+ "warmupSchemeStandard": {
+  "en": "Standard"
+ },
+ "warmupSchemeFull": {
+  "en": "Full"
+ },
+ "warmupSchemeCustom": {
+  "en": "Advanced"
+ },
+ "warmupSchemeOffHint": {
+  "en": "No warm-up sets"
+ },
+ "warmupSchemeCustomHint": {
+  "en": "Your own sets"
+ },
+ "warmupStep": {
+  "en": "{percent} % × {reps}"
+ },
+ "warmupScopeTitle": {
+  "en": "Add warm-up sets to"
+ },
+ "warmupScopeEvery": {
+  "en": "Every exercise"
+ },
+ "warmupScopeFirst": {
+  "en": "First per muscle group"
+ },
+ "warmupAddSet": {
+  "en": "Add warm-up set"
+ },
+ "warmupRemoveSet": {
+  "en": "Remove warm-up set"
+ },
+ "warmupSets": {
+  "en": "{count, plural, =1{1 set} other{{count} sets}}"
+ },
+ "warmupSchemeDefault": {
+  "en": "{scheme} (default)"
+ },
+ "warmupHintWith": {
+  "en": "{lead} · {sets}"
+ },
+ "warmupSetNumber": {
+  "en": "Set {n}"
+ },
+ "warmupExampleTitle": {
+  "en": "Bench Press at {weight} {unit}"
+ },
+ "warmupExampleSet": {
+  "en": "{weight} {unit} × {reps}"
+ },
+ "warmupPercentOf": {
+  "en": "{percent} %"
+ },
+ "warmupCustomTitle": {
+  "en": "Advanced sets"
+ },
+ "warmupAdvancedLocked": {
+  "en": "Editing your sets is Premium"
+ },
+ "warmupAdvancedLockedDetail": {
+  "en": "Your sets stay in use."
+ },
+ "warmupCustomDetail": {
+  "en": "of your first working set"
+ },
+ "warmupPercentUnit": {
+  "en": "%"
+ },
+ "warmupRepsUnit": {
+  "en": "reps"
+ },
+ "settingsRestDefault": {
+  "en": "Default rest"
+ },
+ "settingsRestNotify": {
+  "en": "Notify when rest is over"
+ },
+ "settingsWeekStart": {
+  "en": "Week starts on"
+ },
+ "weekStartAutomatic": {
+  "en": "Automatic ({weekday})"
+ },
+ "settingsLanguage": {
+  "en": "Language"
+ },
+ "languageAutomatic": {
+  "en": "Automatic ({language})"
+ },
+ "settingAutomatic": {
+  "en": "Automatic"
+ },
+ "settingsSaveFailed": {
+  "en": "Couldn't save settings. Try again"
+ },
+ "unitKg": {
+  "en": "kg"
+ },
+ "unitLb": {
+  "en": "lb"
+ },
+ "unitCm": {
+  "en": "cm"
+ },
+ "unitIn": {
+  "en": "in"
+ },
+ "unitFt": {
+  "en": "ft"
+ },
+ "themeSystem": {
+  "en": "System"
+ },
+ "themeLight": {
+  "en": "Light"
+ },
+ "themeDark": {
+  "en": "Dark"
+ },
+ "libraryTitle": {
+  "en": "Exercises"
+ },
+ "libraryFront": {
+  "en": "Front"
+ },
+ "libraryBack": {
+  "en": "Back"
+ },
+ "libraryModelLabel": {
+  "en": "Body model. Pick a muscle to see its exercises, or search above."
+ },
+ "libraryLoadFailed": {
+  "en": "Couldn't load exercises"
+ },
+ "librarySearch": {
+  "en": "Search exercises"
+ },
+ "libraryFilters": {
+  "en": "Filters"
+ },
+ "libraryClearFilters": {
+  "en": "Clear all"
+ },
+ "librarySort": {
+  "en": "Sort"
+ },
+ "librarySortPopularity": {
+  "en": "Most popular"
+ },
+ "librarySortAlphabetical": {
+  "en": "A–Z"
+ },
+ "libraryResultCount": {
+  "en": "{count, plural, =0{No exercises} =1{1 exercise} other{{count} exercises}}"
+ },
+ "libraryNoResults": {
+  "en": "Try another search or fewer filters."
+ },
+ "libraryNoResultsTitle": {
+  "en": "No exercises match"
+ },
+ "librarySearchNoResultsTitle": {
+  "en": "No exercises match \"{query}\""
+ },
+ "librarySearchNoResults": {
+  "en": "Check the spelling or add it as your own exercise."
+ },
+ "libraryFilteredNoResults": {
+  "en": "Clear a filter or turn off Only my equipment."
+ },
+ "libraryCreateCustom": {
+  "en": "Create custom exercise"
+ },
+ "libraryOnlyDoable": {
+  "en": "Only my equipment"
+ },
+ "libraryPickEquipmentFirst": {
+  "en": "Pick your equipment first"
+ },
+ "libraryOnlyFavorites": {
+  "en": "Favourites"
+ },
+ "libraryFilterMuscle": {
+  "en": "Muscle"
+ },
+ "libraryFilterEquipment": {
+  "en": "Equipment"
+ },
+ "libraryFilterLevel": {
+  "en": "Level"
+ },
+ "libraryFilterMovementPattern": {
+  "en": "Movement pattern"
+ },
+ "libraryDone": {
+  "en": "Done"
+ },
+ "libraryFilterAny": {
+  "en": "Any"
+ },
+ "libraryFilterMore": {
+  "en": "{shown} +{count}"
+ },
+ "libraryShowResults": {
+  "en": "{count, plural, =1{Show 1 exercise} other{Show {count} exercises}}"
+ },
+ "libraryMuscleMain": {
+  "en": "Main"
+ },
+ "libraryMuscleAlsoWorks": {
+  "en": "Also works"
+ },
+ "librarySearchClear": {
+  "en": "Clear search"
+ },
+ "libraryFilterRemoveHint": {
+  "en": "Removes the filter"
+ },
+ "libraryMuscleMainCount": {
+  "en": "Main · {count}"
+ },
+ "libraryMuscleAlsoWorksCount": {
+  "en": "Also works · {count}"
+ },
+ "libraryFiltersSummary": {
+  "en": "{count, plural, =1{1 filter} other{{count} filters}}"
+ },
+ "libraryMuscleSummary": {
+  "en": "{muscle} · {section}"
+ },
+ "pickerSearchNoResults": {
+  "en": "Create it as your own exercise; it is added here once saved."
+ },
+ "pickerSimilar": {
+  "en": "Similar"
+ },
+ "pickerAllExercises": {
+  "en": "All exercises"
+ },
+ "pickerTitleAdd": {
+  "en": "Add exercises"
+ },
+ "pickerTitleSwap": {
+  "en": "Swap {exercise}"
+ },
+ "pickerTitleReplace": {
+  "en": "Replace {exercise}"
+ },
+ "pickerTitleReplaceUnknown": {
+  "en": "Replace exercise"
+ },
+ "pickerNoneChosen": {
+  "en": "None chosen"
+ },
+ "pickerChosen": {
+  "en": "{count} chosen"
+ },
+ "pickerChosenFull": {
+  "en": "{count} chosen · {limit} is the most"
+ },
+ "pickerAddCount": {
+  "en": "{count, plural, =0{Add exercises} =1{Add 1 exercise} other{Add {count} exercises}}"
+ },
+ "pickerAddShort": {
+  "en": "Add ({count})",
+  "note": "The app bar's add button of the exercise picker while the keyboard covers the bottom bar."
+ },
+ "pickerSwapLogged": {
+  "en": "{count, plural, =1{Set 1 is logged; the rest move to the new exercise.} =2{Sets 1 and 2 are logged; the rest move to the new exercise.} other{Sets 1–{count} are logged; the rest move to the new exercise.}}"
+ },
+ "pickerSwapWarmupsLogged": {
+  "en": "{warmups, plural, =1{1 warm-up is logged; the rest move to the new exercise.} other{{warmups} warm-ups are logged; the rest move to the new exercise.}}"
+ },
+ "pickerSwapBothLogged": {
+  "en": "{warmups, plural, =1{1 warm-up} other{{warmups} warm-ups}} and {count, plural, =1{set 1} =2{sets 1 and 2} other{sets 1–{count}}} are logged; the rest move to the new exercise."
+ },
+ "detailMore": {
+  "en": "Exercise options"
+ },
+ "detailLoggedAs": {
+  "en": "Logged as {type}"
+ },
+ "addToProgramNoneTitle": {
+  "en": "No programs yet"
+ },
+ "addToProgramDayOf": {
+  "en": "Add to which day of {program}?"
+ },
+ "favoriteAdd": {
+  "en": "Add to favourites"
+ },
+ "favoriteRemove": {
+  "en": "Remove from favourites"
+ },
+ "favoriteSaveFailed": {
+  "en": "Couldn't update favourites. Try again"
+ },
+ "equipmentTitle": {
+  "en": "My equipment"
+ },
+ "equipmentInfo": {
+  "en": "Bodyweight exercises are always included."
+ },
+ "equipmentSave": {
+  "en": "Save"
+ },
+ "equipmentSaveFailed": {
+  "en": "Couldn't save your equipment. Try again"
+ },
+ "detailNotFound": {
+  "en": "This exercise is no longer available."
+ },
+ "detailNotFoundTitle": {
+  "en": "Exercise not found"
+ },
+ "detailAliases": {
+  "en": "Also called"
+ },
+ "detailEquipment": {
+  "en": "Equipment"
+ },
+ "detailEquipmentOr": {
+  "en": "or {equipment}"
+ },
+ "detailLevel": {
+  "en": "Level"
+ },
+ "detailMechanic": {
+  "en": "Mechanic"
+ },
+ "detailMovementPattern": {
+  "en": "Pattern"
+ },
+ "detailLaterality": {
+  "en": "Sides"
+ },
+ "detailLoggingType": {
+  "en": "Logged as"
+ },
+ "detailSetup": {
+  "en": "Setup"
+ },
+ "detailMovement": {
+  "en": "Movement"
+ },
+ "detailSeeAll": {
+  "en": "See all"
+ },
+ "motionWatchMistake": {
+  "en": "Watch mistake {n}"
+ },
+ "detailExecution": {
+  "en": "How to do it"
+ },
+ "detailMistakes": {
+  "en": "Common mistakes"
+ },
+ "detailSafety": {
+  "en": "Safety"
+ },
+ "detailCues": {
+  "en": "Cues"
+ },
+ "detailSimilar": {
+  "en": "Similar exercises"
+ },
+ "detailAlternative": {
+  "en": "Alternative"
+ },
+ "detailVariation": {
+  "en": "Variation"
+ },
+ "detailVariations": {
+  "en": "Variations · {count}"
+ },
+ "detailAlternatives": {
+  "en": "Alternatives · {count}"
+ },
+ "musclePec": {
+  "en": "Chest"
+ },
+ "muscleLat": {
+  "en": "Lats"
+ },
+ "muscleTrap": {
+  "en": "Traps"
+ },
+ "muscleFrontDelt": {
+  "en": "Front delts"
+ },
+ "muscleMidDelt": {
+  "en": "Side delts"
+ },
+ "muscleRearDelt": {
+  "en": "Rear delts"
+ },
+ "muscleBiceps": {
+  "en": "Biceps"
+ },
+ "muscleTriceps": {
+  "en": "Triceps"
+ },
+ "muscleForearm": {
+  "en": "Forearms"
+ },
+ "muscleAbdominal": {
+  "en": "Abs"
+ },
+ "muscleOblique": {
+  "en": "Obliques"
+ },
+ "muscleErector": {
+  "en": "Lower back"
+ },
+ "muscleGlute": {
+  "en": "Glutes"
+ },
+ "muscleAbductor": {
+  "en": "Abductors"
+ },
+ "muscleAdductor": {
+  "en": "Adductors"
+ },
+ "muscleQuads": {
+  "en": "Quads"
+ },
+ "muscleHamstring": {
+  "en": "Hamstrings"
+ },
+ "muscleCalf": {
+  "en": "Calves"
+ },
+ "equipmentBarbell": {
+  "en": "Barbell"
+ },
+ "equipmentEzBar": {
+  "en": "EZ bar"
+ },
+ "equipmentTrapBar": {
+  "en": "Trap bar"
+ },
+ "equipmentDumbbell": {
+  "en": "Dumbbell"
+ },
+ "equipmentKettlebell": {
+  "en": "Kettlebell"
+ },
+ "equipmentPlate": {
+  "en": "Weight plate"
+ },
+ "equipmentCable": {
+  "en": "Cable"
+ },
+ "equipmentMachine": {
+  "en": "Machine"
+ },
+ "equipmentSmithMachine": {
+  "en": "Smith machine"
+ },
+ "equipmentBench": {
+  "en": "Bench"
+ },
+ "equipmentBox": {
+  "en": "Box or step"
+ },
+ "equipmentBackExtensionBench": {
+  "en": "Back extension bench"
+ },
+ "equipmentPullUpBar": {
+  "en": "Pull-up bar"
+ },
+ "equipmentDipStation": {
+  "en": "Dip station"
+ },
+ "equipmentResistanceBand": {
+  "en": "Resistance band"
+ },
+ "equipmentSuspensionTrainer": {
+  "en": "Suspension trainer"
+ },
+ "equipmentRings": {
+  "en": "Rings"
+ },
+ "equipmentMedicineBall": {
+  "en": "Medicine ball"
+ },
+ "equipmentStabilityBall": {
+  "en": "Stability ball"
+ },
+ "equipmentAbWheel": {
+  "en": "Ab wheel"
+ },
+ "equipmentLandmine": {
+  "en": "Landmine"
+ },
+ "equipmentSled": {
+  "en": "Sled"
+ },
+ "equipmentJumpRope": {
+  "en": "Jump rope"
+ },
+ "equipmentBodyweight": {
+  "en": "Bodyweight"
+ },
+ "equipmentOther": {
+  "en": "Other"
+ },
+ "levelBeginner": {
+  "en": "Beginner"
+ },
+ "levelIntermediate": {
+  "en": "Intermediate"
+ },
+ "levelAdvanced": {
+  "en": "Advanced"
+ },
+ "mechanicCompound": {
+  "en": "Compound"
+ },
+ "mechanicIsolation": {
+  "en": "Isolation"
+ },
+ "patternSquat": {
+  "en": "Squat"
+ },
+ "patternHinge": {
+  "en": "Hinge"
+ },
+ "patternLunge": {
+  "en": "Lunge"
+ },
+ "patternHorizontalPush": {
+  "en": "Horizontal push"
+ },
+ "patternVerticalPush": {
+  "en": "Vertical push"
+ },
+ "patternHorizontalPull": {
+  "en": "Horizontal pull"
+ },
+ "patternVerticalPull": {
+  "en": "Vertical pull"
+ },
+ "patternCarry": {
+  "en": "Carry"
+ },
+ "patternCoreFlexion": {
+  "en": "Core flexion"
+ },
+ "patternCoreStability": {
+  "en": "Core stability"
+ },
+ "patternRotation": {
+  "en": "Rotation"
+ },
+ "patternExplosive": {
+  "en": "Explosive"
+ },
+ "patternIsolation": {
+  "en": "Isolation"
+ },
+ "patternMobility": {
+  "en": "Mobility"
+ },
+ "lateralityBilateral": {
+  "en": "Both sides together"
+ },
+ "lateralityUnilateral": {
+  "en": "One side at a time"
+ },
+ "lateralityAlternating": {
+  "en": "Alternating sides"
+ },
+ "loggingReps": {
+  "en": "Reps"
+ },
+ "loggingWeightReps": {
+  "en": "Weight × reps"
+ },
+ "loggingWeightedBodyweight": {
+  "en": "Bodyweight plus weight"
+ },
+ "loggingAssistedBodyweight": {
+  "en": "Assisted bodyweight"
+ },
+ "loggingDuration": {
+  "en": "Time"
+ },
+ "loggingWeightDuration": {
+  "en": "Weight and time"
+ },
+ "progressCardio": {
+  "en": "Cardio"
+ },
+ "progressVolume": {
+  "en": "Weekly volume"
+ },
+ "volumeTitle": {
+  "en": "Weekly volume"
+ },
+ "volumePreviousWeek": {
+  "en": "Previous week"
+ },
+ "volumeNextWeek": {
+  "en": "Next week"
+ },
+ "volumeLoadFailed": {
+  "en": "Couldn't load your workouts"
+ },
+ "volumeNoSetsThisWeek": {
+  "en": "No sets this week"
+ },
+ "volumeNoSetsThatWeek": {
+  "en": "No sets that week"
+ },
+ "volumeNoSetsDetail": {
+  "en": "Weekly sets per muscle fill in as you train."
+ },
+ "volumeSetsPerMuscle": {
+  "en": "Sets per muscle"
+ },
+ "volumeTotal": {
+  "en": "{sets} total"
+ },
+ "volumeFootnote": {
+  "en": "target {min}–{max} per muscle · tap a muscle on the model or a bar to see its exercises"
+ },
+ "volumeTarget": {
+  "en": "target {min}–{max} per muscle"
+ },
+ "volumeTrendCard": {
+  "en": "{count}-week trend"
+ },
+ "volumeLockedMusclesTitle": {
+  "en": "Every muscle's sets"
+ }
+}

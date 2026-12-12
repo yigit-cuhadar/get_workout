@@ -327,6 +327,26 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
+- **Fifteen more languages** (2026-12-12, in progress on branch
+  `fifteen-languages`, with the forge's `forge-ui-rtl`): Decisions ›
+  Language's fifteen languages. Done: the wiring (language list, content
+  validator, announcement topics, iOS project and `Info.plist`, Android
+  `supportsRtl`), zh-Hant as locale `zh_TW`, accent-blind Vietnamese
+  search, right-to-left fixes in the app and in forge_ui's icons; ARB, iOS
+  and store texts for zh-Hant, id, nb, sv, da, nl, uk, hu, vi, he (and a
+  first `store/app_store_th.txt`); the first half of the exercises in all
+  fifteen. The translators' brief, per-language output, `check.py`,
+  `arb_merge.py` and `merge_content.py` are in `.l10n_work/`, committed
+  only on this branch and removed before it merges. Left: ar, pl, cs, ro,
+  th UI texts and the exercises' second half (`.l10n_work/BRIEF.txt`),
+  each checked with `check.py`; `merge_content.py <code>...`, then
+  `tool/validate_content.dart` and the dev import; the `=1`/`one` plural
+  clash gen_l10n reports in uk (and maybe ar); a script check that no
+  language's file holds another's alphabet; format, analyze, test;
+  forge_ui's charts and sliders in right to left, its check, PR, tag and
+  the pin here; ar and he on the simulator; then the store texts and
+  screenshots as the store content item does them. Also: English
+  `programDaysThisWeek` says "left" but is passed the days done.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in
   `design/decisions.md`) are built on Forge v0.114.0 and checked on the

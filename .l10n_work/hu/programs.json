@@ -1,0 +1,118 @@
+{
+ "pr_30_minute_full_body": {
+  "name": "30 perces Full Body, heti 3 nap",
+  "summary": "Három teljes testes edzés, mindegyik nagyjából fél óra alatt megvan. Mindegyikben két superset párosít egy alsótest- és egy felsőtest-gyakorlatot, a végén pedig egy rövid circuit jön vállra, karra vagy törzsre."
+ },
+ "pr_advanced_hypertrophy_5_day": {
+  "name": "Haladó hipertrófia, heti 5 nap",
+  "summary": "Mell és hát kétszer, láb kétszer egy combfeszítő- és egy combhajlító-farizom nappal, plusz egy külön váll- és karedzés. Magas heti volumen supersetekkel, tapasztalt edzőknek."
+ },
+ "pr_advanced_hypertrophy_6_day": {
+  "name": "Haladó hipertrófia, heti 6 nap",
+  "summary": "Antagonista split hetente kétszer: mell a háttal, láb, aztán váll a karral. A második mellnap tárogatásokra épül, így a nyomó izmok soha nem kapnak nehéz terhelést két egymást követő napon."
+ },
+ "pr_arm_focus_4_day": {
+  "name": "Karfókusz, heti 4 nap",
+  "summary": "Két felsőtest- és egy alsótestnap, plusz egy külön karnap bicepszhajlításokból és tricepsznyújtásokból álló supersetekkel. Egy célzott blokk erejéig a bicepsz és a tricepsz jóval az átlag feletti volument kap, a test többi része normál terhelést."
+ },
+ "pr_bands_anywhere": {
+  "name": "Gumiszalaggal bárhol, heti 3 nap",
+  "summary": "Teljes testes terv egy gumiszalag-készlethez és egy ajtórögzítőhöz, ideális utazáshoz vagy kis szobába. Heti három edzés, gumiszalagos gyakorlatok egyszerű saját testsúlyos mozdulatokkal vegyítve."
+ },
+ "pr_beginner_fat_loss_circuits_3_day": {
+  "name": "Kezdő zsírégető circuitek, heti 3 nap",
+  "summary": "Heti három rövid, teljes testes circuit kézisúlyzóval, paddal és saját testsúllyal, mindegyik könnyű kardiós gyakorlatokkal zárul. Kíméletes kezdés, ami mozgásban tart, és jól kiegészíti a tudatos étkezést."
+ },
+ "pr_beginner_strength": {
+  "name": "Kezdő erőedzés, heti 3 nap",
+  "summary": "Tanuld meg és fejleszd a nagy rudas alapgyakorlatokat heti három teljes testes edzésen, alacsony ismétlésszámú sorozatokkal. Minden edzésen kicsit nő a súly a guggolásban, a nyomásban vagy a húzásban, a többi pedig egyszerű marad."
+ },
+ "pr_beginner_upper_lower_4_day": {
+  "name": "Kezdő Upper/Lower, heti 4 nap",
+  "summary": "Heti két felsőtest- és két alsótest-edzés gépeken, csigán és kézisúlyzóval, így minden izom kétszer kap terhelést egyszerű gyakorlatokkal. Azoknak a kezdőknek, akik heti négy napot tudnak edzeni, és többet szeretnének egy teljes testes tervnél."
+ },
+ "pr_bodyweight_basics": {
+  "name": "Saját testsúlyos alapok, heti 3 nap",
+  "summary": "Tanuld meg a guggolást, a kitörést, a fekvőtámaszt és a húzó mozgásokat saját testsúllyal és egy húzódzkodó rúddal. Heti három rövid edzés, amit otthon vagy egy parkban is megcsinálhatsz."
+ },
+ "pr_bodyweight_progressions_3_day": {
+  "name": "Saját testsúlyos progressziók, heti 3 nap",
+  "summary": "A lépcsőfok az alapok és a haladó calisthenics között: teljes húzódzkodás, tolódzkodás, egylábas guggolás és nehezebb fekvőtámasz-változatok húzódzkodó rúdon és tolódzkodó korláton. Az oldalsó váll és a bicepsz kevesebb közvetlen munkát kap, mert saját testsúllyal kevés módon lehet őket terhelni."
+ },
+ "pr_calisthenics_4_day": {
+  "name": "Haladó calisthenics, heti 4 nap",
+  "summary": "Kemény saját testsúlyos erőedzés húzódzkodó rúdon és tolódzkodó korláton, a kézenállásos fekvőtámasztól és az íjász húzódzkodástól a muscle-upig és a pisztolyguggolásig, gyűrűs alternatívákkal, ha van gyűrűd. Az oldalsó váll kevés közvetlen munkát kap, mert saját testsúllyal kevés módon lehet terhelni."
+ },
+ "pr_dumbbell_push_pull_legs": {
+  "name": "Kézisúlyzós Push Pull Legs, heti 3 nap",
+  "summary": "Egy push-, egy pull- és egy lábnap, csak kézisúlyzókkal és egy paddal. Minden izom heti egy célzott edzést kap, előbb összetett, utána izoláló gyakorlatokkal."
+ },
+ "pr_dumbbell_starter_full_body": {
+  "name": "Kézisúlyzós kezdés: Full Body, heti 3 nap",
+  "summary": "Teljes testes terv kezdőknek, amihez csak egy pár kézisúlyzó és egy pad kell. Minden edzés lábat, nyomást és húzást dolgoztat egyszerű, jól ismételhető gyakorlatokkal."
+ },
+ "pr_dumbbell_upper_lower": {
+  "name": "Kézisúlyzós Upper/Lower, heti 4 nap",
+  "summary": "Heti két felsőtest- és két alsótest-edzés kézisúlyzókkal és paddal, így minden izom kétszer kap terhelést. Teljes otthoni terv, ami előbb az ismétlésszámot, aztán a súlyt növeli."
+ },
+ "pr_glute_focus_4_day": {
+  "name": "Farizomfókusz, heti 4 nap",
+  "summary": "Két alsótestnap hip thrustok, csípőhajlításos gyakorlatok és egylábas munka köré építve, plusz két könnyebb felsőtestnap. A farizom volumene szándékosan jóval egy átlagos program felett van, a felsőtest pedig annyit kap, hogy tovább fejlődjön."
+ },
+ "pr_gym_starter_full_body": {
+  "name": "Edzőtermi kezdés: Full Body, heti 3 nap",
+  "summary": "Heti három teljes testes edzés gépeken, csigán és kézisúlyzóval, minden fő mozgásmintát lefedve. Kiegyensúlyozott első program, hogy kiismerd a termet, és kialakuljon a szokás."
+ },
+ "pr_home_barbell_basics": {
+  "name": "Otthoni rudas alapok, heti 3 nap",
+  "summary": "Guggolás, nyomás, csípőhajlítás és húzás heti három teljes testes edzésen, amelyek kis lépésekben növelik a súlyt. Kell hozzá rúd és tárcsák guggolóállvánnyal, egy pad, egy pár kézisúlyzó és egy húzódzkodó rúd."
+ },
+ "pr_home_gym_upper_lower_4_day": {
+  "name": "Otthoni edzőterem Upper/Lower, heti 4 nap",
+  "summary": "Heti két felsőtest- és két alsótest-edzés otthoni edzőterembe rúddal, állvánnyal, kézisúlyzókkal, paddal és húzódzkodó rúddal. A négy napból hármat nehéz rudas gyakorlat nyit, a többit kézisúlyzós munka egészíti ki."
+ },
+ "pr_hypertrophy_5_day_split": {
+  "name": "Ötnapos hipertrófia split",
+  "summary": "Egy felsőtest- és egy alsótestnap, utána push, pull és láb, így minden izom nagyjából hetente kétszer kap terhelést. Közepes súlyok 6-15 ismétléses tartományban, egyenletes heti emeléssel."
+ },
+ "pr_kettlebell_full_body": {
+  "name": "Kettlebell Full Body, heti 3 nap",
+  "summary": "Swingek, guggolások, nyomások és evezések egy vagy két kettlebell-lel hetente háromszor, és minden mozdulat kézisúlyzóval is megy. A csípő és a törzs kapja a legtöbb munkát, az oldalsó váll és a bicepsz kevesebbet, mint egy edzőtermi programban, mert nincs benne oldalemelés és bicepszhajlítás."
+ },
+ "pr_lean_down_circuits_3_day": {
+  "name": "Szálkásító circuitek, heti 3 nap",
+  "summary": "Kézisúlyzós és saját testsúlyos circuitek rövid pihenőkkel a körök között, hetente háromszor. Pörgős, izzasztó módja az egész test edzésének, ami jól kiegészíti a tudatos étkezést."
+ },
+ "pr_lean_down_circuits_4_day": {
+  "name": "Szálkásító circuitek, heti 4 nap",
+  "summary": "Négy edzőtermi edzés supersetekkel és circuitekkel, rövid pihenőkkel, váltakozó alsótest-, felsőtest- és teljes testes napokkal. Magasan tartja a pulzusodat, miközben továbbra is erőre és izomra edzel."
+ },
+ "pr_minimalist_2_day": {
+  "name": "Minimalista Full Body, heti 2 nap",
+  "summary": "Heti két teljes testes edzőtermi edzés, amely néhány összetett gyakorlattal minden nagy izmot lefed. Szűkös hetekre; a volumen annak az alsó határán van, ami még fejlődést hoz."
+ },
+ "pr_push_pull_legs_3_day": {
+  "name": "Push Pull Legs, heti 3 nap",
+  "summary": "Hetente egy push-, egy pull- és egy lábedzés, mindegyik egy nehéz összetett gyakorlat köré építve, magasabb ismétlésszámú kiegészítőkkel zárva. Elfér egy zsúfolt héten is, és mégis keményen dolgoztat minden izmot."
+ },
+ "pr_push_pull_legs_6_day": {
+  "name": "Push Pull Legs, heti 6 nap",
+  "summary": "Push, pull és láb hetente kétszer: egy nehezebb első kör alacsony ismétlésszámú összetett gyakorlatokkal, és egy második kör több volumennel és izoláló munkával. Tapasztalt edzőknek, akik jól regenerálódnak heti hat edzésből."
+ },
+ "pr_shoulders_back_focus_4_day": {
+  "name": "Váll- és hátfókusz, heti 4 nap",
+  "summary": "Két felsőtestnap evezésekkel, lehúzásokkal, nyomásokkal és emelésekkel az elején, és két alsótestnap, hogy a láb is tovább fejlődjön. A hát és a váll volumene szándékosan egy átlagos program felett van."
+ },
+ "pr_strength_builder_4_day": {
+  "name": "Erőépítő, heti 4 nap",
+  "summary": "Heti négy edzés, mindegyiket a guggolás, a fekvenyomás, a felhúzás vagy a vállból nyomás egyike vezeti, nehéz, 3-5 ismétléses sorozatokkal. Célzott kiegészítő gyakorlatok segítik a nap fő gyakorlatát."
+ },
+ "pr_upper_lower_4_day": {
+  "name": "Upper/Lower, heti 4 nap",
+  "summary": "Heti két felsőtest- és két alsótest-edzés, nehéz összetett gyakorlatokat gépes és csigás munkával párosítva. Kiegyensúlyozott következő lépés, ha a teljes testes edzés már rutinná vált."
+ },
+ "pr_upper_lower_strength": {
+  "name": "Upper/Lower erőedzés, heti 4 nap",
+  "summary": "Egy nehéz felsőtest- és egy nehéz alsótestnapon fekvenyomás, vállból nyomás, guggolás és felhúzás jön 3-6 ismétléses sorozatokban, hosszú pihenőkkel. Utána mindkettőnek van egy volumennapja rokon gyakorlatokkal, 5-10 ismétléses sorozatokban."
+ }
+}

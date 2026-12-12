@@ -1,0 +1,604 @@
+{
+ "ex_kneeling_hip_flexor_stretch": {
+  "name": "Kneeling Hip Flexor Stretch",
+  "aliases": [
+   "Half-Kneeling Hip Flexor Stretch",
+   "Lunge Stretch",
+   "跪姿髖屈肌伸展",
+   "弓箭步伸展",
+   "髂腰肌伸展"
+  ],
+  "setup": [
+   "單膝跪地，另一腳在前方踩穩。",
+   "骨盆後傾，夾緊後腳那側的臀部。"
+  ],
+  "execution": [
+   "髖部稍微往前移，直到後腳髖部前側有伸展感。",
+   "維持並呼吸，再換邊。"
+  ],
+  "mistakes": [
+   "用下背拱起，而不是骨盆後傾。",
+   "身體往前衝太多。"
+  ],
+  "cues": [
+   "骨盆後傾，夾臀"
+  ]
+ },
+ "ex_pigeon_stretch": {
+  "name": "Pigeon Stretch",
+  "aliases": [
+   "Pigeon Pose",
+   "鴿子式",
+   "鴿式伸展"
+  ],
+  "setup": [
+   "從四足跪姿，把一腳膝蓋往前放在同側手腕後方。",
+   "另一腳往後伸直。"
+  ],
+  "execution": [
+   "髖部往地板沉，覺得舒服的話上半身往前腳趴下。",
+   "維持，再換邊。"
+  ],
+  "mistakes": [
+   "硬壓前腳膝蓋到會痛。",
+   "身體倒向一側髖部。"
+  ],
+  "cues": [
+   "髖部正對前方"
+  ],
+  "safety": "前腳膝蓋會痛就退回一點。"
+ },
+ "ex_cat_cow": {
+  "name": "Cat-Cow",
+  "aliases": [
+   "Cat-Camel",
+   "貓牛式",
+   "貓式伸展"
+  ],
+  "setup": [
+   "四足跪姿，手在肩膀正下方，膝蓋在髖部正下方。",
+   "從背部平直開始。"
+  ],
+  "execution": [
+   "背部往天花板拱起，下巴內收。",
+   "接著腹部往下沉，抬起胸口和尾骨。",
+   "在兩個姿勢之間慢慢移動。"
+  ],
+  "mistakes": [
+   "動作太趕。",
+   "只動脖子。"
+  ],
+  "cues": [
+   "一節一節脊椎慢慢動"
+  ]
+ },
+ "ex_standing_hamstring_stretch": {
+  "name": "Standing Hamstring Stretch",
+  "aliases": [
+   "站姿腿後伸展",
+   "站姿大腿後側伸展"
+  ],
+  "setup": [
+   "一腳腳跟放在低台階上，腿伸直。",
+   "站直，雙手扶在髖部。"
+  ],
+  "execution": [
+   "從髖部往前傾，直到大腿後側有伸展感。",
+   "維持，再換邊。"
+  ],
+  "mistakes": [
+   "為了伸更遠而駝背。",
+   "膝蓋用力鎖死。"
+  ],
+  "cues": [
+   "從髖部前傾，不要駝背"
+  ]
+ },
+ "ex_child_s_pose": {
+  "name": "Child's Pose",
+  "aliases": [
+   "Child Pose",
+   "嬰兒式",
+   "孩童式"
+  ],
+  "setup": [
+   "跪姿，雙腳大拇趾併攏、膝蓋分開。",
+   "臀部往腳跟坐。"
+  ],
+  "execution": [
+   "雙手往前爬，胸口往地板放鬆。",
+   "慢慢呼吸，讓氣息進到背部。"
+  ],
+  "mistakes": [
+   "硬把髖部往下壓。",
+   "憋氣。"
+  ],
+  "cues": [
+   "呼吸送到背部"
+  ]
+ },
+ "ex_world_s_greatest_stretch": {
+  "name": "World's Greatest Stretch",
+  "aliases": [
+   "世界最偉大伸展",
+   "最強伸展"
+  ],
+  "setup": [
+   "跨出一個大弓箭步，後腳膝蓋伸直。",
+   "雙手撐在前腳內側的地板上。"
+  ],
+  "execution": [
+   "內側手肘往前腳腳背方向下沉。",
+   "轉身，把那隻手往天花板伸。",
+   "手放回地面，伸直前腳伸展大腿後側，再換邊。"
+  ],
+  "mistakes": [
+   "每個姿勢都匆匆帶過。",
+   "後腳膝蓋彎曲。"
+  ],
+  "cues": [
+   "大弓步，伸展到底"
+  ]
+ },
+ "ex_butterfly_stretch": {
+  "name": "Butterfly Stretch",
+  "aliases": [
+   "Seated Groin Stretch",
+   "蝴蝶式伸展",
+   "坐姿鼠蹊伸展",
+   "蝴蝶坐"
+  ],
+  "setup": [
+   "坐下，雙腳腳掌相對，膝蓋往外打開。",
+   "雙手握住雙腳。"
+  ],
+  "execution": [
+   "坐直，從髖部輕輕往前傾。",
+   "維持並呼吸。"
+  ],
+  "mistakes": [
+   "駝背。",
+   "用力把膝蓋往下壓。"
+  ],
+  "cues": [
+   "坐直，從髖部前傾"
+  ]
+ },
+ "ex_doorway_chest_stretch": {
+  "name": "Doorway Chest Stretch",
+  "aliases": [
+   "Doorway Pec Stretch",
+   "門框胸肌伸展",
+   "門框伸展"
+  ],
+  "setup": [
+   "站在門口，前臂靠在門框上，手肘與肩同高。",
+   "同側腳往前跨一步。"
+  ],
+  "execution": [
+   "胸口輕輕往外轉，直到胸部有伸展感。",
+   "維持，再換邊。"
+  ],
+  "mistakes": [
+   "伸展到肩膀前側會痛。",
+   "聳肩。"
+  ],
+  "cues": [
+   "輕輕轉開"
+  ]
+ },
+ "ex_couch_stretch": {
+  "name": "Couch Stretch",
+  "aliases": [
+   "沙發伸展",
+   "靠牆股四頭伸展"
+  ],
+  "setup": [
+   "背對牆或沙發跪下，一腳小腿往上貼著牆。",
+   "另一腳往前踩，成半跪姿。"
+  ],
+  "execution": [
+   "上半身挺直，夾緊後腳臀部。",
+   "維持，再換邊。"
+  ],
+  "mistakes": [
+   "下背拱起。",
+   "硬撐到無法呼吸的姿勢。"
+  ],
+  "cues": [
+   "上身挺直，臀部出力"
+  ]
+ },
+ "ex_wall_calf_stretch": {
+  "name": "Wall Calf Stretch",
+  "aliases": [
+   "Standing Calf Stretch",
+   "扶牆小腿伸展",
+   "站姿小腿伸展"
+  ],
+  "setup": [
+   "雙手扶牆，一腳往後跨。",
+   "後腳伸直，腳跟踩地。"
+  ],
+  "execution": [
+   "髖部往牆靠，直到小腿有伸展感。",
+   "維持，再換邊。"
+  ],
+  "mistakes": [
+   "後腳腳跟離地。",
+   "後腳腳掌往外轉。"
+  ],
+  "cues": [
+   "腳跟踩地"
+  ]
+ },
+ "ex_90_90_hip_switch": {
+  "name": "90/90 Hip Switch",
+  "aliases": [
+   "90-90 Hip Stretch",
+   "90/90髖部轉換",
+   "90-90髖伸展",
+   "髖部9090"
+  ],
+  "setup": [
+   "坐下，雙膝都彎成 90 度，一腳在前、一腳在側邊。",
+   "坐直，需要的話雙手撐在身後。"
+  ],
+  "execution": [
+   "雙腳不離地，把雙膝轉到另一側。",
+   "每個姿勢都先坐直，再轉回來。"
+  ],
+  "mistakes": [
+   "駝背。",
+   "膝蓋快速甩過去。"
+  ],
+  "cues": [
+   "坐直，慢慢轉"
+  ]
+ },
+ "ex_thoracic_open_book": {
+  "name": "Thoracic Open Book",
+  "aliases": [
+   "Open Book Stretch",
+   "胸椎開書",
+   "開書式伸展",
+   "側躺胸椎旋轉"
+  ],
+  "setup": [
+   "側躺，膝蓋彎成 90 度，雙手往前伸直。",
+   "雙膝併攏貼在地上。"
+  ],
+  "execution": [
+   "上方手臂往身體另一側打開，胸口轉向天花板。",
+   "慢慢回來再重複，然後換邊。"
+  ],
+  "mistakes": [
+   "膝蓋抬起。",
+   "硬把手臂壓到地上。"
+  ],
+  "cues": [
+   "膝蓋貼地，胸口轉開"
+  ]
+ },
+ "ex_wrist_flexor_stretch": {
+  "name": "Wrist Flexor Stretch",
+  "aliases": [
+   "Forearm Flexor Stretch",
+   "手腕屈肌伸展",
+   "前臂內側伸展"
+  ],
+  "setup": [
+   "一手往前伸直，掌心朝上。",
+   "用另一手把手指輕輕往下、往後拉。"
+  ],
+  "execution": [
+   "維持到前臂內側有伸展感。",
+   "換手。"
+  ],
+  "mistakes": [
+   "手肘彎曲。",
+   "拉得太用力。"
+  ],
+  "cues": [
+   "輕輕拉"
+  ]
+ },
+ "ex_wrist_extensor_stretch": {
+  "name": "Wrist Extensor Stretch",
+  "aliases": [
+   "Forearm Extensor Stretch",
+   "手腕伸肌伸展",
+   "前臂外側伸展"
+  ],
+  "setup": [
+   "一手往前伸直，掌心朝下。",
+   "用另一手把手背輕輕往下壓。"
+  ],
+  "execution": [
+   "維持到前臂上側有伸展感。",
+   "換手。"
+  ],
+  "mistakes": [
+   "手肘彎曲。",
+   "壓得太用力。"
+  ],
+  "cues": [
+   "輕輕壓"
+  ]
+ },
+ "ex_arm_circles": {
+  "name": "Arm Circles",
+  "aliases": [
+   "手臂繞圈",
+   "繞臂"
+  ],
+  "setup": [
+   "站直，雙手往兩側平舉到肩膀高度。",
+   "肩膀遠離耳朵。"
+  ],
+  "execution": [
+   "往前畫小圈，慢慢把圈畫大。",
+   "做到一半換方向。"
+  ],
+  "mistakes": [
+   "聳肩。",
+   "手臂亂甩。"
+  ],
+  "cues": [
+   "由小到大"
+  ]
+ },
+ "ex_band_shoulder_pass_through": {
+  "name": "Band Shoulder Pass-Through",
+  "aliases": [
+   "Shoulder Dislocate",
+   "Band Pass-Through",
+   "彈力帶肩繞環",
+   "彈力帶過肩",
+   "肩關節繞環"
+  ],
+  "setup": [
+   "在大腿前方寬握一條輕的彈力帶。",
+   "站直，肋骨下收。"
+  ],
+  "execution": [
+   "手臂伸直，沿著弧線從頭上繞到身後。",
+   "再繞回前方。"
+  ],
+  "mistakes": [
+   "握得太窄。",
+   "下背拱起。"
+  ],
+  "cues": [
+   "寬握，手臂伸直"
+  ]
+ },
+ "ex_frog_stretch": {
+  "name": "Frog Stretch",
+  "aliases": [
+   "青蛙式伸展",
+   "青蛙趴"
+  ],
+  "setup": [
+   "四足跪姿，雙膝往外滑開。",
+   "腳踝與膝蓋保持在同一直線。"
+  ],
+  "execution": [
+   "髖部慢慢往後推，直到大腿內側有伸展感。",
+   "維持並呼吸。"
+  ],
+  "mistakes": [
+   "膝蓋硬開太寬。",
+   "背部拱起。"
+  ],
+  "cues": [
+   "慢慢往後推"
+  ]
+ },
+ "ex_cross_body_shoulder_stretch": {
+  "name": "Cross-Body Shoulder Stretch",
+  "aliases": [
+   "交叉肩膀伸展",
+   "橫拉手臂伸展"
+  ],
+  "setup": [
+   "一手伸直橫過胸前。",
+   "用另一手扶在手肘上方。"
+  ],
+  "execution": [
+   "輕輕把手臂拉近胸口。",
+   "維持，再換手。"
+  ],
+  "mistakes": [
+   "聳肩。",
+   "上半身扭轉。"
+  ],
+  "cues": [
+   "肩膀下沉"
+  ]
+ },
+ "ex_overhead_triceps_stretch": {
+  "name": "Overhead Triceps Stretch",
+  "aliases": [
+   "過頭三頭伸展",
+   "三頭肌伸展"
+  ],
+  "setup": [
+   "一手舉過頭並彎曲手肘，讓手落到頭後。",
+   "用另一手扶住手肘。"
+  ],
+  "execution": [
+   "輕輕把手肘往頭後方拉。",
+   "維持，再換手。"
+  ],
+  "mistakes": [
+   "背部拱起。",
+   "用力拉手肘。"
+  ],
+  "cues": [
+   "輕柔拉伸"
+  ]
+ },
+ "ex_jefferson_curl": {
+  "name": "Jefferson Curl",
+  "aliases": [
+   "傑佛遜捲體",
+   "傑佛遜彎腰"
+  ],
+  "setup": [
+   "站在箱子上，手握一顆很輕的啞鈴。",
+   "雙腿保持伸直。"
+  ],
+  "execution": [
+   "下巴內收，一節一節慢慢往下捲，讓重量降到腳尖以下。",
+   "再慢慢捲回來。"
+  ],
+  "mistakes": [
+   "重量太重。",
+   "動作太趕。"
+  ],
+  "cues": [
+   "慢慢捲"
+  ],
+  "safety": "從徒手或非常輕的重量開始；有背痛或椎間盤問題就跳過，也絕對不要做到力竭。"
+ },
+ "ex_deep_squat_hold": {
+  "name": "Deep Squat Hold",
+  "aliases": [
+   "Squat Hold",
+   "深蹲停留",
+   "深蹲靜態維持",
+   "亞洲蹲"
+  ],
+  "setup": [
+   "雙腳與肩同寬，腳尖稍微朝外。",
+   "需要的話扶著支撐物。"
+  ],
+  "execution": [
+   "腳跟踩地，盡量蹲到最深。",
+   "用手肘把膝蓋往外推，維持住。"
+  ],
+  "mistakes": [
+   "腳跟離地。",
+   "背部垮掉。"
+  ],
+  "cues": [
+   "腳跟踩地，挺胸"
+  ]
+ },
+ "ex_knee_to_wall_ankle_mobilization": {
+  "name": "Knee-to-Wall Ankle Mobilization",
+  "aliases": [
+   "Ankle Dorsiflexion Drill",
+   "膝碰牆踝關節活動",
+   "踝背屈練習"
+  ],
+  "setup": [
+   "面對牆半跪，前腳離牆幾公分。",
+   "腳跟踩地。"
+  ],
+  "execution": [
+   "前腳膝蓋越過腳尖往牆推。",
+   "回來再重複。"
+  ],
+  "mistakes": [
+   "腳跟離地。",
+   "膝蓋往內倒。"
+  ],
+  "cues": [
+   "腳跟踩穩"
+  ]
+ },
+ "ex_cobra_stretch": {
+  "name": "Cobra Stretch",
+  "aliases": [
+   "Cobra Pose",
+   "眼鏡蛇式",
+   "眼鏡蛇伸展"
+  ],
+  "setup": [
+   "趴下，雙手放在肩膀下方。",
+   "髖部貼地。"
+  ],
+  "execution": [
+   "髖部保持貼地，輕輕把胸口推起。",
+   "維持並呼吸。"
+  ],
+  "mistakes": [
+   "聳肩。",
+   "硬撐到下背痛。"
+  ],
+  "cues": [
+   "脊椎拉長"
+  ]
+ },
+ "ex_supine_hamstring_band_stretch": {
+  "name": "Supine Hamstring Band Stretch",
+  "aliases": [
+   "仰臥彈力帶腿後伸展",
+   "躺姿腿後伸展"
+  ],
+  "setup": [
+   "仰躺，彈力帶套在一腳腳掌。",
+   "另一腳平放地面。"
+  ],
+  "execution": [
+   "把套著彈力帶的腳伸直往上抬，直到有伸展感。",
+   "維持，再換邊。"
+  ],
+  "mistakes": [
+   "膝蓋彎曲。",
+   "髖部離地。"
+  ],
+  "cues": [
+   "腿伸直"
+  ]
+ },
+ "ex_lying_spinal_twist": {
+  "name": "Lying Spinal Twist",
+  "aliases": [
+   "Supine Twist",
+   "仰臥脊椎扭轉",
+   "躺姿扭轉"
+  ],
+  "setup": [
+   "仰躺，把一邊膝蓋拉向胸口。",
+   "雙手往兩側張開。"
+  ],
+  "execution": [
+   "讓彎曲的膝蓋倒向身體另一側。",
+   "維持，再換邊。"
+  ],
+  "mistakes": [
+   "肩膀離地。",
+   "硬把膝蓋壓下去。"
+  ],
+  "cues": [
+   "肩膀貼地"
+  ]
+ },
+ "ex_inchworm": {
+  "name": "Inchworm",
+  "aliases": [
+   "Hand Walkout",
+   "尺蠖爬",
+   "毛毛蟲爬",
+   "手走伏地"
+  ],
+  "setup": [
+   "雙腳與髖同寬站直。",
+   "手往地板伸，膝蓋只彎到需要的程度。"
+  ],
+  "execution": [
+   "雙手往前爬到高棒式。",
+   "再爬回來，站起來。"
+  ],
+  "mistakes": [
+   "棒式時腰部塌陷。",
+   "動作太趕。"
+  ],
+  "cues": [
+   "腿盡量伸直"
+  ]
+ }
+}

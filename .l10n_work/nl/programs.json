@@ -1,0 +1,118 @@
+{
+  "pr_30_minute_full_body": {
+    "name": "30 minuten Full Body 3 dagen",
+    "summary": "Drie full-body sessies van ongeveer een halfuur. Elke sessie combineert een onderlichaam- en een bovenlichaamoefening in twee supersets en eindigt met een kort circuit voor schouders, armen of core."
+  },
+  "pr_advanced_hypertrophy_5_day": {
+    "name": "Hypertrofie gevorderd 5 dagen",
+    "summary": "Borst en rug twee keer, benen twee keer met een quadricepsdag en een dag voor hamstrings en billen, plus een eigen sessie voor schouders en armen. Hoog weekvolume met supersets voor ervaren lifters."
+  },
+  "pr_advanced_hypertrophy_6_day": {
+    "name": "Hypertrofie gevorderd 6 dagen",
+    "summary": "Een antagonistensplit die je twee keer per week doorloopt: borst met rug, benen, dan schouders met armen. De tweede borstdag draait om flyes, zodat je duwspieren nooit twee dagen achter elkaar zwaar belast worden."
+  },
+  "pr_arm_focus_4_day": {
+    "name": "Armfocus 4 dagen",
+    "summary": "Twee bovenlichaamdagen en één onderlichaamdag, plus een eigen armdag met supersets van curls en extensions. Biceps en triceps krijgen ruim meer volume dan normaal voor een gericht blok, terwijl de rest van je lichaam een standaard belasting krijgt."
+  },
+  "pr_bands_anywhere": {
+    "name": "Overal met banden 3 dagen",
+    "summary": "Een full-body schema voor een set weerstandsbanden en een deuranker, ideaal op reis of in een kleine ruimte. Drie sessies per week combineren werk met banden met eenvoudige oefeningen met lichaamsgewicht."
+  },
+  "pr_beginner_fat_loss_circuits_3_day": {
+    "name": "Vetverbrandingscircuits voor beginners 3 dagen",
+    "summary": "Drie korte full-body circuits per week met dumbbells, een bank en je eigen lichaamsgewicht, elk afgesloten met lichte cardio-oefeningen. Een rustige start die je in beweging houdt en goed samengaat met verstandig eten."
+  },
+  "pr_beginner_strength": {
+    "name": "Kracht voor beginners 3 dagen",
+    "summary": "Leer de grote barbell-oefeningen en word er sterker in met drie full-body sessies met sets van weinig herhalingen. Elke sessie voeg je wat gewicht toe aan de squat, press of pull, terwijl de rest simpel blijft."
+  },
+  "pr_beginner_upper_lower_4_day": {
+    "name": "Upper/Lower voor beginners 4 dagen",
+    "summary": "Twee bovenlichaam- en twee onderlichaamsessies per week op machines, kabels en dumbbells, zodat elke spier twee keer wordt getraind met eenvoudige oefeningen. Voor beginners die vier dagen kunnen trainen en meer willen dan een full-body schema."
+  },
+  "pr_bodyweight_basics": {
+    "name": "Lichaamsgewicht basis 3 dagen",
+    "summary": "Leer squats, lunges, push-ups en trekoefeningen met je eigen lichaamsgewicht en een optrekstang. Drie korte sessies per week die je thuis of in het park kunt doen."
+  },
+  "pr_bodyweight_progressions_3_day": {
+    "name": "Lichaamsgewicht progressies 3 dagen",
+    "summary": "De stap tussen de basis en gevorderde calisthenics: volledige pull-ups, dips, squats op één been en zwaardere push-upvarianten aan een optrekstang en dipbars. Zijkant schouders en biceps krijgen minder direct werk, omdat je ze met lichaamsgewicht maar op weinig manieren kunt belasten."
+  },
+  "pr_calisthenics_4_day": {
+    "name": "Calisthenics gevorderd 4 dagen",
+    "summary": "Zware krachttraining met lichaamsgewicht aan een optrekstang en dipbars, van handstand push-ups en archer pull-ups tot muscle-ups en pistol squats, met ringen als alternatief als je die hebt. Zijkant schouders krijgen weinig direct werk, omdat je ze met lichaamsgewicht maar op weinig manieren kunt belasten."
+  },
+  "pr_dumbbell_push_pull_legs": {
+    "name": "Dumbbell Push Pull Legs 3 dagen",
+    "summary": "Een push-, een pull- en een beendag met alleen dumbbells en een bank. Elke spier krijgt één gerichte sessie per week, met compound-oefeningen eerst en isolatiewerk daarna."
+  },
+  "pr_dumbbell_starter_full_body": {
+    "name": "Dumbbell starter: Full Body 3 dagen",
+    "summary": "Een full-body schema voor beginners waarvoor je alleen een paar dumbbells en een bank nodig hebt. Elke sessie traint benen, duwen en trekken met eenvoudige, herhaalbare oefeningen."
+  },
+  "pr_dumbbell_upper_lower": {
+    "name": "Dumbbell Upper/Lower 4 dagen",
+    "summary": "Twee bovenlichaam- en twee onderlichaamsessies per week met dumbbells en een bank, zodat elke spier twee keer wordt getraind. Een compleet thuisschema dat eerst in herhalingen en daarna in gewicht opbouwt."
+  },
+  "pr_glute_focus_4_day": {
+    "name": "Billenfocus 4 dagen",
+    "summary": "Twee onderlichaamdagen rond hip thrusts, hinges en eenbenig werk, plus twee lichtere bovenlichaamdagen. Het volume voor de billen ligt bewust ruim boven een standaard programma, terwijl het bovenlichaam genoeg krijgt om vooruit te blijven gaan."
+  },
+  "pr_gym_starter_full_body": {
+    "name": "Gym starter: Full Body 3 dagen",
+    "summary": "Drie full-body sessies per week op machines, kabels en dumbbells, met alle belangrijke bewegingspatronen. Een stabiel eerste programma om de gym te leren kennen en de gewoonte op te bouwen."
+  },
+  "pr_home_barbell_basics": {
+    "name": "Barbell basis thuis 3 dagen",
+    "summary": "Squat, press, hinge en pull in drie full-body sessies per week waarin het gewicht in kleine stappen omhooggaat. Je hebt een barbell met schijven en een squatrek nodig, een bank, een paar dumbbells en een optrekstang."
+  },
+  "pr_home_gym_upper_lower_4_day": {
+    "name": "Thuisgym Upper/Lower 4 dagen",
+    "summary": "Twee bovenlichaam- en twee onderlichaamsessies per week voor een thuisgym met een barbell, een rek, dumbbells, een bank en een optrekstang. Zware barbell-oefeningen openen drie van de vier dagen en dumbbellwerk vult de rest aan."
+  },
+  "pr_hypertrophy_5_day_split": {
+    "name": "Hypertrofie split 5 dagen",
+    "summary": "Een upper- en een lowerdag gevolgd door push, pull en legs, zodat elke spier ongeveer twee keer per week wordt getraind. Gemiddelde gewichten in het bereik van 6-15 herhalingen met een gestage opbouw per week."
+  },
+  "pr_kettlebell_full_body": {
+    "name": "Kettlebell Full Body 3 dagen",
+    "summary": "Swings, squats, presses en rows met één of twee kettlebells, drie keer per week, en elke beweging werkt ook met een dumbbell. Heupen en core krijgen het meeste werk, terwijl zijkant schouders en biceps minder krijgen dan in een gymprogramma, omdat er geen raises of curls in zitten."
+  },
+  "pr_lean_down_circuits_3_day": {
+    "name": "Circuits voor droogtrainen 3 dagen",
+    "summary": "Circuits met dumbbells en lichaamsgewicht met korte rust tussen de rondes, drie keer per week. Een drukke, zweterige manier om je hele lichaam te trainen die goed samengaat met verstandig eten."
+  },
+  "pr_lean_down_circuits_4_day": {
+    "name": "Circuits voor droogtrainen 4 dagen",
+    "summary": "Vier gymsessies met supersets en circuits met korte rust, afwisselend onderlichaam-, bovenlichaam- en full-body dagen. Gemaakt om je hartslag hoog te houden terwijl je blijft trainen voor kracht en spiermassa."
+  },
+  "pr_minimalist_2_day": {
+    "name": "Minimalistisch Full Body 2 dagen",
+    "summary": "Twee full-body gymsessies per week die elke grote spier raken met een handvol compound-oefeningen. Voor weken met weinig tijd: het volume zit aan de onderkant van wat je vooruit laat gaan."
+  },
+  "pr_push_pull_legs_3_day": {
+    "name": "Push Pull Legs 3 dagen",
+    "summary": "Eén push-, één pull- en één beensessie per week, elk rond een zware compound-oefening en afgesloten met accessoires met meer herhalingen. Past bij een drukke week en traint toch elke spier stevig."
+  },
+  "pr_push_pull_legs_6_day": {
+    "name": "Push Pull Legs 6 dagen",
+    "summary": "Push, pull en legs twee keer per week: een zwaardere eerste ronde met compound-oefeningen van weinig herhalingen en een tweede ronde met meer volume en isolatiewerk. Geschreven voor ervaren lifters die goed herstellen van zes sessies."
+  },
+  "pr_shoulders_back_focus_4_day": {
+    "name": "Schouder- en rugfocus 4 dagen",
+    "summary": "Twee upperdagen die openen met rows, pulldowns, presses en raises, en twee lowerdagen om ook de benen vooruit te laten gaan. Het volume voor rug en schouders ligt bewust boven een standaard programma."
+  },
+  "pr_strength_builder_4_day": {
+    "name": "Krachtopbouw 4 dagen",
+    "summary": "Vier sessies per week, elk geleid door de squat, bench press, deadlift of overhead press in zware sets van 3-5. Gericht hulpwerk ondersteunt de hoofdoefening van de dag."
+  },
+  "pr_upper_lower_4_day": {
+    "name": "Upper/Lower 4 dagen",
+    "summary": "Twee bovenlichaam- en twee onderlichaamsessies per week, met zware compound-oefeningen naast werk op machines en kabels. Een gebalanceerde volgende stap zodra full-body training routine voelt."
+  },
+  "pr_upper_lower_strength": {
+    "name": "Upper/Lower kracht 4 dagen",
+    "summary": "Een zware dag voor boven- en onderlichaam zet bench press, overhead press, squat en deadlift in sets van 3-6 met lange rust. Daarna volgt voor elk een volumedag met verwante oefeningen in sets van 5-10."
+  }
+}

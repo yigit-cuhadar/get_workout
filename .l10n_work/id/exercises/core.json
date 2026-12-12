@@ -1,0 +1,1256 @@
+{
+ "ex_plank": {
+  "name": "Plank",
+  "aliases": [
+   "Forearm Plank",
+   "Front Plank",
+   "Elbow Plank",
+   "Plank Siku",
+   "Papan"
+  ],
+  "setup": [
+   "Bertumpu pada lengan bawah dengan siku di bawah bahu.",
+   "Langkahkan kaki ke belakang hingga tubuh membentuk garis lurus dari kepala ke tumit."
+  ],
+  "execution": [
+   "Remas glutes dan kencangkan perut seolah akan ditonjok.",
+   "Tahan posisi sambil bernapas teratur."
+  ],
+  "mistakes": [
+   "Membiarkan pinggul melorot ke lantai.",
+   "Mendorong pinggul terlalu tinggi hingga menungging.",
+   "Menahan napas."
+  ],
+  "cues": [
+   "Rusuk turun, glutes kencang",
+   "Tetap bernapas saat core kencang"
+  ]
+ },
+ "ex_crunch": {
+  "name": "Crunch",
+  "aliases": [
+   "Floor Crunch",
+   "Abdominal Crunch",
+   "Crunch Perut",
+   "Sit Up Setengah"
+  ],
+  "setup": [
+   "Berbaring telentang dengan lutut menekuk dan telapak kaki rata di lantai.",
+   "Letakkan ujung jari di samping kepala atau silangkan lengan di dada."
+  ],
+  "execution": [
+   "Angkat bahu dari lantai dengan membawa rusuk ke arah pinggul.",
+   "Tahan sejenak, lalu turunkan perlahan."
+  ],
+  "mistakes": [
+   "Menarik kepala dengan tangan.",
+   "Mengangkat seluruh punggung dari lantai dengan momentum."
+  ],
+  "cues": [
+   "Rusuk ke pinggul",
+   "Dagu jauh dari dada"
+  ]
+ },
+ "ex_hanging_leg_raise": {
+  "name": "Hanging Leg Raise",
+  "aliases": [
+   "Hanging Straight Leg Raise",
+   "Angkat Kaki Menggantung",
+   "Leg Raise Gantung"
+  ],
+  "setup": [
+   "Bergantung di bar dengan lengan lurus dan kaki rapat.",
+   "Tarik bahu sedikit ke bawah agar tidak berayun."
+  ],
+  "execution": [
+   "Angkat kaki lurus hingga minimal sejajar pinggul, lalu gulung panggul ke atas di posisi atas.",
+   "Turunkan perlahan tanpa berayun."
+  ],
+  "mistakes": [
+   "Mengayunkan badan untuk melempar kaki ke atas.",
+   "Mengangkat hanya dengan fleksor pinggul tanpa menggulung panggul."
+  ],
+  "cues": [
+   "Gulung panggul",
+   "Jangan berayun"
+  ]
+ },
+ "ex_sit_up": {
+  "name": "Sit-Up",
+  "aliases": [
+   "Sit Up",
+   "Bangun Duduk"
+  ],
+  "setup": [
+   "Berbaring telentang dengan lutut menekuk dan telapak kaki rata, dikaitkan bila perlu.",
+   "Silangkan lengan di dada."
+  ],
+  "execution": [
+   "Gulung tulang belakang ke atas hingga dada dekat dengan paha.",
+   "Gulung turun perlahan ruas demi ruas."
+  ],
+  "mistakes": [
+   "Menyentak leher ke depan.",
+   "Menjatuhkan badan ke lantai dengan cepat."
+  ],
+  "cues": [
+   "Gulung naik, gulung turun"
+  ]
+ },
+ "ex_russian_twist": {
+  "name": "Russian Twist",
+  "aliases": [
+   "Russian Twist Perut",
+   "Putar Badan Duduk"
+  ],
+  "setup": [
+   "Duduk dengan lutut menekuk dan condongkan badan ke belakang hingga kira-kira 45 derajat.",
+   "Satukan tangan di depan dada dan angkat kaki jika bisa."
+  ],
+  "execution": [
+   "Putar bahu ke satu sisi, lalu ke sisi lain.",
+   "Jaga dada tetap tegak sepanjang gerakan."
+  ],
+  "mistakes": [
+   "Hanya menggerakkan lengan, bukan badan.",
+   "Punggung membulat."
+  ],
+  "cues": [
+   "Putar bahu",
+   "Dada tegak"
+  ]
+ },
+ "ex_cable_crunch": {
+  "name": "Cable Crunch",
+  "aliases": [
+   "Kneeling Cable Crunch",
+   "Rope Crunch",
+   "Crunch Kabel",
+   "Crunch Kabel Berlutut"
+  ],
+  "setup": [
+   "Pasang tali di pulley atas dan berlutut menghadapnya.",
+   "Pegang tali di samping kepala."
+  ],
+  "execution": [
+   "Crunch ke bawah dengan menggulung rusuk ke arah pinggul.",
+   "Kembali perlahan hingga punggung memanjang."
+  ],
+  "mistakes": [
+   "Duduk ke belakang dan menarik dengan pinggul.",
+   "Menarik dengan lengan."
+  ],
+  "cues": [
+   "Rusuk ke pinggul",
+   "Pinggul diam"
+  ]
+ },
+ "ex_mountain_climber": {
+  "name": "Mountain Climber",
+  "aliases": [
+   "Pendaki Gunung",
+   "Mountain Climbers"
+  ],
+  "setup": [
+   "Mulai dari posisi high plank dengan tangan di bawah bahu.",
+   "Kencangkan core."
+  ],
+  "execution": [
+   "Dorong satu lutut ke arah dada, lalu ganti kaki dengan cepat.",
+   "Jaga pinggul sejajar dan bahu di atas tangan."
+  ],
+  "mistakes": [
+   "Memantulkan pinggul naik-turun.",
+   "Membiarkan bahu mundur di belakang tangan."
+  ],
+  "cues": [
+   "Pinggul rendah, lutut cepat"
+  ]
+ },
+ "ex_side_plank": {
+  "name": "Side Plank",
+  "aliases": [
+   "Plank Samping",
+   "Plank Menyamping"
+  ],
+  "setup": [
+   "Berbaring miring dengan siku di bawah bahu dan kaki bertumpuk.",
+   "Angkat pinggul hingga tubuh membentuk garis lurus."
+  ],
+  "execution": [
+   "Tahan garis itu sambil bernapas teratur.",
+   "Ganti sisi."
+  ],
+  "mistakes": [
+   "Membiarkan pinggul turun.",
+   "Memutar dada ke arah lantai."
+  ],
+  "cues": [
+   "Pinggul tinggi",
+   "Bahu bertumpuk"
+  ]
+ },
+ "ex_bicycle_crunch": {
+  "name": "Bicycle Crunch",
+  "aliases": [
+   "Crunch Sepeda",
+   "Crunch Mengayuh"
+  ],
+  "setup": [
+   "Berbaring telentang dengan tangan ringan di samping kepala.",
+   "Angkat bahu dan bawa lutut ke atas pinggul."
+  ],
+  "execution": [
+   "Putar satu bahu ke arah lutut yang berlawanan saat kaki itu ditarik dan kaki lain diluruskan.",
+   "Ganti sisi dengan ritme stabil."
+  ],
+  "mistakes": [
+   "Menarik kepala dengan tangan.",
+   "Menggerakkan siku, bukan memutar badan."
+  ],
+  "cues": [
+   "Bahu ke lutut, pelan"
+  ]
+ },
+ "ex_ab_wheel_rollout": {
+  "name": "Ab Wheel Rollout",
+  "aliases": [
+   "Kneeling Ab Wheel Rollout",
+   "Ab Roller",
+   "Roda Perut",
+   "Ab Wheel Berlutut"
+  ],
+  "setup": [
+   "Berlutut di matras sambil memegang roda di bawah bahu.",
+   "Tarik panggul ke dalam dan kencangkan core."
+  ],
+  "execution": [
+   "Gulirkan roda ke depan sejauh mungkin tanpa punggung bawah melorot.",
+   "Tarik roda kembali ke posisi awal dengan otot perut."
+  ],
+  "mistakes": [
+   "Membiarkan punggung bawah melengkung.",
+   "Mendorong pinggul ke belakang lebih dulu saat kembali."
+  ],
+  "cues": [
+   "Punggung hollow",
+   "Jarak pendek tidak apa-apa"
+  ],
+  "safety": "Hentikan gulungan sebelum punggung bawah mulai melengkung."
+ },
+ "ex_lying_leg_raise": {
+  "name": "Lying Leg Raise",
+  "aliases": [
+   "Floor Leg Raise",
+   "Angkat Kaki Berbaring",
+   "Leg Raise Lantai"
+  ],
+  "setup": [
+   "Berbaring telentang dengan kaki lurus dan tangan di bawah pinggul atau di samping badan.",
+   "Tekan punggung bawah ke lantai."
+  ],
+  "execution": [
+   "Angkat kaki hingga mengarah ke langit-langit.",
+   "Turunkan perlahan sejauh mungkin selama punggung bawah tetap menempel."
+  ],
+  "mistakes": [
+   "Membiarkan punggung bawah terangkat dari lantai.",
+   "Menjatuhkan kaki dengan cepat."
+  ],
+  "cues": [
+   "Punggung rata",
+   "Turun pelan"
+  ]
+ },
+ "ex_dead_bug": {
+  "name": "Dead Bug",
+  "aliases": [
+   "Dead Bug Telentang",
+   "Latihan Core Dead Bug"
+  ],
+  "setup": [
+   "Berbaring telentang dengan lengan mengarah ke langit-langit.",
+   "Angkat lutut di atas pinggul dengan tulang kering sejajar lantai."
+  ],
+  "execution": [
+   "Turunkan satu lengan ke atas kepala dan kaki yang berlawanan ke arah lantai secara bersamaan.",
+   "Kembali lalu ganti sisi."
+  ],
+  "mistakes": [
+   "Membiarkan punggung bawah terangkat.",
+   "Bergerak terlalu cepat."
+  ],
+  "cues": [
+   "Punggung menempel lantai",
+   "Buang napas saat menjulur"
+  ]
+ },
+ "ex_bird_dog": {
+  "name": "Bird Dog",
+  "aliases": [
+   "Bird Dog Merangkak",
+   "Superman Merangkak"
+  ],
+  "setup": [
+   "Merangkak dengan tangan di bawah bahu dan lutut di bawah pinggul.",
+   "Jaga punggung tetap datar."
+  ],
+  "execution": [
+   "Julurkan satu lengan ke depan dan kaki yang berlawanan ke belakang hingga keduanya sejajar badan.",
+   "Tahan sebentar, kembali, lalu ganti sisi."
+  ],
+  "mistakes": [
+   "Memutar pinggul.",
+   "Melengkungkan punggung bawah agar kaki lebih tinggi."
+  ],
+  "cues": [
+   "Panjang, bukan tinggi",
+   "Pinggul sejajar"
+  ]
+ },
+ "ex_reverse_crunch": {
+  "name": "Reverse Crunch",
+  "aliases": [
+   "Crunch Terbalik",
+   "Crunch Balik"
+  ],
+  "setup": [
+   "Berbaring telentang dengan lengan di samping badan.",
+   "Angkat lutut di atas pinggul, menekuk 90 derajat."
+  ],
+  "execution": [
+   "Angkat pinggul dari lantai dengan membawa lutut ke arah dada.",
+   "Turunkan pinggul perlahan."
+  ],
+  "mistakes": [
+   "Mengayunkan kaki untuk dapat momentum.",
+   "Hanya menggerakkan kaki tanpa mengangkat pinggul."
+  ],
+  "cues": [
+   "Pinggul naik, turun pelan"
+  ]
+ },
+ "ex_flutter_kick": {
+  "name": "Flutter Kick",
+  "aliases": [
+   "Flutter Kicks",
+   "Flutter Kick Perut",
+   "Tendang Kaki Bergantian"
+  ],
+  "setup": [
+   "Berbaring telentang dengan kaki lurus dan tangan di bawah pinggul.",
+   "Angkat tumit beberapa sentimeter dari lantai."
+  ],
+  "execution": [
+   "Gerakkan kaki naik-turun bergantian dengan gerakan kecil dan cepat.",
+   "Jaga punggung bawah tetap menempel."
+  ],
+  "mistakes": [
+   "Membiarkan punggung bawah melengkung.",
+   "Menendang terlalu tinggi."
+  ],
+  "cues": [
+   "Tendangan kecil, punggung rata"
+  ]
+ },
+ "ex_v_up": {
+  "name": "V-Up",
+  "aliases": [
+   "Jackknife Sit-Up",
+   "V Up",
+   "Sit Up Lipat"
+  ],
+  "setup": [
+   "Berbaring rata dengan lengan di atas kepala dan kaki lurus.",
+   "Kencangkan perut."
+  ],
+  "execution": [
+   "Angkat lengan dan kaki bersamaan, julurkan tangan ke arah kaki.",
+   "Turun kembali dengan terkontrol."
+  ],
+  "mistakes": [
+   "Menekuk lutut terlalu banyak.",
+   "Menjatuhkan badan kembali ke lantai."
+  ],
+  "cues": [
+   "Raih ujung kaki"
+  ]
+ },
+ "ex_cable_woodchop": {
+  "name": "Cable Woodchop",
+  "aliases": [
+   "High-to-Low Woodchop",
+   "Cable Wood Chop",
+   "Woodchop Kabel",
+   "Tebang Kayu Kabel"
+  ],
+  "setup": [
+   "Atur pulley di posisi tinggi dan berdiri menyamping.",
+   "Pegang gagang dengan dua tangan di atas bahu yang dekat dengan pulley."
+  ],
+  "execution": [
+   "Tarik gagang ke bawah menyilang badan ke pinggul seberang sambil memutar badan.",
+   "Kembali perlahan."
+  ],
+  "mistakes": [
+   "Menarik hanya dengan lengan.",
+   "Memutar dari punggung bawah, bukan memutar pinggul dan dada."
+  ],
+  "cues": [
+   "Putar dada",
+   "Putar kaki belakang"
+  ]
+ },
+ "ex_cable_pallof_press": {
+  "name": "Cable Pallof Press",
+  "aliases": [
+   "Pallof Press",
+   "Anti-Rotation Press",
+   "Pallof Press Kabel",
+   "Press Anti Rotasi"
+  ],
+  "setup": [
+   "Atur pulley setinggi dada dan berdiri menyamping.",
+   "Pegang gagang di dada dan menjauh hingga kabel tegang."
+  ],
+  "execution": [
+   "Dorong gagang lurus ke depan tanpa membiarkan badan berputar.",
+   "Tahan satu tarikan napas, lalu tarik kembali."
+  ],
+  "mistakes": [
+   "Membiarkan badan berputar ke arah tumpukan beban.",
+   "Berdiri terlalu dekat sehingga tidak ada tegangan."
+  ],
+  "cues": [
+   "Jangan biarkan badan berputar"
+  ]
+ },
+ "ex_hanging_knee_raise": {
+  "name": "Hanging Knee Raise",
+  "aliases": [
+   "Angkat Lutut Menggantung",
+   "Knee Raise Gantung"
+  ],
+  "setup": [
+   "Bergantung di bar dengan lengan lurus.",
+   "Tarik bahu sedikit ke bawah."
+  ],
+  "execution": [
+   "Angkat lutut ke arah dada sambil menggulung panggul ke atas.",
+   "Turunkan perlahan."
+  ],
+  "mistakes": [
+   "Mengayun.",
+   "Mengangkat lutut hanya setinggi pinggul tanpa menggulung panggul."
+  ],
+  "cues": [
+   "Lutut naik, panggul menggulung"
+  ]
+ },
+ "ex_captain_s_chair_knee_raise": {
+  "name": "Captain's Chair Knee Raise",
+  "aliases": [
+   "Vertical Knee Raise",
+   "Knee Raise Captain's Chair",
+   "Angkat Lutut di Kursi Kapten"
+  ],
+  "setup": [
+   "Bertumpu pada lengan bawah di captain's chair atau di antara palang dip.",
+   "Tekan punggung ke bantalan."
+  ],
+  "execution": [
+   "Angkat lutut ke arah dada.",
+   "Turunkan perlahan."
+  ],
+  "mistakes": [
+   "Mengayunkan kaki.",
+   "Bahu terangkat ke telinga."
+  ],
+  "cues": [
+   "Angkat dengan otot perut"
+  ]
+ },
+ "ex_toes_to_bar": {
+  "name": "Toes-to-Bar",
+  "aliases": [
+   "T2B",
+   "Jari Kaki ke Bar",
+   "Toes to Bar Gantung"
+  ],
+  "setup": [
+   "Bergantung di bar dengan lengan lurus, tangan kira-kira selebar bahu.",
+   "Kencangkan core."
+  ],
+  "execution": [
+   "Tekan bar sedikit ke bawah dan angkat kaki hingga menyentuh bar.",
+   "Turunkan perlahan."
+  ],
+  "mistakes": [
+   "Ayunan besar tak terkendali.",
+   "Terlalu banyak menekuk lutut."
+  ],
+  "cues": [
+   "Tekan bar ke bawah",
+   "Kaki ke bar"
+  ]
+ },
+ "ex_decline_crunch": {
+  "name": "Decline Crunch",
+  "aliases": [
+   "Crunch Bench Decline",
+   "Crunch Menurun"
+  ],
+  "setup": [
+   "Berbaring di bench decline dengan kaki dikaitkan di bawah bantalan.",
+   "Silangkan lengan di dada."
+  ],
+  "execution": [
+   "Gulung bahu ke atas hingga punggung atas lepas dari bench.",
+   "Turunkan perlahan."
+  ],
+  "mistakes": [
+   "Menyentak kepala.",
+   "Bangun sampai duduk penuh."
+  ],
+  "cues": [
+   "Gulung, jangan duduk"
+  ]
+ },
+ "ex_hollow_body_hold": {
+  "name": "Hollow Body Hold",
+  "aliases": [
+   "Hollow Hold",
+   "Tahan Hollow",
+   "Hollow Body"
+  ],
+  "setup": [
+   "Berbaring telentang dengan lengan di atas kepala dan kaki lurus.",
+   "Tekan punggung bawah ke lantai."
+  ],
+  "execution": [
+   "Angkat lengan, bahu, dan kaki dari lantai hingga membentuk lengkungan seperti pisang.",
+   "Tahan sambil bernapas teratur."
+  ],
+  "mistakes": [
+   "Membiarkan punggung bawah terangkat.",
+   "Menahan napas."
+  ],
+  "cues": [
+   "Punggung rata, julur panjang"
+  ]
+ },
+ "ex_decline_sit_up": {
+  "name": "Decline Sit-Up",
+  "aliases": [
+   "Weighted Decline Sit-Up",
+   "Sit Up Decline",
+   "Sit Up Bench Menurun"
+  ],
+  "setup": [
+   "Kaitkan kaki di bawah bantalan bench decline.",
+   "Pegang plate di dada untuk beban tambahan bila perlu."
+  ],
+  "execution": [
+   "Gulung ke atas hingga badan tegak.",
+   "Turunkan perlahan ke bench."
+  ],
+  "mistakes": [
+   "Memantul dari bench.",
+   "Menarik dengan leher."
+  ],
+  "cues": [
+   "Pelan saat turun"
+  ]
+ },
+ "ex_machine_crunch": {
+  "name": "Machine Crunch",
+  "aliases": [
+   "Ab Crunch Machine",
+   "Mesin Crunch",
+   "Crunch Mesin Perut"
+  ],
+  "setup": [
+   "Atur kursi dan pegang gagang atau bantalannya.",
+   "Duduk tegak."
+  ],
+  "execution": [
+   "Crunch ke depan dengan menggulung rusuk ke arah pinggul.",
+   "Kembali perlahan."
+  ],
+  "mistakes": [
+   "Menarik dengan lengan.",
+   "Memakai momentum."
+  ],
+  "cues": [
+   "Gulung tulang belakang"
+  ]
+ },
+ "ex_high_plank": {
+  "name": "High Plank",
+  "aliases": [
+   "Straight-Arm Plank",
+   "Push-Up Plank",
+   "Plank Tangan Lurus",
+   "Plank Tinggi"
+  ],
+  "setup": [
+   "Letakkan tangan di bawah bahu dan luruskan lengan.",
+   "Langkahkan kaki ke belakang hingga badan lurus."
+  ],
+  "execution": [
+   "Tahan posisi sambil mengencangkan perut dan meremas glutes.",
+   "Bernapas teratur."
+  ],
+  "mistakes": [
+   "Pinggul melorot.",
+   "Mengunci siku terlalu keras."
+  ],
+  "cues": [
+   "Dorong lantai menjauh"
+  ]
+ },
+ "ex_stability_ball_crunch": {
+  "name": "Stability Ball Crunch",
+  "aliases": [
+   "Swiss Ball Crunch",
+   "Crunch Gym Ball",
+   "Crunch Bola"
+  ],
+  "setup": [
+   "Duduk di stability ball dan langkahkan kaki ke depan hingga bola menopang punggung bawah.",
+   "Biarkan punggung atas melengkung di atas bola."
+  ],
+  "execution": [
+   "Gulung rusuk ke arah pinggul.",
+   "Turun kembali di atas bola dengan perlahan."
+  ],
+  "mistakes": [
+   "Menggulirkan bola alih-alih melakukan crunch.",
+   "Menarik kepala."
+  ],
+  "cues": [
+   "Regang, lalu crunch"
+  ]
+ },
+ "ex_l_sit": {
+  "name": "L-Sit",
+  "aliases": [
+   "L-Sit Hold",
+   "L Sit",
+   "Tahan L Sit"
+  ],
+  "setup": [
+   "Pegang palang dip atau parallette dengan lengan lurus.",
+   "Tekan ke bawah hingga bahu jauh dari telinga."
+  ],
+  "execution": [
+   "Angkat kaki lurus di depanmu hingga sejajar pinggul.",
+   "Tahan selama waktu yang ditentukan."
+  ],
+  "mistakes": [
+   "Menekuk lutut.",
+   "Membiarkan bahu terangkat."
+  ],
+  "cues": [
+   "Tekan ke bawah, kaki panjang"
+  ]
+ },
+ "ex_dragon_flag": {
+  "name": "Dragon Flag",
+  "aliases": [
+   "Dragon Flag Bruce Lee",
+   "Dragon Flag di Bench"
+  ],
+  "setup": [
+   "Berbaring di bench dan pegang bench di belakang kepala.",
+   "Angkat kaki dan pinggul hingga berat badan bertumpu di punggung atas."
+  ],
+  "execution": [
+   "Turunkan badan yang lurus perlahan ke arah bench, menekuk hanya di bahu.",
+   "Angkat kembali tanpa menekuk pinggul."
+  ],
+  "mistakes": [
+   "Menekuk pinggul.",
+   "Melengkungkan punggung bawah."
+  ],
+  "cues": [
+   "Badan lurus",
+   "Turun pelan"
+  ],
+  "safety": "Pelajari versi negatif dulu; gerakan ini membebani punggung bawah dengan berat jika teknikmu rusak."
+ },
+ "ex_dumbbell_side_bend": {
+  "name": "Dumbbell Side Bend",
+  "aliases": [
+   "Tekuk Samping Dumbbell",
+   "Side Bend Dumbel"
+  ],
+  "setup": [
+   "Berdiri tegak dengan dumbbell di satu tangan di samping badan.",
+   "Letakkan tangan lain di pinggang."
+  ],
+  "execution": [
+   "Tekuk badan ke samping ke arah dumbbell.",
+   "Kembali tegak menggunakan sisi pinggang yang berlawanan."
+  ],
+  "mistakes": [
+   "Mencondongkan badan ke depan atau ke belakang.",
+   "Memegang dumbbell di kedua tangan, yang membuat bebannya saling meniadakan."
+  ],
+  "cues": [
+   "Lurus dari sisi ke sisi"
+  ]
+ },
+ "ex_heel_touch": {
+  "name": "Heel Touch",
+  "aliases": [
+   "Alternating Heel Touch",
+   "Sentuh Tumit",
+   "Heel Touch Bergantian"
+  ],
+  "setup": [
+   "Berbaring telentang dengan lutut menekuk dan kaki rata, sedikit lebih lebar dari pinggul.",
+   "Angkat bahu sedikit dari lantai."
+  ],
+  "execution": [
+   "Julurkan satu tangan ke tumit di sisi yang sama dengan menekuk badan ke samping.",
+   "Ganti sisi."
+  ],
+  "mistakes": [
+   "Membiarkan kepala jatuh kembali ke lantai.",
+   "Menarik leher."
+  ],
+  "cues": [
+   "Kiri-kanan, bahu terangkat"
+  ]
+ },
+ "ex_plank_shoulder_tap": {
+  "name": "Plank Shoulder Tap",
+  "aliases": [
+   "Plank Tepuk Bahu",
+   "Shoulder Tap Plank"
+  ],
+  "setup": [
+   "Mulai dari high plank dengan kaki sedikit lebih lebar dari pinggul.",
+   "Kencangkan core."
+  ],
+  "execution": [
+   "Angkat satu tangan dan sentuh bahu yang berlawanan.",
+   "Ganti tangan tanpa membiarkan pinggul bergoyang."
+  ],
+  "mistakes": [
+   "Pinggul bergoyang ke kiri-kanan.",
+   "Terburu-buru."
+  ],
+  "cues": [
+   "Pinggul diam"
+  ]
+ },
+ "ex_landmine_rotation": {
+  "name": "Landmine Rotation",
+  "aliases": [
+   "Landmine 180",
+   "Landmine Rainbow",
+   "Rotasi Landmine",
+   "Landmine Pelangi"
+  ],
+  "setup": [
+   "Berdiri menghadap bar landmine dan pegang ujungnya dengan dua tangan, lengan lurus di depan kira-kira setinggi kepala.",
+   "Buka kaki lebih lebar dari pinggul."
+  ],
+  "execution": [
+   "Turunkan bar dalam busur ke satu pinggul sambil memutar badan dan kaki.",
+   "Bawa kembali melewati atas ke sisi lain."
+  ],
+  "mistakes": [
+   "Menekuk lengan.",
+   "Memutar hanya dari punggung bawah."
+  ],
+  "cues": [
+   "Lengan panjang",
+   "Putar kaki"
+  ]
+ },
+ "ex_lying_windshield_wiper": {
+  "name": "Lying Windshield Wiper",
+  "aliases": [
+   "Wiper Berbaring",
+   "Putar Kaki Berbaring"
+  ],
+  "setup": [
+   "Berbaring telentang dengan lengan terbuka lebar dan kaki terangkat lurus ke atas.",
+   "Tekan bahu ke lantai."
+  ],
+  "execution": [
+   "Turunkan kaki ke satu sisi sambil menjaga kedua bahu tetap menempel.",
+   "Bawa kembali ke tengah lalu ke sisi lain."
+  ],
+  "mistakes": [
+   "Membiarkan bahu terangkat.",
+   "Menjatuhkan kaki dengan cepat."
+  ],
+  "cues": [
+   "Bahu terkunci"
+  ]
+ },
+ "ex_side_plank_hip_dip": {
+  "name": "Side Plank Hip Dip",
+  "aliases": [
+   "Plank Samping Turun Pinggul",
+   "Hip Dip Plank Samping"
+  ],
+  "setup": [
+   "Ambil posisi side plank di atas lengan bawah dengan kaki bertumpuk.",
+   "Angkat pinggul hingga membentuk garis lurus."
+  ],
+  "execution": [
+   "Turunkan pinggul ke arah lantai tanpa menyentuhnya.",
+   "Angkat kembali hingga di atas garis."
+  ],
+  "mistakes": [
+   "Memutar dada.",
+   "Bergerak cepat."
+  ],
+  "cues": [
+   "Turun pelan, naik tinggi"
+  ]
+ },
+ "ex_weighted_plank": {
+  "name": "Weighted Plank",
+  "aliases": [
+   "Plank Beban",
+   "Plank dengan Plate"
+  ],
+  "setup": [
+   "Ambil posisi plank di atas lengan bawah.",
+   "Minta partner meletakkan plate di punggung atasmu, di bawah leher."
+  ],
+  "execution": [
+   "Tahan badan lurus selama waktu yang ditentukan.",
+   "Minta plate diangkat sebelum kamu turun."
+  ],
+  "mistakes": [
+   "Melorot karena beban.",
+   "Meletakkan plate di punggung bawah."
+  ],
+  "cues": [
+   "Kencang seperti plank biasa, hanya lebih berat"
+  ]
+ },
+ "ex_kneeling_side_plank": {
+  "name": "Kneeling Side Plank",
+  "aliases": [
+   "Modified Side Plank",
+   "Plank Samping Berlutut",
+   "Plank Samping Lutut"
+  ],
+  "setup": [
+   "Berbaring miring di atas lengan bawah dengan lutut menekuk ke belakang.",
+   "Sejajarkan kepala, pinggul, dan lutut."
+  ],
+  "execution": [
+   "Angkat pinggul dan tahan garisnya.",
+   "Ganti sisi."
+  ],
+  "mistakes": [
+   "Membiarkan pinggul turun.",
+   "Berguling ke depan."
+  ],
+  "cues": [
+   "Pinggul naik"
+  ]
+ },
+ "ex_band_pallof_press": {
+  "name": "Band Pallof Press",
+  "aliases": [
+   "Pallof Press Band",
+   "Press Anti Rotasi Band"
+  ],
+  "setup": [
+   "Kaitkan band setinggi dada dan berdiri menyamping.",
+   "Pegang di dada dan menjauh hingga band tegang."
+  ],
+  "execution": [
+   "Dorong tangan lurus ke depan dan tahan satu tarikan napas.",
+   "Tarik kembali tanpa berputar."
+  ],
+  "mistakes": [
+   "Berputar ke arah titik jangkar.",
+   "Condong menjauh."
+  ],
+  "cues": [
+   "Tetap menghadap lurus"
+  ]
+ },
+ "ex_standing_ab_wheel_rollout": {
+  "name": "Standing Ab Wheel Rollout",
+  "aliases": [
+   "Ab Wheel Berdiri",
+   "Roda Perut Berdiri"
+  ],
+  "setup": [
+   "Berdiri dengan kaki selebar pinggul dan letakkan roda di lantai di depan kaki.",
+   "Tekuk pinggul untuk memegangnya."
+  ],
+  "execution": [
+   "Gulirkan ke depan hingga badan hampir sejajar lantai.",
+   "Tarik kembali ke awal tanpa menekuk pinggul lebih dulu."
+  ],
+  "mistakes": [
+   "Membiarkan punggung bawah melorot.",
+   "Menggulir lebih jauh dari yang bisa kamu tarik kembali."
+  ],
+  "cues": [
+   "Badan hollow sepanjang gerakan"
+  ],
+  "safety": "Kuasai rollout berlutut penuh dulu; variasi ini membebani punggung bawah dengan berat."
+ },
+ "ex_rotary_torso_machine": {
+  "name": "Rotary Torso Machine",
+  "aliases": [
+   "Seated Torso Rotation",
+   "Mesin Rotasi Badan",
+   "Putar Badan Mesin"
+  ],
+  "setup": [
+   "Duduk di mesin dan kunci kaki di tempatnya.",
+   "Pegang gagang dengan dada menempel di bantalan."
+  ],
+  "execution": [
+   "Putar badan ke satu sisi melawan beban.",
+   "Kembali perlahan dan selesaikan set sebelum ganti sisi."
+  ],
+  "mistakes": [
+   "Memutar terlalu cepat.",
+   "Rentang gerakan yang membuat punggung bawah sakit."
+  ],
+  "cues": [
+   "Putaran pelan"
+  ]
+ },
+ "ex_hanging_windshield_wiper": {
+  "name": "Hanging Windshield Wiper",
+  "aliases": [
+   "Wiper Menggantung",
+   "Putar Kaki Menggantung"
+  ],
+  "setup": [
+   "Bergantung di bar dan angkat kaki lurus hingga dekat bar.",
+   "Tahan posisi atas."
+  ],
+  "execution": [
+   "Putar kaki ke satu sisi, lalu ke sisi lain, seperti wiper kaca mobil.",
+   "Jaga badan atas tetap stabil."
+  ],
+  "mistakes": [
+   "Mengayun.",
+   "Menekuk lutut."
+  ],
+  "cues": [
+   "Kaki di atas, putar pelan"
+  ]
+ },
+ "ex_plate_russian_twist": {
+  "name": "Plate Russian Twist",
+  "aliases": [
+   "Weighted Russian Twist",
+   "Russian Twist Plate",
+   "Russian Twist Beban"
+  ],
+  "setup": [
+   "Duduk dengan lutut menekuk dan pegang plate di depan dada.",
+   "Condongkan badan ke belakang sekitar 45 derajat."
+  ],
+  "execution": [
+   "Putar plate ke satu sisi, lalu ke sisi lain.",
+   "Jaga dada tetap tegak."
+  ],
+  "mistakes": [
+   "Hanya menggerakkan lengan.",
+   "Punggung membulat."
+  ],
+  "cues": [
+   "Putar dada"
+  ]
+ },
+ "ex_band_woodchop": {
+  "name": "Band Woodchop",
+  "aliases": [
+   "Woodchop Band",
+   "Tebang Kayu Resistance Band"
+  ],
+  "setup": [
+   "Kaitkan band di tempat tinggi dan berdiri menyamping.",
+   "Pegang dengan dua tangan di atas bahu yang dekat dengan titik jangkar."
+  ],
+  "execution": [
+   "Tarik ke bawah menyilang ke pinggul seberang sambil memutar dada.",
+   "Kembali perlahan."
+  ],
+  "mistakes": [
+   "Menarik hanya dengan lengan.",
+   "Punggung membulat."
+  ],
+  "cues": [
+   "Putar dada"
+  ]
+ },
+ "ex_low_to_high_cable_woodchop": {
+  "name": "Low-to-High Cable Woodchop",
+  "aliases": [
+   "Reverse Woodchop",
+   "Cable Lift",
+   "Woodchop Bawah ke Atas",
+   "Woodchop Kabel Terbalik"
+  ],
+  "setup": [
+   "Atur pulley di posisi rendah dan berdiri menyamping.",
+   "Pegang gagang dengan dua tangan di dekat pinggul yang dekat dengan pulley."
+  ],
+  "execution": [
+   "Tarik gagang ke atas menyilang badan hingga di atas bahu seberang.",
+   "Kembali perlahan."
+  ],
+  "mistakes": [
+   "Mengangkat hanya dengan lengan.",
+   "Memutar punggung bawah."
+  ],
+  "cues": [
+   "Dorong dengan pinggul"
+  ]
+ },
+ "ex_stability_ball_rollout": {
+  "name": "Stability Ball Rollout",
+  "aliases": [
+   "Swiss Ball Rollout",
+   "Rollout Gym Ball",
+   "Rollout Bola"
+  ],
+  "setup": [
+   "Berlutut di belakang stability ball dengan lengan bawah di atasnya.",
+   "Kencangkan core dengan badan lurus dari lutut ke kepala."
+  ],
+  "execution": [
+   "Gulirkan bola ke depan dengan lengan bawah hingga badan terentang.",
+   "Tarik kembali ke posisi awal."
+  ],
+  "mistakes": [
+   "Melengkungkan punggung.",
+   "Menekuk pinggul."
+  ],
+  "cues": [
+   "Garis lurus"
+  ]
+ },
+ "ex_ab_wheel_wall_rollout": {
+  "name": "Ab Wheel Wall Rollout",
+  "aliases": [
+   "Ab Wheel ke Dinding",
+   "Roda Perut dengan Dinding"
+  ],
+  "setup": [
+   "Berlutut menghadap dinding dengan ab wheel di antara kamu dan dinding.",
+   "Atur jaraknya agar roda berhenti di rentang yang bisa kamu kontrol."
+  ],
+  "execution": [
+   "Gulirkan ke depan hingga roda menyentuh dinding.",
+   "Tarik kembali ke posisi awal."
+  ],
+  "mistakes": [
+   "Membiarkan punggung melorot.",
+   "Terburu-buru."
+  ],
+  "cues": [
+   "Dinding menentukan jarak"
+  ]
+ },
+ "ex_ab_wheel_diagonal_rollout": {
+  "name": "Ab Wheel Diagonal Rollout",
+  "aliases": [
+   "Oblique Rollout",
+   "Ab Wheel Diagonal",
+   "Roda Perut Menyamping"
+  ],
+  "setup": [
+   "Berlutut sambil memegang ab wheel di bawah bahu.",
+   "Kencangkan badan dengan panggul ditarik ke dalam."
+  ],
+  "execution": [
+   "Gulirkan roda ke depan dan serong ke satu sisi.",
+   "Tarik kembali lalu ulangi ke sisi lain."
+  ],
+  "mistakes": [
+   "Memutar pinggul.",
+   "Membiarkan punggung melorot."
+  ],
+  "cues": [
+   "Punggung hollow"
+  ]
+ },
+ "ex_stir_the_pot": {
+  "name": "Stir the Pot",
+  "aliases": [
+   "Stir the Pot Gym Ball",
+   "Putar Lengan di Gym Ball"
+  ],
+  "setup": [
+   "Letakkan lengan bawah di stability ball dan langkahkan kaki ke belakang ke posisi plank.",
+   "Buka kaki sedikit lebih lebar dari pinggul."
+  ],
+  "execution": [
+   "Gerakkan lengan bawah dalam lingkaran kecil seperti mengaduk panci.",
+   "Ganti arah di tengah set."
+  ],
+  "mistakes": [
+   "Membiarkan pinggul melorot.",
+   "Membuat lingkaran terlalu besar."
+  ],
+  "cues": [
+   "Lingkaran kecil, pinggul diam"
+  ]
+ },
+ "ex_stability_ball_knee_tuck": {
+  "name": "Stability Ball Knee Tuck",
+  "aliases": [
+   "Ball Jackknife",
+   "Tarik Lutut Gym Ball",
+   "Knee Tuck Bola"
+  ],
+  "setup": [
+   "Letakkan tulang kering di stability ball dan tangan di lantai dalam posisi push-up.",
+   "Kencangkan badan hingga lurus."
+  ],
+  "execution": [
+   "Tarik lutut ke arah dada sambil menggulirkan bola ke depan.",
+   "Gulirkan kembali ke posisi awal."
+  ],
+  "mistakes": [
+   "Pinggul melorot.",
+   "Membiarkan bahu mundur di belakang tangan."
+  ],
+  "cues": [
+   "Lutut ke dada"
+  ]
+ },
+ "ex_suspension_trainer_knee_tuck": {
+  "name": "Suspension Trainer Knee Tuck",
+  "aliases": [
+   "TRX Knee Tuck",
+   "TRX Crunch",
+   "Knee Tuck TRX",
+   "Tarik Lutut Tali Suspensi"
+  ],
+  "setup": [
+   "Masukkan kaki ke pijakan tali dengan wajah menghadap lantai.",
+   "Berjalan dengan tangan ke posisi push-up."
+  ],
+  "execution": [
+   "Tarik lutut ke arah dada.",
+   "Luruskan kembali ke posisi plank."
+  ],
+  "mistakes": [
+   "Membiarkan pinggul melorot.",
+   "Mengayun."
+  ],
+  "cues": [
+   "Tarikan halus"
+  ]
+ },
+ "ex_stability_ball_pike": {
+  "name": "Stability Ball Pike",
+  "aliases": [
+   "Pike Gym Ball",
+   "Pike Bola"
+  ],
+  "setup": [
+   "Letakkan tulang kering di stability ball dalam posisi push-up.",
+   "Kencangkan core."
+  ],
+  "execution": [
+   "Angkat pinggul tinggi sambil menggulirkan bola ke arah tangan dengan kaki lurus.",
+   "Turun kembali ke posisi plank."
+  ],
+  "mistakes": [
+   "Menekuk lutut.",
+   "Bahu ambruk."
+  ],
+  "cues": [
+   "Pinggul ke langit-langit"
+  ]
+ },
+ "ex_suspension_trainer_pike": {
+  "name": "Suspension Trainer Pike",
+  "aliases": [
+   "TRX Pike",
+   "Pike Tali Suspensi",
+   "Pike Suspension"
+  ],
+  "setup": [
+   "Masukkan kaki ke pijakan tali dengan wajah menghadap lantai.",
+   "Berjalan dengan tangan ke posisi push-up."
+  ],
+  "execution": [
+   "Angkat pinggul ke arah langit-langit dengan kaki tetap lurus.",
+   "Turun kembali ke posisi plank."
+  ],
+  "mistakes": [
+   "Menekuk lutut.",
+   "Melorot di posisi bawah."
+  ],
+  "cues": [
+   "Pinggul tinggi, kaki lurus"
+  ]
+ },
+ "ex_ghd_sit_up": {
+  "name": "GHD Sit-Up",
+  "aliases": [
+   "Glute-Ham Developer Sit-Up",
+   "Sit Up GHD",
+   "Sit Up Mesin GHD"
+  ],
+  "setup": [
+   "Duduk di bantalan GHD menghadap pijakan kaki dengan pinggul sedikit melewati tepi belakang bantalan.",
+   "Kunci kaki di bawah roller dengan lutut sedikit menekuk."
+  ],
+  "execution": [
+   "Condongkan badan ke belakang dengan terkontrol hingga kira-kira sejajar lantai.",
+   "Luruskan lutut dengan cepat dan gulung badan ke atas hingga duduk tegak.",
+   "Julurkan tangan ke arah pijakan kaki, lalu turun lagi."
+  ],
+  "mistakes": [
+   "Turun jauh di bawah sejajar di sesi-sesi awal.",
+   "Membiarkan punggung bawah melorot di posisi bawah."
+  ],
+  "cues": [
+   "Condong ke belakang terkontrol",
+   "Luruskan lutut lalu gulung"
+  ],
+  "safety": "Mulai dengan rentang pendek dan sedikit rep; gerakan ini awalnya bikin sangat pegal dan membebani fleksor pinggul."
+ },
+ "ex_45_degree_side_bend": {
+  "name": "45-Degree Side Bend",
+  "aliases": [
+   "Back Extension Side Bend",
+   "Hyperextension Side Bend",
+   "Side Bend Hyperextension",
+   "Tekuk Samping 45 Derajat"
+  ],
+  "setup": [
+   "Berdiri menyamping di bench back extension 45 derajat dengan pinggul menempel di bantalan.",
+   "Kaitkan kaki di bawah bantalan kaki dan silangkan lengan di dada, atau peluk plate."
+  ],
+  "execution": [
+   "Tekuk badan ke samping ke arah lantai hingga sisi atas terasa teregang.",
+   "Angkat badan kembali hingga tubuh membentuk garis lurus.",
+   "Selesaikan set, lalu ganti sisi."
+  ],
+  "mistakes": [
+   "Memutar badan ke arah lantai.",
+   "Memantul keluar dari posisi bawah."
+  ],
+  "cues": [
+   "Lurus dari sisi ke sisi",
+   "Angkat dengan sisi atas"
+  ]
+ }
+}

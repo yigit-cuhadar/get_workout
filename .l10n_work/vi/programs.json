@@ -1,0 +1,118 @@
+{
+  "pr_30_minute_full_body": {
+    "name": "Full Body 30 phút 3 buổi/tuần",
+    "summary": "Ba buổi tập toàn thân gói gọn trong khoảng nửa tiếng. Mỗi buổi ghép một bài thân dưới với một bài thân trên thành hai superset, rồi kết thúc bằng một circuit ngắn cho vai, tay hoặc core."
+  },
+  "pr_advanced_hypertrophy_5_day": {
+    "name": "Tăng cơ nâng cao 5 buổi/tuần",
+    "summary": "Ngực và lưng hai lần, chân hai lần với một ngày đùi trước và một ngày đùi sau và mông, cùng một buổi riêng cho vai và tay. Khối lượng tập hằng tuần cao với superset, dành cho người tập có kinh nghiệm."
+  },
+  "pr_advanced_hypertrophy_6_day": {
+    "name": "Tăng cơ nâng cao 6 buổi/tuần",
+    "summary": "Lịch chia cặp cơ đối kháng, lặp hai lần mỗi tuần: ngực với lưng, chân, rồi vai với tay. Ngày ngực thứ hai thiên về bài fly, nên các nhóm cơ đẩy không bao giờ phải chịu tạ nặng hai ngày liền."
+  },
+  "pr_arm_focus_4_day": {
+    "name": "Tập trung tay 4 buổi/tuần",
+    "summary": "Hai ngày thân trên và một ngày thân dưới, cùng một ngày tay riêng với các superset curl và extension. Tay trước và tay sau nhận khối lượng cao hơn hẳn mức thông thường trong một giai đoạn tập trung, còn phần còn lại của cơ thể giữ mức tập tiêu chuẩn."
+  },
+  "pr_bands_anywhere": {
+    "name": "Dây kháng lực mọi nơi 3 buổi/tuần",
+    "summary": "Kế hoạch toàn thân cho một bộ dây kháng lực và móc gắn cửa, lý tưởng khi đi du lịch hoặc ở phòng nhỏ. Ba buổi mỗi tuần kết hợp bài tập với dây và các động tác trọng lượng cơ thể đơn giản."
+  },
+  "pr_beginner_fat_loss_circuits_3_day": {
+    "name": "Circuit giảm mỡ cho người mới 3 buổi/tuần",
+    "summary": "Ba circuit toàn thân ngắn mỗi tuần với tạ đơn, ghế tập và trọng lượng cơ thể, mỗi buổi kết thúc bằng vài động tác cardio nhẹ. Khởi đầu nhẹ nhàng giúp bạn luôn vận động và rất hợp với chế độ ăn hợp lý."
+  },
+  "pr_beginner_strength": {
+    "name": "Sức mạnh cho người mới 3 buổi/tuần",
+    "summary": "Học và tiến bộ ở các bài tạ đòn chính qua ba buổi toàn thân với set ít rep. Mỗi buổi tăng một chút tạ cho squat, press hoặc pull, còn lại giữ đơn giản."
+  },
+  "pr_beginner_upper_lower_4_day": {
+    "name": "Upper/Lower cho người mới 4 buổi/tuần",
+    "summary": "Hai buổi thân trên và hai buổi thân dưới mỗi tuần với máy, cáp và tạ đơn, để mọi nhóm cơ được tập hai lần bằng các bài đơn giản. Dành cho người mới có thể tập bốn ngày và muốn nhiều hơn một kế hoạch toàn thân."
+  },
+  "pr_bodyweight_basics": {
+    "name": "Trọng lượng cơ thể cơ bản 3 buổi/tuần",
+    "summary": "Học squat, lunge, chống đẩy và các động tác kéo với trọng lượng cơ thể và một xà đơn. Ba buổi ngắn mỗi tuần, tập được ở nhà hoặc ngoài công viên."
+  },
+  "pr_bodyweight_progressions_3_day": {
+    "name": "Trọng lượng cơ thể nâng bậc 3 buổi/tuần",
+    "summary": "Bước chuyển giữa cơ bản và calisthenics nâng cao: hít xà trọn vẹn, dip, squat một chân và các biến thể chống đẩy khó hơn trên xà đơn và xà kép. Vai giữa và tay trước được tập trực tiếp ít hơn, vì tập trọng lượng cơ thể có ít cách để tạo tải cho chúng."
+  },
+  "pr_calisthenics_4_day": {
+    "name": "Calisthenics nâng cao 4 buổi/tuần",
+    "summary": "Sức mạnh trọng lượng cơ thể ở mức khó trên xà đơn và xà kép, từ chống đẩy trồng chuối và hít xà archer đến muscle-up và pistol squat, với vòng treo làm lựa chọn thay thế nếu bạn có. Vai giữa được tập trực tiếp ít, vì tập trọng lượng cơ thể có ít cách để tạo tải cho chúng."
+  },
+  "pr_dumbbell_push_pull_legs": {
+    "name": "Push Pull Legs tạ đơn 3 buổi/tuần",
+    "summary": "Một ngày push, một ngày pull và một ngày chân, chỉ cần tạ đơn và ghế tập. Mỗi nhóm cơ có một buổi tập trung mỗi tuần, bài đa khớp trước và bài cô lập sau."
+  },
+  "pr_dumbbell_starter_full_body": {
+    "name": "Khởi đầu với tạ đơn: Full Body 3 buổi/tuần",
+    "summary": "Kế hoạch toàn thân cho người mới, chỉ cần một đôi tạ đơn và ghế tập. Mỗi buổi tập chân, đẩy và kéo với các bài đơn giản, dễ lặp lại."
+  },
+  "pr_dumbbell_upper_lower": {
+    "name": "Upper/Lower tạ đơn 4 buổi/tuần",
+    "summary": "Hai buổi thân trên và hai buổi thân dưới mỗi tuần với tạ đơn và ghế tập, để mọi nhóm cơ được tập hai lần. Kế hoạch tập tại nhà trọn vẹn, tăng tiến bằng số rep trước rồi đến mức tạ."
+  },
+  "pr_glute_focus_4_day": {
+    "name": "Tập trung mông 4 buổi/tuần",
+    "summary": "Hai ngày thân dưới xoay quanh hip thrust, hinge và bài một chân, cùng hai ngày thân trên nhẹ hơn. Khối lượng cho mông được đặt cao hơn hẳn chương trình tiêu chuẩn một cách có chủ đích, trong khi thân trên vẫn đủ để tiếp tục tiến bộ."
+  },
+  "pr_gym_starter_full_body": {
+    "name": "Khởi đầu phòng gym: Full Body 3 buổi/tuần",
+    "summary": "Ba buổi toàn thân mỗi tuần với máy, cáp và tạ đơn, bao quát mọi kiểu chuyển động chính. Chương trình đầu tiên vững chắc để làm quen phòng gym và tạo thói quen."
+  },
+  "pr_home_barbell_basics": {
+    "name": "Tạ đòn cơ bản tại nhà 3 buổi/tuần",
+    "summary": "Squat, press, hinge và pull trong ba buổi toàn thân mỗi tuần, tăng tạ từng bước nhỏ. Bạn cần tạ đòn và bánh tạ cùng giá squat, ghế tập, một đôi tạ đơn và xà đơn."
+  },
+  "pr_home_gym_upper_lower_4_day": {
+    "name": "Upper/Lower phòng tập tại nhà 4 buổi/tuần",
+    "summary": "Hai buổi thân trên và hai buổi thân dưới mỗi tuần cho phòng tập tại nhà có tạ đòn, giá squat, tạ đơn, ghế tập và xà đơn. Các bài tạ đòn nặng dẫn đầu ba trong bốn ngày, tạ đơn bổ sung phần còn lại."
+  },
+  "pr_hypertrophy_5_day_split": {
+    "name": "Lịch tăng cơ 5 buổi/tuần",
+    "summary": "Một ngày thân trên và một ngày thân dưới, tiếp theo là push, pull và chân, để mọi nhóm cơ được tập khoảng hai lần mỗi tuần. Mức tạ vừa phải trong khoảng 6-15 rep, tăng đều đặn mỗi tuần."
+  },
+  "pr_kettlebell_full_body": {
+    "name": "Kettlebell Full Body 3 buổi/tuần",
+    "summary": "Swing, squat, press và row với một hoặc hai quả kettlebell ba lần mỗi tuần, và mọi động tác đều tập được với tạ đơn. Hông và core được tập nhiều nhất, còn vai giữa và tay trước được tập ít hơn so với chương trình phòng gym, vì không có bài raise hay curl."
+  },
+  "pr_lean_down_circuits_3_day": {
+    "name": "Circuit siết dáng 3 buổi/tuần",
+    "summary": "Các circuit với tạ đơn và trọng lượng cơ thể, nghỉ ngắn giữa các vòng, ba lần mỗi tuần. Một cách tập toàn thân sôi động, đổ nhiều mồ hôi và rất hợp với chế độ ăn hợp lý."
+  },
+  "pr_lean_down_circuits_4_day": {
+    "name": "Circuit siết dáng 4 buổi/tuần",
+    "summary": "Bốn buổi tập phòng gym với superset và circuit, nghỉ ngắn, luân phiên các ngày thân dưới, thân trên và toàn thân. Được thiết kế để giữ nhịp tim cao trong khi bạn vẫn tập cho sức mạnh và cơ bắp."
+  },
+  "pr_minimalist_2_day": {
+    "name": "Full Body tối giản 2 buổi/tuần",
+    "summary": "Hai buổi toàn thân ở phòng gym mỗi tuần, bao quát mọi nhóm cơ chính chỉ với vài bài đa khớp. Dành cho những tuần ít thời gian, khối lượng tập ở mức thấp nhất vẫn giúp bạn tiến bộ."
+  },
+  "pr_push_pull_legs_3_day": {
+    "name": "Push Pull Legs 3 buổi/tuần",
+    "summary": "Một buổi push, một buổi pull và một buổi chân mỗi tuần, mỗi buổi xoay quanh một bài đa khớp nặng và kết thúc bằng các bài phụ nhiều rep hơn. Hợp với tuần bận rộn mà vẫn tập nặng mọi nhóm cơ."
+  },
+  "pr_push_pull_legs_6_day": {
+    "name": "Push Pull Legs 6 buổi/tuần",
+    "summary": "Push, pull và chân hai lần mỗi tuần: vòng đầu nặng hơn với các bài đa khớp ít rep, vòng thứ hai nhiều khối lượng và bài cô lập hơn. Dành cho người tập có kinh nghiệm, hồi phục tốt với sáu buổi tập."
+  },
+  "pr_shoulders_back_focus_4_day": {
+    "name": "Tập trung vai và lưng 4 buổi/tuần",
+    "summary": "Hai ngày thân trên mở đầu bằng row, pulldown, press và raise, cùng hai ngày thân dưới để chân vẫn tiến bộ. Khối lượng cho lưng và vai được đặt cao hơn chương trình tiêu chuẩn một cách có chủ đích."
+  },
+  "pr_strength_builder_4_day": {
+    "name": "Xây dựng sức mạnh 4 buổi/tuần",
+    "summary": "Bốn buổi mỗi tuần, mỗi buổi dẫn đầu bởi một trong các bài squat, bench press, deadlift và overhead press với set nặng 3-5 rep. Các bài bổ trợ có chủ đích hỗ trợ bài chính của ngày."
+  },
+  "pr_upper_lower_4_day": {
+    "name": "Upper/Lower 4 buổi/tuần",
+    "summary": "Hai buổi thân trên và hai buổi thân dưới mỗi tuần, kết hợp các bài đa khớp nặng với bài tập trên máy và cáp. Bước tiếp theo cân bằng khi tập toàn thân đã trở nên quen thuộc."
+  },
+  "pr_upper_lower_strength": {
+    "name": "Upper/Lower sức mạnh 4 buổi/tuần",
+    "summary": "Một ngày nặng cho thân trên và một cho thân dưới với bench press, overhead press, squat và deadlift theo set 3-6 rep, nghỉ dài. Tiếp theo là một ngày khối lượng cho mỗi phần với các bài liên quan theo set 5-10 rep."
+  }
+}

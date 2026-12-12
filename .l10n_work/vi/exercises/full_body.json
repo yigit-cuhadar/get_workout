@@ -1,0 +1,797 @@
+{
+  "ex_kettlebell_swing": {
+    "name": "Kettlebell Swing",
+    "aliases": ["Russian Kettlebell Swing", "Two-Hand Swing", "KB Swing", "Swing tạ ấm", "Vung tạ ấm", "Đánh kettlebell"],
+    "setup": [
+      "Đứng hai chân rộng hơn hông một chút, tạ ấm đặt trước mặt khoảng 30 cm.",
+      "Gập hông và nắm quai tạ bằng hai tay, lưng thẳng."
+    ],
+    "execution": [
+      "Kéo tạ ra sau giữa hai chân như chuyền bóng ra sau.",
+      "Bật hông ra trước để đứng thẳng, để tạ bay lên ngang ngực.",
+      "Để tạ rơi xuống và gập hông lại khi tạ đi qua hông."
+    ],
+    "mistakes": [
+      "Ngồi xổm thay vì gập hông.",
+      "Dùng tay nhấc tạ lên.",
+      "Ngả người ra sau ở điểm cao nhất."
+    ],
+    "cues": [
+      "Bật hông, tay như dây",
+      "Đứng thẳng như plank"
+    ]
+  },
+  "ex_farmer_s_carry": {
+    "name": "Farmer's Carry",
+    "aliases": ["Farmer's Walk", "Farmer Carry", "Dumbbell Farmer's Walk", "Xách tạ đi bộ", "Đi bộ xách tạ đơn"],
+    "setup": [
+      "Đứng giữa hai tạ đơn nặng.",
+      "Nhấc tạ lên với lưng thẳng như deadlift rồi đứng thẳng."
+    ],
+    "execution": [
+      "Bước ngắn và nhanh, giữ vai hạ xuống và kéo ra sau.",
+      "Cuối quãng đường, đặt tạ xuống với lưng thẳng."
+    ],
+    "mistakes": [
+      "Để vai gù ra trước.",
+      "Nghiêng người sang một bên."
+    ],
+    "cues": [
+      "Thẳng và chắc",
+      "Bóp chặt tay cầm"
+    ]
+  },
+  "ex_burpee": {
+    "name": "Burpee",
+    "aliases": ["Bật nhảy burpee", "Hít đất bật nhảy"],
+    "setup": [
+      "Đứng hai chân rộng bằng hông.",
+      "Dọn trống khoảng không quanh bạn."
+    ],
+    "execution": [
+      "Ngồi xuống và đặt hai tay xuống sàn.",
+      "Bật chân ra sau về tư thế plank rồi hít đất một cái.",
+      "Bật chân về lại và nhảy lên, hai tay vươn qua đầu."
+    ],
+    "mistakes": [
+      "Để hông võng xuống khi ở tư thế plank.",
+      "Tiếp đất với chân cứng đơ."
+    ],
+    "cues": [
+      "Mượt, không ẩu"
+    ]
+  },
+  "ex_box_jump": {
+    "name": "Box Jump",
+    "aliases": ["Nhảy bục", "Bật nhảy lên hộp"],
+    "setup": [
+      "Đứng trước một chiếc hộp chắc chắn khoảng 30 cm.",
+      "Đặt hai chân rộng bằng hông."
+    ],
+    "execution": [
+      "Vung tay ra sau rồi đánh tay lên khi bật nhảy lên hộp.",
+      "Tiếp đất nhẹ nhàng, cả hai bàn chân phẳng, gối hơi khuỵu.",
+      "Đứng thẳng, rồi bước xuống."
+    ],
+    "mistakes": [
+      "Nhảy xuống khỏi hộp sau mỗi rep.",
+      "Chọn hộp quá cao khiến bạn tiếp đất trong tư thế ngồi sâu."
+    ],
+    "cues": [
+      "Tiếp đất nhẹ",
+      "Bước xuống"
+    ],
+    "safety": "Bước xuống thay vì nhảy xuống để bảo vệ gân Achilles."
+  },
+  "ex_power_clean": {
+    "name": "Power Clean",
+    "aliases": ["Barbell Power Clean", "Giật tạ lên vai", "Clean tạ đòn"],
+    "setup": [
+      "Đứng với thanh đòn nằm trên giữa bàn chân, nắm thanh ngay bên ngoài hai chân.",
+      "Giữ lưng thẳng, vai hơi nhô ra trước thanh đòn."
+    ],
+    "execution": [
+      "Nhấc thanh đòn khỏi sàn một cách đều đặn đến trên gối.",
+      "Duỗi hông và gối thật bùng nổ, nhún vai kéo thanh lên.",
+      "Kéo người xuống dưới thanh và đón nó trên vai ở tư thế ngồi một phần tư, khuỷu tay cao."
+    ],
+    "mistakes": [
+      "Kéo bằng tay quá sớm.",
+      "Đón thanh với khuỷu tay thấp.",
+      "Để thanh đòn văng xa khỏi người."
+    ],
+    "cues": [
+      "Bật nhảy, rồi đón",
+      "Khuỷu tay nhanh"
+    ],
+    "safety": "Hãy học động tác với thanh đòn rỗng, tốt nhất là có huấn luyện viên, trước khi thêm tạ."
+  },
+  "ex_jump_squat": {
+    "name": "Jump Squat",
+    "aliases": ["Squat Jump", "Squat bật nhảy", "Nhảy squat"],
+    "setup": [
+      "Đứng hai chân rộng khoảng bằng vai.",
+      "Để hai tay sẵn sàng vung."
+    ],
+    "execution": [
+      "Ngồi xuống khoảng một phần tư hoặc nửa tầm.",
+      "Bật nhảy cao hết mức có thể.",
+      "Tiếp đất nhẹ nhàng và vào ngay rep tiếp theo."
+    ],
+    "mistakes": [
+      "Tiếp đất với chân thẳng, cứng đơ.",
+      "Gối đổ vào trong khi tiếp đất."
+    ],
+    "cues": [
+      "Tiếp đất êm"
+    ],
+    "safety": "Tiếp đất nhẹ nhàng, gối hơi khuỵu và hướng theo mũi chân."
+  },
+  "ex_dumbbell_thruster": {
+    "name": "Dumbbell Thruster",
+    "aliases": ["Thruster", "Squat to Press", "Squat đẩy tạ đơn", "Thruster tạ đơn"],
+    "setup": [
+      "Giữ tạ đơn ở ngang vai.",
+      "Đứng hai chân rộng bằng vai."
+    ],
+    "execution": [
+      "Ngồi xuống, tạ đơn vẫn giữ ở vai.",
+      "Đẩy người đứng lên và dùng đà đó đẩy tạ qua đầu trong một nhịp.",
+      "Hạ tạ về vai khi ngồi xuống lần nữa."
+    ],
+    "mistakes": [
+      "Đẩy tạ trước khi chân duỗi xong.",
+      "Ngực đổ về trước khi ngồi."
+    ],
+    "cues": [
+      "Chân đẩy tạ lên"
+    ]
+  },
+  "ex_medicine_ball_slam": {
+    "name": "Medicine Ball Slam",
+    "aliases": ["Ball Slam", "Slam Ball", "Đập bóng tạ", "Ném bóng xuống sàn"],
+    "setup": [
+      "Giữ một quả slam ball trên đầu.",
+      "Đứng hai chân rộng bằng vai."
+    ],
+    "execution": [
+      "Đập bóng xuống sàn thật mạnh bằng cách kéo tay xuống và gập hông.",
+      "Nhặt bóng lên và lặp lại."
+    ],
+    "mistakes": [
+      "Dùng bóng nảy ngược lên mặt.",
+      "Cong lưng khi nhặt bóng."
+    ],
+    "cues": [
+      "Đập xuyên mặt sàn"
+    ]
+  },
+  "ex_hang_power_clean": {
+    "name": "Hang Power Clean",
+    "aliases": ["Hang Clean", "Clean từ treo", "Giật tạ lên vai từ gối"],
+    "setup": [
+      "Đứng thẳng, cầm thanh đòn ở đùi, hai tay nắm ngay bên ngoài đùi.",
+      "Gập hông nhẹ để thanh nằm ngay trên gối."
+    ],
+    "execution": [
+      "Bật nhảy bùng nổ và nhún vai kéo thanh lên.",
+      "Kéo người xuống dưới và đón thanh trên vai, khuỷu tay cao."
+    ],
+    "mistakes": [
+      "Kéo bằng tay quá sớm.",
+      "Để thanh đòn văng ra trước."
+    ],
+    "cues": [
+      "Bật nhảy và đón"
+    ],
+    "safety": "Hãy học động tác với thanh đòn rỗng trước khi thêm tạ."
+  },
+  "ex_clean_and_jerk": {
+    "name": "Clean and Jerk",
+    "aliases": ["Cử đẩy", "Clean & Jerk"],
+    "setup": [
+      "Vào tư thế như khi clean.",
+      "Nắm thanh đòn ngay bên ngoài hai chân."
+    ],
+    "execution": [
+      "Clean thanh đòn lên vai.",
+      "Khuỵu nhẹ rồi đẩy bằng chân, sau đó chui xuống dưới thanh về tư thế chân trước chân sau, tay khóa thẳng trên đầu.",
+      "Thu hai chân về, rồi hạ thanh đòn xuống."
+    ],
+    "mistakes": [
+      "Đẩy thanh lên bằng tay thay vì chui xuống dưới.",
+      "Bước chân trước chân sau quá ngắn."
+    ],
+    "cues": [
+      "Đẩy, rồi chui xuống"
+    ],
+    "safety": "Hãy học động tác cùng huấn luyện viên; cả hai pha đều dễ sai khi có tạ nặng."
+  },
+  "ex_turkish_get_up": {
+    "name": "Turkish Get-Up",
+    "aliases": ["Get-Up", "TGU", "Đứng dậy kiểu Thổ", "Get-up tạ ấm"],
+    "setup": [
+      "Nằm ngửa, một tay giữ tạ ấm thẳng lên trên, gối cùng bên co lại.",
+      "Mắt luôn nhìn vào tạ."
+    ],
+    "execution": [
+      "Lăn người chống lên khuỷu tay bên kia, rồi lên bàn tay.",
+      "Nâng hông và luồn chân thẳng ra sau về tư thế quỳ.",
+      "Đứng dậy, rồi làm ngược từng bước để nằm xuống lại."
+    ],
+    "mistakes": [
+      "Rời mắt khỏi tạ.",
+      "Để tay bị gập lại."
+    ],
+    "cues": [
+      "Khóa tay, mắt nhìn tạ"
+    ],
+    "safety": "Hãy tập các bước không có tạ trước."
+  },
+  "ex_kettlebell_snatch": {
+    "name": "Kettlebell Snatch",
+    "aliases": ["Snatch tạ ấm", "Giật tạ ấm qua đầu"],
+    "setup": [
+      "Đứng với tạ ấm đặt giữa hai chân.",
+      "Gập hông và nắm tạ bằng một tay."
+    ],
+    "execution": [
+      "Kéo tạ ra sau, rồi bật hông ra trước.",
+      "Dẫn tạ đi lên sát người và đấm tay xuyên lên để tạ đáp nhẹ lên cẳng tay trên đầu.",
+      "Hạ tạ xuống theo một đường vòng cung."
+    ],
+    "mistakes": [
+      "Để tạ lật qua và đập vào cổ tay.",
+      "Đẩy tạ lên bằng tay."
+    ],
+    "cues": [
+      "Đấm xuyên lên ở đỉnh"
+    ],
+    "safety": "Hãy học swing và clean trước, bắt đầu với tạ nhẹ; tạ lật qua tay có thể làm đau cổ tay."
+  },
+  "ex_sled_push": {
+    "name": "Sled Push",
+    "aliases": ["Prowler Push", "Đẩy xe trượt", "Đẩy sled"],
+    "setup": [
+      "Chất tạ lên xe trượt và nắm tay cầm cao hoặc thấp.",
+      "Đổ người vào, tay thẳng, thân nghiêng khoảng 45 độ."
+    ],
+    "execution": [
+      "Đẩy xe trượt về trước bằng những bước ngắn và mạnh.",
+      "Giữ lưng thẳng và đẩy bằng mũi bàn chân."
+    ],
+    "mistakes": [
+      "Đứng thẳng người.",
+      "Bước dài và chậm."
+    ],
+    "cues": [
+      "Thấp người và đẩy"
+    ]
+  },
+  "ex_wall_ball": {
+    "name": "Wall Ball",
+    "aliases": ["Wall Ball Shot", "Ném bóng vào tường", "Squat ném bóng"],
+    "setup": [
+      "Đứng đối diện bức tường, cách khoảng một sải tay.",
+      "Giữ bóng tạ ở ngang ngực."
+    ],
+    "execution": [
+      "Ngồi xuống.",
+      "Đứng bật lên và ném bóng vào điểm đích cao trên tường.",
+      "Bắt bóng và vào ngay lần ngồi tiếp theo."
+    ],
+    "mistakes": [
+      "Chỉ ném bằng tay.",
+      "Ngồi quá nông."
+    ],
+    "cues": [
+      "Chân ném bóng"
+    ]
+  },
+  "ex_battle_rope_waves": {
+    "name": "Battle Rope Waves",
+    "aliases": ["Battle Ropes", "Alternating Rope Waves", "Đánh dây thừng", "Quất dây battle rope"],
+    "setup": [
+      "Mỗi tay cầm một đầu dây.",
+      "Đứng ở tư thế ngồi nửa chừng, ngực mở."
+    ],
+    "execution": [
+      "Quất hai tay lên xuống luân phiên để tạo sóng chạy dọc dây.",
+      "Duy trì sóng trong suốt thời gian của set."
+    ],
+    "mistakes": [
+      "Đứng thẳng người.",
+      "Chỉ dùng bàn tay."
+    ],
+    "cues": [
+      "Thấp người, sóng lớn"
+    ]
+  },
+  "ex_suitcase_carry": {
+    "name": "Suitcase Carry",
+    "aliases": ["One-Arm Farmer's Walk", "Xách tạ một tay", "Đi bộ xách vali"],
+    "setup": [
+      "Một tay xách một tạ đơn hoặc tạ ấm nặng.",
+      "Đứng thẳng, hai vai ngang bằng."
+    ],
+    "execution": [
+      "Bước đi mà không nghiêng về phía tạ hay ngược lại.",
+      "Đổi tay ở set tiếp theo."
+    ],
+    "mistakes": [
+      "Nghiêng người sang một bên.",
+      "Để vai bị trĩu xuống."
+    ],
+    "cues": [
+      "Đứng thẳng, vai ngang"
+    ]
+  },
+  "ex_broad_jump": {
+    "name": "Broad Jump",
+    "aliases": ["Standing Long Jump", "Bật xa tại chỗ", "Nhảy xa tại chỗ"],
+    "setup": [
+      "Đứng hai chân rộng bằng hông.",
+      "Vung tay ra sau đồng thời đẩy hông ra sau lấy đà."
+    ],
+    "execution": [
+      "Bật về trước xa nhất có thể, vung tay ra trước.",
+      "Tiếp đất nhẹ nhàng, gối khuỵu và giữ vững tư thế tiếp đất."
+    ],
+    "mistakes": [
+      "Tiếp đất với chân thẳng.",
+      "Ngã chúi về trước."
+    ],
+    "cues": [
+      "Vung tay và đứng vững"
+    ],
+    "safety": "Tiếp đất nhẹ nhàng, gối khuỵu, và tăng khoảng cách từ từ."
+  },
+  "ex_tuck_jump": {
+    "name": "Tuck Jump",
+    "aliases": ["Bật nhảy co gối", "Nhảy ôm gối"],
+    "setup": [
+      "Đứng hai chân rộng bằng hông.",
+      "Hơi khuỵu gối."
+    ],
+    "execution": [
+      "Bật cao và kéo gối về phía ngực.",
+      "Tiếp đất nhẹ nhàng và lặp lại."
+    ],
+    "mistakes": [
+      "Tiếp đất cứng.",
+      "Cong lưng để với tới gối."
+    ],
+    "cues": [
+      "Gối lên, tiếp đất nhẹ"
+    ],
+    "safety": "Tiếp đất nhẹ bằng mũi bàn chân, gối khuỵu; bỏ qua bài này nếu bạn đau gối hoặc gân Achilles."
+  },
+  "ex_renegade_row": {
+    "name": "Renegade Row",
+    "aliases": ["Plank kéo tạ đơn", "Chèo tạ tư thế plank"],
+    "setup": [
+      "Vào tư thế plank cao, mỗi tay cầm một tạ đơn.",
+      "Đặt hai chân rộng hơn hông."
+    ],
+    "execution": [
+      "Kéo một tạ đơn về phía hông mà không để hông xoay.",
+      "Đặt tạ xuống và kéo bên còn lại."
+    ],
+    "mistakes": [
+      "Xoay hông.",
+      "Hai chân quá sát nhau."
+    ],
+    "cues": [
+      "Hông vuông"
+    ]
+  },
+  "ex_bear_crawl": {
+    "name": "Bear Crawl",
+    "aliases": ["Bò gấu", "Bò kiểu gấu"],
+    "setup": [
+      "Bắt đầu ở tư thế bò bốn chân, gối nhấc khỏi sàn một chút.",
+      "Giữ lưng thẳng."
+    ],
+    "execution": [
+      "Bò về trước bằng cách di chuyển tay và chân đối diện cùng lúc.",
+      "Giữ gối thấp và hông ngang bằng."
+    ],
+    "mistakes": [
+      "Hông nhô cao.",
+      "Làm vội vàng."
+    ],
+    "cues": [
+      "Gối lơ lửng"
+    ]
+  },
+  "ex_dumbbell_snatch": {
+    "name": "Dumbbell Snatch",
+    "aliases": ["Single-Arm Dumbbell Snatch", "Snatch tạ đơn", "Giật tạ đơn một tay"],
+    "setup": [
+      "Đứng với tạ đơn đặt giữa hai chân.",
+      "Ngồi xuống và nắm tạ bằng một tay."
+    ],
+    "execution": [
+      "Bật người lên bùng nổ bằng chân và hông.",
+      "Kéo tạ đi lên sát người và đấm thẳng lên qua đầu.",
+      "Hạ tạ về sàn."
+    ],
+    "mistakes": [
+      "Đẩy tạ lên chậm rãi.",
+      "Cong lưng."
+    ],
+    "cues": [
+      "Bật nhảy và đấm lên"
+    ]
+  },
+  "ex_split_jump": {
+    "name": "Split Jump",
+    "aliases": ["Jumping Lunge", "Lunge Jump", "Lunge bật nhảy", "Nhảy đổi chân"],
+    "setup": [
+      "Đứng ở tư thế lunge.",
+      "Giữ thân trên thẳng đứng."
+    ],
+    "execution": [
+      "Bật lên và đổi chân trên không.",
+      "Tiếp đất nhẹ nhàng ở tư thế lunge bên kia."
+    ],
+    "mistakes": [
+      "Tiếp đất mạnh.",
+      "Gối trước đổ vào trong."
+    ],
+    "cues": [
+      "Đổi chân, tiếp đất nhẹ"
+    ],
+    "safety": "Tiếp đất nhẹ nhàng và không để gối sau chạm sàn; bắt đầu với vài rep mỗi bên."
+  },
+  "ex_lateral_bound": {
+    "name": "Lateral Bound",
+    "aliases": ["Skater Jump", "Skater Hop", "Bật nhảy sang ngang", "Nhảy trượt băng"],
+    "setup": [
+      "Đứng trên một chân.",
+      "Khuỵu xuống khoảng một phần tư."
+    ],
+    "execution": [
+      "Bật sang ngang và tiếp đất bằng chân kia.",
+      "Tiếp đất nhẹ nhàng, giữ một chút rồi bật trở lại."
+    ],
+    "mistakes": [
+      "Tiếp đất với gối đổ vào trong.",
+      "Không giữ vững được khi tiếp đất."
+    ],
+    "cues": [
+      "Đứng vững mỗi lần tiếp đất"
+    ],
+    "safety": "Bắt đầu với những cú bật ngắn mà bạn đứng vững được rồi mới tăng khoảng cách."
+  },
+  "ex_dumbbell_overhead_carry": {
+    "name": "Dumbbell Overhead Carry",
+    "aliases": ["Overhead Walk", "Đi bộ giữ tạ qua đầu", "Giữ tạ đơn trên đầu đi bộ"],
+    "setup": [
+      "Mỗi tay đẩy một tạ đơn lên.",
+      "Khóa thẳng hai tay trên đầu."
+    ],
+    "execution": [
+      "Đi chậm, tay khóa thẳng, sườn hạ xuống.",
+      "Cuối quãng đường, hạ tạ xuống cẩn thận."
+    ],
+    "mistakes": [
+      "Ưỡn lưng dưới.",
+      "Để tay trôi ra trước."
+    ],
+    "cues": [
+      "Tay sát tai"
+    ]
+  },
+  "ex_trap_bar_carry": {
+    "name": "Trap Bar Carry",
+    "aliases": ["Trap Bar Farmer's Walk", "Xách thanh lục giác đi bộ", "Đi bộ xách trap bar"],
+    "setup": [
+      "Đứng vào trong thanh trap bar.",
+      "Nhấc thanh lên như deadlift và đứng thẳng."
+    ],
+    "execution": [
+      "Bước đi bằng những bước ngắn.",
+      "Đặt thanh xuống với lưng thẳng."
+    ],
+    "mistakes": [
+      "Gù vai.",
+      "Để thanh đung đưa."
+    ],
+    "cues": [
+      "Bước đều"
+    ]
+  },
+  "ex_medicine_ball_chest_pass": {
+    "name": "Medicine Ball Chest Pass",
+    "aliases": ["Chuyền bóng tạ trước ngực", "Ném bóng tạ vào tường"],
+    "setup": [
+      "Đứng đối diện một bức tường chắc chắn, cách khoảng hai mét.",
+      "Giữ bóng tạ ở ngang ngực."
+    ],
+    "execution": [
+      "Ném bóng thật bùng nổ vào tường bằng cách duỗi thẳng tay.",
+      "Bắt bóng khi nảy lại và lặp lại."
+    ],
+    "mistakes": [
+      "Chỉ ném bằng bàn tay.",
+      "Đứng quá gần."
+    ],
+    "cues": [
+      "Đẩy thật mạnh"
+    ]
+  },
+  "ex_medicine_ball_rotational_throw": {
+    "name": "Medicine Ball Rotational Throw",
+    "aliases": ["Rotational Med Ball Throw", "Side Toss", "Ném bóng tạ xoay người", "Ném bóng xoay hông"],
+    "setup": [
+      "Đứng nghiêng người so với một bức tường chắc chắn, bóng tạ ở ngang hông.",
+      "Hơi khuỵu gối."
+    ],
+    "execution": [
+      "Xoay hông và ngực để ném bóng vào tường.",
+      "Bắt bóng và lặp lại, rồi đổi bên."
+    ],
+    "mistakes": [
+      "Chỉ ném bằng tay.",
+      "Vặn lưng dưới."
+    ],
+    "cues": [
+      "Hông dẫn trước"
+    ]
+  },
+  "ex_power_snatch": {
+    "name": "Power Snatch",
+    "aliases": ["Barbell Power Snatch", "Cử giật", "Snatch tạ đòn"],
+    "setup": [
+      "Đứng với thanh đòn nằm trên giữa bàn chân và nắm rộng tay.",
+      "Giữ lưng thẳng."
+    ],
+    "execution": [
+      "Nhấc thanh đòn lên trên gối.",
+      "Bật nhảy bùng nổ và chui xuống dưới, đón thanh trên đầu với tay khóa thẳng ở tư thế ngồi một phần tư.",
+      "Đứng thẳng lên."
+    ],
+    "mistakes": [
+      "Kéo bằng tay quá sớm.",
+      "Đón thanh với tay còn gập."
+    ],
+    "cues": [
+      "Bật nhảy, rồi đấm lên"
+    ],
+    "safety": "Hãy học động tác cùng huấn luyện viên và với thanh đòn nhẹ."
+  },
+  "ex_kettlebell_clean": {
+    "name": "Kettlebell Clean",
+    "aliases": ["Clean tạ ấm", "Đưa tạ ấm lên vai"],
+    "setup": [
+      "Đứng với tạ ấm đặt giữa hai chân.",
+      "Gập hông và nắm tạ bằng một tay."
+    ],
+    "execution": [
+      "Kéo tạ ra sau và bật hông ra trước.",
+      "Giữ khuỷu tay sát người và để tạ đáp nhẹ vào tư thế rack trên cẳng tay.",
+      "Hạ tạ xuống lại."
+    ],
+    "mistakes": [
+      "Để tạ đập vào cẳng tay.",
+      "Cuốn tạ lên bằng tay."
+    ],
+    "cues": [
+      "Kéo khóa áo lên"
+    ]
+  },
+  "ex_kettlebell_front_rack_carry": {
+    "name": "Kettlebell Front Rack Carry",
+    "aliases": ["Rack Walk", "Đi bộ giữ tạ ấm trước ngực", "Rack carry tạ ấm"],
+    "setup": [
+      "Clean hai tạ ấm lên tư thế rack.",
+      "Đứng thẳng, khuỷu tay khép sát."
+    ],
+    "execution": [
+      "Bước đi bằng những bước ngắn.",
+      "Giữ sườn hạ xuống."
+    ],
+    "mistakes": [
+      "Ngả người ra sau.",
+      "Để khuỷu tay bung ra."
+    ],
+    "cues": [
+      "Khuỷu tay khép"
+    ]
+  },
+  "ex_kettlebell_waiter_s_walk": {
+    "name": "Kettlebell Waiter's Walk",
+    "aliases": ["Waiter's Walk", "Đi bộ bồi bàn", "Giữ tạ ấm trên đầu đi bộ"],
+    "setup": [
+      "Đẩy một tạ ấm lên qua đầu bằng một tay.",
+      "Khóa thẳng tay, tạ nằm trên vai."
+    ],
+    "execution": [
+      "Đi chậm với tay khóa thẳng.",
+      "Đổi tay."
+    ],
+    "mistakes": [
+      "Nghiêng người tránh tạ.",
+      "Gập tay."
+    ],
+    "cues": [
+      "Khóa thẳng tay"
+    ]
+  },
+  "ex_backward_sled_drag": {
+    "name": "Backward Sled Drag",
+    "aliases": ["Reverse Sled Drag", "Kéo xe trượt đi lùi", "Kéo sled đi lùi"],
+    "setup": [
+      "Gắn dây đai hoặc dây thừng vào xe trượt.",
+      "Quay mặt về xe trượt và hơi ngả người ra sau, tay thẳng."
+    ],
+    "execution": [
+      "Đi lùi bằng những bước ngắn, đẩy bằng mũi bàn chân.",
+      "Giữ dây luôn căng."
+    ],
+    "mistakes": [
+      "Ngả người ra sau quá nhiều.",
+      "Bước dài."
+    ],
+    "cues": [
+      "Bước ngắn"
+    ]
+  },
+  "ex_forward_sled_drag": {
+    "name": "Forward Sled Drag",
+    "aliases": ["Sled Pull", "Harness Drag", "Kéo xe trượt đi tới", "Kéo sled bằng đai"],
+    "setup": [
+      "Gắn xe trượt vào đai đeo hoặc giữ dây qua vai.",
+      "Đổ người về trước."
+    ],
+    "execution": [
+      "Bước tới bằng những bước mạnh.",
+      "Giữ nhịp đều."
+    ],
+    "mistakes": [
+      "Đứng thẳng người.",
+      "Lê chân."
+    ],
+    "cues": [
+      "Đổ người và đẩy"
+    ]
+  },
+  "ex_sled_rope_pull": {
+    "name": "Sled Rope Pull",
+    "aliases": ["Hand-Over-Hand Sled Pull", "Kéo dây xe trượt", "Kéo sled bằng dây"],
+    "setup": [
+      "Gắn dây thừng vào xe trượt và đi ra xa hết dây.",
+      "Đứng ở tư thế ngồi nửa chừng, quay mặt về xe trượt."
+    ],
+    "execution": [
+      "Kéo dây luân phiên từng tay để kéo xe trượt về phía bạn.",
+      "Giữ lưng thẳng."
+    ],
+    "mistakes": [
+      "Cong lưng.",
+      "Kéo quá ngắn."
+    ],
+    "cues": [
+      "Kéo dài tay"
+    ]
+  },
+  "ex_single_arm_kettlebell_swing": {
+    "name": "Single-Arm Kettlebell Swing",
+    "aliases": ["One-Arm KB Swing", "Swing tạ ấm một tay", "Vung tạ ấm một tay"],
+    "setup": [
+      "Vào tư thế như swing hai tay.",
+      "Nắm quai tạ bằng một tay."
+    ],
+    "execution": [
+      "Kéo tạ ra sau và bật hông.",
+      "Để tạ bay lên ngang ngực.",
+      "Chống lại lực vặn người."
+    ],
+    "mistakes": [
+      "Xoay thân trên.",
+      "Nhấc tạ bằng tay."
+    ],
+    "cues": [
+      "Hông vuông"
+    ]
+  },
+  "ex_zercher_carry": {
+    "name": "Zercher Carry",
+    "aliases": ["Ôm tạ đòn đi bộ", "Đi bộ kiểu Zercher"],
+    "setup": [
+      "Đặt thanh đòn trên giá ở ngang eo.",
+      "Giữ thanh trong khuỷu tay."
+    ],
+    "execution": [
+      "Đứng lên và bước đi bằng những bước ngắn.",
+      "Giữ ngực mở."
+    ],
+    "mistakes": [
+      "Cong lưng.",
+      "Để thanh đòn bị trượt."
+    ],
+    "cues": [
+      "Ngực mở"
+    ],
+    "safety": "Đặt thanh đòn xuống ngay khi lưng trên bắt đầu cong."
+  },
+  "ex_plate_pinch_carry": {
+    "name": "Plate Pinch Carry",
+    "aliases": ["Kẹp bánh tạ đi bộ", "Đi bộ kẹp đĩa tạ"],
+    "setup": [
+      "Mỗi tay kẹp hai bánh tạ áp vào nhau.",
+      "Đứng thẳng."
+    ],
+    "execution": [
+      "Bước đi trong khi kẹp chặt bánh tạ.",
+      "Đặt chúng xuống trước khi bị tuột."
+    ],
+    "mistakes": [
+      "Dùng lòng bàn tay.",
+      "Lê chân."
+    ],
+    "cues": [
+      "Bóp chặt đầu ngón"
+    ]
+  },
+  "ex_trap_bar_jump": {
+    "name": "Trap Bar Jump",
+    "aliases": ["Hex Bar Jump", "Bật nhảy với trap bar", "Bật nhảy thanh lục giác"],
+    "setup": [
+      "Đứng trong thanh trap bar với mức tạ nhẹ.",
+      "Hai chân rộng bằng hông."
+    ],
+    "execution": [
+      "Khuỵu nhẹ và bật nhảy bùng nổ.",
+      "Tiếp đất nhẹ nhàng và vào lại tư thế."
+    ],
+    "mistakes": [
+      "Tạ quá nặng.",
+      "Tiếp đất cứng."
+    ],
+    "cues": [
+      "Nhẹ và nhanh"
+    ],
+    "safety": "Dùng không quá khoảng một phần tư mức trap bar deadlift của bạn và tiếp đất với gối mềm; dừng set khi cú bật bắt đầu chậm lại."
+  },
+  "ex_jumping_jack": {
+    "name": "Jumping Jack",
+    "aliases": ["Star Jump", "Bật nhảy dang tay chân", "Nhảy jumping jack"],
+    "setup": [
+      "Đứng thẳng, hai chân khép.",
+      "Thả lỏng hai tay dọc thân."
+    ],
+    "execution": [
+      "Bật chân dang rộng đồng thời vung tay lên qua đầu.",
+      "Bật về tư thế đầu khi hạ tay xuống, giữ nhịp đều."
+    ],
+    "mistakes": [
+      "Tiếp đất bằng cả bàn chân.",
+      "Để gối đổ vào trong khi tiếp đất."
+    ],
+    "cues": [
+      "Nhẹ nhàng, nảy"
+    ]
+  },
+  "ex_high_knees": {
+    "name": "High Knees",
+    "aliases": ["Running in Place", "High Knee Run", "Chạy nâng cao đùi", "Chạy tại chỗ nâng gối"],
+    "setup": [
+      "Đứng thẳng, hai chân rộng bằng hông.",
+      "Gập khuỷu tay khoảng 90 độ."
+    ],
+    "execution": [
+      "Chạy tại chỗ, lần lượt nâng từng gối lên ngang hông.",
+      "Giữ trên mũi bàn chân và đánh tay theo nhịp chân."
+    ],
+    "mistakes": [
+      "Ngả người ra sau.",
+      "Gối nâng quá thấp."
+    ],
+    "cues": [
+      "Gối ngang hông",
+      "Chân nhanh"
+    ]
+  }
+}

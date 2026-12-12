@@ -1,0 +1,1027 @@
+{
+ "ex_barbell_bench_press": {
+  "name": "Barbell Bench Press",
+  "aliases": [
+   "Bench Press",
+   "Flat Bench Press",
+   "Flat Barbell Bench",
+   "Bænkpres",
+   "Bænkpres med vægtstang",
+   "Bænkpres med stang"
+  ],
+  "setup": [
+   "Lig på bænken med øjnene under stangen.",
+   "Sæt fødderne fladt i gulvet, og klem skulderbladene sammen.",
+   "Grib stangen lidt bredere end skuldrene, og løft den af stativet ind over brystet."
+  ],
+  "execution": [
+   "Sænk stangen kontrolleret til midten af brystet.",
+   "Hold albuerne ca. 45 grader ud fra kroppen.",
+   "Pres stangen op igen og en anelse mod ansigtet, til armene er strakte."
+  ],
+  "mistakes": [
+   "Du lader stangen hoppe på brystet.",
+   "Albuerne stritter lige ud til siden.",
+   "Du løfter hofterne fra bænken."
+  ],
+  "cues": [
+   "Skulderbladene tilbage og ned",
+   "Rør, og pres op"
+  ],
+  "safety": "Brug en spotter eller sikkerhedsbøjler, når du træner tæt på failure."
+ },
+ "ex_push_up": {
+  "name": "Push-Up",
+  "aliases": [
+   "Press-Up",
+   "Floor Push-Up",
+   "Armbøjninger",
+   "Armstrækninger",
+   "Push-ups"
+  ],
+  "setup": [
+   "Sæt hænderne i gulvet lidt bredere end skuldrene.",
+   "Træd fødderne tilbage, så kroppen danner en lige linje fra hoved til hæle."
+  ],
+  "execution": [
+   "Bøj albuerne, og sænk brystet, til det næsten rører gulvet.",
+   "Hold albuerne vinklet bagud, ikke stritende ud.",
+   "Pres gulvet væk, til armene er strakte."
+  ],
+  "mistakes": [
+   "Hofterne hænger eller stikker op.",
+   "Du laver halve gentagelser, der stopper langt over gulvet.",
+   "Hovedet falder frem."
+  ],
+  "cues": [
+   "Kroppen som en planke",
+   "Brystet mod gulvet"
+  ]
+ },
+ "ex_dumbbell_bench_press": {
+  "name": "Dumbbell Bench Press",
+  "aliases": [
+   "Flat Dumbbell Press",
+   "DB Bench Press",
+   "Bænkpres med håndvægte",
+   "Håndvægtspres",
+   "Brystpres med håndvægte"
+  ],
+  "setup": [
+   "Sæt dig på enden af bænken med håndvægtene på lårene.",
+   "Læn dig tilbage, og før håndvægtene ned ved siden af brystet.",
+   "Sæt fødderne, og træk skulderbladene sammen."
+  ],
+  "execution": [
+   "Pres håndvægtene op, til armene er strakte over brystet.",
+   "Sænk dem langsomt, til albuerne er lige under bænken.",
+   "Hold underarmene lodrette hele vejen."
+  ],
+  "mistakes": [
+   "Du klonker håndvægtene sammen i toppen.",
+   "Albuerne falder langt ned under bænken.",
+   "Du taber håndvægtene på gulvet, mens armene stadig er bøjede."
+  ],
+  "cues": [
+   "Underarmene lodrette",
+   "Langsomt ned"
+  ]
+ },
+ "ex_incline_dumbbell_press": {
+  "name": "Incline Dumbbell Press",
+  "aliases": [
+   "Incline DB Press",
+   "Incline Dumbbell Bench Press",
+   "Skrå bænkpres med håndvægte",
+   "Skråpres med håndvægte",
+   "Incline håndvægtspres"
+  ],
+  "setup": [
+   "Indstil bænken til en hældning på 30 til 45 grader.",
+   "Læn dig tilbage med håndvægtene ved siden af øverste del af brystet.",
+   "Træk skulderbladene tilbage mod bænken."
+  ],
+  "execution": [
+   "Pres håndvægtene op over øverste del af brystet.",
+   "Sænk dem kontrolleret, til du mærker et stræk hen over brystet.",
+   "Hold albuerne en anelse ind."
+  ],
+  "mistakes": [
+   "Bænken er så stejl, at det bliver til skulderpres.",
+   "Du svajer, så lænden løfter sig fra bænken."
+  ],
+  "cues": [
+   "Pres over kravebenene",
+   "Skulderbladene låst fast"
+  ]
+ },
+ "ex_incline_barbell_bench_press": {
+  "name": "Incline Barbell Bench Press",
+  "aliases": [
+   "Incline Bench Press",
+   "Incline Barbell Press",
+   "Skrå bænkpres",
+   "Skråbænkpres med vægtstang",
+   "Incline bænkpres"
+  ],
+  "setup": [
+   "Indstil bænken til 30 til 45 grader, og sæt dig med øjnene under stangen.",
+   "Grib lidt bredere end skuldrene, og klem skulderbladene sammen.",
+   "Løft stangen af stativet ind over øverste del af brystet."
+  ],
+  "execution": [
+   "Sænk stangen til toppen af brystet, lige under kravebenene.",
+   "Pres den op igen i en lige linje, til armene er låst ud."
+  ],
+  "mistakes": [
+   "Du lader stangen hoppe på brystet.",
+   "Hofterne løfter sig fra sædet."
+  ],
+  "cues": [
+   "Stangen til øverste bryst",
+   "Bliv spændt på bænken"
+  ],
+  "safety": "Brug en spotter eller sikkerhedsbøjler, når du træner tæt på failure."
+ },
+ "ex_machine_chest_press": {
+  "name": "Machine Chest Press",
+  "aliases": [
+   "Seated Chest Press",
+   "Chest Press Machine",
+   "Brystpres i maskine",
+   "Brystpresmaskine",
+   "Siddende brystpres"
+  ],
+  "setup": [
+   "Indstil sædet, så håndtagene flugter med midten af brystet.",
+   "Sid med ryggen mod puden, og grib håndtagene."
+  ],
+  "execution": [
+   "Pres håndtagene frem, til armene er næsten strakte.",
+   "Gå langsomt tilbage, til du mærker et stræk i brystet."
+  ],
+  "mistakes": [
+   "Skuldrene ruller frem i slutningen af hver gentagelse.",
+   "Vægtstablen smækker ned mellem gentagelserne."
+  ],
+  "cues": [
+   "Brystet frem",
+   "Roligt og kontrolleret"
+  ]
+ },
+ "ex_cable_crossover": {
+  "name": "Cable Crossover",
+  "aliases": [
+   "Cable Fly",
+   "Standing Cable Fly",
+   "High Cable Crossover",
+   "Kabelcross",
+   "Flyes i kabel",
+   "Kabelflyes"
+  ],
+  "setup": [
+   "Sæt begge kabeltræk over skulderhøjde, og hold et håndtag i hver hånd.",
+   "Tag et skridt frem, og læn overkroppen lidt frem.",
+   "Hold albuerne let bøjede."
+  ],
+  "execution": [
+   "Før håndtagene ned og sammen i en bred bue foran hofterne.",
+   "Klem brystet et øjeblik.",
+   "Lad armene åbne sig langsomt, til du mærker et stræk."
+  ],
+  "mistakes": [
+   "Du bøjer albuerne, så det bliver til et pres.",
+   "Du bruger fart fra overkroppen."
+  ],
+  "cues": [
+   "Kram et stort træ",
+   "Klem, så stræk"
+  ]
+ },
+ "ex_dumbbell_fly": {
+  "name": "Dumbbell Fly",
+  "aliases": [
+   "Dumbbell Chest Fly",
+   "Flat Dumbbell Fly",
+   "Flyes med håndvægte",
+   "Håndvægtsflyes",
+   "Liggende flyes"
+  ],
+  "setup": [
+   "Lig på en flad bænk med håndvægtene over brystet og håndfladerne mod hinanden.",
+   "Bøj albuerne lidt, og hold den vinkel."
+  ],
+  "execution": [
+   "Åbn armene i en bred bue, til du mærker et stræk hen over brystet.",
+   "Før håndvægtene op igen ad den samme bue."
+  ],
+  "mistakes": [
+   "Du sænker håndvægtene så langt, at skuldrene gør ondt.",
+   "Du strækker armene helt, så albuerne belastes."
+  ],
+  "cues": [
+   "Bløde albuer",
+   "Bred bue"
+  ],
+  "safety": "Stop strækket i skulderhøjde for at beskytte forsiden af skulderen."
+ },
+ "ex_pec_deck": {
+  "name": "Pec Deck",
+  "aliases": [
+   "Machine Fly",
+   "Pec Deck Fly",
+   "Butterfly Machine",
+   "Butterfly",
+   "Brystmaskine",
+   "Flyes i maskine"
+  ],
+  "setup": [
+   "Indstil sædet, så håndtagene er i brysthøjde.",
+   "Sid med ryggen fladt mod puden, og grib håndtagene."
+  ],
+  "execution": [
+   "Før håndtagene sammen foran brystet.",
+   "Hold en pause og klem, og lad dem så åbne sig langsomt, til du mærker et stræk."
+  ],
+  "mistakes": [
+   "Hænderne kommer bag kroppen.",
+   "Du haster tilbage."
+  ],
+  "cues": [
+   "Klem i midten",
+   "Skuldrene ned"
+  ]
+ },
+ "ex_chest_dip": {
+  "name": "Chest Dip",
+  "aliases": [
+   "Dip",
+   "Parallel Bar Dip",
+   "Weighted Dip",
+   "Dips til bryst",
+   "Brystdips",
+   "Dips med vægt"
+  ],
+  "setup": [
+   "Grib barrerne, og hop op i støtte med strakte arme.",
+   "Læn overkroppen frem, og bøj knæene lidt."
+  ],
+  "execution": [
+   "Sænk dig, til skuldrene er lidt under albuerne.",
+   "Hold den fremadlænede stilling, og pres op igen til strakte arme."
+  ],
+  "mistakes": [
+   "Du synker for dybt og belaster skuldrene.",
+   "Du trækker skuldrene op mod ørerne."
+  ],
+  "cues": [
+   "Læn dig frem",
+   "Skuldrene ned"
+  ],
+  "safety": "Stop nedturen i en dybde, dine skuldre kan klare uden smerte."
+ },
+ "ex_dumbbell_pullover": {
+  "name": "Dumbbell Pullover",
+  "aliases": [
+   "DB Pullover",
+   "Lying Dumbbell Pullover",
+   "Pullover med håndvægt",
+   "Liggende pullover",
+   "Pullover"
+  ],
+  "setup": [
+   "Lig på tværs af eller langs en bænk med én håndvægt i begge hænder over brystet.",
+   "Hold albuerne let bøjede."
+  ],
+  "execution": [
+   "Sænk håndvægten i en bue ned bag hovedet, til du mærker et stræk i bryst og lats.",
+   "Træk den tilbage over brystet ad den samme bue."
+  ],
+  "mistakes": [
+   "Du bøjer albuerne, så det bliver til en tricepsøvelse.",
+   "Du svajer i lænden for at nå længere."
+  ],
+  "cues": [
+   "Lange arme",
+   "Stræk, så træk"
+  ]
+ },
+ "ex_incline_push_up": {
+  "name": "Incline Push-Up",
+  "aliases": [
+   "Hands-Elevated Push-Up",
+   "Skrå armbøjninger",
+   "Armbøjninger med hænderne hævet",
+   "Armbøjninger mod bænk"
+  ],
+  "setup": [
+   "Sæt hænderne på en bænk, en kasse eller en solid bordplade lidt bredere end skuldrene.",
+   "Gå fødderne tilbage, til kroppen danner en lige linje."
+  ],
+  "execution": [
+   "Sænk brystet ned til kanten.",
+   "Pres op igen, til armene er strakte."
+  ],
+  "mistakes": [
+   "Hofterne hænger.",
+   "Hænderne står for langt foran skuldrene."
+  ],
+  "cues": [
+   "Lige linje",
+   "Brystet mod kanten"
+  ]
+ },
+ "ex_knee_push_up": {
+  "name": "Knee Push-Up",
+  "aliases": [
+   "Kneeling Push-Up",
+   "Modified Push-Up",
+   "Armbøjninger på knæ",
+   "Knæarmbøjninger",
+   "Damearmbøjninger"
+  ],
+  "setup": [
+   "Knæl, og sæt hænderne i gulvet lidt bredere end skuldrene.",
+   "Flyt vægten frem, så kroppen er lige fra knæ til hoved."
+  ],
+  "execution": [
+   "Sænk brystet mod gulvet.",
+   "Pres op igen, til armene er strakte."
+  ],
+  "mistakes": [
+   "Du knækker i hofterne i stedet for at holde en lige linje.",
+   "Du gør bevægelsen kortere."
+  ],
+  "cues": [
+   "Knæ til hoved på én linje"
+  ]
+ },
+ "ex_smith_machine_bench_press": {
+  "name": "Smith Machine Bench Press",
+  "aliases": [
+   "Smith Bench Press",
+   "Bænkpres i Smith-maskine",
+   "Smith bænkpres"
+  ],
+  "setup": [
+   "Sæt en flad bænk under stangen, så den flugter med midten af brystet.",
+   "Læg dig ned, grib lidt bredere end skuldrene, og spænd skulderbladene.",
+   "Sæt sikkerhedsstoppene lige under stangens laveste punkt.",
+   "Hægt stangen af ved at dreje den."
+  ],
+  "execution": [
+   "Sænk stangen til midten af brystet.",
+   "Pres den op igen, til armene er strakte."
+  ],
+  "mistakes": [
+   "Bænken står, så stangen lander på halsen eller maven.",
+   "Du glemmer at sætte sikkerhedsstoppene."
+  ],
+  "cues": [
+   "Midt på brystet",
+   "Albuerne i 45 grader"
+  ]
+ },
+ "ex_decline_push_up": {
+  "name": "Decline Push-Up",
+  "aliases": [
+   "Feet-Elevated Push-Up",
+   "Armbøjninger med fødderne hævet",
+   "Decline armbøjninger"
+  ],
+  "setup": [
+   "Sæt fødderne på en bænk eller kasse og hænderne i gulvet under skuldrene.",
+   "Spænd op, så kroppen danner en lige linje."
+  ],
+  "execution": [
+   "Sænk brystet mod gulvet.",
+   "Pres op igen, til armene er strakte."
+  ],
+  "mistakes": [
+   "Lænden hænger.",
+   "Fødderne er så højt oppe, at det bliver til skulderpres."
+  ],
+  "cues": [
+   "Hofterne på linje",
+   "Helt strakte arme"
+  ]
+ },
+ "ex_wide_grip_push_up": {
+  "name": "Wide-Grip Push-Up",
+  "aliases": [
+   "Wide Push-Up",
+   "Brede armbøjninger",
+   "Armbøjninger med bredt greb"
+  ],
+  "setup": [
+   "Sæt hænderne ca. halvanden skulderbredde fra hinanden.",
+   "Træd tilbage i en lige planke."
+  ],
+  "execution": [
+   "Sænk brystet mod gulvet.",
+   "Pres op igen med lige krop."
+  ],
+  "mistakes": [
+   "Hænderne står så bredt, at skuldrene gør ondt.",
+   "Hofterne hænger."
+  ],
+  "cues": [
+   "Brede hænder, fuld dybde"
+  ]
+ },
+ "ex_decline_barbell_bench_press": {
+  "name": "Decline Barbell Bench Press",
+  "aliases": [
+   "Decline Bench Press",
+   "Decline bænkpres",
+   "Negativ bænkpres",
+   "Bænkpres på decline-bænk"
+  ],
+  "setup": [
+   "Sæt benene under puderne på en decline-bænk, og læg dig tilbage.",
+   "Grib lidt bredere end skuldrene, og løft stangen af stativet med hjælp eller forsigtigt."
+  ],
+  "execution": [
+   "Sænk stangen til nederste del af brystet.",
+   "Pres den op igen, til armene er strakte."
+  ],
+  "mistakes": [
+   "Du lader stangen hoppe på brystet.",
+   "Du løfter stangen af alene uden kontrol."
+  ],
+  "cues": [
+   "Stangen til nederste bryst"
+  ],
+  "safety": "Brug en spotter; det er svært at komme fri af en fastlåst stang på en decline-bænk."
+ },
+ "ex_machine_incline_chest_press": {
+  "name": "Machine Incline Chest Press",
+  "aliases": [
+   "Incline Chest Press Machine",
+   "Incline Machine Press",
+   "Skrå brystpres i maskine",
+   "Skråpresmaskine"
+  ],
+  "setup": [
+   "Indstil sædet, så håndtagene starter i højde med øverste del af brystet.",
+   "Sid med ryggen mod puden, og grib håndtagene."
+  ],
+  "execution": [
+   "Pres håndtagene op og frem, til armene er næsten strakte.",
+   "Gå langsomt tilbage til start."
+  ],
+  "mistakes": [
+   "Du skubber hoved og skuldre frem fra puden.",
+   "Vægtstablen gynger."
+  ],
+  "cues": [
+   "Øverste bryst presser"
+  ]
+ },
+ "ex_low_to_high_cable_fly": {
+  "name": "Low-to-High Cable Fly",
+  "aliases": [
+   "Low Cable Fly",
+   "Upward Cable Fly",
+   "Kabelflyes nedefra",
+   "Flyes i kabel fra lavt træk"
+  ],
+  "setup": [
+   "Sæt begge kabeltræk i laveste position, og hold et håndtag i hver hånd.",
+   "Tag et skridt frem i en forskudt stilling med let bøjede albuer."
+  ],
+  "execution": [
+   "Før hænderne op og sammen til højde med øverste del af brystet.",
+   "Sænk dem langsomt ad den samme vej."
+  ],
+  "mistakes": [
+   "Du løfter med skuldrene og trækker dem op.",
+   "Du bøjer armene, så det bliver til en curl."
+  ],
+  "cues": [
+   "Øs op og ind"
+  ]
+ },
+ "ex_incline_smith_machine_press": {
+  "name": "Incline Smith Machine Press",
+  "aliases": [
+   "Smith Incline Press",
+   "Skrå bænkpres i Smith-maskine",
+   "Smith skråpres"
+  ],
+  "setup": [
+   "Sæt en skråbænk under stangen, så den flugter med øverste del af brystet.",
+   "Sæt sikkerhedsstoppene lige under stangens laveste punkt.",
+   "Læg dig tilbage, grib lidt bredere end skuldrene, og hægt stangen af."
+  ],
+  "execution": [
+   "Sænk stangen til øverste del af brystet.",
+   "Pres den op igen, til armene er strakte."
+  ],
+  "mistakes": [
+   "Du sænker stangen til halsen.",
+   "Du sætter ikke sikkerhedsstoppene."
+  ],
+  "cues": [
+   "Stangen til øverste bryst"
+  ]
+ },
+ "ex_incline_dumbbell_fly": {
+  "name": "Incline Dumbbell Fly",
+  "aliases": [
+   "Incline DB Fly",
+   "Skrå flyes med håndvægte",
+   "Incline flyes"
+  ],
+  "setup": [
+   "Indstil bænken til ca. 30 grader, og læg dig tilbage med håndvægtene over brystet.",
+   "Hold albuerne let bøjede."
+  ],
+  "execution": [
+   "Åbn armene i en bred bue, til du mærker et stræk i øverste del af brystet.",
+   "Før håndvægtene sammen igen over brystet."
+  ],
+  "mistakes": [
+   "Du går for langt ned og belaster skuldrene.",
+   "Du presser vægten i stedet for at kramme den."
+  ],
+  "cues": [
+   "Bløde albuer",
+   "Stræk øverste bryst"
+  ]
+ },
+ "ex_clap_push_up": {
+  "name": "Clap Push-Up",
+  "aliases": [
+   "Plyometric Clap Push-Up",
+   "Klaparmbøjninger",
+   "Armbøjninger med klap"
+  ],
+  "setup": [
+   "Start i en stærk armbøjningsstilling.",
+   "Spænd i core, så kroppen bliver lige i luften."
+  ],
+  "execution": [
+   "Sænk dig hurtigt, og pres så hårdt, at hænderne slipper gulvet.",
+   "Klap én gang, og land med bløde albuer.",
+   "Sæt dig til rette før næste gentagelse, hvis det er nødvendigt."
+  ],
+  "mistakes": [
+   "Du lander med låste albuer.",
+   "Hofterne hænger ved landingen."
+  ],
+  "cues": [
+   "Pres hurtigt",
+   "Land blødt"
+  ],
+  "safety": "Mestr den eksplosive armbøjning først, og stop, når landingerne bliver sjuskede."
+ },
+ "ex_band_chest_press": {
+  "name": "Band Chest Press",
+  "aliases": [
+   "Resistance Band Chest Press",
+   "Banded Chest Press",
+   "Brystpres med elastik",
+   "Elastikpres"
+  ],
+  "setup": [
+   "Fastgør elastikken bag dig i brysthøjde, og hold en ende i hver hånd.",
+   "Gå frem, til elastikken er stram, og stå i en forskudt stilling."
+  ],
+  "execution": [
+   "Pres hænderne frem, til armene er strakte.",
+   "Gå langsomt tilbage, til hænderne er ved siden af brystet."
+  ],
+  "mistakes": [
+   "Du læner overkroppen frem for at fuldføre gentagelsen.",
+   "Elastikken smækker tilbage."
+  ],
+  "cues": [
+   "Pres lige ud",
+   "Langsomt tilbage"
+  ]
+ },
+ "ex_explosive_push_up": {
+  "name": "Explosive Push-Up",
+  "aliases": [
+   "Plyo Push-Up",
+   "Plyometric Push-Up",
+   "Eksplosive armbøjninger",
+   "Plyo-armbøjninger",
+   "Hoppende armbøjninger"
+  ],
+  "setup": [
+   "Start i armbøjningsstilling med hænderne under skuldrene.",
+   "Spænd i core, så kroppen bliver lige."
+  ],
+  "execution": [
+   "Sænk dig kontrolleret, og pres så op så hurtigt du kan, så hænderne slipper gulvet.",
+   "Land blødt, og gå direkte videre til næste gentagelse."
+  ],
+  "mistakes": [
+   "Kroppen knækker på midten.",
+   "Du lander hårdt på strakte arme."
+  ],
+  "cues": [
+   "Hurtigt op",
+   "Blød landing"
+  ]
+ },
+ "ex_cable_chest_press": {
+  "name": "Cable Chest Press",
+  "aliases": [
+   "Standing Cable Press",
+   "Brystpres i kabel",
+   "Stående kabelpres"
+  ],
+  "setup": [
+   "Sæt kabeltrækkene i brysthøjde, og hold et håndtag i hver hånd.",
+   "Tag et skridt frem i en forskudt stilling med håndtagene ved siden af brystet."
+  ],
+  "execution": [
+   "Pres håndtagene frem og en anelse sammen, til armene er strakte.",
+   "Gå langsomt tilbage til start."
+  ],
+  "mistakes": [
+   "Du læner dig frem for at flytte vægten.",
+   "Albuerne kommer op over skulderhøjde."
+  ],
+  "cues": [
+   "Spænd op, og pres"
+  ]
+ },
+ "ex_weighted_push_up": {
+  "name": "Weighted Push-Up",
+  "aliases": [
+   "Plate Push-Up",
+   "Armbøjninger med vægt",
+   "Armbøjninger med vægtvest"
+  ],
+  "setup": [
+   "Gå i armbøjningsstilling.",
+   "Få en makker til at lægge en vægtskive fladt på din øvre ryg, eller brug en vægtvest."
+  ],
+  "execution": [
+   "Sænk brystet til gulvet, mens belastningen ligger stille.",
+   "Pres op igen, til armene er strakte."
+  ],
+  "mistakes": [
+   "Hofterne hænger under den ekstra vægt.",
+   "Skiven glider op mod nakken."
+  ],
+  "cues": [
+   "Bliv stiv",
+   "Fuldt bevægeudslag"
+  ]
+ },
+ "ex_decline_dumbbell_press": {
+  "name": "Decline Dumbbell Press",
+  "aliases": [
+   "Decline DB Press",
+   "Decline pres med håndvægte",
+   "Negativ bænkpres med håndvægte"
+  ],
+  "setup": [
+   "Sæt benene under puderne på en decline-bænk med en håndvægt på hvert lår.",
+   "Læg dig tilbage, og før håndvægtene ned til nederste del af brystet."
+  ],
+  "execution": [
+   "Pres håndvægtene op, til armene er strakte.",
+   "Sænk dem langsomt ned ved siden af nederste del af brystet."
+  ],
+  "mistakes": [
+   "Håndvægtene glider op mod ansigtet.",
+   "Du haster på vej ned."
+  ],
+  "cues": [
+   "Pres over nederste bryst"
+  ]
+ },
+ "ex_dumbbell_floor_press": {
+  "name": "Dumbbell Floor Press",
+  "aliases": [
+   "DB Floor Press",
+   "Gulvpres med håndvægte",
+   "Floor press med håndvægte"
+  ],
+  "setup": [
+   "Lig på ryggen med bøjede knæ og en håndvægt i hver hånd.",
+   "Hvil overarmene på gulvet ca. 45 grader ud fra kroppen."
+  ],
+  "execution": [
+   "Pres håndvægtene op, til armene er strakte.",
+   "Sænk dem, til overarmene let rører gulvet, og pres igen."
+  ],
+  "mistakes": [
+   "Albuerne hopper på gulvet.",
+   "Albuerne stritter lige ud."
+  ],
+  "cues": [
+   "Pause på gulvet"
+  ]
+ },
+ "ex_dumbbell_squeeze_press": {
+  "name": "Dumbbell Squeeze Press",
+  "aliases": [
+   "Hex Press",
+   "Crush Press",
+   "Squeeze press",
+   "Klempres med håndvægte"
+  ],
+  "setup": [
+   "Lig på en flad bænk, og hold to håndvægte samlet over brystet med håndfladerne mod hinanden.",
+   "Pres håndvægtene hårdt mod hinanden."
+  ],
+  "execution": [
+   "Sænk håndvægtene til brystet, mens du klemmer dem sammen.",
+   "Pres op igen uden at lade dem glide fra hinanden."
+  ],
+  "mistakes": [
+   "Håndvægtene glider fra hinanden.",
+   "Håndvægtene er for tunge til at holde samlet."
+  ],
+  "cues": [
+   "Klem hele tiden"
+  ]
+ },
+ "ex_barbell_floor_press": {
+  "name": "Barbell Floor Press",
+  "aliases": [
+   "Floor Press",
+   "Gulvpres",
+   "Gulvpres med vægtstang"
+  ],
+  "setup": [
+   "Sæt stangen i et stativ i en højde, du kan nå, når du ligger på gulvet.",
+   "Lig under den med bøjede knæ, og grib lidt bredere end skuldrene."
+  ],
+  "execution": [
+   "Sænk stangen, til overarmene hviler på gulvet.",
+   "Hold en kort pause, og pres så stangen op igen."
+  ],
+  "mistakes": [
+   "Albuerne hopper på gulvet.",
+   "Stangen glider op mod ansigtet."
+  ],
+  "cues": [
+   "Pause, så pres"
+  ]
+ },
+ "ex_band_chest_fly": {
+  "name": "Band Chest Fly",
+  "aliases": [
+   "Resistance Band Fly",
+   "Flyes med elastik",
+   "Elastikflyes"
+  ],
+  "setup": [
+   "Fastgør en elastik bag dig i brysthøjde, og hold en ende i hver hånd.",
+   "Gå frem, til elastikken er stram, med åbne arme og bløde albuer."
+  ],
+  "execution": [
+   "Før hænderne sammen foran brystet i en bred bue.",
+   "Åbn armene langsomt tilbage til start."
+  ],
+  "mistakes": [
+   "Du bøjer albuerne, så det bliver til et pres.",
+   "Elastikken trækker armene bag kroppen."
+  ],
+  "cues": [
+   "Bred bue, bløde albuer"
+  ]
+ },
+ "ex_suspension_trainer_chest_press": {
+  "name": "Suspension Trainer Chest Press",
+  "aliases": [
+   "TRX Chest Press",
+   "TRX-brystpres",
+   "Armbøjninger i slynge"
+  ],
+  "setup": [
+   "Vend ryggen mod fæstet, og hold håndtagene i brysthøjde.",
+   "Gå fødderne tilbage, så du læner dig frem med lige krop."
+  ],
+  "execution": [
+   "Sænk brystet ned mellem håndtagene ved at bøje albuerne.",
+   "Pres tilbage til strakte arme uden at lade stropperne gnide mod armene."
+  ],
+  "mistakes": [
+   "Hofterne hænger.",
+   "Håndtagene glider langt fra hinanden."
+  ],
+  "cues": [
+   "Planke hele tiden",
+   "Albuerne bagud"
+  ]
+ },
+ "ex_archer_push_up": {
+  "name": "Archer Push-Up",
+  "aliases": [
+   "Bueskytte-armbøjninger",
+   "Archer armbøjninger"
+  ],
+  "setup": [
+   "Sæt hænderne meget bredt i armbøjningsstilling.",
+   "Hold kroppen lige fra hoved til hæle."
+  ],
+  "execution": [
+   "Sænk dig mod den ene hånd, mens den anden arm forbliver næsten strakt.",
+   "Pres tilbage til midten, og gentag i den anden side."
+  ],
+  "mistakes": [
+   "Du drejer hofterne.",
+   "Du bøjer begge arme lige meget, så det bliver til en bred armbøjning."
+  ],
+  "cues": [
+   "Arbejdsarmen bøjer, hjælpearmen strakt"
+  ]
+ },
+ "ex_ring_dip": {
+  "name": "Ring Dip",
+  "aliases": [
+   "Dips i ringe",
+   "Ringdips"
+  ],
+  "setup": [
+   "Hæng ringene i ca. hoftehøjde, og hop op i støtte med strakte arme.",
+   "Pres ringene ind mod siderne, og drej håndfladerne lidt frem."
+  ],
+  "execution": [
+   "Sænk dig, til skuldrene er lige under albuerne, og hold ringene tæt ind.",
+   "Pres op igen til låst støtte."
+  ],
+  "mistakes": [
+   "Ringene glider væk fra kroppen.",
+   "Du går for dybt, før skuldrene er klar."
+  ],
+  "cues": [
+   "Ringene tæt ind til kroppen"
+  ],
+  "safety": "Byg et stabilt støttehold i ringe og solide dips i barre op, før du prøver dips i ringe."
+ },
+ "ex_scapular_push_up": {
+  "name": "Scapular Push-Up",
+  "aliases": [
+   "Serratus Push-Up",
+   "Push-Up Plus",
+   "Skulderbladsarmbøjninger",
+   "Scapula push-ups",
+   "Serratus-armbøjninger"
+  ],
+  "setup": [
+   "Gå i armbøjningsstilling med strakte arme.",
+   "Sæt hænderne under skuldrene, og spænd i core."
+  ],
+  "execution": [
+   "Hold armene låste, og lad brystet synke, så skulderbladene samles.",
+   "Pres gulvet væk, så øvre ryg runder og skulderbladene spredes."
+  ],
+  "mistakes": [
+   "Du bøjer albuerne.",
+   "Hofterne hænger."
+  ],
+  "cues": [
+   "Armene låste",
+   "Bevæg kun skulderbladene"
+  ]
+ },
+ "ex_ring_push_up": {
+  "name": "Ring Push-Up",
+  "aliases": [
+   "Armbøjninger i ringe",
+   "Ringarmbøjninger"
+  ],
+  "setup": [
+   "Hæng ringene få centimeter over gulvet, og grib dem i armbøjningsstilling.",
+   "Hold ringene under skuldrene."
+  ],
+  "execution": [
+   "Sænk brystet ned mellem ringene, og hold dem stille.",
+   "Pres op igen, og drej håndfladerne lidt frem i toppen."
+  ],
+  "mistakes": [
+   "Ringene glider ud til siden.",
+   "Hofterne hænger."
+  ],
+  "cues": [
+   "Ringene stille, kroppen lige"
+  ]
+ },
+ "ex_svend_press": {
+  "name": "Svend Press",
+  "aliases": [
+   "Plate Squeeze Press",
+   "Plate Press",
+   "Svend-pres",
+   "Klempres med vægtskiver"
+  ],
+  "setup": [
+   "Stå oprejst med fødderne i hoftebredde.",
+   "Pres to små vægtskiver sammen mellem håndfladerne i brysthøjde."
+  ],
+  "execution": [
+   "Klem skiverne hårdt, og pres dem lige frem, til armene er strakte.",
+   "Før dem tilbage til brystet uden at slække på klemmet."
+  ],
+  "mistakes": [
+   "Klemmet slapper af undervejs.",
+   "Du læner dig bagover."
+  ],
+  "cues": [
+   "Knus skiverne"
+  ]
+ },
+ "ex_one_arm_push_up": {
+  "name": "One-Arm Push-Up",
+  "aliases": [
+   "Etarms armbøjninger",
+   "Armbøjninger på én arm"
+  ],
+  "setup": [
+   "Sæt fødderne bredere end hofterne, og placer den ene hånd under brystet.",
+   "Læg den anden hånd på ryggen, og spænd hårdt op."
+  ],
+  "execution": [
+   "Sænk brystet mod gulvet uden at dreje.",
+   "Pres op igen til strakt arm."
+  ],
+  "mistakes": [
+   "Hofterne drejer ned mod gulvet.",
+   "Du gør bevægelsen kortere."
+  ],
+  "cues": [
+   "Hofterne lige",
+   "Spænd alt"
+  ]
+ },
+ "ex_suspension_trainer_fly": {
+  "name": "Suspension Trainer Fly",
+  "aliases": [
+   "TRX Fly",
+   "TRX-flyes",
+   "Flyes i slynge"
+  ],
+  "setup": [
+   "Vend ryggen mod fæstet, og hold håndtagene foran brystet med strakte arme.",
+   "Læn dig frem med lige krop."
+  ],
+  "execution": [
+   "Åbn armene bredt i en bue, mens brystet bevæger sig frem.",
+   "Klem brystet for at føre håndtagene sammen igen."
+  ],
+  "mistakes": [
+   "Du bøjer albuerne for meget.",
+   "Du går så bredt, at skuldrene overstrækkes."
+  ],
+  "cues": [
+   "Kram, så åbn langsomt"
+  ],
+  "safety": "Start med en lille hældning; øvelsen belaster skuldrene hårdt."
+ },
+ "ex_pseudo_planche_push_up": {
+  "name": "Pseudo Planche Push-Up",
+  "aliases": [
+   "Pseudo-planche-armbøjninger",
+   "Planche-armbøjninger"
+  ],
+  "setup": [
+   "Sæt hænderne ud for livet med fingrene vendt udad.",
+   "Læn skuldrene frem forbi hænderne, og lås kroppen lige."
+  ],
+  "execution": [
+   "Sænk brystet mod gulvet, og hold den fremadlænede stilling.",
+   "Pres op igen uden at miste hældningen."
+  ],
+  "mistakes": [
+   "Skuldrene glider tilbage over hænderne.",
+   "Hofterne hænger."
+  ],
+  "cues": [
+   "Skuldrene foran hænderne"
+  ],
+  "safety": "Byg langsomt op; hældningen belaster håndled og albuer meget."
+ },
+ "ex_seated_cable_fly": {
+  "name": "Seated Cable Fly",
+  "aliases": [
+   "Seated Cable Chest Fly",
+   "Siddende kabelflyes",
+   "Siddende flyes i kabel"
+  ],
+  "setup": [
+   "Stil en bænk oprejst mellem to kabeltræk i skulderhøjde.",
+   "Sid med ryggen mod puden, og hold et håndtag i hver hånd med let bøjede albuer."
+  ],
+  "execution": [
+   "Før håndtagene sammen i en bred bue foran brystet.",
+   "Åbn armene langsomt, til du mærker et stræk hen over brystet."
+  ],
+  "mistakes": [
+   "Du bøjer albuerne, så det bliver til et pres.",
+   "Skuldrene ruller frem."
+  ],
+  "cues": [
+   "Kram et stort træ"
+  ]
+ }
+}

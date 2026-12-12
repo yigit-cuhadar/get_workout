@@ -1,0 +1,1051 @@
+{
+ "ex_plank": {
+  "name": "Plank",
+  "aliases": ["Forearm Plank", "Front Plank", "Elbow Plank", "Planken", "Plank op de onderarmen", "Buikplank"],
+  "setup": [
+   "Steun op je onderarmen met je ellebogen onder je schouders.",
+   "Stap met je voeten naar achteren, zodat je lichaam van hoofd tot hielen één rechte lijn vormt."
+  ],
+  "execution": [
+   "Knijp je billen samen en span je buik aan alsof iemand erin gaat porren.",
+   "Houd de positie vast en adem rustig door."
+  ],
+  "mistakes": [
+   "Je heupen naar de grond laten zakken.",
+   "Je heupen hoog omhoog duwen.",
+   "Je adem inhouden."
+  ],
+  "cues": [
+   "Ribben omlaag, billen strak",
+   "Adem door de spanning"
+  ]
+ },
+ "ex_crunch": {
+  "name": "Crunch",
+  "aliases": ["Floor Crunch", "Abdominal Crunch", "Crunches", "Buikspiercrunch"],
+  "setup": [
+   "Ga op je rug liggen met gebogen knieën en je voeten plat op de grond.",
+   "Leg je vingertoppen naast je hoofd of kruis je armen voor je borst."
+  ],
+  "execution": [
+   "Rol je schouders van de grond door je ribben richting je heupen te brengen.",
+   "Houd even vast en laat langzaam zakken."
+  ],
+  "mistakes": [
+   "Met je handen aan je hoofd trekken.",
+   "Je hele rug met vaart van de grond tillen."
+  ],
+  "cues": [
+   "Ribben naar heupen",
+   "Kin los van je borst"
+  ]
+ },
+ "ex_hanging_leg_raise": {
+  "name": "Hanging Leg Raise",
+  "aliases": ["Hanging Straight Leg Raise", "Hangend beenheffen", "Benen heffen aan de stang"],
+  "setup": [
+   "Hang aan een stang met gestrekte armen en je benen tegen elkaar.",
+   "Trek je schouders iets omlaag om niet te zwaaien."
+  ],
+  "execution": [
+   "Hef je gestrekte benen tot minstens heuphoogte en kantel bovenin je bekken omhoog.",
+   "Laat ze langzaam zakken zonder te zwaaien."
+  ],
+  "mistakes": [
+   "Met je lichaam zwaaien om je benen omhoog te gooien.",
+   "Alleen met je heupbuigers tillen zonder je bekken te kantelen."
+  ],
+  "cues": [
+   "Kantel je bekken",
+   "Niet zwaaien"
+  ]
+ },
+ "ex_sit_up": {
+  "name": "Sit-Up",
+  "aliases": ["Sit-ups", "Opzitten", "Buikspieren opzitten"],
+  "setup": [
+   "Ga op je rug liggen met gebogen knieën en je voeten plat, zo nodig vastgezet.",
+   "Kruis je armen voor je borst."
+  ],
+  "execution": [
+   "Rol wervel voor wervel omhoog tot je borst bij je bovenbenen is.",
+   "Rol langzaam, stukje voor stukje, terug naar beneden."
+  ],
+  "mistakes": [
+   "Je nek naar voren rukken.",
+   "Snel terugvallen op de grond."
+  ],
+  "cues": [
+   "Oprollen, afrollen"
+  ]
+ },
+ "ex_russian_twist": {
+  "name": "Russian Twist",
+  "aliases": ["Russian twists", "Zittende rompdraai"],
+  "setup": [
+   "Ga zitten met gebogen knieën en leun achterover tot je bovenlichaam op ongeveer 45 graden staat.",
+   "Vouw je handen voor je borst en til je voeten op als dat lukt."
+  ],
+  "execution": [
+   "Draai je schouders naar één kant en daarna naar de andere.",
+   "Houd je borst de hele tijd vooruit."
+  ],
+  "mistakes": [
+   "Alleen je armen bewegen in plaats van je bovenlichaam.",
+   "Je rug bol maken."
+  ],
+  "cues": [
+   "Draai je schouders",
+   "Borst vooruit"
+  ]
+ },
+ "ex_cable_crunch": {
+  "name": "Cable Crunch",
+  "aliases": ["Kneeling Cable Crunch", "Rope Crunch", "Kabelcrunch", "Geknielde crunch aan de kabel"],
+  "setup": [
+   "Bevestig een touw aan een hoge katrol en kniel ervoor.",
+   "Houd het touw naast je hoofd vast."
+  ],
+  "execution": [
+   "Crunch omlaag door je ribben naar je heupen te krullen.",
+   "Kom langzaam terug tot je rug lang is."
+  ],
+  "mistakes": [
+   "Op je hielen gaan zitten en met je heupen trekken.",
+   "Met je armen trekken."
+  ],
+  "cues": [
+   "Ribben naar heupen",
+   "Heupen blijven stil"
+  ]
+ },
+ "ex_mountain_climber": {
+  "name": "Mountain Climber",
+  "aliases": ["Mountain climbers", "Bergbeklimmer", "Klimmers"],
+  "setup": [
+   "Begin in een hoge plank met je handen onder je schouders.",
+   "Span je core aan."
+  ],
+  "execution": [
+   "Breng één knie naar je borst en wissel dan snel van been.",
+   "Houd je heupen op gelijke hoogte en je schouders boven je handen."
+  ],
+  "mistakes": [
+   "Je heupen op en neer laten stuiteren.",
+   "Je schouders achter je handen laten zakken."
+  ],
+  "cues": [
+   "Heupen laag, knieën snel"
+  ]
+ },
+ "ex_side_plank": {
+  "name": "Side Plank",
+  "aliases": ["Zijplank", "Zijwaartse plank"],
+  "setup": [
+   "Ga op je zij liggen met je elleboog onder je schouder en je benen op elkaar.",
+   "Til je heupen op, zodat je lichaam één rechte lijn vormt."
+  ],
+  "execution": [
+   "Houd die lijn vast en adem rustig door.",
+   "Wissel van kant."
+  ],
+  "mistakes": [
+   "Je heupen laten zakken.",
+   "Je borst richting de grond laten draaien."
+  ],
+  "cues": [
+   "Heupen hoog",
+   "Schouders boven elkaar"
+  ]
+ },
+ "ex_bicycle_crunch": {
+  "name": "Bicycle Crunch",
+  "aliases": ["Fietscrunch", "Fietsen op je rug", "Bicycle crunches"],
+  "setup": [
+   "Ga op je rug liggen met je handen losjes naast je hoofd.",
+   "Til je schouders op en breng je knieën boven je heupen."
+  ],
+  "execution": [
+   "Draai één schouder naar de tegenovergestelde knie terwijl dat been intrekt en het andere strekt.",
+   "Wissel in een rustig ritme van kant."
+  ],
+  "mistakes": [
+   "Met je handen aan je hoofd trekken.",
+   "Je ellebogen bewegen in plaats van je bovenlichaam te draaien."
+  ],
+  "cues": [
+   "Schouder naar knie, rustig"
+  ]
+ },
+ "ex_ab_wheel_rollout": {
+  "name": "Ab Wheel Rollout",
+  "aliases": ["Kneeling Ab Wheel Rollout", "Ab Roller", "Buikwiel", "Rollout met buikroller"],
+  "setup": [
+   "Kniel op een matje met het wiel onder je schouders.",
+   "Kantel je bekken en span je core aan."
+  ],
+  "execution": [
+   "Rol het wiel zo ver mogelijk naar voren zonder dat je onderrug doorzakt.",
+   "Trek het wiel met je buikspieren terug naar het begin."
+  ],
+  "mistakes": [
+   "Je onderrug hol laten worden.",
+   "Op de terugweg eerst je heupen naar achteren duwen."
+  ],
+  "safety": "Stop met rollen voordat je onderrug hol begint te trekken.",
+  "cues": [
+   "Rug licht bol",
+   "Korte uitslag is prima"
+  ]
+ },
+ "ex_lying_leg_raise": {
+  "name": "Lying Leg Raise",
+  "aliases": ["Floor Leg Raise", "Liggend beenheffen", "Benen heffen op de grond"],
+  "setup": [
+   "Ga op je rug liggen met gestrekte benen en je handen onder je heupen of naast je lichaam.",
+   "Druk je onderrug in de grond."
+  ],
+  "execution": [
+   "Hef je benen tot ze naar het plafond wijzen.",
+   "Laat ze langzaam zo ver mogelijk zakken terwijl je onderrug op de grond blijft."
+  ],
+  "mistakes": [
+   "Je onderrug hol van de grond laten komen.",
+   "Je benen snel laten vallen."
+  ],
+  "cues": [
+   "Rug plat",
+   "Langzaam omlaag"
+  ]
+ },
+ "ex_dead_bug": {
+  "name": "Dead Bug",
+  "aliases": ["Dode kever", "Dead bugs"],
+  "setup": [
+   "Ga op je rug liggen met je armen naar het plafond.",
+   "Til je knieën boven je heupen, met je schenen evenwijdig aan de grond."
+  ],
+  "execution": [
+   "Breng tegelijk één arm boven je hoofd en het tegenovergestelde been richting de grond.",
+   "Kom terug en wissel van kant."
+  ],
+  "mistakes": [
+   "Je onderrug laten loskomen.",
+   "Te snel bewegen."
+  ],
+  "cues": [
+   "Rug vast op de grond",
+   "Uitademen bij het reiken"
+  ]
+ },
+ "ex_bird_dog": {
+  "name": "Bird Dog",
+  "aliases": ["Viervoetersstand arm en been", "Bird dogs"],
+  "setup": [
+   "Ga op handen en knieën zitten, handen onder je schouders en knieën onder je heupen.",
+   "Houd je rug recht."
+  ],
+  "execution": [
+   "Strek één arm naar voren en het tegenovergestelde been naar achteren tot beide in lijn met je lichaam zijn.",
+   "Houd even vast, kom terug en wissel."
+  ],
+  "mistakes": [
+   "Je heupen draaien.",
+   "Je onderrug hol trekken om je been hoger te tillen."
+  ],
+  "cues": [
+   "Lang, niet hoog",
+   "Heupen recht"
+  ]
+ },
+ "ex_reverse_crunch": {
+  "name": "Reverse Crunch",
+  "aliases": ["Omgekeerde crunch", "Reverse crunches"],
+  "setup": [
+   "Ga op je rug liggen met je armen naast je lichaam.",
+   "Til je knieën boven je heupen, 90 graden gebogen."
+  ],
+  "execution": [
+   "Rol je heupen van de grond door je knieën richting je borst te brengen.",
+   "Laat je heupen langzaam zakken."
+  ],
+  "mistakes": [
+   "Met je benen zwaaien voor vaart.",
+   "Alleen je benen bewegen zonder je heupen op te tillen."
+  ],
+  "cues": [
+   "Heupen op, langzaam neer"
+  ]
+ },
+ "ex_flutter_kick": {
+  "name": "Flutter Kick",
+  "aliases": ["Flutter Kicks", "Fladdertrappen", "Schaartrappen"],
+  "setup": [
+   "Ga op je rug liggen met gestrekte benen en je handen onder je heupen.",
+   "Til je hielen een paar centimeter van de grond."
+  ],
+  "execution": [
+   "Trap je benen in kleine, snelle, afwisselende bewegingen op en neer.",
+   "Houd je onderrug tegen de grond gedrukt."
+  ],
+  "mistakes": [
+   "Je onderrug hol laten worden.",
+   "Te hoog trappen."
+  ],
+  "cues": [
+   "Kleine trappen, rug plat"
+  ]
+ },
+ "ex_v_up": {
+  "name": "V-Up",
+  "aliases": ["Jackknife Sit-Up", "Zakmes", "V-ups", "Zakmesoefening"],
+  "setup": [
+   "Ga plat liggen met je armen boven je hoofd en je benen gestrekt.",
+   "Span je buik aan."
+  ],
+  "execution": [
+   "Til je armen en benen tegelijk op en reik met je handen naar je voeten.",
+   "Laat jezelf gecontroleerd terugzakken."
+  ],
+  "mistakes": [
+   "Je knieën flink buigen.",
+   "Terugploffen op de grond."
+  ],
+  "cues": [
+   "Reik naar je tenen"
+  ]
+ },
+ "ex_cable_woodchop": {
+  "name": "Cable Woodchop",
+  "aliases": ["High-to-Low Woodchop", "Cable Wood Chop", "Houthakker aan de kabel", "Woodchop van hoog naar laag"],
+  "setup": [
+   "Zet een katrol hoog en ga er zijwaarts naast staan.",
+   "Houd het handvat met beide handen boven je dichtstbijzijnde schouder."
+  ],
+  "execution": [
+   "Trek het handvat omlaag en schuin over je lichaam naar je andere heup en draai daarbij je bovenlichaam.",
+   "Kom langzaam terug."
+  ],
+  "mistakes": [
+   "Alleen met je armen trekken.",
+   "Draaien vanuit je onderrug in plaats van je heupen en borst te draaien."
+  ],
+  "cues": [
+   "Draai je borst",
+   "Draai op je achterste voet"
+  ]
+ },
+ "ex_cable_pallof_press": {
+  "name": "Cable Pallof Press",
+  "aliases": ["Pallof Press", "Anti-Rotation Press", "Pallof press aan de kabel", "Antirotatie press"],
+  "setup": [
+   "Zet een katrol op borsthoogte en ga er zijwaarts naast staan.",
+   "Houd het handvat tegen je borst en stap opzij tot de kabel strak staat."
+  ],
+  "execution": [
+   "Druk het handvat recht voor je uit zonder dat je lichaam meedraait.",
+   "Houd één ademhaling vast en breng het terug."
+  ],
+  "mistakes": [
+   "Je bovenlichaam naar het gewichtsblok laten draaien.",
+   "Zo dichtbij staan dat er geen spanning is."
+  ],
+  "cues": [
+   "Laat je niet draaien"
+  ]
+ },
+ "ex_hanging_knee_raise": {
+  "name": "Hanging Knee Raise",
+  "aliases": ["Hangend knieheffen", "Knieën heffen aan de stang"],
+  "setup": [
+   "Hang aan een stang met gestrekte armen.",
+   "Trek je schouders iets omlaag."
+  ],
+  "execution": [
+   "Breng je knieën naar je borst en kantel je bekken omhoog.",
+   "Laat langzaam zakken."
+  ],
+  "mistakes": [
+   "Zwaaien.",
+   "Je knieën alleen tot heuphoogte heffen zonder je bekken te kantelen."
+  ],
+  "cues": [
+   "Knieën op, bekken kantelt"
+  ]
+ },
+ "ex_captain_s_chair_knee_raise": {
+  "name": "Captain's Chair Knee Raise",
+  "aliases": ["Vertical Knee Raise", "Knieheffen in de captain's chair", "Knieheffen in de dipstation"],
+  "setup": [
+   "Steun op je onderarmen in een captain's chair of tussen de dipbars.",
+   "Druk je rug tegen het kussen."
+  ],
+  "execution": [
+   "Breng je knieën naar je borst.",
+   "Laat ze langzaam zakken."
+  ],
+  "mistakes": [
+   "Met je benen zwaaien.",
+   "In je schouders wegzakken."
+  ],
+  "cues": [
+   "Til met je buikspieren"
+  ]
+ },
+ "ex_toes_to_bar": {
+  "name": "Toes-to-Bar",
+  "aliases": ["T2B", "Tenen naar de stang", "Toes to bar"],
+  "setup": [
+   "Hang aan een stang met gestrekte armen, handen ongeveer op schouderbreedte.",
+   "Span je core aan."
+  ],
+  "execution": [
+   "Druk de stang iets omlaag en hef je voeten tot ze de stang raken.",
+   "Laat langzaam zakken."
+  ],
+  "mistakes": [
+   "Grote, ongecontroleerde zwaaien.",
+   "Je knieën flink buigen."
+  ],
+  "cues": [
+   "Druk de stang omlaag",
+   "Voeten naar de stang"
+  ]
+ },
+ "ex_decline_crunch": {
+  "name": "Decline Crunch",
+  "aliases": ["Crunch op de declinebank", "Schuine crunch"],
+  "setup": [
+   "Ga op een declinebank liggen met je voeten onder de kussens gehaakt.",
+   "Kruis je armen voor je borst."
+  ],
+  "execution": [
+   "Rol je schouders op tot je bovenrug loskomt van de bank.",
+   "Laat langzaam zakken."
+  ],
+  "mistakes": [
+   "Aan je hoofd rukken.",
+   "Helemaal rechtop gaan zitten."
+  ],
+  "cues": [
+   "Oprollen, niet opzitten"
+  ]
+ },
+ "ex_hollow_body_hold": {
+  "name": "Hollow Body Hold",
+  "aliases": ["Hollow Hold", "Bananenhouding", "Hollow body"],
+  "setup": [
+   "Ga op je rug liggen met je armen boven je hoofd en je benen gestrekt.",
+   "Druk je onderrug in de grond."
+  ],
+  "execution": [
+   "Til je armen, schouders en benen van de grond in een ondiepe bananenvorm.",
+   "Houd vast en adem rustig door."
+  ],
+  "mistakes": [
+   "Je onderrug laten loskomen.",
+   "Je adem inhouden."
+  ],
+  "cues": [
+   "Rug plat, lang reiken"
+  ]
+ },
+ "ex_decline_sit_up": {
+  "name": "Decline Sit-Up",
+  "aliases": ["Weighted Decline Sit-Up", "Sit-up op de declinebank", "Schuine sit-up"],
+  "setup": [
+   "Haak je voeten onder de kussens van een declinebank.",
+   "Houd zo nodig een schijf tegen je borst voor extra gewicht."
+  ],
+  "execution": [
+   "Rol op tot je bovenlichaam rechtop is.",
+   "Laat jezelf langzaam terugzakken op de bank."
+  ],
+  "mistakes": [
+   "Van de bank afveren.",
+   "Met je nek trekken."
+  ],
+  "cues": [
+   "Langzaam omlaag"
+  ]
+ },
+ "ex_machine_crunch": {
+  "name": "Machine Crunch",
+  "aliases": ["Ab Crunch Machine", "Buikspiermachine", "Crunchmachine"],
+  "setup": [
+   "Stel de zitting in en pak de handvatten of kussens vast.",
+   "Ga rechtop zitten."
+  ],
+  "execution": [
+   "Crunch naar voren door je ribben naar je heupen te krullen.",
+   "Kom langzaam terug."
+  ],
+  "mistakes": [
+   "Met je armen trekken.",
+   "Vaart gebruiken."
+  ],
+  "cues": [
+   "Krul je ruggengraat"
+  ]
+ },
+ "ex_high_plank": {
+  "name": "High Plank",
+  "aliases": ["Straight-Arm Plank", "Push-Up Plank", "Hoge plank", "Plank op gestrekte armen"],
+  "setup": [
+   "Zet je handen onder je schouders en strek je armen.",
+   "Stap naar achteren zodat je lichaam recht is."
+  ],
+  "execution": [
+   "Houd de positie vast terwijl je je buik aanspant en je billen samenknijpt.",
+   "Adem rustig door."
+  ],
+  "mistakes": [
+   "Doorzakkende heupen.",
+   "Je ellebogen hard op slot zetten."
+  ],
+  "cues": [
+   "Duw de grond weg"
+  ]
+ },
+ "ex_stability_ball_crunch": {
+  "name": "Stability Ball Crunch",
+  "aliases": ["Swiss Ball Crunch", "Crunch op de fitnessbal", "Balcrunch"],
+  "setup": [
+   "Ga op een fitnessbal zitten en loop met je voeten naar voren tot de bal je onderrug ondersteunt.",
+   "Laat je bovenrug over de bal hangen."
+  ],
+  "execution": [
+   "Krul je ribben richting je heupen.",
+   "Laat je rug langzaam terugzakken over de bal."
+  ],
+  "mistakes": [
+   "De bal rollen in plaats van te crunchen.",
+   "Aan je hoofd trekken."
+  ],
+  "cues": [
+   "Stretchen, dan crunchen"
+  ]
+ },
+ "ex_l_sit": {
+  "name": "L-Sit",
+  "aliases": ["L-Sit Hold", "L-zit", "L-houding"],
+  "setup": [
+   "Pak de dipbars of parallettes vast met gestrekte armen.",
+   "Druk omlaag zodat je schouders weg zijn van je oren."
+  ],
+  "execution": [
+   "Til je benen gestrekt voor je uit tot ze op heuphoogte zijn.",
+   "Houd vast gedurende de ingestelde tijd."
+  ],
+  "mistakes": [
+   "Je knieën buigen.",
+   "Je schouders laten optrekken."
+  ],
+  "cues": [
+   "Druk omlaag, benen lang"
+  ]
+ },
+ "ex_dragon_flag": {
+  "name": "Dragon Flag",
+  "aliases": ["Drakenvlag", "Dragon flags"],
+  "setup": [
+   "Ga op een bank liggen en pak hem achter je hoofd vast.",
+   "Til je benen en heupen op, zodat je gewicht op je bovenrug rust."
+  ],
+  "execution": [
+   "Laat je gestrekte lichaam langzaam richting de bank zakken en scharnier alleen vanuit je schouders.",
+   "Breng het weer omhoog zonder in je heupen te buigen."
+  ],
+  "mistakes": [
+   "In je heupen buigen.",
+   "Je onderrug hol trekken."
+  ],
+  "safety": "Leer eerst de negatieven; als je techniek inzakt, belast dit je onderrug zwaar.",
+  "cues": [
+   "Lichaam recht",
+   "Langzaam zakken"
+  ]
+ },
+ "ex_dumbbell_side_bend": {
+  "name": "Dumbbell Side Bend",
+  "aliases": ["Zijwaarts buigen met dumbbell", "Zijbuiging met dumbbell"],
+  "setup": [
+   "Sta rechtop met een dumbbell in één hand langs je zij.",
+   "Zet je andere hand op je heup."
+  ],
+  "execution": [
+   "Buig zijwaarts richting de dumbbell.",
+   "Kom weer rechtop met de andere kant van je middel."
+  ],
+  "mistakes": [
+   "Naar voren of naar achteren leunen.",
+   "In elke hand een dumbbell houden, waardoor de belasting wegvalt."
+  ],
+  "cues": [
+   "Recht opzij en terug"
+  ]
+ },
+ "ex_heel_touch": {
+  "name": "Heel Touch",
+  "aliases": ["Alternating Heel Touch", "Hielen aantikken", "Hieltikken"],
+  "setup": [
+   "Ga op je rug liggen met gebogen knieën en je voeten plat, iets breder dan je heupen.",
+   "Til je schouders iets van de grond."
+  ],
+  "execution": [
+   "Reik met één hand naar de hiel aan dezelfde kant door zijwaarts te buigen.",
+   "Wissel van kant."
+  ],
+  "mistakes": [
+   "Je hoofd weer op de grond laten zakken.",
+   "Aan je nek trekken."
+  ],
+  "cues": [
+   "Opzij en terug, schouders op"
+  ]
+ },
+ "ex_plank_shoulder_tap": {
+  "name": "Plank Shoulder Tap",
+  "aliases": ["Plank met schoudertik", "Schoudertikken in plank"],
+  "setup": [
+   "Begin in een hoge plank met je voeten iets breder dan je heupen.",
+   "Span je core aan."
+  ],
+  "execution": [
+   "Til één hand op en tik je tegenovergestelde schouder aan.",
+   "Wissel van hand zonder dat je heupen heen en weer gaan."
+  ],
+  "mistakes": [
+   "Je heupen van links naar rechts laten schommelen.",
+   "Haasten."
+  ],
+  "cues": [
+   "Heupen stil"
+  ]
+ },
+ "ex_landmine_rotation": {
+  "name": "Landmine Rotation",
+  "aliases": ["Landmine 180", "Landmine Rainbow", "Landmine rotatie", "Landmine regenboog"],
+  "setup": [
+   "Ga voor een landmine-stang staan en houd het uiteinde met beide handen vast, armen gestrekt voor je op ongeveer hoofdhoogte.",
+   "Zet je voeten breder dan je heupen."
+  ],
+  "execution": [
+   "Laat de stang in een boog naar één heup zakken, draai je bovenlichaam en draai mee op je voeten.",
+   "Breng hem over de bovenkant terug naar de andere kant."
+  ],
+  "mistakes": [
+   "Je armen buigen.",
+   "Alleen vanuit je onderrug draaien."
+  ],
+  "cues": [
+   "Armen lang",
+   "Draai op je voeten"
+  ]
+ },
+ "ex_lying_windshield_wiper": {
+  "name": "Lying Windshield Wiper",
+  "aliases": ["Ruitenwisser liggend", "Liggende ruitenwissers"],
+  "setup": [
+   "Ga op je rug liggen met je armen wijd opzij en je benen recht omhoog.",
+   "Druk je schouders in de grond."
+  ],
+  "execution": [
+   "Laat je benen naar één kant zakken terwijl beide schouders op de grond blijven.",
+   "Breng ze terug naar het midden en ga naar de andere kant."
+  ],
+  "mistakes": [
+   "Je schouders laten loskomen.",
+   "Je benen snel laten vallen."
+  ],
+  "cues": [
+   "Schouders vast"
+  ]
+ },
+ "ex_side_plank_hip_dip": {
+  "name": "Side Plank Hip Dip",
+  "aliases": ["Zijplank met heupdip", "Zijplank heup omlaag"],
+  "setup": [
+   "Ga in een zijplank op je onderarm liggen met je benen op elkaar.",
+   "Til je heupen op tot een rechte lijn."
+  ],
+  "execution": [
+   "Laat je heup richting de grond zakken zonder hem aan te raken.",
+   "Til hem weer op tot boven de lijn."
+  ],
+  "mistakes": [
+   "Je borst draaien.",
+   "Snel bewegen."
+  ],
+  "cues": [
+   "Langzaam omlaag, hoog op"
+  ]
+ },
+ "ex_weighted_plank": {
+  "name": "Weighted Plank",
+  "aliases": ["Plank met gewicht", "Plank met schijf"],
+  "setup": [
+   "Ga in een plank op je onderarmen.",
+   "Laat een trainingsmaatje een schijf op je bovenrug leggen, onder je nek."
+  ],
+  "execution": [
+   "Houd je lichaam recht gedurende de ingestelde tijd.",
+   "Laat de schijf weghalen voordat je inzakt."
+  ],
+  "mistakes": [
+   "Doorzakken onder het gewicht.",
+   "De schijf op je onderrug leggen."
+  ],
+  "cues": [
+   "Zoals een plank, alleen zwaarder"
+  ]
+ },
+ "ex_kneeling_side_plank": {
+  "name": "Kneeling Side Plank",
+  "aliases": ["Modified Side Plank", "Zijplank op de knieën", "Makkelijke zijplank"],
+  "setup": [
+   "Ga op je zij op je onderarm liggen met je knieën naar achteren gebogen.",
+   "Breng je hoofd, heupen en knieën op één lijn."
+  ],
+  "execution": [
+   "Til je heupen op en houd de lijn vast.",
+   "Wissel van kant."
+  ],
+  "mistakes": [
+   "Je heupen laten zakken.",
+   "Naar voren rollen."
+  ],
+  "cues": [
+   "Heupen omhoog"
+  ]
+ },
+ "ex_band_pallof_press": {
+  "name": "Band Pallof Press",
+  "aliases": ["Pallof press met elastiek", "Antirotatie press met weerstandsband"],
+  "setup": [
+   "Zet een elastiek vast op borsthoogte en ga er zijwaarts naast staan.",
+   "Houd het tegen je borst en stap opzij tot het strak staat."
+  ],
+  "execution": [
+   "Druk je handen recht naar voren en houd één ademhaling vast.",
+   "Breng ze terug zonder te draaien."
+  ],
+  "mistakes": [
+   "Naar het vastzetpunt toe draaien.",
+   "Ervan weg leunen."
+  ],
+  "cues": [
+   "Blijf recht"
+  ]
+ },
+ "ex_standing_ab_wheel_rollout": {
+  "name": "Standing Ab Wheel Rollout",
+  "aliases": ["Staande rollout met buikwiel", "Staande buikroller"],
+  "setup": [
+   "Sta met je voeten op heupbreedte en zet het wiel voor je voeten op de grond.",
+   "Buig vanuit je heupen om het vast te pakken."
+  ],
+  "execution": [
+   "Rol naar voren tot je lichaam bijna evenwijdig aan de grond is.",
+   "Trek terug naar het begin zonder eerst je heupen te buigen."
+  ],
+  "mistakes": [
+   "Je onderrug laten doorzakken.",
+   "Verder rollen dan je terug kunt komen."
+  ],
+  "safety": "Beheers eerst volledige rollouts op je knieën; deze variant belast je onderrug zwaar.",
+  "cues": [
+   "Rug blijft licht bol"
+  ]
+ },
+ "ex_rotary_torso_machine": {
+  "name": "Rotary Torso Machine",
+  "aliases": ["Seated Torso Rotation", "Rompdraaimachine", "Zittende rompdraai aan de machine"],
+  "setup": [
+   "Ga in de machine zitten en zet je benen vast.",
+   "Houd de handvatten vast met je borst tegen het kussen."
+  ],
+  "execution": [
+   "Draai je bovenlichaam tegen de weerstand in naar één kant.",
+   "Kom langzaam terug en maak de set af voordat je van kant wisselt."
+  ],
+  "mistakes": [
+   "Te snel draaien.",
+   "Een bewegingsuitslag gebruiken die pijn doet in je onderrug."
+  ],
+  "cues": [
+   "Langzaam draaien"
+  ]
+ },
+ "ex_hanging_windshield_wiper": {
+  "name": "Hanging Windshield Wiper",
+  "aliases": ["Hangende ruitenwisser", "Ruitenwissers aan de stang"],
+  "setup": [
+   "Hang aan een stang en hef je gestrekte benen tot je voeten bij de stang zijn.",
+   "Houd de bovenste positie vast."
+  ],
+  "execution": [
+   "Draai je benen naar één kant en daarna naar de andere, als ruitenwissers.",
+   "Houd je bovenlichaam stil."
+  ],
+  "mistakes": [
+   "Zwaaien.",
+   "Je knieën buigen."
+  ],
+  "cues": [
+   "Benen op, langzaam draaien"
+  ]
+ },
+ "ex_plate_russian_twist": {
+  "name": "Plate Russian Twist",
+  "aliases": ["Weighted Russian Twist", "Russian twist met schijf", "Russian twist met gewicht"],
+  "setup": [
+   "Ga zitten met gebogen knieën en houd een schijf voor je borst.",
+   "Leun achterover tot ongeveer 45 graden."
+  ],
+  "execution": [
+   "Draai de schijf naar één kant en daarna naar de andere.",
+   "Houd je borst vooruit."
+  ],
+  "mistakes": [
+   "Alleen je armen bewegen.",
+   "Je rug bol maken."
+  ],
+  "cues": [
+   "Draai je borst"
+  ]
+ },
+ "ex_band_woodchop": {
+  "name": "Band Woodchop",
+  "aliases": ["Houthakker met elastiek", "Woodchop met weerstandsband"],
+  "setup": [
+   "Zet een elastiek hoog vast en ga er zijwaarts naast staan.",
+   "Houd het met beide handen boven je dichtstbijzijnde schouder."
+  ],
+  "execution": [
+   "Trek omlaag en schuin naar je andere heup en draai daarbij je borst.",
+   "Kom langzaam terug."
+  ],
+  "mistakes": [
+   "Alleen met je armen trekken.",
+   "Je rug bol maken."
+  ],
+  "cues": [
+   "Draai je borst"
+  ]
+ },
+ "ex_low_to_high_cable_woodchop": {
+  "name": "Low-to-High Cable Woodchop",
+  "aliases": ["Reverse Woodchop", "Cable Lift", "Houthakker van laag naar hoog", "Omgekeerde houthakker"],
+  "setup": [
+   "Zet een katrol laag en ga er zijwaarts naast staan.",
+   "Houd het handvat met beide handen bij je dichtstbijzijnde heup."
+  ],
+  "execution": [
+   "Trek het handvat omhoog en schuin over je lichaam tot boven je andere schouder.",
+   "Kom langzaam terug."
+  ],
+  "mistakes": [
+   "Alleen met je armen tillen.",
+   "Draaien vanuit je onderrug."
+  ],
+  "cues": [
+   "Duw vanuit je heupen"
+  ]
+ },
+ "ex_stability_ball_rollout": {
+  "name": "Stability Ball Rollout",
+  "aliases": ["Swiss Ball Rollout", "Rollout op de fitnessbal", "Balrollout"],
+  "setup": [
+   "Kniel achter een fitnessbal met je onderarmen erop.",
+   "Span je core aan, met je lichaam recht van knieën tot hoofd."
+  ],
+  "execution": [
+   "Rol de bal op je onderarmen naar voren tot je lichaam gestrekt is.",
+   "Trek terug naar het begin."
+  ],
+  "mistakes": [
+   "Je rug hol trekken.",
+   "In je heupen buigen."
+  ],
+  "cues": [
+   "Rechte lijn"
+  ]
+ },
+ "ex_ab_wheel_wall_rollout": {
+  "name": "Ab Wheel Wall Rollout",
+  "aliases": ["Buikwiel tegen de muur", "Rollout tot de muur"],
+  "setup": [
+   "Kniel met je gezicht naar een muur, met het buikwiel tussen jou en de muur.",
+   "Kies de afstand zo dat het wiel stopt bij een uitslag die je onder controle hebt."
+  ],
+  "execution": [
+   "Rol naar voren tot het wiel de muur raakt.",
+   "Trek terug naar het begin."
+  ],
+  "mistakes": [
+   "Je rug laten doorzakken.",
+   "Haasten."
+  ],
+  "cues": [
+   "Muur bepaalt de uitslag"
+  ]
+ },
+ "ex_ab_wheel_diagonal_rollout": {
+  "name": "Ab Wheel Diagonal Rollout",
+  "aliases": ["Oblique Rollout", "Schuine rollout met buikwiel", "Diagonale rollout"],
+  "setup": [
+   "Kniel met het buikwiel onder je schouders.",
+   "Span aan met je bekken gekanteld."
+  ],
+  "execution": [
+   "Rol het wiel naar voren en schuin naar één kant.",
+   "Trek terug en herhaal naar de andere kant."
+  ],
+  "mistakes": [
+   "Je heupen draaien.",
+   "Je rug laten doorzakken."
+  ],
+  "cues": [
+   "Rug licht bol"
+  ]
+ },
+ "ex_stir_the_pot": {
+  "name": "Stir the Pot",
+  "aliases": ["Roeren in de pot", "Plank met roerende cirkels"],
+  "setup": [
+   "Leg je onderarmen op een fitnessbal en stap naar achteren in een plank.",
+   "Zet je voeten iets breder dan je heupen."
+  ],
+  "execution": [
+   "Maak met je onderarmen kleine cirkels, alsof je in een pan roert.",
+   "Verander halverwege van richting."
+  ],
+  "mistakes": [
+   "Je heupen laten doorzakken.",
+   "Enorme cirkels maken."
+  ],
+  "cues": [
+   "Kleine cirkels, heupen stil"
+  ]
+ },
+ "ex_stability_ball_knee_tuck": {
+  "name": "Stability Ball Knee Tuck",
+  "aliases": ["Ball Jackknife", "Knieën intrekken op de fitnessbal", "Bal knee tuck"],
+  "setup": [
+   "Leg je schenen op een fitnessbal en zet je handen in opdrukpositie op de grond.",
+   "Span aan zodat je lichaam recht is."
+  ],
+  "execution": [
+   "Trek je knieën naar je borst en rol de bal naar voren.",
+   "Rol hem weer uit naar het begin."
+  ],
+  "mistakes": [
+   "Doorzakkende heupen.",
+   "Je schouders achter je handen laten zakken."
+  ],
+  "cues": [
+   "Knieën naar je borst"
+  ]
+ },
+ "ex_suspension_trainer_knee_tuck": {
+  "name": "Suspension Trainer Knee Tuck",
+  "aliases": ["TRX Knee Tuck", "TRX Crunch", "Knieën intrekken met TRX", "TRX knie-intrekken"],
+  "setup": [
+   "Zet je voeten in de voetlussen, met je gezicht naar de grond.",
+   "Loop met je handen naar voren tot je in opdrukpositie bent."
+  ],
+  "execution": [
+   "Trek je knieën naar je borst.",
+   "Strek terug naar een plank."
+  ],
+  "mistakes": [
+   "Je heupen laten doorzakken.",
+   "Zwaaien."
+  ],
+  "cues": [
+   "Soepel intrekken"
+  ]
+ },
+ "ex_stability_ball_pike": {
+  "name": "Stability Ball Pike",
+  "aliases": ["Pike op de fitnessbal", "Bal pike"],
+  "setup": [
+   "Leg je schenen op een fitnessbal in opdrukpositie.",
+   "Span je core aan."
+  ],
+  "execution": [
+   "Til je heupen hoog op en rol de bal met gestrekte benen naar je handen.",
+   "Zak terug naar een plank."
+  ],
+  "mistakes": [
+   "Je knieën buigen.",
+   "In je schouders inzakken."
+  ],
+  "cues": [
+   "Heupen naar het plafond"
+  ]
+ },
+ "ex_suspension_trainer_pike": {
+  "name": "Suspension Trainer Pike",
+  "aliases": ["TRX Pike", "Pike met TRX", "TRX heupen omhoog"],
+  "setup": [
+   "Zet je voeten in de voetlussen, met je gezicht naar de grond.",
+   "Loop met je handen naar voren tot je in opdrukpositie bent."
+  ],
+  "execution": [
+   "Til je heupen richting het plafond met gestrekte benen.",
+   "Zak terug naar een plank."
+  ],
+  "mistakes": [
+   "Je knieën buigen.",
+   "Onderin doorzakken."
+  ],
+  "cues": [
+   "Heupen hoog, benen recht"
+  ]
+ },
+ "ex_ghd_sit_up": {
+  "name": "GHD Sit-Up",
+  "aliases": ["Glute-Ham Developer Sit-Up", "GHD sit-ups", "Sit-up op de GHD"],
+  "setup": [
+   "Ga op het GHD-kussen zitten met je gezicht naar de voetplaat en je heupen net over de achterrand van het kussen.",
+   "Zet je voeten vast onder de rollen met je knieën licht gebogen."
+  ],
+  "execution": [
+   "Leun gecontroleerd achterover tot je bovenlichaam ongeveer evenwijdig aan de grond is.",
+   "Strek je knieën met een trap en rol je bovenlichaam op tot je rechtop zit.",
+   "Reik naar de voetplaat en zak dan weer terug."
+  ],
+  "mistakes": [
+   "In de eerste trainingen ver onder horizontaal zakken.",
+   "Onderin je onderrug laten doorzakken."
+  ],
+  "safety": "Begin met een kleine uitslag en weinig herhalingen; deze beweging geeft in het begin flinke spierpijn en belast je heupbuigers.",
+  "cues": [
+   "Gecontroleerd achterover",
+   "Trappen en oprollen"
+  ]
+ },
+ "ex_45_degree_side_bend": {
+  "name": "45-Degree Side Bend",
+  "aliases": ["Back Extension Side Bend", "Hyperextension Side Bend", "Zijwaarts buigen op de rugstrekbank", "Zijbuiging op 45 graden"],
+  "setup": [
+   "Ga zijwaarts in een 45-graden rugstrekbank staan met je heup tegen het kussen.",
+   "Haak je voeten onder de voetkussens en kruis je armen voor je borst, of houd een schijf vast."
+  ],
+  "execution": [
+   "Buig zijwaarts richting de grond tot je een stretch langs je bovenste zij voelt.",
+   "Til je bovenlichaam weer op tot je lichaam één rechte lijn vormt.",
+   "Maak de set af en wissel dan van kant."
+  ],
+  "mistakes": [
+   "Je bovenlichaam richting de grond draaien.",
+   "Onderin afveren."
+  ],
+  "cues": [
+   "Recht opzij en terug",
+   "Til met je bovenste zij"
+  ]
+ }
+}

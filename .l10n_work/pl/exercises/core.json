@@ -1,0 +1,1257 @@
+{
+ "ex_plank": {
+  "name": "Plank",
+  "aliases": [
+   "Forearm Plank",
+   "Front Plank",
+   "Elbow Plank",
+   "Deska",
+   "Deska na przedramionach"
+  ],
+  "setup": [
+   "Oprzyj się na przedramionach, łokcie pod barkami.",
+   "Cofnij stopy, tak by ciało tworzyło prostą linię od głowy do pięt."
+  ],
+  "execution": [
+   "Spnij pośladki i napnij brzuch, jakby ktoś miał cię w niego szturchnąć.",
+   "Utrzymaj pozycję, oddychając spokojnie."
+  ],
+  "mistakes": [
+   "Opadanie bioder w stronę podłogi.",
+   "Wypychanie bioder wysoko w górę.",
+   "Wstrzymywanie oddechu."
+  ],
+  "cues": [
+   "Żebra w dół, pośladki spięte",
+   "Oddychaj w napięciu"
+  ]
+ },
+ "ex_crunch": {
+  "name": "Crunch",
+  "aliases": [
+   "Floor Crunch",
+   "Abdominal Crunch",
+   "Brzuszki",
+   "Spięcia brzucha"
+  ],
+  "setup": [
+   "Połóż się na plecach, kolana ugięte, stopy płasko.",
+   "Oprzyj opuszki palców przy głowie albo skrzyżuj ręce na klatce."
+  ],
+  "execution": [
+   "Unieś barki nad podłogę, przybliżając żebra do bioder.",
+   "Zatrzymaj ruch, potem powoli opuść."
+  ],
+  "mistakes": [
+   "Ciągnięcie głowy rękami.",
+   "Odrywanie całych pleców od podłogi z rozpędu."
+  ],
+  "cues": [
+   "Żebra do bioder",
+   "Broda z dala od klatki"
+  ]
+ },
+ "ex_hanging_leg_raise": {
+  "name": "Hanging Leg Raise",
+  "aliases": [
+   "Hanging Straight Leg Raise",
+   "Unoszenie nóg w zwisie",
+   "Unoszenie prostych nóg na drążku"
+  ],
+  "setup": [
+   "Zawiśnij na drążku na prostych rękach, nogi razem.",
+   "Lekko ściągnij barki w dół, żeby się nie bujać."
+  ],
+  "execution": [
+   "Unieś proste nogi co najmniej do wysokości bioder, na górze podwijając miednicę.",
+   "Powoli je opuść, bez bujania."
+  ],
+  "mistakes": [
+   "Bujanie ciałem, żeby wyrzucić nogi.",
+   "Unoszenie samymi zginaczami bioder, bez podwinięcia miednicy."
+  ],
+  "cues": [
+   "Podwiń miednicę",
+   "Bez bujania"
+  ]
+ },
+ "ex_sit_up": {
+  "name": "Sit-Up",
+  "aliases": [
+   "Brzuszki pełne",
+   "Siady z leżenia"
+  ],
+  "setup": [
+   "Połóż się na plecach, kolana ugięte, stopy płasko, w razie potrzeby zablokowane.",
+   "Skrzyżuj ręce na klatce."
+  ],
+  "execution": [
+   "Zwijaj kręgosłup, aż klatka znajdzie się blisko ud.",
+   "Powoli rozwijaj się w dół, kręg po kręgu."
+  ],
+  "mistakes": [
+   "Szarpanie szyją do przodu.",
+   "Szybkie opadanie na podłogę."
+  ],
+  "cues": [
+   "Zwiń w górę, rozwiń w dół"
+  ]
+ },
+ "ex_russian_twist": {
+  "name": "Russian Twist",
+  "aliases": [
+   "Rosyjski skręt",
+   "Skręty tułowia w siadzie"
+  ],
+  "setup": [
+   "Usiądź z ugiętymi kolanami i odchyl się, aż tułów będzie pod kątem około 45 stopni.",
+   "Złącz dłonie przed klatką i, jeśli możesz, unieś stopy."
+  ],
+  "execution": [
+   "Obróć barki w jedną stronę, potem w drugą.",
+   "Przez cały czas trzymaj klatkę w górze."
+  ],
+  "mistakes": [
+   "Ruszanie samymi rękami zamiast tułowia.",
+   "Zaokrąglanie pleców."
+  ],
+  "cues": [
+   "Obracaj barki",
+   "Klatka w górę"
+  ]
+ },
+ "ex_cable_crunch": {
+  "name": "Cable Crunch",
+  "aliases": [
+   "Kneeling Cable Crunch",
+   "Rope Crunch",
+   "Allahy",
+   "Brzuszki na wyciągu"
+  ],
+  "setup": [
+   "Załóż linę na górny wyciąg i uklęknij przodem do niego.",
+   "Trzymaj linę przy głowie."
+  ],
+  "execution": [
+   "Zwiń się w dół, przybliżając żebra do bioder.",
+   "Powoli wróć, aż plecy się wydłużą."
+  ],
+  "mistakes": [
+   "Siadanie na piętach i ciągnięcie biodrami.",
+   "Ciągnięcie rękami."
+  ],
+  "cues": [
+   "Żebra do bioder",
+   "Biodra nieruchomo"
+  ]
+ },
+ "ex_mountain_climber": {
+  "name": "Mountain Climber",
+  "aliases": [
+   "Wspinaczka",
+   "Mountain climbers",
+   "Bieg w podporze"
+  ],
+  "setup": [
+   "Zacznij w wysokiej desce, dłonie pod barkami.",
+   "Napnij brzuch."
+  ],
+  "execution": [
+   "Przyciągnij jedno kolano do klatki, potem szybko zmień nogi.",
+   "Trzymaj biodra równo, a barki nad dłońmi."
+  ],
+  "mistakes": [
+   "Podskakiwanie biodrami w górę i w dół.",
+   "Cofanie barków za dłonie."
+  ],
+  "cues": [
+   "Biodra nisko, kolana szybko"
+  ]
+ },
+ "ex_side_plank": {
+  "name": "Side Plank",
+  "aliases": [
+   "Deska bokiem",
+   "Deska boczna"
+  ],
+  "setup": [
+   "Połóż się na boku, łokieć pod barkiem, nogi jedna na drugiej.",
+   "Unieś biodra, tak by ciało tworzyło prostą linię."
+  ],
+  "execution": [
+   "Utrzymaj linię, oddychając spokojnie.",
+   "Zmień stronę."
+  ],
+  "mistakes": [
+   "Opadające biodra.",
+   "Obracanie klatki w stronę podłogi."
+  ],
+  "cues": [
+   "Biodra wysoko",
+   "Barki jeden nad drugim"
+  ]
+ },
+ "ex_bicycle_crunch": {
+  "name": "Bicycle Crunch",
+  "aliases": [
+   "Rowerek",
+   "Brzuszki rowerek"
+  ],
+  "setup": [
+   "Połóż się na plecach, dłonie lekko przy głowie.",
+   "Unieś barki i przenieś kolana nad biodra."
+  ],
+  "execution": [
+   "Skręć bark w stronę przeciwnego kolana, przyciągając tę nogę i prostując drugą.",
+   "Zmieniaj strony w równym rytmie."
+  ],
+  "mistakes": [
+   "Ciągnięcie głowy rękami.",
+   "Ruszanie łokciami zamiast skręcania tułowia."
+  ],
+  "cues": [
+   "Bark do kolana, powoli"
+  ]
+ },
+ "ex_ab_wheel_rollout": {
+  "name": "Ab Wheel Rollout",
+  "aliases": [
+   "Kneeling Ab Wheel Rollout",
+   "Ab Roller",
+   "Kółko do brzucha",
+   "Rollout na kółku z kolan"
+  ],
+  "setup": [
+   "Uklęknij na macie, trzymając kółko pod barkami.",
+   "Podwiń miednicę i napnij brzuch."
+  ],
+  "execution": [
+   "Tocz kółko do przodu tak daleko, jak możesz, nie pozwalając opaść odcinkowi lędźwiowemu.",
+   "Przyciągnij kółko do pozycji wyjściowej siłą brzucha."
+  ],
+  "mistakes": [
+   "Wyginanie odcinka lędźwiowego.",
+   "Cofanie najpierw bioder przy powrocie."
+  ],
+  "safety": "Zatrzymaj kółko, zanim odcinek lędźwiowy zacznie się wyginać.",
+  "cues": [
+   "Plecy zaokrąglone",
+   "Krótki zakres jest OK"
+  ]
+ },
+ "ex_lying_leg_raise": {
+  "name": "Lying Leg Raise",
+  "aliases": [
+   "Floor Leg Raise",
+   "Unoszenie nóg leżąc",
+   "Unoszenie prostych nóg leżąc"
+  ],
+  "setup": [
+   "Połóż się na plecach z prostymi nogami, dłonie pod biodrami lub przy bokach.",
+   "Dociśnij odcinek lędźwiowy do podłogi."
+  ],
+  "execution": [
+   "Unieś nogi, aż będą wskazywać sufit.",
+   "Powoli opuść je tak nisko, jak się da, z lędźwiami przy podłodze."
+  ],
+  "mistakes": [
+   "Odrywanie odcinka lędźwiowego od podłogi.",
+   "Szybkie opuszczanie nóg."
+  ],
+  "cues": [
+   "Plecy płasko",
+   "Powoli w dół"
+  ]
+ },
+ "ex_dead_bug": {
+  "name": "Dead Bug",
+  "aliases": [
+   "Martwy robak",
+   "Martwy żuk"
+  ],
+  "setup": [
+   "Połóż się na plecach, ręce skierowane w sufit.",
+   "Unieś kolana nad biodra, golenie równolegle do podłogi."
+  ],
+  "execution": [
+   "Jednocześnie opuść jedną rękę za głowę, a przeciwną nogę w stronę podłogi.",
+   "Wróć i zmień stronę."
+  ],
+  "mistakes": [
+   "Odrywanie odcinka lędźwiowego.",
+   "Zbyt szybki ruch."
+  ],
+  "cues": [
+   "Plecy przyklejone",
+   "Wydech przy wyproście"
+  ]
+ },
+ "ex_bird_dog": {
+  "name": "Bird Dog",
+  "aliases": [
+   "Pies-ptak",
+   "Wyprost ręki i nogi w klęku podpartym"
+  ],
+  "setup": [
+   "Uklęknij na czworakach, dłonie pod barkami, kolana pod biodrami.",
+   "Trzymaj plecy prosto."
+  ],
+  "execution": [
+   "Wyciągnij jedną rękę do przodu, a przeciwną nogę do tyłu, aż obie będą w linii z ciałem.",
+   "Przytrzymaj chwilę, wróć i zmień stronę."
+  ],
+  "mistakes": [
+   "Obracanie bioder.",
+   "Wyginanie odcinka lędźwiowego, żeby unieść nogę wyżej."
+  ],
+  "cues": [
+   "Daleko, nie wysoko",
+   "Biodra równo"
+  ]
+ },
+ "ex_reverse_crunch": {
+  "name": "Reverse Crunch",
+  "aliases": [
+   "Odwrotne brzuszki",
+   "Brzuszki odwrotne"
+  ],
+  "setup": [
+   "Połóż się na plecach, ręce przy bokach.",
+   "Unieś kolana nad biodra, zgięte pod kątem 90 stopni."
+  ],
+  "execution": [
+   "Oderwij biodra od podłogi, przyciągając kolana do klatki.",
+   "Powoli opuść biodra."
+  ],
+  "mistakes": [
+   "Wymachy nogami dla rozpędu.",
+   "Ruszanie samymi nogami, bez unoszenia bioder."
+  ],
+  "cues": [
+   "Biodra w górę, powoli w dół"
+  ]
+ },
+ "ex_flutter_kick": {
+  "name": "Flutter Kick",
+  "aliases": [
+   "Flutter Kicks",
+   "Nożyce pionowe",
+   "Nożyczki"
+  ],
+  "setup": [
+   "Połóż się na plecach z prostymi nogami, dłonie pod biodrami.",
+   "Unieś pięty kilka centymetrów nad podłogę."
+  ],
+  "execution": [
+   "Machaj nogami naprzemiennie w górę i w dół, małymi szybkimi ruchami.",
+   "Trzymaj odcinek lędźwiowy dociśnięty do podłogi."
+  ],
+  "mistakes": [
+   "Wyginanie odcinka lędźwiowego.",
+   "Za wysokie machnięcia."
+  ],
+  "cues": [
+   "Małe ruchy, plecy płasko"
+  ]
+ },
+ "ex_v_up": {
+  "name": "V-Up",
+  "aliases": [
+   "Jackknife Sit-Up",
+   "Scyzoryk",
+   "Scyzoryki"
+  ],
+  "setup": [
+   "Połóż się płasko, ręce wyciągnięte za głowę, nogi proste.",
+   "Napnij brzuch."
+  ],
+  "execution": [
+   "Unieś jednocześnie ręce i nogi, sięgając dłońmi do stóp.",
+   "Opuść się pod kontrolą."
+  ],
+  "mistakes": [
+   "Mocne uginanie kolan.",
+   "Opadanie bezwładnie na podłogę."
+  ],
+  "cues": [
+   "Sięgnij do palców stóp"
+  ]
+ },
+ "ex_cable_woodchop": {
+  "name": "Cable Woodchop",
+  "aliases": [
+   "High-to-Low Woodchop",
+   "Cable Wood Chop",
+   "Drwal na wyciągu",
+   "Rąbanie drewna na wyciągu"
+  ],
+  "setup": [
+   "Ustaw wyciąg wysoko i stań do niego bokiem.",
+   "Trzymaj uchwyt oburącz nad bliższym barkiem."
+  ],
+  "execution": [
+   "Pociągnij uchwyt w dół, w poprzek ciała, do przeciwnego biodra, skręcając tułów.",
+   "Powoli wróć."
+  ],
+  "mistakes": [
+   "Ciągnięcie samymi rękami.",
+   "Skręcanie się w lędźwiach zamiast obracania bioder i klatki."
+  ],
+  "cues": [
+   "Obracaj klatkę",
+   "Obróć tylną stopę"
+  ]
+ },
+ "ex_cable_pallof_press": {
+  "name": "Cable Pallof Press",
+  "aliases": [
+   "Pallof Press",
+   "Anti-Rotation Press",
+   "Wypychanie Pallofa",
+   "Pallof na wyciągu"
+  ],
+  "setup": [
+   "Ustaw wyciąg na wysokości klatki i stań do niego bokiem.",
+   "Trzymaj uchwyt przy klatce i odsuń się, aż linka się napnie."
+  ],
+  "execution": [
+   "Wypchnij uchwyt prosto przed siebie, nie pozwalając, by ciało się obróciło.",
+   "Przytrzymaj przez oddech, potem przyciągnij go z powrotem."
+  ],
+  "mistakes": [
+   "Obracanie tułowia w stronę wyciągu.",
+   "Stanie tak blisko, że nie ma napięcia."
+  ],
+  "cues": [
+   "Nie daj się obrócić"
+  ]
+ },
+ "ex_hanging_knee_raise": {
+  "name": "Hanging Knee Raise",
+  "aliases": [
+   "Unoszenie kolan w zwisie",
+   "Podciąganie kolan na drążku"
+  ],
+  "setup": [
+   "Zawiśnij na drążku na prostych rękach.",
+   "Lekko ściągnij barki w dół."
+  ],
+  "execution": [
+   "Unieś kolana do klatki, podwijając miednicę.",
+   "Powoli opuść."
+  ],
+  "mistakes": [
+   "Bujanie się.",
+   "Unoszenie kolan tylko do wysokości bioder, bez podwinięcia."
+  ],
+  "cues": [
+   "Kolana w górę, miednica podwinięta"
+  ]
+ },
+ "ex_captain_s_chair_knee_raise": {
+  "name": "Captain's Chair Knee Raise",
+  "aliases": [
+   "Vertical Knee Raise",
+   "Unoszenie kolan na poręczach",
+   "Unoszenie kolan w podporze"
+  ],
+  "setup": [
+   "Oprzyj się na przedramionach na stojaku do brzucha lub między poręczami.",
+   "Dociśnij plecy do oparcia."
+  ],
+  "execution": [
+   "Unieś kolana do klatki.",
+   "Powoli je opuść."
+  ],
+  "mistakes": [
+   "Bujanie nogami.",
+   "Zapadanie się w barkach."
+  ],
+  "cues": [
+   "Unoś brzuchem"
+  ]
+ },
+ "ex_toes_to_bar": {
+  "name": "Toes-to-Bar",
+  "aliases": [
+   "T2B",
+   "Stopy do drążka",
+   "Palce do drążka"
+  ],
+  "setup": [
+   "Zawiśnij na drążku na prostych rękach, dłonie mniej więcej na szerokość barków.",
+   "Napnij brzuch."
+  ],
+  "execution": [
+   "Lekko dociśnij drążek w dół i unieś stopy, aż go dotkną.",
+   "Powoli opuść."
+  ],
+  "mistakes": [
+   "Duże, niekontrolowane wymachy.",
+   "Mocne uginanie kolan."
+  ],
+  "cues": [
+   "Dociśnij drążek w dół",
+   "Stopy do drążka"
+  ]
+ },
+ "ex_decline_crunch": {
+  "name": "Decline Crunch",
+  "aliases": [
+   "Brzuszki na ławce skośnej",
+   "Spięcia na ławce skośnej"
+  ],
+  "setup": [
+   "Połóż się na ławce skośnej ujemnej, zaczepiając stopy pod wałkami.",
+   "Skrzyżuj ręce na klatce."
+  ],
+  "execution": [
+   "Zwiń barki w górę, aż górna część pleców oderwie się od ławki.",
+   "Powoli opuść."
+  ],
+  "mistakes": [
+   "Szarpanie głową.",
+   "Siadanie do pełnego siadu."
+  ],
+  "cues": [
+   "Zwiń się, nie siadaj"
+  ]
+ },
+ "ex_hollow_body_hold": {
+  "name": "Hollow Body Hold",
+  "aliases": [
+   "Hollow Hold",
+   "Hollow body",
+   "Łódka na plecach"
+  ],
+  "setup": [
+   "Połóż się na plecach, ręce wyciągnięte za głowę, nogi proste.",
+   "Dociśnij odcinek lędźwiowy do podłogi."
+  ],
+  "execution": [
+   "Unieś ręce, barki i nogi nad podłogę w płytki kształt banana.",
+   "Utrzymaj, oddychając spokojnie."
+  ],
+  "mistakes": [
+   "Odrywanie odcinka lędźwiowego.",
+   "Wstrzymywanie oddechu."
+  ],
+  "cues": [
+   "Plecy płasko, wyciągnij się"
+  ]
+ },
+ "ex_decline_sit_up": {
+  "name": "Decline Sit-Up",
+  "aliases": [
+   "Weighted Decline Sit-Up",
+   "Brzuszki pełne na ławce skośnej",
+   "Siady na ławce skośnej"
+  ],
+  "setup": [
+   "Zaczep stopy pod wałkami ławki skośnej ujemnej.",
+   "W razie potrzeby trzymaj talerz przy klatce dla obciążenia."
+  ],
+  "execution": [
+   "Zwijaj się w górę, aż tułów będzie pionowo.",
+   "Powoli opuść się na ławkę."
+  ],
+  "mistakes": [
+   "Odbijanie się od ławki.",
+   "Ciągnięcie szyją."
+  ],
+  "cues": [
+   "Powoli w dół"
+  ]
+ },
+ "ex_machine_crunch": {
+  "name": "Machine Crunch",
+  "aliases": [
+   "Ab Crunch Machine",
+   "Brzuszki na maszynie",
+   "Spięcia na maszynie"
+  ],
+  "setup": [
+   "Ustaw siedzisko i chwyć uchwyty lub oprzyj się o wałki.",
+   "Usiądź prosto."
+  ],
+  "execution": [
+   "Zwiń się do przodu, przybliżając żebra do bioder.",
+   "Powoli wróć."
+  ],
+  "mistakes": [
+   "Ciągnięcie rękami.",
+   "Robienie ruchu z rozpędu."
+  ],
+  "cues": [
+   "Zwijaj kręgosłup"
+  ]
+ },
+ "ex_high_plank": {
+  "name": "High Plank",
+  "aliases": [
+   "Straight-Arm Plank",
+   "Push-Up Plank",
+   "Deska na prostych rękach",
+   "Podpór przodem"
+  ],
+  "setup": [
+   "Postaw dłonie pod barkami i wyprostuj ręce.",
+   "Cofnij stopy, tak by ciało było proste."
+  ],
+  "execution": [
+   "Utrzymaj pozycję, napinając brzuch i pośladki.",
+   "Oddychaj spokojnie."
+  ],
+  "mistakes": [
+   "Opadające biodra.",
+   "Mocne blokowanie łokci."
+  ],
+  "cues": [
+   "Odpychaj podłogę"
+  ]
+ },
+ "ex_stability_ball_crunch": {
+  "name": "Stability Ball Crunch",
+  "aliases": [
+   "Swiss Ball Crunch",
+   "Brzuszki na piłce",
+   "Spięcia na piłce gimnastycznej"
+  ],
+  "setup": [
+   "Usiądź na piłce gimnastycznej i przesuń stopy do przodu, aż piłka podeprze lędźwie.",
+   "Pozwól górnej części pleców ułożyć się na piłce."
+  ],
+  "execution": [
+   "Przybliż żebra do bioder.",
+   "Powoli opuść się z powrotem na piłkę."
+  ],
+  "mistakes": [
+   "Toczenie piłki zamiast spinania brzucha.",
+   "Ciągnięcie głowy."
+  ],
+  "cues": [
+   "Rozciągnij, potem spnij"
+  ]
+ },
+ "ex_l_sit": {
+  "name": "L-Sit",
+  "aliases": [
+   "L-Sit Hold",
+   "Podpór w L",
+   "Siad prosty w podporze"
+  ],
+  "setup": [
+   "Chwyć poręcze lub parallettes na prostych rękach.",
+   "Dociśnij je w dół, odsuwając barki od uszu."
+  ],
+  "execution": [
+   "Unieś proste nogi przed siebie do wysokości bioder.",
+   "Utrzymaj przez zadany czas."
+  ],
+  "mistakes": [
+   "Uginanie kolan.",
+   "Unoszenie barków."
+  ],
+  "cues": [
+   "Dociśnij w dół, nogi długie"
+  ]
+ },
+ "ex_dragon_flag": {
+  "name": "Dragon Flag",
+  "aliases": [
+   "Flaga smoka",
+   "Chorągiewka na ławce"
+  ],
+  "setup": [
+   "Połóż się na ławce i chwyć ją za głową.",
+   "Unieś nogi i biodra, tak by ciężar spoczywał na górnej części pleców."
+  ],
+  "execution": [
+   "Powoli opuszczaj proste ciało w stronę ławki, zginając się tylko w barkach.",
+   "Unieś je z powrotem, nie zginając się w biodrach."
+  ],
+  "mistakes": [
+   "Zginanie się w biodrach.",
+   "Wyginanie odcinka lędźwiowego."
+  ],
+  "safety": "Zacznij od negatywów; gdy technika się sypie, ćwiczenie mocno obciąża odcinek lędźwiowy.",
+  "cues": [
+   "Proste ciało",
+   "Powolne opuszczanie"
+  ]
+ },
+ "ex_dumbbell_side_bend": {
+  "name": "Dumbbell Side Bend",
+  "aliases": [
+   "Skłony boczne z hantlem",
+   "Skłony w bok z hantlem"
+  ],
+  "setup": [
+   "Stań prosto z hantlem w jednej dłoni przy boku.",
+   "Drugą dłoń połóż na biodrze."
+  ],
+  "execution": [
+   "Pochyl się w bok, w stronę hantla.",
+   "Wróć do pionu siłą przeciwnej strony talii."
+  ],
+  "mistakes": [
+   "Pochylanie się do przodu lub do tyłu.",
+   "Hantel w każdej dłoni, przez co obciążenie się znosi."
+  ],
+  "cues": [
+   "Prosto z boku na bok"
+  ]
+ },
+ "ex_heel_touch": {
+  "name": "Heel Touch",
+  "aliases": [
+   "Alternating Heel Touch",
+   "Dotykanie pięt",
+   "Skłony boczne leżąc"
+  ],
+  "setup": [
+   "Połóż się na plecach, kolana ugięte, stopy płasko, nieco szerzej niż biodra.",
+   "Lekko unieś barki nad podłogę."
+  ],
+  "execution": [
+   "Sięgnij jedną dłonią do pięty po tej samej stronie, zginając się w bok.",
+   "Zmień stronę."
+  ],
+  "mistakes": [
+   "Opuszczanie głowy na podłogę.",
+   "Ciągnięcie szyją."
+  ],
+  "cues": [
+   "Na boki, barki w górze"
+  ]
+ },
+ "ex_plank_shoulder_tap": {
+  "name": "Plank Shoulder Tap",
+  "aliases": [
+   "Deska z dotykaniem barków",
+   "Dotykanie barków w podporze"
+  ],
+  "setup": [
+   "Zacznij w wysokiej desce, stopy nieco szerzej niż biodra.",
+   "Napnij brzuch."
+  ],
+  "execution": [
+   "Unieś jedną dłoń i dotknij przeciwnego barku.",
+   "Zmieniaj dłonie, nie pozwalając biodrom się kołysać."
+  ],
+  "mistakes": [
+   "Kołysanie biodrami na boki.",
+   "Pośpiech."
+  ],
+  "cues": [
+   "Biodra nieruchomo"
+  ]
+ },
+ "ex_landmine_rotation": {
+  "name": "Landmine Rotation",
+  "aliases": [
+   "Landmine 180",
+   "Landmine Rainbow",
+   "Rotacje z landmine",
+   "Tęcza z landmine"
+  ],
+  "setup": [
+   "Stań przodem do sztangi w landmine i chwyć jej koniec oburącz, ręce wyciągnięte przed sobą mniej więcej na wysokości głowy.",
+   "Rozstaw stopy szerzej niż biodra."
+  ],
+  "execution": [
+   "Opuść gryf łukiem do jednego biodra, skręcając tułów i obracając stopy.",
+   "Przenieś go górą na drugą stronę."
+  ],
+  "mistakes": [
+   "Uginanie rąk.",
+   "Skręcanie się tylko w lędźwiach."
+  ],
+  "cues": [
+   "Długie ręce",
+   "Obracaj stopy"
+  ]
+ },
+ "ex_lying_windshield_wiper": {
+  "name": "Lying Windshield Wiper",
+  "aliases": [
+   "Wycieraczki leżąc",
+   "Wycieraczki na plecach"
+  ],
+  "setup": [
+   "Połóż się na plecach, ręce szeroko, proste nogi uniesione pionowo.",
+   "Dociśnij barki do podłogi."
+  ],
+  "execution": [
+   "Opuść nogi na jedną stronę, trzymając oba barki przy podłodze.",
+   "Wróć nimi na środek i przejdź na drugą stronę."
+  ],
+  "mistakes": [
+   "Odrywanie barków.",
+   "Szybkie opuszczanie nóg."
+  ],
+  "cues": [
+   "Barki przyklejone"
+  ]
+ },
+ "ex_side_plank_hip_dip": {
+  "name": "Side Plank Hip Dip",
+  "aliases": [
+   "Deska bokiem z opuszczaniem bioder",
+   "Opuszczanie bioder w desce bocznej"
+  ],
+  "setup": [
+   "Przyjmij deskę bokiem na przedramieniu, nogi jedna na drugiej.",
+   "Unieś biodra do prostej linii."
+  ],
+  "execution": [
+   "Opuść biodro w stronę podłogi, nie dotykając jej.",
+   "Unieś je z powrotem ponad linię."
+  ],
+  "mistakes": [
+   "Obracanie klatki.",
+   "Szybkie ruchy."
+  ],
+  "cues": [
+   "Powoli w dół, wysoko w górę"
+  ]
+ },
+ "ex_weighted_plank": {
+  "name": "Weighted Plank",
+  "aliases": [
+   "Deska z obciążeniem",
+   "Deska z talerzem"
+  ],
+  "setup": [
+   "Przyjmij deskę na przedramionach.",
+   "Poproś partnera, by położył talerz na górnej części twoich pleców, poniżej karku."
+  ],
+  "execution": [
+   "Utrzymaj proste ciało przez zadany czas.",
+   "Poproś o zdjęcie talerza, zanim opadniesz."
+  ],
+  "mistakes": [
+   "Uginanie się pod ciężarem.",
+   "Kładzenie talerza na lędźwiach."
+  ],
+  "cues": [
+   "Napnij się jak w desce, tylko ciężej"
+  ]
+ },
+ "ex_kneeling_side_plank": {
+  "name": "Kneeling Side Plank",
+  "aliases": [
+   "Modified Side Plank",
+   "Deska bokiem na kolanach",
+   "Deska boczna z kolan"
+  ],
+  "setup": [
+   "Połóż się na boku na przedramieniu, kolana ugięte do tyłu.",
+   "Ustaw głowę, biodra i kolana w jednej linii."
+  ],
+  "execution": [
+   "Unieś biodra i utrzymaj linię.",
+   "Zmień stronę."
+  ],
+  "mistakes": [
+   "Opadające biodra.",
+   "Przetaczanie się do przodu."
+  ],
+  "cues": [
+   "Biodra w górę"
+  ]
+ },
+ "ex_band_pallof_press": {
+  "name": "Band Pallof Press",
+  "aliases": [
+   "Pallof z gumą",
+   "Wypychanie Pallofa z gumą"
+  ],
+  "setup": [
+   "Zaczep gumę na wysokości klatki i stań do niej bokiem.",
+   "Trzymaj ją przy klatce i odsuń się, aż się napnie."
+  ],
+  "execution": [
+   "Wypchnij dłonie prosto przed siebie i przytrzymaj przez oddech.",
+   "Przyciągnij je z powrotem bez obracania się."
+  ],
+  "mistakes": [
+   "Obracanie się w stronę zaczepu.",
+   "Odchylanie się od zaczepu."
+  ],
+  "cues": [
+   "Trzymaj się prosto"
+  ]
+ },
+ "ex_standing_ab_wheel_rollout": {
+  "name": "Standing Ab Wheel Rollout",
+  "aliases": [
+   "Kółko do brzucha ze stania",
+   "Rollout na kółku ze stania"
+  ],
+  "setup": [
+   "Stań, stopy na szerokość bioder, i postaw kółko na podłodze przed stopami.",
+   "Zegnij się w biodrach, żeby je chwycić."
+  ],
+  "execution": [
+   "Tocz kółko do przodu, aż ciało będzie prawie równoległe do podłogi.",
+   "Przyciągnij je do pozycji wyjściowej, nie zginając najpierw bioder."
+  ],
+  "mistakes": [
+   "Opadający odcinek lędźwiowy.",
+   "Wyjeżdżanie dalej, niż dasz radę wrócić."
+  ],
+  "safety": "Najpierw opanuj pełne rollouty z kolan; ta wersja mocno obciąża odcinek lędźwiowy.",
+  "cues": [
+   "Hollow body przez cały ruch"
+  ]
+ },
+ "ex_rotary_torso_machine": {
+  "name": "Rotary Torso Machine",
+  "aliases": [
+   "Seated Torso Rotation",
+   "Skręty tułowia na maszynie",
+   "Rotacje tułowia siedząc"
+  ],
+  "setup": [
+   "Usiądź na maszynie i zablokuj nogi.",
+   "Chwyć uchwyty, z klatką opartą o podkładkę."
+  ],
+  "execution": [
+   "Skręć tułów w jedną stronę, pokonując opór.",
+   "Powoli wróć i dokończ serię, zanim zmienisz stronę."
+  ],
+  "mistakes": [
+   "Zbyt szybkie skręty.",
+   "Zakres ruchu, przy którym bolą lędźwie."
+  ],
+  "cues": [
+   "Powolne skręty"
+  ]
+ },
+ "ex_hanging_windshield_wiper": {
+  "name": "Hanging Windshield Wiper",
+  "aliases": [
+   "Wycieraczki w zwisie",
+   "Wycieraczki na drążku"
+  ],
+  "setup": [
+   "Zawiśnij na drążku i unieś proste nogi, aż stopy będą blisko drążka.",
+   "Utrzymaj górną pozycję."
+  ],
+  "execution": [
+   "Obracaj nogi w jedną stronę, potem w drugą, jak wycieraczki.",
+   "Trzymaj górę ciała stabilnie."
+  ],
+  "mistakes": [
+   "Bujanie się.",
+   "Uginanie kolan."
+  ],
+  "cues": [
+   "Nogi w górze, obracaj powoli"
+  ]
+ },
+ "ex_plate_russian_twist": {
+  "name": "Plate Russian Twist",
+  "aliases": [
+   "Weighted Russian Twist",
+   "Rosyjski skręt z talerzem",
+   "Russian twist z obciążeniem"
+  ],
+  "setup": [
+   "Usiądź z ugiętymi kolanami i trzymaj talerz przy klatce.",
+   "Odchyl się do około 45 stopni."
+  ],
+  "execution": [
+   "Obracaj talerz w jedną stronę, potem w drugą.",
+   "Trzymaj klatkę w górze."
+  ],
+  "mistakes": [
+   "Ruszanie samymi rękami.",
+   "Zaokrąglanie pleców."
+  ],
+  "cues": [
+   "Obracaj klatkę"
+  ]
+ },
+ "ex_band_woodchop": {
+  "name": "Band Woodchop",
+  "aliases": [
+   "Drwal z gumą",
+   "Rąbanie drewna z gumą"
+  ],
+  "setup": [
+   "Zaczep gumę wysoko i stań do niej bokiem.",
+   "Trzymaj ją oburącz nad bliższym barkiem."
+  ],
+  "execution": [
+   "Pociągnij w dół i w poprzek do przeciwnego biodra, obracając klatkę.",
+   "Powoli wróć."
+  ],
+  "mistakes": [
+   "Ciągnięcie samymi rękami.",
+   "Zaokrąglanie pleców."
+  ],
+  "cues": [
+   "Obracaj klatkę"
+  ]
+ },
+ "ex_low_to_high_cable_woodchop": {
+  "name": "Low-to-High Cable Woodchop",
+  "aliases": [
+   "Reverse Woodchop",
+   "Cable Lift",
+   "Drwal od dołu na wyciągu",
+   "Odwrotny drwal"
+  ],
+  "setup": [
+   "Ustaw wyciąg nisko i stań do niego bokiem.",
+   "Trzymaj uchwyt oburącz przy bliższym biodrze."
+  ],
+  "execution": [
+   "Pociągnij uchwyt w górę, w poprzek ciała, ponad przeciwny bark.",
+   "Powoli wróć."
+  ],
+  "mistakes": [
+   "Unoszenie samymi rękami.",
+   "Skręcanie się w lędźwiach."
+  ],
+  "cues": [
+   "Napędzaj biodrami"
+  ]
+ },
+ "ex_stability_ball_rollout": {
+  "name": "Stability Ball Rollout",
+  "aliases": [
+   "Swiss Ball Rollout",
+   "Rollout na piłce",
+   "Wytaczanie piłki gimnastycznej"
+  ],
+  "setup": [
+   "Uklęknij za piłką gimnastyczną, z przedramionami na jej górze.",
+   "Napnij brzuch, ciało proste od kolan do głowy."
+  ],
+  "execution": [
+   "Tocz piłkę przedramionami do przodu, aż ciało się wyciągnie.",
+   "Przyciągnij ją do pozycji wyjściowej."
+  ],
+  "mistakes": [
+   "Wyginanie pleców.",
+   "Zginanie się w biodrach."
+  ],
+  "cues": [
+   "Prosta linia"
+  ]
+ },
+ "ex_ab_wheel_wall_rollout": {
+  "name": "Ab Wheel Wall Rollout",
+  "aliases": [
+   "Kółko do brzucha pod ścianę",
+   "Rollout na kółku do ściany"
+  ],
+  "setup": [
+   "Uklęknij przodem do ściany, z kółkiem między sobą a ścianą.",
+   "Ustaw odległość tak, żeby kółko zatrzymało się w zakresie, który kontrolujesz."
+  ],
+  "execution": [
+   "Tocz kółko do przodu, aż dotknie ściany.",
+   "Przyciągnij je do pozycji wyjściowej."
+  ],
+  "mistakes": [
+   "Opadające plecy.",
+   "Pośpiech."
+  ],
+  "cues": [
+   "Ściana wyznacza zakres"
+  ]
+ },
+ "ex_ab_wheel_diagonal_rollout": {
+  "name": "Ab Wheel Diagonal Rollout",
+  "aliases": [
+   "Oblique Rollout",
+   "Kółko do brzucha na skos",
+   "Rollout skośny na kółku"
+  ],
+  "setup": [
+   "Uklęknij, trzymając kółko pod barkami.",
+   "Napnij brzuch, z podwiniętą miednicą."
+  ],
+  "execution": [
+   "Tocz kółko do przodu i po skosie w jedną stronę.",
+   "Przyciągnij je i powtórz na drugą stronę."
+  ],
+  "mistakes": [
+   "Skręcanie bioder.",
+   "Opadające plecy."
+  ],
+  "cues": [
+   "Plecy zaokrąglone"
+  ]
+ },
+ "ex_stir_the_pot": {
+  "name": "Stir the Pot",
+  "aliases": [
+   "Mieszanie w garnku",
+   "Kółka przedramionami na piłce"
+  ],
+  "setup": [
+   "Połóż przedramiona na piłce gimnastycznej i cofnij nogi do deski.",
+   "Rozstaw stopy nieco szerzej niż biodra."
+  ],
+  "execution": [
+   "Zataczaj przedramionami małe kółka, jakbyś mieszał w garnku.",
+   "W połowie zmień kierunek."
+  ],
+  "mistakes": [
+   "Opadające biodra.",
+   "Ogromne kółka."
+  ],
+  "cues": [
+   "Małe kółka, biodra stoją"
+  ]
+ },
+ "ex_stability_ball_knee_tuck": {
+  "name": "Stability Ball Knee Tuck",
+  "aliases": [
+   "Ball Jackknife",
+   "Przyciąganie kolan na piłce",
+   "Scyzoryk na piłce"
+  ],
+  "setup": [
+   "Połóż golenie na piłce gimnastycznej, a dłonie na podłodze w pozycji do pompki.",
+   "Napnij się, tak by ciało było proste."
+  ],
+  "execution": [
+   "Przyciągnij kolana do klatki, tocząc piłkę do przodu.",
+   "Wytocz ją z powrotem do pozycji wyjściowej."
+  ],
+  "mistakes": [
+   "Opadające biodra.",
+   "Cofanie barków za dłonie."
+  ],
+  "cues": [
+   "Kolana do klatki"
+  ]
+ },
+ "ex_suspension_trainer_knee_tuck": {
+  "name": "Suspension Trainer Knee Tuck",
+  "aliases": [
+   "TRX Knee Tuck",
+   "TRX Crunch",
+   "Przyciąganie kolan na TRX",
+   "Brzuszki na TRX"
+  ],
+  "setup": [
+   "Włóż stopy w pętle, twarzą do podłogi.",
+   "Przejdź na dłoniach do pozycji do pompki."
+  ],
+  "execution": [
+   "Przyciągnij kolana do klatki.",
+   "Wyprostuj się z powrotem do deski."
+  ],
+  "mistakes": [
+   "Opadające biodra.",
+   "Bujanie się."
+  ],
+  "cues": [
+   "Płynne przyciągnięcie"
+  ]
+ },
+ "ex_stability_ball_pike": {
+  "name": "Stability Ball Pike",
+  "aliases": [
+   "Scyzoryk na piłce z prostymi nogami",
+   "Unoszenie bioder na piłce"
+  ],
+  "setup": [
+   "Połóż golenie na piłce gimnastycznej w pozycji do pompki.",
+   "Napnij brzuch."
+  ],
+  "execution": [
+   "Unieś biodra wysoko, tocząc piłkę w stronę dłoni na prostych nogach.",
+   "Opuść się z powrotem do deski."
+  ],
+  "mistakes": [
+   "Uginanie kolan.",
+   "Zapadanie się w barkach."
+  ],
+  "cues": [
+   "Biodra do sufitu"
+  ]
+ },
+ "ex_suspension_trainer_pike": {
+  "name": "Suspension Trainer Pike",
+  "aliases": [
+   "TRX Pike",
+   "Scyzoryk na TRX",
+   "Unoszenie bioder na TRX"
+  ],
+  "setup": [
+   "Włóż stopy w pętle, twarzą do podłogi.",
+   "Przejdź na dłoniach do pozycji do pompki."
+  ],
+  "execution": [
+   "Unieś biodra w stronę sufitu, z prostymi nogami.",
+   "Opuść się z powrotem do deski."
+  ],
+  "mistakes": [
+   "Uginanie kolan.",
+   "Zapadanie się na dole."
+  ],
+  "cues": [
+   "Biodra wysoko, nogi proste"
+  ]
+ },
+ "ex_ghd_sit_up": {
+  "name": "GHD Sit-Up",
+  "aliases": [
+   "Glute-Ham Developer Sit-Up",
+   "Brzuszki na GHD",
+   "Siady na GHD"
+  ],
+  "setup": [
+   "Usiądź na podkładce GHD przodem do podnóżka, z biodrami tuż za tylną krawędzią podkładki.",
+   "Zablokuj stopy pod wałkami, kolana lekko ugięte."
+  ],
+  "execution": [
+   "Odchylaj się pod kontrolą, aż tułów będzie mniej więcej równoległy do podłogi.",
+   "Wyprostuj energicznie kolana i zwiń tułów do pełnego siadu.",
+   "Sięgnij w stronę podnóżka, potem znów się opuść."
+  ],
+  "mistakes": [
+   "Schodzenie daleko poniżej poziomu na pierwszych treningach.",
+   "Opadające lędźwie na dole."
+  ],
+  "safety": "Zacznij od małego zakresu i kilku powtórzeń; na początku ten ruch daje mocne zakwasy i przeciąża zginacze bioder.",
+  "cues": [
+   "Odchyl się pod kontrolą",
+   "Wybij kolana i zwiń się"
+  ]
+ },
+ "ex_45_degree_side_bend": {
+  "name": "45-Degree Side Bend",
+  "aliases": [
+   "Back Extension Side Bend",
+   "Hyperextension Side Bend",
+   "Skłony boczne na ławce rzymskiej",
+   "Skłony w bok na ławce 45 stopni"
+  ],
+  "setup": [
+   "Stań bokiem na ławce do prostowania pleców 45 stopni, z biodrem przy podkładce.",
+   "Zaczep stopy pod wałkami i skrzyżuj ręce na klatce albo przytul talerz."
+  ],
+  "execution": [
+   "Pochyl się w bok w stronę podłogi, aż poczujesz rozciąganie wzdłuż górnego boku.",
+   "Unieś tułów, aż ciało będzie w prostej linii.",
+   "Dokończ serię, potem zmień stronę."
+  ],
+  "mistakes": [
+   "Skręcanie tułowia w stronę podłogi.",
+   "Odbijanie się z dołu."
+  ],
+  "cues": [
+   "Prosto z boku na bok",
+   "Unoś górnym bokiem"
+  ]
+ }
+}

@@ -1,0 +1,829 @@
+{
+ "ex_barbell_bench_press": {
+  "name": "Barbell Bench Press",
+  "aliases": ["Bench Press", "Flat Bench Press", "Flat Barbell Bench", "Bench", "Tlak na rovné lavici", "Benčpres"],
+  "setup": [
+   "Lehni si na lavici tak, abys měl oči pod osou.",
+   "Chodidla pevně opři o zem a stáhni lopatky k sobě.",
+   "Uchop osu o kousek šíř než ramena a vysaď ji ze stojanu nad hrudník."
+  ],
+  "execution": [
+   "Kontrolovaně spusť osu doprostřed hrudníku.",
+   "Lokty drž zhruba 45 stupňů od těla.",
+   "Vytlač osu zpátky nahoru a mírně k obličeji, dokud nemáš propnuté paže."
+  ],
+  "mistakes": [
+   "Odrážení osy od hrudníku.",
+   "Lokty roztažené přímo do stran.",
+   "Zvedání pánve z lavice."
+  ],
+  "cues": [
+   "Lopatky dozadu a dolů",
+   "Dotkni se a tlač"
+  ],
+  "safety": "Když jdeš blízko k selhání, měj dopomoc nebo bezpečnostní zarážky."
+ },
+ "ex_push_up": {
+  "name": "Push-Up",
+  "aliases": ["Press-Up", "Floor Push-Up", "Kliky", "Klasické kliky"],
+  "setup": [
+   "Polož ruce na zem o kousek šíř než ramena.",
+   "Nohama ukroč dozadu, aby tělo tvořilo přímku od hlavy k patám."
+  ],
+  "execution": [
+   "Pokrč lokty a spouštěj hrudník, až se skoro dotkne země.",
+   "Lokty směřuj šikmo dozadu, ne široko do stran.",
+   "Odtlač se od země, dokud nemáš propnuté paže."
+  ],
+  "mistakes": [
+   "Pánev se propadá nebo trčí nahoru.",
+   "Poloviční opakování vysoko nad zemí.",
+   "Hlava padá dopředu."
+  ],
+  "cues": [
+   "Tělo jako prkno",
+   "Hrudník k zemi"
+  ]
+ },
+ "ex_dumbbell_bench_press": {
+  "name": "Dumbbell Bench Press",
+  "aliases": ["Flat Dumbbell Press", "DB Bench Press", "Tlak s jednoručkami na rovné lavici", "Bench s jednoručkami"],
+  "setup": [
+   "Sedni si na konec lavice s jednoručkami na stehnech.",
+   "Lehni si a přenes jednoručky vedle hrudníku.",
+   "Opři chodidla a stáhni lopatky k sobě."
+  ],
+  "execution": [
+   "Vytlač jednoručky nahoru, dokud nemáš paže propnuté nad hrudníkem.",
+   "Pomalu je spouštěj, až jsou lokty kousek pod úrovní lavice.",
+   "Předloktí drž celou dobu svisle."
+  ],
+  "mistakes": [
+   "Ťukání jednoručkami o sebe nahoře.",
+   "Lokty padají hluboko pod lavici.",
+   "Pouštění jednoruček na zem s ještě pokrčenými pažemi."
+  ],
+  "cues": [
+   "Předloktí svisle",
+   "Pomalu dolů"
+  ]
+ },
+ "ex_incline_dumbbell_press": {
+  "name": "Incline Dumbbell Press",
+  "aliases": ["Incline DB Press", "Incline Dumbbell Bench Press", "Tlak s jednoručkami na šikmé lavici", "Šikmý bench s jednoručkami"],
+  "setup": [
+   "Nastav lavici do sklonu 30 až 45 stupňů.",
+   "Opři se s jednoručkami vedle horní části hrudníku.",
+   "Stáhni lopatky dozadu do lavice."
+  ],
+  "execution": [
+   "Vytlač jednoručky nahoru nad horní část hrudníku.",
+   "Kontrolovaně je spouštěj, dokud neucítíš protažení přes hrudník.",
+   "Lokty drž mírně u těla."
+  ],
+  "mistakes": [
+   "Lavice tak strmá, že je z toho tlak na ramena.",
+   "Prohýbání beder od lavice."
+  ],
+  "cues": [
+   "Tlač nad klíční kosti",
+   "Lopatky přišpendlené"
+  ]
+ },
+ "ex_incline_barbell_bench_press": {
+  "name": "Incline Barbell Bench Press",
+  "aliases": ["Incline Bench Press", "Incline Barbell Press", "Tlak na šikmé lavici", "Šikmý bench"],
+  "setup": [
+   "Nastav lavici na 30 až 45 stupňů a sedni si tak, abys měl oči pod osou.",
+   "Uchop osu o kousek šíř než ramena a stáhni lopatky.",
+   "Vysaď osu ze stojanu nad horní část hrudníku."
+  ],
+  "execution": [
+   "Spusť osu k horní části hrudníku, těsně pod klíční kosti.",
+   "Vytlač ji v přímce zpátky nahoru až do zamčených paží."
+  ],
+  "mistakes": [
+   "Odrážení osy od hrudníku.",
+   "Pánev se zvedá ze sedáku."
+  ],
+  "cues": [
+   "Osa k hornímu hrudníku",
+   "Drž se pevně na lavici"
+  ],
+  "safety": "Když jdeš blízko k selhání, měj dopomoc nebo bezpečnostní zarážky."
+ },
+ "ex_machine_chest_press": {
+  "name": "Machine Chest Press",
+  "aliases": ["Seated Chest Press", "Chest Press Machine", "Tlak na hrudním stroji", "Hrudní lis"],
+  "setup": [
+   "Nastav sedák tak, aby byla madla ve výšce středu hrudníku.",
+   "Sedni si zády k opěrce a uchop madla."
+  ],
+  "execution": [
+   "Tlač madla dopředu, dokud nemáš paže skoro propnuté.",
+   "Pomalu se vrať, dokud neucítíš protažení v prsou."
+  ],
+  "mistakes": [
+   "Ramena se na konci opakování stáčejí dopředu.",
+   "Závaží mezi opakováními bouchá."
+  ],
+  "cues": [
+   "Hrudník nahoru",
+   "Plynule a pod kontrolou"
+  ]
+ },
+ "ex_cable_crossover": {
+  "name": "Cable Crossover",
+  "aliases": ["Cable Fly", "Standing Cable Fly", "High Cable Crossover", "Křížení kladek", "Rozpažky na kladkách"],
+  "setup": [
+   "Nastav obě kladky nad výšku ramen a vezmi madlo do každé ruky.",
+   "Vykroč dopředu a mírně nakloň trup.",
+   "Lokty nech lehce pokrčené."
+  ],
+  "execution": [
+   "Přiveď madla širokým obloukem dolů k sobě před boky.",
+   "Na chvíli zatni prsa.",
+   "Pomalu roztahuj paže, dokud neucítíš protažení."
+  ],
+  "mistakes": [
+   "Pokrčování loktů, ze kterého je tlak.",
+   "Švih z trupu."
+  ],
+  "cues": [
+   "Obejmi velký strom",
+   "Zatni, pak protáhni"
+  ]
+ },
+ "ex_dumbbell_fly": {
+  "name": "Dumbbell Fly",
+  "aliases": ["Dumbbell Chest Fly", "Flat Dumbbell Fly", "Rozpažky s jednoručkami", "Rozpažky na rovné lavici"],
+  "setup": [
+   "Lehni si na rovnou lavici s jednoručkami nad hrudníkem, dlaně proti sobě.",
+   "Lehce pokrč lokty a ten úhel drž."
+  ],
+  "execution": [
+   "Rozevři paže širokým obloukem, dokud neucítíš protažení přes hrudník.",
+   "Stejným obloukem vrať jednoručky nahoru."
+  ],
+  "mistakes": [
+   "Spouštění tak hluboko, že bolí ramena.",
+   "Úplné propnutí paží, které přetěžuje lokty."
+  ],
+  "cues": [
+   "Měkké lokty",
+   "Široký oblouk"
+  ],
+  "safety": "Protažení zastav v úrovni ramen, ať chráníš přední stranu ramene."
+ },
+ "ex_pec_deck": {
+  "name": "Pec Deck",
+  "aliases": ["Machine Fly", "Pec Deck Fly", "Butterfly Machine", "Butterfly", "Motýlek", "Peck deck"],
+  "setup": [
+   "Nastav sedák tak, aby byla madla ve výšce hrudníku.",
+   "Sedni si zády rovně k opěrce a chyť madla."
+  ],
+  "execution": [
+   "Přiveď madla k sobě před hrudníkem.",
+   "Zastav se a zatni, pak je pomalu roztahuj, dokud neucítíš protažení."
+  ],
+  "mistakes": [
+   "Ruce jdou až za tělo.",
+   "Uspěchaný návrat."
+  ],
+  "cues": [
+   "Zatni uprostřed",
+   "Ramena dolů"
+  ]
+ },
+ "ex_chest_dip": {
+  "name": "Chest Dip",
+  "aliases": ["Dip", "Parallel Bar Dip", "Weighted Dip", "Kliky na bradlech na prsa", "Bradla na prsa"],
+  "setup": [
+   "Uchop bradla a vyskoč do vzporu s propnutými pažemi.",
+   "Nakloň trup dopředu a lehce pokrč kolena."
+  ],
+  "execution": [
+   "Spouštěj se, dokud nejsou ramena kousek pod lokty.",
+   "Drž předklon a vytlač se zpátky do propnutých paží."
+  ],
+  "mistakes": [
+   "Moc hluboko, což přetěžuje ramena.",
+   "Krčení ramen k uším."
+  ],
+  "cues": [
+   "Nakloň se dopředu",
+   "Ramena dolů"
+  ],
+  "safety": "Zastav pohyb dolů v hloubce, kterou ramena snesou bez bolesti."
+ },
+ "ex_dumbbell_pullover": {
+  "name": "Dumbbell Pullover",
+  "aliases": ["DB Pullover", "Lying Dumbbell Pullover", "Přetahování s jednoručkou", "Pullover s jednoručkou"],
+  "setup": [
+   "Lehni si napříč nebo podél lavice a drž jednu jednoručku oběma rukama nad hrudníkem.",
+   "Lokty nech lehce pokrčené."
+  ],
+  "execution": [
+   "Spouštěj jednoručku obloukem za hlavu, dokud neucítíš protažení v prsou a latissimech.",
+   "Stejným obloukem ji přetáhni zpátky nad hrudník."
+  ],
+  "mistakes": [
+   "Pokrčování loktů, ze kterého je cvik na triceps.",
+   "Prohýbání beder, abys došel dál."
+  ],
+  "cues": [
+   "Dlouhé paže",
+   "Protáhni, pak přetáhni"
+  ]
+ },
+ "ex_incline_push_up": {
+  "name": "Incline Push-Up",
+  "aliases": ["Hands-Elevated Push-Up", "Kliky o lavičku", "Kliky s rukama na vyvýšení"],
+  "setup": [
+   "Polož ruce na lavičku, bednu nebo pevnou desku, o kousek šíř než ramena.",
+   "Přejdi nohama dozadu, až tělo tvoří přímku."
+  ],
+  "execution": [
+   "Spusť hrudník k okraji opory.",
+   "Vytlač se zpátky, dokud nemáš propnuté paže."
+  ],
+  "mistakes": [
+   "Propadlá pánev.",
+   "Ruce moc daleko před rameny."
+  ],
+  "cues": [
+   "Rovná přímka",
+   "Hrudník k okraji"
+  ]
+ },
+ "ex_knee_push_up": {
+  "name": "Knee Push-Up",
+  "aliases": ["Kneeling Push-Up", "Modified Push-Up", "Kliky na kolenou", "Dámské kliky"],
+  "setup": [
+   "Klekni si a polož ruce na zem o kousek šíř než ramena.",
+   "Přenes váhu dopředu, aby bylo tělo rovné od kolen k hlavě."
+  ],
+  "execution": [
+   "Spouštěj hrudník k zemi.",
+   "Vytlač se zpátky, dokud nemáš propnuté paže."
+  ],
+  "mistakes": [
+   "Lámání v bocích místo rovné přímky.",
+   "Zkracování rozsahu pohybu."
+  ],
+  "cues": [
+   "Kolena a hlava v jedné přímce"
+  ]
+ },
+ "ex_smith_machine_bench_press": {
+  "name": "Smith Machine Bench Press",
+  "aliases": ["Smith Bench Press", "Bench v multipressu", "Tlak na lavici v Smithově stroji"],
+  "setup": [
+   "Dej rovnou lavici pod osu tak, aby osa mířila na střed hrudníku.",
+   "Lehni si, uchop osu o kousek šíř než ramena a nastav lopatky.",
+   "Nastav bezpečnostní zarážky těsně pod nejnižší bod osy.",
+   "Otočením osu vyhákni."
+  ],
+  "execution": [
+   "Spusť osu doprostřed hrudníku.",
+   "Vytlač ji zpátky, dokud nemáš propnuté paže."
+  ],
+  "mistakes": [
+   "Lavice postavená tak, že osa dopadá na krk nebo břicho.",
+   "Zapomenuté bezpečnostní zarážky."
+  ],
+  "cues": [
+   "Střed hrudníku",
+   "Lokty na 45 stupňů"
+  ]
+ },
+ "ex_decline_push_up": {
+  "name": "Decline Push-Up",
+  "aliases": ["Feet-Elevated Push-Up", "Kliky s nohama na lavičce", "Kliky s nohama na vyvýšení"],
+  "setup": [
+   "Polož chodidla na lavičku nebo bednu a ruce na zem pod ramena.",
+   "Zpevni se, aby tělo tvořilo přímku."
+  ],
+  "execution": [
+   "Spouštěj hrudník k zemi.",
+   "Vytlač se zpátky, dokud nemáš propnuté paže."
+  ],
+  "mistakes": [
+   "Propadají se bedra.",
+   "Nohy tak vysoko, že je z toho tlak na ramena."
+  ],
+  "cues": [
+   "Boky v linii",
+   "Úplné propnutí"
+  ]
+ },
+ "ex_wide_grip_push_up": {
+  "name": "Wide-Grip Push-Up",
+  "aliases": ["Wide Push-Up", "Široké kliky", "Kliky se širokým postavením rukou"],
+  "setup": [
+   "Polož ruce zhruba na jeden a půl šířky ramen od sebe.",
+   "Nohama ukroč dozadu do rovného prkna."
+  ],
+  "execution": [
+   "Spouštěj hrudník k zemi.",
+   "Vytlač se zpátky a tělo drž rovně."
+  ],
+  "mistakes": [
+   "Ruce tak široko, že bolí ramena.",
+   "Propadlá pánev."
+  ],
+  "cues": [
+   "Ruce široko, plná hloubka"
+  ]
+ },
+ "ex_decline_barbell_bench_press": {
+  "name": "Decline Barbell Bench Press",
+  "aliases": ["Decline Bench Press", "Tlak na negativní lavici", "Negativní bench"],
+  "setup": [
+   "Zahákni nohy pod opěrky negativní lavice a lehni si.",
+   "Uchop osu o kousek šíř než ramena a vysaď ji s dopomocí nebo opatrně."
+  ],
+  "execution": [
+   "Spusť osu ke spodní části hrudníku.",
+   "Vytlač ji zpátky, dokud nemáš propnuté paže."
+  ],
+  "mistakes": [
+   "Odrážení osy od hrudníku.",
+   "Vysazování osy bez kontroly a bez dopomoci."
+  ],
+  "cues": [
+   "Osa ke spodnímu hrudníku"
+  ],
+  "safety": "Měj dopomoc; dostat se zpod zaseknuté osy na negativní lavici je těžké."
+ },
+ "ex_machine_incline_chest_press": {
+  "name": "Machine Incline Chest Press",
+  "aliases": ["Incline Chest Press Machine", "Incline Machine Press", "Šikmý tlak na stroji", "Tlak na horní prsa na stroji"],
+  "setup": [
+   "Nastav sedák tak, aby madla začínala ve výšce horní části hrudníku.",
+   "Opři se zády o opěrku a uchop madla."
+  ],
+  "execution": [
+   "Tlač madla nahoru a dopředu, dokud nemáš paže skoro propnuté.",
+   "Pomalu se vrať do výchozí polohy."
+  ],
+  "mistakes": [
+   "Hlava a ramena se odlepují od opěrky dopředu.",
+   "Odrážení závaží."
+  ],
+  "cues": [
+   "Tlačí horní hrudník"
+  ]
+ },
+ "ex_low_to_high_cable_fly": {
+  "name": "Low-to-High Cable Fly",
+  "aliases": ["Low Cable Fly", "Upward Cable Fly", "Rozpažky ze spodních kladek", "Křížení kladek zdola nahoru"],
+  "setup": [
+   "Nastav obě kladky úplně dolů a vezmi madlo do každé ruky.",
+   "Vykroč do mírného výpadu s lehce pokrčenými lokty."
+  ],
+  "execution": [
+   "Přiveď ruce obloukem nahoru k sobě do výšky horní části hrudníku.",
+   "Stejnou drahou je pomalu spusť."
+  ],
+  "mistakes": [
+   "Zvedání rameny a krčení.",
+   "Pokrčování paží, ze kterého je bicák."
+  ],
+  "cues": [
+   "Nabírej nahoru a dovnitř"
+  ]
+ },
+ "ex_incline_smith_machine_press": {
+  "name": "Incline Smith Machine Press",
+  "aliases": ["Smith Incline Press", "Šikmý bench v multipressu", "Tlak na šikmé lavici v Smithově stroji"],
+  "setup": [
+   "Dej šikmou lavici pod osu tak, aby osa mířila na horní část hrudníku.",
+   "Nastav bezpečnostní zarážky těsně pod nejnižší bod osy.",
+   "Lehni si, uchop osu o kousek šíř než ramena a vyhákni ji."
+  ],
+  "execution": [
+   "Spusť osu k horní části hrudníku.",
+   "Vytlač ji zpátky, dokud nemáš propnuté paže."
+  ],
+  "mistakes": [
+   "Spouštění osy ke krku.",
+   "Nenastavené bezpečnostní zarážky."
+  ],
+  "cues": [
+   "Osa k hornímu hrudníku"
+  ]
+ },
+ "ex_incline_dumbbell_fly": {
+  "name": "Incline Dumbbell Fly",
+  "aliases": ["Incline DB Fly", "Rozpažky na šikmé lavici", "Šikmé rozpažky s jednoručkami"],
+  "setup": [
+   "Nastav lavici zhruba na 30 stupňů a lehni si s jednoručkami nad hrudníkem.",
+   "Lokty nech lehce pokrčené."
+  ],
+  "execution": [
+   "Rozevři paže širokým obloukem, dokud neucítíš protažení v horní části hrudníku.",
+   "Přiveď jednoručky zpátky k sobě nad hrudník."
+  ],
+  "mistakes": [
+   "Spouštění moc hluboko, které zatěžuje ramena.",
+   "Tlačení váhy místo objímání."
+  ],
+  "cues": [
+   "Měkké lokty",
+   "Protáhni horní prsa"
+  ]
+ },
+ "ex_clap_push_up": {
+  "name": "Clap Push-Up",
+  "aliases": ["Plyometric Clap Push-Up", "Kliky s tlesknutím", "Tleskací kliky"],
+  "setup": [
+   "Začni v pevné pozici na kliky.",
+   "Zpevni střed těla, aby tělo zůstalo ve vzduchu rovné."
+  ],
+  "execution": [
+   "Rychle klesni a odraž se tak silně, aby se ruce odlepily od země.",
+   "Jednou tleskni a dopadni s měkkými lokty.",
+   "Před dalším opakováním se v případě potřeby srovnej."
+  ],
+  "mistakes": [
+   "Dopad se zamčenými lokty.",
+   "Propadlá pánev při dopadu."
+  ],
+  "cues": [
+   "Tlač rychle",
+   "Dopadni měkce"
+  ],
+  "safety": "Nejdřív zvládni výbušné kliky a skonči, jakmile začneš dopadat nečistě."
+ },
+ "ex_band_chest_press": {
+  "name": "Band Chest Press",
+  "aliases": ["Resistance Band Chest Press", "Banded Chest Press", "Tlak s gumou na prsa", "Tlak s odporovou gumou"],
+  "setup": [
+   "Uchyť gumu za sebou ve výšce hrudníku a v každé ruce drž jeden konec.",
+   "Vykroč dopředu, až je guma napnutá, a postav se do mírného výpadu."
+  ],
+  "execution": [
+   "Tlač ruce dopředu, dokud nemáš propnuté paže.",
+   "Pomalu se vrať, až máš ruce vedle hrudníku."
+  ],
+  "mistakes": [
+   "Předklon trupu na dokončení opakování.",
+   "Guma cukne zpátky."
+  ],
+  "cues": [
+   "Tlač rovně před sebe",
+   "Pomalý návrat"
+  ]
+ },
+ "ex_explosive_push_up": {
+  "name": "Explosive Push-Up",
+  "aliases": ["Plyo Push-Up", "Plyometric Push-Up", "Výbušné kliky", "Plyometrické kliky"],
+  "setup": [
+   "Začni v pozici na kliky s rukama pod rameny.",
+   "Zpevni střed těla, aby tělo zůstalo rovné."
+  ],
+  "execution": [
+   "Kontrolovaně klesni a pak se co nejrychleji vytlač, aby se ruce odlepily od země.",
+   "Dopadni měkce a rovnou pokračuj dalším opakováním."
+  ],
+  "mistakes": [
+   "Tělo se láme uprostřed.",
+   "Tvrdý dopad na propnuté paže."
+  ],
+  "cues": [
+   "Rychle nahoru",
+   "Měkký dopad"
+  ]
+ },
+ "ex_cable_chest_press": {
+  "name": "Cable Chest Press",
+  "aliases": ["Standing Cable Press", "Tlak na kladkách vestoje", "Tlak na prsa na kladce"],
+  "setup": [
+   "Nastav kladky do výšky hrudníku a vezmi madlo do každé ruky.",
+   "Vykroč do mírného výpadu s madly vedle hrudníku."
+  ],
+  "execution": [
+   "Tlač madla dopředu a mírně k sobě, dokud nemáš propnuté paže.",
+   "Pomalu se vrať do výchozí polohy."
+  ],
+  "mistakes": [
+   "Předklon, kterým hýbeš váhou.",
+   "Lokty se zvedají nad výšku ramen."
+  ],
+  "cues": [
+   "Zpevni se a tlač"
+  ]
+ },
+ "ex_weighted_push_up": {
+  "name": "Weighted Push-Up",
+  "aliases": ["Plate Push-Up", "Kliky se zátěží", "Kliky s kotoučem na zádech"],
+  "setup": [
+   "Zaujmi pozici na kliky.",
+   "Nech parťáka položit kotouč naplocho na horní část zad, nebo si vezmi zátěžovou vestu."
+  ],
+  "execution": [
+   "Spusť hrudník k zemi a zátěž drž v klidu.",
+   "Vytlač se zpátky, dokud nemáš propnuté paže."
+  ],
+  "mistakes": [
+   "Pánev se pod zátěží propadá.",
+   "Kotouč sjíždí ke krku."
+  ],
+  "cues": [
+   "Zůstaň pevný",
+   "Plný rozsah"
+  ]
+ },
+ "ex_decline_dumbbell_press": {
+  "name": "Decline Dumbbell Press",
+  "aliases": ["Decline DB Press", "Tlak s jednoručkami na negativní lavici", "Negativní bench s jednoručkami"],
+  "setup": [
+   "Zahákni nohy pod opěrky negativní lavice s jednoručkou na každém stehně.",
+   "Lehni si a přenes jednoručky ke spodní části hrudníku."
+  ],
+  "execution": [
+   "Vytlač jednoručky nahoru, dokud nemáš propnuté paže.",
+   "Pomalu je spouštěj po stranách spodní části hrudníku."
+  ],
+  "mistakes": [
+   "Jednoručky ujíždějí k obličeji.",
+   "Uspěchané spouštění."
+  ],
+  "cues": [
+   "Tlač nad spodní hrudník"
+  ]
+ },
+ "ex_dumbbell_floor_press": {
+  "name": "Dumbbell Floor Press",
+  "aliases": ["DB Floor Press", "Tlak s jednoručkami na zemi", "Floor press s jednoručkami"],
+  "setup": [
+   "Lehni si na záda s pokrčenými koleny a jednoručkou v každé ruce.",
+   "Nadloktí opři o zem zhruba 45 stupňů od těla."
+  ],
+  "execution": [
+   "Vytlač jednoručky nahoru, dokud nemáš propnuté paže.",
+   "Spouštěj je, až se nadloktí lehce dotknou země, a znovu tlač."
+  ],
+  "mistakes": [
+   "Odrážení loktů od země.",
+   "Lokty roztažené přímo do stran."
+  ],
+  "cues": [
+   "Pauza na zemi"
+  ]
+ },
+ "ex_dumbbell_squeeze_press": {
+  "name": "Dumbbell Squeeze Press",
+  "aliases": ["Hex Press", "Crush Press", "Tlak se stlačenými jednoručkami", "Squeeze press"],
+  "setup": [
+   "Lehni si na rovnou lavici a drž dvě jednoručky u sebe nad hrudníkem, dlaně proti sobě.",
+   "Pevně jednoručky stlač k sobě."
+  ],
+  "execution": [
+   "Spusť jednoručky k hrudníku a stále je mačkej k sobě.",
+   "Vytlač je zpátky, aniž by se oddělily."
+  ],
+  "mistakes": [
+   "Jednoručky se od sebe rozjíždějí.",
+   "Tak těžké jednoručky, že je u sebe neudržíš."
+  ],
+  "cues": [
+   "Mačkej celou dobu"
+  ]
+ },
+ "ex_barbell_floor_press": {
+  "name": "Barbell Floor Press",
+  "aliases": ["Floor Press", "Tlak s osou na zemi", "Bench na zemi"],
+  "setup": [
+   "Nastav osu ve stojanu do výšky, na kterou dosáhneš vleže na zemi.",
+   "Lehni si pod ni s pokrčenými koleny a uchop ji o kousek šíř než ramena."
+  ],
+  "execution": [
+   "Spouštěj osu, až se nadloktí opřou o zem.",
+   "Krátce se zastav a pak osu vytlač zpátky."
+  ],
+  "mistakes": [
+   "Odrážení loktů od země.",
+   "Osa ujíždí k obličeji."
+  ],
+  "cues": [
+   "Pauza, pak tlak"
+  ]
+ },
+ "ex_band_chest_fly": {
+  "name": "Band Chest Fly",
+  "aliases": ["Resistance Band Fly", "Rozpažky s gumou", "Rozpažky s odporovou gumou"],
+  "setup": [
+   "Uchyť gumu za sebou ve výšce hrudníku a v každé ruce drž jeden konec.",
+   "Vykroč dopředu, až je guma napnutá, paže roztažené a lokty měkké."
+  ],
+  "execution": [
+   "Přiveď ruce širokým obloukem k sobě před hrudník.",
+   "Pomalu roztáhni paže zpátky do výchozí polohy."
+  ],
+  "mistakes": [
+   "Pokrčování loktů, ze kterého je tlak.",
+   "Guma ti stáhne paže až za tělo."
+  ],
+  "cues": [
+   "Široký oblouk, měkké lokty"
+  ]
+ },
+ "ex_suspension_trainer_chest_press": {
+  "name": "Suspension Trainer Chest Press",
+  "aliases": ["TRX Chest Press", "Kliky na TRX", "Tlak na prsa na TRX"],
+  "setup": [
+   "Otoč se k ukotvení zády a drž madla ve výšce hrudníku.",
+   "Přejdi nohama dozadu do předklonu, tělo rovně."
+  ],
+  "execution": [
+   "Pokrč lokty a spusť hrudník mezi madla.",
+   "Vytlač se zpátky do propnutých paží tak, aby ti popruhy nedřely o paže."
+  ],
+  "mistakes": [
+   "Propadlá pánev.",
+   "Madla se rozjíždějí daleko od sebe."
+  ],
+  "cues": [
+   "Celou dobu prkno",
+   "Lokty dozadu"
+  ]
+ },
+ "ex_archer_push_up": {
+  "name": "Archer Push-Up",
+  "aliases": ["Lukostřelecké kliky", "Archer kliky"],
+  "setup": [
+   "Dej ruce hodně široko v pozici na kliky.",
+   "Tělo drž rovně od hlavy k patám."
+  ],
+  "execution": [
+   "Klesej k jedné ruce, druhá paže zůstává skoro propnutá.",
+   "Vytlač se zpátky doprostřed a zopakuj na druhou stranu."
+  ],
+  "mistakes": [
+   "Rotace v bocích.",
+   "Obě paže se ohýbají stejně, takže jsou z toho široké kliky."
+  ],
+  "cues": [
+   "Pracovní paže se ohýbá, pomocná je rovná"
+  ]
+ },
+ "ex_ring_dip": {
+  "name": "Ring Dip",
+  "aliases": ["Kliky na kruzích", "Dipy na kruzích"],
+  "setup": [
+   "Nastav kruhy zhruba do výšky boků a vyskoč do vzporu s propnutými pažemi.",
+   "Přitiskni kruhy k bokům a dlaně mírně otoč dopředu."
+  ],
+  "execution": [
+   "Spouštěj se, dokud nejsou ramena kousek pod lokty, a kruhy drž u těla.",
+   "Vytlač se zpátky do zamčeného vzporu."
+  ],
+  "mistakes": [
+   "Kruhy se vzdalují od těla.",
+   "Moc hluboko dřív, než jsou na to ramena připravená."
+  ],
+  "cues": [
+   "Kruhy u těla"
+  ],
+  "safety": "Než zkusíš kliky na kruzích, zvládni stabilní vzpor na kruzích a jisté kliky na bradlech."
+ },
+ "ex_scapular_push_up": {
+  "name": "Scapular Push-Up",
+  "aliases": ["Serratus Push-Up", "Push-Up Plus", "Lopatkové kliky", "Kliky jen lopatkami"],
+  "setup": [
+   "Zaujmi pozici na kliky s propnutými pažemi.",
+   "Ruce dej pod ramena a zpevni střed těla."
+  ],
+  "execution": [
+   "Se zamčenými pažemi nech hrudník klesnout, aby se lopatky přiblížily k sobě.",
+   "Odtlač se od země, aby se horní část zad zakulatila a lopatky se roztáhly."
+  ],
+  "mistakes": [
+   "Pokrčování loktů.",
+   "Propadlá pánev."
+  ],
+  "cues": [
+   "Paže zamčené",
+   "Hýbou se jen lopatky"
+  ]
+ },
+ "ex_ring_push_up": {
+  "name": "Ring Push-Up",
+  "aliases": ["Kliky na gymnastických kruzích", "Kliky v kruzích"],
+  "setup": [
+   "Nastav kruhy pár centimetrů nad zem a uchop je v pozici na kliky.",
+   "Kruhy drž pod rameny."
+  ],
+  "execution": [
+   "Spouštěj hrudník mezi kruhy a drž je stabilně.",
+   "Vytlač se zpátky a nahoře mírně otoč dlaně dopředu."
+  ],
+  "mistakes": [
+   "Kruhy ujíždějí do stran.",
+   "Propadlá pánev."
+  ],
+  "cues": [
+   "Kruhy stabilně, tělo rovně"
+  ]
+ },
+ "ex_svend_press": {
+  "name": "Svend Press",
+  "aliases": ["Plate Squeeze Press", "Plate Press", "Tlak s kotouči", "Stlačování kotoučů"],
+  "setup": [
+   "Stůj vzpřímeně, chodidla na šířku boků.",
+   "Stlač mezi dlaněmi dva malé kotouče k sobě ve výšce hrudníku."
+  ],
+  "execution": [
+   "Silně kotouče mačkej a vytlač je rovně před sebe, až máš natažené paže.",
+   "Vrať je k hrudníku, aniž bys povolil stisk."
+  ],
+  "mistakes": [
+   "Stisk během opakování povoluje.",
+   "Záklon."
+  ],
+  "cues": [
+   "Rozdrť kotouče"
+  ]
+ },
+ "ex_one_arm_push_up": {
+  "name": "One-Arm Push-Up",
+  "aliases": ["Kliky na jedné ruce", "Jednoruční kliky"],
+  "setup": [
+   "Dej chodidla šíř než boky a jednu ruku pod hrudník.",
+   "Druhou ruku dej za záda a pořádně se zpevni."
+  ],
+  "execution": [
+   "Spouštěj hrudník k zemi bez rotace.",
+   "Vytlač se zpátky do propnuté paže."
+  ],
+  "mistakes": [
+   "Boky se stáčejí k zemi.",
+   "Zkracování rozsahu."
+  ],
+  "cues": [
+   "Boky v rovině",
+   "Zatni všechno"
+  ]
+ },
+ "ex_suspension_trainer_fly": {
+  "name": "Suspension Trainer Fly",
+  "aliases": ["TRX Fly", "Rozpažky na TRX", "TRX rozpažky"],
+  "setup": [
+   "Otoč se k ukotvení zády a drž madla před hrudníkem s propnutými pažemi.",
+   "Nakloň se dopředu s rovným tělem."
+  ],
+  "execution": [
+   "Roztahuj paže širokým obloukem, zatímco hrudník jde dopředu.",
+   "Zatni prsa a přiveď madla zpátky k sobě."
+  ],
+  "mistakes": [
+   "Moc pokrčené lokty.",
+   "Tak široko, že se ramena přetáhnou."
+  ],
+  "cues": [
+   "Obejmi, pak pomalu otevři"
+  ],
+  "safety": "Začni s malým náklonem; tenhle cvik hodně zatěžuje ramena."
+ },
+ "ex_pseudo_planche_push_up": {
+  "name": "Pseudo Planche Push-Up",
+  "aliases": ["Pseudo planche kliky", "Planche kliky s náklonem"],
+  "setup": [
+   "Polož ruce k pasu, prsty otočené ven.",
+   "Přenes ramena dopředu před ruce a zamkni tělo v přímce."
+  ],
+  "execution": [
+   "Spouštěj hrudník k zemi a drž náklon dopředu.",
+   "Vytlač se zpátky, aniž bys náklon ztratil."
+  ],
+  "mistakes": [
+   "Ramena se vracejí nad ruce.",
+   "Propadlá pánev."
+  ],
+  "cues": [
+   "Ramena před rukama"
+  ],
+  "safety": "Přidávej pomalu; náklon dopředu silně zatěžuje zápěstí a lokty."
+ },
+ "ex_seated_cable_fly": {
+  "name": "Seated Cable Fly",
+  "aliases": ["Seated Cable Chest Fly", "Rozpažky na kladkách vsedě", "Křížení kladek vsedě"],
+  "setup": [
+   "Postav lavici se svislou opěrkou mezi dvě kladky nastavené ve výšce ramen.",
+   "Sedni si zády k opěrce a v každé ruce drž madlo s lehce pokrčenými lokty."
+  ],
+  "execution": [
+   "Přiveď madla širokým obloukem k sobě před hrudník.",
+   "Pomalu roztahuj paže, dokud neucítíš protažení přes hrudník."
+  ],
+  "mistakes": [
+   "Pokrčování loktů, ze kterého je tlak.",
+   "Ramena se stáčejí dopředu."
+  ],
+  "cues": [
+   "Obejmi velký strom"
+  ]
+ }
+}

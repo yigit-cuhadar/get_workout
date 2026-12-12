@@ -1,0 +1,1274 @@
+{
+ "ex_plank": {
+  "name": "Plank",
+  "aliases": [
+   "Forearm Plank",
+   "Front Plank",
+   "Elbow Plank",
+   "Alkartámasz",
+   "Alkaros plank",
+   "Deszka"
+  ],
+  "setup": [
+   "Támaszkodj az alkarodra, a könyököd a vállad alatt.",
+   "Lépj hátra a lábaddal, hogy a tested fejtől sarokig egyenes vonalat alkosson."
+  ],
+  "execution": [
+   "Szorítsd a farizmod, és feszítsd meg a hasad, mintha meg akarnának bökni.",
+   "Tartsd a helyzetet, közben egyenletesen lélegezz."
+  ],
+  "mistakes": [
+   "Belóg a csípőd a föld felé.",
+   "Magasra tolod a csípőd, mint egy sátor.",
+   "Visszatartod a levegőt."
+  ],
+  "cues": [
+   "Borda le, far feszes",
+   "Lélegezz a feszítés mögött"
+  ]
+ },
+ "ex_crunch": {
+  "name": "Crunch",
+  "aliases": [
+   "Floor Crunch",
+   "Abdominal Crunch",
+   "Hasprés",
+   "Hasprés a földön",
+   "Rövid felülés"
+  ],
+  "setup": [
+   "Feküdj hanyatt behajlított térddel, a talpad a földön.",
+   "Tedd az ujjbegyeidet a fejed mellé, vagy fond keresztbe a karod a mellkasodon."
+  ],
+  "execution": [
+   "Gördítsd fel a vállad a földről úgy, hogy a bordáidat a csípőd felé húzod.",
+   "Tarts ki, majd lassan engedd vissza."
+  ],
+  "mistakes": [
+   "Kézzel húzod a fejed.",
+   "Lendületből az egész hátadat felemeled."
+  ],
+  "cues": [
+   "Borda a csípőhöz",
+   "Áll el a mellkastól"
+  ]
+ },
+ "ex_hanging_leg_raise": {
+  "name": "Hanging Leg Raise",
+  "aliases": [
+   "Hanging Straight Leg Raise",
+   "Függő lábemelés",
+   "Lábemelés rúdon",
+   "Függeszkedő lábemelés"
+  ],
+  "setup": [
+   "Lógj a rúdon nyújtott karral, zárt lábbal.",
+   "Húzd le kissé a vállad, hogy ne lengj."
+  ],
+  "execution": [
+   "Emeld a nyújtott lábad legalább csípőmagasságig, és fent billentsd fel a medencéd.",
+   "Lassan, lengés nélkül engedd le."
+  ],
+  "mistakes": [
+   "Lendíted a tested, hogy feldobd a lábad.",
+   "Csak csípőhajlítóval emelsz, és sosem billented fel a medencét."
+  ],
+  "cues": [
+   "Billentsd a medencét",
+   "Semmi lengés"
+  ]
+ },
+ "ex_sit_up": {
+  "name": "Sit-Up",
+  "aliases": [
+   "Felülés",
+   "Teljes felülés"
+  ],
+  "setup": [
+   "Feküdj hanyatt behajlított térddel, a talpad a földön, ha kell, rögzítve.",
+   "Fond keresztbe a karod a mellkasodon."
+  ],
+  "execution": [
+   "Gördülj fel csigolyáról csigolyára, amíg a mellkasod a combod közelébe nem ér.",
+   "Lassan, szakaszonként gördülj vissza."
+  ],
+  "mistakes": [
+   "Előrerántod a nyakad.",
+   "Gyorsan visszaesel a földre."
+  ],
+  "cues": [
+   "Gördülj fel, gördülj le"
+  ]
+ },
+ "ex_russian_twist": {
+  "name": "Russian Twist",
+  "aliases": [
+   "Orosz csavarás",
+   "Orosz twist",
+   "Ülő törzscsavarás"
+  ],
+  "setup": [
+   "Ülj le behajlított térddel, és dőlj hátra, amíg a törzsed kb. 45 fokos.",
+   "Kulcsold össze a kezed a mellkasod előtt, és ha tudod, emeld fel a lábad."
+  ],
+  "execution": [
+   "Fordítsd a vállad az egyik oldalra, majd a másikra.",
+   "A mellkasod végig maradjon kint."
+  ],
+  "mistakes": [
+   "Csak a karod mozog a törzsed helyett.",
+   "Begörbül a hátad."
+  ],
+  "cues": [
+   "Forgasd a vállat",
+   "Mellkas fel"
+  ]
+ },
+ "ex_cable_crunch": {
+  "name": "Cable Crunch",
+  "aliases": [
+   "Kneeling Cable Crunch",
+   "Rope Crunch",
+   "Csigás hasprés",
+   "Térdelő hasprés csigán",
+   "Imádkozó hasprés"
+  ],
+  "setup": [
+   "Tegyél kötelet a felső csigára, és térdelj vele szemben.",
+   "Tartsd a kötelet a fejed mellett."
+  ],
+  "execution": [
+   "Hajolj le úgy, hogy a bordáidat a csípőd felé gördíted.",
+   "Lassan térj vissza, amíg a hátad hosszú nem lesz."
+  ],
+  "mistakes": [
+   "Hátraülsz, és a csípőddel húzol.",
+   "A karoddal húzol."
+  ],
+  "cues": [
+   "Bordák a csípőhöz",
+   "Csípő mozdulatlan"
+  ]
+ },
+ "ex_mountain_climber": {
+  "name": "Mountain Climber",
+  "aliases": [
+   "Hegymászó",
+   "Hegymászás",
+   "Futás támaszban"
+  ],
+  "setup": [
+   "Indulj magas plankből, a kezed a vállad alatt.",
+   "Feszítsd meg a törzsed."
+  ],
+  "execution": [
+   "Húzd az egyik térded a mellkasod felé, majd gyorsan válts lábat.",
+   "A csípőd maradjon vízszintes, a vállad a kezed fölött."
+  ],
+  "mistakes": [
+   "Fel-le ugrál a csípőd.",
+   "A vállad a kezed mögé csúszik."
+  ],
+  "cues": [
+   "Csípő lent, térd gyors"
+  ]
+ },
+ "ex_side_plank": {
+  "name": "Side Plank",
+  "aliases": [
+   "Oldalsó plank",
+   "Oldaltámasz",
+   "Oldalsó alkartámasz"
+  ],
+  "setup": [
+   "Feküdj az oldaladra, a könyököd a vállad alatt, a lábad egymáson.",
+   "Emeld a csípőd, hogy a tested egyenes vonalat alkosson."
+  ],
+  "execution": [
+   "Tartsd meg a vonalat, és egyenletesen lélegezz.",
+   "Válts oldalt."
+  ],
+  "mistakes": [
+   "Leesik a csípőd.",
+   "A mellkasod a föld felé fordul."
+  ],
+  "cues": [
+   "Csípő magasan",
+   "Váll a váll fölött"
+  ]
+ },
+ "ex_bicycle_crunch": {
+  "name": "Bicycle Crunch",
+  "aliases": [
+   "Biciklis hasprés",
+   "Biciklizés hanyatt",
+   "Keresztbe hasprés"
+  ],
+  "setup": [
+   "Feküdj hanyatt, a kezed lazán a fejed mellett.",
+   "Emeld meg a vállad, és hozd a térded a csípőd fölé."
+  ],
+  "execution": [
+   "Fordítsd az egyik vállad az ellentétes térd felé, miközben az a láb behúzódik, a másik kinyúlik.",
+   "Válts oldalt egyenletes ritmusban."
+  ],
+  "mistakes": [
+   "Kézzel húzod a fejed.",
+   "A könyöködet mozgatod a törzsed forgatása helyett."
+  ],
+  "cues": [
+   "Váll a térdhez, lassan"
+  ]
+ },
+ "ex_ab_wheel_rollout": {
+  "name": "Ab Wheel Rollout",
+  "aliases": [
+   "Kneeling Ab Wheel Rollout",
+   "Ab Roller",
+   "Hasgörgő",
+   "Haskerék",
+   "Görgőzés hasgörgővel"
+  ],
+  "setup": [
+   "Térdelj egy matracon, a kereket a vállad alatt tartva.",
+   "Billentsd be a medencéd, és feszítsd meg a törzsed."
+  ],
+  "execution": [
+   "Gurítsd előre a kereket, ameddig csak tudod úgy, hogy a derekad nem lóg be.",
+   "A hasizmoddal húzd vissza a kereket a kiinduló helyzetbe."
+  ],
+  "mistakes": [
+   "Behomorodik a derekad.",
+   "Visszafelé először a csípőd tolod hátra."
+  ],
+  "safety": "Állj meg a gurítással, mielőtt a derekad homorodni kezd.",
+  "cues": [
+   "Homorú has, domború hát",
+   "A rövid tartomány is jó"
+  ]
+ },
+ "ex_lying_leg_raise": {
+  "name": "Lying Leg Raise",
+  "aliases": [
+   "Floor Leg Raise",
+   "Fekvő lábemelés",
+   "Lábemelés hanyatt"
+  ],
+  "setup": [
+   "Feküdj hanyatt nyújtott lábbal, a kezed a csípőd alatt vagy a tested mellett.",
+   "Nyomd a derekad a földhöz."
+  ],
+  "execution": [
+   "Emeld a lábad, amíg a plafon felé nem mutat.",
+   "Lassan engedd le, ameddig a derekad lent marad."
+  ],
+  "mistakes": [
+   "Elemelkedik a derekad a földről.",
+   "Gyorsan leejted a lábad."
+  ],
+  "cues": [
+   "Hát lapos",
+   "Lassíts"
+  ]
+ },
+ "ex_dead_bug": {
+  "name": "Dead Bug",
+  "aliases": [
+   "Döglött bogár",
+   "Halott bogár"
+  ],
+  "setup": [
+   "Feküdj hanyatt, a karod a plafon felé mutat.",
+   "Emeld a térded a csípőd fölé, a sípcsontod a földdel párhuzamos."
+  ],
+  "execution": [
+   "Engedd le egyszerre az egyik karod a fejed mögé és az ellentétes lábad a föld felé.",
+   "Térj vissza, és válts oldalt."
+  ],
+  "mistakes": [
+   "Elemelkedik a derekad.",
+   "Túl gyorsan mozogsz."
+  ],
+  "cues": [
+   "Derék a földhöz ragasztva",
+   "Fújd ki nyújtáskor"
+  ]
+ },
+ "ex_bird_dog": {
+  "name": "Bird Dog",
+  "aliases": [
+   "Madár-kutya",
+   "Négykézláb kar-lábemelés",
+   "Ellentétes kar-láb nyújtás"
+  ],
+  "setup": [
+   "Állj négykézlábra, a kezed a vállad alatt, a térded a csípőd alatt.",
+   "Tartsd egyenesen a hátad."
+  ],
+  "execution": [
+   "Nyújtsd előre az egyik karod és hátra az ellentétes lábad, amíg mindkettő a testeddel egy vonalba nem ér.",
+   "Tarts ki röviden, térj vissza, és válts."
+  ],
+  "mistakes": [
+   "Elfordul a csípőd.",
+   "Homorítasz, hogy magasabbra emeld a lábad."
+  ],
+  "cues": [
+   "Hosszan, nem magasan",
+   "Csípő vízszintes"
+  ]
+ },
+ "ex_reverse_crunch": {
+  "name": "Reverse Crunch",
+  "aliases": [
+   "Fordított hasprés",
+   "Medenceemelés hanyatt"
+  ],
+  "setup": [
+   "Feküdj hanyatt, a karod a tested mellett.",
+   "Emeld a térded a csípőd fölé, 90 fokban hajlítva."
+  ],
+  "execution": [
+   "Gördítsd fel a csípőd a földről úgy, hogy a térded a mellkasod felé húzod.",
+   "Lassan engedd vissza a csípőd."
+  ],
+  "mistakes": [
+   "Lendületből lengeted a lábad.",
+   "Csak a lábad mozog, a csípőd nem emelkedik."
+  ],
+  "cues": [
+   "Csípő fel, lassan le"
+  ]
+ },
+ "ex_flutter_kick": {
+  "name": "Flutter Kick",
+  "aliases": [
+   "Flutter Kicks",
+   "Ollózás",
+   "Lábtempó hanyatt"
+  ],
+  "setup": [
+   "Feküdj hanyatt nyújtott lábbal, a kezed a csípőd alatt.",
+   "Emeld a sarkad néhány centire a földről."
+  ],
+  "execution": [
+   "Mozgasd a lábad fel-le kicsi, gyors, váltott mozdulatokkal.",
+   "A derekad maradjon a földhöz nyomva."
+  ],
+  "mistakes": [
+   "Behomorodik a derekad.",
+   "Túl magasra rúgsz."
+  ],
+  "cues": [
+   "Kicsi rúgás, lapos hát"
+  ]
+ },
+ "ex_v_up": {
+  "name": "V-Up",
+  "aliases": [
+   "Jackknife Sit-Up",
+   "Bicska",
+   "Bicskahasprés",
+   "V-felülés"
+  ],
+  "setup": [
+   "Feküdj hanyatt, a karod a fejed fölött, a lábad nyújtva.",
+   "Feszítsd meg a hasad."
+  ],
+  "execution": [
+   "Emeld egyszerre a karod és a lábad, a kezeddel a lábfejed felé nyúlva.",
+   "Kontrolláltan ereszkedj vissza."
+  ],
+  "mistakes": [
+   "Erősen behajlítod a térded.",
+   "Visszazuhansz a földre."
+  ],
+  "cues": [
+   "Nyúlj a lábujjakért"
+  ]
+ },
+ "ex_cable_woodchop": {
+  "name": "Cable Woodchop",
+  "aliases": [
+   "High-to-Low Woodchop",
+   "Cable Wood Chop",
+   "Favágó",
+   "Favágás csigán",
+   "Csigás favágó"
+  ],
+  "setup": [
+   "Állítsd a csigát magasra, és állj vele oldalt.",
+   "Fogd a fogantyút két kézzel a közelebbi vállad fölött."
+  ],
+  "execution": [
+   "Húzd a fogantyút lefelé, a tested előtt át az ellentétes csípődig, közben fordítsd a törzsed.",
+   "Lassan engedd vissza."
+  ],
+  "mistakes": [
+   "Csak a karoddal húzol.",
+   "A derekadból csavarodsz a csípőd és a mellkasod fordítása helyett."
+  ],
+  "cues": [
+   "Fordítsd a mellkast",
+   "Fordulj a hátsó lábon"
+  ]
+ },
+ "ex_cable_pallof_press": {
+  "name": "Cable Pallof Press",
+  "aliases": [
+   "Pallof Press",
+   "Anti-Rotation Press",
+   "Pallof nyomás",
+   "Rotációellenes nyomás"
+  ],
+  "setup": [
+   "Állítsd a csigát mellmagasságba, és állj vele oldalt.",
+   "Tartsd a fogantyút a mellkasodnál, és lépj el, amíg a kábel megfeszül."
+  ],
+  "execution": [
+   "Nyomd a fogantyút egyenesen előre úgy, hogy a tested ne forduljon el.",
+   "Tarts ki egy légvételnyit, majd hozd vissza."
+  ],
+  "mistakes": [
+   "A törzsed a súlyköteg felé fordul.",
+   "Túl közel állsz, nincs feszülés."
+  ],
+  "cues": [
+   "Ne hagyd, hogy elforgasson"
+  ]
+ },
+ "ex_hanging_knee_raise": {
+  "name": "Hanging Knee Raise",
+  "aliases": [
+   "Függő térdemelés",
+   "Térdemelés rúdon",
+   "Térdhúzás függésben"
+  ],
+  "setup": [
+   "Lógj a rúdon nyújtott karral.",
+   "Húzd le kissé a vállad."
+  ],
+  "execution": [
+   "Emeld a térded a mellkasod felé, és billentsd fel a medencéd.",
+   "Lassan engedd le."
+  ],
+  "mistakes": [
+   "Lengés.",
+   "Csak csípőmagasságig emeled a térded, billentés nélkül."
+  ],
+  "cues": [
+   "Térd fel, medence billen"
+  ]
+ },
+ "ex_captain_s_chair_knee_raise": {
+  "name": "Captain's Chair Knee Raise",
+  "aliases": [
+   "Vertical Knee Raise",
+   "Térdemelés támaszban",
+   "Térdemelés hasizomgépen"
+  ],
+  "setup": [
+   "Támaszkodj az alkarodra a térdemelő állványon vagy a tolódzkodó korlát között.",
+   "Nyomd a hátad a párnához."
+  ],
+  "execution": [
+   "Emeld a térded a mellkasod felé.",
+   "Lassan engedd le."
+  ],
+  "mistakes": [
+   "Lengeted a lábad.",
+   "Beleroskadsz a válladba."
+  ],
+  "cues": [
+   "Hasizommal emelj"
+  ]
+ },
+ "ex_toes_to_bar": {
+  "name": "Toes-to-Bar",
+  "aliases": [
+   "T2B",
+   "Lábujj a rúdhoz",
+   "Lábfej a rúdhoz"
+  ],
+  "setup": [
+   "Lógj a rúdon nyújtott karral, kb. vállszélességű fogással.",
+   "Feszítsd meg a törzsed."
+  ],
+  "execution": [
+   "Nyomd le kissé a rudat, és emeld a lábfejed, amíg hozzá nem ér a rúdhoz.",
+   "Lassan engedd le."
+  ],
+  "mistakes": [
+   "Nagy, kontrollálatlan lengések.",
+   "Erősen behajlítod a térded."
+  ],
+  "cues": [
+   "Nyomd le a rudat",
+   "Lábfej a rúdhoz"
+  ]
+ },
+ "ex_decline_crunch": {
+  "name": "Decline Crunch",
+  "aliases": [
+   "Hasprés negatív padon",
+   "Negatív pados hasprés"
+  ],
+  "setup": [
+   "Feküdj egy negatív padra, a lábfejed a párnák alá akasztva.",
+   "Fond keresztbe a karod a mellkasodon."
+  ],
+  "execution": [
+   "Gördítsd fel a vállad, amíg a hátad felső része elválik a padtól.",
+   "Lassan engedd vissza."
+  ],
+  "mistakes": [
+   "Rángatod a fejed.",
+   "Teljesen felülsz."
+  ],
+  "cues": [
+   "Gördülj, ne ülj fel"
+  ]
+ },
+ "ex_hollow_body_hold": {
+  "name": "Hollow Body Hold",
+  "aliases": [
+   "Hollow Hold",
+   "Hollow tartás",
+   "Banántartás",
+   "Homorú tartás"
+  ],
+  "setup": [
+   "Feküdj hanyatt, a karod a fejed fölött, a lábad nyújtva.",
+   "Nyomd a derekad a földhöz."
+  ],
+  "execution": [
+   "Emeld fel a karod, a vállad és a lábad a földről, enyhe banánformába.",
+   "Tarts ki, közben egyenletesen lélegezz."
+  ],
+  "mistakes": [
+   "Elemelkedik a derekad.",
+   "Visszatartod a levegőt."
+  ],
+  "cues": [
+   "Derék lent, nyúlj hosszan"
+  ]
+ },
+ "ex_decline_sit_up": {
+  "name": "Decline Sit-Up",
+  "aliases": [
+   "Weighted Decline Sit-Up",
+   "Felülés negatív padon",
+   "Súlyos felülés"
+  ],
+  "setup": [
+   "Akaszd a lábfejed a negatív pad párnái alá.",
+   "Ha kell plusz súly, tarts egy tárcsát a mellkasodhoz."
+  ],
+  "execution": [
+   "Gördülj fel, amíg a törzsed függőleges nem lesz.",
+   "Lassan ereszkedj vissza a padra."
+  ],
+  "mistakes": [
+   "Lepattansz a padról.",
+   "A nyakaddal húzol."
+  ],
+  "cues": [
+   "Lefelé lassan menj"
+  ]
+ },
+ "ex_machine_crunch": {
+  "name": "Machine Crunch",
+  "aliases": [
+   "Ab Crunch Machine",
+   "Hasizomgép",
+   "Gépi hasprés"
+  ],
+  "setup": [
+   "Állítsd be az ülést, és fogd meg a fogantyúkat vagy a párnákat.",
+   "Ülj egyenesen."
+  ],
+  "execution": [
+   "Hajolj előre úgy, hogy a bordáidat a csípőd felé gördíted.",
+   "Lassan engedd vissza."
+  ],
+  "mistakes": [
+   "A karoddal húzol.",
+   "Lendületből dolgozol."
+  ],
+  "cues": [
+   "Gördítsd a gerinced"
+  ]
+ },
+ "ex_high_plank": {
+  "name": "High Plank",
+  "aliases": [
+   "Straight-Arm Plank",
+   "Push-Up Plank",
+   "Magas plank",
+   "Nyújtott karú támasz",
+   "Fekvőtámasz tartás"
+  ],
+  "setup": [
+   "Tedd a kezed a vállad alá, és nyújtsd ki a karod.",
+   "Lépj hátra, hogy a tested egyenes legyen."
+  ],
+  "execution": [
+   "Tartsd a helyzetet, feszítsd a hasad, és szorítsd a farizmod.",
+   "Lélegezz egyenletesen."
+  ],
+  "mistakes": [
+   "Belógó csípő.",
+   "Erősen bezárod a könyököd."
+  ],
+  "cues": [
+   "Told el a földet"
+  ]
+ },
+ "ex_stability_ball_crunch": {
+  "name": "Stability Ball Crunch",
+  "aliases": [
+   "Swiss Ball Crunch",
+   "Hasprés fitballon",
+   "Fitball hasprés",
+   "Hasprés labdán"
+  ],
+  "setup": [
+   "Ülj egy fitballra, és lépj előrébb, amíg a labda a derekadat támasztja.",
+   "Hagyd, hogy a hátad felső része ráboruljon a labdára."
+  ],
+  "execution": [
+   "Gördítsd a bordáidat a csípőd felé.",
+   "Lassan engedd vissza a hátad a labdára."
+  ],
+  "mistakes": [
+   "A labdát gurítod hasprés helyett.",
+   "Húzod a fejed."
+  ],
+  "cues": [
+   "Nyújts, aztán préselj"
+  ]
+ },
+ "ex_l_sit": {
+  "name": "L-Sit",
+  "aliases": [
+   "L-Sit Hold",
+   "L-ülés",
+   "L-tartás",
+   "L-támasz"
+  ],
+  "setup": [
+   "Fogd meg a korlátot vagy a parallettet nyújtott karral.",
+   "Nyomd le, hogy a vállad távol legyen a füledtől."
+  ],
+  "execution": [
+   "Emeld a nyújtott lábad magad elé, amíg csípőmagasságba nem ér.",
+   "Tarts ki a megadott ideig."
+  ],
+  "mistakes": [
+   "Behajlítod a térded.",
+   "Felhúzod a vállad."
+  ],
+  "cues": [
+   "Nyomj le, láb hosszú"
+  ]
+ },
+ "ex_dragon_flag": {
+  "name": "Dragon Flag",
+  "aliases": [
+   "Sárkányzászló",
+   "Dragon flag padon"
+  ],
+  "setup": [
+   "Feküdj egy padra, és kapaszkodj meg benne a fejed mögött.",
+   "Emeld fel a lábad és a csípőd, hogy a testsúlyod a hátad felső részén nyugodjon."
+  ],
+  "execution": [
+   "Engedd le lassan az egyenes tested a pad felé, csak vállból mozogva.",
+   "Emeld vissza csípőhajlítás nélkül."
+  ],
+  "mistakes": [
+   "Megtörsz csípőben.",
+   "Behomorodik a derekad."
+  ],
+  "safety": "Először a negatív fázist tanuld meg; ha a technikád szétesik, ez erősen terheli a derekat.",
+  "cues": [
+   "Egyenes test",
+   "Lassú leengedés"
+  ]
+ },
+ "ex_dumbbell_side_bend": {
+  "name": "Dumbbell Side Bend",
+  "aliases": [
+   "Oldalhajlítás kézisúlyzóval",
+   "Törzsdöntés oldalra",
+   "Oldalra hajlás súlyzóval"
+  ],
+  "setup": [
+   "Állj egyenesen, az egyik kezedben egy kézisúlyzó a tested mellett.",
+   "A másik kezed tedd a csípődre."
+  ],
+  "execution": [
+   "Hajolj oldalra a súlyzó felé.",
+   "A derekad ellentétes oldalával egyenesedj vissza."
+  ],
+  "mistakes": [
+   "Előre vagy hátra dőlsz.",
+   "Mindkét kezedben súlyzót tartasz, ami kioltja a terhelést."
+  ],
+  "cues": [
+   "Egyenesen oldalra"
+  ]
+ },
+ "ex_heel_touch": {
+  "name": "Heel Touch",
+  "aliases": [
+   "Alternating Heel Touch",
+   "Sarokérintés",
+   "Bokaérintés hanyatt"
+  ],
+  "setup": [
+   "Feküdj hanyatt behajlított térddel, a talpad a földön, kicsit csípőszélességnél szélesebben.",
+   "Emeld meg kissé a vállad a földről."
+  ],
+  "execution": [
+   "Oldalra hajolva nyúlj az egyik kezeddel az azonos oldali sarkadhoz.",
+   "Válts oldalt."
+  ],
+  "mistakes": [
+   "Visszaejted a fejed a földre.",
+   "Húzod a nyakad."
+  ],
+  "cues": [
+   "Oldalról oldalra, váll fent"
+  ]
+ },
+ "ex_plank_shoulder_tap": {
+  "name": "Plank Shoulder Tap",
+  "aliases": [
+   "Vállérintés plankben",
+   "Plank vállérintéssel"
+  ],
+  "setup": [
+   "Indulj magas plankből, a lábad kicsit csípőszélességnél szélesebben.",
+   "Feszítsd meg a törzsed."
+  ],
+  "execution": [
+   "Emeld fel az egyik kezed, és érintsd meg vele az ellentétes vállad.",
+   "Válts kezet úgy, hogy a csípőd ne billegjen."
+  ],
+  "mistakes": [
+   "Oldalra billeg a csípőd.",
+   "Kapkodás."
+  ],
+  "cues": [
+   "Csípő nyugton"
+  ]
+ },
+ "ex_landmine_rotation": {
+  "name": "Landmine Rotation",
+  "aliases": [
+   "Landmine 180",
+   "Landmine Rainbow",
+   "Landmine forgatás",
+   "Szivárvány landmine-nal"
+  ],
+  "setup": [
+   "Állj szemben a landmine rúddal, és fogd a végét két kézzel, nyújtott karral magad előtt kb. fejmagasságban.",
+   "Állj a csípődnél szélesebb terpeszbe."
+  ],
+  "execution": [
+   "Engedd le a rudat ívben az egyik csípődhöz, közben fordítsd a törzsed és a lábfejed.",
+   "Hozd vissza felül, és vidd át a másik oldalra."
+  ],
+  "mistakes": [
+   "Behajlítod a karod.",
+   "Csak a derekadból csavarodsz."
+  ],
+  "cues": [
+   "Kar hosszú",
+   "Fordítsd a lábfejed"
+  ]
+ },
+ "ex_lying_windshield_wiper": {
+  "name": "Lying Windshield Wiper",
+  "aliases": [
+   "Ablaktörlő hanyatt",
+   "Fekvő ablaktörlő"
+  ],
+  "setup": [
+   "Feküdj hanyatt, a karod szélesen kinyújtva, a lábad egyenesen felemelve.",
+   "Nyomd a vállad a földhöz."
+  ],
+  "execution": [
+   "Engedd a lábad az egyik oldalra, mindkét vállad lent marad.",
+   "Hozd vissza középre, és vidd át a másik oldalra."
+  ],
+  "mistakes": [
+   "Elemelkedik a vállad.",
+   "Gyorsan leejted a lábad."
+  ],
+  "cues": [
+   "Váll a földhöz szegezve"
+  ]
+ },
+ "ex_side_plank_hip_dip": {
+  "name": "Side Plank Hip Dip",
+  "aliases": [
+   "Oldalsó plank csípősüllyesztéssel",
+   "Oldaltámasz csípőemeléssel"
+  ],
+  "setup": [
+   "Helyezkedj oldalsó plankbe az alkarodon, a lábad egymáson.",
+   "Emeld a csípőd egyenes vonalba."
+  ],
+  "execution": [
+   "Engedd a csípőd a föld felé, de ne érj le.",
+   "Emeld vissza a vonal fölé."
+  ],
+  "mistakes": [
+   "Elfordul a mellkasod.",
+   "Gyorsan mozogsz."
+  ],
+  "cues": [
+   "Lassan le, magasra fel"
+  ]
+ },
+ "ex_weighted_plank": {
+  "name": "Weighted Plank",
+  "aliases": [
+   "Súlyos plank",
+   "Plank tárcsával"
+  ],
+  "setup": [
+   "Helyezkedj alkaros plankbe.",
+   "Egy társ tegyen egy tárcsát a hátad felső részére, a nyakad alá."
+  ],
+  "execution": [
+   "Tartsd egyenesen a tested a megadott ideig.",
+   "Vetesd le a tárcsát, mielőtt összeesnél."
+  ],
+  "mistakes": [
+   "Belógsz a súly alatt.",
+   "A derekadra teszed a tárcsát."
+  ],
+  "cues": [
+   "Feszíts, mint a plankben, csak nehezebb"
+  ]
+ },
+ "ex_kneeling_side_plank": {
+  "name": "Kneeling Side Plank",
+  "aliases": [
+   "Modified Side Plank",
+   "Térdelő oldalsó plank",
+   "Könnyített oldaltámasz"
+  ],
+  "setup": [
+   "Feküdj az oldaladra az alkarodon, a térded hátrafelé behajlítva.",
+   "Hozd egy vonalba a fejed, a csípőd és a térded."
+  ],
+  "execution": [
+   "Emeld a csípőd, és tartsd a vonalat.",
+   "Válts oldalt."
+  ],
+  "mistakes": [
+   "Leesik a csípőd.",
+   "Előregördülsz."
+  ],
+  "cues": [
+   "Csípő fel"
+  ]
+ },
+ "ex_band_pallof_press": {
+  "name": "Band Pallof Press",
+  "aliases": [
+   "Gumiszalagos Pallof nyomás",
+   "Pallof nyomás gumival"
+  ],
+  "setup": [
+   "Rögzítsd a gumiszalagot mellmagasságban, és állj vele oldalt.",
+   "Tartsd a mellkasodnál, és lépj el, amíg megfeszül."
+  ],
+  "execution": [
+   "Nyomd a kezed egyenesen előre, és tarts ki egy légvételnyit.",
+   "Hozd vissza elfordulás nélkül."
+  ],
+  "mistakes": [
+   "A rögzítési pont felé fordulsz.",
+   "Eldőlsz tőle."
+  ],
+  "cues": [
+   "Maradj szemben"
+  ]
+ },
+ "ex_standing_ab_wheel_rollout": {
+  "name": "Standing Ab Wheel Rollout",
+  "aliases": [
+   "Álló hasgörgő",
+   "Hasgörgő állásból"
+  ],
+  "setup": [
+   "Állj csípőszéles terpeszben, és tedd a kereket a földre a lábfejed elé.",
+   "Hajolj le csípőből, és fogd meg."
+  ],
+  "execution": [
+   "Gurulj előre, amíg a tested majdnem párhuzamos a földdel.",
+   "Húzd vissza magad a kiinduló helyzetbe úgy, hogy nem a csípőddel kezded."
+  ],
+  "mistakes": [
+   "Belóg a derekad.",
+   "Messzebbre gurulsz, mint ahonnan vissza tudsz jönni."
+  ],
+  "safety": "Előbb a teljes térdelő változatot sajátítsd el; ez a változat erősen terheli a derekat.",
+  "cues": [
+   "Végig homorú has"
+  ]
+ },
+ "ex_rotary_torso_machine": {
+  "name": "Rotary Torso Machine",
+  "aliases": [
+   "Seated Torso Rotation",
+   "Törzsforgató gép",
+   "Ülő törzscsavarás gépen"
+  ],
+  "setup": [
+   "Ülj be a gépbe, és rögzítsd a lábad.",
+   "Fogd meg a fogantyúkat, a mellkasod a párnán."
+  ],
+  "execution": [
+   "Fordítsd a törzsed az egyik oldalra az ellenállással szemben.",
+   "Lassan engedd vissza, és fejezd be a sorozatot, mielőtt oldalt váltasz."
+  ],
+  "mistakes": [
+   "Túl gyorsan forogsz.",
+   "Olyan tartományban dolgozol, ami fáj a derekadnak."
+  ],
+  "cues": [
+   "Lassú fordulatok"
+  ]
+ },
+ "ex_hanging_windshield_wiper": {
+  "name": "Hanging Windshield Wiper",
+  "aliases": [
+   "Függő ablaktörlő",
+   "Ablaktörlő rúdon"
+  ],
+  "setup": [
+   "Lógj a rúdon, és emeld a nyújtott lábad, amíg a lábfejed a rúd közelébe nem ér.",
+   "Tartsd meg a felső helyzetet."
+  ],
+  "execution": [
+   "Fordítsd a lábad az egyik oldalra, majd a másikra, mint egy ablaktörlő.",
+   "A felsőtested maradjon nyugodt."
+  ],
+  "mistakes": [
+   "Lengés.",
+   "Behajlítod a térded."
+  ],
+  "cues": [
+   "Láb fent, forgass lassan"
+  ]
+ },
+ "ex_plate_russian_twist": {
+  "name": "Plate Russian Twist",
+  "aliases": [
+   "Weighted Russian Twist",
+   "Orosz csavarás tárcsával",
+   "Súlyos orosz csavarás"
+  ],
+  "setup": [
+   "Ülj le behajlított térddel, és tarts egy tárcsát a mellkasodnál.",
+   "Dőlj hátra kb. 45 fokra."
+  ],
+  "execution": [
+   "Fordítsd a tárcsát az egyik oldalra, majd a másikra.",
+   "A mellkasod maradjon kint."
+  ],
+  "mistakes": [
+   "Csak a karod mozog.",
+   "Begörbül a hátad."
+  ],
+  "cues": [
+   "Fordítsd a mellkasod"
+  ]
+ },
+ "ex_band_woodchop": {
+  "name": "Band Woodchop",
+  "aliases": [
+   "Gumiszalagos favágó",
+   "Favágó gumival"
+  ],
+  "setup": [
+   "Rögzítsd a gumiszalagot magasan, és állj vele oldalt.",
+   "Fogd két kézzel a közelebbi vállad fölött."
+  ],
+  "execution": [
+   "Húzd le és át az ellentétes csípődig, közben fordítsd a mellkasod.",
+   "Lassan engedd vissza."
+  ],
+  "mistakes": [
+   "Csak a karoddal húzol.",
+   "Begörbül a hátad."
+  ],
+  "cues": [
+   "Mellkast fordítsd"
+  ]
+ },
+ "ex_low_to_high_cable_woodchop": {
+  "name": "Low-to-High Cable Woodchop",
+  "aliases": [
+   "Reverse Woodchop",
+   "Cable Lift",
+   "Fordított favágó",
+   "Alulról felfelé favágó"
+  ],
+  "setup": [
+   "Állítsd a csigát alacsonyra, és állj vele oldalt.",
+   "Fogd a fogantyút két kézzel a közelebbi csípőd mellett."
+  ],
+  "execution": [
+   "Húzd a fogantyút felfelé, a tested előtt át az ellentétes vállad fölé.",
+   "Lassan engedd vissza."
+  ],
+  "mistakes": [
+   "Csak a karoddal emelsz.",
+   "A derekadból csavarodsz."
+  ],
+  "cues": [
+   "Csípőből indíts"
+  ]
+ },
+ "ex_stability_ball_rollout": {
+  "name": "Stability Ball Rollout",
+  "aliases": [
+   "Swiss Ball Rollout",
+   "Fitball gurítás",
+   "Kigurítás fitballon"
+  ],
+  "setup": [
+   "Térdelj egy fitball mögé, az alkarod a labda tetején.",
+   "Feszítsd meg a törzsed, a tested térdtől fejig egyenes."
+  ],
+  "execution": [
+   "Gurítsd előre a labdát az alkarodon, amíg a tested ki nem nyúlik.",
+   "Húzd vissza magad a kiinduló helyzetbe."
+  ],
+  "mistakes": [
+   "Homorítasz.",
+   "Megtörsz csípőben."
+  ],
+  "cues": [
+   "Egyenes vonal"
+  ]
+ },
+ "ex_ab_wheel_wall_rollout": {
+  "name": "Ab Wheel Wall Rollout",
+  "aliases": [
+   "Hasgörgő fallal",
+   "Hasgörgő falig"
+  ],
+  "setup": [
+   "Térdelj szemben a fallal, a hasgörgő közted és a fal között.",
+   "Állítsd be a távolságot, hogy a kerék ott álljon meg, amit még kontrollálsz."
+  ],
+  "execution": [
+   "Gurulj előre, amíg a kerék a falhoz nem ér.",
+   "Húzd vissza magad a kiinduló helyzetbe."
+  ],
+  "mistakes": [
+   "Belóg a hátad.",
+   "Kapkodás."
+  ],
+  "cues": [
+   "A fal szabja a tartományt"
+  ]
+ },
+ "ex_ab_wheel_diagonal_rollout": {
+  "name": "Ab Wheel Diagonal Rollout",
+  "aliases": [
+   "Oblique Rollout",
+   "Átlós hasgörgő",
+   "Ferde hasgörgő"
+  ],
+  "setup": [
+   "Térdelj, a hasgörgőt a vállad alatt tartva.",
+   "Feszíts, a medencéd bebillentve."
+  ],
+  "execution": [
+   "Gurítsd a kereket előre és átlósan az egyik oldalra.",
+   "Húzd vissza, és ismételd a másik oldalra."
+  ],
+  "mistakes": [
+   "Elcsavarod a csípőd.",
+   "Belóg a hátad."
+  ],
+  "cues": [
+   "Domború hát"
+  ]
+ },
+ "ex_stir_the_pot": {
+  "name": "Stir the Pot",
+  "aliases": [
+   "Kavarás fitballon",
+   "Fazékkavarás"
+  ],
+  "setup": [
+   "Tedd az alkarod egy fitballra, és lépj hátra plankbe.",
+   "Tedd a lábad kicsit csípőszélességnél szélesebbre."
+  ],
+  "execution": [
+   "Mozgasd az alkarod kis körökben, mintha egy fazekat kavarnál.",
+   "Félidőben válts irányt."
+  ],
+  "mistakes": [
+   "Belóg a csípőd.",
+   "Hatalmas köröket írsz le."
+  ],
+  "cues": [
+   "Kis körök, csípő nyugton"
+  ]
+ },
+ "ex_stability_ball_knee_tuck": {
+  "name": "Stability Ball Knee Tuck",
+  "aliases": [
+   "Ball Jackknife",
+   "Térdhúzás fitballon",
+   "Fitball térdbehúzás"
+  ],
+  "setup": [
+   "Tedd a sípcsontod egy fitballra, a kezed a földre fekvőtámasz helyzetben.",
+   "Feszíts, hogy a tested egyenes legyen."
+  ],
+  "execution": [
+   "Húzd a térded a mellkasod felé, a labdát előregurítva.",
+   "Gurítsd vissza a kiinduló helyzetbe."
+  ],
+  "mistakes": [
+   "Belógó csípő.",
+   "A vállad a kezed mögé csúszik."
+  ],
+  "cues": [
+   "Térd a mellkashoz"
+  ]
+ },
+ "ex_suspension_trainer_knee_tuck": {
+  "name": "Suspension Trainer Knee Tuck",
+  "aliases": [
+   "TRX Knee Tuck",
+   "TRX Crunch",
+   "TRX térdhúzás",
+   "TRX hasprés"
+  ],
+  "setup": [
+   "Tedd a lábfejed a lábtartókba, arccal a föld felé.",
+   "Sétálj ki fekvőtámasz helyzetbe."
+  ],
+  "execution": [
+   "Húzd a térded a mellkasod felé.",
+   "Nyújtsd vissza plankbe."
+  ],
+  "mistakes": [
+   "Belóg a csípőd.",
+   "Lengés."
+  ],
+  "cues": [
+   "Egyenletes behúzás"
+  ]
+ },
+ "ex_stability_ball_pike": {
+  "name": "Stability Ball Pike",
+  "aliases": [
+   "Fitball pike",
+   "Csípőemelés fitballon"
+  ],
+  "setup": [
+   "Tedd a sípcsontod egy fitballra fekvőtámasz helyzetben.",
+   "Feszítsd meg a törzsed."
+  ],
+  "execution": [
+   "Emeld magasra a csípőd, nyújtott lábbal gurítsd a labdát a kezed felé.",
+   "Ereszkedj vissza plankbe."
+  ],
+  "mistakes": [
+   "Behajlítod a térded.",
+   "Összeroskad a vállad."
+  ],
+  "cues": [
+   "Csípő a plafon felé"
+  ]
+ },
+ "ex_suspension_trainer_pike": {
+  "name": "Suspension Trainer Pike",
+  "aliases": [
+   "TRX Pike",
+   "TRX csípőemelés",
+   "Hevederes pike"
+  ],
+  "setup": [
+   "Tedd a lábfejed a lábtartókba, arccal a föld felé.",
+   "Sétálj ki fekvőtámasz helyzetbe."
+  ],
+  "execution": [
+   "Emeld a csípőd a plafon felé, a lábad nyújtva marad.",
+   "Ereszkedj vissza plankbe."
+  ],
+  "mistakes": [
+   "Behajlítod a térded.",
+   "Lent belógsz."
+  ],
+  "cues": [
+   "Csípő magasan, láb nyújtva"
+  ]
+ },
+ "ex_ghd_sit_up": {
+  "name": "GHD Sit-Up",
+  "aliases": [
+   "Glute-Ham Developer Sit-Up",
+   "GHD felülés",
+   "Felülés GHD-n"
+  ],
+  "setup": [
+   "Ülj a GHD párnájára a lábtámasz felé fordulva, a csípőd épp a párna hátsó szélén túl.",
+   "Rögzítsd a lábfejed a hengerek alatt, a térded enyhén hajlítva."
+  ],
+  "execution": [
+   "Dőlj hátra kontrolláltan, amíg a törzsed kb. párhuzamos a földdel.",
+   "Rúgd ki egyenesre a térded, és gördítsd fel a törzsed egyenes ülésig.",
+   "Nyúlj a lábtámasz felé, majd ereszkedj vissza."
+  ],
+  "mistakes": [
+   "Az első alkalmakkal jóval a vízszintes alá ereszkedsz.",
+   "Lent belóg a derekad."
+  ],
+  "safety": "Kezdd rövid tartománnyal és kevés ismétléssel; ez a mozgás eleinte erős izomlázat okoz és megterheli a csípőhajlítókat.",
+  "cues": [
+   "Kontrolláltan dőlj hátra",
+   "Rúgj és gördülj"
+  ]
+ },
+ "ex_45_degree_side_bend": {
+  "name": "45-Degree Side Bend",
+  "aliases": [
+   "Back Extension Side Bend",
+   "Hyperextension Side Bend",
+   "Oldalhajlítás hiperextenziós padon",
+   "45 fokos oldalhajlítás"
+  ],
+  "setup": [
+   "Állj oldalt a 45 fokos hátfeszítő padba, a csípőd a párnán.",
+   "Akaszd a lábfejed a lábtámasz alá, és fond keresztbe a karod a mellkasodon, vagy ölelj egy tárcsát."
+  ],
+  "execution": [
+   "Hajolj oldalra a föld felé, amíg nyújtást nem érzel a felső oldaladon.",
+   "Emeld vissza a törzsed, amíg a tested egyenes vonalat nem alkot.",
+   "Fejezd be a sorozatot, majd válts oldalt."
+  ],
+  "mistakes": [
+   "A föld felé csavarod a törzsed.",
+   "Az alsó pontból rugózol ki."
+  ],
+  "cues": [
+   "Egyenesen oldalra hajolj",
+   "A felső oldallal emelj"
+  ]
+ }
+}

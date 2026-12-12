@@ -1,0 +1,279 @@
+{
+ "ex_standing_calf_raise": {
+  "name": "Standing Calf Raise",
+  "aliases": [
+   "Machine Calf Raise",
+   "Standing Calf Raise Machine",
+   "Wspięcia na palce stojąc",
+   "Wspięcia na palce na maszynie",
+   "Łydki stojąc"
+  ],
+  "setup": [
+   "Stań przodostopiem na krawędzi platformy, z poduszkami na barkach.",
+   "Wyprostuj nogi, zostawiając lekko ugięte kolana."
+  ],
+  "execution": [
+   "Opuść pięty jak najniżej, do pełnego rozciągnięcia.",
+   "Wespnij się na palce jak najwyżej i zatrzymaj ruch."
+  ],
+  "mistakes": [
+   "Odbijanie się na dole.",
+   "Uginanie kolan, żeby wypchnąć ciężar."
+  ],
+  "cues": [
+   "Rozciągnij, zatrzymaj, spięcie"
+  ]
+ },
+ "ex_seated_calf_raise": {
+  "name": "Seated Calf Raise",
+  "aliases": [
+   "Seated Calf Machine",
+   "Wspięcia na palce siedząc",
+   "Łydki siedząc"
+  ],
+  "setup": [
+   "Usiądź na maszynie, stawiając przodostopie na platformie.",
+   "Dociśnij wałek ciasno do dolnej części ud."
+  ],
+  "execution": [
+   "Opuść pięty do głębokiego rozciągnięcia.",
+   "Wypchnij się na palce i zatrzymaj ruch."
+  ],
+  "mistakes": [
+   "Krótkie, sprężynujące powtórzenia.",
+   "Pomaganie sobie rękami."
+  ],
+  "cues": [
+   "Pełne rozciągnięcie zawsze"
+  ]
+ },
+ "ex_bodyweight_calf_raise": {
+  "name": "Bodyweight Calf Raise",
+  "aliases": [
+   "Calf Raise",
+   "Heel Raise",
+   "Wspięcia na palce",
+   "Wspięcia na palce bez obciążenia"
+  ],
+  "setup": [
+   "Stań na krawędzi stopnia z piętami w powietrzu albo na płaskiej podłodze.",
+   "Przytrzymaj się ściany lub poręczy dla równowagi."
+  ],
+  "execution": [
+   "Opuść pięty jak najniżej.",
+   "Wespnij się na palce jak najwyżej i zatrzymaj ruch."
+  ],
+  "mistakes": [
+   "Pośpiech.",
+   "Przenoszenie ciężaru na zewnętrzną krawędź stopy."
+  ],
+  "cues": [
+   "Wysoko na dużym palcu"
+  ]
+ },
+ "ex_single_leg_calf_raise": {
+  "name": "Single-Leg Calf Raise",
+  "aliases": [
+   "Wspięcia na palce na jednej nodze",
+   "Wspięcia jednonóż"
+  ],
+  "setup": [
+   "Stań na jednej nodze na krawędzi stopnia.",
+   "Przytrzymaj się czegoś dla równowagi."
+  ],
+  "execution": [
+   "Powoli opuść piętę.",
+   "Wespnij się jak najwyżej."
+  ],
+  "mistakes": [
+   "Uginanie kolana, żeby się odbić.",
+   "Niepełne powtórzenia."
+  ],
+  "cues": [
+   "Powoli w dół, wysoko"
+  ]
+ },
+ "ex_leg_press_calf_raise": {
+  "name": "Leg Press Calf Raise",
+  "aliases": [
+   "Calf Press",
+   "Wspięcia na palce na suwnicy",
+   "Łydki na suwnicy"
+  ],
+  "setup": [
+   "Usiądź na suwnicy, stawiając przodostopie na dolnej krawędzi platformy.",
+   "Wyprostuj nogi, nie blokując kolan."
+  ],
+  "execution": [
+   "Pozwól platformie odepchnąć palce do tyłu, żeby rozciągnąć łydki.",
+   "Wypchnij ją palcami."
+  ],
+  "mistakes": [
+   "Zsuwanie się stóp.",
+   "Uginanie kolan."
+  ],
+  "safety": "Trzymaj stopy stabilnie, żeby platforma nie zsunęła się z palców.",
+  "cues": [
+   "Pchają palce, kolana stoją"
+  ]
+ },
+ "ex_dumbbell_single_leg_calf_raise": {
+  "name": "Dumbbell Single-Leg Calf Raise",
+  "aliases": [
+   "Wspięcia na palce jednonóż z hantlem"
+  ],
+  "setup": [
+   "Weź hantel do jednej ręki i stań na stopniu nogą po tej samej stronie.",
+   "Drugą ręką przytrzymaj się podpory."
+  ],
+  "execution": [
+   "Opuść piętę.",
+   "Wespnij się wysoko i zatrzymaj ruch."
+  ],
+  "mistakes": [
+   "Odbijanie się.",
+   "Zbyt mocne opieranie się o podporę."
+  ],
+  "cues": [
+   "Pełny zakres"
+  ]
+ },
+ "ex_smith_machine_calf_raise": {
+  "name": "Smith Machine Calf Raise",
+  "aliases": [
+   "Wspięcia na palce na Smithcie",
+   "Łydki na suwnicy Smitha"
+  ],
+  "setup": [
+   "Połóż talerz lub stopień pod gryfem Smitha i stań na nim z piętami w powietrzu.",
+   "Oprzyj gryf na górnej części pleców."
+  ],
+  "execution": [
+   "Opuść pięty.",
+   "Wespnij się na palce i zatrzymaj ruch."
+  ],
+  "mistakes": [
+   "Mały zakres ruchu.",
+   "Uginanie kolan."
+  ],
+  "cues": [
+   "Pauza na górze"
+  ]
+ },
+ "ex_tibialis_raise": {
+  "name": "Tibialis Raise",
+  "aliases": [
+   "Tib Raise",
+   "Unoszenie palców stóp",
+   "Wspięcia na pięty pod ścianą"
+  ],
+  "setup": [
+   "Oprzyj plecy o ścianę, ze stopami około 30 cm przed sobą.",
+   "Trzymaj nogi proste."
+  ],
+  "execution": [
+   "Unieś palce stóp w stronę goleni jak najwyżej.",
+   "Powoli je opuść."
+  ],
+  "mistakes": [
+   "Uginanie kolan.",
+   "Pośpiech."
+  ],
+  "cues": [
+   "Palce do goleni"
+  ]
+ },
+ "ex_seated_dumbbell_calf_raise": {
+  "name": "Seated Dumbbell Calf Raise",
+  "aliases": [
+   "Wspięcia na palce siedząc z hantlami",
+   "Łydki siedząc z hantlami"
+  ],
+  "setup": [
+   "Usiądź na ławce, stawiając przodostopie na talerzu lub stopniu.",
+   "Połóż hantle na dolnej części ud."
+  ],
+  "execution": [
+   "Opuść pięty.",
+   "Wespnij się na palce."
+  ],
+  "mistakes": [
+   "Mały zakres ruchu.",
+   "Pomaganie sobie rękami."
+  ],
+  "cues": [
+   "Mocne rozciągnięcie"
+  ]
+ },
+ "ex_pogo_hop": {
+  "name": "Pogo Hop",
+  "aliases": [
+   "Pogo Jump",
+   "Ankle Hop",
+   "Podskoki pogo",
+   "Podskoki ze stawu skokowego"
+  ],
+  "setup": [
+   "Stań prosto, stopy na szerokość bioder.",
+   "Trzymaj kolana prawie proste."
+  ],
+  "execution": [
+   "Szybko odbijaj się z przodostopia, ze sztywnymi kostkami.",
+   "Każdy kontakt z podłożem ma być jak najkrótszy."
+  ],
+  "mistakes": [
+   "Mocne uginanie kolan.",
+   "Lądowanie na piętach."
+  ],
+  "safety": "Zwiększaj objętość stopniowo, żeby chronić ścięgna Achillesa.",
+  "cues": [
+   "Szybkie, sprężyste odbicia"
+  ]
+ },
+ "ex_band_calf_press": {
+  "name": "Band Calf Press",
+  "aliases": [
+   "Band Plantar Flexion",
+   "Prostowanie stóp z gumą",
+   "Łydki z gumą"
+  ],
+  "setup": [
+   "Usiądź na podłodze z prostymi nogami.",
+   "Załóż gumę na przodostopie i chwyć jej końce."
+  ],
+  "execution": [
+   "Wyprostuj stopy, odpychając gumę palcami.",
+   "Powoli wróć."
+  ],
+  "mistakes": [
+   "Uginanie kolan.",
+   "Pozwalanie, żeby guma gwałtownie ściągnęła stopy."
+  ],
+  "cues": [
+   "Wypchnij i wróć"
+  ]
+ },
+ "ex_jump_rope": {
+  "name": "Jump Rope",
+  "aliases": [
+   "Skipping Rope",
+   "Skakanka",
+   "Skakanie na skakance"
+  ],
+  "setup": [
+   "Trzymaj rączki skakanki na wysokości bioder.",
+   "Ułóż skakankę za piętami."
+  ],
+  "execution": [
+   "Kręć skakanką nadgarstkami i przeskakuj ją na przodostopiu.",
+   "Skacz nisko i równo."
+  ],
+  "mistakes": [
+   "Za wysokie skoki.",
+   "Kręcenie skakanką całą ręką."
+  ],
+  "cues": [
+   "Nisko, kręcą nadgarstki"
+  ]
+ }
+}

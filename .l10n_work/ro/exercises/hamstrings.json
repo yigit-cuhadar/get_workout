@@ -1,0 +1,427 @@
+{
+ "ex_barbell_deadlift": {
+  "name": "Barbell Deadlift",
+  "aliases": ["Deadlift", "Conventional Deadlift", "Îndreptări", "Îndreptări cu bara", "Îndreptări clasice"],
+  "setup": [
+   "Stai cu bara deasupra mijlocului tălpilor, cu picioarele cam la lățimea șoldurilor.",
+   "Împinge șoldurile înapoi, coboară și apucă bara chiar în afara picioarelor.",
+   "Îndoaie genunchii până când tibiile ating bara, apoi ridică pieptul și îndreaptă spatele."
+  ],
+  "execution": [
+   "Încordează-te bine și împinge podeaua de sub tine, ținând bara lipită de picioare.",
+   "După ce bara trece de genunchi, împinge șoldurile înainte și îndreaptă-te complet.",
+   "Coboară bara împingând întâi șoldurile înapoi, apoi îndoind genunchii."
+  ],
+  "mistakes": [
+   "Rotunjești zona lombară.",
+   "Lași bara să se îndepărteze de picioare.",
+   "Te lași mult pe spate sus."
+  ],
+  "safety": "Ține spatele drept; scade greutatea imediat ce spatele începe să se rotunjească.",
+  "cues": ["Împinge podeaua", "Bara aproape", "Pieptul sus, șoldurile înainte"]
+ },
+ "ex_romanian_deadlift": {
+  "name": "Romanian Deadlift",
+  "aliases": ["RDL", "Barbell RDL", "Îndreptări românești", "Îndreptări românești cu bara"],
+  "setup": [
+   "Stai drept, cu bara la coapse, în priză pronată.",
+   "Relaxează ușor genunchii."
+  ],
+  "execution": [
+   "Împinge șoldurile înapoi și coboară bara pe coapse, cu spatele drept.",
+   "Oprește-te când simți o întindere puternică în femurali, de obicei pe la jumătatea tibiei.",
+   "Împinge șoldurile înainte și îndreaptă-te."
+  ],
+  "mistakes": [
+   "Îndoi genunchii tot mai mult și o transformi în genuflexiune.",
+   "Rotunjești spatele ca să cobori mai jos."
+  ],
+  "safety": "Ține spatele drept; scade greutatea imediat ce spatele începe să se rotunjească.",
+  "cues": ["Șoldurile înapoi", "Bara aproape de picioare"]
+ },
+ "ex_lying_leg_curl": {
+  "name": "Lying Leg Curl",
+  "aliases": ["Prone Leg Curl", "Hamstring Curl", "Flexii femurale din culcat", "Aparat femurali"],
+  "setup": [
+   "Întinde-te cu fața în jos pe aparat, cu genunchii puțin dincolo de marginea pernei.",
+   "Fixează perna chiar deasupra călcâielor."
+  ],
+  "execution": [
+   "Trage călcâiele spre fesieri.",
+   "Coboară încet până când picioarele sunt aproape întinse."
+  ],
+  "mistakes": [
+   "Ridici șoldurile de pe pernă.",
+   "Lași greutatea să cadă repede."
+  ],
+  "cues": ["Șoldurile jos", "Coborâre lentă"]
+ },
+ "ex_seated_leg_curl": {
+  "name": "Seated Leg Curl",
+  "aliases": ["Seated Hamstring Curl", "Flexii femurale din șezut", "Femurali la aparat din șezut"],
+  "setup": [
+   "Așază-te cu genunchii aliniați cu axul aparatului.",
+   "Blochează perna pentru coapse peste picioare."
+  ],
+  "execution": [
+   "Trage călcâiele sub scaun.",
+   "Revino încet."
+  ],
+  "mistakes": [
+   "Revii în grabă.",
+   "Te apleci în față."
+  ],
+  "cues": ["Strânge, apoi lent"]
+ },
+ "ex_dumbbell_romanian_deadlift": {
+  "name": "Dumbbell Romanian Deadlift",
+  "aliases": ["DB RDL", "Îndreptări românești cu gantere", "RDL cu gantere"],
+  "setup": [
+   "Stai drept, cu câte o ganteră în fiecare mână în fața coapselor.",
+   "Relaxează ușor genunchii."
+  ],
+  "execution": [
+   "Împinge șoldurile înapoi și coboară ganterele de-a lungul picioarelor, cu spatele drept.",
+   "Împinge șoldurile înainte ca să te îndrepți."
+  ],
+  "mistakes": [
+   "Rotunjești spatele.",
+   "Cobori în genuflexiune în loc să împingi șoldurile înapoi."
+  ],
+  "cues": ["Șoldurile înapoi, spatele drept"]
+ },
+ "ex_trap_bar_deadlift": {
+  "name": "Trap Bar Deadlift",
+  "aliases": ["Hex Bar Deadlift", "Îndreptări cu bara hexagonală", "Îndreptări cu trap bar"],
+  "setup": [
+   "Stai în centrul barei hexagonale, cu picioarele la lățimea șoldurilor.",
+   "Împinge șoldurile înapoi și îndoaie genunchii ca să apuci mânerele.",
+   "Îndreaptă spatele și ridică pieptul."
+  ],
+  "execution": [
+   "Împinge prin podea și îndreaptă-te complet.",
+   "Coboară bara împingând șoldurile înapoi și îndoind genunchii."
+  ],
+  "mistakes": [
+   "Rotunjești spatele.",
+   "Șoldurile urcă primele."
+  ],
+  "safety": "Ține spatele drept; scade greutatea imediat ce spatele începe să se rotunjească.",
+  "cues": ["Împinge podeaua"]
+ },
+ "ex_sumo_deadlift": {
+  "name": "Sumo Deadlift",
+  "aliases": ["Îndreptări sumo"],
+  "setup": [
+   "Stai cu picioarele depărtate și vârfurile rotite în afară, cu tibiile aproape de bară.",
+   "Apucă bara între picioare, cu brațele întinse în jos.",
+   "Împinge genunchii în afară și ridică pieptul."
+  ],
+  "execution": [
+   "Împinge podeaua în lateral și ridică-te, ținând bara aproape.",
+   "Blochează sus strângând fesierii.",
+   "Coboară controlat."
+  ],
+  "mistakes": [
+   "Genunchii cad spre interior.",
+   "Șoldurile urcă înainte ca bara să se miște."
+  ],
+  "safety": "Ține spatele drept; scade greutatea imediat ce spatele începe să se rotunjească.",
+  "cues": ["Desparte podeaua"]
+ },
+ "ex_good_morning": {
+  "name": "Good Morning",
+  "aliases": ["Barbell Good Morning", "Bună dimineața cu bara", "Aplecări cu bara pe umeri"],
+  "setup": [
+   "Pune bara pe partea de sus a spatelui, ca la genuflexiune.",
+   "Stai cu picioarele la lățimea șoldurilor și genunchii relaxați."
+  ],
+  "execution": [
+   "Împinge șoldurile înapoi și coboară trunchiul spre orizontală, cu spatele drept.",
+   "Împinge șoldurile înainte ca să te îndrepți."
+  ],
+  "mistakes": [
+   "Rotunjești spatele.",
+   "Folosești greutate mare înainte să stăpânești mișcarea."
+  ],
+  "safety": "Începe ușor; exercițiul încarcă zona lombară printr-o pârghie lungă.",
+  "cues": ["Șoldurile înapoi, spatele drept"]
+ },
+ "ex_rack_pull": {
+  "name": "Rack Pull",
+  "aliases": ["Block Pull", "Partial Deadlift", "Îndreptări parțiale", "Îndreptări din rack"],
+  "setup": [
+   "Pune bara pe suporturile rack-ului sau pe blocuri, chiar sub genunchi.",
+   "Apuc-o ca la îndreptări și îndreaptă spatele."
+  ],
+  "execution": [
+   "Ridică-te împingând șoldurile înainte.",
+   "Coboară controlat înapoi pe suporturi."
+  ],
+  "mistakes": [
+   "Te lași pe spate sus.",
+   "Rotunjești spatele."
+  ],
+  "safety": "Ține spatele drept; scade greutatea imediat ce spatele începe să se rotunjească.",
+  "cues": ["Șoldurile înainte"]
+ },
+ "ex_nordic_hamstring_curl": {
+  "name": "Nordic Hamstring Curl",
+  "aliases": ["Nordic Curl", "Nordic Hamstring Lowering", "Flexii nordice", "Nordic pentru femurali"],
+  "setup": [
+   "Așază-te în genunchi pe perna unui GHD sau a unei bănci nordice, cu călcâiele blocate sub suporturi.",
+   "Dacă n-ai bancă, așază-te în genunchi pe o saltea și roagă un partener să-ți țină gleznele sau prinde călcâiele sub ceva fix.",
+   "Ține corpul în linie dreaptă de la genunchi la cap."
+  ],
+  "execution": [
+   "Coboară corpul în față cât de încet poți.",
+   "Prinde-te în palme și împinge-te înapoi la start."
+  ],
+  "mistakes": [
+   "Te îndoi din șolduri.",
+   "Cazi repede în prima parte a mișcării."
+  ],
+  "safety": "Începe cu câteva coborâri lente; la început exercițiul provoacă febră musculară puternică.",
+  "cues": ["Linie dreaptă, cădere lentă"]
+ },
+ "ex_bodyweight_single_leg_romanian_deadlift": {
+  "name": "Bodyweight Single-Leg Romanian Deadlift",
+  "aliases": ["Single-Leg RDL", "Single-Leg Hip Hinge", "Îndreptări românești pe un picior", "RDL pe un picior fără greutate"],
+  "setup": [
+   "Stai într-un picior, cu genunchiul relaxat.",
+   "Întinde brațele în față pentru echilibru."
+  ],
+  "execution": [
+   "Apleacă-te în față din șold, în timp ce piciorul liber se întinde în spate.",
+   "Oprește-te când corpul e aproape orizontal, apoi revino în picioare."
+  ],
+  "mistakes": [
+   "Deschizi șoldul spre tavan.",
+   "Rotunjești spatele."
+  ],
+  "cues": ["Șoldurile drepte"]
+ },
+ "ex_dumbbell_single_leg_romanian_deadlift": {
+  "name": "Dumbbell Single-Leg Romanian Deadlift",
+  "aliases": ["Dumbbell Single-Leg RDL", "Îndreptări românești pe un picior cu gantera"],
+  "setup": [
+   "Ține o ganteră în mâna opusă piciorului de sprijin.",
+   "Stai într-un picior, cu genunchiul relaxat."
+  ],
+  "execution": [
+   "Apleacă-te în față din șold, coborând gantera de-a lungul piciorului de sprijin.",
+   "Revino în picioare."
+  ],
+  "mistakes": [
+   "Rotești șoldul în afară.",
+   "Rotunjești spatele."
+  ],
+  "cues": ["Șolduri drepte, întinde-te lung"]
+ },
+ "ex_stability_ball_leg_curl": {
+  "name": "Stability Ball Leg Curl",
+  "aliases": ["Swiss Ball Hamstring Curl", "Flexii femurale pe fitball", "Flexii cu mingea elvețiană"],
+  "setup": [
+   "Întinde-te pe spate, cu călcâiele pe o minge de fitness.",
+   "Ridică șoldurile într-un pod."
+  ],
+  "execution": [
+   "Trage mingea spre tine îndoind genunchii, cu șoldurile sus.",
+   "Rostogolește-o înapoi încet."
+  ],
+  "mistakes": [
+   "Lași șoldurile să cadă.",
+   "Te grăbești."
+  ],
+  "cues": ["Șoldurile rămân sus"]
+ },
+ "ex_kettlebell_deadlift": {
+  "name": "Kettlebell Deadlift",
+  "aliases": ["Îndreptări cu kettlebell"],
+  "setup": [
+   "Stai cu un kettlebell între picioare.",
+   "Împinge șoldurile înapoi și îndoaie genunchii ca să apuci mânerul, cu spatele drept."
+  ],
+  "execution": [
+   "Ridică-te împingând podeaua.",
+   "Coboară-l împingând din nou șoldurile înapoi."
+  ],
+  "mistakes": [
+   "Rotunjești spatele.",
+   "Cobori drept în genuflexiune, fără să împingi șoldurile înapoi."
+  ],
+  "cues": ["Șoldurile înapoi, pieptul sus"]
+ },
+ "ex_glute_ham_raise": {
+  "name": "Glute-Ham Raise",
+  "aliases": ["GHR", "Glute-Ham Developer Raise", "Ridicări la GHD", "Flexii femurale la GHD"],
+  "setup": [
+   "Reglează GHD-ul astfel încât genunchii să fie chiar în spatele pernei și tălpile blocate.",
+   "Pornește cu trunchiul drept, în linie cu genunchii."
+  ],
+  "execution": [
+   "Coboară trunchiul în față până când corpul e aproape orizontal.",
+   "Trage-te înapoi în sus folosind femuralii."
+  ],
+  "mistakes": [
+   "Te îndoi din șolduri.",
+   "Urci cu balans."
+  ],
+  "safety": "Începe cu câteva repetări; la început exercițiul provoacă febră musculară puternică.",
+  "cues": ["Genunchii apasă în pernă"]
+ },
+ "ex_hamstring_walkout": {
+  "name": "Hamstring Walkout",
+  "aliases": ["Bridge Walkout", "Glute Bridge Walkout", "Pași din pod fesier", "Walkout pentru femurali"],
+  "setup": [
+   "Întinde-te pe spate și ridică șoldurile într-un pod fesier.",
+   "Ține brațele pe lângă corp."
+  ],
+  "execution": [
+   "Du călcâiele în față cu câțiva pași mici, ținând șoldurile sus.",
+   "Adu-le înapoi."
+  ],
+  "mistakes": [
+   "Lași șoldurile să cadă.",
+   "Faci pași mari."
+  ],
+  "cues": ["Pași mici, șoldurile sus"]
+ },
+ "ex_bodyweight_good_morning": {
+  "name": "Bodyweight Good Morning",
+  "aliases": ["Bună dimineața fără greutate", "Aplecări din șold"],
+  "setup": [
+   "Stai cu picioarele la lățimea șoldurilor.",
+   "Pune mâinile la ceafă sau încrucișate pe piept."
+  ],
+  "execution": [
+   "Împinge șoldurile înapoi și apleacă trunchiul în față, cu spatele drept.",
+   "Împinge șoldurile înainte ca să te îndrepți."
+  ],
+  "mistakes": [
+   "Rotunjești spatele.",
+   "Îndoi prea mult genunchii."
+  ],
+  "cues": ["Șoldurile înapoi"]
+ },
+ "ex_band_good_morning": {
+  "name": "Band Good Morning",
+  "aliases": ["Bună dimineața cu banda", "Good morning cu elastic"],
+  "setup": [
+   "Calcă pe o bandă și trece celălalt capăt peste partea de sus a spatelui, sub gât.",
+   "Stai drept, cu genunchii relaxați."
+  ],
+  "execution": [
+   "Apleacă-te în față din șolduri, cu spatele drept, împotriva benzii.",
+   "Împinge șoldurile înainte ca să te îndrepți."
+  ],
+  "mistakes": [
+   "Rotunjești spatele.",
+   "Cobori în genuflexiune."
+  ],
+  "cues": ["Șoldurile înainte"]
+ },
+ "ex_band_leg_curl": {
+  "name": "Band Leg Curl",
+  "aliases": ["Flexii femurale cu banda", "Flexii femurale cu elastic"],
+  "setup": [
+   "Fixează o bandă jos, dincolo de tălpi, și trece-o în jurul unei glezne.",
+   "Întinde-te cu fața în jos, suficient de departe ca banda să fie întinsă."
+  ],
+  "execution": [
+   "Trage călcâiul spre fesier.",
+   "Coboară încet."
+  ],
+  "mistakes": [
+   "Ridici șoldurile.",
+   "Lași banda să revină brusc."
+  ],
+  "cues": ["Șoldurile jos"]
+ },
+ "ex_dumbbell_leg_curl": {
+  "name": "Dumbbell Leg Curl",
+  "aliases": ["Prone Dumbbell Leg Curl", "Flexii femurale cu gantera"],
+  "setup": [
+   "Întinde-te cu fața în jos pe o bancă, cu genunchii la capătul ei.",
+   "Roagă un partener să-ți pună o ganteră între tălpi sau pune-o singur, cu grijă."
+  ],
+  "execution": [
+   "Trage călcâiele spre fesieri, strângând gantera între tălpi.",
+   "Coboară încet."
+  ],
+  "mistakes": [
+   "Lași gantera să alunece.",
+   "Ridici șoldurile."
+  ],
+  "cues": ["Strânge tălpile una de alta"]
+ },
+ "ex_suspension_trainer_leg_curl": {
+  "name": "Suspension Trainer Leg Curl",
+  "aliases": ["TRX Hamstring Curl", "Flexii femurale la TRX"],
+  "setup": [
+   "Întinde-te pe spate, cu călcâiele în suporturile pentru picioare.",
+   "Ridică șoldurile într-un pod."
+  ],
+  "execution": [
+   "Trage călcâiele spre fesieri.",
+   "Întinde picioarele încet."
+  ],
+  "mistakes": [
+   "Șoldurile cad.",
+   "Balans."
+  ],
+  "cues": ["Șoldurile sus"]
+ },
+ "ex_stiff_leg_deadlift": {
+  "name": "Stiff-Leg Deadlift",
+  "aliases": ["Straight-Leg Deadlift", "Îndreptări cu picioarele întinse", "Îndreptări cu genunchii blocați"],
+  "setup": [
+   "Pune bara pe podea și stai cu picioarele la lățimea șoldurilor.",
+   "Împinge șoldurile înapoi și apuc-o cu picioarele aproape întinse și spatele drept."
+  ],
+  "execution": [
+   "Ridică bara împingând șoldurile înainte.",
+   "Coboar-o din șolduri până atinge podeaua sau până te opresc femuralii."
+  ],
+  "mistakes": [
+   "Rotunjești spatele ca să ajungi la podea.",
+   "Îndoi genunchii."
+  ],
+  "safety": "Începe ușor; exercițiul încarcă zona lombară printr-o pârghie lungă.",
+  "cues": ["Picioare lungi, spate drept"]
+ },
+ "ex_kickstand_romanian_deadlift": {
+  "name": "Kickstand Romanian Deadlift",
+  "aliases": ["B-Stance RDL", "Staggered-Stance RDL", "Îndreptări românești cu piciorul decalat"],
+  "setup": [
+   "Ține câte o ganteră în fiecare mână.",
+   "Pune un picior puțin în spate, sprijinit doar pe vârf, pentru echilibru."
+  ],
+  "execution": [
+   "Împinge șoldurile înapoi pe piciorul din față, coborând ganterele.",
+   "Împinge șoldul din față înainte ca să te îndrepți."
+  ],
+  "mistakes": [
+   "Te împingi din piciorul din spate.",
+   "Rotunjești spatele."
+  ],
+  "cues": ["Lucrează piciorul din față"]
+ },
+ "ex_landmine_romanian_deadlift": {
+  "name": "Landmine Romanian Deadlift",
+  "aliases": ["Îndreptări românești la landmine", "RDL la landmine"],
+  "setup": [
+   "Stai cu fața la capătul unei bare landmine.",
+   "Ține capătul cu ambele mâini, la nivelul coapselor."
+  ],
+  "execution": [
+   "Împinge șoldurile înapoi, lăsând bara să coboare de-a lungul picioarelor.",
+   "Îndreaptă-te complet."
+  ],
+  "mistakes": [
+   "Rotunjești spatele.",
+   "Faci genuflexiune."
+  ],
+  "cues": ["Șoldurile înapoi"]
+ }
+}

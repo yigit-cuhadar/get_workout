@@ -1,0 +1,500 @@
+{
+ "ex_kneeling_hip_flexor_stretch": {
+  "name": "Kneeling Hip Flexor Stretch",
+  "aliases": ["Half-Kneeling Hip Flexor Stretch", "Lunge Stretch", "Rozciąganie zginaczy bioder", "Rozciąganie biodra w klęku"],
+  "setup": [
+   "Uklęknij na jedno kolano, drugą stopę postaw płasko przed sobą.",
+   "Podwiń miednicę i napnij pośladek tylnej nogi."
+  ],
+  "execution": [
+   "Lekko przesuń biodra do przodu, aż poczujesz rozciąganie z przodu tylnego biodra.",
+   "Wytrzymaj i oddychaj, potem zmień stronę."
+  ],
+  "mistakes": [
+   "Wyginanie odcinka lędźwiowego zamiast podwinięcia miednicy.",
+   "Zbyt głęboki wykrok do przodu."
+  ],
+  "cues": [
+   "Podwiń i spinaj"
+  ]
+ },
+ "ex_pigeon_stretch": {
+  "name": "Pigeon Stretch",
+  "aliases": ["Pigeon Pose", "Pozycja gołębia", "Gołąb", "Rozciąganie pośladka"],
+  "setup": [
+   "Z klęku podpartego przenieś jedno kolano do przodu i połóż je za nadgarstkiem po tej samej stronie.",
+   "Wyprostuj drugą nogę do tyłu."
+  ],
+  "execution": [
+   "Opuść biodra w stronę podłogi i, jeśli to wygodne, pochyl się nad przednią nogą.",
+   "Wytrzymaj, potem zmień stronę."
+  ],
+  "mistakes": [
+   "Wciskanie przedniego kolana mimo bólu.",
+   "Przechylanie się na jedno biodro."
+  ],
+  "safety": "Odpuść, jeśli poczujesz ból w przednim kolanie.",
+  "cues": [
+   "Biodra równo"
+  ]
+ },
+ "ex_cat_cow": {
+  "name": "Cat-Cow",
+  "aliases": ["Cat-Camel", "Koci grzbiet", "Kot-krowa"],
+  "setup": [
+   "Przyjmij klęk podparty, dłonie pod barkami, kolana pod biodrami.",
+   "Zacznij z prostymi plecami."
+  ],
+  "execution": [
+   "Zaokrąglij plecy w stronę sufitu i schowaj brodę.",
+   "Potem opuść brzuch, unosząc klatkę i kość ogonową.",
+   "Powoli przechodź między tymi pozycjami."
+  ],
+  "mistakes": [
+   "Pośpiech.",
+   "Ruszanie tylko szyją."
+  ],
+  "cues": [
+   "Kręg po kręgu"
+  ]
+ },
+ "ex_standing_hamstring_stretch": {
+  "name": "Standing Hamstring Stretch",
+  "aliases": ["Rozciąganie dwugłowych na stojąco", "Rozciąganie tyłu uda"],
+  "setup": [
+   "Połóż piętę na niskim stopniu, z prostą nogą.",
+   "Stań prosto z dłońmi na biodrach."
+  ],
+  "execution": [
+   "Pochyl się w biodrach, aż poczujesz rozciąganie z tyłu uda.",
+   "Wytrzymaj, potem zmień stronę."
+  ],
+  "mistakes": [
+   "Zaokrąglanie pleców, żeby sięgnąć dalej.",
+   "Mocne blokowanie kolana."
+  ],
+  "cues": [
+   "Pochyl się, nie garb"
+  ]
+ },
+ "ex_child_s_pose": {
+  "name": "Child's Pose",
+  "aliases": ["Child Pose", "Pozycja dziecka", "Balasana"],
+  "setup": [
+   "Uklęknij z dużymi palcami stóp razem i kolanami rozstawionymi.",
+   "Usiądź w stronę pięt."
+  ],
+  "execution": [
+   "Przesuń dłonie do przodu i opuść klatkę w stronę podłogi.",
+   "Oddychaj powoli w plecy."
+  ],
+  "mistakes": [
+   "Dociskanie bioder na siłę.",
+   "Wstrzymywanie oddechu."
+  ],
+  "cues": [
+   "Oddychaj w plecy"
+  ]
+ },
+ "ex_world_s_greatest_stretch": {
+  "name": "World's Greatest Stretch",
+  "aliases": ["Najlepsze rozciąganie świata", "Wykrok z rotacją"],
+  "setup": [
+   "Zrób długi wykrok z prostym tylnym kolanem.",
+   "Połóż obie dłonie na podłodze po wewnętrznej stronie przedniej stopy."
+  ],
+  "execution": [
+   "Opuść wewnętrzny łokieć w stronę podbicia przedniej stopy.",
+   "Zrób rotację i sięgnij tą ręką do sufitu.",
+   "Odłóż dłoń, wyprostuj przednią nogę, żeby rozciągnąć dwugłowe, potem zmień stronę."
+  ],
+  "mistakes": [
+   "Przelatywanie przez pozycje w pośpiechu.",
+   "Uginanie tylnego kolana."
+  ],
+  "cues": [
+   "Długi wykrok, szeroki zasięg"
+  ]
+ },
+ "ex_butterfly_stretch": {
+  "name": "Butterfly Stretch",
+  "aliases": ["Seated Groin Stretch", "Motylek", "Rozciąganie przywodzicieli siedząc"],
+  "setup": [
+   "Usiądź ze złączonymi podeszwami stóp i kolanami opadającymi na boki.",
+   "Złap stopy dłońmi."
+  ],
+  "execution": [
+   "Siedź prosto i delikatnie pochyl się do przodu w biodrach.",
+   "Wytrzymaj i oddychaj."
+  ],
+  "mistakes": [
+   "Zaokrąglanie pleców.",
+   "Mocne dociskanie kolan w dół."
+  ],
+  "cues": [
+   "Prosto, pochyl się z bioder"
+  ]
+ },
+ "ex_doorway_chest_stretch": {
+  "name": "Doorway Chest Stretch",
+  "aliases": ["Doorway Pec Stretch", "Rozciąganie klatki w drzwiach", "Rozciąganie piersiowych"],
+  "setup": [
+   "Stań w drzwiach i oprzyj przedramię o futrynę, z łokciem na wysokości barku.",
+   "Zrób krok do przodu nogą po tej samej stronie."
+  ],
+  "execution": [
+   "Delikatnie odwróć klatkę, aż poczujesz rozciąganie w klatce.",
+   "Wytrzymaj, potem zmień stronę."
+  ],
+  "mistakes": [
+   "Rozciąganie mimo bólu z przodu barku.",
+   "Unoszenie barków."
+  ],
+  "cues": [
+   "Delikatnie się odwróć"
+  ]
+ },
+ "ex_couch_stretch": {
+  "name": "Couch Stretch",
+  "aliases": ["Rozciąganie przy kanapie", "Rozciąganie czworogłowego przy ścianie"],
+  "setup": [
+   "Uklęknij tyłem do ściany lub kanapy i oprzyj o nią jedną piszczel.",
+   "Drugą stopę przenieś do przodu do półklęku."
+  ],
+  "execution": [
+   "Wyprostuj tułów i napnij pośladek tylnej nogi.",
+   "Wytrzymaj, potem zmień stronę."
+  ],
+  "mistakes": [
+   "Wyginanie odcinka lędźwiowego.",
+   "Wchodzenie w pozycję, w której nie możesz oddychać."
+  ],
+  "cues": [
+   "Tułów prosto, pośladek spięty"
+  ]
+ },
+ "ex_wall_calf_stretch": {
+  "name": "Wall Calf Stretch",
+  "aliases": ["Standing Calf Stretch", "Rozciąganie łydki przy ścianie", "Rozciąganie łydek"],
+  "setup": [
+   "Oprzyj dłonie o ścianę i cofnij jedną stopę.",
+   "Tylna noga prosta, pięta na podłodze."
+  ],
+  "execution": [
+   "Przesuń biodra w stronę ściany, aż poczujesz rozciąganie w łydce.",
+   "Wytrzymaj, potem zmień stronę."
+  ],
+  "mistakes": [
+   "Odrywanie tylnej pięty.",
+   "Wykręcanie tylnej stopy na zewnątrz."
+  ],
+  "cues": [
+   "Pięta w dół"
+  ]
+ },
+ "ex_90_90_hip_switch": {
+  "name": "90/90 Hip Switch",
+  "aliases": ["90-90 Hip Stretch", "90/90", "Rotacje bioder 90/90"],
+  "setup": [
+   "Usiądź z obiema nogami zgiętymi pod kątem 90 stopni, jedną przed sobą, drugą z boku.",
+   "Siedź prosto, w razie potrzeby podeprzyj się dłońmi z tyłu."
+  ],
+  "execution": [
+   "Przenieś oba kolana na drugą stronę, nie odrywając stóp.",
+   "W każdej pozycji wyprostuj się, zanim wrócisz."
+  ],
+  "mistakes": [
+   "Zaokrąglanie pleców.",
+   "Szybkie przerzucanie kolan."
+  ],
+  "cues": [
+   "Siedź prosto, obracaj powoli"
+  ]
+ },
+ "ex_thoracic_open_book": {
+  "name": "Thoracic Open Book",
+  "aliases": ["Open Book Stretch", "Otwieranie książki", "Rotacja odcinka piersiowego"],
+  "setup": [
+   "Połóż się na boku z kolanami zgiętymi pod kątem 90 stopni i prostymi rękami przed sobą.",
+   "Trzymaj złączone kolana na podłodze."
+  ],
+  "execution": [
+   "Przenieś górną rękę na drugą stronę, obracając klatkę w stronę sufitu.",
+   "Powoli wróć i powtórz, potem zmień stronę."
+  ],
+  "mistakes": [
+   "Odrywanie kolan.",
+   "Dociskanie ręki do podłogi na siłę."
+  ],
+  "cues": [
+   "Kolana w dół, klatka się obraca"
+  ]
+ },
+ "ex_wrist_flexor_stretch": {
+  "name": "Wrist Flexor Stretch",
+  "aliases": ["Forearm Flexor Stretch", "Rozciąganie zginaczy nadgarstka", "Rozciąganie przedramienia"],
+  "setup": [
+   "Wyciągnij jedną prostą rękę przed siebie, dłonią do góry.",
+   "Drugą ręką delikatnie odciągnij palce w dół i do siebie."
+  ],
+  "execution": [
+   "Wytrzymaj, aż poczujesz rozciąganie po wewnętrznej stronie przedramienia.",
+   "Zmień rękę."
+  ],
+  "mistakes": [
+   "Uginanie łokcia.",
+   "Zbyt mocne ciągnięcie."
+  ],
+  "cues": [
+   "Delikatnie ciągnij"
+  ]
+ },
+ "ex_wrist_extensor_stretch": {
+  "name": "Wrist Extensor Stretch",
+  "aliases": ["Forearm Extensor Stretch", "Rozciąganie prostowników nadgarstka"],
+  "setup": [
+   "Wyciągnij jedną prostą rękę przed siebie, dłonią w dół.",
+   "Drugą ręką delikatnie dociśnij grzbiet dłoni w dół."
+  ],
+  "execution": [
+   "Wytrzymaj, aż poczujesz rozciąganie na górze przedramienia.",
+   "Zmień rękę."
+  ],
+  "mistakes": [
+   "Uginanie łokcia.",
+   "Zbyt mocne dociskanie."
+  ],
+  "cues": [
+   "Delikatnie dociśnij"
+  ]
+ },
+ "ex_arm_circles": {
+  "name": "Arm Circles",
+  "aliases": ["Krążenia ramion", "Krążenia rąk"],
+  "setup": [
+   "Stań prosto z rękami w bok na wysokości barków.",
+   "Trzymaj barki z dala od uszu."
+  ],
+  "execution": [
+   "Rób małe krążenia do przodu, stopniowo je powiększając.",
+   "W połowie zmień kierunek."
+  ],
+  "mistakes": [
+   "Unoszenie barków.",
+   "Niekontrolowane wymachy."
+  ],
+  "cues": [
+   "Od małych do dużych"
+  ]
+ },
+ "ex_band_shoulder_pass_through": {
+  "name": "Band Shoulder Pass-Through",
+  "aliases": ["Shoulder Dislocate", "Band Pass-Through", "Przekładanie gumy za głowę", "Przenoszenie gumy nad głową"],
+  "setup": [
+   "Trzymaj lekką gumę szeroko przed udami.",
+   "Stań prosto z żebrami w dół."
+  ],
+  "execution": [
+   "Prostymi rękami przenieś gumę łukiem nad głowę i za siebie.",
+   "Wróć nimi do przodu."
+  ],
+  "mistakes": [
+   "Zbyt wąski chwyt.",
+   "Wyginanie odcinka lędźwiowego."
+  ],
+  "cues": [
+   "Szeroki chwyt, proste ręce"
+  ]
+ },
+ "ex_frog_stretch": {
+  "name": "Frog Stretch",
+  "aliases": ["Żabka", "Rozciąganie przywodzicieli w klęku"],
+  "setup": [
+   "Przyjmij klęk podparty i rozsuń kolana szeroko.",
+   "Kostki trzymaj w linii z kolanami."
+  ],
+  "execution": [
+   "Powoli cofaj biodra, aż poczujesz rozciąganie wewnętrznej strony ud.",
+   "Wytrzymaj i oddychaj."
+  ],
+  "mistakes": [
+   "Rozsuwanie kolan na siłę.",
+   "Wyginanie pleców."
+  ],
+  "cues": [
+   "Powoli biodra do tyłu"
+  ]
+ },
+ "ex_cross_body_shoulder_stretch": {
+  "name": "Cross-Body Shoulder Stretch",
+  "aliases": ["Rozciąganie barku", "Przyciąganie ręki do klatki"],
+  "setup": [
+   "Przenieś jedną prostą rękę przed klatkę.",
+   "Złap ją nad łokciem drugą ręką."
+  ],
+  "execution": [
+   "Delikatnie przyciągnij rękę bliżej klatki.",
+   "Wytrzymaj, potem zmień."
+  ],
+  "mistakes": [
+   "Unoszenie barków.",
+   "Skręcanie tułowia."
+  ],
+  "cues": [
+   "Bark w dół"
+  ]
+ },
+ "ex_overhead_triceps_stretch": {
+  "name": "Overhead Triceps Stretch",
+  "aliases": ["Rozciąganie tricepsa", "Rozciąganie tricepsa nad głową"],
+  "setup": [
+   "Unieś jedną rękę nad głowę i zegnij łokieć, żeby dłoń opadła za głowę.",
+   "Złap łokieć drugą ręką."
+  ],
+  "execution": [
+   "Delikatnie przyciągnij łokieć w stronę tyłu głowy.",
+   "Wytrzymaj, potem zmień."
+  ],
+  "mistakes": [
+   "Wyginanie pleców.",
+   "Mocne ciągnięcie za łokieć."
+  ],
+  "cues": [
+   "Delikatnie ciągnij"
+  ]
+ },
+ "ex_jefferson_curl": {
+  "name": "Jefferson Curl",
+  "aliases": ["Skłon Jeffersona", "Rolowanie kręgosłupa z hantlem"],
+  "setup": [
+   "Stań na skrzyni z bardzo lekkim hantlem.",
+   "Trzymaj proste nogi."
+  ],
+  "execution": [
+   "Schowaj brodę i powoli roluj się w dół kręg po kręgu, opuszczając ciężar poniżej palców stóp.",
+   "Powoli rozwiń się do góry."
+  ],
+  "mistakes": [
+   "Używanie dużego ciężaru.",
+   "Pośpiech."
+  ],
+  "safety": "Zacznij bez ciężaru lub z bardzo lekkim, pomiń to ćwiczenie przy bólu pleców lub urazie dysku i nigdy nie rób go do upadku.",
+  "cues": [
+   "Powoli w dół"
+  ]
+ },
+ "ex_deep_squat_hold": {
+  "name": "Deep Squat Hold",
+  "aliases": ["Squat Hold", "Głęboki przysiad", "Utrzymanie głębokiego przysiadu"],
+  "setup": [
+   "Stań ze stopami na szerokość barków, palce lekko na zewnątrz.",
+   "W razie potrzeby przytrzymaj się czegoś."
+  ],
+  "execution": [
+   "Zejdź do najgłębszego przysiadu, na jaki cię stać, z piętami na podłodze.",
+   "Wypchnij kolana łokciami na zewnątrz i wytrzymaj."
+  ],
+  "mistakes": [
+   "Odrywanie pięt.",
+   "Zapadanie się pleców."
+  ],
+  "cues": [
+   "Pięty w dół, klatka w górę"
+  ]
+ },
+ "ex_knee_to_wall_ankle_mobilization": {
+  "name": "Knee-to-Wall Ankle Mobilization",
+  "aliases": ["Ankle Dorsiflexion Drill", "Mobilizacja stawu skokowego", "Kolano do ściany"],
+  "setup": [
+   "Przyjmij półklęk przodem do ściany, z przednią stopą kilka centymetrów od niej.",
+   "Trzymaj piętę na podłodze."
+  ],
+  "execution": [
+   "Prowadź przednie kolano do ściany nad palcami stopy.",
+   "Wróć i powtórz."
+  ],
+  "mistakes": [
+   "Odrywanie pięty.",
+   "Kolano uciekające do środka."
+  ],
+  "cues": [
+   "Pięta przy podłodze"
+  ]
+ },
+ "ex_cobra_stretch": {
+  "name": "Cobra Stretch",
+  "aliases": ["Cobra Pose", "Kobra", "Pozycja kobry"],
+  "setup": [
+   "Połóż się na brzuchu z dłońmi pod barkami.",
+   "Trzymaj biodra na podłodze."
+  ],
+  "execution": [
+   "Delikatnie unieś klatkę, a biodra zostaw na podłodze.",
+   "Wytrzymaj i oddychaj."
+  ],
+  "mistakes": [
+   "Unoszenie barków.",
+   "Wchodzenie w ból odcinka lędźwiowego."
+  ],
+  "cues": [
+   "Wydłuż kręgosłup"
+  ]
+ },
+ "ex_supine_hamstring_band_stretch": {
+  "name": "Supine Hamstring Band Stretch",
+  "aliases": ["Rozciąganie dwugłowych z gumą", "Rozciąganie tyłu uda leżąc"],
+  "setup": [
+   "Połóż się na plecach z gumą założoną na jedną stopę.",
+   "Drugą nogę trzymaj płasko."
+  ],
+  "execution": [
+   "Unieś prostą nogę z gumą, aż poczujesz rozciąganie.",
+   "Wytrzymaj, potem zmień."
+  ],
+  "mistakes": [
+   "Uginanie kolana.",
+   "Odrywanie bioder."
+  ],
+  "cues": [
+   "Prosta noga"
+  ]
+ },
+ "ex_lying_spinal_twist": {
+  "name": "Lying Spinal Twist",
+  "aliases": ["Supine Twist", "Skręt leżąc", "Skręt kręgosłupa leżąc"],
+  "setup": [
+   "Połóż się na plecach i przyciągnij jedno kolano do klatki.",
+   "Rozłóż ręce szeroko na boki."
+  ],
+  "execution": [
+   "Pozwól zgiętemu kolanu opaść na drugą stronę ciała.",
+   "Wytrzymaj, potem zmień."
+  ],
+  "mistakes": [
+   "Odrywanie barku.",
+   "Dociskanie kolana na siłę."
+  ],
+  "cues": [
+   "Barki na podłodze"
+  ]
+ },
+ "ex_inchworm": {
+  "name": "Inchworm",
+  "aliases": ["Hand Walkout", "Gąsienica", "Spacer na rękach do podporu"],
+  "setup": [
+   "Stań prosto ze stopami na szerokość bioder.",
+   "Sięgnij do podłogi, uginając kolana tylko tyle, ile trzeba."
+  ],
+  "execution": [
+   "Przejdź dłońmi do przodu do podporu na prostych rękach.",
+   "Wróć nimi i wstań."
+  ],
+  "mistakes": [
+   "Opadające biodra w podporze.",
+   "Pośpiech."
+  ],
+  "cues": [
+   "Nogi jak najprostsze"
+  ]
+ }
+}

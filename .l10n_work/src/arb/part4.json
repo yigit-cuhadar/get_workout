@@ -1,0 +1,1058 @@
+{
+ "workoutSetWarmupHint": {
+  "en": "A lighter set to get ready. Not counted in your stats."
+ },
+ "workoutSetDropHint": {
+  "en": "Finish the set, then lower the weight and keep going without rest."
+ },
+ "workoutSetToDoWarmup": {
+  "en": "{exercise} · Warm-up"
+ },
+ "workoutSetToDoWarmupOf": {
+  "en": "{exercise} · Warm-up {number} of {count}"
+ },
+ "workoutSetToDoDrop": {
+  "en": "{exercise} · Drop set {number} of {sets}"
+ },
+ "effortRowFeel": {
+  "en": "{set} · how hard was it?"
+ },
+ "effortRowRir": {
+  "en": "{set} · how many more reps could you have done?"
+ },
+ "effortRowRpe": {
+  "en": "{set} · how hard was it, from 1 to 10?"
+ },
+ "effortSetName": {
+  "en": "Set {number}"
+ },
+ "effortDropSetName": {
+  "en": "Drop set {number}"
+ },
+ "effortAskFeel": {
+  "en": "How hard was {set}?"
+ },
+ "effortAskSetName": {
+  "en": "set {number}"
+ },
+ "effortAskDropSetName": {
+  "en": "drop set {number}"
+ },
+ "effortAskValuesOf": {
+  "en": "{exercise} · {values}"
+ },
+ "workoutHelp": {
+  "en": "Explain"
+ },
+ "helpTitle": {
+  "en": "Effort and set types"
+ },
+ "helpEffortTitle": {
+  "en": "Effort"
+ },
+ "helpEffortBody": {
+  "en": "Right after you tick a set, the app asks how hard it was, above the rest timer while you rest. It's optional: pick another set, or let the rest end. When no rest starts, it stays until you answer. To stop being asked, set Profile › Effort question to Off. To answer later or change it, select the done set. Warm-ups aren't rated."
+ },
+ "helpScaleFeel": {
+  "en": "By feel: how many more reps you could have done with good form."
+ },
+ "helpScaleRir": {
+  "en": "Reps in reserve (RIR): how many more reps you could have done with good form."
+ },
+ "helpScaleRpe": {
+  "en": "Rate of perceived exertion (RPE): 10 means you had nothing left; each point lower is one more rep you could have done."
+ },
+ "helpRepsLeft": {
+  "en": "{count, plural, =0{No reps left} =1{1 rep left} other{{count} reps left}}"
+ },
+ "helpRepsLeftPlus": {
+  "en": "{count} or more reps left"
+ },
+ "helpRepsLeftRange": {
+  "en": "{from}–{to} reps left"
+ },
+ "helpSettingsHint": {
+  "en": "You can change the scale in Profile."
+ },
+ "helpWarmupTitle": {
+  "en": "Warm-up sets"
+ },
+ "helpWarmupBody": {
+  "en": "Lighter sets before the real work, to get your muscles and joints ready. They don't count toward your stats, records or set counts, and aren't rated for effort. With automatic warm-up sets on, the app adds lighter sets before exercises done with a weight and reps, as a share of your first working weight (by default half for 8 reps, then three quarters for 4). You can change the sets, or which exercises get them, in Profile."
+ },
+ "helpDropTitle": {
+  "en": "Drop sets"
+ },
+ "helpDropBody": {
+  "en": "At the end of the set, lower the weight and keep going right away, without rest. Log each lower weight as a drop. It counts as one set."
+ },
+ "tipDismiss": {
+  "en": "Got it"
+ },
+ "tipEffort": {
+  "en": "Optional: rate the set you just did. Your answer is saved with that set."
+ },
+ "tipSetTypes": {
+  "en": "Warm-ups never count toward records. A drop set keeps going at a lower weight."
+ },
+ "tipMuscleModel": {
+  "en": "Tap or slide across a muscle to see its exercises."
+ },
+ "tipAutoWarmups": {
+  "en": "Warm-up sets were added before exercises done with a weight. You can change or turn them off in Profile."
+ },
+ "effortEasy": {
+  "en": "Easy"
+ },
+ "effortModerate": {
+  "en": "Moderate"
+ },
+ "effortHard": {
+  "en": "Hard"
+ },
+ "effortMax": {
+  "en": "Max"
+ },
+ "effortFailed": {
+  "en": "Failed"
+ },
+ "effortFailedMeaning": {
+  "en": "Couldn't finish the last rep"
+ },
+ "effortRpeSixOrLess": {
+  "en": "RPE 6 or less"
+ },
+ "workoutRir": {
+  "en": "RIR {value}"
+ },
+ "workoutRpe": {
+  "en": "RPE {value}"
+ },
+ "workoutRirFivePlus": {
+  "en": "5+"
+ },
+ "workoutDrop": {
+  "en": "Drop {number}"
+ },
+ "workoutAddDrop": {
+  "en": "Add drop"
+ },
+ "workoutRemoveDrop": {
+  "en": "Remove drop"
+ },
+ "workoutRemoveSet": {
+  "en": "Remove set"
+ },
+ "workoutChangeSetType": {
+  "en": "Change to {type}"
+ },
+ "workoutSetNote": {
+  "en": "Set note"
+ },
+ "workoutUnfinishedTitle": {
+  "en": "Finish workout?"
+ },
+ "workoutUnfinishedBody": {
+  "en": "{count, plural, =1{1 set isn't logged. It won't count.} other{{count} sets aren't logged. They won't count.}}"
+ },
+ "workoutFinishAnyway": {
+  "en": "Finish"
+ },
+ "workoutNothingDoneTitle": {
+  "en": "No sets ticked yet"
+ },
+ "workoutNothingDoneBody": {
+  "en": "Tick the sets you did, or discard the workout."
+ },
+ "workoutFinishFailed": {
+  "en": "Couldn't save the workout. Try again."
+ },
+ "workoutRestored": {
+  "en": "{name} couldn't be saved to your account, so it's open again. Nothing was lost."
+ },
+ "workoutLocalUnreadable": {
+  "en": "A workout kept on this device couldn't be read. It was set aside, not deleted."
+ },
+ "workoutOpen": {
+  "en": "Open"
+ },
+ "workoutSkippedExercises": {
+  "en": "{count, plural, =1{1 exercise is no longer in the library and was left out.} other{{count} exercises are no longer in the library and were left out.}}"
+ },
+ "workoutProgramUnknown": {
+  "en": "Your program plan wasn't updated because your programs hadn't loaded. Check it on the Programs tab."
+ },
+ "workoutAdded": {
+  "en": "Added {exercise} to {workout}."
+ },
+ "workoutAddFailed": {
+  "en": "Couldn't add it: the workout is full."
+ },
+ "workoutStartWithTitle": {
+  "en": "Start a workout?"
+ },
+ "workoutStartWithBody": {
+  "en": "Start a workout with {exercise}?"
+ },
+ "workoutStartWorkout": {
+  "en": "Start workout"
+ },
+ "detailAdd": {
+  "en": "Add"
+ },
+ "addToWorkout": {
+  "en": "Add to workout"
+ },
+ "addToProgram": {
+  "en": "Add to program"
+ },
+ "addToProgramPick": {
+  "en": "Add to which program?"
+ },
+ "addToProgramNone": {
+  "en": "You have no programs yet. Create one to add exercises to it."
+ },
+ "addToProgramCreate": {
+  "en": "Create program"
+ },
+ "addToProgramDone": {
+  "en": "Added {exercise} to {day}."
+ },
+ "addToProgramFailed": {
+  "en": "Couldn't add it to that program. Open the program to check it."
+ },
+ "addToProgramDayFull": {
+  "en": "Full"
+ },
+ "workoutDoneTitle": {
+  "en": "Workout done"
+ },
+ "workoutDuration": {
+  "en": "Duration"
+ },
+ "workoutSets": {
+  "en": "Sets"
+ },
+ "workoutExercises": {
+  "en": "Exercises"
+ },
+ "workoutUnderAMinute": {
+  "en": "< 1 min"
+ },
+ "workoutMinutes": {
+  "en": "{minutes} min"
+ },
+ "workoutHours": {
+  "en": "{hours} h"
+ },
+ "workoutHoursMinutes": {
+  "en": "{hours} h {minutes} min"
+ },
+ "workoutNewRecords": {
+  "en": "{count, plural, =1{New record!} other{{count} new records!}}"
+ },
+ "recordHeaviestWeight": {
+  "en": "Heaviest weight {value}"
+ },
+ "recordBestE1rm": {
+  "en": "Best estimated 1RM {value}"
+ },
+ "recordBestSetVolume": {
+  "en": "Best set volume {value}"
+ },
+ "recordMostReps": {
+  "en": "Most reps {value}"
+ },
+ "recordLongestDuration": {
+  "en": "Longest time {value}"
+ },
+ "workoutSaveAsProgram": {
+  "en": "Save as program"
+ },
+ "workoutSaveAsProgramName": {
+  "en": "Program name"
+ },
+ "workoutSavedAsProgram": {
+  "en": "Saved to your programs."
+ },
+ "workoutSaveAsProgramFailed": {
+  "en": "Couldn't save it as a program. A program day holds at most {max} exercises from the library."
+ },
+ "workoutViewProgram": {
+  "en": "View program"
+ },
+ "workoutBarFinished": {
+  "en": "Finished · tap for the summary"
+ },
+ "premiumTitle": {
+  "en": "GetWorkout Premium"
+ },
+ "premiumStillChecking": {
+  "en": "Checking your subscription. Try again in a moment."
+ },
+ "premiumRowChecking": {
+  "en": "Checking…"
+ },
+ "premiumRowLifetime": {
+  "en": "Premium"
+ },
+ "premiumRowTrial": {
+  "en": "Free trial until {date}"
+ },
+ "premiumRowRenews": {
+  "en": "Premium, renews {date}"
+ },
+ "premiumRowEnds": {
+  "en": "Premium until {date}"
+ },
+ "premiumRowBillingIssue": {
+  "en": "Payment problem. Update your payment method"
+ },
+ "premiumCardPitch": {
+  "en": "Program generator, your full progress and unlimited programs."
+ },
+ "premiumGet": {
+  "en": "Get Premium"
+ },
+ "chartLockedTitle": {
+  "en": "Your progress beyond 2 weeks"
+ },
+ "chartLockedDetail": {
+  "en": "Charts beyond 2 weeks are part of Premium."
+ },
+ "premiumManage": {
+  "en": "Manage subscription"
+ },
+ "premiumManageFailed": {
+  "en": "Couldn't open your subscription settings."
+ },
+ "linkOpenFailed": {
+  "en": "Couldn't open the link."
+ },
+ "paywallBenefitGenerator": {
+  "en": "Program generator"
+ },
+ "paywallBenefitProgress": {
+  "en": "Your full progress"
+ },
+ "paywallBenefitUnlimited": {
+  "en": "Unlimited programs"
+ },
+ "paywallAMonth": {
+  "en": "{price} a month"
+ },
+ "paywallSave": {
+  "en": "Save {percent}%"
+ },
+ "paywallPlanMonthly": {
+  "en": "Monthly"
+ },
+ "paywallPlanYearly": {
+  "en": "Yearly"
+ },
+ "paywallPlanLifetime": {
+  "en": "Lifetime"
+ },
+ "paywallPerMonth": {
+  "en": "{price} per month"
+ },
+ "paywallPerYear": {
+  "en": "{price} per year"
+ },
+ "paywallOnce": {
+  "en": "{price} once"
+ },
+ "paywallCardOnce": {
+  "en": "once"
+ },
+ "paywallPriceMonth": {
+  "en": "{price} / month"
+ },
+ "paywallPriceYear": {
+  "en": "{price} / year"
+ },
+ "paywallPlanTrial": {
+  "en": "{plan} · {trial}"
+ },
+ "paywallMonthlyEquivalent": {
+  "en": "That is {price} a month."
+ },
+ "paywallSeeMonthly": {
+  "en": "See monthly plan"
+ },
+ "paywallSeeYearly": {
+  "en": "See yearly plan"
+ },
+ "paywallSeeLifetime": {
+  "en": "See lifetime plan"
+ },
+ "paywallCardTrial": {
+  "en": "{period} free"
+ },
+ "paywallCardPerMonth": {
+  "en": "per month"
+ },
+ "paywallTrialThen": {
+  "en": "{period} free, then {price}"
+ },
+ "periodDays": {
+  "en": "{count, plural, =1{1 day} other{{count} days}}"
+ },
+ "periodWeeks": {
+  "en": "{count, plural, =1{1 week} other{{count} weeks}}"
+ },
+ "periodMonths": {
+  "en": "{count, plural, =1{1 month} other{{count} months}}"
+ },
+ "periodYears": {
+  "en": "{count, plural, =1{1 year} other{{count} years}}"
+ },
+ "paywallStartTrial": {
+  "en": "Start {length} free trial"
+ },
+ "trialLengthDays": {
+  "en": "{count}-day"
+ },
+ "trialLengthWeeks": {
+  "en": "{count}-week"
+ },
+ "trialLengthMonths": {
+  "en": "{count}-month"
+ },
+ "trialLengthYears": {
+  "en": "{count}-year"
+ },
+ "paywallThen": {
+  "en": "{first}, then {next}"
+ },
+ "paywallIntroOnce": {
+  "en": "{price} for {duration}"
+ },
+ "paywallIntroEach": {
+  "en": "{price} {every} for {duration}"
+ },
+ "everyDays": {
+  "en": "{count, plural, =1{per day} other{every {count} days}}"
+ },
+ "everyWeeks": {
+  "en": "{count, plural, =1{per week} other{every {count} weeks}}"
+ },
+ "everyMonths": {
+  "en": "{count, plural, =1{per month} other{every {count} months}}"
+ },
+ "everyYears": {
+  "en": "{count, plural, =1{per year} other{every {count} years}}"
+ },
+ "paywallStartIntro": {
+  "en": "Start for {price}"
+ },
+ "paywallIntroTerms": {
+  "en": "{offer}, then {price}. Renews automatically; cancel any time in your store settings."
+ },
+ "paywallWinBackTag": {
+  "en": "Welcome back · {offer}"
+ },
+ "paywallStartWinBack": {
+  "en": "Start free {unit, select, day{day} week{week} month{month} year{year} other{period}}"
+ },
+ "paywallSubscribe": {
+  "en": "Subscribe"
+ },
+ "paywallBuy": {
+  "en": "Buy"
+ },
+ "paywallTrialTerms": {
+  "en": "{period} free, then {price}. Renews automatically; cancel any time in your store settings."
+ },
+ "paywallChargeTerms": {
+  "en": "{price}, renews automatically; cancel any time in your store settings."
+ },
+ "paywallLifetimeTerms": {
+  "en": "One-time payment of {price}. It does not renew."
+ },
+ "paywallRestore": {
+  "en": "Restore"
+ },
+ "paywallRestoring": {
+  "en": "Restoring purchases"
+ },
+ "paywallConfirmingAppStore": {
+  "en": "Confirming with the App Store"
+ },
+ "paywallConfirmingPlay": {
+  "en": "Confirming with Google Play"
+ },
+ "paywallTerms": {
+  "en": "Terms"
+ },
+ "paywallPrivacy": {
+  "en": "Privacy"
+ },
+ "paywallLoadFailed": {
+  "en": "Check your connection. Everything free keeps working."
+ },
+ "paywallLoadFailedTitle": {
+  "en": "Couldn't load plans"
+ },
+ "paywallPurchased": {
+  "en": "Welcome to Premium!"
+ },
+ "paywallRestored": {
+  "en": "Premium restored."
+ },
+ "paywallPremiumActive": {
+  "en": "You have Premium."
+ },
+ "paywallNothingToRestore": {
+  "en": "Nothing to restore."
+ },
+ "paywallPendingTitle": {
+  "en": "Waiting for approval"
+ },
+ "paywallPending": {
+  "en": "Your purchase is waiting for approval. Premium unlocks as soon as it's approved."
+ },
+ "paywallGotIt": {
+  "en": "Got it"
+ },
+ "paywallNotEntitled": {
+  "en": "Your payment went through, but Premium didn't unlock. Tap Restore purchases, or contact support."
+ },
+ "paywallUnavailable": {
+  "en": "Purchases are not available yet. Try again later."
+ },
+ "paywallProductUnavailable": {
+  "en": "This plan isn't available right now. Try again later."
+ },
+ "paywallAlreadyOwned": {
+  "en": "You already own this plan. Tap Restore purchases to unlock it."
+ },
+ "generatorTitle": {
+  "en": "Generate a program"
+ },
+ "generatorEntryInfo": {
+  "en": "A plan built from your answers"
+ },
+ "generatorNext": {
+  "en": "Continue"
+ },
+ "generatorCreate": {
+  "en": "Create my program"
+ },
+ "generatorProfileTitle": {
+  "en": "We'll build it from your profile"
+ },
+ "generatorProfileInfo": {
+  "en": "Change anything that is different for this program."
+ },
+ "generatorDaysPerWeek": {
+  "en": "Days per week"
+ },
+ "generatorChange": {
+  "en": "Change"
+ },
+ "generatorQuestionSession": {
+  "en": "How long can a session be?"
+ },
+ "generatorMinutes": {
+  "en": "{minutes} minutes"
+ },
+ "generatorQuestionFocus": {
+  "en": "Any areas to focus on?"
+ },
+ "generatorFocusModelInfo": {
+  "en": "They get more sets. Tap up to {max}, or none."
+ },
+ "generatorFocusInfo": {
+  "en": "They get more sets. Pick up to {max}, or none."
+ },
+ "generatorQuestionSkip": {
+  "en": "Any areas you'd rather not train?"
+ },
+ "generatorSkipModelInfo": {
+  "en": "They get no exercises. Tap up to {max}, or none."
+ },
+ "generatorSkipInfo": {
+  "en": "They get no exercises. Pick up to {max}, or none."
+ },
+ "generatorAreasModel": {
+  "en": "Model"
+ },
+ "generatorAreasList": {
+  "en": "List"
+ },
+ "generatorAreasCount": {
+  "en": "{count} of {max}"
+ },
+ "generatorAreaRemove": {
+  "en": "Removes the area"
+ },
+ "generatorAreaInFocus": {
+  "en": "In focus"
+ },
+ "generatorAreasModelLabel": {
+  "en": "Body model. Tap a muscle to pick its area."
+ },
+ "generatorAreasModelFailed": {
+  "en": "Pick the areas from the list instead."
+ },
+ "generatorAreaChest": {
+  "en": "Chest"
+ },
+ "generatorAreaBack": {
+  "en": "Back"
+ },
+ "generatorAreaShoulders": {
+  "en": "Shoulders"
+ },
+ "generatorAreaArms": {
+  "en": "Arms"
+ },
+ "generatorAreaCore": {
+  "en": "Core"
+ },
+ "generatorAreaGlutes": {
+  "en": "Glutes"
+ },
+ "generatorAreaLegs": {
+  "en": "Legs"
+ },
+ "generatorQuestionSensitive": {
+  "en": "Any sensitive areas?"
+ },
+ "generatorSensitiveInfo": {
+  "en": "Exercises that stress them are left out. Pick all that apply."
+ },
+ "generatorSensitiveNone": {
+  "en": "No sensitive areas"
+ },
+ "generatorSensitiveShoulders": {
+  "en": "Shoulders"
+ },
+ "generatorSensitiveElbowsWrists": {
+  "en": "Elbows and wrists"
+ },
+ "generatorSensitiveLowerBack": {
+  "en": "Lower back"
+ },
+ "generatorSensitiveHips": {
+  "en": "Hips"
+ },
+ "generatorSensitiveKnees": {
+  "en": "Knees"
+ },
+ "generatorQuestionStyle": {
+  "en": "What do you prefer to train with?"
+ },
+ "generatorStyleAny": {
+  "en": "No preference"
+ },
+ "generatorStyleAnyInfo": {
+  "en": "A mix of both"
+ },
+ "generatorStyleMachines": {
+  "en": "Machines and cables"
+ },
+ "generatorStyleMachinesInfo": {
+  "en": "Guided, quick to set up"
+ },
+ "generatorStyleFreeWeights": {
+  "en": "Free weights"
+ },
+ "generatorStyleFreeWeightsInfo": {
+  "en": "Barbells and dumbbells"
+ },
+ "generatorQuestionSplit": {
+  "en": "How should the week be split?"
+ },
+ "generatorSplitAuto": {
+  "en": "Let the app choose"
+ },
+ "generatorOffline": {
+  "en": "Connect to the internet to generate a program."
+ },
+ "generatorNotYetTitle": {
+  "en": "Not available yet"
+ },
+ "generatorNotYet": {
+  "en": "The program generator isn't ready yet. Try again later."
+ },
+ "generatorOptionsFailed": {
+  "en": "Couldn't load the questions"
+ },
+ "generatorNotPremiumTitle": {
+  "en": "Premium isn't active yet"
+ },
+ "generatorNotPremium": {
+  "en": "Your purchase can take a moment to reach us. Try again shortly."
+ },
+ "generatorNoProgram": {
+  "en": "No program fits these answers"
+ },
+ "generatorUnavailableTitle": {
+  "en": "Not available right now"
+ },
+ "generatorUnavailable": {
+  "en": "The program generator is being updated. Try again in a while."
+ },
+ "generatorFailed": {
+  "en": "Couldn't build the program"
+ },
+ "generatorRegenerateFailed": {
+  "en": "Couldn't build a new program. Try again."
+ },
+ "generatorChangeAnswers": {
+  "en": "Change answers"
+ },
+ "generatorPreviewTitle": {
+  "en": "Your program"
+ },
+ "generatorHeading": {
+  "en": "{split} · {days, plural, =1{1 day} other{{days} days}}"
+ },
+ "generatorAnswersLine": {
+  "en": "{goal} · {level} · {minutes} min"
+ },
+ "generatorBuildingTitle": {
+  "en": "Building your program"
+ },
+ "generatorBuilding": {
+  "en": "Picking exercises for {days, plural, =1{1 day} other{{days} days}}, about {minutes} minutes each."
+ },
+ "generatorSetsTotal": {
+  "en": "{sets} total"
+ },
+ "generatorKept": {
+  "en": "Kept"
+ },
+ "generatorKeptNote": {
+  "en": "Kept exercises stay when you regenerate."
+ },
+ "generatorSwap": {
+  "en": "Swap for a similar one"
+ },
+ "generatorKeep": {
+  "en": "Keep when regenerating"
+ },
+ "generatorChangeTargets": {
+  "en": "Change sets and reps"
+ },
+ "generatorUncovered": {
+  "en": "No exercise trains these directly: {muscles}"
+ },
+ "generatorWeeklySets": {
+  "en": "Weekly sets"
+ },
+ "generatorRegenerate": {
+  "en": "Regenerate"
+ },
+ "generatorSave": {
+  "en": "Save program"
+ },
+ "generatorSaveSignedOut": {
+  "en": "You're not signed in right now. Try again in a moment."
+ },
+ "generatorSaveLibraryLoading": {
+  "en": "The exercise library is still loading. Try again in a moment."
+ },
+ "generatorSaveInvalid": {
+  "en": "This program can't be saved as it is. Regenerate and try again."
+ },
+ "generatorProgramName": {
+  "en": "{split}, {days, plural, =1{1 day} other{{days} days}}"
+ },
+ "strengthTitle": {
+  "en": "Strength"
+ },
+ "strengthEmpty": {
+  "en": "Finish a workout to see your records and progress here."
+ },
+ "strengthNoResults": {
+  "en": "No exercises match your search."
+ },
+ "strengthLoadFailed": {
+  "en": "Couldn't load your progress"
+ },
+ "strengthLastDone": {
+  "en": "Last done {date}"
+ },
+ "strengthRemovedExercise": {
+  "en": "Exercise no longer in your library"
+ },
+ "strengthNotDone": {
+  "en": "Your estimated 1RM appears after the first logged set."
+ },
+ "strengthNoSessions": {
+  "en": "No sessions of {exercise} yet"
+ },
+ "strengthNoSessionsYet": {
+  "en": "No sessions yet"
+ },
+ "strengthExercise": {
+  "en": "Exercise"
+ },
+ "strengthSessions": {
+  "en": "Sessions"
+ },
+ "strengthHeaviestWeight": {
+  "en": "Heaviest"
+ },
+ "strengthBestE1rm": {
+  "en": "Best e1RM"
+ },
+ "strengthMostReps": {
+  "en": "Most reps"
+ },
+ "strengthBestSetVolume": {
+  "en": "Best set volume"
+ },
+ "strengthLongestDuration": {
+  "en": "Longest time"
+ },
+ "strengthReps": {
+  "en": "{count, plural, =1{1 rep} other{{count} reps}}"
+ },
+ "strengthChartTitle": {
+  "en": "Estimated 1RM"
+ },
+ "strengthChartEmptyTitle": {
+  "en": "{range, select, weeks2{No estimated 1RM in these 2 weeks} months6{No estimated 1RM in these 6 months} other{No estimated 1RM in the last year}}"
+ },
+ "strengthChartEmptyMessage": {
+  "en": "Log a set of {exercise} to continue the line."
+ },
+ "strengthChartLabel": {
+  "en": "Estimated 1RM per workout, oldest first: {values}"
+ },
+ "strengthDates": {
+  "en": "{start} – {end}"
+ },
+ "strengthSetWeight": {
+  "en": "{weight} × {reps}"
+ },
+ "strengthSetAdded": {
+  "en": "+{weight} × {reps}"
+ },
+ "strengthSetAssisted": {
+  "en": "{weight} assist × {reps}"
+ },
+ "strengthSetTimed": {
+  "en": "{weight} · {time}"
+ },
+ "strengthSessionE1rm": {
+  "en": "{set} · e1RM {value}"
+ },
+ "strengthSessionDetail": {
+  "en": "{date} · {workout}"
+ },
+ "strengthPoint": {
+  "en": "{value} · {date}"
+ },
+ "strengthRange2Weeks": {
+  "en": "2 weeks"
+ },
+ "strengthRange6Months": {
+  "en": "6 months"
+ },
+ "strengthRange1Year": {
+  "en": "1 year"
+ },
+ "strengthRangeAll": {
+  "en": "All"
+ },
+ "restRemaining": {
+  "en": "Rest {time}"
+ },
+ "restOver": {
+  "en": "Rest over"
+ },
+ "workoutSelfEndedTitle": {
+  "en": "{name} ended at {time}"
+ },
+ "workoutSelfEndedBody": {
+  "en": "It was open 4 hours with no new sets, so we saved it at your last set: {duration}."
+ },
+ "workoutSelfDiscardedTitle": {
+  "en": "{name} was removed"
+ },
+ "workoutSelfDiscardedBody": {
+  "en": "It was open 4 hours with no sets logged, so nothing was saved."
+ },
+ "summaryEdit": {
+  "en": "Edit"
+ },
+ "restAdd": {
+  "en": "+{seconds} s"
+ },
+ "restSkip": {
+  "en": "Skip rest"
+ },
+ "restNotifyQuestion": {
+  "en": "Get alerts when rest ends?"
+ },
+ "restNotifyAllow": {
+  "en": "Allow"
+ },
+ "restNotifyLater": {
+  "en": "Not now"
+ },
+ "restNotificationNext": {
+  "en": "Next: {set}"
+ },
+ "restNotificationBack": {
+  "en": "Back to your workout"
+ },
+ "restLockScreenTitle": {
+  "en": "Rest"
+ },
+ "workoutLockScreenCurrent": {
+  "en": "{exercise} · set {set} of {sets}"
+ },
+ "lockScreenExercise": {
+  "en": "Exercise {number} of {count}"
+ },
+ "lockScreenSetOf": {
+  "en": "Set {number} of {count}"
+ },
+ "lockScreenDropSetOf": {
+  "en": "Drop set {number} of {count}"
+ },
+ "lockScreenWarmup": {
+  "en": "Warm-up"
+ },
+ "lockScreenWarmupOf": {
+  "en": "Warm-up {number} of {count}"
+ },
+ "lockScreenSetValues": {
+  "en": "{set} · {values}"
+ },
+ "lockScreenRestShorten": {
+  "en": "−{seconds} s"
+ },
+ "lockScreenRestSkip": {
+  "en": "Skip"
+ },
+ "lockScreenAllDone": {
+  "en": "All sets done"
+ },
+ "lockScreenFinishInApp": {
+  "en": "Finish in the app"
+ },
+ "lockScreenChannelName": {
+  "en": "Workout in progress"
+ },
+ "lockScreenChannelDescription": {
+  "en": "The workout in progress and its rests, on the lock screen"
+ },
+ "stopwatchStart": {
+  "en": "Start"
+ },
+ "stopwatchPause": {
+  "en": "Pause"
+ },
+ "stopwatchResume": {
+  "en": "Resume"
+ },
+ "stopwatchStop": {
+  "en": "Stop"
+ },
+ "stopwatchRunning": {
+  "en": "Running"
+ },
+ "stopwatchPaused": {
+  "en": "Paused"
+ },
+ "stopwatchGetReady": {
+  "en": "Get ready"
+ },
+ "stopwatchSwitchSides": {
+  "en": "Switch sides"
+ },
+ "stopwatchRightSide": {
+  "en": "Right side"
+ },
+ "stopwatchLeftSide": {
+  "en": "Left side"
+ },
+ "stopwatchGoal": {
+  "en": "goal {time}"
+ },
+ "stopwatchGoalReached": {
+  "en": "Goal reached"
+ },
+ "notificationChannelName": {
+  "en": "Workout"
+ },
+ "notificationChannelDescription": {
+  "en": "Rest timer, reminders and announcements"
+ },
+ "todayNextTitle": {
+  "en": "Next workout"
+ },
+ "todayWorkoutInProgress": {
+  "en": "Workout in progress"
+ },
+ "todayResumeWorkout": {
+  "en": "Resume workout"
+ },
+ "todayInProgressLine": {
+  "en": "Exercise {exercise} of {exercises} · {sets, plural, =1{1 set done} other{{sets} sets done}}"
+ },
+ "todayGetStarted": {
+  "en": "Get started"
+ },
+ "todayPickFirstProgram": {
+  "en": "Pick your first program"
+ },
+ "todayNoProgram": {
+  "en": "A plan sets your training days and fills Today."
+ },
+ "todayChooseProgram": {
+  "en": "Choose a program to start"
+ },
+ "todaySavedPrograms": {
+  "en": "You have {count, plural, =1{1 saved program} other{{count} saved programs}}. Start one to set your training days."
+ },
+ "todaySeeYourPrograms": {
+  "en": "See your programs"
+ },
+ "todayProgramFinishedEyebrow": {
+  "en": "Program finished"
+ },
+ "todayPickNextProgram": {
+  "en": "Pick your next program"
+ },
+ "todayProgramFinished": {
+  "en": "{program} is done. A new plan sets your training days and fills Today."
+ },
+ "todaySeeReadyMade": {
+  "en": "See ready-made programs"
+ },
+ "todayDoneTitle": {
+  "en": "Done today · {name}"
+ },
+ "todayDoneSummary": {
+  "en": "{sets, plural, =1{1 set} other{{sets} sets}} · {duration}"
+ },
+ "todaySeeSummary": {
+  "en": "See summary"
+ },
+ "todayNextDay": {
+  "en": "Next: {day}"
+ },
+ "todayNextDayDetail": {
+  "en": "{date} · {summary}"
+ },
+ "todayDayOnDate": {
+  "en": "{day}, {date}"
+ },
+ "todayDaySummary": {
+  "en": "{exercises, plural, =1{1 exercise} other{{exercises} exercises}} · {estimate}"
+ },
+ "todayWeekLoadFailed": {
+  "en": "Couldn't load this week"
+ },
+ "progressStepsConnect": {
+  "en": "Connect {store} to count your steps."
+ }
+}

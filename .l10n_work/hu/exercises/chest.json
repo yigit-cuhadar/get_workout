@@ -1,0 +1,829 @@
+{
+ "ex_barbell_bench_press": {
+  "name": "Barbell Bench Press",
+  "aliases": ["Bench Press", "Flat Bench Press", "Flat Barbell Bench", "Fekvenyomás", "Rudas fekvenyomás", "Fekvenyomás vízszintes padon"],
+  "setup": [
+   "Feküdj a padra úgy, hogy a szemed a rúd alatt legyen.",
+   "Tedd le stabilan a talpad, és szorítsd össze a lapockáidat.",
+   "Fogd a rudat a vállad szélességénél kicsit szélesebben, és emeld ki a mellkasod fölé."
+  ],
+  "execution": [
+   "Kontrolláltan engedd le a rudat a mellkasod közepére.",
+   "A könyököd kb. 45 fokban álljon a testedtől.",
+   "Nyomd vissza a rudat felfelé és kicsit az arcod felé, amíg a karod ki nem nyúlik."
+  ],
+  "mistakes": [
+   "Lepattintod a rudat a mellkasodról.",
+   "Egyenesen oldalra nyitod a könyököd.",
+   "Elemeled a csípőd a padról."
+  ],
+  "safety": "Ha bukásig dolgozol, legyen segítőd vagy biztonsági rúd.",
+  "cues": [
+   "Lapocka hátra és le",
+   "Érintés, aztán nyomás"
+  ]
+ },
+ "ex_push_up": {
+  "name": "Push-Up",
+  "aliases": ["Press-Up", "Floor Push-Up", "Fekvőtámasz", "Fekvőtámasz a földön"],
+  "setup": [
+   "Tedd a kezed a földre, a vállad szélességénél kicsit szélesebben.",
+   "Lépj hátra a lábaddal, hogy a tested fejtől sarokig egyenes vonalat alkosson."
+  ],
+  "execution": [
+   "Hajlítsd be a könyököd, és engedd a mellkasod, amíg majdnem a földhöz ér.",
+   "A könyököd hátrafelé álljon, ne nyíljon szélesre.",
+   "Told el magad a földtől, amíg a karod ki nem nyúlik."
+  ],
+  "mistakes": [
+   "Belóg vagy felpúposodik a csípőd.",
+   "Fél ismétlések, jóval a föld fölött megállva.",
+   "Előreejted a fejed."
+  ],
+  "cues": [
+   "Test, mint egy deszka",
+   "Mellkas a földhöz"
+  ]
+ },
+ "ex_dumbbell_bench_press": {
+  "name": "Dumbbell Bench Press",
+  "aliases": ["Flat Dumbbell Press", "DB Bench Press", "Kézisúlyzós fekvenyomás", "Fekvenyomás kézisúlyzóval"],
+  "setup": [
+   "Ülj a pad végére, a kézisúlyzók a combodon.",
+   "Dőlj hátra, és vidd a súlyzókat a mellkasod mellé.",
+   "Rögzítsd a lábad, és húzd össze a lapockáidat."
+  ],
+  "execution": [
+   "Nyomd fel a súlyzókat, amíg a karod egyenesen a mellkasod fölött ki nem nyúlik.",
+   "Lassan engedd le őket, amíg a könyököd épp a pad szintje alá ér.",
+   "Az alkarod végig függőleges legyen."
+  ],
+  "mistakes": [
+   "Fent összekoccintod a súlyzókat.",
+   "A könyököd jóval a pad alá esik.",
+   "Hajlított karral ejted le a súlyzókat a földre."
+  ],
+  "cues": [
+   "Alkar függőleges",
+   "Lefelé lassan"
+  ]
+ },
+ "ex_incline_dumbbell_press": {
+  "name": "Incline Dumbbell Press",
+  "aliases": ["Incline DB Press", "Incline Dumbbell Bench Press", "Ferde kézisúlyzós nyomás", "Ferde pados nyomás kézisúlyzóval"],
+  "setup": [
+   "Állítsd a padot 30-45 fokos dőlésre.",
+   "Dőlj hátra, a súlyzók a mellkasod felső része mellett.",
+   "Húzd hátra a lapockáidat a padhoz."
+  ],
+  "execution": [
+   "Nyomd fel a súlyzókat a felső mellkasod fölé.",
+   "Kontrolláltan engedd le őket, amíg nyújtást nem érzel a mellkasodon.",
+   "Tartsd a könyököd kissé a testedhez zárva."
+  ],
+  "mistakes": [
+   "Olyan meredekre állítod a padot, hogy vállból nyomás lesz belőle.",
+   "Homorítasz, és elemeled a derekad a padról."
+  ],
+  "cues": [
+   "Nyomj a kulcscsont fölé",
+   "Lapocka rögzítve"
+  ]
+ },
+ "ex_incline_barbell_bench_press": {
+  "name": "Incline Barbell Bench Press",
+  "aliases": ["Incline Bench Press", "Incline Barbell Press", "Ferde fekvenyomás", "Ferde pados fekvenyomás rúddal"],
+  "setup": [
+   "Állítsd a padot 30-45 fokra, és ülj le úgy, hogy a szemed a rúd alatt legyen.",
+   "Fogd a rudat a vállad szélességénél kicsit szélesebben, és szorítsd össze a lapockáidat.",
+   "Emeld ki a rudat a felső mellkasod fölé."
+  ],
+  "execution": [
+   "Engedd le a rudat a mellkasod tetejére, épp a kulcscsontod alá.",
+   "Nyomd vissza egyenes vonalban, amíg a karod ki nem nyúlik."
+  ],
+  "mistakes": [
+   "Lepattintod a rudat a mellkasodról.",
+   "Felemelkedik a csípőd az ülésről."
+  ],
+  "safety": "Ha bukásig dolgozol, legyen segítőd vagy biztonsági rúd.",
+  "cues": [
+   "Rúd a felső mellkashoz",
+   "Maradj feszes a padon"
+  ]
+ },
+ "ex_machine_chest_press": {
+  "name": "Machine Chest Press",
+  "aliases": ["Seated Chest Press", "Chest Press Machine", "Mellgép", "Gépi mellnyomás", "Ülő mellnyomás"],
+  "setup": [
+   "Állítsd be az ülést úgy, hogy a fogantyúk a mellkasod közepével egy vonalban legyenek.",
+   "Ülj le, a hátad a párnán, és fogd meg a fogantyúkat."
+  ],
+  "execution": [
+   "Nyomd előre a fogantyúkat, amíg a karod majdnem ki nem nyúlik.",
+   "Lassan engedd vissza, amíg nyújtást nem érzel a mellkasodban."
+  ],
+  "mistakes": [
+   "Minden ismétlés végén előregördül a vállad.",
+   "Az ismétlések között lecsapódik a súlyköteg."
+  ],
+  "cues": [
+   "Mellkas kint",
+   "Egyenletesen, kontrolláltan"
+  ]
+ },
+ "ex_cable_crossover": {
+  "name": "Cable Crossover",
+  "aliases": ["Cable Fly", "Standing Cable Fly", "High Cable Crossover", "Kábelkereszt", "Tárogatás csigán", "Kábeles tárogatás"],
+  "setup": [
+   "Állítsd mindkét csigát vállmagasság fölé, és fogj egy-egy fogantyút.",
+   "Lépj egyet előre, és dönts kissé előre a törzsed.",
+   "A könyököd maradjon enyhén hajlítva."
+  ],
+  "execution": [
+   "Hozd le és össze a fogantyúkat széles ívben a csípőd előtt.",
+   "Szorítsd meg egy pillanatra a mellizmod.",
+   "Lassan nyisd ki a karod, amíg nyújtást nem érzel."
+  ],
+  "mistakes": [
+   "Behajlítod a könyököd, és nyomás lesz belőle.",
+   "A törzsedből veszel lendületet."
+  ],
+  "cues": [
+   "Ölelj át egy nagy fát",
+   "Szoríts, aztán nyújts"
+  ]
+ },
+ "ex_dumbbell_fly": {
+  "name": "Dumbbell Fly",
+  "aliases": ["Dumbbell Chest Fly", "Flat Dumbbell Fly", "Tárogatás", "Kézisúlyzós tárogatás", "Tárogatás vízszintes padon"],
+  "setup": [
+   "Feküdj egy sík padra, a súlyzókat tartsd a mellkasod fölött, tenyérrel egymás felé.",
+   "Hajlítsd be kissé a könyököd, és tartsd meg ezt a szöget."
+  ],
+  "execution": [
+   "Nyisd szét a karod széles ívben, amíg nyújtást nem érzel a mellkasodon.",
+   "Hozd vissza a súlyzókat ugyanazon az íven."
+  ],
+  "mistakes": [
+   "Olyan mélyre engeded a súlyzókat, hogy fáj a vállad.",
+   "Teljesen kinyújtod a karod, ami megterheli a könyököt."
+  ],
+  "safety": "Vállmagasságban állj meg a nyújtással, hogy megóvd a vállad elejét.",
+  "cues": [
+   "Laza könyök",
+   "Széles ív"
+  ]
+ },
+ "ex_pec_deck": {
+  "name": "Pec Deck",
+  "aliases": ["Machine Fly", "Pec Deck Fly", "Butterfly Machine", "Pillangógép", "Butterfly", "Gépi tárogatás"],
+  "setup": [
+   "Állítsd be az ülést úgy, hogy a fogantyúk mellmagasságban legyenek.",
+   "Ülj le, a hátad simán a párnán, és fogd meg a fogantyúkat."
+  ],
+  "execution": [
+   "Hozd össze a fogantyúkat a mellkasod előtt.",
+   "Tarts ki és szoríts, majd lassan engedd szét, amíg nyújtást nem érzel."
+  ],
+  "mistakes": [
+   "A kezed a tested mögé megy.",
+   "Kapkodod a visszaengedést."
+  ],
+  "cues": [
+   "Középen szoríts",
+   "Váll lent"
+  ]
+ },
+ "ex_chest_dip": {
+  "name": "Chest Dip",
+  "aliases": ["Dip", "Parallel Bar Dip", "Weighted Dip", "Tolódzkodás mellre", "Korláton tolódzkodás előredőlve", "Súlyos tolódzkodás"],
+  "setup": [
+   "Fogd meg a korlátot, és ugorj fel nyújtott karú támaszba.",
+   "Dönts előre a törzsed, és hajlítsd be kissé a térded."
+  ],
+  "execution": [
+   "Engedd le magad, amíg a vállad kicsit a könyököd alá ér.",
+   "Tartsd meg az előredőlést, és told vissza magad nyújtott karig."
+  ],
+  "mistakes": [
+   "Túl mélyre süllyedsz, és megterheled a vállad.",
+   "Felhúzod a vállad a füled felé."
+  ],
+  "safety": "Olyan mélységben állj meg, amit a vállad fájdalom nélkül bír.",
+  "cues": [
+   "Dőlj előre",
+   "Váll lent"
+  ]
+ },
+ "ex_dumbbell_pullover": {
+  "name": "Dumbbell Pullover",
+  "aliases": ["DB Pullover", "Lying Dumbbell Pullover", "Áthúzás", "Áthúzás kézisúlyzóval", "Pullover"],
+  "setup": [
+   "Feküdj keresztben vagy hosszában egy padra, és tarts egy kézisúlyzót két kézzel a mellkasod fölött.",
+   "A könyököd maradjon enyhén hajlítva."
+  ],
+  "execution": [
+   "Engedd a súlyzót ívben a fejed mögé, amíg nyújtást nem érzel a mellizmodban és a széles hátizmodban.",
+   "Húzd vissza a mellkasod fölé ugyanazon az íven."
+  ],
+  "mistakes": [
+   "Behajlítod a könyököd, és tricepsz nyújtás lesz belőle.",
+   "Homorítasz, hogy messzebbre érj."
+  ],
+  "cues": [
+   "Hosszú kar",
+   "Nyújts, aztán húzz"
+  ]
+ },
+ "ex_incline_push_up": {
+  "name": "Incline Push-Up",
+  "aliases": ["Hands-Elevated Push-Up", "Emelt kezes fekvőtámasz", "Ferde fekvőtámasz", "Fekvőtámasz padon"],
+  "setup": [
+   "Tedd a kezed egy padra, dobozra vagy stabil pultra, a vállad szélességénél kicsit szélesebben.",
+   "Lépj hátra, amíg a tested egyenes vonalat nem alkot."
+  ],
+  "execution": [
+   "Engedd a mellkasod a felület széléig.",
+   "Told vissza magad, amíg a karod ki nem nyúlik."
+  ],
+  "mistakes": [
+   "Belóg a csípőd.",
+   "Túl messze teszed a kezed a vállad elé."
+  ],
+  "cues": [
+   "Egyenes vonal",
+   "Mellkas a pereméig"
+  ]
+ },
+ "ex_knee_push_up": {
+  "name": "Knee Push-Up",
+  "aliases": ["Kneeling Push-Up", "Modified Push-Up", "Térdelő fekvőtámasz", "Női fekvőtámasz", "Fekvőtámasz térdről"],
+  "setup": [
+   "Térdelj le, és tedd a kezed a földre, a vállad szélességénél kicsit szélesebben.",
+   "Helyezkedj előrébb, hogy a tested térdtől fejig egyenes legyen."
+  ],
+  "execution": [
+   "Engedd a mellkasod a föld felé.",
+   "Told vissza magad, amíg a karod ki nem nyúlik."
+  ],
+  "mistakes": [
+   "Csípőben megtörsz az egyenes vonal helyett.",
+   "Lerövidíted a mozgástartományt."
+  ],
+  "cues": [
+   "Térdtől fejig egy vonal"
+  ]
+ },
+ "ex_smith_machine_bench_press": {
+  "name": "Smith Machine Bench Press",
+  "aliases": ["Smith Bench Press", "Fekvenyomás Smith-gépen", "Smith fekvenyomás"],
+  "setup": [
+   "Tegyél egy sík padot a rúd alá úgy, hogy a mellkasod közepével egy vonalba essen.",
+   "Feküdj le, fogd a rudat a vállad szélességénél kicsit szélesebben, és rögzítsd a lapockáidat.",
+   "Állítsd a biztonsági ütközőket épp a rúd legalsó pontja alá.",
+   "Akaszd ki a rudat elforgatással."
+  ],
+  "execution": [
+   "Engedd le a rudat a mellkasod közepére.",
+   "Nyomd vissza, amíg a karod ki nem nyúlik."
+  ],
+  "mistakes": [
+   "Úgy állítod a padot, hogy a rúd a nyakadra vagy a hasadra érkezik.",
+   "Elfelejted beállítani a biztonsági ütközőket."
+  ],
+  "cues": [
+   "Mellkas közepe",
+   "Könyök 45 fokban"
+  ]
+ },
+ "ex_decline_push_up": {
+  "name": "Decline Push-Up",
+  "aliases": ["Feet-Elevated Push-Up", "Emelt lábas fekvőtámasz", "Fekvőtámasz lábbal a padon"],
+  "setup": [
+   "Tedd a lábad egy padra vagy dobozra, a kezed a földre a vállad alá.",
+   "Feszíts, hogy a tested egyenes vonalat alkosson."
+  ],
+  "execution": [
+   "Engedd a mellkasod a föld felé.",
+   "Told vissza magad, amíg a karod ki nem nyúlik."
+  ],
+  "mistakes": [
+   "Belóg a derekad.",
+   "Olyan magasra teszed a lábad, hogy vállból nyomás lesz belőle."
+  ],
+  "cues": [
+   "Csípő egy vonalban",
+   "Teljes kinyújtás"
+  ]
+ },
+ "ex_wide_grip_push_up": {
+  "name": "Wide-Grip Push-Up",
+  "aliases": ["Wide Push-Up", "Széles fekvőtámasz", "Széles kéztartású fekvőtámasz"],
+  "setup": [
+   "Tedd a kezed kb. másfél vállszélességre egymástól.",
+   "Lépj hátra egyenes plankbe."
+  ],
+  "execution": [
+   "Engedd a mellkasod a föld felé.",
+   "Told vissza magad, a tested egyenes marad."
+  ],
+  "mistakes": [
+   "Olyan szélesre teszed a kezed, hogy fáj a vállad.",
+   "Belóg a csípőd."
+  ],
+  "cues": [
+   "Széles kéz, teljes mélység"
+  ]
+ },
+ "ex_decline_barbell_bench_press": {
+  "name": "Decline Barbell Bench Press",
+  "aliases": ["Decline Bench Press", "Negatív fekvenyomás", "Fekvenyomás negatív padon"],
+  "setup": [
+   "Akaszd a lábad a negatív pad párnái alá, és dőlj hátra.",
+   "Fogd a rudat a vállad szélességénél kicsit szélesebben, és emeld ki segítséggel vagy óvatosan."
+  ],
+  "execution": [
+   "Engedd le a rudat a mellkasod alsó részére.",
+   "Nyomd vissza, amíg a karod ki nem nyúlik."
+  ],
+  "mistakes": [
+   "Lepattintod a rudat a mellkasodról.",
+   "Egyedül, kontroll nélkül emeled ki."
+  ],
+  "safety": "Dolgozz segítővel; negatív padon nehéz kijönni a beragadt rúd alól.",
+  "cues": [
+   "Rúd az alsó mellkashoz"
+  ]
+ },
+ "ex_machine_incline_chest_press": {
+  "name": "Machine Incline Chest Press",
+  "aliases": ["Incline Chest Press Machine", "Incline Machine Press", "Ferde mellgép", "Gépi ferde nyomás"],
+  "setup": [
+   "Állítsd be az ülést úgy, hogy a fogantyúk a felső mellkasod magasságából induljanak.",
+   "Dőlj hátra a párnának, és fogd meg a fogantyúkat."
+  ],
+  "execution": [
+   "Nyomd a fogantyúkat felfelé és előre, amíg a karod majdnem ki nem nyúlik.",
+   "Lassan térj vissza a kiinduló helyzetbe."
+  ],
+  "mistakes": [
+   "Előretolod a fejed és a vállad a párnáról.",
+   "Rugóztatod a súlyköteget."
+  ],
+  "cues": [
+   "A felső mell nyom"
+  ]
+ },
+ "ex_low_to_high_cable_fly": {
+  "name": "Low-to-High Cable Fly",
+  "aliases": ["Low Cable Fly", "Upward Cable Fly", "Alulról felfelé tárogatás", "Alsó csigás tárogatás"],
+  "setup": [
+   "Állítsd mindkét csigát a legalsó állásba, és fogj egy-egy fogantyút.",
+   "Lépj előre lépőállásba, a könyököd enyhén hajlítva."
+  ],
+  "execution": [
+   "Hozd fel és össze a kezed íves mozgással a felső mellkasod magasságáig.",
+   "Lassan engedd vissza ugyanazon az úton."
+  ],
+  "mistakes": [
+   "Vállból emelsz, és felhúzod a vállad.",
+   "Behajlítod a karod, mint egy bicepszhajlításnál."
+  ],
+  "cues": [
+   "Merítsd fel és be"
+  ]
+ },
+ "ex_incline_smith_machine_press": {
+  "name": "Incline Smith Machine Press",
+  "aliases": ["Smith Incline Press", "Ferde nyomás Smith-gépen", "Smith ferde fekvenyomás"],
+  "setup": [
+   "Tegyél ferde padot a rúd alá úgy, hogy a felső mellkasoddal egy vonalba essen.",
+   "Állítsd a biztonsági ütközőket épp a rúd legalsó pontja alá.",
+   "Dőlj hátra, fogd a rudat a vállad szélességénél kicsit szélesebben, és akaszd ki."
+  ],
+  "execution": [
+   "Engedd le a rudat a felső mellkasodra.",
+   "Nyomd vissza, amíg a karod ki nem nyúlik."
+  ],
+  "mistakes": [
+   "A nyakadig engeded a rudat.",
+   "Nem állítod be a biztonsági ütközőket."
+  ],
+  "cues": [
+   "Rudat a felső mellkasra"
+  ]
+ },
+ "ex_incline_dumbbell_fly": {
+  "name": "Incline Dumbbell Fly",
+  "aliases": ["Incline DB Fly", "Ferde tárogatás", "Tárogatás ferde padon"],
+  "setup": [
+   "Állítsd a padot kb. 30 fokra, és dőlj hátra, a súlyzók a mellkasod fölött.",
+   "A könyököd maradjon enyhén hajlítva."
+  ],
+  "execution": [
+   "Nyisd szét a karod széles ívben, amíg nyújtást nem érzel a felső mellkasodban.",
+   "Hozd vissza a súlyzókat a mellkasod fölé."
+  ],
+  "mistakes": [
+   "Túl mélyre engedsz, és megterheled a vállad.",
+   "Nyomod a súlyt ahelyett, hogy átölelnéd."
+  ],
+  "cues": [
+   "Puha könyök",
+   "Nyújtsd a felső mellet"
+  ]
+ },
+ "ex_clap_push_up": {
+  "name": "Clap Push-Up",
+  "aliases": ["Plyometric Clap Push-Up", "Tapsos fekvőtámasz", "Tapsolós fekvőtámasz"],
+  "setup": [
+   "Indulj erős fekvőtámasz helyzetből.",
+   "Feszítsd meg a törzsed, hogy a tested a levegőben is egyenes maradjon."
+  ],
+  "execution": [
+   "Ereszkedj gyorsan, majd told el magad olyan erővel, hogy a kezed elemelkedjen a földtől.",
+   "Tapsolj egyet, és érkezz puha könyökkel.",
+   "Ha kell, rendezd magad a következő ismétlés előtt."
+  ],
+  "mistakes": [
+   "Zárt könyökkel érkezel.",
+   "Érkezéskor belóg a csípőd."
+  ],
+  "safety": "Előbb a robbanékony fekvőtámaszt sajátítsd el, és állj meg, ha az érkezésed pontatlanná válik.",
+  "cues": [
+   "Gyorsan told",
+   "Puhán érkezz"
+  ]
+ },
+ "ex_band_chest_press": {
+  "name": "Band Chest Press",
+  "aliases": ["Resistance Band Chest Press", "Banded Chest Press", "Gumiszalagos mellnyomás", "Mellnyomás gumival"],
+  "setup": [
+   "Rögzítsd a gumiszalagot magad mögött mellmagasságban, és fogd a két végét.",
+   "Lépj előre, amíg a gumi megfeszül, és állj lépőállásba."
+  ],
+  "execution": [
+   "Nyomd előre a kezed, amíg a karod ki nem nyúlik.",
+   "Lassan engedd vissza, amíg a kezed a mellkasod mellé ér."
+  ],
+  "mistakes": [
+   "Előredőlsz a törzseddel, hogy befejezd az ismétlést.",
+   "Hagyod visszacsapni a gumit."
+  ],
+  "cues": [
+   "Nyomj egyenesen előre",
+   "Lassú visszaút"
+  ]
+ },
+ "ex_explosive_push_up": {
+  "name": "Explosive Push-Up",
+  "aliases": ["Plyo Push-Up", "Plyometric Push-Up", "Robbanékony fekvőtámasz", "Plyo fekvőtámasz"],
+  "setup": [
+   "Indulj fekvőtámasz helyzetből, a kezed a vállad alatt.",
+   "Feszítsd meg a törzsed, hogy a tested egyenes maradjon."
+  ],
+  "execution": [
+   "Ereszkedj kontrolláltan, majd told fel magad olyan gyorsan, hogy a kezed elemelkedjen a földtől.",
+   "Érkezz puhán, és rögtön menj a következő ismétlésbe."
+  ],
+  "mistakes": [
+   "Középen megtörik a tested.",
+   "Keményen érkezel nyújtott karra."
+  ],
+  "cues": [
+   "Gyorsan fel",
+   "Puha érkezés"
+  ]
+ },
+ "ex_cable_chest_press": {
+  "name": "Cable Chest Press",
+  "aliases": ["Standing Cable Press", "Csigás mellnyomás", "Álló mellnyomás csigán"],
+  "setup": [
+   "Állítsd a csigákat mellmagasságba, és fogj egy-egy fogantyút.",
+   "Lépj előre lépőállásba, a fogantyúk a mellkasod mellett."
+  ],
+  "execution": [
+   "Nyomd a fogantyúkat előre és kissé össze, amíg a karod ki nem nyúlik.",
+   "Lassan térj vissza a kiinduló helyzetbe."
+  ],
+  "mistakes": [
+   "Előredőlsz, hogy megmozdítsd a súlyt.",
+   "A könyököd vállmagasság fölé emelkedik."
+  ],
+  "cues": [
+   "Feszíts és nyomj"
+  ]
+ },
+ "ex_weighted_push_up": {
+  "name": "Weighted Push-Up",
+  "aliases": ["Plate Push-Up", "Súlyos fekvőtámasz", "Fekvőtámasz tárcsával"],
+  "setup": [
+   "Helyezkedj fekvőtámasz helyzetbe.",
+   "Egy társ tegyen egy tárcsát laposan a hátad felső részére, vagy vegyél fel súlymellényt."
+  ],
+  "execution": [
+   "Engedd a mellkasod a földig, a terhelés maradjon stabil.",
+   "Told vissza magad, amíg a karod ki nem nyúlik."
+  ],
+  "mistakes": [
+   "A plusz súly alatt belóg a csípőd.",
+   "A tárcsa a nyakad felé csúszik."
+  ],
+  "cues": [
+   "Maradj merev",
+   "Teljes tartomány"
+  ]
+ },
+ "ex_decline_dumbbell_press": {
+  "name": "Decline Dumbbell Press",
+  "aliases": ["Decline DB Press", "Negatív kézisúlyzós nyomás", "Negatív fekvenyomás kézisúlyzóval"],
+  "setup": [
+   "Akaszd a lábad a negatív pad párnái alá, mindkét combodon egy kézisúlyzó.",
+   "Dőlj hátra, és vidd a súlyzókat az alsó mellkasodhoz."
+  ],
+  "execution": [
+   "Nyomd fel a súlyzókat, amíg a karod ki nem nyúlik.",
+   "Lassan engedd le őket az alsó mellkasod mellé."
+  ],
+  "mistakes": [
+   "Az arcod felé vándorolnak a súlyzók.",
+   "Kapkodod a leengedést."
+  ],
+  "cues": [
+   "Nyomj az alsó mell fölé"
+  ]
+ },
+ "ex_dumbbell_floor_press": {
+  "name": "Dumbbell Floor Press",
+  "aliases": ["DB Floor Press", "Földön nyomás kézisúlyzóval", "Kézisúlyzós floor press"],
+  "setup": [
+   "Feküdj hanyatt behajlított térddel, mindkét kezedben egy kézisúlyzó.",
+   "Fektesd a felkarod a földre, kb. 45 fokban a testedtől."
+  ],
+  "execution": [
+   "Nyomd fel a súlyzókat, amíg a karod ki nem nyúlik.",
+   "Engedd le őket, amíg a felkarod finoman a földhöz ér, majd nyomj újra."
+  ],
+  "mistakes": [
+   "Lepattintod a könyököd a földről.",
+   "Egyenesen oldalra nyitod a könyököd."
+  ],
+  "cues": [
+   "Állj meg a földön"
+  ]
+ },
+ "ex_dumbbell_squeeze_press": {
+  "name": "Dumbbell Squeeze Press",
+  "aliases": ["Hex Press", "Crush Press", "Szorításos nyomás", "Összeszorított kézisúlyzós nyomás"],
+  "setup": [
+   "Feküdj egy sík padra, és tarts két összeérő kézisúlyzót a mellkasod fölött, tenyérrel egymás felé.",
+   "Nyomd erősen egymásnak a súlyzókat."
+  ],
+  "execution": [
+   "Engedd le a súlyzókat a mellkasodhoz, miközben összeszorítod őket.",
+   "Nyomd vissza úgy, hogy ne váljanak szét."
+  ],
+  "mistakes": [
+   "Szétcsúsznak a súlyzók.",
+   "Túl nehéz súlyzókat használsz ahhoz, hogy együtt tartsd őket."
+  ],
+  "cues": [
+   "Végig szoríts"
+  ]
+ },
+ "ex_barbell_floor_press": {
+  "name": "Barbell Floor Press",
+  "aliases": ["Floor Press", "Földön nyomás rúddal", "Rudas floor press"],
+  "setup": [
+   "Tedd a rudat az állványba olyan magasra, hogy a földön fekve elérd.",
+   "Feküdj alá behajlított térddel, és fogd a rudat a vállad szélességénél kicsit szélesebben."
+  ],
+  "execution": [
+   "Engedd le a rudat, amíg a felkarod a földön nem nyugszik.",
+   "Tarts egy rövid szünetet, majd nyomd vissza a rudat."
+  ],
+  "mistakes": [
+   "Lepattintod a könyököd a földről.",
+   "Az arcod felé vándorol a rúd."
+  ],
+  "cues": [
+   "Szünet, aztán nyomás"
+  ]
+ },
+ "ex_band_chest_fly": {
+  "name": "Band Chest Fly",
+  "aliases": ["Resistance Band Fly", "Gumiszalagos tárogatás", "Tárogatás gumival"],
+  "setup": [
+   "Rögzítsd a gumiszalagot magad mögött mellmagasságban, és fogd a két végét.",
+   "Lépj előre, amíg a gumi megfeszül, nyitott karral, laza könyökkel."
+  ],
+  "execution": [
+   "Hozd össze a kezed a mellkasod előtt széles ívben.",
+   "Lassan nyisd vissza a karod a kiinduló helyzetbe."
+  ],
+  "mistakes": [
+   "Behajlítod a könyököd, és nyomás lesz belőle.",
+   "Hagyod, hogy a gumi a tested mögé húzza a karod."
+  ],
+  "cues": [
+   "Széles ív, laza könyök"
+  ]
+ },
+ "ex_suspension_trainer_chest_press": {
+  "name": "Suspension Trainer Chest Press",
+  "aliases": ["TRX Chest Press", "TRX mellnyomás", "TRX fekvőtámasz"],
+  "setup": [
+   "Fordíts hátat a rögzítési pontnak, és tartsd a fogantyúkat mellmagasságban.",
+   "Lépj hátrébb a lábaddal, hogy előredőlj, egyenes testtel."
+  ],
+  "execution": [
+   "Hajlítsd be a könyököd, és engedd a mellkasod a fogantyúk közé.",
+   "Told vissza magad nyújtott karig úgy, hogy a hevederek ne dörzsöljék a karod."
+  ],
+  "mistakes": [
+   "Belóg a csípőd.",
+   "Szélesre szétcsúsznak a fogantyúk."
+  ],
+  "cues": [
+   "Végig plank",
+   "Könyököt hátra"
+  ]
+ },
+ "ex_archer_push_up": {
+  "name": "Archer Push-Up",
+  "aliases": ["Íjász fekvőtámasz", "Archer fekvőtámasz"],
+  "setup": [
+   "Tedd nagyon szélesre a kezed fekvőtámasz helyzetben.",
+   "Tartsd a tested egyenesen fejtől sarokig."
+  ],
+  "execution": [
+   "Ereszkedj az egyik kezed felé, miközben a másik karod majdnem nyújtva marad.",
+   "Told vissza magad középre, majd ismételd a másik oldalon."
+  ],
+  "mistakes": [
+   "Elcsavarod a csípőd.",
+   "Mindkét karodat egyformán hajlítod, így széles fekvőtámasz lesz belőle."
+  ],
+  "cues": [
+   "Dolgozó kar hajlik, segítő kar nyújtva"
+  ]
+ },
+ "ex_ring_dip": {
+  "name": "Ring Dip",
+  "aliases": ["Gyűrűs tolódzkodás", "Tolódzkodás gyűrűn"],
+  "setup": [
+   "Állítsd a gyűrűket kb. csípőmagasságba, és ugorj fel nyújtott karú támaszba.",
+   "Szorítsd a gyűrűket az oldaladhoz, és fordítsd a tenyered kissé előre."
+  ],
+  "execution": [
+   "Engedd le magad, amíg a vállad épp a könyököd alá ér, a gyűrűk a testedhez közel.",
+   "Told vissza magad zárt karú támaszba."
+  ],
+  "mistakes": [
+   "Eltávolodnak a gyűrűk a testedtől.",
+   "Túl mélyre ereszkedsz, mielőtt a vállad készen állna rá."
+  ],
+  "safety": "Előbb építs ki stabil gyűrűs támaszt és biztos korláttolódzkodást, csak utána próbáld gyűrűn.",
+  "cues": [
+   "Gyűrűk a testhez közel"
+  ]
+ },
+ "ex_scapular_push_up": {
+  "name": "Scapular Push-Up",
+  "aliases": ["Serratus Push-Up", "Push-Up Plus", "Lapockás fekvőtámasz", "Lapocka-fekvőtámasz"],
+  "setup": [
+   "Helyezkedj fekvőtámasz helyzetbe nyújtott karral.",
+   "Tedd a kezed a vállad alá, és feszítsd meg a törzsed."
+  ],
+  "execution": [
+   "Zárt karral hagyd a mellkasod süllyedni, hogy a lapockáid összezáródjanak.",
+   "Told el a földet, hogy a felső hátad kipúposodjon és a lapockáid széttávolodjanak."
+  ],
+  "mistakes": [
+   "Behajlítod a könyököd.",
+   "Belóg a csípőd."
+  ],
+  "cues": [
+   "Kar zárva",
+   "Csak a lapocka mozog"
+  ]
+ },
+ "ex_ring_push_up": {
+  "name": "Ring Push-Up",
+  "aliases": ["Gyűrűs fekvőtámasz", "Fekvőtámasz gyűrűn"],
+  "setup": [
+   "Állítsd a gyűrűket néhány centire a föld fölé, és fogd meg őket fekvőtámasz helyzetben.",
+   "Tartsd a gyűrűket a vállad alatt."
+  ],
+  "execution": [
+   "Engedd a mellkasod a gyűrűk közé, miközben stabilan tartod őket.",
+   "Told vissza magad, és fent fordítsd a tenyered kissé előre."
+  ],
+  "mistakes": [
+   "Oldalra kicsúsznak a gyűrűk.",
+   "Belóg a csípőd."
+  ],
+  "cues": [
+   "Gyűrű stabil, test egyenes"
+  ]
+ },
+ "ex_svend_press": {
+  "name": "Svend Press",
+  "aliases": ["Plate Squeeze Press", "Plate Press", "Tárcsanyomás", "Tárcsás szorító nyomás"],
+  "setup": [
+   "Állj egyenesen, csípőszéles terpeszben.",
+   "Szoríts össze két kis tárcsát a tenyereid között mellmagasságban."
+  ],
+  "execution": [
+   "Szorítsd erősen a tárcsákat, és told őket egyenesen előre, amíg a karod ki nem nyúlik.",
+   "Hozd vissza őket a mellkasodhoz úgy, hogy közben nem lazítasz a szorításon."
+  ],
+  "mistakes": [
+   "Ismétlés közben elengeded a szorítást.",
+   "Hátradőlsz."
+  ],
+  "cues": [
+   "Préseld össze a tárcsákat"
+  ]
+ },
+ "ex_one_arm_push_up": {
+  "name": "One-Arm Push-Up",
+  "aliases": ["Egykezes fekvőtámasz", "Egykaros fekvőtámasz"],
+  "setup": [
+   "Tedd a lábad a csípődnél szélesebbre, és az egyik kezed a mellkasod alá.",
+   "A másik kezed tedd a hátad mögé, és feszíts erősen."
+  ],
+  "execution": [
+   "Engedd a mellkasod a föld felé elcsavarodás nélkül.",
+   "Told vissza magad nyújtott karig."
+  ],
+  "mistakes": [
+   "A föld felé fordul a csípőd.",
+   "Lerövidíted a mozgástartományt."
+  ],
+  "cues": [
+   "Csípő egyenesen",
+   "Feszíts meg mindent"
+  ]
+ },
+ "ex_suspension_trainer_fly": {
+  "name": "Suspension Trainer Fly",
+  "aliases": ["TRX Fly", "TRX tárogatás", "Hevederes tárogatás"],
+  "setup": [
+   "Fordíts hátat a rögzítési pontnak, és tartsd a fogantyúkat a mellkasod előtt nyújtott karral.",
+   "Dőlj előre egyenes testtel."
+  ],
+  "execution": [
+   "Nyisd szélesre a karod íves mozgással, miközben a mellkasod előremegy.",
+   "Szorítsd a mellizmod, hogy visszahozd a fogantyúkat."
+  ],
+  "mistakes": [
+   "Túlságosan behajlítod a könyököd.",
+   "Olyan szélesre nyitsz, hogy túlnyújtod a vállad."
+  ],
+  "safety": "Kezdd kis dőléssel; ez a gyakorlat erősen terheli a vállat.",
+  "cues": [
+   "Ölelj, aztán lassan nyiss"
+  ]
+ },
+ "ex_pseudo_planche_push_up": {
+  "name": "Pseudo Planche Push-Up",
+  "aliases": ["Pszeudo planche fekvőtámasz", "Planche fekvőtámasz"],
+  "setup": [
+   "Tedd a kezed a derekad mellé, az ujjaid kifelé fordítva.",
+   "Dönts a vállad előre a kezed elé, és zárd egyenesre a tested."
+  ],
+  "execution": [
+   "Engedd a mellkasod a föld felé, az előredőlést megtartva.",
+   "Told vissza magad úgy, hogy nem veszíted el a dőlést."
+  ],
+  "mistakes": [
+   "Visszacsúszik a vállad a kezed fölé.",
+   "Belóg a csípőd."
+  ],
+  "safety": "Lassan építkezz; az előredőlés erősen terheli a csuklót és a könyököt.",
+  "cues": [
+   "Váll a kéz előtt"
+  ]
+ },
+ "ex_seated_cable_fly": {
+  "name": "Seated Cable Fly",
+  "aliases": ["Seated Cable Chest Fly", "Ülő tárogatás csigán", "Ülő kábeles tárogatás"],
+  "setup": [
+   "Állíts egy padot függőlegesre két vállmagasságú csiga közé.",
+   "Ülj le, a hátad a párnán, és fogj egy-egy fogantyút enyhén hajlított könyökkel."
+  ],
+  "execution": [
+   "Hozd össze a fogantyúkat széles ívben a mellkasod előtt.",
+   "Lassan nyisd ki a karod, amíg nyújtást nem érzel a mellkasodon."
+  ],
+  "mistakes": [
+   "Behajlítod a könyököd, és nyomás lesz belőle.",
+   "Előregördül a vállad."
+  ],
+  "cues": [
+   "Öleld át a nagy fát"
+  ]
+ }
+}

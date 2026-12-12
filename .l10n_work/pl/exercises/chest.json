@@ -1,0 +1,1010 @@
+{
+ "ex_barbell_bench_press": {
+  "name": "Barbell Bench Press",
+  "aliases": [
+   "Bench Press",
+   "Flat Bench Press",
+   "Flat Barbell Bench",
+   "Wyciskanie sztangi leżąc",
+   "Wyciskanie na ławce płaskiej"
+  ],
+  "setup": [
+   "Połóż się na ławce, z oczami pod gryfem.",
+   "Postaw stopy płasko na podłodze i ściągnij łopatki.",
+   "Chwyć sztangę nieco szerzej niż barki i zdejmij ją nad klatkę."
+  ],
+  "execution": [
+   "Opuść sztangę pod kontrolą do środka klatki.",
+   "Trzymaj łokcie pod kątem około 45 stopni od tułowia.",
+   "Wypchnij sztangę w górę i lekko w stronę twarzy, do prostych rąk."
+  ],
+  "mistakes": [
+   "Odbijanie sztangi od klatki.",
+   "Rozkładanie łokci prosto na boki.",
+   "Odrywanie bioder od ławki."
+  ],
+  "safety": "Gdy pracujesz blisko upadku mięśniowego, miej asekuranta lub ustaw zabezpieczenia.",
+  "cues": [
+   "Łopatki do tyłu i w dół",
+   "Dotknij i wypchnij"
+  ]
+ },
+ "ex_push_up": {
+  "name": "Push-Up",
+  "aliases": [
+   "Press-Up",
+   "Floor Push-Up",
+   "Pompki",
+   "Pompki klasyczne"
+  ],
+  "setup": [
+   "Połóż dłonie na podłodze nieco szerzej niż barki.",
+   "Cofnij stopy, tak by ciało tworzyło prostą linię od głowy do pięt."
+  ],
+  "execution": [
+   "Ugnij łokcie i opuść klatkę, aż prawie dotknie podłogi.",
+   "Prowadź łokcie skośnie do tyłu, nie szeroko na boki.",
+   "Odepchnij się od podłogi do prostych rąk."
+  ],
+  "mistakes": [
+   "Opadające albo wypięte w górę biodra.",
+   "Połowiczne powtórzenia, kończone wysoko nad podłogą.",
+   "Opuszczanie głowy."
+  ],
+  "cues": [
+   "Ciało jak deska",
+   "Klatka do podłogi"
+  ]
+ },
+ "ex_dumbbell_bench_press": {
+  "name": "Dumbbell Bench Press",
+  "aliases": [
+   "Flat Dumbbell Press",
+   "DB Bench Press",
+   "Wyciskanie hantli leżąc",
+   "Wyciskanie hantli na ławce płaskiej"
+  ],
+  "setup": [
+   "Usiądź na końcu ławki z hantlami opartymi na udach.",
+   "Połóż się i sprowadź hantle po bokach klatki.",
+   "Ustaw stopy i ściągnij łopatki."
+  ],
+  "execution": [
+   "Wypchnij hantle w górę do prostych rąk nad klatką.",
+   "Powoli opuść je, aż łokcie zejdą tuż poniżej ławki.",
+   "Przez cały ruch trzymaj przedramiona w pionie."
+  ],
+  "mistakes": [
+   "Stukanie hantlami o siebie na górze.",
+   "Opuszczanie łokci daleko poniżej ławki.",
+   "Rzucanie hantli na podłogę na ugiętych rękach."
+  ],
+  "cues": [
+   "Przedramiona w pionie",
+   "Powoli w dół"
+  ]
+ },
+ "ex_incline_dumbbell_press": {
+  "name": "Incline Dumbbell Press",
+  "aliases": [
+   "Incline DB Press",
+   "Incline Dumbbell Bench Press",
+   "Wyciskanie hantli na skosie",
+   "Wyciskanie hantli na ławce skośnej"
+  ],
+  "setup": [
+   "Ustaw ławkę pod kątem 30–45 stopni.",
+   "Oprzyj się, z hantlami po bokach górnej części klatki.",
+   "Dociśnij ściągnięte łopatki do ławki."
+  ],
+  "execution": [
+   "Wypchnij hantle nad górną część klatki.",
+   "Opuść je pod kontrolą, aż poczujesz rozciągnięcie w klatce.",
+   "Trzymaj łokcie lekko przy ciele."
+  ],
+  "mistakes": [
+   "Tak stromo ustawiona ławka, że ruch staje się wyciskaniem na barki.",
+   "Odrywanie odcinka lędźwiowego od ławki."
+  ],
+  "cues": [
+   "Wyciskaj nad obojczyki",
+   "Łopatki dociśnięte"
+  ]
+ },
+ "ex_incline_barbell_bench_press": {
+  "name": "Incline Barbell Bench Press",
+  "aliases": [
+   "Incline Bench Press",
+   "Incline Barbell Press",
+   "Wyciskanie sztangi na skosie",
+   "Wyciskanie na ławce skośnej dodatniej"
+  ],
+  "setup": [
+   "Ustaw ławkę pod kątem 30–45 stopni i usiądź z oczami pod gryfem.",
+   "Chwyć nieco szerzej niż barki i ściągnij łopatki.",
+   "Zdejmij sztangę nad górną część klatki."
+  ],
+  "execution": [
+   "Opuść sztangę na górę klatki, tuż pod obojczyki.",
+   "Wypchnij ją w linii prostej do pełnego wyprostu rąk."
+  ],
+  "mistakes": [
+   "Odbijanie sztangi od klatki.",
+   "Odrywanie bioder od siedziska."
+  ],
+  "safety": "Gdy pracujesz blisko upadku mięśniowego, miej asekuranta lub ustaw zabezpieczenia.",
+  "cues": [
+   "Sztanga na górę klatki",
+   "Ciało spięte na ławce"
+  ]
+ },
+ "ex_machine_chest_press": {
+  "name": "Machine Chest Press",
+  "aliases": [
+   "Seated Chest Press",
+   "Chest Press Machine",
+   "Wyciskanie na maszynie",
+   "Wyciskanie siedząc na maszynie"
+  ],
+  "setup": [
+   "Ustaw siedzisko tak, żeby uchwyty były na wysokości środka klatki.",
+   "Usiądź z plecami przy oparciu i chwyć uchwyty."
+  ],
+  "execution": [
+   "Wypchnij uchwyty do przodu, aż ręce będą prawie proste.",
+   "Powoli wróć, aż poczujesz rozciągnięcie w klatce."
+  ],
+  "mistakes": [
+   "Wysuwanie barków do przodu na końcu każdego powtórzenia.",
+   "Stukanie stosem ciężarów między powtórzeniami."
+  ],
+  "cues": [
+   "Klatka w górę",
+   "Płynnie i pod kontrolą"
+  ]
+ },
+ "ex_cable_crossover": {
+  "name": "Cable Crossover",
+  "aliases": [
+   "Cable Fly",
+   "Standing Cable Fly",
+   "High Cable Crossover",
+   "Krzyżowanie linek wyciągu",
+   "Brama",
+   "Rozpiętki na bramie"
+  ],
+  "setup": [
+   "Ustaw oba wyciągi powyżej wysokości barków i chwyć po uchwycie w każdą dłoń.",
+   "Zrób krok w przód i lekko pochyl tułów.",
+   "Trzymaj łokcie lekko ugięte."
+  ],
+  "execution": [
+   "Sprowadź uchwyty szerokim łukiem w dół, do siebie, przed biodra.",
+   "Na chwilę spnij klatkę.",
+   "Powoli rozłóż ręce, aż poczujesz rozciągnięcie."
+  ],
+  "mistakes": [
+   "Uginanie łokci, przez co ruch staje się wyciskaniem.",
+   "Pomaganie sobie zamachem tułowia."
+  ],
+  "cues": [
+   "Obejmij wielkie drzewo",
+   "Spnij i rozciągnij"
+  ]
+ },
+ "ex_dumbbell_fly": {
+  "name": "Dumbbell Fly",
+  "aliases": [
+   "Dumbbell Chest Fly",
+   "Flat Dumbbell Fly",
+   "Rozpiętki z hantlami",
+   "Rozpiętki na ławce płaskiej"
+  ],
+  "setup": [
+   "Połóż się na płaskiej ławce, trzymając hantle nad klatką, dłonie zwrócone do siebie.",
+   "Lekko ugnij łokcie i utrzymuj ten kąt."
+  ],
+  "execution": [
+   "Rozkładaj ręce szerokim łukiem, aż poczujesz rozciągnięcie w klatce.",
+   "Unieś hantle z powrotem po tym samym łuku."
+  ],
+  "mistakes": [
+   "Opuszczanie hantli tak nisko, że bolą barki.",
+   "Całkowite prostowanie rąk, które przeciąża łokcie."
+  ],
+  "safety": "Kończ rozciąganie na wysokości barków, żeby chronić przód barku.",
+  "cues": [
+   "Miękkie łokcie",
+   "Szeroki łuk"
+  ]
+ },
+ "ex_pec_deck": {
+  "name": "Pec Deck",
+  "aliases": [
+   "Machine Fly",
+   "Pec Deck Fly",
+   "Butterfly Machine",
+   "Butterfly",
+   "Rozpiętki na maszynie"
+  ],
+  "setup": [
+   "Ustaw siedzisko tak, żeby uchwyty były na wysokości klatki.",
+   "Usiądź z plecami płasko przy oparciu i chwyć uchwyty."
+  ],
+  "execution": [
+   "Złącz uchwyty przed klatką.",
+   "Zatrzymaj ruch i spnij klatkę, potem powoli rozłóż ręce do rozciągnięcia."
+  ],
+  "mistakes": [
+   "Cofanie dłoni za linię ciała.",
+   "Pośpiech w powrocie."
+  ],
+  "cues": [
+   "Spnij na środku",
+   "Barki w dół"
+  ]
+ },
+ "ex_chest_dip": {
+  "name": "Chest Dip",
+  "aliases": [
+   "Dip",
+   "Parallel Bar Dip",
+   "Weighted Dip",
+   "Pompki na poręczach na klatkę",
+   "Dipy na klatkę"
+  ],
+  "setup": [
+   "Chwyć poręcze i wskocz do podporu na prostych rękach.",
+   "Pochyl tułów do przodu i lekko ugnij kolana."
+  ],
+  "execution": [
+   "Opuść się, aż barki będą nieco poniżej łokci.",
+   "Utrzymaj pochylenie i wypchnij się do prostych rąk."
+  ],
+  "mistakes": [
+   "Schodzenie za głęboko i przeciążanie barków.",
+   "Unoszenie barków do uszu."
+  ],
+  "safety": "Kończ ruch w dół na głębokości, którą barki znoszą bez bólu.",
+  "cues": [
+   "Pochyl się",
+   "Barki w dół"
+  ]
+ },
+ "ex_dumbbell_pullover": {
+  "name": "Dumbbell Pullover",
+  "aliases": [
+   "DB Pullover",
+   "Lying Dumbbell Pullover",
+   "Przenoszenie hantla za głowę",
+   "Pullover z hantlem"
+  ],
+  "setup": [
+   "Połóż się w poprzek lub wzdłuż ławki, trzymając jeden hantel oburącz nad klatką.",
+   "Trzymaj łokcie lekko ugięte."
+  ],
+  "execution": [
+   "Opuść hantel łukiem za głowę, aż poczujesz rozciągnięcie klatki i najszerszych.",
+   "Przenieś go z powrotem nad klatkę po tym samym łuku."
+  ],
+  "mistakes": [
+   "Uginanie łokci, przez co ruch staje się prostowaniem na triceps.",
+   "Wyginanie odcinka lędźwiowego, żeby sięgnąć dalej."
+  ],
+  "cues": [
+   "Długie ręce",
+   "Rozciągnij, potem ciągnij"
+  ]
+ },
+ "ex_incline_push_up": {
+  "name": "Incline Push-Up",
+  "aliases": [
+   "Hands-Elevated Push-Up",
+   "Pompki na podwyższeniu",
+   "Pompki z rękami na ławce"
+  ],
+  "setup": [
+   "Połóż dłonie na ławce, skrzyni lub stabilnym blacie, nieco szerzej niż barki.",
+   "Cofaj stopy, aż ciało utworzy prostą linię."
+  ],
+  "execution": [
+   "Opuść klatkę do krawędzi podparcia.",
+   "Wypchnij się z powrotem do prostych rąk."
+  ],
+  "mistakes": [
+   "Opadające biodra.",
+   "Dłonie postawione za daleko przed barkami."
+  ],
+  "cues": [
+   "Prosta linia",
+   "Klatka do krawędzi"
+  ]
+ },
+ "ex_knee_push_up": {
+  "name": "Knee Push-Up",
+  "aliases": [
+   "Kneeling Push-Up",
+   "Modified Push-Up",
+   "Pompki na kolanach",
+   "Pompki z kolan"
+  ],
+  "setup": [
+   "Uklęknij i połóż dłonie na podłodze nieco szerzej niż barki.",
+   "Przesuń się do przodu, tak by ciało było proste od kolan do głowy."
+  ],
+  "execution": [
+   "Opuść klatkę w stronę podłogi.",
+   "Wypchnij się z powrotem do prostych rąk."
+  ],
+  "mistakes": [
+   "Zginanie się w biodrach zamiast trzymania prostej linii.",
+   "Skracanie zakresu ruchu."
+  ],
+  "cues": [
+   "Kolana i głowa w jednej linii"
+  ]
+ },
+ "ex_smith_machine_bench_press": {
+  "name": "Smith Machine Bench Press",
+  "aliases": [
+   "Smith Bench Press",
+   "Wyciskanie leżąc na Smithcie",
+   "Wyciskanie na suwnicy Smitha"
+  ],
+  "setup": [
+   "Ustaw płaską ławkę pod gryfem tak, żeby wypadał na środek klatki.",
+   "Połóż się, chwyć nieco szerzej niż barki i ustaw łopatki.",
+   "Ustaw ograniczniki tuż poniżej najniższego punktu gryfu.",
+   "Odhacz gryf, obracając go."
+  ],
+  "execution": [
+   "Opuść gryf do środka klatki.",
+   "Wypchnij go z powrotem do prostych rąk."
+  ],
+  "mistakes": [
+   "Ławka ustawiona tak, że gryf schodzi na szyję lub brzuch.",
+   "Zapominanie o ustawieniu ograniczników."
+  ],
+  "cues": [
+   "Środek klatki",
+   "Łokcie pod kątem 45 stopni"
+  ]
+ },
+ "ex_decline_push_up": {
+  "name": "Decline Push-Up",
+  "aliases": [
+   "Feet-Elevated Push-Up",
+   "Pompki z nogami na podwyższeniu",
+   "Pompki z nogami na ławce"
+  ],
+  "setup": [
+   "Połóż stopy na ławce lub skrzyni, a dłonie na podłodze pod barkami.",
+   "Napnij ciało, tak by tworzyło prostą linię."
+  ],
+  "execution": [
+   "Opuść klatkę w stronę podłogi.",
+   "Wypchnij się z powrotem do prostych rąk."
+  ],
+  "mistakes": [
+   "Opadający odcinek lędźwiowy.",
+   "Stopy tak wysoko, że ruch staje się wyciskaniem na barki."
+  ],
+  "cues": [
+   "Biodra w linii",
+   "Pełny wyprost"
+  ]
+ },
+ "ex_wide_grip_push_up": {
+  "name": "Wide-Grip Push-Up",
+  "aliases": [
+   "Wide Push-Up",
+   "Pompki szerokie",
+   "Pompki z szerokim rozstawem rąk"
+  ],
+  "setup": [
+   "Rozstaw dłonie na mniej więcej półtorej szerokości barków.",
+   "Przejdź do prostej deski."
+  ],
+  "execution": [
+   "Opuść klatkę w stronę podłogi.",
+   "Wypchnij się z powrotem, trzymając ciało prosto."
+  ],
+  "mistakes": [
+   "Tak szeroki rozstaw, że bolą barki.",
+   "Opadające biodra."
+  ],
+  "cues": [
+   "Szeroko i do samego dołu"
+  ]
+ },
+ "ex_decline_barbell_bench_press": {
+  "name": "Decline Barbell Bench Press",
+  "aliases": [
+   "Decline Bench Press",
+   "Wyciskanie na ławce skośnej ujemnej",
+   "Wyciskanie głową w dół"
+  ],
+  "setup": [
+   "Zaczep nogi pod wałkami ławki skośnej ujemnej i połóż się.",
+   "Chwyć nieco szerzej niż barki i zdejmij sztangę z pomocą albo bardzo ostrożnie."
+  ],
+  "execution": [
+   "Opuść sztangę do dolnej części klatki.",
+   "Wypchnij ją z powrotem do prostych rąk."
+  ],
+  "mistakes": [
+   "Odbijanie sztangi od klatki.",
+   "Zdejmowanie sztangi samemu bez kontroli."
+  ],
+  "safety": "Ćwicz z asekurantem; wydostanie się spod zablokowanej sztangi na skosie ujemnym jest trudne.",
+  "cues": [
+   "Sztanga do dołu klatki"
+  ]
+ },
+ "ex_machine_incline_chest_press": {
+  "name": "Machine Incline Chest Press",
+  "aliases": [
+   "Incline Chest Press Machine",
+   "Incline Machine Press",
+   "Wyciskanie na skosie na maszynie",
+   "Wyciskanie skośne na maszynie"
+  ],
+  "setup": [
+   "Ustaw siedzisko tak, żeby uchwyty startowały na wysokości górnej części klatki.",
+   "Oprzyj się o oparcie i chwyć uchwyty."
+  ],
+  "execution": [
+   "Wypchnij uchwyty w górę i do przodu, aż ręce będą prawie proste.",
+   "Powoli wróć do pozycji wyjściowej."
+  ],
+  "mistakes": [
+   "Odrywanie głowy i barków od oparcia.",
+   "Odbijanie stosu ciężarów."
+  ],
+  "cues": [
+   "Pcha górna klatka"
+  ]
+ },
+ "ex_low_to_high_cable_fly": {
+  "name": "Low-to-High Cable Fly",
+  "aliases": [
+   "Low Cable Fly",
+   "Upward Cable Fly",
+   "Rozpiętki z dolnych wyciągów",
+   "Brama od dołu"
+  ],
+  "setup": [
+   "Ustaw oba wyciągi najniżej i chwyć po uchwycie w każdą dłoń.",
+   "Zrób krok w przód do wykroku, łokcie lekko ugięte."
+  ],
+  "execution": [
+   "Sprowadź dłonie łukiem w górę i do siebie, na wysokość górnej części klatki.",
+   "Powoli opuść je tą samą drogą."
+  ],
+  "mistakes": [
+   "Unoszenie ciężaru barkami i wzruszanie nimi.",
+   "Uginanie rąk jak przy uginaniu na biceps."
+  ],
+  "cues": [
+   "Zagarnij w górę i do środka"
+  ]
+ },
+ "ex_incline_smith_machine_press": {
+  "name": "Incline Smith Machine Press",
+  "aliases": [
+   "Smith Incline Press",
+   "Wyciskanie na skosie na Smithcie",
+   "Wyciskanie skośne na suwnicy Smitha"
+  ],
+  "setup": [
+   "Ustaw ławkę skośną pod gryfem tak, żeby wypadał na górną część klatki.",
+   "Ustaw ograniczniki tuż poniżej najniższego punktu gryfu.",
+   "Połóż się, chwyć nieco szerzej niż barki i odhacz gryf."
+  ],
+  "execution": [
+   "Opuść gryf na górną część klatki.",
+   "Wypchnij go z powrotem do prostych rąk."
+  ],
+  "mistakes": [
+   "Opuszczanie gryfu na szyję.",
+   "Brak ustawionych ograniczników."
+  ],
+  "cues": [
+   "Gryf na górę klatki"
+  ]
+ },
+ "ex_incline_dumbbell_fly": {
+  "name": "Incline Dumbbell Fly",
+  "aliases": [
+   "Incline DB Fly",
+   "Rozpiętki na ławce skośnej",
+   "Rozpiętki na skosie"
+  ],
+  "setup": [
+   "Ustaw ławkę pod kątem około 30 stopni i połóż się z hantlami nad klatką.",
+   "Trzymaj łokcie lekko ugięte."
+  ],
+  "execution": [
+   "Rozkładaj ręce szerokim łukiem, aż poczujesz rozciągnięcie w górnej części klatki.",
+   "Złącz hantle z powrotem nad klatką."
+  ],
+  "mistakes": [
+   "Schodzenie za nisko i przeciążanie barków.",
+   "Wyciskanie ciężaru zamiast obejmowania."
+  ],
+  "cues": [
+   "Miękkie łokcie",
+   "Rozciągnij górną klatkę"
+  ]
+ },
+ "ex_clap_push_up": {
+  "name": "Clap Push-Up",
+  "aliases": [
+   "Plyometric Clap Push-Up",
+   "Pompki z klaśnięciem",
+   "Pompki z klaskiem"
+  ],
+  "setup": [
+   "Zacznij w mocnej pozycji do pompki.",
+   "Napnij brzuch, żeby ciało zostało proste w powietrzu."
+  ],
+  "execution": [
+   "Szybko się opuść, a potem odepchnij tak mocno, by dłonie oderwały się od podłogi.",
+   "Klaśnij raz i wyląduj na miękkich łokciach.",
+   "W razie potrzeby ustaw się ponownie przed kolejnym powtórzeniem."
+  ],
+  "mistakes": [
+   "Lądowanie na zablokowanych łokciach.",
+   "Opadanie bioder przy lądowaniu."
+  ],
+  "safety": "Najpierw opanuj pompki eksplozywne i przerwij, gdy lądowanie robi się niedbałe.",
+  "cues": [
+   "Szybko w górę",
+   "Miękko w dół"
+  ]
+ },
+ "ex_band_chest_press": {
+  "name": "Band Chest Press",
+  "aliases": [
+   "Resistance Band Chest Press",
+   "Banded Chest Press",
+   "Wyciskanie z gumą",
+   "Wyciskanie gumy stojąc"
+  ],
+  "setup": [
+   "Zaczep gumę za sobą na wysokości klatki i chwyć po końcu w każdą dłoń.",
+   "Zrób krok w przód, aż guma się napnie, i stań w wykroku."
+  ],
+  "execution": [
+   "Wypchnij dłonie do przodu do prostych rąk.",
+   "Powoli wróć, aż dłonie będą przy klatce."
+  ],
+  "mistakes": [
+   "Pochylanie tułowia, żeby dokończyć powtórzenie.",
+   "Pozwalanie, żeby guma gwałtownie ściągnęła ręce."
+  ],
+  "cues": [
+   "Wypchnij prosto przed siebie",
+   "Powolny powrót"
+  ]
+ },
+ "ex_explosive_push_up": {
+  "name": "Explosive Push-Up",
+  "aliases": [
+   "Plyo Push-Up",
+   "Plyometric Push-Up",
+   "Pompki eksplozywne",
+   "Pompki z wybiciem"
+  ],
+  "setup": [
+   "Zacznij w pozycji do pompki, dłonie pod barkami.",
+   "Napnij brzuch, żeby ciało było proste."
+  ],
+  "execution": [
+   "Opuść się pod kontrolą, a potem wypchnij jak najszybciej, tak by dłonie oderwały się od podłogi.",
+   "Wyląduj miękko i od razu przejdź do kolejnego powtórzenia."
+  ],
+  "mistakes": [
+   "Zginanie ciała w połowie.",
+   "Twarde lądowanie na prostych rękach."
+  ],
+  "cues": [
+   "Szybko w górę",
+   "Miękkie lądowanie"
+  ]
+ },
+ "ex_cable_chest_press": {
+  "name": "Cable Chest Press",
+  "aliases": [
+   "Standing Cable Press",
+   "Wyciskanie na wyciągu stojąc",
+   "Wyciskanie na bramie"
+  ],
+  "setup": [
+   "Ustaw wyciągi na wysokości klatki i chwyć po uchwycie w każdą dłoń.",
+   "Zrób krok w przód do wykroku, z uchwytami przy klatce."
+  ],
+  "execution": [
+   "Wypchnij uchwyty do przodu i lekko do siebie, do prostych rąk.",
+   "Powoli wróć do pozycji wyjściowej."
+  ],
+  "mistakes": [
+   "Pochylanie się, żeby ruszyć ciężar.",
+   "Unoszenie łokci powyżej barków."
+  ],
+  "cues": [
+   "Napnij się i wypchnij"
+  ]
+ },
+ "ex_weighted_push_up": {
+  "name": "Weighted Push-Up",
+  "aliases": [
+   "Plate Push-Up",
+   "Pompki z obciążeniem",
+   "Pompki z talerzem na plecach"
+  ],
+  "setup": [
+   "Przyjmij pozycję do pompki.",
+   "Poproś partnera, by położył talerz płasko na górnej części twoich pleców, albo załóż kamizelkę obciążeniową."
+  ],
+  "execution": [
+   "Opuść klatkę do podłogi, trzymając obciążenie stabilnie.",
+   "Wypchnij się z powrotem do prostych rąk."
+  ],
+  "mistakes": [
+   "Opadanie bioder pod dodatkowym ciężarem.",
+   "Zsuwanie się talerza w stronę karku."
+  ],
+  "cues": [
+   "Ciało sztywne",
+   "Pełny zakres"
+  ]
+ },
+ "ex_decline_dumbbell_press": {
+  "name": "Decline Dumbbell Press",
+  "aliases": [
+   "Decline DB Press",
+   "Wyciskanie hantli na skosie ujemnym",
+   "Wyciskanie hantli głową w dół"
+  ],
+  "setup": [
+   "Zaczep nogi pod wałkami ławki skośnej ujemnej, z hantlem na każdym udzie.",
+   "Połóż się i sprowadź hantle do dolnej części klatki."
+  ],
+  "execution": [
+   "Wypchnij hantle do prostych rąk.",
+   "Powoli opuść je po bokach dolnej części klatki."
+  ],
+  "mistakes": [
+   "Zjeżdżanie hantlami w stronę twarzy.",
+   "Pośpiech przy opuszczaniu."
+  ],
+  "cues": [
+   "Wyciskaj nad dół klatki"
+  ]
+ },
+ "ex_dumbbell_floor_press": {
+  "name": "Dumbbell Floor Press",
+  "aliases": [
+   "DB Floor Press",
+   "Wyciskanie hantli leżąc na podłodze",
+   "Floor press z hantlami"
+  ],
+  "setup": [
+   "Połóż się na plecach z ugiętymi kolanami i hantlem w każdej dłoni.",
+   "Oprzyj ramiona na podłodze pod kątem około 45 stopni od tułowia."
+  ],
+  "execution": [
+   "Wypchnij hantle do prostych rąk.",
+   "Opuść je, aż ramiona lekko dotkną podłogi, i wyciśnij ponownie."
+  ],
+  "mistakes": [
+   "Odbijanie łokci od podłogi.",
+   "Rozkładanie łokci prosto na boki."
+  ],
+  "cues": [
+   "Pauza na podłodze"
+  ]
+ },
+ "ex_dumbbell_squeeze_press": {
+  "name": "Dumbbell Squeeze Press",
+  "aliases": [
+   "Hex Press",
+   "Crush Press",
+   "Wyciskanie hantli ściśniętych",
+   "Wyciskanie hantli złączonych"
+  ],
+  "setup": [
+   "Połóż się na płaskiej ławce i trzymaj złączone hantle nad klatką, dłonie zwrócone do siebie.",
+   "Mocno dociśnij hantle do siebie."
+  ],
+  "execution": [
+   "Opuść hantle do klatki, cały czas je ściskając.",
+   "Wypchnij je z powrotem, nie pozwalając im się rozdzielić."
+  ],
+  "mistakes": [
+   "Rozjeżdżanie się hantli.",
+   "Za ciężkie hantle, których nie da się utrzymać razem."
+  ],
+  "cues": [
+   "Ściskaj przez cały czas"
+  ]
+ },
+ "ex_barbell_floor_press": {
+  "name": "Barbell Floor Press",
+  "aliases": [
+   "Floor Press",
+   "Wyciskanie sztangi leżąc na podłodze",
+   "Wyciskanie z podłogi"
+  ],
+  "setup": [
+   "Ustaw sztangę w stojakach na wysokości, do której sięgniesz, leżąc na podłodze.",
+   "Połóż się pod nią z ugiętymi kolanami i chwyć nieco szerzej niż barki."
+  ],
+  "execution": [
+   "Opuść sztangę, aż ramiona oprą się o podłogę.",
+   "Zatrzymaj się na chwilę, potem wyciśnij sztangę."
+  ],
+  "mistakes": [
+   "Odbijanie łokci od podłogi.",
+   "Zjeżdżanie sztangą w stronę twarzy."
+  ],
+  "cues": [
+   "Pauza, potem wyciśnij"
+  ]
+ },
+ "ex_band_chest_fly": {
+  "name": "Band Chest Fly",
+  "aliases": [
+   "Resistance Band Fly",
+   "Rozpiętki z gumą",
+   "Rozpiętki z gumą stojąc"
+  ],
+  "setup": [
+   "Zaczep gumę za sobą na wysokości klatki i chwyć po końcu w każdą dłoń.",
+   "Zrób krok w przód, aż guma się napnie, ręce rozłożone, łokcie miękkie."
+  ],
+  "execution": [
+   "Złącz dłonie przed klatką szerokim łukiem.",
+   "Powoli rozłóż ręce do pozycji wyjściowej."
+  ],
+  "mistakes": [
+   "Uginanie łokci, przez co ruch staje się wyciskaniem.",
+   "Pozwalanie, żeby guma ciągnęła ręce za linię ciała."
+  ],
+  "cues": [
+   "Szeroki łuk, miękkie łokcie"
+  ]
+ },
+ "ex_suspension_trainer_chest_press": {
+  "name": "Suspension Trainer Chest Press",
+  "aliases": [
+   "TRX Chest Press",
+   "Pompki na taśmach TRX",
+   "Wyciskanie na TRX"
+  ],
+  "setup": [
+   "Stań tyłem do punktu zaczepienia i trzymaj uchwyty na wysokości klatki.",
+   "Cofnij stopy, pochylając się do przodu, ciało proste."
+  ],
+  "execution": [
+   "Ugnij łokcie i opuść klatkę między uchwyty.",
+   "Wypchnij się do prostych rąk, uważając, żeby taśmy nie ocierały rąk."
+  ],
+  "mistakes": [
+   "Opadające biodra.",
+   "Rozjeżdżanie się uchwytów na boki."
+  ],
+  "cues": [
+   "Cały czas deska",
+   "Łokcie do tyłu"
+  ]
+ },
+ "ex_archer_push_up": {
+  "name": "Archer Push-Up",
+  "aliases": [
+   "Pompki łucznika",
+   "Pompki archer"
+  ],
+  "setup": [
+   "Rozstaw dłonie bardzo szeroko w pozycji do pompki.",
+   "Trzymaj ciało prosto od głowy do pięt."
+  ],
+  "execution": [
+   "Opuszczaj się w stronę jednej dłoni, a druga ręka niech zostaje prawie prosta.",
+   "Wypchnij się do środka, potem powtórz na drugą stronę."
+  ],
+  "mistakes": [
+   "Skręcanie bioder.",
+   "Uginanie obu rąk jednakowo, przez co wychodzą zwykłe szerokie pompki."
+  ],
+  "cues": [
+   "Ręka robocza zgięta, pomocnicza prosta"
+  ]
+ },
+ "ex_ring_dip": {
+  "name": "Ring Dip",
+  "aliases": [
+   "Dipy na kółkach",
+   "Pompki na poręczach na kółkach"
+  ],
+  "setup": [
+   "Ustaw kółka mniej więcej na wysokości bioder i wskocz do podporu na prostych rękach.",
+   "Dociśnij kółka do boków i obróć dłonie lekko do przodu."
+  ],
+  "execution": [
+   "Opuść się, aż barki będą tuż poniżej łokci, trzymając kółka blisko.",
+   "Wypchnij się z powrotem do zablokowanego podporu."
+  ],
+  "mistakes": [
+   "Odjeżdżanie kółek od ciała.",
+   "Schodzenie za głęboko, zanim barki są na to gotowe."
+  ],
+  "safety": "Zanim spróbujesz dipów na kółkach, opanuj stabilny podpór na kółkach i solidne dipy na poręczach.",
+  "cues": [
+   "Kółka blisko ciała"
+  ]
+ },
+ "ex_scapular_push_up": {
+  "name": "Scapular Push-Up",
+  "aliases": [
+   "Serratus Push-Up",
+   "Push-Up Plus",
+   "Pompki łopatkowe"
+  ],
+  "setup": [
+   "Przyjmij pozycję do pompki na prostych rękach.",
+   "Ustaw dłonie pod barkami i napnij brzuch."
+  ],
+  "execution": [
+   "Z zablokowanymi rękami pozwól klatce opaść, tak by łopatki zbliżyły się do siebie.",
+   "Odepchnij podłogę, tak by górna część pleców się zaokrągliła, a łopatki rozsunęły."
+  ],
+  "mistakes": [
+   "Uginanie łokci.",
+   "Opadające biodra."
+  ],
+  "cues": [
+   "Ręce zablokowane",
+   "Ruszają się tylko łopatki"
+  ]
+ },
+ "ex_ring_push_up": {
+  "name": "Ring Push-Up",
+  "aliases": [
+   "Pompki na kółkach"
+  ],
+  "setup": [
+   "Zawieś kółka kilka centymetrów nad podłogą i chwyć je w pozycji do pompki.",
+   "Trzymaj kółka pod barkami."
+  ],
+  "execution": [
+   "Opuść klatkę między kółka, trzymając je stabilnie.",
+   "Wypchnij się z powrotem i na górze obróć dłonie lekko do przodu."
+  ],
+  "mistakes": [
+   "Rozjeżdżanie się kółek na boki.",
+   "Opadające biodra."
+  ],
+  "cues": [
+   "Kółka stabilnie, ciało prosto"
+  ]
+ },
+ "ex_svend_press": {
+  "name": "Svend Press",
+  "aliases": [
+   "Plate Squeeze Press",
+   "Plate Press",
+   "Wyciskanie talerzy przed siebie",
+   "Ściskanie talerzy"
+  ],
+  "setup": [
+   "Stań prosto, stopy na szerokość bioder.",
+   "Ściśnij dwa małe talerze między dłońmi na wysokości klatki."
+  ],
+  "execution": [
+   "Mocno ściskaj talerze i wypchnij je prosto przed siebie do wyprostu rąk.",
+   "Wróć nimi do klatki, nie luzując ucisku."
+  ],
+  "mistakes": [
+   "Luzowanie ucisku w trakcie powtórzenia.",
+   "Odchylanie się do tyłu."
+  ],
+  "cues": [
+   "Zmiażdż talerze"
+  ]
+ },
+ "ex_one_arm_push_up": {
+  "name": "One-Arm Push-Up",
+  "aliases": [
+   "Pompki na jednej ręce",
+   "Pompki jednorącz"
+  ],
+  "setup": [
+   "Rozstaw stopy szerzej niż biodra i postaw jedną dłoń pod klatką.",
+   "Drugą rękę załóż za plecy i mocno się napnij."
+  ],
+  "execution": [
+   "Opuść klatkę w stronę podłogi bez skręcania.",
+   "Wypchnij się z powrotem do prostej ręki."
+  ],
+  "mistakes": [
+   "Obracanie bioder w stronę podłogi.",
+   "Skracanie zakresu ruchu."
+  ],
+  "cues": [
+   "Biodra równo",
+   "Napnij wszystko"
+  ]
+ },
+ "ex_suspension_trainer_fly": {
+  "name": "Suspension Trainer Fly",
+  "aliases": [
+   "TRX Fly",
+   "Rozpiętki na taśmach TRX",
+   "Rozpiętki na TRX"
+  ],
+  "setup": [
+   "Stań tyłem do punktu zaczepienia, trzymając uchwyty przed klatką na prostych rękach.",
+   "Pochyl się do przodu z prostym ciałem."
+  ],
+  "execution": [
+   "Rozkładaj ręce szerokim łukiem, a klatka niech idzie do przodu.",
+   "Spnij klatkę, żeby złączyć uchwyty z powrotem."
+  ],
+  "mistakes": [
+   "Zbyt mocne uginanie łokci.",
+   "Tak szeroki ruch, że barki są nadmiernie rozciągnięte."
+  ],
+  "safety": "Zacznij od małego pochylenia; to ćwiczenie mocno obciąża barki.",
+  "cues": [
+   "Obejmij, potem powoli otwórz"
+  ]
+ },
+ "ex_pseudo_planche_push_up": {
+  "name": "Pseudo Planche Push-Up",
+  "aliases": [
+   "Pompki pseudo planche",
+   "Pompki z pochyleniem do przodu"
+  ],
+  "setup": [
+   "Postaw dłonie na wysokości pasa, palcami skierowanymi na zewnątrz.",
+   "Przenieś barki do przodu przed dłonie i usztywnij ciało w linii."
+  ],
+  "execution": [
+   "Opuść klatkę w stronę podłogi, utrzymując pochylenie do przodu.",
+   "Wypchnij się z powrotem, nie tracąc pochylenia."
+  ],
+  "mistakes": [
+   "Cofanie barków nad dłonie.",
+   "Opadające biodra."
+  ],
+  "safety": "Postępuj powoli; pochylenie do przodu mocno obciąża nadgarstki i łokcie.",
+  "cues": [
+   "Barki przed dłońmi"
+  ]
+ },
+ "ex_seated_cable_fly": {
+  "name": "Seated Cable Fly",
+  "aliases": [
+   "Seated Cable Chest Fly",
+   "Rozpiętki na wyciągu siedząc",
+   "Rozpiętki siedząc na bramie"
+  ],
+  "setup": [
+   "Ustaw ławkę pionowo między dwoma wyciągami na wysokości barków.",
+   "Usiądź z plecami przy oparciu i chwyć po uchwycie w każdą dłoń, łokcie lekko ugięte."
+  ],
+  "execution": [
+   "Złącz uchwyty szerokim łukiem przed klatką.",
+   "Powoli rozłóż ręce, aż poczujesz rozciągnięcie w klatce."
+  ],
+  "mistakes": [
+   "Uginanie łokci, przez co ruch staje się wyciskaniem.",
+   "Wysuwanie barków do przodu."
+  ],
+  "cues": [
+   "Obejmij wielkie drzewo"
+  ]
+ }
+}

@@ -1,0 +1,876 @@
+{
+ "ex_dumbbell_curl": {
+  "name": "Dumbbell Curl",
+  "aliases": ["Dumbbell Biceps Curl", "DB Curl", "Cuốn tạ đơn", "Tay trước tạ đơn"],
+  "setup": [
+   "Đứng thẳng, mỗi tay cầm một tạ đơn, lòng bàn tay hướng ra trước.",
+   "Giữ khuỷu tay sát hai bên người."
+  ],
+  "execution": [
+   "Cuốn tạ lên về phía vai, hạn chế đưa khuỷu tay ra trước.",
+   "Siết ở đỉnh, rồi hạ chậm đến khi tay duỗi thẳng."
+  ],
+  "mistakes": [
+   "Dùng hông vẩy tạ lên.",
+   "Hạ tạ quá nhanh, cắt ngắn pha hạ."
+  ],
+  "cues": ["Khuỷu tay yên", "Hạ chậm"]
+ },
+ "ex_barbell_curl": {
+  "name": "Barbell Curl",
+  "aliases": ["Standing Barbell Curl", "BB Curl", "Cuốn tạ đòn", "Tay trước tạ đòn"],
+  "setup": [
+   "Cầm thanh đòn với lòng bàn tay hướng ra trước, hai tay rộng bằng vai.",
+   "Đứng thẳng, thanh đòn chạm đùi."
+  ],
+  "execution": [
+   "Cuốn thanh đòn lên ngang ngực, khuỷu tay giữ sát hai bên.",
+   "Hạ chậm đến khi tay duỗi thẳng."
+  ],
+  "mistakes": [
+   "Ngả người ra sau để vẩy tạ lên.",
+   "Để khuỷu tay trôi ra trước."
+  ],
+  "cues": ["Khóa khuỷu tay", "Giãn hết ở dưới"]
+ },
+ "ex_triceps_pushdown": {
+  "name": "Triceps Pushdown",
+  "aliases": ["Cable Pushdown", "Straight-Bar Pushdown", "Triceps Press-Down", "Kéo cáp tay sau", "Đẩy cáp tay sau"],
+  "setup": [
+   "Gắn thanh thẳng hoặc thanh cong vào ròng rọc cao.",
+   "Nắm sấp và ghim khuỷu tay sát hai bên người."
+  ],
+  "execution": [
+   "Đẩy thanh xuống đến khi tay duỗi thẳng.",
+   "Để thanh đi lên đến khi cẳng tay vượt qua tư thế song song sàn."
+  ],
+  "mistakes": [
+   "Để khuỷu tay đưa ra đưa vào.",
+   "Đổ người lên thanh để đẩy bằng sức nặng cơ thể."
+  ],
+  "cues": ["Khuỷu dính sườn"]
+ },
+ "ex_rope_triceps_pushdown": {
+  "name": "Rope Triceps Pushdown",
+  "aliases": ["Rope Pushdown", "Cable Rope Pushdown", "Kéo dây thừng tay sau", "Đẩy cáp dây tay sau"],
+  "setup": [
+   "Gắn dây thừng vào ròng rọc cao, cầm hai đầu với lòng bàn tay hướng vào nhau.",
+   "Khép khuỷu tay sát hai bên người."
+  ],
+  "execution": [
+   "Đẩy dây xuống và tách hai đầu dây ra ở điểm thấp nhất.",
+   "Trở về chậm đến khi cẳng tay hơi cao hơn song song."
+  ],
+  "mistakes": [
+   "Di chuyển khuỷu tay.",
+   "Rút ngắn biên độ."
+  ],
+  "cues": ["Tách dây ở dưới"]
+ },
+ "ex_dumbbell_hammer_curl": {
+  "name": "Dumbbell Hammer Curl",
+  "aliases": ["Hammer Curl", "Neutral-Grip Curl", "Cuốn búa", "Cuốn tạ đơn kiểu búa"],
+  "setup": [
+   "Đứng thẳng, tạ đơn hai bên, lòng bàn tay hướng vào trong.",
+   "Giữ khuỷu tay sát người."
+  ],
+  "execution": [
+   "Cuốn tạ lên, lòng bàn tay vẫn hướng vào nhau.",
+   "Hạ chậm."
+  ],
+  "mistakes": [
+   "Vẩy tạ.",
+   "Để cổ tay gập."
+  ],
+  "cues": ["Ngón cái hướng lên"]
+ },
+ "ex_ez_bar_skull_crusher": {
+  "name": "EZ-Bar Skull Crusher",
+  "aliases": ["Skull Crusher", "Lying Triceps Extension", "Nằm duỗi tay sau thanh EZ", "Ép sọ thanh EZ"],
+  "setup": [
+   "Nằm trên ghế phẳng, cầm thanh EZ phía trên ngực với tay nắm hẹp.",
+   "Nghiêng hai cánh tay hơi về phía đầu."
+  ],
+  "execution": [
+   "Gập khuỷu tay để hạ thanh về phía đỉnh đầu.",
+   "Duỗi khuỷu tay để đưa thanh về lại trên ngực."
+  ],
+  "mistakes": [
+   "Để khuỷu tay bung ra ngoài.",
+   "Di chuyển cả bắp tay lẫn cẳng tay."
+  ],
+  "safety": "Dùng mức tạ bạn kiểm soát được; tạ tuột tay sẽ rơi vào mặt.",
+  "cues": ["Bắp tay yên", "Khép khuỷu tay"]
+ },
+ "ex_ez_bar_curl": {
+  "name": "EZ-Bar Curl",
+  "aliases": ["EZ Curl", "Cuốn thanh EZ", "Tay trước thanh EZ"],
+  "setup": [
+   "Nắm phần cong của thanh EZ, lòng bàn tay hướng lên.",
+   "Đứng thẳng, thanh đòn ở ngang đùi."
+  ],
+  "execution": [
+   "Cuốn thanh lên, khuỷu tay giữ sát hai bên.",
+   "Hạ chậm."
+  ],
+  "mistakes": [
+   "Lắc thân người.",
+   "Chỉ làm nửa rep."
+  ],
+  "cues": ["Khuỷu tay yên"]
+ },
+ "ex_close_grip_bench_press": {
+  "name": "Close-Grip Bench Press",
+  "aliases": ["CGBP", "Narrow-Grip Bench Press", "Đẩy ngực tay hẹp", "Đẩy tạ đòn tay hẹp"],
+  "setup": [
+   "Nằm trên ghế phẳng, nắm thanh đòn rộng khoảng bằng vai, hẹp hơn tay nắm đẩy ngực thường.",
+   "Ép bả vai và nhấc thanh đòn khỏi giá."
+  ],
+  "execution": [
+   "Hạ thanh đòn xuống ngực dưới, khuỷu tay khép sát người.",
+   "Đẩy lên đến khi tay duỗi thẳng."
+  ],
+  "mistakes": [
+   "Nắm quá hẹp làm cổ tay bị gập.",
+   "Bung khuỷu tay ra."
+  ],
+  "safety": "Nhờ người hỗ trợ hoặc dùng thanh chắn an toàn khi tập gần đến thất bại.",
+  "cues": ["Khép khuỷu tay"]
+ },
+ "ex_triceps_dip": {
+  "name": "Triceps Dip",
+  "aliases": ["Upright Dip", "Parallel Bar Triceps Dip", "Xà kép tay sau", "Nhún xà kép"],
+  "setup": [
+   "Nắm hai thanh xà kép và chống người lên với tay duỗi thẳng.",
+   "Giữ thân thẳng đứng, chân ở dưới người."
+  ],
+  "execution": [
+   "Gập khuỷu tay để hạ người đến khi bắp tay gần song song sàn.",
+   "Đẩy người lên lại đến khi tay duỗi thẳng."
+  ],
+  "mistakes": [
+   "Đổ người quá nhiều ra trước, chuyển lực sang ngực.",
+   "Hạ người quá sâu."
+  ],
+  "safety": "Dừng pha hạ ở độ sâu mà vai vẫn còn thoải mái.",
+  "cues": ["Giữ người thẳng", "Khuỷu tay ra sau"]
+ },
+ "ex_dumbbell_overhead_triceps_extension": {
+  "name": "Dumbbell Overhead Triceps Extension",
+  "aliases": ["Seated Overhead Extension", "Two-Hand Dumbbell Extension", "Duỗi tay sau qua đầu tạ đơn", "Tay sau tạ đơn sau đầu"],
+  "setup": [
+   "Ngồi trên ghế dựng thẳng, hai tay giữ một tạ đơn phía trên đầu.",
+   "Ôm phần đĩa trên của tạ đơn trong lòng bàn tay."
+  ],
+  "execution": [
+   "Gập khuỷu tay để hạ tạ xuống sau đầu.",
+   "Duỗi thẳng tay để nâng tạ lên lại."
+  ],
+  "mistakes": [
+   "Để khuỷu tay bung rộng.",
+   "Ưỡn lưng dưới."
+  ],
+  "cues": ["Khuỷu tay chỉ lên"]
+ },
+ "ex_preacher_curl": {
+  "name": "Preacher Curl",
+  "aliases": ["EZ-Bar Preacher Curl", "Scott Curl", "Cuốn ghế dốc", "Cuốn tay trước ghế Scott"],
+  "setup": [
+   "Ngồi vào ghế preacher, áp phẳng bắp tay lên đệm.",
+   "Cầm thanh EZ với lòng bàn tay hướng lên."
+  ],
+  "execution": [
+   "Cuốn thanh lên đến khi cẳng tay gần thẳng đứng.",
+   "Hạ chậm đến khi tay gần duỗi thẳng."
+  ],
+  "mistakes": [
+   "Thả nhanh xuống điểm thấp nhất.",
+   "Nhấc khuỷu tay khỏi đệm."
+  ],
+  "cues": ["Chậm ở dưới"]
+ },
+ "ex_cable_curl": {
+  "name": "Cable Curl",
+  "aliases": ["Cable Biceps Curl", "Cuốn cáp", "Tay trước cáp"],
+  "setup": [
+   "Gắn thanh thẳng vào ròng rọc thấp.",
+   "Đứng gần máy và nắm thanh với lòng bàn tay hướng lên."
+  ],
+  "execution": [
+   "Cuốn thanh lên ngực, khuỷu tay giữ sát hai bên.",
+   "Hạ chậm."
+  ],
+  "mistakes": [
+   "Ngả người ra sau.",
+   "Để khuỷu tay trượt ra trước."
+  ],
+  "cues": ["Căng cơ liên tục"]
+ },
+ "ex_incline_dumbbell_curl": {
+  "name": "Incline Dumbbell Curl",
+  "aliases": ["Incline Curl", "Cuốn tạ đơn ghế dốc", "Tay trước ghế nghiêng"],
+  "setup": [
+   "Chỉnh ghế khoảng 45 độ, nằm ngả lưng với mỗi tay một tạ đơn.",
+   "Để hai tay buông thẳng xuống phía sau thân."
+  ],
+  "execution": [
+   "Cuốn tạ lên mà không đưa bắp tay ra trước.",
+   "Hạ chậm vào tư thế giãn căng hoàn toàn."
+  ],
+  "mistakes": [
+   "Nhấc vai khỏi ghế.",
+   "Đưa khuỷu tay ra trước."
+  ],
+  "cues": ["Tay buông ra sau"]
+ },
+ "ex_concentration_curl": {
+  "name": "Concentration Curl",
+  "aliases": ["Cuốn tạ tập trung", "Cuốn tạ đơn ngồi tì đùi"],
+  "setup": [
+   "Ngồi trên ghế, hai chân dang rộng.",
+   "Cầm tạ đơn và tì mặt sau bắp tay vào đùi trong."
+  ],
+  "execution": [
+   "Cuốn tạ về phía vai.",
+   "Hạ chậm đến khi tay duỗi thẳng."
+  ],
+  "mistakes": [
+   "Nhấc khuỷu tay khỏi đùi.",
+   "Lắc người."
+  ],
+  "cues": ["Siết ở đỉnh"]
+ },
+ "ex_bench_dip": {
+  "name": "Bench Dip",
+  "aliases": ["Chair Dip", "Triceps Bench Dip", "Chống ghế tay sau", "Nhún ghế"],
+  "setup": [
+   "Ngồi ở mép ghế, hai tay đặt cạnh hông.",
+   "Trượt hông ra khỏi ghế và bước chân ra xa."
+  ],
+  "execution": [
+   "Gập khuỷu tay để hạ hông đến khi bắp tay gần song song sàn.",
+   "Đẩy lên lại đến khi tay duỗi thẳng."
+  ],
+  "mistakes": [
+   "Hạ quá sâu làm căng phía trước vai.",
+   "Để hông trôi xa khỏi ghế."
+  ],
+  "safety": "Dừng ở độ sâu mà phía trước vai vẫn thoải mái; tư thế này rất dễ gây căng vai.",
+  "cues": ["Hông sát ghế"]
+ },
+ "ex_diamond_push_up": {
+  "name": "Diamond Push-Up",
+  "aliases": ["Triangle Push-Up", "Hít đất kim cương", "Chống đẩy tay kim cương"],
+  "setup": [
+   "Đặt hai tay sát nhau dưới ngực sao cho ngón cái và ngón trỏ tạo thành hình kim cương.",
+   "Bước chân ra sau vào tư thế plank thẳng."
+  ],
+  "execution": [
+   "Hạ ngực về phía hai tay, khuỷu tay giữ sát người.",
+   "Đẩy lên lại đến khi tay duỗi thẳng."
+  ],
+  "mistakes": [
+   "Để khuỷu tay bung ra.",
+   "Võng hông."
+  ],
+  "cues": ["Khuỷu tay sượt sườn"]
+ },
+ "ex_dumbbell_kickback": {
+  "name": "Dumbbell Kickback",
+  "aliases": ["Triceps Kickback", "Đá tạ ra sau", "Kickback tay sau tạ đơn"],
+  "setup": [
+   "Đặt một gối và một tay lên ghế, tay kia cầm tạ đơn.",
+   "Nâng bắp tay lên song song với thân người."
+  ],
+  "execution": [
+   "Duỗi khuỷu tay đến khi cánh tay thẳng hoàn toàn ra sau.",
+   "Gập chậm trở lại 90 độ."
+  ],
+  "mistakes": [
+   "Để bắp tay rơi xuống.",
+   "Vẩy tạ."
+  ],
+  "cues": ["Bắp tay song song thân"]
+ },
+ "ex_cable_overhead_triceps_extension": {
+  "name": "Cable Overhead Triceps Extension",
+  "aliases": ["Rope Overhead Extension", "Duỗi tay sau qua đầu với cáp", "Tay sau cáp qua đầu"],
+  "setup": [
+   "Gắn dây thừng vào ròng rọc ngang đầu hoặc thấp hơn.",
+   "Quay lưng về máy, cầm dây sau đầu và bước một chân lên trước."
+  ],
+  "execution": [
+   "Duỗi tay ra trước và lên trên đến khi thẳng.",
+   "Để hai tay trở về chậm ra sau đầu."
+  ],
+  "mistakes": [
+   "Để khuỷu tay bung ra.",
+   "Ưỡn lưng dưới."
+  ],
+  "cues": ["Khuỷu tay chỉ ra trước"]
+ },
+ "ex_dumbbell_wrist_curl": {
+  "name": "Dumbbell Wrist Curl",
+  "aliases": ["Seated Wrist Curl", "Cuốn cổ tay tạ đơn", "Gập cổ tay"],
+  "setup": [
+   "Ngồi trên ghế, tì cẳng tay lên đùi, lòng bàn tay hướng lên.",
+   "Để cổ tay thả qua đầu gối, mỗi tay cầm một tạ đơn."
+  ],
+  "execution": [
+   "Cuốn cổ tay lên hết mức.",
+   "Hạ chậm, để tạ lăn xuống về phía các ngón tay."
+  ],
+  "mistakes": [
+   "Nhấc cẳng tay khỏi đùi.",
+   "Nhún bật tạ."
+  ],
+  "cues": ["Chỉ cổ tay chuyển động"]
+ },
+ "ex_dead_hang": {
+  "name": "Dead Hang",
+  "aliases": ["Bar Hang", "Passive Hang", "Treo xà", "Đu xà"],
+  "setup": [
+   "Nắm xà đơn với lòng bàn tay hướng ra ngoài, hai tay rộng bằng vai.",
+   "Bước khỏi bục hoặc co chân lên để treo người."
+  ],
+  "execution": [
+   "Treo người với tay thẳng và vai thả lỏng.",
+   "Thở đều đến khi tay nắm gần như không giữ nổi."
+  ],
+  "mistakes": [
+   "Nín thở.",
+   "Chỉ bám bằng đầu ngón tay."
+  ],
+  "cues": ["Thả lỏng người, siết xà"]
+ },
+ "ex_rope_hammer_curl": {
+  "name": "Rope Hammer Curl",
+  "aliases": ["Cable Hammer Curl", "Cuốn búa dây cáp", "Cuốn búa với dây thừng"],
+  "setup": [
+   "Gắn dây thừng vào ròng rọc thấp.",
+   "Cầm hai đầu dây với lòng bàn tay hướng vào nhau."
+  ],
+  "execution": [
+   "Cuốn dây về phía vai, khuỷu tay giữ yên.",
+   "Hạ chậm."
+  ],
+  "mistakes": [
+   "Vẩy người.",
+   "Khuỷu tay trôi ra trước."
+  ],
+  "cues": ["Ngón cái lên, khuỷu yên"]
+ },
+ "ex_spider_curl": {
+  "name": "Spider Curl",
+  "aliases": ["Cuốn nhện", "Cuốn tạ nằm sấp ghế dốc"],
+  "setup": [
+   "Chỉnh ghế dốc cao và nằm sấp lên ghế.",
+   "Để hai tay buông thẳng xuống, mỗi tay một tạ đơn."
+  ],
+  "execution": [
+   "Cuốn tạ lên trong khi bắp tay giữ thẳng đứng.",
+   "Hạ chậm đến khi tay duỗi thẳng."
+  ],
+  "mistakes": [
+   "Vung tay ra sau.",
+   "Nhấc ngực khỏi ghế."
+  ],
+  "cues": ["Bắp tay thẳng đứng"]
+ },
+ "ex_close_grip_push_up": {
+  "name": "Close-Grip Push-Up",
+  "aliases": ["Narrow Push-Up", "Triceps Push-Up", "Hít đất tay hẹp", "Chống đẩy tay hẹp"],
+  "setup": [
+   "Đặt hai tay hẹp hơn vai một chút.",
+   "Bước chân ra sau vào tư thế plank thẳng."
+  ],
+  "execution": [
+   "Hạ ngực xuống trong khi khuỷu tay sượt qua hai bên người.",
+   "Đẩy lên lại."
+  ],
+  "mistakes": [
+   "Bung khuỷu tay ra.",
+   "Rút ngắn biên độ."
+  ],
+  "cues": ["Khuỷu tay ra sau"]
+ },
+ "ex_dumbbell_lying_triceps_extension": {
+  "name": "Dumbbell Lying Triceps Extension",
+  "aliases": ["Dumbbell Skull Crusher", "Nằm duỗi tay sau tạ đơn", "Ép sọ tạ đơn"],
+  "setup": [
+   "Nằm trên ghế phẳng, mỗi tay cầm một tạ đơn phía trên ngực.",
+   "Xoay lòng bàn tay hướng vào nhau."
+  ],
+  "execution": [
+   "Gập khuỷu tay để hạ tạ xuống hai bên đầu.",
+   "Duỗi khuỷu tay để nâng tạ lên lại."
+  ],
+  "mistakes": [
+   "Bung khuỷu tay ra.",
+   "Di chuyển bắp tay."
+  ],
+  "cues": ["Giữ yên bắp tay"]
+ },
+ "ex_ez_bar_reverse_curl": {
+  "name": "EZ-Bar Reverse Curl",
+  "aliases": ["Reverse Curl", "Overhand Curl", "Cuốn ngược thanh EZ", "Cuốn tay nắm sấp"],
+  "setup": [
+   "Cầm thanh EZ với lòng bàn tay úp xuống.",
+   "Đứng thẳng, thanh đòn ở ngang đùi."
+  ],
+  "execution": [
+   "Cuốn thanh lên, giữ cổ tay thẳng.",
+   "Hạ chậm."
+  ],
+  "mistakes": [
+   "Để cổ tay gập ra sau.",
+   "Vẩy tạ."
+  ],
+  "cues": ["Khớp ngón lên, cổ tay phẳng"]
+ },
+ "ex_dumbbell_reverse_wrist_curl": {
+  "name": "Dumbbell Reverse Wrist Curl",
+  "aliases": ["Wrist Extension", "Cuốn cổ tay ngược tạ đơn", "Ngửa cổ tay"],
+  "setup": [
+   "Ngồi trên ghế, tì cẳng tay lên đùi, lòng bàn tay úp xuống.",
+   "Để bàn tay thả qua đầu gối, cầm tạ đơn nhẹ."
+  ],
+  "execution": [
+   "Nâng mu bàn tay lên cao hết mức.",
+   "Hạ chậm."
+  ],
+  "mistakes": [
+   "Dùng tạ nặng và giật tạ.",
+   "Nhấc cẳng tay lên."
+  ],
+  "cues": ["Chỉ cổ tay cử động"]
+ },
+ "ex_machine_assisted_dip": {
+  "name": "Machine-Assisted Dip",
+  "aliases": ["Assisted Dip", "Xà kép có máy hỗ trợ", "Máy hỗ trợ xà kép"],
+  "setup": [
+   "Chỉnh mức tạ hỗ trợ; tạ càng nặng thì càng dễ.",
+   "Quỳ lên đệm và nắm tay cầm xà kép với tay duỗi thẳng."
+  ],
+  "execution": [
+   "Hạ người đến khi bắp tay gần song song sàn.",
+   "Đẩy lên lại."
+  ],
+  "mistakes": [
+   "Nhún bật khỏi đệm.",
+   "Đổ người quá nhiều ra trước."
+  ],
+  "cues": ["Kiểm soát độ sâu"]
+ },
+ "ex_seated_dip_machine": {
+  "name": "Seated Dip Machine",
+  "aliases": ["Machine Dip", "Triceps Dip Machine", "Máy đẩy tay sau ngồi", "Máy dip ngồi"],
+  "setup": [
+   "Chỉnh ghế sao cho tay cầm nằm ở hai bên người.",
+   "Ngồi thẳng và nắm tay cầm."
+  ],
+  "execution": [
+   "Đẩy tay cầm xuống đến khi tay duỗi thẳng.",
+   "Trở về chậm."
+  ],
+  "mistakes": [
+   "Đổ người ra trước.",
+   "Nhún vai."
+  ],
+  "cues": ["Hạ vai xuống"]
+ },
+ "ex_barbell_wrist_curl": {
+  "name": "Barbell Wrist Curl",
+  "aliases": ["Cuốn cổ tay tạ đòn", "Gập cổ tay tạ đòn"],
+  "setup": [
+   "Ngồi trên ghế, tì cẳng tay lên đùi, lòng bàn tay hướng lên, cầm thanh đòn.",
+   "Để cổ tay thả qua đầu gối."
+  ],
+  "execution": [
+   "Cuốn cổ tay lên.",
+   "Hạ chậm, để thanh đòn lăn xuống các ngón tay."
+  ],
+  "mistakes": [
+   "Nhún bật.",
+   "Nhấc cẳng tay lên."
+  ],
+  "cues": ["Lăn xuống, cuốn lên"]
+ },
+ "ex_cross_body_hammer_curl": {
+  "name": "Cross-Body Hammer Curl",
+  "aliases": ["Pinwheel Curl", "Cuốn búa chéo người", "Cuốn búa chéo"],
+  "setup": [
+   "Đứng thẳng, tạ đơn hai bên, lòng bàn tay hướng vào trong.",
+   "Giữ khuỷu tay sát người."
+  ],
+  "execution": [
+   "Cuốn một tạ lên chéo qua người về phía vai đối diện.",
+   "Hạ xuống và lặp lại với tay kia."
+  ],
+  "mistakes": [
+   "Xoay thân người.",
+   "Vẩy tạ."
+  ],
+  "cues": ["Chéo qua, không thẳng lên"]
+ },
+ "ex_dumbbell_preacher_curl": {
+  "name": "Dumbbell Preacher Curl",
+  "aliases": ["Cuốn ghế dốc tạ đơn", "Cuốn Scott tạ đơn"],
+  "setup": [
+   "Ngồi vào ghế preacher hoặc quỳ sau ghế dốc.",
+   "Tì mặt sau một bắp tay lên đệm, tay cầm tạ đơn."
+  ],
+  "execution": [
+   "Cuốn tạ lên.",
+   "Hạ chậm đến khi tay gần thẳng."
+  ],
+  "mistakes": [
+   "Thả rơi xuống điểm thấp nhất.",
+   "Nhấc khuỷu tay lên."
+  ],
+  "cues": ["Hạ chậm ở dưới"]
+ },
+ "ex_machine_biceps_curl": {
+  "name": "Machine Biceps Curl",
+  "aliases": ["Biceps Curl Machine", "Máy cuốn tay trước", "Cuốn tay trước máy"],
+  "setup": [
+   "Chỉnh ghế sao cho khuỷu tay thẳng hàng với trục xoay của máy.",
+   "Tì bắp tay lên đệm và nắm tay cầm."
+  ],
+  "execution": [
+   "Cuốn tay cầm lên.",
+   "Hạ chậm."
+  ],
+  "mistakes": [
+   "Nhổm người khỏi ghế.",
+   "Biên độ ngắn."
+  ],
+  "cues": ["Giãn hết mỗi rep"]
+ },
+ "ex_band_biceps_curl": {
+  "name": "Band Biceps Curl",
+  "aliases": ["Resistance Band Curl", "Cuốn tay trước dây kháng lực", "Cuốn dây chun"],
+  "setup": [
+   "Đứng lên giữa dây kháng lực, hai chân rộng bằng hông.",
+   "Cầm hai đầu dây, lòng bàn tay hướng ra trước."
+  ],
+  "execution": [
+   "Cuốn tay lên đến vai.",
+   "Hạ chậm."
+  ],
+  "mistakes": [
+   "Vẩy người.",
+   "Để dây giật mạnh xuống."
+  ],
+  "cues": ["Khuỷu tay yên"]
+ },
+ "ex_band_triceps_pushdown": {
+  "name": "Band Triceps Pushdown",
+  "aliases": ["Resistance Band Pushdown", "Đẩy tay sau dây kháng lực", "Kéo dây chun tay sau"],
+  "setup": [
+   "Neo dây kháng lực ở chỗ cao, ví dụ trên cửa hoặc thanh xà.",
+   "Cầm hai đầu dây, khuỷu tay sát hai bên người."
+  ],
+  "execution": [
+   "Đẩy tay xuống đến khi tay duỗi thẳng.",
+   "Trở về chậm."
+  ],
+  "mistakes": [
+   "Di chuyển khuỷu tay.",
+   "Đổ người vào."
+  ],
+  "cues": ["Ghim khuỷu tay"]
+ },
+ "ex_band_overhead_triceps_extension": {
+  "name": "Band Overhead Triceps Extension",
+  "aliases": ["Duỗi tay sau qua đầu dây kháng lực", "Tay sau dây chun qua đầu"],
+  "setup": [
+   "Đứng lên một đầu dây kháng lực, một chân trước một chân sau.",
+   "Hai tay cầm đầu dây còn lại sau đầu, khuỷu tay chỉ lên."
+  ],
+  "execution": [
+   "Duỗi thẳng tay lên trên đầu.",
+   "Hạ tay chậm ra sau đầu."
+  ],
+  "mistakes": [
+   "Bung khuỷu tay ra.",
+   "Ưỡn lưng."
+  ],
+  "cues": ["Khuỷu tay lên trần"]
+ },
+ "ex_band_hammer_curl": {
+  "name": "Band Hammer Curl",
+  "aliases": ["Cuốn búa dây kháng lực", "Cuốn búa dây chun"],
+  "setup": [
+   "Đứng lên giữa dây kháng lực.",
+   "Cầm hai đầu dây, lòng bàn tay hướng vào trong."
+  ],
+  "execution": [
+   "Cuốn tay lên, lòng bàn tay vẫn hướng vào nhau.",
+   "Hạ chậm."
+  ],
+  "mistakes": [
+   "Vẩy người.",
+   "Khuỷu tay đưa ra trước."
+  ],
+  "cues": ["Ngón cái hướng lên"]
+ },
+ "ex_band_reverse_curl": {
+  "name": "Band Reverse Curl",
+  "aliases": ["Cuốn ngược dây kháng lực", "Cuốn nắm sấp dây chun"],
+  "setup": [
+   "Đứng lên giữa dây kháng lực.",
+   "Cầm hai đầu dây, lòng bàn tay hướng ra sau."
+  ],
+  "execution": [
+   "Cuốn tay lên, cổ tay giữ thẳng.",
+   "Hạ chậm."
+  ],
+  "mistakes": [
+   "Gập cổ tay.",
+   "Vẩy người."
+  ],
+  "cues": ["Khớp ngón hướng lên"]
+ },
+ "ex_zottman_curl": {
+  "name": "Zottman Curl",
+  "aliases": ["Cuốn Zottman", "Cuốn xoay cổ tay"],
+  "setup": [
+   "Đứng thẳng, tạ đơn hai bên.",
+   "Xoay lòng bàn tay hướng ra trước."
+  ],
+  "execution": [
+   "Cuốn tạ lên với lòng bàn tay ngửa.",
+   "Ở đỉnh, xoay lòng bàn tay úp xuống.",
+   "Hạ chậm với lòng bàn tay úp, rồi xoay ngửa lại ở dưới."
+  ],
+  "mistakes": [
+   "Hạ vội ở pha nắm sấp.",
+   "Vẩy tạ."
+  ],
+  "cues": ["Lên ngửa, xuống úp"]
+ },
+ "ex_cable_triceps_kickback": {
+  "name": "Cable Triceps Kickback",
+  "aliases": ["Triceps Cable Kickback", "Đá cáp tay sau", "Kickback cáp"],
+  "setup": [
+   "Đặt ròng rọc thấp, cầm dây cáp không tay cầm hoặc với tay cầm nhỏ.",
+   "Gập người ra trước và ghim bắp tay sát bên người, khuỷu tay gập."
+  ],
+  "execution": [
+   "Duỗi khuỷu tay đến khi cánh tay thẳng ra sau.",
+   "Trở về chậm."
+  ],
+  "mistakes": [
+   "Vung bắp tay.",
+   "Xoay thân người."
+  ],
+  "cues": ["Bắp tay giữ yên"]
+ },
+ "ex_bayesian_cable_curl": {
+  "name": "Bayesian Cable Curl",
+  "aliases": ["Behind-the-Body Cable Curl", "Cuốn cáp sau lưng", "Cuốn cáp Bayesian"],
+  "setup": [
+   "Đặt ròng rọc thấp, quay lưng về máy, một tay cầm tay cầm.",
+   "Bước lên trước để cánh tay bị kéo hơi ra sau người."
+  ],
+  "execution": [
+   "Cuốn tay cầm ra trước và lên trên trong khi bắp tay vẫn ở phía sau.",
+   "Hạ chậm vào tư thế giãn căng."
+  ],
+  "mistakes": [
+   "Để khuỷu tay vung ra trước.",
+   "Đổ người."
+  ],
+  "cues": ["Khuỷu tay ở phía sau"]
+ },
+ "ex_suspension_trainer_biceps_curl": {
+  "name": "Suspension Trainer Biceps Curl",
+  "aliases": ["TRX Biceps Curl", "Cuốn tay trước TRX", "Cuốn tay trước dây treo"],
+  "setup": [
+   "Quay mặt về điểm neo, cầm tay cầm với lòng bàn tay ngửa và tay duỗi thẳng.",
+   "Bước chân lên trước và ngả người ra sau với thân thẳng."
+  ],
+  "execution": [
+   "Cuốn tay về phía trán, kéo người lên.",
+   "Hạ chậm đến khi tay duỗi thẳng."
+  ],
+  "mistakes": [
+   "Để khuỷu tay rơi xuống.",
+   "Gập ở hông."
+  ],
+  "cues": ["Khuỷu cao và yên"]
+ },
+ "ex_suspension_trainer_triceps_extension": {
+  "name": "Suspension Trainer Triceps Extension",
+  "aliases": ["TRX Triceps Extension", "Duỗi tay sau TRX", "Tay sau dây treo"],
+  "setup": [
+   "Quay lưng về điểm neo, cầm tay cầm phía trên đầu với tay thẳng.",
+   "Ngả người ra trước với thân thẳng."
+  ],
+  "execution": [
+   "Gập khuỷu tay để hạ đầu xuống giữa hai tay.",
+   "Duỗi thẳng tay để đẩy người lên lại."
+  ],
+  "mistakes": [
+   "Để hông võng xuống.",
+   "Bung khuỷu tay."
+  ],
+  "cues": ["Thân thẳng"]
+ },
+ "ex_single_arm_reverse_grip_pushdown": {
+  "name": "Single-Arm Reverse-Grip Pushdown",
+  "aliases": ["Underhand Pushdown", "Kéo cáp tay sau nắm ngửa một tay", "Đẩy cáp nắm ngửa"],
+  "setup": [
+   "Gắn tay cầm đơn vào ròng rọc cao.",
+   "Cầm với lòng bàn tay ngửa, khuỷu tay sát bên người."
+  ],
+  "execution": [
+   "Đẩy tay cầm xuống đến khi tay duỗi thẳng.",
+   "Trở về chậm."
+  ],
+  "mistakes": [
+   "Di chuyển khuỷu tay.",
+   "Đổ người qua."
+  ],
+  "cues": ["Ghim khuỷu"]
+ },
+ "ex_one_arm_dead_hang": {
+  "name": "One-Arm Dead Hang",
+  "aliases": ["Treo xà một tay", "Đu xà một tay"],
+  "setup": [
+   "Treo người trên xà bằng hai tay.",
+   "Buông một tay và giữ vai bên kia gồng chắc."
+  ],
+  "execution": [
+   "Treo bằng một tay trong thời gian đã định.",
+   "Đổi tay."
+  ],
+  "mistakes": [
+   "Thả vai chùng hẳn xuống.",
+   "Xoay người lung tung."
+  ],
+  "safety": "Tập treo hai tay trước rồi mới lên một tay để bảo vệ vai và khuỷu tay.",
+  "cues": ["Gồng vai"]
+ },
+ "ex_plate_pinch_hold": {
+  "name": "Plate Pinch Hold",
+  "aliases": ["Plate Pinch", "Kẹp bánh tạ", "Giữ bánh tạ bằng ngón"],
+  "setup": [
+   "Áp hai bánh tạ vào nhau, mặt nhẵn quay ra ngoài.",
+   "Mỗi tay kẹp chúng giữa các ngón và ngón cái."
+  ],
+  "execution": [
+   "Đứng thẳng và giữ bánh tạ trong thời gian đã định.",
+   "Đặt xuống trước khi chúng trượt."
+  ],
+  "mistakes": [
+   "Dùng lòng bàn tay.",
+   "Để bánh tạ chạm vào chân."
+  ],
+  "cues": ["Siết bằng đầu ngón"]
+ },
+ "ex_wrist_roller": {
+  "name": "Wrist Roller",
+  "aliases": ["Cuốn dây cổ tay", "Con lăn cổ tay"],
+  "setup": [
+   "Treo một bánh tạ nhẹ vào sợi dây.",
+   "Cầm con lăn ngang vai với tay duỗi thẳng."
+  ],
+  "execution": [
+   "Xoay tay cầm lần lượt từng cổ tay để cuốn dây lên.",
+   "Xoay ngược để hạ xuống chậm."
+  ],
+  "mistakes": [
+   "Gập tay.",
+   "Dùng vai."
+  ],
+  "cues": ["Cổ tay làm việc"]
+ },
+ "ex_ez_bar_overhead_triceps_extension": {
+  "name": "EZ-Bar Overhead Triceps Extension",
+  "aliases": ["Seated EZ-Bar French Press", "Duỗi tay sau qua đầu thanh EZ", "French press thanh EZ"],
+  "setup": [
+   "Ngồi trên ghế dựng thẳng, cầm thanh EZ trên đầu với tay nắm hẹp.",
+   "Giữ bắp tay sát đầu."
+  ],
+  "execution": [
+   "Gập khuỷu tay để hạ thanh ra sau đầu.",
+   "Duỗi thẳng tay để nâng thanh lên lại."
+  ],
+  "mistakes": [
+   "Để khuỷu tay bung rộng.",
+   "Ưỡn lưng dưới."
+  ],
+  "cues": ["Khuỷu tay chỉ lên"]
+ },
+ "ex_ring_support_hold": {
+  "name": "Ring Support Hold",
+  "aliases": ["Ring Support", "Top Ring Hold", "Chống vòng treo", "Giữ thăng bằng trên vòng"],
+  "setup": [
+   "Chỉnh vòng treo cao khoảng ngang hông.",
+   "Nắm vòng và bật lên với tay duỗi thẳng, vòng ở hai bên hông."
+  ],
+  "execution": [
+   "Giữ với khuỷu tay khóa, vai ép xuống và vòng ép sát hai bên người.",
+   "Bước xuống khi vòng bắt đầu rung mất kiểm soát."
+  ],
+  "mistakes": [
+   "Để vòng trôi xa khỏi người.",
+   "Nhún vai lên."
+  ],
+  "cues": ["Khóa tay", "Vòng sát hông"]
+ },
+ "ex_band_wrist_curl": {
+  "name": "Band Wrist Curl",
+  "aliases": ["Cuốn cổ tay dây kháng lực", "Gập cổ tay dây chun"],
+  "setup": [
+   "Ngồi trên ghế, giẫm lên giữa dây kháng lực.",
+   "Tì cẳng tay lên đùi, lòng bàn tay ngửa, cổ tay thả qua đầu gối."
+  ],
+  "execution": [
+   "Cuốn cổ tay lên hết mức.",
+   "Hạ chậm, chống lại lực dây."
+  ],
+  "mistakes": [
+   "Nhấc cẳng tay khỏi đùi.",
+   "Để dây kéo cổ tay xuống nhanh."
+  ],
+  "cues": ["Chỉ cổ tay chuyển động"]
+ },
+ "ex_band_reverse_wrist_curl": {
+  "name": "Band Reverse Wrist Curl",
+  "aliases": ["Band Wrist Extension", "Ngửa cổ tay dây kháng lực", "Cuốn cổ tay ngược dây chun"],
+  "setup": [
+   "Ngồi trên ghế, giẫm lên giữa dây kháng lực.",
+   "Tì cẳng tay lên đùi, lòng bàn tay úp, bàn tay thả qua đầu gối."
+  ],
+  "execution": [
+   "Nâng mu bàn tay lên cao hết mức.",
+   "Hạ chậm, chống lại lực dây."
+  ],
+  "mistakes": [
+   "Nhấc cẳng tay khỏi đùi.",
+   "Dùng dây quá nặng, cổ tay không tự nâng nổi."
+  ],
+  "cues": ["Khớp ngón dẫn đường"]
+ },
+ "ex_false_grip_hang": {
+  "name": "False Grip Hang",
+  "aliases": ["False Grip Dead Hang", "Treo vòng false grip", "Treo vòng nắm giả"],
+  "setup": [
+   "Chỉnh vòng treo đủ cao để treo người với tay thẳng.",
+   "Nắm mỗi vòng sao cho gốc lòng bàn tay vắt qua đỉnh vòng, cổ tay gập qua vòng."
+  ],
+  "execution": [
+   "Treo người với tay thẳng, giữ cổ tay gập qua vòng.",
+   "Bước xuống ngay khi tay nắm bắt đầu tuột về kiểu treo thường."
+  ],
+  "mistakes": [
+   "Để cổ tay duỗi ra thành kiểu nắm thường.",
+   "Cố treo tiếp khi tay nắm đã tuột."
+  ],
+  "safety": "Bắt đầu với các lần giữ ngắn; kiểu nắm false grip gây tải nặng lên cổ tay và khuỷu tay.",
+  "cues": ["Cổ tay vắt qua vòng", "Gồng vai"]
+ }
+}

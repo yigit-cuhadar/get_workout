@@ -1,0 +1,729 @@
+{
+ "ex_barbell_back_squat": {
+  "name": "Barbell Back Squat",
+  "aliases": ["Back Squat", "High-Bar Squat", "Low-Bar Squat", "Squat met stang", "Kniebuiging met halter", "Squat"],
+  "setup": [
+   "Leg de stang in een rek op halve borsthoogte.",
+   "Stap eronder en leg hem op je bovenrug, niet op je nek.",
+   "Loop uit het rek en sta met je voeten ongeveer op schouderbreedte, tenen iets naar buiten."
+  ],
+  "execution": [
+   "Adem diep in en span je core aan.",
+   "Zak tussen je hielen door knieën en heupen tegelijk te buigen, met je borst omhoog.",
+   "Ga zo diep als je kunt met een neutrale rug en duw dan omhoog via je hele voet."
+  ],
+  "mistakes": [
+   "Je knieën naar binnen laten knikken.",
+   "Eerst met je heupen omhoogkomen, waardoor je borst wegzakt.",
+   "Je hielen optillen."
+  ],
+  "safety": "Squat in een rek met de veiligheidsstangen net onder je laagste punt.",
+  "cues": [
+   "Aanspannen, dan zakken",
+   "Knieën volgen je tenen",
+   "Druk op je hele voet"
+  ]
+ },
+ "ex_leg_press": {
+  "name": "Leg Press",
+  "aliases": ["Machine Leg Press", "45-Degree Leg Press", "Beenpers", "Legpress"],
+  "setup": [
+   "Ga in het apparaat zitten met je rug en heupen plat tegen het kussen.",
+   "Zet je voeten op heup- tot schouderbreedte in het midden van het platform.",
+   "Ontgrendel de veiligheidshendels."
+  ],
+  "execution": [
+   "Laat het platform zakken door je knieën naar je borst te buigen.",
+   "Stop voordat je onderrug loskomt van het kussen.",
+   "Duw het platform weer omhoog zonder je knieën hard op slot te zetten."
+  ],
+  "mistakes": [
+   "Je heupen onderin van de zitting laten rollen.",
+   "Je knieën met een klap op slot zetten.",
+   "Piepkleine herhalingen maken met een enorm gewicht."
+  ],
+  "cues": [
+   "Heupen blijven laag",
+   "Duw via je hele voet"
+  ]
+ },
+ "ex_leg_extension": {
+  "name": "Leg Extension",
+  "aliases": ["Quad Extension", "Knee Extension", "Beenstrekker", "Leg extensions"],
+  "setup": [
+   "Stel het rugkussen zo in dat je knieën in lijn zijn met het draaipunt van het apparaat.",
+   "Zet het scheenkussen net boven je enkels."
+  ],
+  "execution": [
+   "Strek je knieën om het kussen op te tillen.",
+   "Houd even vast en span aan, laat dan langzaam zakken."
+  ],
+  "mistakes": [
+   "Het gewicht omhoog zwaaien.",
+   "Je heupen van de zitting tillen."
+  ],
+  "cues": [
+   "Bovenin aanspannen",
+   "Rustig aan"
+  ]
+ },
+ "ex_goblet_squat": {
+  "name": "Goblet Squat",
+  "aliases": ["Dumbbell Goblet Squat", "Kettlebell Goblet Squat", "Goblet squat met dumbbell", "Bekersquat"],
+  "setup": [
+   "Houd één dumbbell of kettlebell rechtop tegen je borst met beide handen.",
+   "Sta met je voeten ongeveer op schouderbreedte, tenen iets naar buiten."
+  ],
+  "execution": [
+   "Zak tussen je hielen met het gewicht dichtbij en je borst omhoog.",
+   "Duw onderin je knieën naar buiten.",
+   "Duw jezelf weer omhoog tot staan."
+  ],
+  "mistakes": [
+   "Je door het gewicht naar voren laten trekken.",
+   "Je hielen optillen."
+  ],
+  "cues": [
+   "Ellebogen binnen je knieën",
+   "Borst hoog"
+  ]
+ },
+ "ex_bulgarian_split_squat": {
+  "name": "Bulgarian Split Squat",
+  "aliases": ["Rear-Foot Elevated Split Squat", "RFESS", "Bulgaarse split squat", "Bulgaarse lunge"],
+  "setup": [
+   "Sta ongeveer één grote pas voor een bank en leg de wreef van één voet erop.",
+   "Houd een dumbbell in elke hand."
+  ],
+  "execution": [
+   "Laat je achterste knie richting de grond zakken terwijl je voorste scheen redelijk rechtop blijft.",
+   "Duw via je voorste voet omhoog."
+  ],
+  "mistakes": [
+   "Te dicht bij de bank staan.",
+   "Afzetten met je achterste voet."
+  ],
+  "cues": [
+   "Voorste voet doet het werk",
+   "Recht naar beneden"
+  ]
+ },
+ "ex_front_squat": {
+  "name": "Front Squat",
+  "aliases": ["Barbell Front Squat", "Voorste squat", "Frontsquat met stang"],
+  "setup": [
+   "Leg de stang in een rek op schouderhoogte.",
+   "Leg hem op de voorkant van je schouders, met je vingertoppen onder de stang en je ellebogen hoog.",
+   "Stap naar achteren met je voeten ongeveer op schouderbreedte."
+  ],
+  "execution": [
+   "Span aan en zak recht naar beneden, met je ellebogen omhoog en je romp rechtop.",
+   "Duw omhoog via je hele voet."
+  ],
+  "mistakes": [
+   "Je ellebogen laten zakken, waardoor de stang naar voren rolt.",
+   "Je bovenrug bol maken."
+  ],
+  "safety": "Squat in een rek met veiligheidsstangen en laat de stang naar voren vallen als je hem kwijtraakt.",
+  "cues": [
+   "Ellebogen hoog",
+   "Blijf rechtop"
+  ]
+ },
+ "ex_hack_squat": {
+  "name": "Hack Squat",
+  "aliases": ["Machine Hack Squat", "Hackensquat", "Hack squat machine"],
+  "setup": [
+   "Ga op het platform staan met je rug tegen het kussen en je schouders onder de kussens.",
+   "Zet je voeten op schouderbreedte in het midden van het platform."
+  ],
+  "execution": [
+   "Ontgrendel de beveiliging en zak zo diep als je onder controle kunt.",
+   "Duw weer omhoog zonder je knieën hard op slot te zetten."
+  ],
+  "mistakes": [
+   "Je hielen laten optillen.",
+   "Niet diep genoeg gaan."
+  ],
+  "cues": [
+   "Diep en gecontroleerd"
+  ]
+ },
+ "ex_bodyweight_squat": {
+  "name": "Bodyweight Squat",
+  "aliases": ["Air Squat", "Squat zonder gewicht", "Kniebuiging", "Squat met lichaamsgewicht"],
+  "setup": [
+   "Sta met je voeten ongeveer op schouderbreedte en je tenen iets naar buiten.",
+   "Houd je armen voor je voor de balans."
+  ],
+  "execution": [
+   "Zak tussen je hielen zo diep als prettig voelt.",
+   "Kom weer omhoog door via je hele voet te duwen."
+  ],
+  "mistakes": [
+   "Knieën die naar binnen knikken.",
+   "Hielen die loskomen."
+  ],
+  "cues": [
+   "Zak tussen je hielen"
+  ]
+ },
+ "ex_dumbbell_walking_lunge": {
+  "name": "Dumbbell Walking Lunge",
+  "aliases": ["Walking Lunge", "Lopende lunge met dumbbells", "Wandelende lunge"],
+  "setup": [
+   "Sta rechtop met een dumbbell in elke hand naast je lichaam.",
+   "Zorg voor vrije ruimte voor je."
+  ],
+  "execution": [
+   "Stap naar voren en laat je achterste knie richting de grond zakken.",
+   "Duw via je voorste voet en stap direct door in de volgende lunge met je andere been."
+  ],
+  "mistakes": [
+   "Korte stappen zetten, waardoor je voorste knie ver naar voren schiet.",
+   "Veel naar voren leunen met je bovenlichaam."
+  ],
+  "cues": [
+   "Grote stap, borst hoog"
+  ]
+ },
+ "ex_reverse_lunge": {
+  "name": "Reverse Lunge",
+  "aliases": ["Backward Lunge", "Step-Back Lunge", "Achterwaartse lunge", "Lunge naar achteren"],
+  "setup": [
+   "Sta rechtop met je voeten op heupbreedte.",
+   "Zet je handen op je heupen."
+  ],
+  "execution": [
+   "Stap met één voet naar achteren en laat je achterste knie richting de grond zakken.",
+   "Duw via je voorste voet terug tot staan."
+  ],
+  "mistakes": [
+   "Te kort naar achteren stappen.",
+   "Je voorste knie naar binnen laten knikken."
+  ],
+  "cues": [
+   "Stap terug, zak recht omlaag"
+  ]
+ },
+ "ex_smith_machine_squat": {
+  "name": "Smith Machine Squat",
+  "aliases": ["Smith Squat", "Squat in de Smith machine", "Squat aan de Smith"],
+  "setup": [
+   "Zet de stang op hoogte van je bovenste borst, stap eronder en leg hem op je bovenrug.",
+   "Zet de veiligheidsstops net onder het laagste punt van de stang.",
+   "Zet je voeten iets voor de stang, ongeveer op schouderbreedte."
+  ],
+  "execution": [
+   "Haak de stang los en zak gecontroleerd.",
+   "Duw weer omhoog."
+  ],
+  "mistakes": [
+   "Je voeten te ver naar voren of recht onder de stang zetten.",
+   "De veiligheidsstops niet instellen."
+  ],
+  "cues": [
+   "Aanspannen en zakken"
+  ]
+ },
+ "ex_forward_lunge": {
+  "name": "Forward Lunge",
+  "aliases": ["Lunge", "Front Lunge", "Uitvalspas", "Voorwaartse lunge"],
+  "setup": [
+   "Sta rechtop met je voeten op heupbreedte.",
+   "Zet je handen op je heupen."
+  ],
+  "execution": [
+   "Stap naar voren en laat je achterste knie richting de grond zakken.",
+   "Zet af met je voorste voet om terug te komen."
+  ],
+  "mistakes": [
+   "Je voorste hiel komt los.",
+   "Je bovenlichaam valt naar voren."
+  ],
+  "cues": [
+   "Grote stap, terugduwen"
+  ]
+ },
+ "ex_dumbbell_step_up": {
+  "name": "Dumbbell Step-Up",
+  "aliases": ["Weighted Step-Up", "Step-up met dumbbells", "Opstappen met dumbbells"],
+  "setup": [
+   "Sta voor een bank of stevige box met een dumbbell in elke hand.",
+   "Zet één hele voet erop."
+  ],
+  "execution": [
+   "Duw via je bovenste voet om op de bank te gaan staan.",
+   "Laat je vrije been langzaam naar de grond zakken en rem af met je bovenste been."
+  ],
+  "mistakes": [
+   "Afzetten met je onderste voet.",
+   "Een box zo hoog gebruiken dat je heup onder je knie zakt."
+  ],
+  "cues": [
+   "Bovenste been doet het werk"
+  ]
+ },
+ "ex_wall_sit": {
+  "name": "Wall Sit",
+  "aliases": ["Wall Squat", "Muurzit", "Stoeltje tegen de muur", "Wall sit oefening"],
+  "setup": [
+   "Sta met je rug tegen een muur.",
+   "Loop met je voeten ongeveer twee voetlengtes naar voren."
+  ],
+  "execution": [
+   "Schuif omlaag tot je bovenbenen parallel aan de grond zijn en je knieën boven je enkels staan.",
+   "Houd vast voor de ingestelde tijd."
+  ],
+  "mistakes": [
+   "Met je handen op je bovenbenen duwen.",
+   "Je knieën voorbij je tenen laten schuiven."
+  ],
+  "cues": [
+   "Rug plat, bovenbenen vlak"
+  ]
+ },
+ "ex_split_squat": {
+  "name": "Split Squat",
+  "aliases": ["Static Lunge", "Statische lunge", "Spreidsquat"],
+  "setup": [
+   "Sta in een lange spreidstand met je achterste hiel omhoog.",
+   "Houd je romp rechtop."
+  ],
+  "execution": [
+   "Laat je achterste knie recht naar beneden zakken richting de grond.",
+   "Duw weer omhoog zonder je voeten te verplaatsen."
+  ],
+  "mistakes": [
+   "Te korte stand.",
+   "Je voorste hiel komt los."
+  ],
+  "cues": [
+   "Recht omlaag, recht omhoog"
+  ]
+ },
+ "ex_step_up": {
+  "name": "Step-Up",
+  "aliases": ["Box Step-Up", "Bench Step-Up", "Opstappen", "Step-up op bank"],
+  "setup": [
+   "Sta voor een bank of stevige box.",
+   "Zet één hele voet erop."
+  ],
+  "execution": [
+   "Duw via je bovenste voet om op de bank te gaan staan.",
+   "Stap langzaam af."
+  ],
+  "mistakes": [
+   "Afzetten met je achterste voet.",
+   "Ver naar voren leunen."
+  ],
+  "cues": [
+   "Duw de box weg"
+  ]
+ },
+ "ex_box_squat": {
+  "name": "Box Squat",
+  "aliases": ["Squat op een box", "Squat op bank"],
+  "setup": [
+   "Zet een box of bank achter je, op een hoogte waarbij je bovenbenen ongeveer parallel zijn.",
+   "Ga klaarstaan met de stang op je bovenrug."
+  ],
+  "execution": [
+   "Ga gecontroleerd op de box zitten en pauzeer kort zonder te ontspannen.",
+   "Duw krachtig op vanaf de box."
+  ],
+  "mistakes": [
+   "Op de box neerploffen.",
+   "Achterover wiegen en je spanning verliezen."
+  ],
+  "safety": "Squat in een rek met de veiligheidsstangen net onder je laagste punt.",
+  "cues": [
+   "Zitten, pauze, omhoog"
+  ]
+ },
+ "ex_lateral_lunge": {
+  "name": "Lateral Lunge",
+  "aliases": ["Side Lunge", "Zijwaartse lunge", "Zijwaartse uitvalspas"],
+  "setup": [
+   "Sta met je voeten tegen elkaar.",
+   "Houd je handen voor je borst."
+  ],
+  "execution": [
+   "Zet een grote stap opzij en zak met je heupen naar achteren boven die voet, met je andere been gestrekt.",
+   "Zet af om terug te komen en wissel van kant."
+  ],
+  "mistakes": [
+   "Je knie naar binnen laten knikken.",
+   "Je rug bol maken."
+  ],
+  "cues": [
+   "Heupen terug, borst op"
+  ]
+ },
+ "ex_dumbbell_reverse_lunge": {
+  "name": "Dumbbell Reverse Lunge",
+  "aliases": ["Achterwaartse lunge met dumbbells", "Reverse lunge met dumbbells"],
+  "setup": [
+   "Sta rechtop met een dumbbell in elke hand.",
+   "Voeten op heupbreedte."
+  ],
+  "execution": [
+   "Stap naar achteren en laat je achterste knie richting de grond zakken.",
+   "Duw via je voorste voet terug."
+  ],
+  "mistakes": [
+   "Korte stappen.",
+   "Voorste knie die naar binnen knikt."
+  ],
+  "cues": [
+   "Stap terug, zak omlaag"
+  ]
+ },
+ "ex_single_leg_leg_press": {
+  "name": "Single-Leg Leg Press",
+  "aliases": ["Eenbenige leg press", "Eenbenige beenpers"],
+  "setup": [
+   "Ga in de leg press zitten en zet één voet in het midden van het platform.",
+   "Zet je andere voet op de grond of op het frame."
+  ],
+  "execution": [
+   "Laat het platform gecontroleerd zakken.",
+   "Duw weer omhoog."
+  ],
+  "mistakes": [
+   "Heupen die loskomen van de zitting.",
+   "Knie die naar binnen knikt."
+  ],
+  "cues": [
+   "Knie boven je tenen"
+  ]
+ },
+ "ex_landmine_squat": {
+  "name": "Landmine Squat",
+  "aliases": ["Squat met landmine", "Landmine goblet squat"],
+  "setup": [
+   "Houd het uiteinde van een landmine-stang met beide handen voor je borst.",
+   "Sta met je voeten op schouderbreedte en leun iets in de stang."
+  ],
+  "execution": [
+   "Zak in een squat terwijl de stang tegen je borst blijft.",
+   "Duw weer omhoog."
+  ],
+  "mistakes": [
+   "De stang van je borst weg laten drijven.",
+   "Hielen die loskomen."
+  ],
+  "cues": [
+   "Borst tegen de stang"
+  ]
+ },
+ "ex_curtsy_lunge": {
+  "name": "Curtsy Lunge",
+  "aliases": ["Kniksende lunge", "Gekruiste lunge", "Curtsy squat"],
+  "setup": [
+   "Sta rechtop met je voeten op heupbreedte.",
+   "Zet je handen op je heupen."
+  ],
+  "execution": [
+   "Stap met één been schuin achter het andere en zak in een lunge.",
+   "Duw terug naar de start en wissel."
+  ],
+  "mistakes": [
+   "Je heupen veel draaien.",
+   "Voorste knie die naar binnen knikt."
+  ],
+  "cues": [
+   "Heupen naar voren gericht"
+  ]
+ },
+ "ex_barbell_reverse_lunge": {
+  "name": "Barbell Reverse Lunge",
+  "aliases": ["Achterwaartse lunge met stang", "Reverse lunge met stang"],
+  "setup": [
+   "Ga klaarstaan met een stang op je bovenrug, zoals bij een squat.",
+   "Sta rechtop met je voeten op heupbreedte."
+  ],
+  "execution": [
+   "Stap naar achteren en laat je achterste knie richting de grond zakken.",
+   "Duw via je voorste voet terug."
+  ],
+  "mistakes": [
+   "Je balans verliezen door korte stappen.",
+   "Naar voren leunen."
+  ],
+  "safety": "Begin ruim onder je squatgewicht; met een stang op je rug is balans de grens.",
+  "cues": [
+   "Rechtop en stabiel"
+  ]
+ },
+ "ex_dumbbell_sumo_squat": {
+  "name": "Dumbbell Sumo Squat",
+  "aliases": ["Plie Squat", "Sumo squat met dumbbell", "Plié squat"],
+  "setup": [
+   "Sta met je voeten breed en je tenen naar buiten.",
+   "Houd één dumbbell aan het uiteinde vast tussen je benen."
+  ],
+  "execution": [
+   "Zak terwijl je je knieën naar buiten duwt, boven je tenen.",
+   "Kom weer omhoog."
+  ],
+  "mistakes": [
+   "Knieën die naar binnen knikken.",
+   "Naar voren leunen."
+  ],
+  "cues": [
+   "Knieën naar buiten"
+  ]
+ },
+ "ex_sissy_squat": {
+  "name": "Sissy Squat",
+  "aliases": ["Sissy squat met steun", "Sissysquat"],
+  "setup": [
+   "Houd je met één hand vast aan iets stevigs.",
+   "Kom omhoog op de bal van je voeten."
+  ],
+  "execution": [
+   "Leun naar achteren en duw je knieën naar voren terwijl je zakt, met een rechte lijn van knieën tot schouders.",
+   "Kom terug door je knieën te strekken."
+  ],
+  "mistakes": [
+   "Buigen in je heupen.",
+   "Dieper gaan dan je knieën aankunnen."
+  ],
+  "safety": "Begin met een kleine bewegingsuitslag; deze oefening belast je knieën flink.",
+  "cues": [
+   "Knieën naar voren, heupen gestrekt"
+  ]
+ },
+ "ex_pistol_squat": {
+  "name": "Pistol Squat",
+  "aliases": ["Single-Leg Squat", "Pistol", "Eenbenige squat"],
+  "setup": [
+   "Sta op één been en houd het andere gestrekt voor je.",
+   "Strek je armen naar voren voor de balans."
+  ],
+  "execution": [
+   "Zak helemaal naar beneden op je standbeen.",
+   "Duw weer omhoog zonder dat je andere voet de grond raakt."
+  ],
+  "mistakes": [
+   "Hiel die loskomt.",
+   "Knie die naar binnen knikt."
+  ],
+  "cues": [
+   "Armen naar voren, hiel laag"
+  ]
+ },
+ "ex_lateral_step_up": {
+  "name": "Lateral Step-Up",
+  "aliases": ["Zijwaartse step-up", "Zijwaarts opstappen"],
+  "setup": [
+   "Sta zijwaarts naast een bank of box.",
+   "Zet je dichtstbijzijnde voet erop."
+  ],
+  "execution": [
+   "Duw via je bovenste voet om op de box te gaan staan.",
+   "Laat langzaam zakken."
+  ],
+  "mistakes": [
+   "Afzetten met je voet op de grond.",
+   "Knie die naar binnen knikt."
+  ],
+  "cues": [
+   "Bovenste voet duwt"
+  ]
+ },
+ "ex_goblet_lateral_lunge": {
+  "name": "Goblet Lateral Lunge",
+  "aliases": ["Zijwaartse goblet lunge", "Zijwaartse lunge met dumbbell"],
+  "setup": [
+   "Houd een dumbbell voor je borst.",
+   "Sta met je voeten tegen elkaar."
+  ],
+  "execution": [
+   "Stap breed opzij en zak met je heupen naar achteren boven die voet.",
+   "Duw terug en wissel."
+  ],
+  "mistakes": [
+   "Je rug bol maken.",
+   "Knie die naar binnen knikt."
+  ],
+  "cues": [
+   "Zak naar achteren"
+  ]
+ },
+ "ex_reverse_nordic": {
+  "name": "Reverse Nordic",
+  "aliases": ["Reverse Nordic Curl", "Omgekeerde Nordic", "Reverse nordics"],
+  "setup": [
+   "Kniel op een zachte ondergrond met je knieën op heupbreedte.",
+   "Houd een rechte lijn van je knieën tot je hoofd."
+  ],
+  "execution": [
+   "Leun langzaam naar achteren en houd je heupen gestrekt.",
+   "Kom terug rechtop met je quads."
+  ],
+  "mistakes": [
+   "Buigen in je heupen.",
+   "Te ver naar achteren leunen."
+  ],
+  "safety": "Begin met een kleine bewegingsuitslag; deze oefening belast je knieën flink.",
+  "cues": [
+   "Recht van knieën tot hoofd"
+  ]
+ },
+ "ex_band_leg_extension": {
+  "name": "Band Leg Extension",
+  "aliases": ["Beenstrekken met elastiek", "Leg extension met band"],
+  "setup": [
+   "Ga op een bank of stoel zitten en bevestig een band erachter.",
+   "Doe de band om één enkel."
+  ],
+  "execution": [
+   "Strek je knie tegen de band in.",
+   "Ga langzaam terug."
+  ],
+  "mistakes": [
+   "Zwaaien.",
+   "Je bovenbeen optillen."
+  ],
+  "cues": [
+   "Span je quad aan"
+  ]
+ },
+ "ex_spanish_squat": {
+  "name": "Spanish Squat",
+  "aliases": ["Spaanse squat", "Squat met band achter de knieën"],
+  "setup": [
+   "Leg een zware band om een vaste paal en stap erin, zodat hij achter je knieën zit.",
+   "Loop naar achteren tot de band strak staat."
+  ],
+  "execution": [
+   "Zak naar achteren in een squat met verticale schenen en laat de band je knieën vasthouden.",
+   "Houd vast voor de ingestelde tijd."
+  ],
+  "mistakes": [
+   "Je schenen naar voren laten kantelen.",
+   "Te weinig spanning op de band."
+  ],
+  "cues": [
+   "Schenen verticaal"
+  ]
+ },
+ "ex_skater_squat": {
+  "name": "Skater Squat",
+  "aliases": ["Schaatssquat", "Schaatserssquat"],
+  "setup": [
+   "Sta op één been met je andere knie gebogen achter je.",
+   "Strek je armen naar voren."
+  ],
+  "execution": [
+   "Zak tot je achterste knie licht de grond raakt.",
+   "Duw weer omhoog."
+  ],
+  "mistakes": [
+   "Hiel van je standbeen die loskomt.",
+   "Snel naar beneden vallen."
+  ],
+  "cues": [
+   "Zacht aantikken"
+  ]
+ },
+ "ex_assisted_pistol_squat": {
+  "name": "Assisted Pistol Squat",
+  "aliases": ["TRX Pistol Squat", "Pistol squat met steun", "Ondersteunde pistol squat"],
+  "setup": [
+   "Houd de handvatten van een suspension trainer voor je vast.",
+   "Sta op één been en houd het andere naar voren."
+  ],
+  "execution": [
+   "Zak op één been en gebruik de banden alleen als dat nodig is.",
+   "Kom weer omhoog."
+  ],
+  "mistakes": [
+   "Hard trekken met je armen.",
+   "Knie die naar binnen knikt."
+  ],
+  "cues": [
+   "Benen eerst, armen helpen"
+  ]
+ },
+ "ex_overhead_squat": {
+  "name": "Overhead Squat",
+  "aliases": ["Squat boven het hoofd", "OHS"],
+  "setup": [
+   "Houd een stang boven je hoofd met een brede snatch-greep.",
+   "Sta met je voeten op schouderbreedte."
+  ],
+  "execution": [
+   "Zak in een squat met de stang boven het midden van je voet en je armen op slot.",
+   "Kom weer omhoog."
+  ],
+  "mistakes": [
+   "Stang die naar voren drijft.",
+   "Ellebogen die buigen."
+  ],
+  "safety": "Oefen met een lege stang of een stok tot je mobiliteit een stabiele onderste positie toelaat.",
+  "cues": [
+   "Duw de stang omhoog"
+  ]
+ },
+ "ex_kettlebell_front_squat": {
+  "name": "Kettlebell Front Squat",
+  "aliases": ["Double Kettlebell Front Squat", "Front squat met kettlebells", "KB front squat"],
+  "setup": [
+   "Breng twee kettlebells met een clean naar de rackpositie op je borst.",
+   "Sta met je voeten op schouderbreedte."
+  ],
+  "execution": [
+   "Zak met je ellebogen dicht bij je lichaam en je borst omhoog.",
+   "Duw weer omhoog."
+  ],
+  "mistakes": [
+   "Ellebogen die naar buiten wijken.",
+   "Borst die wegzakt."
+  ],
+  "cues": [
+   "Borst hoog houden"
+  ]
+ },
+ "ex_dumbbell_front_squat": {
+  "name": "Dumbbell Front Squat",
+  "aliases": ["DB Front Squat", "Front squat met dumbbells"],
+  "setup": [
+   "Sta met je voeten op schouderbreedte.",
+   "Leg een dumbbell op de voorkant van elke schouder, met je ellebogen naar voren."
+  ],
+  "execution": [
+   "Zak met je borst omhoog en je ellebogen hoog.",
+   "Duw via je hele voet omhoog tot staan."
+  ],
+  "mistakes": [
+   "Ellebogen die zakken, waardoor je romp naar voren kantelt.",
+   "Knieën die naar binnen knikken."
+  ],
+  "cues": [
+   "Ellebogen omhoog",
+   "Zak tussen je hielen"
+  ]
+ },
+ "ex_smith_machine_split_squat": {
+  "name": "Smith Machine Split Squat",
+  "aliases": ["Smith Split Squat", "Split squat in de Smith machine"],
+  "setup": [
+   "Zet de stang op schouderhoogte en stap eronder, zodat hij op je bovenrug ligt.",
+   "Haal hem uit het rek en neem een lange stand, één voet voor en één achter op je tenen."
+  ],
+  "execution": [
+   "Laat je achterste knie richting de grond zakken, met je voorste scheen redelijk rechtop.",
+   "Duw via je voorste voet omhoog en wissel na de set van been."
+  ],
+  "mistakes": [
+   "Te korte stand, waardoor je voorste hiel loskomt.",
+   "Afzetten met je achterste voet."
+  ],
+  "cues": [
+   "Omlaag, niet naar voren"
+  ]
+ }
+}

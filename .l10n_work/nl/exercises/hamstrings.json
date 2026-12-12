@@ -1,0 +1,479 @@
+{
+ "ex_barbell_deadlift": {
+  "name": "Barbell Deadlift",
+  "aliases": ["Deadlift", "Conventional Deadlift", "Deadlift met stang", "Klassieke deadlift", "Doodtrekken"],
+  "setup": [
+   "Sta met de stang boven het midden van je voeten, voeten ongeveer op heupbreedte.",
+   "Buig voorover vanuit je heupen en pak de stang net buiten je benen vast.",
+   "Buig je knieën tot je schenen de stang raken, til dan je borst op en maak je rug recht."
+  ],
+  "execution": [
+   "Span je romp stevig aan en duw de vloer van je af, met de stang tegen je benen.",
+   "Kom rechtop door je heupen naar voren te duwen zodra de stang je knieën passeert.",
+   "Laat de stang zakken door eerst je heupen naar achteren te duwen en dan je knieën te buigen."
+  ],
+  "mistakes": [
+   "Je onderrug bol maken.",
+   "De stang van je benen af laten drijven.",
+   "Bovenin ver achterover leunen."
+  ],
+  "safety": "Houd je rug recht; verlaag het gewicht zodra je rug bol begint te worden.",
+  "cues": [
+   "Duw de vloer weg",
+   "Stang blijft dichtbij",
+   "Borst op, heupen door"
+  ]
+ },
+ "ex_romanian_deadlift": {
+  "name": "Romanian Deadlift",
+  "aliases": ["RDL", "Barbell RDL", "Roemeense deadlift", "RDL met stang"],
+  "setup": [
+   "Sta rechtop met de stang ter hoogte van je bovenbenen, in een bovenhandse greep.",
+   "Buig je knieën een klein beetje."
+  ],
+  "execution": [
+   "Duw je heupen naar achteren en schuif de stang langs je bovenbenen omlaag, met een rechte rug.",
+   "Stop als je een flinke rek in je hamstrings voelt, meestal rond halverwege je schenen.",
+   "Duw je heupen naar voren om rechtop te komen."
+  ],
+  "mistakes": [
+   "Je knieën steeds verder buigen, waardoor het een squat wordt.",
+   "Je rug bol maken om lager te komen."
+  ],
+  "safety": "Houd je rug recht; verlaag het gewicht zodra je rug bol begint te worden.",
+  "cues": [
+   "Heupen naar achteren",
+   "Stang langs je benen"
+  ]
+ },
+ "ex_lying_leg_curl": {
+  "name": "Lying Leg Curl",
+  "aliases": ["Prone Leg Curl", "Hamstring Curl", "Liggende leg curl", "Liggende hamstringcurl"],
+  "setup": [
+   "Ga op je buik op het apparaat liggen met je knieën net voorbij de rand van het kussen.",
+   "Zet het kussen net boven je hielen."
+  ],
+  "execution": [
+   "Curl je hielen naar je billen.",
+   "Laat langzaam zakken tot je benen bijna gestrekt zijn."
+  ],
+  "mistakes": [
+   "Je heupen van het kussen tillen.",
+   "Het gewicht snel laten vallen."
+  ],
+  "cues": [
+   "Heupen omlaag",
+   "Langzaam zakken"
+  ]
+ },
+ "ex_seated_leg_curl": {
+  "name": "Seated Leg Curl",
+  "aliases": ["Seated Hamstring Curl", "Zittende leg curl", "Zittende hamstringcurl"],
+  "setup": [
+   "Ga zitten met je knieën in lijn met het draaipunt van het apparaat.",
+   "Zet het bovenbeenkussen vast over je benen."
+  ],
+  "execution": [
+   "Curl je hielen onder de zitting.",
+   "Ga langzaam terug."
+  ],
+  "mistakes": [
+   "De terugweg afraffelen.",
+   "Naar voren leunen."
+  ],
+  "cues": [
+   "Aanspannen, dan langzaam"
+  ]
+ },
+ "ex_dumbbell_romanian_deadlift": {
+  "name": "Dumbbell Romanian Deadlift",
+  "aliases": ["DB RDL", "Roemeense deadlift met dumbbells", "Dumbbell RDL"],
+  "setup": [
+   "Sta rechtop met een dumbbell in elke hand voor je bovenbenen.",
+   "Buig je knieën een klein beetje."
+  ],
+  "execution": [
+   "Duw je heupen naar achteren en laat de dumbbells met een rechte rug langs je benen zakken.",
+   "Duw je heupen naar voren om rechtop te komen."
+  ],
+  "mistakes": [
+   "Je rug bol maken.",
+   "Door je knieën zakken in plaats van vanuit je heupen te buigen."
+  ],
+  "cues": [
+   "Heupen terug, rug recht"
+  ]
+ },
+ "ex_trap_bar_deadlift": {
+  "name": "Trap Bar Deadlift",
+  "aliases": ["Hex Bar Deadlift", "Deadlift met trap bar", "Hexbar deadlift"],
+  "setup": [
+   "Sta in het midden van de trap bar met je voeten op heupbreedte.",
+   "Buig vanuit je heupen en knieën om de handvatten vast te pakken.",
+   "Maak je rug recht en til je borst op."
+  ],
+  "execution": [
+   "Duw door de vloer om helemaal rechtop te komen.",
+   "Laat de stang zakken door je heupen naar achteren te duwen en je knieën te buigen."
+  ],
+  "mistakes": [
+   "Je rug bol maken.",
+   "Je heupen als eerste omhoog laten schieten."
+  ],
+  "safety": "Houd je rug recht; verlaag het gewicht zodra je rug bol begint te worden.",
+  "cues": [
+   "Duw de vloer weg"
+  ]
+ },
+ "ex_sumo_deadlift": {
+  "name": "Sumo Deadlift",
+  "aliases": ["Sumo deadlift met stang", "Sumo"],
+  "setup": [
+   "Sta met je voeten breed en je tenen naar buiten, schenen dicht bij de stang.",
+   "Pak de stang binnen je benen vast met gestrekte armen.",
+   "Duw je knieën naar buiten en til je borst op."
+  ],
+  "execution": [
+   "Duw de vloer uit elkaar en kom omhoog, met de stang dichtbij.",
+   "Sluit af door je billen aan te spannen.",
+   "Laat gecontroleerd zakken."
+  ],
+  "mistakes": [
+   "Knieën die naar binnen knikken.",
+   "Je heupen omhoog laten komen voordat de stang beweegt."
+  ],
+  "safety": "Houd je rug recht; verlaag het gewicht zodra je rug bol begint te worden.",
+  "cues": [
+   "Duw de vloer uit elkaar"
+  ]
+ },
+ "ex_good_morning": {
+  "name": "Good Morning",
+  "aliases": ["Barbell Good Morning", "Good morning met stang", "Goedemorgen-oefening"],
+  "setup": [
+   "Leg een stang op je bovenrug, zoals bij een squat.",
+   "Sta met je voeten op heupbreedte en je knieën licht gebogen."
+  ],
+  "execution": [
+   "Duw je heupen naar achteren en laat je bovenlichaam met een rechte rug zakken tot bijna horizontaal.",
+   "Duw je heupen naar voren om rechtop te komen."
+  ],
+  "mistakes": [
+   "Je rug bol maken.",
+   "Zwaar gewicht gebruiken voordat de beweging goed zit."
+  ],
+  "safety": "Begin licht; je onderrug draagt hier de last aan een lange hefboom.",
+  "cues": [
+   "Heupen terug, rug recht"
+  ]
+ },
+ "ex_rack_pull": {
+  "name": "Rack Pull",
+  "aliases": ["Block Pull", "Partial Deadlift", "Gedeeltelijke deadlift", "Deadlift vanaf blokken"],
+  "setup": [
+   "Leg de stang op de pinnen van het rek of op blokken, net onder je knieën.",
+   "Pak hem vast zoals bij een deadlift en maak je rug recht."
+  ],
+  "execution": [
+   "Kom omhoog door je heupen naar voren te duwen.",
+   "Laat gecontroleerd terugzakken naar de pinnen."
+  ],
+  "mistakes": [
+   "Bovenin achterover leunen.",
+   "Je rug bol maken."
+  ],
+  "safety": "Houd je rug recht; verlaag het gewicht zodra je rug bol begint te worden.",
+  "cues": [
+   "Heupen door"
+  ]
+ },
+ "ex_nordic_hamstring_curl": {
+  "name": "Nordic Hamstring Curl",
+  "aliases": ["Nordic Curl", "Nordic Hamstring Lowering", "Nordic", "Nordic hamstring"],
+  "setup": [
+   "Kniel op het kussen van een GHD of Nordic-bank met je hielen vast onder de voetkussens.",
+   "Heb je geen bank, kniel dan op een mat en laat een partner je enkels vasthouden of haak je hielen onder iets stevigs.",
+   "Houd een rechte lijn van je knieën tot je hoofd."
+  ],
+  "execution": [
+   "Laat je lichaam zo langzaam mogelijk naar voren zakken.",
+   "Vang jezelf op met je handen en duw terug omhoog naar de start."
+  ],
+  "mistakes": [
+   "Buigen in je heupen.",
+   "Snel vallen in het eerste deel van de beweging."
+  ],
+  "safety": "Begin met een paar langzame herhalingen; deze oefening geeft in het begin flinke spierpijn.",
+  "cues": [
+   "Rechte lijn, langzaam vallen"
+  ]
+ },
+ "ex_bodyweight_single_leg_romanian_deadlift": {
+  "name": "Bodyweight Single-Leg Romanian Deadlift",
+  "aliases": ["Single-Leg RDL", "Single-Leg Hip Hinge", "Eenbenige RDL", "Eenbenige Roemeense deadlift"],
+  "setup": [
+   "Sta op één been met je knie licht gebogen.",
+   "Strek je armen naar voren voor je balans."
+  ],
+  "execution": [
+   "Buig voorover vanuit je heup terwijl je vrije been naar achteren strekt.",
+   "Stop als je lichaam bijna horizontaal is en kom dan weer rechtop."
+  ],
+  "mistakes": [
+   "Je heupen naar het plafond open draaien.",
+   "Je rug bol maken."
+  ],
+  "cues": [
+   "Heupen recht"
+  ]
+ },
+ "ex_dumbbell_single_leg_romanian_deadlift": {
+  "name": "Dumbbell Single-Leg Romanian Deadlift",
+  "aliases": ["Dumbbell Single-Leg RDL", "Eenbenige RDL met dumbbell", "Eenbenige deadlift met dumbbell"],
+  "setup": [
+   "Houd een dumbbell vast in de hand tegenover je standbeen.",
+   "Sta op één been met je knie licht gebogen."
+  ],
+  "execution": [
+   "Buig voorover vanuit je heup en laat de dumbbell langs je standbeen zakken.",
+   "Kom weer rechtop."
+  ],
+  "mistakes": [
+   "Je heupen open draaien.",
+   "Je rug bol maken."
+  ],
+  "cues": [
+   "Heupen recht, lang reiken"
+  ]
+ },
+ "ex_stability_ball_leg_curl": {
+  "name": "Stability Ball Leg Curl",
+  "aliases": ["Swiss Ball Hamstring Curl", "Leg curl op fitnessbal", "Hamstringcurl met fitnessbal"],
+  "setup": [
+   "Ga op je rug liggen met je hielen op een fitnessbal.",
+   "Til je heupen op in een bridge."
+  ],
+  "execution": [
+   "Rol de bal naar je toe door je knieën te buigen, met je heupen omhoog.",
+   "Rol hem langzaam weer weg."
+  ],
+  "mistakes": [
+   "Je heupen laten zakken.",
+   "Te snel gaan."
+  ],
+  "cues": [
+   "Heupen blijven hoog"
+  ]
+ },
+ "ex_kettlebell_deadlift": {
+  "name": "Kettlebell Deadlift",
+  "aliases": ["Deadlift met kettlebell", "KB deadlift"],
+  "setup": [
+   "Sta met een kettlebell tussen je voeten.",
+   "Buig vanuit je heupen en knieën en pak het handvat vast met een rechte rug."
+  ],
+  "execution": [
+   "Kom omhoog door de vloer van je af te duwen.",
+   "Laat hem zakken door weer vanuit je heupen te buigen."
+  ],
+  "mistakes": [
+   "Je rug bol maken.",
+   "Recht naar beneden squatten zonder vanuit je heupen te buigen."
+  ],
+  "cues": [
+   "Heupen terug, borst op"
+  ]
+ },
+ "ex_glute_ham_raise": {
+  "name": "Glute-Ham Raise",
+  "aliases": ["GHR", "Glute-Ham Developer Raise", "GHD hamstring raise"],
+  "setup": [
+   "Stel de GHD zo in dat je knieën net achter het kussen zitten en je voeten vastzitten.",
+   "Begin met je bovenlichaam rechtop boven je knieën."
+  ],
+  "execution": [
+   "Laat je bovenlichaam naar voren zakken tot je lichaam bijna horizontaal is.",
+   "Trek jezelf terug omhoog door te curlen met je hamstrings."
+  ],
+  "mistakes": [
+   "Buigen in je heupen.",
+   "Jezelf omhoog zwaaien."
+  ],
+  "safety": "Begin met een paar herhalingen; deze oefening geeft in het begin flinke spierpijn.",
+  "cues": [
+   "Knieën in het kussen"
+  ]
+ },
+ "ex_hamstring_walkout": {
+  "name": "Hamstring Walkout",
+  "aliases": ["Bridge Walkout", "Glute Bridge Walkout", "Hamstring walk-out", "Bridge met uitlopen"],
+  "setup": [
+   "Ga op je rug liggen en til je heupen op in een glute bridge.",
+   "Houd je armen naast je lichaam."
+  ],
+  "execution": [
+   "Loop met je hielen een paar kleine stapjes naar voren terwijl je heupen omhoog blijven.",
+   "Loop ze weer terug."
+  ],
+  "mistakes": [
+   "Je heupen laten zakken.",
+   "Grote stappen zetten."
+  ],
+  "cues": [
+   "Kleine stapjes, heupen hoog"
+  ]
+ },
+ "ex_bodyweight_good_morning": {
+  "name": "Bodyweight Good Morning",
+  "aliases": ["Good morning zonder gewicht", "Good morning met lichaamsgewicht"],
+  "setup": [
+   "Sta met je voeten op heupbreedte.",
+   "Leg je handen achter je hoofd of kruis ze voor je borst."
+  ],
+  "execution": [
+   "Duw je heupen naar achteren en buig je bovenlichaam met een rechte rug naar voren.",
+   "Duw je heupen naar voren om rechtop te komen."
+  ],
+  "mistakes": [
+   "Je rug bol maken.",
+   "Je knieën te veel buigen."
+  ],
+  "cues": [
+   "Heupen naar achteren"
+  ]
+ },
+ "ex_band_good_morning": {
+  "name": "Band Good Morning",
+  "aliases": ["Good morning met elastiek", "Good morning met weerstandsband"],
+  "setup": [
+   "Ga op een band staan en leg het andere uiteinde over je bovenrug, onder je nek.",
+   "Sta rechtop met je knieën licht gebogen."
+  ],
+  "execution": [
+   "Buig met een rechte rug voorover tegen de band in.",
+   "Duw je heupen naar voren om rechtop te komen."
+  ],
+  "mistakes": [
+   "Je rug bol maken.",
+   "Door je knieën zakken."
+  ],
+  "cues": [
+   "Heupen door"
+  ]
+ },
+ "ex_band_leg_curl": {
+  "name": "Band Leg Curl",
+  "aliases": ["Leg curl met elastiek", "Hamstringcurl met weerstandsband"],
+  "setup": [
+   "Bevestig een band laag, voorbij je voeten, en doe hem om één enkel.",
+   "Ga op je buik liggen, ver genoeg weg voor spanning."
+  ],
+  "execution": [
+   "Curl je hiel naar je bil.",
+   "Laat langzaam zakken."
+  ],
+  "mistakes": [
+   "Je heupen optillen.",
+   "De band terug laten schieten."
+  ],
+  "cues": [
+   "Heupen omlaag"
+  ]
+ },
+ "ex_dumbbell_leg_curl": {
+  "name": "Dumbbell Leg Curl",
+  "aliases": ["Prone Dumbbell Leg Curl", "Leg curl met dumbbell", "Liggende hamstringcurl met dumbbell"],
+  "setup": [
+   "Ga op je buik op een bank liggen met je knieën aan het uiteinde.",
+   "Laat een partner een dumbbell tussen je voeten leggen, of zet hem daar voorzichtig zelf neer."
+  ],
+  "execution": [
+   "Curl je hielen naar je billen terwijl je de dumbbell klemt.",
+   "Laat langzaam zakken."
+  ],
+  "mistakes": [
+   "De dumbbell laten wegglijden.",
+   "Je heupen optillen."
+  ],
+  "cues": [
+   "Voeten tegen elkaar drukken"
+  ]
+ },
+ "ex_suspension_trainer_leg_curl": {
+  "name": "Suspension Trainer Leg Curl",
+  "aliases": ["TRX Hamstring Curl", "TRX leg curl", "Leg curl met TRX"],
+  "setup": [
+   "Ga op je rug liggen met je hielen in de voetlussen.",
+   "Til je heupen op in een bridge."
+  ],
+  "execution": [
+   "Trek je hielen naar je billen.",
+   "Strek langzaam uit."
+  ],
+  "mistakes": [
+   "Heupen die zakken.",
+   "Zwaaien."
+  ],
+  "cues": [
+   "Heupen omhoog"
+  ]
+ },
+ "ex_stiff_leg_deadlift": {
+  "name": "Stiff-Leg Deadlift",
+  "aliases": ["Straight-Leg Deadlift", "Stijfbenige deadlift", "Deadlift met gestrekte benen"],
+  "setup": [
+   "Leg de stang op de grond en sta met je voeten op heupbreedte.",
+   "Buig vanuit je heupen om hem vast te pakken, met bijna gestrekte benen en een rechte rug."
+  ],
+  "execution": [
+   "Til de stang op door je heupen naar voren te duwen.",
+   "Laat hem zakken door vanuit je heupen te buigen tot hij de grond raakt of je hamstrings je tegenhouden."
+  ],
+  "mistakes": [
+   "Je rug bol maken om bij de grond te komen.",
+   "Je knieën buigen."
+  ],
+  "safety": "Begin licht; je onderrug draagt hier de last aan een lange hefboom.",
+  "cues": [
+   "Benen lang, rug recht"
+  ]
+ },
+ "ex_kickstand_romanian_deadlift": {
+  "name": "Kickstand Romanian Deadlift",
+  "aliases": ["B-Stance RDL", "Staggered-Stance RDL", "Kickstand RDL", "RDL in B-stand"],
+  "setup": [
+   "Houd een dumbbell in elke hand.",
+   "Zet één voet iets achter je, met alleen je tenen op de grond voor balans."
+  ],
+  "execution": [
+   "Buig vanuit je heup op je voorste been en laat de dumbbells zakken.",
+   "Duw je voorste heup naar voren om rechtop te komen."
+  ],
+  "mistakes": [
+   "Afzetten met je achterste voet.",
+   "Je rug bol maken."
+  ],
+  "cues": [
+   "Voorste been werkt"
+  ]
+ },
+ "ex_landmine_romanian_deadlift": {
+  "name": "Landmine Romanian Deadlift",
+  "aliases": ["Landmine RDL", "Roemeense deadlift met landmine"],
+  "setup": [
+   "Sta met je gezicht naar het uiteinde van een landmine-stang.",
+   "Houd het uiteinde met beide handen vast ter hoogte van je bovenbenen."
+  ],
+  "execution": [
+   "Buig vanuit je heupen naar achteren en laat de stang langs je benen zakken.",
+   "Kom helemaal rechtop."
+  ],
+  "mistakes": [
+   "Je rug bol maken.",
+   "Door je knieën zakken."
+  ],
+  "cues": [
+   "Heupen naar achteren"
+  ]
+ }
+}

@@ -1,0 +1,712 @@
+{
+ "ex_kettlebell_swing": {
+  "name": "Kettlebell Swing",
+  "aliases": ["Russian Kettlebell Swing", "Two-Hand Swing", "KB Swing", "Balans cu kettlebell", "Swing cu kettlebell"],
+  "setup": [
+   "Stai cu picioarele puțin mai depărtate decât șoldurile și kettlebell-ul la vreo 30 cm în fața ta.",
+   "Împinge șoldurile înapoi și apucă mânerul cu ambele mâini, cu spatele drept."
+  ],
+  "execution": [
+   "Trage kettlebell-ul înapoi printre picioare, ca și cum ai pasa o minge.",
+   "Împinge brusc șoldurile înainte și îndreaptă-te, lăsând kettlebell-ul să urce până la nivelul pieptului.",
+   "Lasă-l să cadă și împinge din nou șoldurile înapoi când trece de ele."
+  ],
+  "mistakes": [
+   "Faci genuflexiune în loc să împingi șoldurile înapoi.",
+   "Ridici kettlebell-ul cu brațele.",
+   "Te lași pe spate în partea de sus."
+  ],
+  "cues": ["Șolduri explozive, brațe relaxate", "Drept ca o scândură"]
+ },
+ "ex_farmer_s_carry": {
+  "name": "Farmer's Carry",
+  "aliases": ["Farmer's Walk", "Farmer Carry", "Dumbbell Farmer's Walk", "Mersul fermierului", "Plimbarea fermierului"],
+  "setup": [
+   "Stai între două gantere grele.",
+   "Ridică-le cu spatele drept și îndreaptă-te complet."
+  ],
+  "execution": [
+   "Mergi cu pași scurți și rapizi, cu umerii jos și trași înapoi.",
+   "La final, lasă greutățile jos cu spatele drept."
+  ],
+  "mistakes": [
+   "Umerii se rotunjesc în față.",
+   "Te apleci într-o parte."
+  ],
+  "cues": ["Drept și încordat", "Strânge mânerele"]
+ },
+ "ex_burpee": {
+  "name": "Burpee",
+  "aliases": ["Burpees", "Flotare cu săritură"],
+  "setup": [
+   "Stai cu picioarele la lățimea șoldurilor.",
+   "Fă-ți puțin spațiu în jur."
+  ],
+  "execution": [
+   "Coboară în genuflexiune și pune palmele pe podea.",
+   "Sari cu picioarele înapoi în plank și fă o flotare.",
+   "Adu picioarele înapoi dintr-o săritură și sari în sus cu brațele deasupra capului."
+  ],
+  "mistakes": [
+   "Șoldurile cad în plank.",
+   "Aterizezi cu picioarele țepene."
+  ],
+  "cues": ["Fluid, nu neglijent"]
+ },
+ "ex_box_jump": {
+  "name": "Box Jump",
+  "aliases": ["Sărituri pe ladă", "Săritură pe cutie"],
+  "setup": [
+   "Stai la vreo 30 cm în fața unei lăzi stabile.",
+   "Așază picioarele la lățimea șoldurilor."
+  ],
+  "execution": [
+   "Du brațele înapoi, apoi aruncă-le în sus în timp ce sari pe ladă.",
+   "Aterizează ușor, pe toată talpa, cu genunchii îndoiți.",
+   "Îndreaptă-te, apoi coboară pas cu pas."
+  ],
+  "mistakes": [
+   "Sari jos de pe ladă la fiecare repetare.",
+   "Alegi o ladă atât de înaltă încât aterizezi în genuflexiune adâncă."
+  ],
+  "safety": "Coboară pășind, nu sărind, ca să-ți protejezi tendoanele lui Ahile.",
+  "cues": ["Aterizare moale", "Coboară pășind"]
+ },
+ "ex_power_clean": {
+  "name": "Power Clean",
+  "aliases": ["Barbell Power Clean", "Smuls pe piept", "Aruncare la piept cu bara"],
+  "setup": [
+   "Stai cu bara deasupra mijlocului tălpii și apuc-o chiar în afara picioarelor.",
+   "Ține spatele drept, cu umerii puțin în fața barei."
+  ],
+  "execution": [
+   "Ridică bara controlat de pe podea până deasupra genunchilor.",
+   "Întinde exploziv șoldurile și genunchii și ridică bara cu o ridicare din umeri.",
+   "Trage-te sub ea și prinde-o pe umeri într-o semi-genuflexiune, cu coatele sus."
+  ],
+  "mistakes": [
+   "Tragi prea devreme cu brațele.",
+   "Prinzi bara cu coatele jos.",
+   "Lași bara să se îndepărteze de corp."
+  ],
+  "safety": "Învață mișcarea cu bara goală și, ideal, cu un antrenor înainte să adaugi greutate.",
+  "cues": ["Sari, apoi prinde", "Coate rapide"]
+ },
+ "ex_jump_squat": {
+  "name": "Jump Squat",
+  "aliases": ["Squat Jump", "Genuflexiuni cu săritură", "Sărituri din genuflexiune"],
+  "setup": [
+   "Stai cu picioarele cam la lățimea umerilor.",
+   "Ține brațele pregătite pentru avânt."
+  ],
+  "execution": [
+   "Coboară într-o genuflexiune de un sfert sau jumătate.",
+   "Sari cât de sus poți.",
+   "Aterizează ușor și treci direct la următoarea repetare."
+  ],
+  "mistakes": [
+   "Aterizezi cu picioarele drepte și țepene.",
+   "Genunchii cad spre interior la aterizare."
+  ],
+  "safety": "Aterizează ușor, cu genunchii îndoiți și orientați peste vârfuri.",
+  "cues": ["Aterizare silențioasă"]
+ },
+ "ex_dumbbell_thruster": {
+  "name": "Dumbbell Thruster",
+  "aliases": ["Thruster", "Squat to Press", "Genuflexiune cu împins cu gantere", "Thruster cu gantere"],
+  "setup": [
+   "Ține ganterele la nivelul umerilor.",
+   "Stai cu picioarele la lățimea umerilor."
+  ],
+  "execution": [
+   "Coboară în genuflexiune cu ganterele la umeri.",
+   "Ridică-te exploziv și folosește elanul ca să le împingi deasupra capului într-o singură mișcare.",
+   "Coboară-le la umeri când intri din nou în genuflexiune."
+  ],
+  "mistakes": [
+   "Împingi înainte ca picioarele să termine.",
+   "Pieptul cade în genuflexiune."
+  ],
+  "cues": ["Picioarele dau împinsul"]
+ },
+ "ex_medicine_ball_slam": {
+  "name": "Medicine Ball Slam",
+  "aliases": ["Ball Slam", "Slam Ball", "Trântiri cu mingea medicinală", "Aruncări cu mingea în podea"],
+  "setup": [
+   "Ține un slam ball deasupra capului.",
+   "Stai cu picioarele la lățimea umerilor."
+  ],
+  "execution": [
+   "Trântește mingea în podea cât de tare poți, trăgând cu brațele și îndoindu-te din șolduri.",
+   "Ridic-o și repetă."
+  ],
+  "mistakes": [
+   "Folosești o minge care sare înapoi spre fața ta.",
+   "Rotunjești spatele când o ridici."
+  ],
+  "cues": ["Trântește prin podea"]
+ },
+ "ex_hang_power_clean": {
+  "name": "Hang Power Clean",
+  "aliases": ["Hang Clean", "Smuls pe piept din atârnat"],
+  "setup": [
+   "Stai drept cu bara la coapse, cu priza chiar în afara lor.",
+   "Împinge ușor șoldurile înapoi, ca bara să ajungă chiar deasupra genunchilor."
+  ],
+  "execution": [
+   "Sari exploziv și ridică bara cu o ridicare din umeri.",
+   "Trage-te sub ea și prinde-o pe umeri, cu coatele sus."
+  ],
+  "mistakes": [
+   "Tragi prea devreme cu brațele.",
+   "Balansezi bara în față."
+  ],
+  "safety": "Învață mișcarea cu bara goală înainte să adaugi greutate.",
+  "cues": ["Sari și prinde"]
+ },
+ "ex_clean_and_jerk": {
+  "name": "Clean and Jerk",
+  "aliases": ["Aruncat", "Smuls și aruncat"],
+  "setup": [
+   "Poziționează-te ca la clean.",
+   "Apucă bara chiar în afara picioarelor."
+  ],
+  "execution": [
+   "Adu bara pe umeri printr-un clean.",
+   "Flexează ușor genunchii și împinge din picioare, apoi intră sub bară în fandare, cu brațele blocate deasupra capului.",
+   "Adu picioarele împreună, apoi coboară bara."
+  ],
+  "mistakes": [
+   "Împingi bara cu brațele în loc să intri sub ea.",
+   "Fandare prea scurtă."
+  ],
+  "safety": "Învață mișcarea cu un antrenor; ambele faze se strică repede sub greutate.",
+  "cues": ["Împinge, apoi intră sub bară"]
+ },
+ "ex_turkish_get_up": {
+  "name": "Turkish Get-Up",
+  "aliases": ["Get-Up", "TGU", "Ridicare turcească"],
+  "setup": [
+   "Întinde-te pe spate cu un kettlebell ținut drept în sus într-o mână și genunchiul de pe aceeași parte îndoit.",
+   "Ține privirea pe kettlebell."
+  ],
+  "execution": [
+   "Rostogolește-te pe cotul opus, apoi pe palmă.",
+   "Ridică șoldurile și trage piciorul întins sub tine, până ajungi în genunchi.",
+   "Ridică-te în picioare, apoi refă fiecare pas invers până te întinzi din nou."
+  ],
+  "mistakes": [
+   "Îți iei privirea de pe kettlebell.",
+   "Lași brațul să se îndoaie."
+  ],
+  "safety": "Exersează întâi pașii fără greutate.",
+  "cues": ["Braț blocat, ochii pe kettlebell"]
+ },
+ "ex_kettlebell_snatch": {
+  "name": "Kettlebell Snatch",
+  "aliases": ["Smuls cu kettlebell", "Snatch cu kettlebell"],
+  "setup": [
+   "Stai cu un kettlebell între picioare.",
+   "Împinge șoldurile înapoi și apucă-l cu o mână."
+  ],
+  "execution": [
+   "Trage kettlebell-ul înapoi, apoi împinge brusc șoldurile înainte.",
+   "Ghidează-l în sus aproape de corp și împinge mâna prin mâner, ca să aterizeze ușor pe antebraț deasupra capului.",
+   "Coboară-l înapoi într-un singur arc."
+  ],
+  "mistakes": [
+   "Kettlebell-ul se răstoarnă și lovește încheietura.",
+   "Îl împingi în sus cu brațul."
+  ],
+  "safety": "Învață întâi swing-ul și clean-ul și începe ușor; un kettlebell care se răstoarnă peste mână poate răni încheietura.",
+  "cues": ["Împinge mâna prin mâner sus"]
+ },
+ "ex_sled_push": {
+  "name": "Sled Push",
+  "aliases": ["Prowler Push", "Împins sania", "Împingere sanie"],
+  "setup": [
+   "Încarcă sania și apucă mânerele înalte sau joase.",
+   "Apleacă-te cu brațele întinse și corpul la cam 45 de grade."
+  ],
+  "execution": [
+   "Împinge sania înainte cu pași scurți și puternici.",
+   "Ține spatele drept și împinge prin partea din față a tălpilor."
+  ],
+  "mistakes": [
+   "Stai prea drept.",
+   "Faci pași lungi și lenți."
+  ],
+  "cues": ["Jos și apasă"]
+ },
+ "ex_wall_ball": {
+  "name": "Wall Ball",
+  "aliases": ["Wall Ball Shot", "Aruncări cu mingea la perete"],
+  "setup": [
+   "Stai cu fața la perete, la o lungime de braț.",
+   "Ține o minge medicinală la piept."
+  ],
+  "execution": [
+   "Coboară în genuflexiune.",
+   "Ridică-te exploziv și aruncă mingea spre o țintă sus pe perete.",
+   "Prinde-o și treci direct în următoarea genuflexiune."
+  ],
+  "mistakes": [
+   "Arunci doar cu brațele.",
+   "Genuflexiuni prea scurte."
+  ],
+  "cues": ["Picioarele aruncă mingea"]
+ },
+ "ex_battle_rope_waves": {
+  "name": "Battle Rope Waves",
+  "aliases": ["Battle Ropes", "Alternating Rope Waves", "Valuri cu frânghia", "Frânghii de luptă"],
+  "setup": [
+   "Ține câte un capăt al frânghiei în fiecare mână.",
+   "Stai în semi-genuflexiune, cu pieptul sus."
+  ],
+  "execution": [
+   "Mișcă alternativ brațele în sus și în jos ca să trimiți valuri pe frânghie.",
+   "Menține valurile pe toată durata setului."
+  ],
+  "mistakes": [
+   "Stai drept în picioare.",
+   "Folosești doar mâinile."
+  ],
+  "cues": ["Poziție joasă, valuri mari"]
+ },
+ "ex_suitcase_carry": {
+  "name": "Suitcase Carry",
+  "aliases": ["One-Arm Farmer's Walk", "Mers cu valiza", "Mersul fermierului cu o mână"],
+  "setup": [
+   "Ridică o ganteră sau un kettlebell greu într-o mână.",
+   "Stai drept, cu umerii la același nivel."
+  ],
+  "execution": [
+   "Mergi fără să te apleci spre greutate sau în partea opusă.",
+   "Schimbă mâna la setul următor."
+  ],
+  "mistakes": [
+   "Te apleci într-o parte.",
+   "Lași umărul să cadă."
+  ],
+  "cues": ["Drept, umeri la nivel"]
+ },
+ "ex_broad_jump": {
+  "name": "Broad Jump",
+  "aliases": ["Standing Long Jump", "Săritura în lungime de pe loc", "Săritură în lungime"],
+  "setup": [
+   "Stai cu picioarele la lățimea șoldurilor.",
+   "Du brațele înapoi în timp ce împingi șoldurile înapoi."
+  ],
+  "execution": [
+   "Sari înainte cât de departe poți, aruncând brațele în față.",
+   "Aterizează ușor, cu genunchii îndoiți, și menține aterizarea."
+  ],
+  "mistakes": [
+   "Aterizezi cu picioarele drepte.",
+   "Cazi în față."
+  ],
+  "safety": "Aterizează ușor, cu genunchii îndoiți, și crește distanța treptat.",
+  "cues": ["Avânt și fixează aterizarea"]
+ },
+ "ex_tuck_jump": {
+  "name": "Tuck Jump",
+  "aliases": ["Sărituri cu genunchii la piept", "Săritură ghemuit"],
+  "setup": [
+   "Stai cu picioarele la lățimea șoldurilor.",
+   "Îndoaie ușor genunchii."
+  ],
+  "execution": [
+   "Sari sus și trage genunchii spre piept.",
+   "Aterizează ușor și repetă."
+  ],
+  "mistakes": [
+   "Aterizezi țeapăn.",
+   "Rotunjești spatele ca să ajungi la genunchi."
+  ],
+  "safety": "Aterizează ușor pe partea din față a tălpilor, cu genunchii îndoiți; sari peste exercițiu dacă ai dureri de genunchi sau de tendon Ahile.",
+  "cues": ["Genunchii sus, aterizare moale"]
+ },
+ "ex_renegade_row": {
+  "name": "Renegade Row",
+  "aliases": ["Ramat din plank cu gantere", "Ramat renegat"],
+  "setup": [
+   "Intră în plank pe palme, cu câte o ganteră în fiecare mână.",
+   "Depărtează picioarele mai mult decât șoldurile."
+  ],
+  "execution": [
+   "Trage o ganteră spre șold fără să lași șoldurile să se răsucească.",
+   "Las-o jos și trage cu cealaltă parte."
+  ],
+  "mistakes": [
+   "Rotești șoldurile.",
+   "Picioarele sunt prea apropiate."
+  ],
+  "cues": ["Șoldurile drepte"]
+ },
+ "ex_bear_crawl": {
+  "name": "Bear Crawl",
+  "aliases": ["Mersul ursului", "Târâre ca ursul"],
+  "setup": [
+   "Pornește din patru labe, cu genunchii puțin deasupra podelei.",
+   "Ține spatele drept."
+  ],
+  "execution": [
+   "Mergi înainte mișcând simultan mâna și piciorul opus.",
+   "Ține genunchii jos și șoldurile la același nivel."
+  ],
+  "mistakes": [
+   "Șoldurile prea sus.",
+   "Te grăbești."
+  ],
+  "cues": ["Genunchii plutesc"]
+ },
+ "ex_dumbbell_snatch": {
+  "name": "Dumbbell Snatch",
+  "aliases": ["Single-Arm Dumbbell Snatch", "Smuls cu gantera", "Snatch cu gantera"],
+  "setup": [
+   "Stai cu o ganteră între picioare.",
+   "Coboară în genuflexiune și apuc-o cu o mână."
+  ],
+  "execution": [
+   "Ridică-te exploziv din picioare și șolduri.",
+   "Trage gantera în sus aproape de corp și împinge-o deasupra capului.",
+   "Coboar-o înapoi pe podea."
+  ],
+  "mistakes": [
+   "O împingi încet în sus.",
+   "Rotunjești spatele."
+  ],
+  "cues": ["Sari și împinge"]
+ },
+ "ex_split_jump": {
+  "name": "Split Jump",
+  "aliases": ["Jumping Lunge", "Lunge Jump", "Fandări cu săritură", "Fandări sărite"],
+  "setup": [
+   "Stai în poziție de fandare.",
+   "Ține trunchiul drept."
+  ],
+  "execution": [
+   "Sari în sus și schimbă picioarele în aer.",
+   "Aterizează ușor în fandare pe cealaltă parte."
+  ],
+  "mistakes": [
+   "Aterizezi greu.",
+   "Genunchiul din față cade spre interior."
+  ],
+  "safety": "Aterizează ușor și ține genunchiul din spate deasupra podelei; începe cu câteva repetări pe parte.",
+  "cues": ["Schimbă și aterizează moale"]
+ },
+ "ex_lateral_bound": {
+  "name": "Lateral Bound",
+  "aliases": ["Skater Jump", "Skater Hop", "Sărituri laterale", "Săritura patinatorului"],
+  "setup": [
+   "Stai într-un picior.",
+   "Coboară într-un sfert de genuflexiune."
+  ],
+  "execution": [
+   "Sari lateral pe celălalt picior.",
+   "Aterizează ușor și oprește-te o clipă înainte să sari înapoi."
+  ],
+  "mistakes": [
+   "Aterizezi cu genunchiul căzut spre interior.",
+   "Nu fixezi aterizarea."
+  ],
+  "safety": "Începe cu sărituri scurte pe care le poți fixa, înainte să mergi pe distanță.",
+  "cues": ["Fixează fiecare aterizare"]
+ },
+ "ex_dumbbell_overhead_carry": {
+  "name": "Dumbbell Overhead Carry",
+  "aliases": ["Overhead Walk", "Mers cu gantere deasupra capului"],
+  "setup": [
+   "Împinge câte o ganteră în sus cu fiecare mână.",
+   "Blochează brațele deasupra capului."
+  ],
+  "execution": [
+   "Mergi încet, cu brațele blocate și coastele trase în jos.",
+   "La final, coboară greutățile cu grijă."
+  ],
+  "mistakes": [
+   "Arcuiești zona lombară.",
+   "Brațele alunecă în față."
+  ],
+  "cues": ["Brațele lângă urechi"]
+ },
+ "ex_trap_bar_carry": {
+  "name": "Trap Bar Carry",
+  "aliases": ["Trap Bar Farmer's Walk", "Mersul fermierului cu bara hexagonală"],
+  "setup": [
+   "Stai în interiorul barei hexagonale.",
+   "Ridic-o ca la îndreptări și îndreaptă-te complet."
+  ],
+  "execution": [
+   "Mergi cu pași scurți.",
+   "Las-o jos cu spatele drept."
+  ],
+  "mistakes": [
+   "Rotunjești umerii.",
+   "Lași bara să se balanseze."
+  ],
+  "cues": ["Pași siguri"]
+ },
+ "ex_medicine_ball_chest_pass": {
+  "name": "Medicine Ball Chest Pass",
+  "aliases": ["Pase de la piept cu mingea medicinală", "Aruncare de la piept"],
+  "setup": [
+   "Stai cu fața la un perete solid, la vreo doi metri.",
+   "Ține o minge medicinală la piept."
+  ],
+  "execution": [
+   "Aruncă exploziv mingea în perete întinzând brațele.",
+   "Prinde-o la revenire și repetă."
+  ],
+  "mistakes": [
+   "Arunci doar din mâini.",
+   "Stai prea aproape."
+  ],
+  "cues": ["Împinge tare"]
+ },
+ "ex_medicine_ball_rotational_throw": {
+  "name": "Medicine Ball Rotational Throw",
+  "aliases": ["Rotational Med Ball Throw", "Side Toss", "Aruncări cu rotație cu mingea medicinală"],
+  "setup": [
+   "Stai lateral față de un perete solid, cu o minge medicinală la șold.",
+   "Îndoaie ușor genunchii."
+  ],
+  "execution": [
+   "Rotește șoldurile și pieptul ca să arunci mingea în perete.",
+   "Prinde-o și repetă, apoi schimbă partea."
+  ],
+  "mistakes": [
+   "Arunci doar cu brațele.",
+   "Răsucești zona lombară."
+  ],
+  "cues": ["Șoldurile conduc"]
+ },
+ "ex_power_snatch": {
+  "name": "Power Snatch",
+  "aliases": ["Barbell Power Snatch", "Smuls cu bara", "Smuls din semi-genuflexiune"],
+  "setup": [
+   "Stai cu bara deasupra mijlocului tălpii și apuc-o larg.",
+   "Ține spatele drept."
+  ],
+  "execution": [
+   "Ridică bara până deasupra genunchilor.",
+   "Sari exploziv și trage-te sub bară, prinzând-o deasupra capului cu brațele blocate, într-o semi-genuflexiune.",
+   "Ridică-te."
+  ],
+  "mistakes": [
+   "Tragi prea devreme cu brațele.",
+   "Prinzi bara cu brațele îndoite."
+  ],
+  "safety": "Învață mișcarea cu un antrenor și cu o bară ușoară.",
+  "cues": ["Sari, apoi intră sub bară"]
+ },
+ "ex_kettlebell_clean": {
+  "name": "Kettlebell Clean",
+  "aliases": ["Clean cu kettlebell", "Ridicare la piept cu kettlebell"],
+  "setup": [
+   "Stai cu un kettlebell între picioare.",
+   "Împinge șoldurile înapoi și apucă-l cu o mână."
+  ],
+  "execution": [
+   "Trage kettlebell-ul înapoi și împinge brusc șoldurile înainte.",
+   "Ține cotul aproape și lasă kettlebell-ul să aterizeze ușor pe antebraț, în poziția de rack.",
+   "Coboară-l înapoi."
+  ],
+  "mistakes": [
+   "Kettlebell-ul lovește antebrațul.",
+   "Îl ridici ca la flexii."
+  ],
+  "cues": ["Ca un fermoar în sus"]
+ },
+ "ex_kettlebell_front_rack_carry": {
+  "name": "Kettlebell Front Rack Carry",
+  "aliases": ["Rack Walk", "Mers cu kettlebell-uri la piept"],
+  "setup": [
+   "Adu două kettlebell-uri în poziția de rack.",
+   "Stai drept, cu coatele lipite de corp."
+  ],
+  "execution": [
+   "Mergi cu pași scurți.",
+   "Ține coastele trase în jos."
+  ],
+  "mistakes": [
+   "Te lași pe spate.",
+   "Coatele ies în lateral."
+  ],
+  "cues": ["Coatele lipite"]
+ },
+ "ex_kettlebell_waiter_s_walk": {
+  "name": "Kettlebell Waiter's Walk",
+  "aliases": ["Waiter's Walk", "Mersul chelnerului"],
+  "setup": [
+   "Împinge un kettlebell deasupra capului cu un braț.",
+   "Blochează brațul cu kettlebell-ul deasupra umărului."
+  ],
+  "execution": [
+   "Mergi încet, cu brațul blocat.",
+   "Schimbă brațul."
+  ],
+  "mistakes": [
+   "Te apleci în partea opusă.",
+   "Îndoi brațul."
+  ],
+  "cues": ["Braț blocat"]
+ },
+ "ex_backward_sled_drag": {
+  "name": "Backward Sled Drag",
+  "aliases": ["Reverse Sled Drag", "Tras sania cu spatele", "Mers înapoi cu sania"],
+  "setup": [
+   "Prinde chingi sau o frânghie de sanie.",
+   "Stai cu fața la ea și lasă-te ușor pe spate, cu brațele întinse."
+  ],
+  "execution": [
+   "Mergi înapoi cu pași scurți, împingând prin partea din față a tălpilor.",
+   "Ține chinga întinsă."
+  ],
+  "mistakes": [
+   "Te lași prea mult pe spate.",
+   "Pași lungi."
+  ],
+  "cues": ["Pași scurți"]
+ },
+ "ex_forward_sled_drag": {
+  "name": "Forward Sled Drag",
+  "aliases": ["Sled Pull", "Harness Drag", "Tras sania cu hamul"],
+  "setup": [
+   "Prinde sania de un ham sau ține chingile peste umeri.",
+   "Apleacă-te în față."
+  ],
+  "execution": [
+   "Mergi înainte cu pași puternici.",
+   "Păstrează un ritm constant."
+  ],
+  "mistakes": [
+   "Postură prea dreaptă.",
+   "Târâi picioarele."
+  ],
+  "cues": ["Aplecat și apasă"]
+ },
+ "ex_sled_rope_pull": {
+  "name": "Sled Rope Pull",
+  "aliases": ["Hand-Over-Hand Sled Pull", "Tras sania cu frânghia"],
+  "setup": [
+   "Prinde o frânghie de sanie și depărtează-te cu ea.",
+   "Stai în semi-genuflexiune, cu fața la sanie."
+  ],
+  "execution": [
+   "Trage frânghia mână peste mână ca să aduci sania la tine.",
+   "Ține spatele drept."
+  ],
+  "mistakes": [
+   "Rotunjești spatele.",
+   "Trageri scurte."
+  ],
+  "cues": ["Trageri lungi"]
+ },
+ "ex_single_arm_kettlebell_swing": {
+  "name": "Single-Arm Kettlebell Swing",
+  "aliases": ["One-Arm KB Swing", "Swing cu kettlebell cu o mână"],
+  "setup": [
+   "Poziționează-te ca la swing-ul cu două mâini.",
+   "Apucă mânerul cu o mână."
+  ],
+  "execution": [
+   "Trage kettlebell-ul înapoi și împinge brusc șoldurile.",
+   "Lasă-l să urce până la nivelul pieptului.",
+   "Opune-te răsucirii."
+  ],
+  "mistakes": [
+   "Rotești trunchiul.",
+   "Ridici cu brațul."
+  ],
+  "cues": ["Șoldurile drepte"]
+ },
+ "ex_zercher_carry": {
+  "name": "Zercher Carry",
+  "aliases": ["Mers Zercher", "Mers cu bara în coate"],
+  "setup": [
+   "Pune bara în rack la nivelul taliei.",
+   "Ține-o în îndoitura coatelor."
+  ],
+  "execution": [
+   "Ridică-te și mergi cu pași scurți.",
+   "Ține pieptul sus."
+  ],
+  "mistakes": [
+   "Rotunjești spatele.",
+   "Lași bara să alunece."
+  ],
+  "safety": "Lasă bara jos imediat ce partea de sus a spatelui începe să se rotunjească.",
+  "cues": ["Pieptul sus"]
+ },
+ "ex_plate_pinch_carry": {
+  "name": "Plate Pinch Carry",
+  "aliases": ["Mers cu discuri ciupite", "Mers cu discuri prinse în degete"],
+  "setup": [
+   "Prinde câte două discuri lipite între degete în fiecare mână.",
+   "Stai drept."
+  ],
+  "execution": [
+   "Mergi ținând discurile strânse între degete.",
+   "Lasă-le jos înainte să-ți alunece."
+  ],
+  "mistakes": [
+   "Folosești palma.",
+   "Târâi picioarele."
+  ],
+  "cues": ["Strânge din vârful degetelor"]
+ },
+ "ex_trap_bar_jump": {
+  "name": "Trap Bar Jump",
+  "aliases": ["Hex Bar Jump", "Sărituri cu bara hexagonală"],
+  "setup": [
+   "Stai în bara hexagonală, cu o greutate mică.",
+   "Picioarele la lățimea șoldurilor."
+  ],
+  "execution": [
+   "Flexează ușor genunchii și sari exploziv.",
+   "Aterizează ușor și reia poziția."
+  ],
+  "mistakes": [
+   "Prea multă greutate.",
+   "Aterizezi țeapăn."
+  ],
+  "safety": "Folosește cel mult un sfert din greutatea de la îndreptările cu bara hexagonală și aterizează cu genunchii relaxați; oprește setul când săriturile devin lente.",
+  "cues": ["Ușor și rapid"]
+ },
+ "ex_jumping_jack": {
+  "name": "Jumping Jack",
+  "aliases": ["Star Jump", "Jumping Jacks", "Sărituri cu depărtarea picioarelor"],
+  "setup": [
+   "Stai drept, cu picioarele lipite.",
+   "Lasă brațele pe lângă corp."
+  ],
+  "execution": [
+   "Sari depărtând picioarele și ridicând brațele deasupra capului.",
+   "Sari înapoi la poziția de start coborând brațele și păstrează un ritm constant."
+  ],
+  "mistakes": [
+   "Aterizezi pe toată talpa, greu.",
+   "Genunchii cad spre interior la aterizare."
+  ],
+  "cues": ["Ușor și elastic"]
+ },
+ "ex_high_knees": {
+  "name": "High Knees",
+  "aliases": ["Running in Place", "High Knee Run", "Alergare cu genunchii sus", "Skipping pe loc"],
+  "setup": [
+   "Stai drept, cu picioarele la lățimea șoldurilor.",
+   "Îndoaie coatele la aproximativ 90 de grade."
+  ],
+  "execution": [
+   "Aleargă pe loc, ridicând pe rând câte un genunchi până la nivelul șoldului.",
+   "Rămâi pe partea din față a tălpilor și mișcă brațele în ritmul picioarelor."
+  ],
+  "mistakes": [
+   "Te lași pe spate.",
+   "Genunchii rămân jos."
+  ],
+  "cues": ["Genunchii la șold", "Picioare rapide"]
+ }
+}

@@ -1,0 +1,448 @@
+{
+ "ex_kneeling_hip_flexor_stretch": {
+  "name": "Kneeling Hip Flexor Stretch",
+  "aliases": ["Half-Kneeling Hip Flexor Stretch", "Lunge Stretch", "Întindere flexori de șold", "Stretching flexori șold din genunchi"],
+  "setup": [
+   "Așază-te pe un genunchi, cu cealaltă talpă pe podea în față.",
+   "Basculează bazinul înapoi și strânge fesierul din spate."
+  ],
+  "execution": [
+   "Mută ușor șoldurile în față până simți o întindere în partea din față a șoldului din spate.",
+   "Menține și respiră, apoi schimbă partea."
+  ],
+  "mistakes": [
+   "Arcuiești zona lombară în loc să basculezi bazinul.",
+   "Fandezi mult în față."
+  ],
+  "cues": ["Basculează și strânge"]
+ },
+ "ex_pigeon_stretch": {
+  "name": "Pigeon Stretch",
+  "aliases": ["Pigeon Pose", "Poziția porumbelului", "Porumbelul"],
+  "setup": [
+   "Din patru labe, adu un genunchi în față și așază-l în spatele încheieturii mâinii de pe aceeași parte.",
+   "Întinde celălalt picior drept în spate."
+  ],
+  "execution": [
+   "Coboară șoldurile spre podea și apleacă-te peste piciorul din față, dacă e confortabil.",
+   "Menține, apoi schimbă partea."
+  ],
+  "mistakes": [
+   "Forțezi genunchiul din față până la durere.",
+   "Te lași pe un singur șold."
+  ],
+  "safety": "Redu amplitudinea dacă simți durere în genunchiul din față.",
+  "cues": ["Șoldurile drepte"]
+ },
+ "ex_cat_cow": {
+  "name": "Cat-Cow",
+  "aliases": ["Cat-Camel", "Pisică-vacă", "Pisica și vaca"],
+  "setup": [
+   "Așază-te în patru labe, cu palmele sub umeri și genunchii sub șolduri.",
+   "Pornește cu spatele drept."
+  ],
+  "execution": [
+   "Rotunjește spatele spre tavan și trage bărbia spre piept.",
+   "Apoi lasă abdomenul să coboare și ridică pieptul și coccisul.",
+   "Treci încet dintr-o poziție în alta."
+  ],
+  "mistakes": [
+   "Te grăbești.",
+   "Miști doar gâtul."
+  ],
+  "cues": ["Vertebră cu vertebră"]
+ },
+ "ex_standing_hamstring_stretch": {
+  "name": "Standing Hamstring Stretch",
+  "aliases": ["Întindere femurali din picioare", "Stretching femurali"],
+  "setup": [
+   "Pune un călcâi pe o treaptă joasă, cu piciorul întins.",
+   "Stai drept, cu mâinile pe șolduri."
+  ],
+  "execution": [
+   "Apleacă-te în față din șolduri până simți o întindere în spatele coapsei.",
+   "Menține, apoi schimbă partea."
+  ],
+  "mistakes": [
+   "Rotunjești spatele ca să ajungi mai departe.",
+   "Blochezi tare genunchiul."
+  ],
+  "cues": ["Din șold, nu cocoșat"]
+ },
+ "ex_child_s_pose": {
+  "name": "Child's Pose",
+  "aliases": ["Child Pose", "Poziția copilului", "Balasana"],
+  "setup": [
+   "Așază-te în genunchi, cu degetele mari ale picioarelor lipite și genunchii depărtați.",
+   "Lasă-te pe spate spre călcâie."
+  ],
+  "execution": [
+   "Du mâinile în față și coboară pieptul spre podea.",
+   "Respiră încet, în spate."
+  ],
+  "mistakes": [
+   "Forțezi șoldurile în jos.",
+   "Îți ții respirația."
+  ],
+  "cues": ["Respiră în spate"]
+ },
+ "ex_world_s_greatest_stretch": {
+  "name": "World's Greatest Stretch",
+  "aliases": ["Cea mai bună întindere din lume", "Fandare cu rotație și întindere"],
+  "setup": [
+   "Fă un pas într-o fandare lungă, cu genunchiul din spate întins.",
+   "Pune ambele palme pe podea, pe interiorul tălpii din față."
+  ],
+  "execution": [
+   "Coboară cotul dinspre interior spre talpa din față.",
+   "Rotește-te și întinde brațul acela spre tavan.",
+   "Readu mâna jos, întinde piciorul din față ca să întinzi femuralul, apoi schimbă partea."
+  ],
+  "mistakes": [
+   "Treci în grabă prin poziții.",
+   "Lași genunchiul din spate să se îndoaie."
+  ],
+  "cues": ["Fandare lungă, întindere mare"]
+ },
+ "ex_butterfly_stretch": {
+  "name": "Butterfly Stretch",
+  "aliases": ["Seated Groin Stretch", "Fluturele", "Întindere adductori din șezut"],
+  "setup": [
+   "Așază-te cu tălpile lipite și genunchii căzuți în afară.",
+   "Ține-te de tălpi cu mâinile."
+  ],
+  "execution": [
+   "Stai drept și apleacă-te ușor în față din șolduri.",
+   "Menține și respiră."
+  ],
+  "mistakes": [
+   "Rotunjești spatele.",
+   "Apeși tare genunchii în jos."
+  ],
+  "cues": ["Drept, aplecat din șolduri"]
+ },
+ "ex_doorway_chest_stretch": {
+  "name": "Doorway Chest Stretch",
+  "aliases": ["Doorway Pec Stretch", "Întindere piept în cadrul ușii", "Stretching pectorali la ușă"],
+  "setup": [
+   "Stai în cadrul unei uși și pune antebrațul pe toc, cu cotul la nivelul umărului.",
+   "Fă un pas înainte cu piciorul de pe aceeași parte."
+  ],
+  "execution": [
+   "Rotește ușor pieptul în partea opusă până simți o întindere în piept.",
+   "Menține, apoi schimbă partea."
+  ],
+  "mistakes": [
+   "Forțezi până la durere în fața umărului.",
+   "Ridici umerii."
+  ],
+  "cues": ["Rotire ușoară în afară"]
+ },
+ "ex_couch_stretch": {
+  "name": "Couch Stretch",
+  "aliases": ["Întinderea la canapea", "Întindere cvadricepși la perete"],
+  "setup": [
+   "Așază-te în genunchi cu spatele la un perete sau la o canapea și sprijină o tibie de el.",
+   "Adu celălalt picior în față, într-o poziție pe un genunchi."
+  ],
+  "execution": [
+   "Ridică trunchiul drept și strânge fesierul din spate.",
+   "Menține, apoi schimbă partea."
+  ],
+  "mistakes": [
+   "Arcuiești zona lombară.",
+   "Forțezi o poziție în care nu poți respira."
+  ],
+  "cues": ["Trunchi drept, fesierul activ"]
+ },
+ "ex_wall_calf_stretch": {
+  "name": "Wall Calf Stretch",
+  "aliases": ["Standing Calf Stretch", "Întindere gambe la perete", "Stretching gambe"],
+  "setup": [
+   "Pune palmele pe un perete și fă un pas în spate cu un picior.",
+   "Ține piciorul din spate întins și călcâiul jos."
+  ],
+  "execution": [
+   "Apleacă șoldurile spre perete până simți o întindere în gambă.",
+   "Menține, apoi schimbă partea."
+  ],
+  "mistakes": [
+   "Ridici călcâiul din spate.",
+   "Rotești laba din spate în afară."
+  ],
+  "cues": ["Călcâiul jos"]
+ },
+ "ex_90_90_hip_switch": {
+  "name": "90/90 Hip Switch",
+  "aliases": ["90-90 Hip Stretch", "Rotații de șold 90/90", "Mobilitate șold 90/90"],
+  "setup": [
+   "Așază-te cu ambii genunchi îndoiți la 90 de grade, un picior în față și unul în lateral.",
+   "Stai drept, cu mâinile în spate dacă ai nevoie."
+  ],
+  "execution": [
+   "Rotește ambii genunchi pe cealaltă parte fără să ridici tălpile.",
+   "Stai drept în fiecare poziție înainte să revii."
+  ],
+  "mistakes": [
+   "Rotunjești spatele.",
+   "Balansezi repede genunchii."
+  ],
+  "cues": ["Drept, rotește lent"]
+ },
+ "ex_thoracic_open_book": {
+  "name": "Thoracic Open Book",
+  "aliases": ["Open Book Stretch", "Cartea deschisă", "Rotații toracice din lateral"],
+  "setup": [
+   "Întinde-te pe o parte, cu genunchii îndoiți la 90 de grade și brațele întinse în față.",
+   "Ține genunchii lipiți pe podea."
+  ],
+  "execution": [
+   "Deschide brațul de sus peste corp, rotind pieptul spre tavan.",
+   "Revino încet și repetă, apoi schimbă partea."
+  ],
+  "mistakes": [
+   "Lași genunchii să se ridice.",
+   "Forțezi brațul până la podea."
+  ],
+  "cues": ["Genunchii jos, pieptul se rotește"]
+ },
+ "ex_wrist_flexor_stretch": {
+  "name": "Wrist Flexor Stretch",
+  "aliases": ["Forearm Flexor Stretch", "Întindere flexori antebraț", "Stretching încheietură palma în sus"],
+  "setup": [
+   "Ține un braț întins în față, cu palma în sus.",
+   "Cu cealaltă mână, trage ușor degetele în jos și înapoi."
+  ],
+  "execution": [
+   "Menține până simți o întindere pe interiorul antebrațului.",
+   "Schimbă brațul."
+  ],
+  "mistakes": [
+   "Îndoi cotul.",
+   "Tragi prea tare."
+  ],
+  "cues": ["Trage ușor"]
+ },
+ "ex_wrist_extensor_stretch": {
+  "name": "Wrist Extensor Stretch",
+  "aliases": ["Forearm Extensor Stretch", "Întindere extensori antebraț", "Stretching încheietură palma în jos"],
+  "setup": [
+   "Ține un braț întins în față, cu palma în jos.",
+   "Cu cealaltă mână, apasă ușor dosul palmei în jos."
+  ],
+  "execution": [
+   "Menține până simți o întindere pe partea de sus a antebrațului.",
+   "Schimbă brațul."
+  ],
+  "mistakes": [
+   "Îndoi cotul.",
+   "Apeși prea tare."
+  ],
+  "cues": ["Apasă ușor"]
+ },
+ "ex_arm_circles": {
+  "name": "Arm Circles",
+  "aliases": ["Rotiri de brațe", "Cercuri cu brațele"],
+  "setup": [
+   "Stai drept, cu brațele întinse lateral la nivelul umerilor.",
+   "Ține umerii departe de urechi."
+  ],
+  "execution": [
+   "Fă cercuri mici înainte și mărește-le treptat.",
+   "Schimbă sensul la jumătate."
+  ],
+  "mistakes": [
+   "Ridici umerii.",
+   "Balansezi haotic."
+  ],
+  "cues": ["De la mic la mare"]
+ },
+ "ex_band_shoulder_pass_through": {
+  "name": "Band Shoulder Pass-Through",
+  "aliases": ["Shoulder Dislocate", "Band Pass-Through", "Treceri cu banda peste cap", "Dislocări cu elasticul"],
+  "setup": [
+   "Ține o bandă ușoară, cu priza largă, în fața coapselor.",
+   "Stai drept, cu coastele trase în jos."
+  ],
+  "execution": [
+   "Ridică brațele întinse deasupra capului și du-le în spate, în arc.",
+   "Adu-le înapoi în față."
+  ],
+  "mistakes": [
+   "Priză prea îngustă.",
+   "Arcuiești zona lombară."
+  ],
+  "cues": ["Priză largă, brațe întinse"]
+ },
+ "ex_frog_stretch": {
+  "name": "Frog Stretch",
+  "aliases": ["Broasca", "Întindere adductori broască"],
+  "setup": [
+   "Așază-te în patru labe și depărtează mult genunchii.",
+   "Ține gleznele în linie cu genunchii."
+  ],
+  "execution": [
+   "Împinge încet șoldurile înapoi până simți o întindere pe interiorul coapselor.",
+   "Menține și respiră."
+  ],
+  "mistakes": [
+   "Forțezi genunchii prea larg.",
+   "Arcuiești spatele."
+  ],
+  "cues": ["Înapoi, încet"]
+ },
+ "ex_cross_body_shoulder_stretch": {
+  "name": "Cross-Body Shoulder Stretch",
+  "aliases": ["Întindere umăr peste piept", "Stretching deltoid posterior"],
+  "setup": [
+   "Adu un braț întins peste piept.",
+   "Ține-l deasupra cotului cu cealaltă mână."
+  ],
+  "execution": [
+   "Trage ușor brațul mai aproape de piept.",
+   "Menține, apoi schimbă."
+  ],
+  "mistakes": [
+   "Ridici umărul.",
+   "Răsucești trunchiul."
+  ],
+  "cues": ["Umărul jos"]
+ },
+ "ex_overhead_triceps_stretch": {
+  "name": "Overhead Triceps Stretch",
+  "aliases": ["Întindere triceps deasupra capului", "Stretching triceps"],
+  "setup": [
+   "Ridică un braț deasupra capului și îndoaie cotul, ca mâna să coboare în spatele capului.",
+   "Ține cotul cu cealaltă mână."
+  ],
+  "execution": [
+   "Trage ușor cotul spre ceafă.",
+   "Menține, apoi schimbă."
+  ],
+  "mistakes": [
+   "Arcuiești spatele.",
+   "Tragi tare de cot."
+  ],
+  "cues": ["Trage ușor de cot"]
+ },
+ "ex_jefferson_curl": {
+  "name": "Jefferson Curl",
+  "aliases": ["Rulare Jefferson", "Aplecare vertebră cu vertebră"],
+  "setup": [
+   "Stai pe o ladă, ținând o ganteră foarte ușoară.",
+   "Ține picioarele întinse."
+  ],
+  "execution": [
+   "Trage bărbia spre piept și rulează încet în jos, vertebră cu vertebră, lăsând greutatea să coboare sub nivelul vârfurilor.",
+   "Rulează înapoi încet în sus."
+  ],
+  "mistakes": [
+   "Folosești greutate mare.",
+   "Te grăbești."
+  ],
+  "safety": "Începe fără greutate sau cu una foarte ușoară, sari peste exercițiu dacă ai dureri de spate sau o hernie de disc și nu merge niciodată până la epuizare.",
+  "cues": ["Rulare lentă"]
+ },
+ "ex_deep_squat_hold": {
+  "name": "Deep Squat Hold",
+  "aliases": ["Squat Hold", "Genuflexiune adâncă statică", "Menținere în genuflexiune"],
+  "setup": [
+   "Stai cu picioarele la lățimea umerilor și vârfurile ușor în afară.",
+   "Ține-te de un sprijin dacă ai nevoie."
+  ],
+  "execution": [
+   "Coboară în cea mai adâncă genuflexiune posibilă, cu călcâiele jos.",
+   "Împinge genunchii în afară cu coatele și menține."
+  ],
+  "mistakes": [
+   "Călcâiele se ridică.",
+   "Spatele se prăbușește."
+  ],
+  "cues": ["Călcâiele jos, pieptul sus"]
+ },
+ "ex_knee_to_wall_ankle_mobilization": {
+  "name": "Knee-to-Wall Ankle Mobilization",
+  "aliases": ["Ankle Dorsiflexion Drill", "Mobilitate gleznă cu genunchiul la perete", "Mobilizare gleznă"],
+  "setup": [
+   "Așază-te pe un genunchi cu fața la perete, cu talpa din față la câțiva centimetri de el.",
+   "Ține călcâiul jos."
+  ],
+  "execution": [
+   "Împinge genunchiul din față spre perete, peste vârfuri.",
+   "Revino și repetă."
+  ],
+  "mistakes": [
+   "Ridici călcâiul.",
+   "Lași genunchiul să cadă spre interior."
+  ],
+  "cues": ["Călcâiul jos"]
+ },
+ "ex_cobra_stretch": {
+  "name": "Cobra Stretch",
+  "aliases": ["Cobra Pose", "Cobra", "Poziția cobrei"],
+  "setup": [
+   "Întinde-te cu fața în jos, cu palmele sub umeri.",
+   "Ține șoldurile pe podea."
+  ],
+  "execution": [
+   "Împinge ușor pieptul în sus, cu șoldurile jos.",
+   "Menține și respiră."
+  ],
+  "mistakes": [
+   "Ridici umerii.",
+   "Forțezi până la durere în zona lombară."
+  ],
+  "cues": ["Alungește coloana"]
+ },
+ "ex_supine_hamstring_band_stretch": {
+  "name": "Supine Hamstring Band Stretch",
+  "aliases": ["Întindere femurali cu banda", "Stretching femurali din culcat"],
+  "setup": [
+   "Întinde-te pe spate, cu o bandă în jurul unei tălpi.",
+   "Ține celălalt picior întins pe podea."
+  ],
+  "execution": [
+   "Ridică piciorul cu banda, întins, până simți o întindere.",
+   "Menține, apoi schimbă."
+  ],
+  "mistakes": [
+   "Îndoi genunchiul.",
+   "Ridici șoldurile."
+  ],
+  "cues": ["Piciorul întins"]
+ },
+ "ex_lying_spinal_twist": {
+  "name": "Lying Spinal Twist",
+  "aliases": ["Supine Twist", "Răsucire din culcat", "Torsiune a coloanei"],
+  "setup": [
+   "Întinde-te pe spate și trage un genunchi spre piept.",
+   "Întinde brațele larg în lateral."
+  ],
+  "execution": [
+   "Lasă genunchiul îndoit să cadă peste corp.",
+   "Menține, apoi schimbă."
+  ],
+  "mistakes": [
+   "Ridici umărul.",
+   "Forțezi genunchiul în jos."
+  ],
+  "cues": ["Umerii jos"]
+ },
+ "ex_inchworm": {
+  "name": "Inchworm",
+  "aliases": ["Hand Walkout", "Omida", "Mers pe mâini până în plank"],
+  "setup": [
+   "Stai drept, cu picioarele la lățimea șoldurilor.",
+   "Coboară mâinile la podea, îndoind genunchii doar cât e nevoie."
+  ],
+  "execution": [
+   "Mergi pe mâini în față până în plank pe palme.",
+   "Adu-le înapoi și ridică-te."
+  ],
+  "mistakes": [
+   "Șoldurile cad în plank.",
+   "Te grăbești."
+  ],
+  "cues": ["Picioarele cât mai întinse"]
+ }
+}

@@ -1,0 +1,232 @@
+{
+ "ex_standing_calf_raise": {
+  "name": "Standing Calf Raise",
+  "aliases": ["Machine Calf Raise", "Standing Calf Raise Machine", "Staande kuitheffing", "Kuitmachine staand"],
+  "setup": [
+   "Ga met je voorvoeten op de rand van het platform staan, met de kussens op je schouders.",
+   "Strek je benen met licht gebogen knieën."
+  ],
+  "execution": [
+   "Laat je hielen zo ver mogelijk zakken voor een volledige stretch.",
+   "Kom zo hoog mogelijk op je tenen en houd even vast."
+  ],
+  "mistakes": [
+   "Veren onderin.",
+   "Je knieën buigen om het gewicht omhoog te duwen."
+  ],
+  "cues": [
+   "Stretch, pauze, aanspannen"
+  ]
+ },
+ "ex_seated_calf_raise": {
+  "name": "Seated Calf Raise",
+  "aliases": ["Seated Calf Machine", "Zittende kuitheffing", "Kuitmachine zittend"],
+  "setup": [
+   "Ga in de machine zitten met je voorvoeten op het platform.",
+   "Zet het kussen stevig op je bovenbenen, vlak boven je knieën."
+  ],
+  "execution": [
+   "Laat je hielen zakken in een diepe stretch.",
+   "Duw jezelf op je tenen omhoog en houd even vast."
+  ],
+  "mistakes": [
+   "Korte, verende herhalingen.",
+   "Meehelpen met je handen."
+  ],
+  "cues": [
+   "Elke rep volle stretch"
+  ]
+ },
+ "ex_bodyweight_calf_raise": {
+  "name": "Bodyweight Calf Raise",
+  "aliases": ["Calf Raise", "Heel Raise", "Kuitheffen", "Op je tenen staan", "Kuitheffing zonder gewicht"],
+  "setup": [
+   "Ga op de rand van een traptrede staan met je hielen vrij, of op de vlakke grond.",
+   "Houd een muur of leuning vast voor je balans."
+  ],
+  "execution": [
+   "Laat je hielen zo ver mogelijk zakken.",
+   "Kom zo hoog mogelijk op je tenen en houd even vast."
+  ],
+  "mistakes": [
+   "Haasten.",
+   "Naar de buitenkant van je voet rollen."
+  ],
+  "cues": [
+   "Hoog op de grote teen"
+  ]
+ },
+ "ex_single_leg_calf_raise": {
+  "name": "Single-Leg Calf Raise",
+  "aliases": ["Eenbenige kuitheffing", "Kuitheffen op één been"],
+  "setup": [
+   "Ga op één voet op de rand van een traptrede staan.",
+   "Houd iets vast voor je balans."
+  ],
+  "execution": [
+   "Laat je hiel langzaam zakken.",
+   "Kom zo hoog mogelijk omhoog."
+  ],
+  "mistakes": [
+   "Je knie buigen om te veren.",
+   "Halve herhalingen."
+  ],
+  "cues": [
+   "Langzaam omlaag, hoog op"
+  ]
+ },
+ "ex_leg_press_calf_raise": {
+  "name": "Leg Press Calf Raise",
+  "aliases": ["Calf Press", "Kuitheffen op de leg press", "Kuitpress"],
+  "setup": [
+   "Ga in de leg press zitten met je voorvoeten op de onderrand van het platform.",
+   "Strek je benen zonder je knieën op slot te zetten."
+  ],
+  "execution": [
+   "Laat het platform je tenen terugduwen voor een stretch.",
+   "Duw het weg met je tenen."
+  ],
+  "mistakes": [
+   "Je voeten laten wegglijden.",
+   "Je knieën buigen."
+  ],
+  "safety": "Zet je voeten stevig neer, zodat het platform niet van je tenen kan glijden.",
+  "cues": [
+   "Tenen duwen, knieën stil"
+  ]
+ },
+ "ex_dumbbell_single_leg_calf_raise": {
+  "name": "Dumbbell Single-Leg Calf Raise",
+  "aliases": ["Eenbenige kuitheffing met dumbbell", "Kuitheffen met dumbbell"],
+  "setup": [
+   "Houd een dumbbell in één hand en ga aan dezelfde kant op één voet op een traptrede staan.",
+   "Houd je met je andere hand ergens aan vast."
+  ],
+  "execution": [
+   "Laat je hiel zakken.",
+   "Kom hoog op je tenen en houd even vast."
+  ],
+  "mistakes": [
+   "Veren.",
+   "Te veel op de steun leunen."
+  ],
+  "cues": [
+   "Volledige bewegingsuitslag"
+  ]
+ },
+ "ex_smith_machine_calf_raise": {
+  "name": "Smith Machine Calf Raise",
+  "aliases": ["Kuitheffen in de Smith machine", "Smith kuitheffing"],
+  "setup": [
+   "Leg een schijf of step onder de Smith-stang en ga erop staan met je hielen vrij.",
+   "Laat de stang op je bovenrug rusten."
+  ],
+  "execution": [
+   "Laat je hielen zakken.",
+   "Kom op je tenen en houd even vast."
+  ],
+  "mistakes": [
+   "Te kleine bewegingsuitslag.",
+   "Je knieën buigen."
+  ],
+  "cues": [
+   "Pauze bovenin"
+  ]
+ },
+ "ex_tibialis_raise": {
+  "name": "Tibialis Raise",
+  "aliases": ["Tib Raise", "Scheenbeenspier heffen", "Tenen optrekken tegen de muur"],
+  "setup": [
+   "Leun met je rug tegen een muur, met je voeten zo'n 30 cm ervoor.",
+   "Houd je benen gestrekt."
+  ],
+  "execution": [
+   "Trek je tenen zo hoog mogelijk richting je scheenbenen.",
+   "Laat ze langzaam zakken."
+  ],
+  "mistakes": [
+   "Je knieën buigen.",
+   "Haasten."
+  ],
+  "cues": [
+   "Tenen naar je schenen"
+  ]
+ },
+ "ex_seated_dumbbell_calf_raise": {
+  "name": "Seated Dumbbell Calf Raise",
+  "aliases": ["Zittende kuitheffing met dumbbells", "Kuitheffen zittend met dumbbells"],
+  "setup": [
+   "Ga op een bankje zitten met je voorvoeten op een schijf of step.",
+   "Leg de dumbbells op je bovenbenen, vlak boven je knieën."
+  ],
+  "execution": [
+   "Laat je hielen zakken.",
+   "Kom omhoog op je tenen."
+  ],
+  "mistakes": [
+   "Te kleine bewegingsuitslag.",
+   "Meehelpen met je handen."
+  ],
+  "cues": [
+   "Grote stretch"
+  ]
+ },
+ "ex_pogo_hop": {
+  "name": "Pogo Hop",
+  "aliases": ["Pogo Jump", "Ankle Hop", "Pogosprongen", "Enkelsprongetjes"],
+  "setup": [
+   "Sta rechtop met je voeten op heupbreedte.",
+   "Houd je knieën bijna gestrekt."
+  ],
+  "execution": [
+   "Veer snel op je voorvoeten, met stijve enkels.",
+   "Houd elk grondcontact zo kort mogelijk."
+  ],
+  "mistakes": [
+   "Je knieën flink buigen.",
+   "Op je hielen landen."
+  ],
+  "safety": "Bouw het volume geleidelijk op om je achillespezen te sparen.",
+  "cues": [
+   "Snel en verend"
+  ]
+ },
+ "ex_band_calf_press": {
+  "name": "Band Calf Press",
+  "aliases": ["Band Plantar Flexion", "Kuitpress met elastiek", "Voet strekken met weerstandsband"],
+  "setup": [
+   "Ga op de grond zitten met gestrekte benen.",
+   "Leg een elastiek om je voorvoeten en houd de uiteinden vast."
+  ],
+  "execution": [
+   "Strek je tenen weg tegen de weerstand van het elastiek in.",
+   "Kom langzaam terug."
+  ],
+  "mistakes": [
+   "Je knieën buigen.",
+   "Het elastiek terug laten schieten."
+  ],
+  "cues": [
+   "Strekken en terug"
+  ]
+ },
+ "ex_jump_rope": {
+  "name": "Jump Rope",
+  "aliases": ["Skipping Rope", "Touwtjespringen", "Springtouw"],
+  "setup": [
+   "Houd de handvatten van het touw op heuphoogte.",
+   "Leg het touw achter je hielen."
+  ],
+  "execution": [
+   "Draai het touw met je polsen en spring er op je voorvoeten overheen.",
+   "Houd de sprongen laag en regelmatig."
+  ],
+  "mistakes": [
+   "Te hoog springen.",
+   "Het touw met je hele arm draaien."
+  ],
+  "cues": [
+   "Laag springen, polsen draaien"
+  ]
+ }
+}

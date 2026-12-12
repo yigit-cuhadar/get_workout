@@ -1,0 +1,118 @@
+{
+  "pr_30_minute_full_body": {
+    "name": "30 分鐘 Full Body 每週 3 天",
+    "summary": "三次全身訓練，每次大約半小時就能完成。每次都以兩組 Superset 搭配一個下半身和一個上半身動作，最後用針對肩膀、手臂或核心的短 Circuit 收尾。"
+  },
+  "pr_advanced_hypertrophy_5_day": {
+    "name": "進階增肌 每週 5 天",
+    "summary": "胸和背各練兩次，腿也練兩次：一天主攻股四頭肌，一天主攻腿後肌和臀部，另外還有一次專練肩膀和手臂。搭配 Superset 的高訓練量課表，適合有經驗的訓練者。"
+  },
+  "pr_advanced_hypertrophy_6_day": {
+    "name": "進階增肌 每週 6 天",
+    "summary": "拮抗肌分化，每週循環兩次：胸配背、腿，然後肩配手臂。第二次胸日以飛鳥類動作為主，推的肌群不會連續兩天承受大重量。"
+  },
+  "pr_arm_focus_4_day": {
+    "name": "手臂強化 每週 4 天",
+    "summary": "兩天上半身、一天下半身，再加上一天以彎舉和伸展動作 Superset 組成的手臂日。二頭肌和三頭肌的訓練量明顯高於一般課表，適合一段專攻期，其他部位則維持標準訓練量。"
+  },
+  "pr_bands_anywhere": {
+    "name": "彈力帶隨處練 每週 3 天",
+    "summary": "只需一組彈力帶和門框固定扣的全身課表，出差旅行或小房間都能練。每週三次，結合彈力帶訓練和簡單的徒手動作。"
+  },
+  "pr_beginner_fat_loss_circuits_3_day": {
+    "name": "新手減脂 Circuit 每週 3 天",
+    "summary": "每週三次簡短的全身 Circuit，使用啞鈴、訓練椅和自身體重，每次最後加上輕鬆的有氧動作。溫和的起步，讓你持續動起來，搭配合理飲食效果更好。"
+  },
+  "pr_beginner_strength": {
+    "name": "新手力量 每週 3 天",
+    "summary": "透過每週三次低次數的全身訓練，學會並逐步進步槓鈴大項。每次訓練都在深蹲、推或拉的動作上加一點重量，其他部分則保持簡單。"
+  },
+  "pr_beginner_upper_lower_4_day": {
+    "name": "新手 Upper/Lower 每週 4 天",
+    "summary": "每週兩次上半身、兩次下半身，使用器械、滑輪和啞鈴，每個肌群都用簡單的動作練兩次。適合每週能練四天、想要比全身課表更進一步的新手。"
+  },
+  "pr_bodyweight_basics": {
+    "name": "徒手基礎 每週 3 天",
+    "summary": "只用自身體重和一根單槓，學會深蹲、弓步、伏地挺身和拉的動作。每週三次簡短訓練，在家或公園都能練。"
+  },
+  "pr_bodyweight_progressions_3_day": {
+    "name": "徒手進階 每週 3 天",
+    "summary": "介於基礎和高階徒手訓練之間的階段：在單槓和雙槓上練標準引體向上、雙槓撐體、單腳深蹲和更難的伏地挺身變化式。側三角和二頭肌的直接訓練較少，因為徒手訓練很難對它們加負荷。"
+  },
+  "pr_calisthenics_4_day": {
+    "name": "高階徒手訓練 每週 4 天",
+    "summary": "在單槓和雙槓上進行高難度的徒手力量訓練，從倒立伏地挺身、射箭式引體向上到 Muscle-up 和單腳蹲；有吊環的話也能替換使用。側三角的直接訓練較少，因為徒手訓練很難對它加負荷。"
+  },
+  "pr_dumbbell_push_pull_legs": {
+    "name": "啞鈴 Push Pull Legs 每週 3 天",
+    "summary": "只用啞鈴和訓練椅完成推日、拉日和腿日。每個肌群每週有一次專門訓練，先做多關節動作，再做單關節動作。"
+  },
+  "pr_dumbbell_starter_full_body": {
+    "name": "啞鈴入門：Full Body 每週 3 天",
+    "summary": "只需要一對啞鈴和一張訓練椅的新手全身課表。每次訓練都用簡單、好重複的動作練腿、推和拉。"
+  },
+  "pr_dumbbell_upper_lower": {
+    "name": "啞鈴 Upper/Lower 每週 4 天",
+    "summary": "每週兩次上半身、兩次下半身，使用啞鈴和訓練椅，每個肌群練兩次。完整的居家課表，先增加次數，再增加重量。"
+  },
+  "pr_glute_focus_4_day": {
+    "name": "翹臀強化 每週 4 天",
+    "summary": "兩天下半身以臀推、髖關節鉸鏈和單腳動作為主，另加兩天較輕鬆的上半身。臀部訓練量刻意設得比一般課表高很多，上半身的量也足以持續進步。"
+  },
+  "pr_gym_starter_full_body": {
+    "name": "健身房入門：Full Body 每週 3 天",
+    "summary": "每週三次全身訓練，使用器械、滑輪和啞鈴，涵蓋所有主要動作模式。穩紮穩打的第一份課表，幫你熟悉健身房並養成習慣。"
+  },
+  "pr_home_barbell_basics": {
+    "name": "居家槓鈴基礎 每週 3 天",
+    "summary": "每週三次全身訓練，涵蓋深蹲、推、髖關節鉸鏈和拉，以小幅度逐步加重。你需要槓鈴、槓片和深蹲架、一張訓練椅、一對啞鈴和一根單槓。"
+  },
+  "pr_home_gym_upper_lower_4_day": {
+    "name": "居家健身房 Upper/Lower 每週 4 天",
+    "summary": "每週兩次上半身、兩次下半身，適合有槓鈴、深蹲架、啞鈴、訓練椅和單槓的居家健身房。四天中有三天以大重量槓鈴動作開場，其餘由啞鈴動作補足。"
+  },
+  "pr_hypertrophy_5_day_split": {
+    "name": "增肌分化 每週 5 天",
+    "summary": "先一天上半身、一天下半身，接著推、拉、腿，讓每個肌群每週大約練兩次。以中等重量做 6–15 下，每週穩定進步。"
+  },
+  "pr_kettlebell_full_body": {
+    "name": "壺鈴 Full Body 每週 3 天",
+    "summary": "每週三次，用一到兩個壺鈴做擺盪、深蹲、推舉和划船，每個動作也都能用啞鈴代替。髖部和核心練得最多；因為沒有側平舉和彎舉，側三角和二頭肌的訓練量比健身房課表少。"
+  },
+  "pr_lean_down_circuits_3_day": {
+    "name": "精實 Circuit 每週 3 天",
+    "summary": "每週三次啞鈴和徒手 Circuit，每輪之間休息時間短。節奏緊湊、讓你大量流汗的全身訓練，搭配合理飲食效果更好。"
+  },
+  "pr_lean_down_circuits_4_day": {
+    "name": "精實 Circuit 每週 4 天",
+    "summary": "每週四次健身房訓練，以短休息的 Superset 和 Circuit 為主，下半身、上半身和全身日輪流進行。讓心率維持在高檔，同時持續為力量和肌肉而練。"
+  },
+  "pr_minimalist_2_day": {
+    "name": "極簡 Full Body 每週 2 天",
+    "summary": "每週兩次健身房全身訓練，用幾個多關節動作練到每個主要肌群。適合時間緊迫的時期，訓練量維持在仍能持續進步的低標。"
+  },
+  "pr_push_pull_legs_3_day": {
+    "name": "Push Pull Legs 每週 3 天",
+    "summary": "每週推、拉、腿各一次，每次以一個大重量多關節動作為核心，最後用較高次數的輔助動作收尾。適合忙碌的一週，同時仍能扎實訓練每個肌群。"
+  },
+  "pr_push_pull_legs_6_day": {
+    "name": "Push Pull Legs 每週 6 天",
+    "summary": "推、拉、腿每週各兩次：第一輪以低次數的多關節動作為主、重量較重，第二輪訓練量更大，並加入更多單關節動作。適合能從每週六次訓練中良好恢復的資深訓練者。"
+  },
+  "pr_shoulders_back_focus_4_day": {
+    "name": "肩背強化 每週 4 天",
+    "summary": "兩天上半身以划船、下拉、推舉和平舉為主，另有兩天下半身讓腿部持續進步。背部和肩膀的訓練量刻意設得比一般課表高。"
+  },
+  "pr_strength_builder_4_day": {
+    "name": "力量養成 每週 4 天",
+    "summary": "每週四次訓練，每次分別以 Squat、Bench Press、Deadlift 或 Overhead Press 為主，做 3–5 下的大重量組。針對性的輔助訓練用來支援當天的主項。"
+  },
+  "pr_upper_lower_4_day": {
+    "name": "Upper/Lower 每週 4 天",
+    "summary": "每週兩次上半身、兩次下半身，結合大重量多關節動作與器械和滑輪訓練。當全身訓練已經駕輕就熟，這是均衡的下一步。"
+  },
+  "pr_upper_lower_strength": {
+    "name": "Upper/Lower 力量 每週 4 天",
+    "summary": "上半身和下半身各有一天大重量日，以 3–6 下、長休息的組數練 Bench Press、Overhead Press、Squat 和 Deadlift。接著各有一天訓練量日，用相關動作做 5–10 下的組。"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "pr_30_minute_full_body": {
+    "name": "30-minutters Full Body 3 dager",
+    "summary": "Tre helkroppsøkter som tar rundt en halvtime. Hver økt kobler en underkroppsøvelse og en overkroppsøvelse i to supersets, og avslutter med en kort circuit for skuldre, armer eller core."
+  },
+  "pr_advanced_hypertrophy_5_day": {
+    "name": "Avansert hypertrofi 5 dager",
+    "summary": "Bryst og rygg to ganger, bein to ganger med en quadricepsdag og en dag for hamstrings og sete, pluss en egen økt for skuldre og armer. Høyt ukentlig volum med supersets for erfarne løftere."
+  },
+  "pr_advanced_hypertrophy_6_day": {
+    "name": "Avansert hypertrofi 6 dager",
+    "summary": "En antagonist-split kjørt to ganger i uken: bryst med rygg, bein, deretter skuldre med armer. Den andre brystdagen bygger på flyes, så pressmusklene aldri belastes tungt to dager på rad."
+  },
+  "pr_arm_focus_4_day": {
+    "name": "Armfokus 4 dager",
+    "summary": "To overkroppsdager og én underkroppsdag, pluss en egen armdag med supersets av curls og extensions. Biceps og triceps får godt over vanlig volum i en fokusert periode, mens resten av kroppen får en normal belastning."
+  },
+  "pr_bands_anywhere": {
+    "name": "Strikk overalt 3 dager",
+    "summary": "En helkroppsplan for et sett treningsstrikker og et dørfeste, perfekt på reise eller i et lite rom. Tre økter i uken blander strikkøvelser med enkle kroppsvektøvelser."
+  },
+  "pr_beginner_fat_loss_circuits_3_day": {
+    "name": "Fettforbrenning med circuits for nybegynnere 3 dager",
+    "summary": "Tre korte helkroppscircuits i uken med manualer, benk og egen kroppsvekt, hver avsluttet med lette kondisjonsøvelser. En skånsom start som holder deg i bevegelse og passer godt sammen med fornuftig kosthold."
+  },
+  "pr_beginner_strength": {
+    "name": "Styrke for nybegynnere 3 dager",
+    "summary": "Lær og øk de store stangløftene med tre helkroppsøkter med få reps per sett. Hver økt legger litt mer vekt på knebøy, press eller drag, mens resten holdes enkelt."
+  },
+  "pr_beginner_upper_lower_4_day": {
+    "name": "Upper/Lower for nybegynnere 4 dager",
+    "summary": "To overkroppsøkter og to underkroppsøkter i uken i maskiner, kabel og med manualer, så hver muskel trenes to ganger med enkle løft. For nybegynnere som kan trene fire dager og vil ha mer enn en helkroppsplan."
+  },
+  "pr_bodyweight_basics": {
+    "name": "Kroppsvekt grunnleggende 3 dager",
+    "summary": "Lær knebøy, utfall, push-ups og drag med egen kroppsvekt og en chinsstang. Tre korte økter i uken som du kan gjøre hjemme eller i parken."
+  },
+  "pr_bodyweight_progressions_3_day": {
+    "name": "Kroppsvekt progresjon 3 dager",
+    "summary": "Steget mellom det grunnleggende og avansert calisthenics: fulle chins, dips, ettbeins knebøy og tyngre push-up-varianter på chinsstang og dipsstativ. Sideskuldre og biceps får mindre direkte arbeid, siden kroppsvekttrening har få måter å belaste dem på."
+  },
+  "pr_calisthenics_4_day": {
+    "name": "Avansert calisthenics 4 dager",
+    "summary": "Tung kroppsvektstyrke på chinsstang og dipsstativ, fra håndstående push-ups og archer pull-ups til muscle-ups og pistol squats, med ringer som alternativ hvis du har det. Sideskuldrene får lite direkte arbeid, siden kroppsvekttrening har få måter å belaste dem på."
+  },
+  "pr_dumbbell_push_pull_legs": {
+    "name": "Manual Push Pull Legs 3 dager",
+    "summary": "En push-dag, en pull-dag og en beindag med bare manualer og en benk. Hver muskel får én fokusert økt i uken, med flerleddsøvelser først og isolasjonsøvelser etterpå."
+  },
+  "pr_dumbbell_starter_full_body": {
+    "name": "Manualstart: Full Body 3 dager",
+    "summary": "En helkroppsplan for nybegynnere som bare krever et par manualer og en benk. Hver økt trener bein, press og drag med enkle øvelser som er lette å gjenta."
+  },
+  "pr_dumbbell_upper_lower": {
+    "name": "Manual Upper/Lower 4 dager",
+    "summary": "To overkroppsøkter og to underkroppsøkter i uken med manualer og en benk, så hver muskel trenes to ganger. En komplett hjemmeplan som øker først i reps, så i vekt."
+  },
+  "pr_glute_focus_4_day": {
+    "name": "Setefokus 4 dager",
+    "summary": "To underkroppsdager bygget rundt hip thrusts, hinges og ettbeinsøvelser, pluss to lettere overkroppsdager. Setevolumet ligger med vilje godt over et vanlig program, mens overkroppen får nok til å fortsette fremgangen."
+  },
+  "pr_gym_starter_full_body": {
+    "name": "Gymstart: Full Body 3 dager",
+    "summary": "Tre helkroppsøkter i uken i maskiner, kabel og med manualer, som dekker alle de viktigste bevegelsesmønstrene. Et stødig første program for å bli kjent på treningssenteret og bygge vanen."
+  },
+  "pr_home_barbell_basics": {
+    "name": "Vektstang hjemme grunnleggende 3 dager",
+    "summary": "Knebøy, press, hinge og drag i tre helkroppsøkter i uken som øker vekten i små steg. Du trenger vektstang og skiver med knebøystativ, en benk, et par manualer og en chinsstang."
+  },
+  "pr_home_gym_upper_lower_4_day": {
+    "name": "Hjemmegym Upper/Lower 4 dager",
+    "summary": "To overkroppsøkter og to underkroppsøkter i uken for et hjemmegym med vektstang, stativ, manualer, benk og chinsstang. Tunge stangløft leder tre av de fire dagene, og manualøvelser fyller ut resten."
+  },
+  "pr_hypertrophy_5_day_split": {
+    "name": "Hypertrofi-split 5 dager",
+    "summary": "En overkroppsdag og en underkroppsdag etterfulgt av push, pull og bein, så hver muskel trenes rundt to ganger i uken. Moderate vekter i området 6-15 reps med en jevn ukentlig økning."
+  },
+  "pr_kettlebell_full_body": {
+    "name": "Kettlebell Full Body 3 dager",
+    "summary": "Swings, knebøy, press og roing med én eller to kettlebells tre ganger i uken, og hver bevegelse fungerer også med manual. Hofter og core får mest arbeid, mens sideskuldre og biceps får mindre enn i et gymprogram, siden det ikke er raises eller curls."
+  },
+  "pr_lean_down_circuits_3_day": {
+    "name": "Definisjons-circuits 3 dager",
+    "summary": "Circuits med manualer og kroppsvekt med korte pauser mellom rundene, tre ganger i uken. En intens og svett måte å trene hele kroppen på som passer godt sammen med fornuftig kosthold."
+  },
+  "pr_lean_down_circuits_4_day": {
+    "name": "Definisjons-circuits 4 dager",
+    "summary": "Fire gymøkter med supersets og circuits med korte pauser, vekselvis underkropps-, overkropps- og helkroppsdager. Laget for å holde pulsen oppe mens du fortsetter å trene for styrke og muskler."
+  },
+  "pr_minimalist_2_day": {
+    "name": "Minimalistisk Full Body 2 dager",
+    "summary": "To helkroppsøkter på treningssenteret i uken som dekker alle store muskler med en håndfull flerleddsløft. For uker med lite tid; volumet ligger i nedre del av det som gir fortsatt fremgang."
+  },
+  "pr_push_pull_legs_3_day": {
+    "name": "Push Pull Legs 3 dager",
+    "summary": "Én push-økt, én pull-økt og én beinøkt i uken, hver bygget rundt et tungt flerleddsløft og avsluttet med tilleggsøvelser med flere reps. Passer en travel uke og trener likevel hver muskel hardt."
+  },
+  "pr_push_pull_legs_6_day": {
+    "name": "Push Pull Legs 6 dager",
+    "summary": "Push, pull og bein to ganger i uken: en tyngre første runde med flerleddsløft og få reps, og en andre runde med mer volum og isolasjonsøvelser. Laget for erfarne løftere som restituerer godt fra seks økter."
+  },
+  "pr_shoulders_back_focus_4_day": {
+    "name": "Skulder- og ryggfokus 4 dager",
+    "summary": "To overkroppsdager som starter med roing, nedtrekk, press og raises, og to underkroppsdager som holder beina i utvikling. Rygg- og skuldervolumet ligger med vilje over et vanlig program."
+  },
+  "pr_strength_builder_4_day": {
+    "name": "Styrkebygger 4 dager",
+    "summary": "Fire økter i uken, hver ledet av enten knebøy, benkpress, markløft eller skulderpress i tunge sett på 3-5. Målrettede støtteøvelser bygger opp under dagens hovedløft."
+  },
+  "pr_upper_lower_4_day": {
+    "name": "Upper/Lower 4 dager",
+    "summary": "To overkroppsøkter og to underkroppsøkter i uken som kombinerer tunge flerleddsløft med maskin- og kabeløvelser. Et balansert neste steg når helkroppstrening har blitt rutine."
+  },
+  "pr_upper_lower_strength": {
+    "name": "Upper/Lower styrke 4 dager",
+    "summary": "En tung dag for overkropp og en for underkropp gir benkpress, skulderpress, knebøy og markløft i sett på 3-6 med lange pauser. Deretter følger en volumdag for hver med beslektede løft i sett på 5-10."
+  }
+}

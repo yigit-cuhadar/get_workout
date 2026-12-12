@@ -1,0 +1,331 @@
+{
+ "ex_barbell_hip_thrust": {
+  "name": "Barbell Hip Thrust",
+  "aliases": ["Hip Thrust", "Barbell Glute Thrust", "Hoftehev", "Hoftehev med stang", "Hip thrust med stang"],
+  "setup": ["Sitt på gulvet med øvre del av ryggen mot langsiden av en benk.", "Rull en stang med pute over hoftene.", "Sett føttene flatt i ca. hoftebredde, slik at leggene er loddrette på toppen."],
+  "execution": ["Press gjennom hælene og løft hoftene til kroppen er rett fra skuldrene til knærne.", "Stram setet på toppen med haka inne.", "Senk hoftene kontrollert."],
+  "mistakes": ["Svaier i korsryggen på toppen i stedet for å stramme setet.", "Plasserer føttene så langt ut at baksida av låret tar over."],
+  "cues": ["Haka inn, ribbeina ned", "Klem på toppen"]
+ },
+ "ex_glute_bridge": {
+  "name": "Glute Bridge",
+  "aliases": ["Floor Bridge", "Bridge", "Setebro", "Seteløft", "Bekkenløft"],
+  "setup": ["Ligg på ryggen med bøyde knær og føttene flatt i hoftebredde.", "Legg armene langs sidene."],
+  "execution": ["Press gjennom hælene og løft hoftene til kroppen er rett fra skuldrene til knærne.", "Stram setet, og senk rolig."],
+  "mistakes": ["Presser gjennom tærne.", "Svaier for mye i korsryggen."],
+  "cues": ["Hælene ned, hoftene opp"]
+ },
+ "ex_hip_abduction_machine": {
+  "name": "Hip Abduction Machine",
+  "aliases": ["Seated Hip Abduction", "Outer Thigh Machine", "Abduksjonsmaskin", "Hofteabduksjon i maskin", "Lårmaskin utside"],
+  "setup": ["Sitt i maskinen med putene mot utsiden av knærne.", "Sitt rakt og hold i håndtakene."],
+  "execution": ["Press knærne fra hverandre så langt du klarer.", "Gå rolig tilbake uten at vektene slår sammen."],
+  "mistakes": ["Lar vekten smelle tilbake.", "Vugger med overkroppen."],
+  "cues": ["Press ut, rolig tilbake"]
+ },
+ "ex_hip_adduction_machine": {
+  "name": "Hip Adduction Machine",
+  "aliases": ["Seated Hip Adduction", "Inner Thigh Machine", "Adduksjonsmaskin", "Hofteadduksjon i maskin", "Lårmaskin innside"],
+  "setup": ["Sitt i maskinen med putene på innsiden av knærne.", "Still inn et utslag som gir lett strekk i starten."],
+  "execution": ["Klem knærne sammen.", "Åpne dem rolig tilbake til start."],
+  "mistakes": ["Starter så bredt at det drar i lysken.", "Spretter ut av strekken."],
+  "cues": ["Klem, så rolig"]
+ },
+ "ex_cable_glute_kickback": {
+  "name": "Cable Glute Kickback",
+  "aliases": ["Glute Kickback", "Kickback i kabel", "Setekickback i kabel", "Kabel-kickback"],
+  "setup": ["Fest en ankelstropp i lav trinse og spenn den rundt den ene ankelen.", "Stå vendt mot vektstabelen, hold i rammen og len deg litt fram fra hofta."],
+  "execution": ["Skyv beinet bakover ved å strekke i hofta til setet er helt stramt.", "Gå rolig tilbake."],
+  "mistakes": ["Svaier i korsryggen for å sparke høyere.", "Svinger beinet."],
+  "cues": ["Stram setet, ikke ryggen"]
+ },
+ "ex_single_leg_glute_bridge": {
+  "name": "Single-Leg Glute Bridge",
+  "aliases": ["Ettbeins setebro", "Setebro på ett bein"],
+  "setup": ["Ligg på ryggen med ett kne bøyd og den foten flatt i gulvet.", "Løft det andre beinet strakt, eller hold det kneet inn mot brystet."],
+  "execution": ["Press gjennom hælen i gulvet og løft hoftene.", "Hold hoftene i vater, og senk rolig."],
+  "mistakes": ["Lar hoftene tippe.", "Presser gjennom tærne."],
+  "cues": ["Hoftene i vater"]
+ },
+ "ex_band_lateral_walk": {
+  "name": "Band Lateral Walk",
+  "aliases": ["Lateral Band Walk", "Side Band Walk", "Sidegange med strikk", "Sidesteg med strikk"],
+  "setup": ["Legg en minibånd rundt beina over knærne eller ved anklene.", "Bøy knærne litt ned i en kvart knebøy."],
+  "execution": ["Ta et steg til siden med den ene foten og følg etter med den andre uten at strikken blir slakk.", "Gå den fastsatte distansen, og gå tilbake."],
+  "mistakes": ["Reiser seg helt opp.", "Lar knærne falle innover."],
+  "cues": ["Hold deg lav, stram strikk"]
+ },
+ "ex_clamshell": {
+  "name": "Clamshell",
+  "aliases": ["Clam", "Musling", "Muslingen", "Østersen"],
+  "setup": ["Ligg på siden med bøyde hofter og knær og føttene samlet.", "Hvil hodet på armen."],
+  "execution": ["Hold føttene samlet og løft det øverste kneet så høyt du klarer uten å rulle bakover.", "Senk rolig."],
+  "mistakes": ["Ruller hoftene bakover.", "Haster gjennom repsene."],
+  "cues": ["Føttene samlet, hoftene i ro"]
+ },
+ "ex_donkey_kick": {
+  "name": "Donkey Kick",
+  "aliases": ["Quadruped Hip Extension", "Donkey Kickback", "Eselspark", "Sete-spark på alle fire"],
+  "setup": ["Stå på alle fire med hendene under skuldrene og knærne under hoftene.", "Spenn kjernen."],
+  "execution": ["Løft det ene beinet med bøyd kne til låret er på linje med kroppen.", "Senk det rolig."],
+  "mistakes": ["Svaier i korsryggen.", "Svinger beinet."],
+  "cues": ["Hælen mot taket"]
+ },
+ "ex_fire_hydrant": {
+  "name": "Fire Hydrant",
+  "aliases": ["Brannhydrant", "Sideløft av kne på alle fire"],
+  "setup": ["Stå på alle fire med flat rygg.", "Spenn kjernen."],
+  "execution": ["Løft det ene bøyde kneet ut til siden så høyt du klarer uten å vippe hoftene.", "Senk rolig."],
+  "mistakes": ["Lener kroppen bort.", "Vrir hoftene."],
+  "cues": ["Kneet ut, hoftene rett"]
+ },
+ "ex_dumbbell_hip_thrust": {
+  "name": "Dumbbell Hip Thrust",
+  "aliases": ["Hoftehev med manual", "Hip thrust med manual"],
+  "setup": ["Sitt med øvre del av ryggen mot en benk.", "Legg en manual over hoftene og hold den på plass."],
+  "execution": ["Press gjennom hælene og løft hoftene på linje med skuldrene og knærne.", "Senk rolig."],
+  "mistakes": ["Svaier i korsryggen.", "Lar knærne falle innover."],
+  "cues": ["Haka inn", "Klem på toppen"]
+ },
+ "ex_glute_kickback_machine": {
+  "name": "Glute Kickback Machine",
+  "aliases": ["Machine Glute Kickback", "Kickback i maskin", "Setemaskin"],
+  "setup": ["Still inn maskinen og sett den ene foten mot puten.", "Hold i håndtakene med brystet mot støtten."],
+  "execution": ["Skyv puten bakover ved å strekke i hofta.", "Gå rolig tilbake."],
+  "mistakes": ["Svaier i korsryggen.", "Svinger."],
+  "cues": ["Stram setet"]
+ },
+ "ex_side_lying_leg_raise": {
+  "name": "Side-Lying Leg Raise",
+  "aliases": ["Side-Lying Hip Abduction", "Lying Lateral Leg Raise", "Liggende sideløft", "Sideliggende beinløft"],
+  "setup": ["Ligg på siden med strake bein oppå hverandre.", "Hvil hodet på armen."],
+  "execution": ["Løft det øverste beinet opp til ca. 45 grader, med hælen først.", "Senk rolig."],
+  "mistakes": ["Ruller hoftene bakover.", "Svinger beinet høyt."],
+  "cues": ["Hælen først, tærne fram"]
+ },
+ "ex_cable_pull_through": {
+  "name": "Cable Pull-Through",
+  "aliases": ["Rope Pull-Through", "Pull-through i kabel", "Kabel pull-through"],
+  "setup": ["Fest et tau i lav trinse og stå med ryggen til.", "Hold tauet mellom beina og gå noen steg fram."],
+  "execution": ["Bøy i hofta og la tauet trekke hendene bakover mellom beina.", "Skyv hoftene fram, reis deg helt opp og stram setet."],
+  "mistakes": ["Går ned i knebøy i stedet for å bøye i hofta.", "Drar med armene."],
+  "cues": ["Hoftene bak, hoftene fram"]
+ },
+ "ex_monster_walk": {
+  "name": "Monster Walk",
+  "aliases": ["Monstergange", "Monstergang med strikk"],
+  "setup": ["Legg en minibånd rundt anklene eller over knærne.", "Gå ned i en kvart knebøy med føttene i hoftebredde."],
+  "execution": ["Gå diagonalt framover og ta brede steg ut med hver fot.", "Hold strikken stram hele veien."],
+  "mistakes": ["Lar knærne falle innover.", "Reiser seg opp."],
+  "cues": ["Brede, lave steg"]
+ },
+ "ex_copenhagen_plank": {
+  "name": "Copenhagen Plank",
+  "aliases": ["Copenhagen Adductor Plank", "Copenhagen-planke", "København-planke", "Adduktorplanke"],
+  "setup": ["Ligg på siden ved siden av en benk og legg den øverste foten på den.", "Hvil på underarmen med det nederste beinet under benken."],
+  "execution": ["Løft hoftene og det nederste beinet så kroppen danner en rett linje.", "Hold, og bytt side."],
+  "mistakes": ["Lar hoftene synke.", "Ruller framover."],
+  "safety": "Start med den korte varianten med kneet på benken, og stopp hvis du kjenner smerte i lysken.",
+  "cues": ["Press øverste bein ned"]
+ },
+ "ex_cossack_squat": {
+  "name": "Cossack Squat",
+  "aliases": ["Kosakk-knebøy", "Kosakkbøy", "Sideknebøy"],
+  "setup": ["Stå med veldig bred fotstilling og tærne litt utover.", "Flytt vekten over mot den ene siden."],
+  "execution": ["Gå ned i knebøy over det ene beinet mens det andre holdes strakt med tærne pekende opp.", "Press deg opp igjen og flytt over til den andre siden."],
+  "mistakes": ["Løfter hælen på det bøyde beinet.", "Runder ryggen."],
+  "cues": ["Hælen ned", "Brystet opp"]
+ },
+ "ex_smith_machine_hip_thrust": {
+  "name": "Smith Machine Hip Thrust",
+  "aliases": ["Hoftehev i smithmaskin", "Hip thrust i smith"],
+  "setup": ["Sett en benk ved siden av smithmaskinen og sitt med øvre del av ryggen mot den.", "Plasser stanga med pute over hoftene."],
+  "execution": ["Hekt av stanga og løft hoftene opp til en rett linje.", "Senk rolig og gjenta."],
+  "mistakes": ["Svaier for mye i korsryggen.", "Dårlig plassering av stanga."],
+  "cues": ["Klem på toppen"]
+ },
+ "ex_hip_thrust_machine": {
+  "name": "Hip Thrust Machine",
+  "aliases": ["Glute Drive Machine", "Hoftehevmaskin", "Hip thrust i maskin"],
+  "setup": ["Sitt i maskinen med puten over hoftene og øvre del av ryggen mot ryggstøtten.", "Sett føttene flatt på plattformen."],
+  "execution": ["Løft hoftene til de er på linje med skuldrene og knærne.", "Senk rolig."],
+  "mistakes": ["Svaier i ryggen.", "Korte reps."],
+  "cues": ["Klem på toppen"]
+ },
+ "ex_frog_pump": {
+  "name": "Frog Pump",
+  "aliases": ["Froskepump", "Froskebro", "Frog pumps"],
+  "setup": ["Ligg på ryggen og press fotsålene mot hverandre med knærne ut til sidene.", "Trekk hælene nær hoftene."],
+  "execution": ["Løft hoftene ved å stramme setet.", "Senk og gjenta raskt."],
+  "mistakes": ["Svaier i korsryggen.", "Lar føttene gli fra hverandre."],
+  "cues": ["Sålene sammen, klem"]
+ },
+ "ex_banded_glute_bridge": {
+  "name": "Banded Glute Bridge",
+  "aliases": ["Setebro med strikk", "Setebro med minibånd"],
+  "setup": ["Legg en minibånd rett over knærne.", "Ligg på ryggen med bøyde knær og føttene flatt."],
+  "execution": ["Press knærne ut mot strikken og løft hoftene.", "Senk rolig uten at knærne faller innover."],
+  "mistakes": ["Knærne faller innover.", "Presser gjennom tærne."],
+  "cues": ["Knærne ut, hoftene opp"]
+ },
+ "ex_cable_hip_abduction": {
+  "name": "Cable Hip Abduction",
+  "aliases": ["Standing Cable Abduction", "Hofteabduksjon i kabel", "Sideløft av bein i kabel"],
+  "setup": ["Fest en ankelstropp i lav trinse og spenn den rundt ankelen lengst unna.", "Stå med siden til og hold i rammen."],
+  "execution": ["Løft beinet med stroppen ut til siden.", "Gå rolig tilbake."],
+  "mistakes": ["Lener overkroppen.", "Svinger."],
+  "cues": ["Stå rakt"]
+ },
+ "ex_cable_hip_adduction": {
+  "name": "Cable Hip Adduction",
+  "aliases": ["Standing Cable Adduction", "Hofteadduksjon i kabel", "Innside lår i kabel"],
+  "setup": ["Fest en ankelstropp i lav trinse og spenn den rundt ankelen nærmest.", "Stå med siden til og hold i rammen for balanse."],
+  "execution": ["Trekk beinet med stroppen over foran standbeinet.", "Gå rolig tilbake."],
+  "mistakes": ["Lener seg.", "Svinger."],
+  "cues": ["Stram innsiden av låret"]
+ },
+ "ex_reverse_hyperextension_machine": {
+  "name": "Reverse Hyperextension Machine",
+  "aliases": ["Reverse Hyper", "Omvendt hyperekstensjon", "Reverse hyper-maskin"],
+  "setup": ["Ligg på magen på reverse hyper-puten med hoftene ved kanten.", "Hekt anklene inn i stroppen og hold i håndtakene."],
+  "execution": ["Løft beina til de er på linje med kroppen.", "Senk dem kontrollert."],
+  "mistakes": ["Svinger ukontrollert i bunnen.", "Overstrekker ryggen på toppen."],
+  "cues": ["Løft med setet"]
+ },
+ "ex_band_glute_kickback": {
+  "name": "Band Glute Kickback",
+  "aliases": ["Kickback med strikk", "Setekickback med strikk"],
+  "setup": ["Fest en strikk lavt eller legg den rundt den ene foten.", "Stå rakt og hold i noe for støtte."],
+  "execution": ["Skyv beinet bakover ved å stramme setet.", "Gå rolig tilbake."],
+  "mistakes": ["Svaier i ryggen.", "Svinger."],
+  "cues": ["Klem setet"]
+ },
+ "ex_single_leg_hip_thrust": {
+  "name": "Single-Leg Hip Thrust",
+  "aliases": ["Ettbeins hoftehev", "Ettbeins hip thrust"],
+  "setup": ["Sitt med øvre del av ryggen mot en benk og den ene foten flatt.", "Løft det andre beinet fra gulvet."],
+  "execution": ["Press gjennom hælen i gulvet og løft hoftene i vater.", "Senk rolig."],
+  "mistakes": ["Vipper hoftene.", "Svaier i ryggen."],
+  "cues": ["Hoftene i vater"]
+ },
+ "ex_goblet_cossack_squat": {
+  "name": "Goblet Cossack Squat",
+  "aliases": ["Kosakk-knebøy med vekt", "Goblet kosakkbøy"],
+  "setup": ["Hold en kettlebell eller manual foran brystet.", "Stå med veldig bred fotstilling."],
+  "execution": ["Gå ned i knebøy over det ene beinet mens det andre holdes strakt.", "Press deg opp og bytt side."],
+  "mistakes": ["Hælen løfter seg.", "Lener seg langt fram."],
+  "cues": ["Brystet opp"]
+ },
+ "ex_short_lever_copenhagen_plank": {
+  "name": "Short-Lever Copenhagen Plank",
+  "aliases": ["Kneeling Copenhagen Plank", "Kort Copenhagen-planke", "Copenhagen-planke på kne"],
+  "setup": ["Ligg på siden ved siden av en benk og legg det øverste kneet på den.", "Hvil på underarmen."],
+  "execution": ["Løft hoftene og det nederste beinet så kroppen er rett.", "Hold, og bytt side."],
+  "mistakes": ["Lar hoftene synke.", "Ruller framover."],
+  "cues": ["Press kneet ned"]
+ },
+ "ex_side_lying_hip_adduction": {
+  "name": "Side-Lying Hip Adduction",
+  "aliases": ["Inner Thigh Raise", "Liggende adduksjon", "Løft av innside lår"],
+  "setup": ["Ligg på siden og legg det øverste beinet over, med foten flatt foran det nederste kneet.", "Hold det nederste beinet strakt."],
+  "execution": ["Løft det nederste beinet så høyt du klarer.", "Senk rolig."],
+  "mistakes": ["Ruller hoftene bakover.", "Svinger."],
+  "cues": ["Løft fra innsiden av låret"]
+ },
+ "ex_standing_band_hip_abduction": {
+  "name": "Standing Band Hip Abduction",
+  "aliases": ["Stående abduksjon med strikk", "Sideløft av bein med strikk"],
+  "setup": ["Legg en strikk rundt begge anklene.", "Stå rakt og hold i noe for støtte."],
+  "execution": ["Løft det ene beinet ut til siden mot strikken.", "Gå rolig tilbake."],
+  "mistakes": ["Lener seg til siden.", "Vrir foten utover."],
+  "cues": ["Hold deg rak"]
+ },
+ "ex_seated_band_abduction": {
+  "name": "Seated Band Abduction",
+  "aliases": ["Sittende abduksjon med strikk", "Sittende knær ut med strikk"],
+  "setup": ["Sitt på en benk eller stol med en minibånd over knærne.", "Sett føttene i hoftebredde."],
+  "execution": ["Press knærne fra hverandre mot strikken.", "Gå rolig tilbake."],
+  "mistakes": ["Vugger med overkroppen.", "Lar strikken smelle tilbake."],
+  "cues": ["Knærne ut"]
+ },
+ "ex_banded_clamshell": {
+  "name": "Banded Clamshell",
+  "aliases": ["Musling med strikk", "Clamshell med strikk"],
+  "setup": ["Legg en minibånd over knærne.", "Ligg på siden med bøyde knær og føttene samlet."],
+  "execution": ["Løft det øverste kneet mot strikken uten å rulle bakover.", "Senk rolig."],
+  "mistakes": ["Ruller hoftene.", "Gjør det for fort."],
+  "cues": ["Føttene samlet"]
+ },
+ "ex_side_plank_leg_raise": {
+  "name": "Side Plank Leg Raise",
+  "aliases": ["Side Plank Abduction", "Sideplanke med beinløft", "Sideplanke med abduksjon"],
+  "setup": ["Gå opp i sideplanke på underarmen.", "Løft hoftene opp til en rett linje."],
+  "execution": ["Løft det øverste beinet mot taket.", "Senk det uten at hoftene synker."],
+  "mistakes": ["Hoftene synker.", "Vrir seg."],
+  "cues": ["Hoftene høyt"]
+ },
+ "ex_bench_reverse_hyperextension": {
+  "name": "Bench Reverse Hyperextension",
+  "aliases": ["Reverse Hyper on Bench", "Omvendt hyperekstensjon på benk", "Reverse hyper på benk"],
+  "setup": ["Ligg på magen på en benk med hoftene ved enden.", "Hold i benken og la beina henge."],
+  "execution": ["Løft de strake beina til de er på linje med kroppen.", "Senk rolig."],
+  "mistakes": ["Overstrekker på toppen.", "Svinger."],
+  "cues": ["Stram setet"]
+ },
+ "ex_band_pull_through": {
+  "name": "Band Pull-Through",
+  "aliases": ["Pull-through med strikk", "Strikk pull-through"],
+  "setup": ["Fest en strikk lavt bak deg.", "Hold den mellom beina og gå fram."],
+  "execution": ["Bøy i hofta.", "Skyv hoftene fram og reis deg helt opp."],
+  "mistakes": ["Går ned i knebøy.", "Drar med armene."],
+  "cues": ["Hoftene fram"]
+ },
+ "ex_band_hip_adduction": {
+  "name": "Band Hip Adduction",
+  "aliases": ["Adduksjon med strikk", "Innside lår med strikk"],
+  "setup": ["Fest en strikk i ankelhøyde og legg den rundt ankelen nærmest.", "Stå med siden til og hold i noe for støtte."],
+  "execution": ["Trekk beinet over foran kroppen.", "Gå rolig tilbake."],
+  "mistakes": ["Lener seg.", "Svinger."],
+  "cues": ["Klem innsiden av låret"]
+ },
+ "ex_medicine_ball_adductor_squeeze": {
+  "name": "Medicine Ball Adductor Squeeze",
+  "aliases": ["Ball Squeeze", "Ballklem", "Adduktorklem med ball"],
+  "setup": ["Ligg på ryggen med bøyde knær.", "Legg en medisinball eller myk ball mellom knærne."],
+  "execution": ["Klem ballen hardt og hold.", "Slipp rolig."],
+  "mistakes": ["Løfter hoftene.", "Holder pusten."],
+  "cues": ["Jevnt klem"]
+ },
+ "ex_cable_hip_flexion": {
+  "name": "Cable Hip Flexion",
+  "aliases": ["Standing Cable Knee Raise", "Hoftefleksjon i kabel", "Kneløft i kabel"],
+  "setup": ["Fest en ankelstropp i lav trinse og spenn den rundt den ene ankelen.", "Stå med ryggen mot vektstabelen og hold i noe for støtte."],
+  "execution": ["Løft kneet opp til hoftehøyde.", "Senk rolig."],
+  "mistakes": ["Lener seg bakover.", "Svinger."],
+  "cues": ["Kneet opp, stå rakt"]
+ },
+ "ex_band_supine_march": {
+  "name": "Band Supine March",
+  "aliases": ["Banded March", "Liggende marsj med strikk", "Marsj på rygg med strikk"],
+  "setup": ["Legg en minibånd rundt føttene.", "Ligg på ryggen med korsryggen presset ned."],
+  "execution": ["Trekk det ene kneet mot brystet mot strikken.", "Senk og bytt."],
+  "mistakes": ["Svaier i ryggen.", "Gjør det for fort."],
+  "cues": ["Flat rygg"]
+ },
+ "ex_glute_medius_wall_press": {
+  "name": "Glute Medius Wall Press",
+  "aliases": ["Kne mot vegg-press", "Sidesete mot vegg"],
+  "setup": ["Stå med siden mot en vegg med det nærmeste kneet bøyd og presset mot veggen i hoftehøyde.", "Stå rakt på det ytre beinet."],
+  "execution": ["Press det bøyde kneet inn i veggen mens hofta på standbeinet jobber for å holde deg i vater.", "Hold, og bytt."],
+  "mistakes": ["Lener seg inn mot veggen.", "Lar standkneet falle innover."],
+  "cues": ["Stå rakt, press fast"]
+ },
+ "ex_barbell_glute_bridge": {
+  "name": "Barbell Glute Bridge",
+  "aliases": ["Loaded Glute Bridge", "Setebro med stang", "Bekkenløft med stang"],
+  "setup": ["Sitt på gulvet med en stang med pute over hoftene.", "Legg deg bakover med bøyde knær og føttene flatt i ca. hoftebredde."],
+  "execution": ["Press gjennom hælene og løft hoftene til kroppen er rett fra skuldrene til knærne.", "Stram setet på toppen, og senk stanga kontrollert til gulvet."],
+  "mistakes": ["Svaier i korsryggen på toppen.", "Presser gjennom tærne."],
+  "cues": ["Ribbeina ned, klem"]
+ }
+}
