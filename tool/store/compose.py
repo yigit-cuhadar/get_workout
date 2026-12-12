@@ -45,6 +45,10 @@ def screen_image(cap, bare=False):
     im = Image.open(f'{CAPS}/{cap}.png').convert('RGB')
     top = im.getpixel((30, 185))
     im = im.crop((0, 175, 1206, 2622))
+    if cap == 'exercise_bench':  # the app's own model would show behind the figure
+        k = 1206 / 720
+        im.paste(im.getpixel((round(20 * k), round(196 * k))),
+                 (0, round(192 * k), 1206, round(756 * k)))
     if bare:  # the volume page without its own model: the figure stands there
         px = im.load()
         k = 1206 / 720
