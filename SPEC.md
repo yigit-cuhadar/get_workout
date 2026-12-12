@@ -81,10 +81,10 @@ Updated 2026-12-12. Keep this block and Open true with every change.
   (`workflow/store-screenshots.md`), to enter with the next version
   (Open › An agent can do now).
   Fifteen more languages (Decisions › Language) are built on Forge
-  v0.117.0 (right-to-left forge_ui since v0.116.0), their content imported to dev and
-  their generator texts published there as rules version 7 (2026-12-12);
-  not on prod, and ar and he are not checked on the simulator yet (Open ›
-  An agent can do now).
+  v0.117.0 (right-to-left forge_ui since v0.116.0); their content, their
+  generator texts (rules version 7 on dev, 6 on prod) and the functions
+  with their announcement topics are on dev and prod (2026-12-12). ar and
+  he are not checked on the simulator yet (Open › An agent can do now).
 - **Next**:
   1. The App Review result, then what waits on it (Open › Waits outside).
      The UX batch is not in build 326; it rides the next build.
@@ -135,7 +135,8 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   Generator texts live in the rules: new texts go into the seed and, on a
   project that already has rules, are published as its next version on top
   of that project's own rules (the import leaves published rules to the
-  panel; dev's version 7 added the fifteen languages this way). The app follows the phone's language (unsupported gives
+  panel; dev's version 7 and prod's version 6 added the fifteen languages this
+  way). The app follows the phone's language (unsupported gives
   English); Profile › Appearance › Language overrides it.
   - Every language: exercise names, training terms, split terms and day
     names stay English; set marks W and D stay; muscles follow that
@@ -343,11 +344,8 @@ behaviour and traps are under Feature notes.
   ar and he on the iOS simulator (onboarding, Today, workout logger,
   Programs, Exercises, exercise page, Progress, Body, paywall, settings;
   skipped by the owner when they were built), fixing what does not
-  mirror; on prod, the content import and the fifteen languages' generator
-  texts published as the next rules version on top of prod's own rules
-  (dev's and the seed differ in places); functions deployed to dev and
-  prod so announcements take the new topics; the store screenshots in
-  these languages, by the store screenshots procedure. Also: English
+  mirror; the store screenshots in these languages, by the store
+  screenshots procedure. Also: English
   `programDaysThisWeek` says "left" but is passed the days done.
 - **Store content for the next version** (2026-12-12): the owner's picks
   of `design/canvas/store-screenshots-next.html` (its row in
