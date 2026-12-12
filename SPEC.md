@@ -384,8 +384,8 @@ behaviour and traps are under Feature notes.
 - **Paywall benefits test in the console** (2026-12-11): create the
   `paywall_benefits` Remote Config parameter (`rows`, default) and its A/B
   Testing experiment (arms `rows` and `table`, goal `paywall_purchase`) on
-  dev and prod once the redesign is released. Where `paywall_layout` has a
-  console default, make it `b`, the app's default since the paywall fold. The admin panel can set the
+  dev and prod once the redesign is released (`paywall_layout`'s console
+  default is `b` on both since 2026-12-12). The admin panel can set the
   parameter after its next deploy (no tool in `tools/` does); experiments
   are console-only.
 
@@ -1638,8 +1638,7 @@ Decided 2026-12-01 for Group 16; looks in
     both platforms; per platform only via a console condition),
     `maintenance_message` (string, default `''` = the app's own text;
     languages later via a console condition on device language). Created on
-    getworkout-dev (group "App gate", "use in-app default"); not on prod
-    yet.
+    dev and prod (group "App gate", "use in-app default").
   - Order: maintenance (an update does not help), then minimum, then
     recommended.
   - Below minimum: a page whose only action opens the store
@@ -2042,7 +2041,9 @@ Decided 2026-12-01 for Group 16; looks in
     `functions/lib/generator/cli.js` (Node; a problem refuses the import).
     The import writes the seed as version 1 (rules, their version copy and
     `generator/options`, each only if absent) when the project has no
-    rules; after that the panel owns them.
+    rules; after that the panel owns them. The seed follows the panel's
+    edits on prod (focus areas: `front_delt` on shoulders, `trap` on back,
+    2026-11-23); dev's version 6 (2026-12-12) brought dev to the same.
   - Engine codes are in `functions/src/generator/vocabulary.ts`; a Dart
     test holds them equal to `vocabulary.dart`.
   - Seed rules, known gaps (rules version 1): 69 of the 140 standard
