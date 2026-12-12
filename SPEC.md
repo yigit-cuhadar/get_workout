@@ -75,7 +75,7 @@ Updated 2026-12-12. Keep this block and Open true with every change.
   price and button on the first screen; cards the default layout) is on
   Forge v0.115.0 and checked on the iOS simulator in every layout.
   Fifteen more languages (Decisions › Language) are built on Forge
-  v0.116.0 (right-to-left forge_ui), their content imported to dev and
+  v0.117.0 (right-to-left forge_ui since v0.116.0), their content imported to dev and
   their generator texts published there as rules version 7 (2026-12-12);
   not on prod, and ar and he are not checked on the simulator yet (Open ›
   An agent can do now).
