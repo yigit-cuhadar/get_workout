@@ -5,7 +5,7 @@ the sections they point to.
 
 ## Now
 
-Updated 2026-12-13. Keep this block and Open true with every change.
+Updated 2026-12-12. Keep this block and Open true with every change.
 
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
   1.0.0 (build 326: Forge v0.80.0, all of Group 16 and the owner's
@@ -91,7 +91,7 @@ Updated 2026-12-13. Keep this block and Open true with every change.
   Western digits, and the charts' date labels stay under their ends
   (Forge v0.118.0).
 - **Next**:
-  1. Version 1.1.0 (Open › An agent can do now › Version 1.1.0).
+  1. Version 1.1.0 (Open › An agent can do now).
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
      the owner › Google Play).
