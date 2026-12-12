@@ -126,16 +126,13 @@ class NotificationsModule implements FeatureModule {
               body: l10n.measurementReminderBody,
             );
           },
-          language: (language) => localizationsIn(language).localeName,
+          language: languageCodeIn,
         ),
       );
     MessagingModule(
       topics: LanguageTopics(
         AnnouncementTopics.prefix,
-        languages: [
-          for (final locale in AppLocalizations.supportedLocales)
-            locale.toString(),
-        ],
+        languages: [for (final locale in appLocales) languageCodeOf(locale)],
         segments: const [AnnouncementTopics.free, AnnouncementTopics.premium],
       ),
       notificationId: _announcementNotificationId,

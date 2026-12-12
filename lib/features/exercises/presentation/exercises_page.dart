@@ -12,6 +12,7 @@ import 'favorites_cubit.dart';
 import 'library_cubit.dart';
 import 'widgets/body_view.dart';
 import 'widgets/library_list_view.dart';
+import '../../settings/presentation/app_language.dart';
 
 /// The Exercises tab's first page: the body model under a tap-only search
 /// pill. The pill opens the exercise list page, a muscle opens it filtered
@@ -45,7 +46,7 @@ class _ExercisesViewState extends State<_ExercisesView> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     context.read<LibraryCubit>().setLanguage(
-      Localizations.localeOf(context).languageCode,
+      context.appLanguageCode,
     );
   }
 

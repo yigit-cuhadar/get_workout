@@ -1,0 +1,57 @@
+App Store listing, Hungarian (hu), for the first version with Hungarian.
+Enter it with that version and Hungarian screenshots. "Program" means a
+training program throughout; "sorozat" is a set. Apple Health is called
+"Egészség" in Hungarian, the Apple Account "Apple-fiók".
+The keywords repeat no word of the name or subtitle: the App Store already
+matches those.
+
+NAME
+GetWorkout: Edzésterv & Kondi
+
+SUBTITLE
+Edzésnapló és 3D gyakorlatok
+
+KEYWORDS
+fitness,gym,konditerem,súlyzós,erőedzés,testépítés,izomépítés,edzőprogram,split,súlyemelés,edző
+
+PROMOTIONAL TEXT
+Válaszolj tíz kérdésre, és megkapod a hetedhez illő programot. Minden gyakorlat 3D-ben, a gyakori hibák bekarikázva a modellen, és látod, ahogy nő az erőd.
+
+SUBSCRIPTION DESCRIPTION
+Programok, teljes fejlődés, tárcsák és kalkulátorok
+
+WHAT'S NEW
+- Új kezdés: válaszolj tíz kérdésre, és megkapod a célodhoz, a napjaidhoz és az eszközeidhez illő programot, a hetedre elosztva.
+- Regeneráció: lásd egy 3D test elején és hátán, mely izmaid készek, regenerálódnak vagy fáradtak.
+- Letisztultabb képernyők és sok javítás az egész appban.
+
+DESCRIPTION
+Kapd meg a hetedhez illő programot, tanuld meg 3D-ben minden gyakorlatot, és rögzíts minden sorozatot.
+
+HOZZÁD ILLŐ TERV
+Válaszolj tíz rövid kérdésre a célodról, a szintedről, a napjaidról és az eszközeidről, és megkapod a hozzád illő programot a hetedre elosztva, már ma kezdheted. Vagy válassz 29 kész program közül edzőterembe, otthonra, kézisúlyzóhoz, kettlebellhez, gumiszalaghoz és saját testsúlyhoz, generáltass egyet a programgenerátorral, vagy építsd meg a sajátodat supersetekkel és circuitekkel.
+
+MINDEN GYAKORLAT 3D-BEN
+419 gyakorlat, mindegyik egy hozzád igazított 3D testen animálva, a dolgozó izmok kiszínezve. 795 gyakori hiba játszódik le a modellen, a problémás terület pirossal bekarikázva, az előkészület, a lépések és a tippek mellett.
+
+EDZÉSNAPLÓ
+Minden sorozatnál látod, mennyit emeltél legutóbb, és mi a mai cél. Léptetők a súlyhoz és az ismétléshez, terhelés egy koppintással, bemelegítő sorozatok, az oldalanként felteendő tárcsák, stopper az időre végzett sorozatokhoz, és pihenőidő-mérő a zárolási képernyőn −15 s, +15 s és Kihagyás gombbal.
+
+FEJLŐDÉS
+Becsült 1RM és egyéni rekordok minden gyakorlatra, heti sorozatok izmonként a célodhoz mérve, regenerációs térkép, testsúly 7 napos átlaggal a célod felé, testzsír, testméretek és fejlődési fotók áttetsző előző képpel. A lépések és a kardió az Egészség appból érkeznek.
+
+INGYENES
+Edzésrögzítés, előzmények és naptár, a gyakorlatkönyvtár 3D animációkkal és hibákkal, 6 kész program és legfeljebb 3 mentett program, rekordok, az erő- és testgrafikonok utolsó 2 hete, a 3 legtöbbet edzett izmod, testsúly és testzsír, testméretek és fejlődési fotók az előző napodhoz mérve, kardió, lépések, valamint az edzés és a pihenőidő-mérő a zárolási képernyőn.
+
+PREMIUM
+- Programgenerátor és további 23 kész program
+- Korlátlan programok
+- A teljes fejlődésed: minden grafikonidőszak, minden izom, a 12 hetes volumentrend és minden testadatsor
+- Fotók és testméretek összehasonlítása bármelyik nappal
+- Tárcsabontás és kalkulátorok
+- Haladó bemelegítés, okos progresszió és a regenerációs térkép
+
+A GetWorkout Premium automatikusan megújuló előfizetés havi és éves csomaggal; az éves csomag 7 napos ingyenes próbaidővel indul. A díjat az Apple-fiókodra terheljük a vásárlás megerősítésekor, illetve a próbaidő végén. Az előfizetés automatikusan megújul, hacsak legalább 24 órával az aktuális időszak vége előtt le nem mondod, a megújítás díját pedig az időszak vége előtti 24 órában terheljük a fiókodra. Ha nem szeretnél fizetni, mondd le a próbaidőt legalább 24 órával a vége előtt. Az előfizetésedet bármikor kezelheted vagy lemondhatod itt: Apple-fiók › Előfizetések. Az ingyenes próbaidő fel nem használt része elvész, amikor előfizetsz.
+
+Adatvédelmi irányelvek: https://getworkout-prod.web.app/privacy
+Felhasználási feltételek: https://getworkout-prod.web.app/terms

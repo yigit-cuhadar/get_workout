@@ -1,0 +1,7 @@
+/* Titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Skróć przerwę";
+"Extend rest" = "Wydłuż przerwę";
+"Skip rest" = "Pomiń przerwę";
+"Pause timed set" = "Wstrzymaj set na czas";
+"Resume timed set" = "Wznów set na czas";
+"Stop timed set" = "Zatrzymaj set na czas";

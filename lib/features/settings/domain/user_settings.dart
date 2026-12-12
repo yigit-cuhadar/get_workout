@@ -48,11 +48,27 @@ enum AppLanguage {
   portuguese('pt'),
   italian('it'),
   japanese('ja'),
-  korean('ko');
+  korean('ko'),
+  chineseTraditional('zh-Hant'),
+  polish('pl'),
+  dutch('nl'),
+  arabic('ar'),
+  hebrew('he'),
+  indonesian('id'),
+  vietnamese('vi'),
+  thai('th'),
+  swedish('sv'),
+  danish('da'),
+  norwegian('nb'),
+  czech('cs'),
+  romanian('ro'),
+  ukrainian('uk'),
+  hungarian('hu');
 
   const AppLanguage(this.code);
 
-  /// The language code; null when [automatic].
+  /// The app's code of the language (`settings.language`, content's
+  /// `l10n.<code>`): ISO 639-1, but `zh-Hant`; null when [automatic].
   final String? code;
 }
 

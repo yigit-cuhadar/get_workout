@@ -1,0 +1,41 @@
+Google Play listing, Danish (da-DK), for the first version with Danish. Set
+it through the Play API with Danish screenshots. "Program" is "program" (a
+training program) throughout and a workout is "træning"; Health Connect keeps
+its English name.
+
+TITLE
+GetWorkout: Træningsprogram
+
+SHORT DESCRIPTION
+Et program, der passer til din uge, 419 øvelser i 3D og fremgang, du kan se.
+
+FULL DESCRIPTION
+Få det program, der passer til din uge, lær hver øvelse i 3D, og log hvert sæt.
+
+EN PLAN, DER PASSER TIL DIG
+Svar på ti korte spørgsmål om dit mål, dit niveau, dine dage og dit udstyr, og få det program, der passer, lagt ud over din uge, klar til start i dag. Eller vælg mellem 29 færdige programmer til fitnesscentret, hjemmet, håndvægte, kettlebells, elastikker og kropsvægt, lad programgeneratoren bygge et, eller lav dit eget med supersets og circuits.
+
+HVER ØVELSE I 3D
+419 øvelser, hver animeret på en 3D-krop, der ligner dig, med de muskler, den træner, i farver. 795 typiske fejl afspilles på modellen med problemområdet ringet ind med rødt, ved siden af opstilling, trin og huskeord.
+
+TRÆNINGSLOG
+Hvert sæt viser, hvad du løftede sidst, og dagens mål. Knapper til vægt og reps, anstrengelse med ét tryk, opvarmningssæt, skiverne der skal på hver side, et stopur til tidsbestemte sæt og en pausetimer i dine notifikationer.
+
+FREMGANG
+Estimeret 1RM og personlige rekorder for hvert løft, ugentlige sæt pr. muskel på en 3D-krop, et restitutionskort, kropsvægt med 7-dages gennemsnit mod dit mål, fedtprocent, kropsmål og fremgangsbilleder med en skyggeguide. Skridt og cardio hentes fra Health Connect.
+
+GRATIS
+Logning, historik og kalender, øvelsesbiblioteket med 3D-animationer og fejl, 6 færdige programmer og op til 3 gemte programmer, rekorder, de seneste 2 uger af styrke- og kropsgrafer, dine 3 mest trænede muskler, vægt og fedtprocent, kropsmål og fremgangsbilleder sammenlignet med din forrige dag, cardio og skridt.
+
+PREMIUM
+- Programgenerator og 23 flere færdige programmer
+- Ubegrænsede programmer
+- Al din fremgang: alle grafperioder, alle muskler, volumenudviklingen over 12 uger og alle kropsserier
+- Sammenligning af billeder og mål med en hvilken som helst dag
+- Skiveberegning og beregnere
+- Avanceret opvarmning, smart progression og restitutionskortet
+
+GetWorkout Premium er et abonnement, der fornyes automatisk, med en månedlig og en årlig plan; den årlige plan starter med en gratis prøveperiode på 7 dage. Betalingen trækkes på din Google Play-konto, når du bekræfter købet, eller når prøveperioden slutter. Abonnementet fornyes automatisk, medmindre det opsiges, før den aktuelle periode slutter. Du kan til enhver tid administrere eller opsige det under Abonnementer i Google Play.
+
+Privatlivspolitik: https://getworkout-prod.web.app/privacy
+Brugsvilkår: https://getworkout-prod.web.app/terms

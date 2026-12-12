@@ -189,7 +189,7 @@ class ExerciseCard extends StatelessWidget {
                       onTap: item.onTap,
                       child: Container(
                         constraints: const BoxConstraints(minHeight: 52),
-                        padding: const EdgeInsets.fromLTRB(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
                           Gap.md,
                           Gap.xs,
                           0,
@@ -251,7 +251,7 @@ class ExerciseCard extends StatelessWidget {
                     InkWell(
                       onTap: item.onTap,
                       child: Padding(
-                        padding: const EdgeInsets.only(left: Gap.md),
+                        padding: const EdgeInsetsDirectional.only(start: Gap.md),
                         child: grouped
                             ? Row(
                                 spacing: 10,
@@ -336,7 +336,7 @@ class ExerciseCard extends StatelessWidget {
           if (grouped && items.every((item) => item.sets != null))
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.fromLTRB(20, Gap.xs, Gap.md, 0),
+              padding: const EdgeInsetsDirectional.fromSTEB(20, Gap.xs, Gap.md, 0),
               clipBehavior: Clip.none,
               child: _RoundGrid(
                 letters: [for (final item in items) item.letter ?? ''],
@@ -416,7 +416,7 @@ class _Bar extends StatelessWidget {
     final radius = BorderRadius.circular(2);
     return Container(
       height: 4,
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       decoration: BoxDecoration(
         color: colors.surfaceSunken,
         borderRadius: radius,
@@ -508,8 +508,8 @@ class _RoundGrid extends StatelessWidget {
         children: [
           for (var round = 0; round < rounds; round++)
             if (_rowsWith(round) case (final first, final last))
-              Positioned(
-                left: x(warmupSlots + round) - _capsuleMargin,
+              PositionedDirectional(
+                start: x(warmupSlots + round) - _capsuleMargin,
                 top: y(first) - _capsuleMargin,
                 width: size + 2 * _capsuleMargin,
                 height: y(last) - y(first) + size + 2 * _capsuleMargin,
@@ -523,13 +523,13 @@ class _RoundGrid extends StatelessWidget {
                 ),
               ),
           for (final (row, exercise) in sets.indexed) ...[
-            Positioned(
-              left: 0,
+            PositionedDirectional(
+              start: 0,
               top: y(row),
               width: _labelWidth,
               height: size,
               child: Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: Text(
                   letters[row],
                   style: style.data.copyWith(
@@ -540,15 +540,15 @@ class _RoundGrid extends StatelessWidget {
               ),
             ),
             for (final (slot, bubble) in exercise.warmups.indexed)
-              Positioned(left: x(slot), top: y(row), child: bubble),
+              PositionedDirectional(start: x(slot), top: y(row), child: bubble),
             for (final (round, bubble) in exercise.working.indexed)
-              Positioned(
-                left: x(warmupSlots + round),
+              PositionedDirectional(
+                start: x(warmupSlots + round),
                 top: y(row),
                 child: bubble,
               ),
-            Positioned(
-              left: x(warmupSlots + rounds),
+            PositionedDirectional(
+              start: x(warmupSlots + rounds),
               top: y(row),
               child: exercise.add,
             ),

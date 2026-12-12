@@ -27,6 +27,7 @@ import '../../volume/presentation/volume_charts.dart';
 import '../domain/generator_answers.dart';
 import '../domain/generated_program.dart';
 import 'generator_preview_cubit.dart';
+import '../../settings/presentation/app_language.dart';
 
 /// The program generated from [answers]: its weekly sets and days, each
 /// exercise with a menu (swap, keep, sets and reps, remove), made again on
@@ -40,7 +41,7 @@ class GeneratorPreviewPage extends StatelessWidget {
   Widget build(BuildContext context) => BlocProvider(
     create: (_) => sl<GeneratorPreviewCubit>(
       param1: answers,
-      param2: Localizations.localeOf(context).languageCode,
+      param2: context.appLanguageCode,
     ),
     child: const _PreviewView(),
   );

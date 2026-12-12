@@ -1,0 +1,7 @@
+/* Hungarian titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Pihenő rövidítése";
+"Extend rest" = "Pihenő meghosszabbítása";
+"Skip rest" = "Pihenő kihagyása";
+"Pause timed set" = "Időzített sorozat szüneteltetése";
+"Resume timed set" = "Időzített sorozat folytatása";
+"Stop timed set" = "Időzített sorozat leállítása";

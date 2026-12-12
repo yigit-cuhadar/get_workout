@@ -1,0 +1,57 @@
+App Store listing, Vietnamese (vi), for the first version with Vietnamese
+(the version after 1.0.0). Enter it with that version and Vietnamese
+screenshots. "Program" is "chương trình" throughout; "giáo án tập" is the
+gym word for it that people search. Apple Health is called "Sức khỏe" in
+Vietnamese. The keywords repeat no word of the name or subtitle: the App
+Store already matches those.
+
+NAME
+GetWorkout: Tập Gym & Thể Hình
+
+SUBTITLE
+Giáo án tập & bài tập 3D
+
+KEYWORDS
+lịch,tăng cơ,giảm mỡ,giảm cân,sức mạnh,nâng tạ,tạ đơn,fitness,workout,nhật ký,PT,squat,cardio,calo
+
+PROMOTIONAL TEXT
+Trả lời mười câu hỏi và nhận chương trình hợp với tuần của bạn. Mọi bài tập đều có 3D, lỗi thường gặp được khoanh trên mô hình, và sức mạnh tăng lên thấy rõ.
+
+SUBSCRIPTION DESCRIPTION
+Chương trình, toàn bộ tiến độ, bánh tạ và công cụ tính
+
+WHAT'S NEW
+- Khởi đầu mới: trả lời mười câu hỏi và nhận chương trình hợp với mục tiêu, số ngày tập và dụng cụ của bạn, xếp sẵn theo tuần.
+- Hồi phục: xem nhóm cơ nào đã sẵn sàng, đang hồi phục hay đang mỏi, ở mặt trước và mặt sau của cơ thể 3D.
+- Giao diện gọn gàng hơn và nhiều bản sửa lỗi trong toàn ứng dụng.
+
+DESCRIPTION
+Nhận chương trình hợp với tuần của bạn, học mọi bài tập qua hoạt ảnh 3D và ghi lại từng set.
+
+KẾ HOẠCH HỢP VỚI BẠN
+Trả lời mười câu hỏi ngắn về mục tiêu, trình độ, số ngày tập và dụng cụ của bạn, rồi nhận chương trình phù hợp, xếp sẵn theo tuần, để bắt đầu ngay hôm nay. Hoặc chọn trong 29 chương trình có sẵn cho phòng gym, tại nhà, tạ đơn, kettlebell, dây kháng lực và trọng lượng cơ thể, để công cụ tạo chương trình xây dựng giúp bạn, hoặc tự tạo chương trình riêng với superset và circuit.
+
+MỌI BÀI TẬP ĐỀU CÓ 3D
+419 bài tập, mỗi bài được mô phỏng trên một cơ thể 3D giống bạn, với các nhóm cơ được tác động tô màu. 795 lỗi thường gặp được diễn lại trên mô hình, vùng có vấn đề khoanh đỏ, ngay bên cạnh phần chuẩn bị, các bước thực hiện và lưu ý kỹ thuật.
+
+GHI CHÉP BUỔI TẬP
+Mỗi set hiện mức bạn đã nâng lần trước và mục tiêu hôm nay. Nút tăng giảm cho mức tạ và số rep, mức gắng sức chỉ với một lần chạm, set khởi động, số bánh tạ cần lắp mỗi bên, đồng hồ bấm giờ cho set tính giờ, và hẹn giờ nghỉ trên màn hình khóa với −15 s, +15 s và Bỏ qua.
+
+TIẾN ĐỘ
+1RM ước tính và kỷ lục cá nhân cho mọi bài, số set hằng tuần của từng nhóm cơ so với mục tiêu, bản đồ hồi phục, cân nặng với trung bình 7 ngày hướng tới mục tiêu, tỷ lệ mỡ, số đo cơ thể và ảnh tiến độ với lớp ảnh mờ để căn chỉnh. Số bước và cardio được lấy từ ứng dụng Sức khỏe.
+
+MIỄN PHÍ
+Ghi buổi tập, lịch sử và lịch, thư viện bài tập với hoạt ảnh 3D và lỗi thường gặp, 6 chương trình có sẵn và tối đa 3 chương trình đã lưu, kỷ lục, biểu đồ sức mạnh và cơ thể trong 2 tuần gần nhất, 3 nhóm cơ bạn tập nhiều nhất, cân nặng và tỷ lệ mỡ, số đo và ảnh tiến độ so với ngày đo trước, cardio, số bước, cùng buổi tập và hẹn giờ nghỉ trên màn hình khóa.
+
+PREMIUM
+- Công cụ tạo chương trình và thêm 23 chương trình có sẵn
+- Chương trình không giới hạn
+- Toàn bộ tiến độ: mọi khoảng thời gian của biểu đồ, mọi nhóm cơ, xu hướng khối lượng tập 12 tuần và mọi chỉ số cơ thể
+- So sánh ảnh và số đo với bất kỳ ngày nào
+- Phân bổ bánh tạ và các công cụ tính
+- Set khởi động nâng cao, tăng tiến thông minh và bản đồ hồi phục
+
+GetWorkout Premium là gói đăng ký tự động gia hạn với gói Hằng tháng và gói Hằng năm; gói Hằng năm bắt đầu với 7 ngày dùng thử miễn phí. Khoản thanh toán được tính vào Tài khoản Apple của bạn khi bạn xác nhận giao dịch mua hoặc khi thời gian dùng thử kết thúc. Gói đăng ký tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước khi kỳ hiện tại kết thúc, và phí gia hạn được tính vào tài khoản của bạn trong vòng 24 giờ trước khi kỳ kết thúc. Để không bị tính phí, hãy hủy bản dùng thử ít nhất 24 giờ trước khi kết thúc. Quản lý hoặc hủy gói đăng ký bất cứ lúc nào trong Tài khoản Apple › Đăng ký. Mọi phần chưa dùng của thời gian dùng thử miễn phí sẽ mất khi bạn đăng ký.
+
+Chính sách quyền riêng tư: https://getworkout-prod.web.app/privacy
+Điều khoản sử dụng: https://getworkout-prod.web.app/terms

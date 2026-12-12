@@ -17,6 +17,7 @@ import '../domain/generator_answers.dart';
 import 'area_picker.dart';
 import 'generator_questions_cubit.dart';
 import 'generator_text.dart';
+import '../../settings/presentation/app_language.dart';
 
 /// The generator's questions, a page at a time; the last one opens the
 /// preview. Entered through `openGenerator`, which checks for premium.
@@ -268,7 +269,7 @@ class _Page extends StatelessWidget {
         ),
       ),
       GeneratorStep.split => () {
-        final language = Localizations.localeOf(context).languageCode;
+        final language = context.appLanguageCode;
         final splits = {
           for (final split in state.fittingSplits)
             split.id: split.text(language),

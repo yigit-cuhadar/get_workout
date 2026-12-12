@@ -91,7 +91,7 @@ class BuilderRow extends StatelessWidget {
     final widgets = WidgetsLocalizations.of(context);
     final groupHeader = this.groupHeader;
     final row = Container(
-      padding: const EdgeInsets.fromLTRB(10, 12, 12, 12),
+      padding: const EdgeInsetsDirectional.fromSTEB(10, 12, 12, 12),
       decoration: BoxDecoration(
         color: lifted ? colors.surface : null,
         borderRadius: lifted ? BorderRadius.circular(style.radii.lg) : null,
@@ -188,14 +188,14 @@ class BuilderRow extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: colors.accentSoft,
-        border: Border(left: BorderSide(color: colors.accent, width: 3)),
+        border: BorderDirectional(start: BorderSide(color: colors.accent, width: 3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (groupHeader != null)
             Padding(
-              padding: const EdgeInsets.only(left: 14, top: Gap.sm),
+              padding: const EdgeInsetsDirectional.only(start: 14, top: Gap.sm),
               child: Text(
                 groupHeader,
                 style: text.labelSmall!.copyWith(

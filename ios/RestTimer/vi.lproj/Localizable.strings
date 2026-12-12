@@ -1,0 +1,7 @@
+/* Vietnamese titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Rút ngắn thời gian nghỉ";
+"Extend rest" = "Kéo dài thời gian nghỉ";
+"Skip rest" = "Bỏ qua nghỉ";
+"Pause timed set" = "Tạm dừng set tính giờ";
+"Resume timed set" = "Tiếp tục set tính giờ";
+"Stop timed set" = "Dừng set tính giờ";

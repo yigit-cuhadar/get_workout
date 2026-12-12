@@ -15,6 +15,7 @@ import 'catalogue_detail_cubit.dart';
 import 'premium_prompt.dart';
 import 'program_catalogue_cubit.dart';
 import 'program_list_cubit.dart';
+import '../../settings/presentation/app_language.dart';
 
 /// Program [id]'s weekly sets per muscle as the weekly volume page shows a
 /// logged week: the body model and every muscle's sets, under the program's
@@ -83,7 +84,7 @@ class CatalogueVolumePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final language = Localizations.localeOf(context).languageCode;
+    final language = context.appLanguageCode;
     return MultiBlocProvider(
       providers: [
         BlocProvider.value(value: sl<ProgramCatalogueCubit>()),

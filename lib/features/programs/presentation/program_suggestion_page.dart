@@ -37,6 +37,7 @@ import 'program_catalogue_cubit.dart';
 import 'program_text.dart';
 import 'suggestion_flow_cubit.dart';
 import 'training_days_sheet.dart';
+import '../../settings/presentation/app_language.dart';
 
 /// After onboarding's questions ([SuggestionFlowCubit] orders the pages):
 /// "plan being prepared" from the answers, then the ready-made program
@@ -173,7 +174,7 @@ class _FlowViewState extends State<_FlowView> {
               key: ValueKey(suggestion.program.id),
               create: (_) => sl<CatalogueDetailCubit>(
                 param1: suggestion.program.id,
-                param2: Localizations.localeOf(context).languageCode,
+                param2: context.appLanguageCode,
               ),
               child: page,
             );
@@ -385,7 +386,7 @@ class _Preparing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final language = Localizations.localeOf(context).languageCode;
+    final language = context.appLanguageCode;
     final profile = context.select(
       (ProgramCatalogueCubit cubit) => cubit.state.profile,
     );
@@ -488,7 +489,7 @@ typedef WorkedMuscles = ({List<Muscle> main, List<Muscle> secondary});
 /// The suggested program's main and assisting muscles in a week, once its
 /// days and the exercises are read; null before.
 WorkedMuscles? _watchMuscles(BuildContext context) {
-  final language = Localizations.localeOf(context).languageCode;
+  final language = context.appLanguageCode;
   final program = context.select(
     (CatalogueDetailCubit cubit) => switch (cubit.state) {
       CatalogueDetailState(status: CatalogueDetailStatus.ready, :final days)
@@ -657,7 +658,7 @@ class _PlanHeader extends StatelessWidget {
     final colors = style.colors;
     final text = Theme.of(context).textTheme;
     final program = suggestion.program;
-    final language = Localizations.localeOf(context).languageCode;
+    final language = context.appLanguageCode;
     final header = planHeader(
       program,
       days: days,

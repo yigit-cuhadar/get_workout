@@ -106,9 +106,20 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   committed. Firebase client config files are not secrets; security rests on
   Firestore and Storage rules.
 - **Platforms**: iOS + Android. Admin panel is Flutter web from this repo.
-- **Language**: en, tr, es, de, fr, pt (Brazilian, code `pt`), it, ja, ko;
-  the seven beyond en/tr are the largest paying markets, machine-translated,
-  no native review. UI strings via `gen_l10n` ARB files; exercise and
+- **Language**: en, tr, es, de, fr, pt (Brazilian, code `pt`), it, ja, ko,
+  and since 2026-12-12 zh-Hant, pl, nl, ar, he, id, vi, th, sv, da, nb, cs,
+  ro, uk, hu; everything beyond en/tr is machine-translated, no native
+  review. ar and he are right to left. Left out on purpose: zh-Hans for
+  mainland China (ICP filing, Google services blocked) and ru (App Store
+  payments closed in Russia). The App Store also gets regional listings
+  that reuse an app language's screenshots: en-GB, en-AU, en-CA, es-MX,
+  fr-CA, pt-PT (Apple indexes a second locale's keywords in some
+  countries, es-MX in the US). Traditional Chinese is code `zh-Hant`
+  (settings, `l10n.zh-Hant`, the generator's `lang`, topic
+  `announcements_zh-Hant`) and runs as locale `zh_TW` (`app_zh.arb` holds
+  the text, gen_l10n requires it beside the empty `app_zh_TW.arb`), so
+  dates and Material's texts are Traditional; every Chinese phone, mainland
+  ones too, gets it. UI strings via `gen_l10n` ARB files; exercise and
   program text per language (`l10n.<code>`), missing falls back to English.
   Generator texts live in the rules (publish a new rules version with
   `import` when they change; the import otherwise leaves published rules to
@@ -118,7 +129,10 @@ App-wide decisions only. How each feature behaves is under Feature notes.
     names stay English; set marks W and D stay; muscles follow that
     language's gym usage; aliases add local search names after the English
     ones. Address: tr sen, es tú (neutral), de du, fr tu, pt você, it tu,
-    ja です/ます, ko 해요체.
+    ja です/ます, ko 해요체, zh-Hant 你 (Taiwan usage), pl ty, nl je, ar
+    neutral wording, else the masculine singular, he the infinitive for
+    instructions, else the masculine singular, id kamu, vi bạn, th คุณ
+    without gendered particles, sv/da/nb du, cs ty, ro tu, uk ти, hu te.
   - Turkish: exercise texts Turkish; program/split names keep the English
     split term ("Upper/Lower 4 Gün"); day names as stored; muscles in gym
     usage (biceps "Ön kol", lats "Sırt"; body measurements keep "Ön kol" for
@@ -130,7 +144,10 @@ App-wide decisions only. How each feature behaves is under Feature notes.
 - **Countries**: sold where an app language is the main language, both
   stores. en: US, GB, CA, AU, NZ, IE. tr: TR. es: ES, MX, AR, CO, CL, PE,
   EC, VE, GT, CR, PA, UY, PY, BO, DO, SV, HN, NI. de: DE, AT, CH, LU, LI. fr:
-  FR, BE. pt: BR, PT. it: IT. ja: JP. ko: KR. The EU ones need Apple's
+  FR, BE. pt: BR, PT. it: IT. ja: JP. ko: KR. zh-Hant: TW, HK, MO. pl: PL.
+  nl: NL (BE has fr). ar: SA, AE, QA, KW, BH, OM, EG, JO, MA. he: IL. id:
+  ID. vi: VN. th: TH. sv: SE. da: DK. nb: NO. cs: CZ. ro: RO, MD. uk: UA.
+  hu: HU. The EU ones need Apple's
   trader status (EU DSA), whose address, phone and email are public on the
   App Store.
 - **Accounts**: starts as an anonymous Firebase user. Linking email, Google
@@ -441,8 +458,8 @@ behaviour and traps are under Feature notes.
   lands on a device.
 - **Legal pages** are not reviewed by a lawyer.
 - **Native check of the new languages** (optional): a native speaker's pass
-  over the ARB file, store text and a sample of exercises for es, de, fr,
-  pt, it, ja, ko.
+  over the ARB file, store text and a sample of exercises for every
+  language but en and tr.
 - **Google Play** (Decisions › Google Play Console): the 12 testers of the
   email list "GetWorkout testers" (13 with the owner; all are license
   testers, so their purchases are test purchases) join the closed test from

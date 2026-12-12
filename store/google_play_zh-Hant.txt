@@ -1,0 +1,42 @@
+Google Play listing, Traditional Chinese (zh-TW), for the first version with
+Traditional Chinese. Set it through the Play API with Traditional Chinese
+screenshots. Written for Taiwan; also read in Hong Kong and Macau. "課表"
+means a training program throughout, "動作" an exercise. Health Connect is
+called 「健康資料同步」 in Traditional Chinese.
+
+TITLE
+GetWorkout: 重訓紀錄・健身課表
+
+SHORT DESCRIPTION
+適合你這一週的課表、419 個 3D 動作示範，進步看得見。
+
+FULL DESCRIPTION
+取得適合你這一週的課表，用 3D 學會每個動作，記錄每一組。
+
+適合你的計畫
+回答十個關於目標、程度、訓練天數和器材的簡短問題，就能取得適合你的課表，排進你的一週，今天就能開始。你也可以從 29 份現成課表中挑選，涵蓋健身房、居家、啞鈴、壺鈴、彈力帶和徒手訓練；或讓課表產生器幫你打造一份；也能用 Superset 和 Circuit 自己排課表。
+
+每個動作都有 3D 示範
+419 個動作，每個都在貼近你身形的 3D 人體上以動畫示範，並用顏色標出訓練到的肌群。795 個常見錯誤會在模型上播放，問題部位以紅圈標示，旁邊還有準備姿勢、動作步驟和要點。
+
+訓練追蹤
+每一組都會顯示你上次舉起的重量和今天的目標。用加減按鈕調整重量和次數，一鍵記錄強度，還有熱身組、每側該掛的槓片、計時組用的碼錶，以及通知中的休息計時器。
+
+進度
+每個動作的預估 1RM 和個人紀錄、3D 人體上的各肌群每週組數、恢復地圖、朝目標前進的體重與 7 日平均、體脂率、身體圍度，以及能疊上前次照片半透明影像的進度照片。步數和有氧紀錄會從「健康資料同步」匯入。
+
+免費
+訓練紀錄、歷史和日曆、附 3D 動畫和常見錯誤的動作庫、6 份現成課表及最多 3 份已儲存課表、個人紀錄、力量和身體圖表的最近 2 週、你練最多的 3 個肌群、體重和體脂率、與前一次比較的身體圍度和進度照片、有氧和步數。
+
+PREMIUM
+- 課表產生器，以及另外 23 份現成課表
+- 無限課表
+- 完整進度：所有圖表區間、所有肌群、12 週訓練量趨勢和所有身體數據
+- 照片和身體圍度可與任何一天比較
+- 槓片配置和計算機
+- 進階熱身、智慧漸進和恢復地圖
+
+GetWorkout Premium 為自動續訂的訂閱服務，提供月訂閱和年訂閱方案；年訂閱方案以 7 天免費試用開始。費用會在你確認購買時或試用期結束時，從你的 Google Play 帳戶收取。除非在目前週期結束前取消，否則訂閱會自動續訂。你可以隨時在 Google Play 的「訂閱」中管理或取消。
+
+隱私權政策：https://getworkout-prod.web.app/privacy
+使用條款：https://getworkout-prod.web.app/terms
