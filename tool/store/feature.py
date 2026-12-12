@@ -46,7 +46,7 @@ html = f'{WORK}/feature.html'
 open(html, 'w').write(page)
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
-                f'--user-data-dir={WORK}/chrome', '--force-device-scale-factor=1', '--window-size=1024,500',
+                f'--user-data-dir={WORK}/chrome-feature', '--force-device-scale-factor=1', '--window-size=1024,500',
                 f'--screenshot={OUT}', f'file://{html}'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
 Image.open(OUT).convert('RGB').crop((0, 0, 1024, 500)).save(OUT)
 print(OUT)
