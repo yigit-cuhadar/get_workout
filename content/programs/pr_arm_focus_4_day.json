@@ -76,6 +76,66 @@
     "ko": {
       "name": "팔 집중 주 4일",
       "summary": "상체 날 이틀과 하체 날 하루에, 컬과 익스텐션 superset으로 이뤄진 팔 전용 날이 더해져요. 집중 기간 동안 이두와 삼두는 일반보다 훨씬 많은 볼륨을 받고, 나머지 부위는 일반적인 양을 운동해요."
+    },
+    "zh-Hant": {
+      "name": "手臂強化 每週 4 天",
+      "summary": "兩天上半身、一天下半身，再加上一天以彎舉和伸展動作 Superset 組成的手臂日。二頭肌和三頭肌的訓練量明顯高於一般課表，適合一段專攻期，其他部位則維持標準訓練量。"
+    },
+    "pl": {
+      "name": "Priorytet rąk 4 dni",
+      "summary": "Dwa dni na górę ciała i jeden na dół, do tego osobny dzień rąk z supersetami uginań i wyprostów. Biceps i triceps dostają wyraźnie więcej serii niż zwykle, a reszta ciała standardową dawkę."
+    },
+    "nl": {
+      "name": "Armfocus 4 dagen",
+      "summary": "Twee bovenlichaamdagen en één onderlichaamdag, plus een eigen armdag met supersets van curls en extensions. Biceps en triceps krijgen ruim meer volume dan normaal voor een gericht blok, terwijl de rest van je lichaam een standaard belasting krijgt."
+    },
+    "ar": {
+      "name": "تركيز على الذراعين · 4 أيام",
+      "summary": "يومان للجزء العلوي ويوم للجزء السفلي، إضافة إلى يوم مخصص للذراعين من سوبر سيت للكيرل والتمديد. يحصل البايسبس والترايسبس على حجم أعلى بكثير من المعتاد خلال فترة مركزة، بينما يحصل باقي الجسم على حمل قياسي."
+    },
+    "he": {
+      "name": "פוקוס ידיים, 4 ימים",
+      "summary": "שני ימי פלג גוף עליון ויום פלג גוף תחתון, ועוד יום ידיים ייעודי עם סופרסטים של כפיפות ופשיטות. יד קדמית ויד אחורית מקבלות נפח גבוה בהרבה מהרגיל לתקופה ממוקדת, ושאר הגוף מקבל עומס רגיל."
+    },
+    "id": {
+      "name": "Fokus Lengan 4 Hari",
+      "summary": "Dua hari tubuh bagian atas dan satu hari tubuh bagian bawah, plus satu hari khusus lengan berisi superset curl dan extension. Bisep dan trisep mendapat volume jauh di atas standar untuk satu blok terfokus, sementara bagian tubuh lainnya mendapat beban kerja standar."
+    },
+    "vi": {
+      "name": "Tập trung tay 4 buổi/tuần",
+      "summary": "Hai ngày thân trên và một ngày thân dưới, cùng một ngày tay riêng với các superset curl và extension. Tay trước và tay sau nhận khối lượng cao hơn hẳn mức thông thường trong một giai đoạn tập trung, còn phần còn lại của cơ thể giữ mức tập tiêu chuẩn."
+    },
+    "th": {
+      "name": "เน้นแขน 4 วัน/สัปดาห์",
+      "summary": "วันร่างกายส่วนบนสองวันและวันร่างกายส่วนล่างหนึ่งวัน พร้อมวันแขนโดยเฉพาะที่เป็นซูเปอร์เซ็ตท่าเคิร์ลและท่าเหยียดแขน หน้าแขนและหลังแขนได้วอลุ่มสูงกว่ามาตรฐานมากในช่วงที่เน้น ส่วนร่างกายส่วนอื่นได้ปริมาณงานตามปกติ"
+    },
+    "sv": {
+      "name": "Armfokus 4 dagar",
+      "summary": "Två överkroppsdagar och en underkroppsdag, plus en egen armdag med superset av curls och extensions. Biceps och triceps får klart mer volym än vanligt under ett fokuserat block, medan resten av kroppen får en normal arbetsmängd."
+    },
+    "da": {
+      "name": "Armfokus 4 dage",
+      "summary": "To overkropsdage og én underkropsdag plus en armdag med supersets af curls og extensions. Biceps og triceps får langt over normal volumen i en fokuseret periode, mens resten af kroppen får en normal belastning."
+    },
+    "nb": {
+      "name": "Armfokus 4 dager",
+      "summary": "To overkroppsdager og én underkroppsdag, pluss en egen armdag med supersets av curls og extensions. Biceps og triceps får godt over vanlig volum i en fokusert periode, mens resten av kroppen får en normal belastning."
+    },
+    "cs": {
+      "name": "Důraz na ruce – 4 dny",
+      "summary": "Dva dny na horní a jeden na dolní polovinu těla, k tomu samostatný den rukou se supersety bicepsových zdvihů a tricepsových extenzí. Biceps a triceps dostanou v tomto cíleném bloku výrazně víc objemu, zbytek těla standardní zátěž."
+    },
+    "ro": {
+      "name": "Accent pe brațe, 4 zile",
+      "summary": "Două zile pentru partea de sus și una pentru partea de jos, plus o zi dedicată brațelor, cu superseturi de flexii și extensii. Bicepsul și tricepsul primesc mult peste volumul obișnuit pentru o perioadă țintită, iar restul corpului are un volum standard."
+    },
+    "uk": {
+      "name": "Акцент на руки, 4 дні",
+      "summary": "Два дні на верх тіла й один на низ, плюс окремий день рук із суперсетами згинань і розгинань. Біцепс і трицепс отримують помітно більший обʼєм, ніж зазвичай, а решта тіла працює у стандартному режимі."
+    },
+    "hu": {
+      "name": "Karfókusz, heti 4 nap",
+      "summary": "Két felsőtest- és egy alsótestnap, plusz egy külön karnap bicepszhajlításokból és tricepsznyújtásokból álló supersetekkel. Egy célzott blokk erejéig a bicepsz és a tricepsz jóval az átlag feletti volument kap, a test többi része normál terhelést."
     }
   },
   "days": [

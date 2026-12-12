@@ -79,6 +79,66 @@
     "ko": {
       "name": "근비대 주 5일 Split",
       "summary": "Upper 날과 Lower 날에 이어 push, pull, 하체를 해서 모든 근육을 주 2회 정도 운동해요. 6-15회 범위의 적당한 무게로, 매주 꾸준히 늘려 가요."
+    },
+    "zh-Hant": {
+      "name": "增肌分化 每週 5 天",
+      "summary": "先一天上半身、一天下半身，接著推、拉、腿，讓每個肌群每週大約練兩次。以中等重量做 6–15 下，每週穩定進步。"
+    },
+    "pl": {
+      "name": "Split na hipertrofię 5 dni",
+      "summary": "Dzień na górę i dół ciała, potem push, pull i nogi, więc każdy mięsień pracuje około dwa razy w tygodniu. Umiarkowane ciężary w zakresie 6-15 powtórzeń ze stałym tygodniowym wzrostem."
+    },
+    "nl": {
+      "name": "Hypertrofie split 5 dagen",
+      "summary": "Een upper- en een lowerdag gevolgd door push, pull en legs, zodat elke spier ongeveer twee keer per week wordt getraind. Gemiddelde gewichten in het bereik van 6-15 herhalingen met een gestage opbouw per week."
+    },
+    "ar": {
+      "name": "تقسيم تضخيم · 5 أيام",
+      "summary": "يوم للجزء العلوي ويوم للسفلي، يليهما الدفع والسحب والأرجل، فتُدرب كل عضلة مرتين تقريبًا أسبوعيًا. أوزان متوسطة في نطاق 6-15 تكرارًا مع زيادة أسبوعية ثابتة."
+    },
+    "he": {
+      "name": "ספליט היפרטרופיה, 5 ימים",
+      "summary": "יום עליון ויום תחתון ואחריהם Push, Pull ו-Legs, כך שכל שריר מאומן בערך פעמיים בשבוע. משקלים בינוניים בטווח של 6-15 חזרות עם עלייה שבועית קבועה."
+    },
+    "id": {
+      "name": "Split Hipertrofi 5 Hari",
+      "summary": "Satu hari upper dan lower, diikuti push, pull, dan legs, jadi setiap otot dilatih sekitar dua kali seminggu. Beban sedang di rentang 6-15 rep dengan kenaikan mingguan yang stabil."
+    },
+    "vi": {
+      "name": "Lịch tăng cơ 5 buổi/tuần",
+      "summary": "Một ngày thân trên và một ngày thân dưới, tiếp theo là push, pull và chân, để mọi nhóm cơ được tập khoảng hai lần mỗi tuần. Mức tạ vừa phải trong khoảng 6-15 rep, tăng đều đặn mỗi tuần."
+    },
+    "th": {
+      "name": "สร้างกล้ามแบบแยกส่วน 5 วัน/สัปดาห์",
+      "summary": "วันร่างกายส่วนบนและส่วนล่าง ตามด้วย Push, Pull และขา ทุกกล้ามเนื้อจึงได้ฝึกราวสองครั้งต่อสัปดาห์ ใช้น้ำหนักปานกลางในช่วง 6-15 ครั้ง และเพิ่มขึ้นอย่างสม่ำเสมอทุกสัปดาห์"
+    },
+    "sv": {
+      "name": "Hypertrofisplit 5 dagar",
+      "summary": "En överkropps- och en underkroppsdag följt av push, pull och ben, så att varje muskel tränas ungefär två gånger i veckan. Måttliga vikter i intervallet 6-15 reps med en jämn ökning varje vecka."
+    },
+    "da": {
+      "name": "Hypertrofi-split 5 dage",
+      "summary": "En overkrops- og en underkropsdag efterfulgt af push, pull og legs, så hver muskel trænes cirka to gange om ugen. Moderate vægte i intervallet 6-15 reps med en jævn stigning hver uge."
+    },
+    "nb": {
+      "name": "Hypertrofi-split 5 dager",
+      "summary": "En overkroppsdag og en underkroppsdag etterfulgt av push, pull og bein, så hver muskel trenes rundt to ganger i uken. Moderate vekter i området 6-15 reps med en jevn ukentlig økning."
+    },
+    "cs": {
+      "name": "Pětidenní hypertrofický split",
+      "summary": "Den horní a den dolní poloviny těla, po nich push, pull a nohy, takže každý sval trénuješ zhruba dvakrát týdně. Střední váhy v rozsahu 6–15 opakování s plynulým týdenním zvyšováním."
+    },
+    "ro": {
+      "name": "Split de hipertrofie în 5 zile",
+      "summary": "O zi de upper și una de lower, urmate de push, pull și picioare, așa că fiecare mușchi e lucrat cam de două ori pe săptămână. Greutăți moderate, în intervalul de 6-15 repetări, cu o creștere constantă de la o săptămână la alta."
+    },
+    "uk": {
+      "name": "Спліт на гіпертрофію, 5 днів",
+      "summary": "День на верх і день на низ, потім жими, тяги та ноги, тож кожен мʼяз працює приблизно двічі на тиждень. Помірні ваги в діапазоні 6-15 повторів зі стабільним щотижневим зростанням."
+    },
+    "hu": {
+      "name": "Ötnapos hipertrófia split",
+      "summary": "Egy felsőtest- és egy alsótestnap, utána push, pull és láb, így minden izom nagyjából hetente kétszer kap terhelést. Közepes súlyok 6-15 ismétléses tartományban, egyenletes heti emeléssel."
     }
   },
   "days": [

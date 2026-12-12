@@ -66,6 +66,66 @@
     "ko": {
       "name": "미니멀 Full Body 주 2일",
       "summary": "몇 가지 복합 운동으로 모든 주요 근육을 다루는 전신 헬스장 세션을 주 2회 해요. 시간이 부족한 주를 위해, 볼륨은 꾸준히 성장할 수 있는 최소 수준이에요."
+    },
+    "zh-Hant": {
+      "name": "極簡 Full Body 每週 2 天",
+      "summary": "每週兩次健身房全身訓練，用幾個多關節動作練到每個主要肌群。適合時間緊迫的時期，訓練量維持在仍能持續進步的低標。"
+    },
+    "pl": {
+      "name": "Minimalistyczny Full Body 2 dni",
+      "summary": "Dwie sesje na całe ciało w tygodniu na siłowni, które obejmują każdą dużą partię garścią ćwiczeń wielostawowych. Na tygodnie z małą ilością czasu; objętość jest na dolnej granicy tego, co pozwala robić postępy."
+    },
+    "nl": {
+      "name": "Minimalistisch Full Body 2 dagen",
+      "summary": "Twee full-body gymsessies per week die elke grote spier raken met een handvol compound-oefeningen. Voor weken met weinig tijd: het volume zit aan de onderkant van wat je vooruit laat gaan."
+    },
+    "ar": {
+      "name": "Full Body المختصر · يومان",
+      "summary": "حصتان للجسم كله في الجيم أسبوعيًا تغطيان كل عضلة رئيسية بعدد قليل من التمارين المركبة. للأسابيع التي يضيق فيها الوقت، والحجم عند الحد الأدنى لما يبقيك في تقدم."
+    },
+    "he": {
+      "name": "Full Body מינימליסטי, 2 ימים",
+      "summary": "שני אימוני גוף מלא בחדר כושר בשבוע שמכסים כל שריר מרכזי בכמה תרגילים מורכבים. לשבועות שבהם הזמן קצר: הנפח נמצא בקצה התחתון של מה שעדיין מאפשר להתקדם."
+    },
+    "id": {
+      "name": "Full Body Minimalis 2 Hari",
+      "summary": "Dua sesi gym seluruh tubuh seminggu yang mencakup setiap otot utama dengan beberapa gerakan compound. Untuk minggu yang sibuk, volumenya ada di batas bawah yang masih membuatmu terus berkembang."
+    },
+    "vi": {
+      "name": "Full Body tối giản 2 buổi/tuần",
+      "summary": "Hai buổi toàn thân ở phòng gym mỗi tuần, bao quát mọi nhóm cơ chính chỉ với vài bài đa khớp. Dành cho những tuần ít thời gian, khối lượng tập ở mức thấp nhất vẫn giúp bạn tiến bộ."
+    },
+    "th": {
+      "name": "Full Body แบบมินิมอล 2 วัน/สัปดาห์",
+      "summary": "ฝึกทั้งร่างกายในยิมสัปดาห์ละสองครั้ง ครอบคลุมทุกกล้ามเนื้อหลักด้วยท่าหลายข้อต่อไม่กี่ท่า สำหรับสัปดาห์ที่มีเวลาน้อย วอลุ่มอยู่ที่ระดับต่ำสุดที่ยังทำให้คุณพัฒนาได้"
+    },
+    "sv": {
+      "name": "Minimalistisk Full Body 2 dagar",
+      "summary": "Två helkroppspass på gymmet i veckan som täcker alla stora muskler med en handfull basövningar. För veckor med ont om tid; volymen ligger i nedre änden av vad som håller utvecklingen igång."
+    },
+    "da": {
+      "name": "Minimalistisk Full Body 2 dage",
+      "summary": "To helkropstræninger om ugen i fitnesscentret, der dækker alle store muskler med en håndfuld flerledsløft. Til uger med lidt tid, hvor volumen ligger i den lave ende af det, der stadig giver fremgang."
+    },
+    "nb": {
+      "name": "Minimalistisk Full Body 2 dager",
+      "summary": "To helkroppsøkter på treningssenteret i uken som dekker alle store muskler med en håndfull flerleddsløft. For uker med lite tid; volumet ligger i nedre del av det som gir fortsatt fremgang."
+    },
+    "cs": {
+      "name": "Minimalistický Full Body – 2 dny",
+      "summary": "Dva celotělové tréninky v posilovně týdně, které pár vícekloubovými cviky pokryjí všechny hlavní svaly. Na týdny, kdy je málo času; objem je na spodní hranici toho, co ještě udrží pokrok."
+    },
+    "ro": {
+      "name": "Full Body minimalist, 2 zile",
+      "summary": "Două antrenamente full body la sală pe săptămână care acoperă toate grupele musculare mari cu câteva exerciții compuse. Pentru săptămânile cu puțin timp, volumul e la limita de jos a ceea ce te ține în progres."
+    },
+    "uk": {
+      "name": "Мінімалістичний Full Body, 2 дні",
+      "summary": "Два тренування на все тіло в залі на тиждень, що охоплюють усі основні мʼязи кількома базовими вправами. Для тижнів, коли бракує часу: обʼєм на нижній межі того, що дає прогрес."
+    },
+    "hu": {
+      "name": "Minimalista Full Body, heti 2 nap",
+      "summary": "Heti két teljes testes edzőtermi edzés, amely néhány összetett gyakorlattal minden nagy izmot lefed. Szűkös hetekre; a volumen annak az alsó határán van, ami még fejlődést hoz."
     }
   },
   "days": [

@@ -79,6 +79,66 @@
     "ko": {
       "name": "체지방 감량 Circuit 주 4일",
       "summary": "짧은 휴식의 superset과 circuit으로 이뤄진 헬스장 세션 네 번으로, 하체, 상체, 전신 날을 번갈아 해요. 근력과 근육을 위한 운동을 이어 가면서 심박수를 높게 유지하도록 짰어요."
+    },
+    "zh-Hant": {
+      "name": "精實 Circuit 每週 4 天",
+      "summary": "每週四次健身房訓練，以短休息的 Superset 和 Circuit 為主，下半身、上半身和全身日輪流進行。讓心率維持在高檔，同時持續為力量和肌肉而練。"
+    },
+    "pl": {
+      "name": "Obwody na rzeźbę 4 dni",
+      "summary": "Cztery sesje na siłowni z supersetami i circuitami z krótkimi przerwami, na zmianę dni na dół, górę i całe ciało. Utrzymują wysokie tętno, a Ty dalej trenujesz na siłę i mięśnie."
+    },
+    "nl": {
+      "name": "Circuits voor droogtrainen 4 dagen",
+      "summary": "Vier gymsessies met supersets en circuits met korte rust, afwisselend onderlichaam-, bovenlichaam- en full-body dagen. Gemaakt om je hartslag hoog te houden terwijl je blijft trainen voor kracht en spiermassa."
+    },
+    "ar": {
+      "name": "سيركت التنشيف · 4 أيام",
+      "summary": "أربع حصص في الجيم من السوبر سيت والسيركت مع راحة قصيرة، بالتناوب بين أيام للجزء السفلي والعلوي والجسم كله. مصمم لإبقاء نبضك مرتفعًا بينما تواصل التدريب من أجل القوة والعضلات."
+    },
+    "he": {
+      "name": "סירקיטים לחיטוב, 4 ימים",
+      "summary": "ארבעה אימונים בחדר כושר של סופרסטים וסירקיטים עם מנוחות קצרות, לסירוגין ימי פלג גוף תחתון, עליון וגוף מלא. בנוי לשמור על דופק גבוה בזמן שממשיכים להתאמן לכוח ולמסת שריר."
+    },
+    "id": {
+      "name": "Circuit Badan Ramping 4 Hari",
+      "summary": "Empat sesi gym berisi superset dan circuit dengan istirahat singkat, bergantian antara hari tubuh bagian bawah, atas, dan seluruh tubuh. Dirancang untuk menjaga detak jantung tetap tinggi sambil terus melatih kekuatan dan otot."
+    },
+    "vi": {
+      "name": "Circuit siết dáng 4 buổi/tuần",
+      "summary": "Bốn buổi tập phòng gym với superset và circuit, nghỉ ngắn, luân phiên các ngày thân dưới, thân trên và toàn thân. Được thiết kế để giữ nhịp tim cao trong khi bạn vẫn tập cho sức mạnh và cơ bắp."
+    },
+    "th": {
+      "name": "เซอร์กิตกระชับหุ่น 4 วัน/สัปดาห์",
+      "summary": "ฝึกในยิมสี่ครั้งด้วยซูเปอร์เซ็ตและเซอร์กิตที่พักสั้น สลับวันร่างกายส่วนล่าง ส่วนบน และทั้งร่างกาย ออกแบบให้หัวใจเต้นแรงต่อเนื่อง ขณะที่ยังฝึกเพื่อความแข็งแรงและกล้ามเนื้อ"
+    },
+    "sv": {
+      "name": "Deffcircuits 4 dagar",
+      "summary": "Fyra gympass med superset och circuits med korta vilor, där underkropps-, överkropps- och helkroppsdagar varvas. Byggt för att hålla pulsen uppe medan du fortsätter träna för styrka och muskler."
+    },
+    "da": {
+      "name": "Definition-circuits 4 dage",
+      "summary": "Fire træninger i fitnesscentret med supersets og circuits og korte pauser, der skifter mellem underkrops-, overkrops- og helkropsdage. Bygget til at holde pulsen oppe, mens du fortsat træner for styrke og muskler."
+    },
+    "nb": {
+      "name": "Definisjons-circuits 4 dager",
+      "summary": "Fire gymøkter med supersets og circuits med korte pauser, vekselvis underkropps-, overkropps- og helkroppsdager. Laget for å holde pulsen oppe mens du fortsetter å trene for styrke og muskler."
+    },
+    "cs": {
+      "name": "Circuity na rýsování – 4 dny",
+      "summary": "Čtyři tréninky v posilovně se supersety a circuity s krátkými pauzami, střídají se dny dolní poloviny, horní poloviny a celého těla. Navržené tak, aby ti tep zůstal nahoře a přitom jsi dál trénoval na sílu a svaly."
+    },
+    "ro": {
+      "name": "Circuite pentru definire, 4 zile",
+      "summary": "Patru antrenamente la sală cu superseturi și circuite cu pauze scurte, alternând zile pentru partea de jos, partea de sus și tot corpul. Gândit să-ți țină pulsul sus în timp ce continui să lucrezi pentru forță și masă musculară."
+    },
+    "uk": {
+      "name": "Кругові на рельєф, 4 дні",
+      "summary": "Чотири тренування в залі із суперсетами й колами та коротким відпочинком, по черзі дні на низ, верх і все тіло. Тримає пульс високим, поки ти й далі тренуєш силу та мʼязи."
+    },
+    "hu": {
+      "name": "Szálkásító circuitek, heti 4 nap",
+      "summary": "Négy edzőtermi edzés supersetekkel és circuitekkel, rövid pihenőkkel, váltakozó alsótest-, felsőtest- és teljes testes napokkal. Magasan tartja a pulzusodat, miközben továbbra is erőre és izomra edzel."
     }
   },
   "days": [

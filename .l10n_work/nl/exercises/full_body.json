@@ -328,7 +328,7 @@
  },
  "ex_broad_jump": {
   "name": "Broad Jump",
-  "aliases": ["Standing Long Jump", "Verspringen uit stand", "Hink vooruit"],
+  "aliases": ["Standing Long Jump", "Verspringen uit stand", "Sprong vooruit"],
   "setup": [
    "Sta met je voeten op heupbreedte.",
    "Zwaai je armen naar achteren terwijl je je heupen laadt."
@@ -757,7 +757,7 @@
  },
  "ex_jumping_jack": {
   "name": "Jumping Jack",
-  "aliases": ["Star Jump", "Spreidsprong", "Jumping jacks", "Hampelmann"],
+  "aliases": ["Star Jump", "Spreidsprong", "Jumping jacks", "Sterrensprong"],
   "setup": [
    "Sta rechtop met je voeten tegen elkaar.",
    "Laat je armen naast je lichaam hangen."

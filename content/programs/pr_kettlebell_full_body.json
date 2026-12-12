@@ -67,6 +67,66 @@
     "ko": {
       "name": "케틀벨 Full Body 주 3일",
       "summary": "케틀벨 한두 개로 스윙, 스쿼트, 프레스, 로우를 주 3회 하고, 모든 동작은 덤벨로도 할 수 있어요. 고관절과 코어를 가장 많이 운동하고, 레이즈나 컬이 없어서 측면 삼각근과 이두는 헬스장 프로그램보다 덜 운동해요."
+    },
+    "zh-Hant": {
+      "name": "壺鈴 Full Body 每週 3 天",
+      "summary": "每週三次，用一到兩個壺鈴做擺盪、深蹲、推舉和划船，每個動作也都能用啞鈴代替。髖部和核心練得最多；因為沒有側平舉和彎舉，側三角和二頭肌的訓練量比健身房課表少。"
+    },
+    "pl": {
+      "name": "Full Body z kettlebell 3 dni",
+      "summary": "Swingi, przysiady, wyciskania i wiosłowania z jednym lub dwoma kettlami trzy razy w tygodniu, a każdy ruch działa też z hantlem. Najwięcej pracy dostają biodra i core, a boczne barki i biceps mniej niż w planie na siłownię, bo nie ma tu wznosów ani uginań."
+    },
+    "nl": {
+      "name": "Kettlebell Full Body 3 dagen",
+      "summary": "Swings, squats, presses en rows met één of twee kettlebells, drie keer per week, en elke beweging werkt ook met een dumbbell. Heupen en core krijgen het meeste werk, terwijl zijkant schouders en biceps minder krijgen dan in een gymprogramma, omdat er geen raises of curls in zitten."
+    },
+    "ar": {
+      "name": "Full Body بالكيتل بل · 3 أيام",
+      "summary": "سوينغ وسكوات وضغط وتجديف بكيتل بل واحد أو اثنين ثلاث مرات أسبوعيًا، وكل حركة تصلح أيضًا بالدمبل. يحصل الورك والجذع على أكبر قدر من العمل، بينما يحصل الكتف الجانبي والبايسبس على أقل مما في برنامج الجيم، لعدم وجود رفرفة أو كيرل."
+    },
+    "he": {
+      "name": "Full Body עם קטלבל, 3 ימים",
+      "summary": "סווינגים, סקוואטים, לחיצות וחתירות עם קטלבל אחד או שניים שלוש פעמים בשבוע, וכל תנועה עובדת גם עם משקולת יד. הירכיים והליבה עובדות הכי הרבה, והכתף האמצעית והיד הקדמית מקבלות פחות מאשר בתוכנית לחדר כושר, כי אין הרחקות או כפיפות."
+    },
+    "id": {
+      "name": "Full Body Kettlebell 3 Hari",
+      "summary": "Swing, squat, press, dan row dengan satu atau dua kettlebell tiga kali seminggu, dan setiap gerakan juga bisa dilakukan dengan dumbel. Pinggul dan core mendapat porsi terbanyak, sementara bahu samping dan bisep mendapat lebih sedikit dibanding program gym, karena tidak ada raise atau curl."
+    },
+    "vi": {
+      "name": "Kettlebell Full Body 3 buổi/tuần",
+      "summary": "Swing, squat, press và row với một hoặc hai quả kettlebell ba lần mỗi tuần, và mọi động tác đều tập được với tạ đơn. Hông và core được tập nhiều nhất, còn vai giữa và tay trước được tập ít hơn so với chương trình phòng gym, vì không có bài raise hay curl."
+    },
+    "th": {
+      "name": "Full Body เคตเทิลเบล 3 วัน/สัปดาห์",
+      "summary": "Swing, Squat, ท่าดัน และท่าโรว์ ด้วยเคตเทิลเบลหนึ่งหรือสองลูก สัปดาห์ละสามครั้ง และทุกท่าทำด้วยดัมเบลได้เช่นกัน สะโพกและแกนกลางลำตัวได้งานมากที่สุด ส่วนไหล่ข้างและหน้าแขนได้น้อยกว่าโปรแกรมในยิม เพราะไม่มีท่ายกด้านข้างหรือท่าเคิร์ล"
+    },
+    "sv": {
+      "name": "Kettlebell Full Body 3 dagar",
+      "summary": "Swings, knäböj, press och rodd med en eller två kettlebells tre gånger i veckan, och varje rörelse fungerar även med en hantel. Höfter och core får mest arbete, medan sidodelta och biceps får mindre än i ett gymprogram, eftersom det saknas raises och curls."
+    },
+    "da": {
+      "name": "Kettlebell Full Body 3 dage",
+      "summary": "Swings, squats, pres og roninger med én eller to kettlebells tre gange om ugen, og alle bevægelser kan også laves med en håndvægt. Hofter og core får mest arbejde, mens sideskuldre og biceps får mindre end i et fitnessprogram, da der ikke er raises eller curls."
+    },
+    "nb": {
+      "name": "Kettlebell Full Body 3 dager",
+      "summary": "Swings, knebøy, press og roing med én eller to kettlebells tre ganger i uken, og hver bevegelse fungerer også med manual. Hofter og core får mest arbeid, mens sideskuldre og biceps får mindre enn i et gymprogram, siden det ikke er raises eller curls."
+    },
+    "cs": {
+      "name": "Full Body s kettlebellem – 3 dny",
+      "summary": "Swingy, dřepy, tlaky a přítahy s jedním nebo dvěma kettlebelly třikrát týdně, přičemž každý pohyb jde i s jednoručkou. Nejvíc práce dostanou kyčle a střed těla, boční ramena a biceps méně než v programu do posilovny, protože chybí upažování a bicepsové zdvihy."
+    },
+    "ro": {
+      "name": "Full Body cu kettlebell, 3 zile",
+      "summary": "Swing-uri, genuflexiuni, împinsuri și ramat cu unul sau două kettlebell-uri de trei ori pe săptămână, iar fiecare mișcare merge și cu o ganteră. Șoldurile și core-ul lucrează cel mai mult, iar deltoizii laterali și bicepsul mai puțin decât într-un program de sală, pentru că nu există ridicări laterale sau flexii."
+    },
+    "uk": {
+      "name": "Full Body з гирею, 3 дні",
+      "summary": "Махи, присідання, жими й тяги з однією або двома гирями тричі на тиждень, і кожен рух можна виконати з гантеллю. Найбільше працюють стегна й кор, а середні дельти й біцепс отримують менше, ніж у програмі для залу, бо немає махів у сторони та згинань."
+    },
+    "hu": {
+      "name": "Kettlebell Full Body, heti 3 nap",
+      "summary": "Swingek, guggolások, nyomások és evezések egy vagy két kettlebell-lel hetente háromszor, és minden mozdulat kézisúlyzóval is megy. A csípő és a törzs kapja a legtöbb munkát, az oldalsó váll és a bicepsz kevesebbet, mint egy edzőtermi programban, mert nincs benne oldalemelés és bicepszhajlítás."
     }
   },
   "days": [

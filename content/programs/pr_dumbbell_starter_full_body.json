@@ -67,6 +67,66 @@
     "ko": {
       "name": "덤벨 입문: Full Body 주 3일",
       "summary": "덤벨 한 쌍과 벤치만 있으면 되는 초보자용 전신 플랜이에요. 매 세션 간단하고 반복하기 쉬운 운동으로 하체, 미는 운동, 당기는 운동을 해요."
+    },
+    "zh-Hant": {
+      "name": "啞鈴入門：Full Body 每週 3 天",
+      "summary": "只需要一對啞鈴和一張訓練椅的新手全身課表。每次訓練都用簡單、好重複的動作練腿、推和拉。"
+    },
+    "pl": {
+      "name": "Start z hantlami: Full Body 3 dni",
+      "summary": "Plan na całe ciało dla początkujących, który wymaga tylko pary hantli i ławki. Każda sesja trenuje nogi, pchanie i przyciąganie prostymi, powtarzalnymi ćwiczeniami."
+    },
+    "nl": {
+      "name": "Dumbbell starter: Full Body 3 dagen",
+      "summary": "Een full-body schema voor beginners waarvoor je alleen een paar dumbbells en een bank nodig hebt. Elke sessie traint benen, duwen en trekken met eenvoudige, herhaalbare oefeningen."
+    },
+    "ar": {
+      "name": "بداية بالدمبل: Full Body · 3 أيام",
+      "summary": "خطة للجسم كله للمبتدئين لا تحتاج إلا زوج دمبل وبنش. تدرب كل حصة الأرجل والدفع والسحب بتمارين بسيطة قابلة للتكرار."
+    },
+    "he": {
+      "name": "מתחילים עם משקולות יד: Full Body, 3 ימים",
+      "summary": "תוכנית גוף מלא למתחילים שדורשת רק זוג משקולות יד וספסל. כל אימון מאמן רגליים, דחיקה ומשיכה בתרגילים פשוטים שקל לחזור עליהם."
+    },
+    "id": {
+      "name": "Pemula Dumbel: Full Body 3 Hari",
+      "summary": "Rencana seluruh tubuh untuk pemula yang hanya butuh sepasang dumbel dan bangku. Setiap sesi melatih kaki, push, dan pull dengan gerakan sederhana yang mudah diulang."
+    },
+    "vi": {
+      "name": "Khởi đầu với tạ đơn: Full Body 3 buổi/tuần",
+      "summary": "Kế hoạch toàn thân cho người mới, chỉ cần một đôi tạ đơn và ghế tập. Mỗi buổi tập chân, đẩy và kéo với các bài đơn giản, dễ lặp lại."
+    },
+    "th": {
+      "name": "ดัมเบลเริ่มต้น: Full Body 3 วัน/สัปดาห์",
+      "summary": "แผนฝึกทั้งร่างกายสำหรับมือใหม่ที่ใช้แค่ดัมเบลหนึ่งคู่และม้านั่ง แต่ละครั้งฝึกขา ท่าดัน และท่าดึง ด้วยท่าง่ายๆ ที่ทำซ้ำได้"
+    },
+    "sv": {
+      "name": "Hantelstart: Full Body 3 dagar",
+      "summary": "Ett helkroppsprogram för nybörjare som bara kräver ett par hantlar och en bänk. Varje pass tränar ben, tryck och drag med enkla övningar som är lätta att upprepa."
+    },
+    "da": {
+      "name": "Håndvægtsstart: Full Body 3 dage",
+      "summary": "En helkropsplan for begyndere, der kun kræver et par håndvægte og en bænk. Hver træning træner ben, push og pull med enkle øvelser, der er lette at gentage."
+    },
+    "nb": {
+      "name": "Manualstart: Full Body 3 dager",
+      "summary": "En helkroppsplan for nybegynnere som bare krever et par manualer og en benk. Hver økt trener bein, press og drag med enkle øvelser som er lette å gjenta."
+    },
+    "cs": {
+      "name": "Start s jednoručkami: Full Body – 3 dny",
+      "summary": "Celotělový plán pro začátečníky, ke kterému stačí pár jednoruček a lavice. Každý trénink procvičí nohy, tlak a tah jednoduchými, opakovatelnými cviky."
+    },
+    "ro": {
+      "name": "Start cu gantere: Full Body, 3 zile",
+      "summary": "Un plan full body pentru începători care cere doar o pereche de gantere și o bancă. Fiecare antrenament lucrează picioarele, împinsul și trasul cu exerciții simple, ușor de repetat."
+    },
+    "uk": {
+      "name": "Старт із гантелями: Full Body, 3 дні",
+      "summary": "План на все тіло для початківців, якому потрібні лише пара гантелей і лава. Кожне тренування навантажує ноги, жимові й тягові мʼязи простими, зрозумілими вправами."
+    },
+    "hu": {
+      "name": "Kézisúlyzós kezdés: Full Body, heti 3 nap",
+      "summary": "Teljes testes terv kezdőknek, amihez csak egy pár kézisúlyzó és egy pad kell. Minden edzés lábat, nyomást és húzást dolgoztat egyszerű, jól ismételhető gyakorlatokkal."
     }
   },
   "days": [

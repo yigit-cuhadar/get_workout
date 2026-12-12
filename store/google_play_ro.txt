@@ -1,0 +1,40 @@
+Google Play listing, Romanian (ro), for the first version with Romanian. Set
+it through the Play API with Romanian screenshots. "Program" means a
+training program throughout; Health Connect keeps its English name.
+
+TITLE
+GetWorkout: Antrenament & Sală
+
+SHORT DESCRIPTION
+Un program pe măsura săptămânii tale, 419 exerciții în 3D și progres vizibil.
+
+FULL DESCRIPTION
+Primește programul potrivit săptămânii tale, învață fiecare exercițiu în 3D și notează fiecare set.
+
+UN PLAN POTRIVIT ȚIE
+Răspunde la zece întrebări scurte despre obiectivul, nivelul, zilele și echipamentul tău și primești programul potrivit, așezat pe săptămâna ta, gata de început azi. Sau alege dintre 29 de programe gata făcute pentru sală, acasă, gantere, kettlebell, benzi elastice și greutatea corpului, lasă generatorul de programe să-ți construiască unul sau creează-ți propriul program cu superseturi și circuite.
+
+FIECARE EXERCIȚIU ÎN 3D
+419 exerciții, fiecare animat pe un corp 3D care îți seamănă, cu mușchii lucrați colorați. 795 de greșeli frecvente rulează pe model, cu zona problemă încercuită cu roșu, alături de poziționare, pași și indicații.
+
+JURNAL DE ANTRENAMENT
+Fiecare set îți arată ce ai ridicat data trecută și ținta de azi. Butoane pentru greutate și repetări, efortul dintr-o atingere, seturi de încălzire, discurile de pus pe fiecare parte, cronometru pentru seturile pe timp și cronometrul de pauză în notificări.
+
+PROGRES
+1RM estimat și recorduri personale pentru fiecare exercițiu, seturi săptămânale pe mușchi pe un corp 3D, o hartă de recuperare, greutatea corporală cu medie pe 7 zile spre obiectiv, grăsime corporală, măsurători și fotografii de progres cu suprapunere transparentă. Pașii și cardio vin din Health Connect.
+
+GRATUIT
+Notarea antrenamentelor, istoric și calendar, biblioteca de exerciții cu animații 3D și greșeli, 6 programe gata făcute și până la 3 programe salvate, recorduri, ultimele 2 săptămâni din graficele de forță și corp, cei 3 mușchi pe care îi lucrezi cel mai mult, greutate și grăsime corporală, măsurători și fotografii de progres comparate cu ziua anterioară, cardio și pași.
+
+PREMIUM
+- Generatorul de programe și încă 23 de programe gata făcute
+- Programe nelimitate
+- Progresul complet: toate intervalele graficelor, toți mușchii, tendința volumului pe 12 săptămâni și toate seriile corporale
+- Comparația fotografiilor și măsurătorilor cu orice zi
+- Calculul discurilor și calculatoarele
+- Încălzire avansată, progresie inteligentă și harta de recuperare
+
+GetWorkout Premium este un abonament cu reînnoire automată, cu un plan Lunar și unul Anual; planul Anual începe cu o perioadă de probă gratuită de 7 zile. Plata se percepe din contul tău Google Play la confirmarea achiziției sau când se încheie perioada de probă. Abonamentul se reînnoiește automat dacă nu este anulat înainte de sfârșitul perioadei curente. Îl poți gestiona sau anula oricând din secțiunea Abonamente din Google Play.
+
+Politica de confidențialitate: https://getworkout-prod.web.app/privacy
+Termeni de utilizare: https://getworkout-prod.web.app/terms

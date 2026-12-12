@@ -1,4 +1,4 @@
 /* Polish texts of Info.plist. */
-"NSCameraUsageDescription" = "GetWorkout używa aparatu do zdjęć postępów. Zostają prywatne w aplikacji i nigdy nie trafiają do Twojej biblioteki zdjęć.";
-"NSHealthShareUsageDescription" = "GetWorkout odczytuje kroki, treningi i tętno z aplikacji Zdrowie, aby pokazać Twoją aktywność. Nigdy nic do niej nie zapisuje.";
-"NSHealthUpdateUsageDescription" = "GetWorkout tylko odczytuje dane z aplikacji Zdrowie, aby pokazać Twoją aktywność. Nie zapisuje ani nie zmienia żadnych Twoich danych w Zdrowiu.";
+"NSCameraUsageDescription" = "GetWorkout używa aparatu do zdjęć postępów. Zdjęcia zostają prywatne w aplikacji i nigdy nie trafiają do Twojej biblioteki zdjęć.";
+"NSHealthShareUsageDescription" = "GetWorkout odczytuje Twoje kroki, treningi i tętno z aplikacji Zdrowie, aby pokazać Twoją aktywność. Nigdy niczego do niej nie zapisuje.";
+"NSHealthUpdateUsageDescription" = "GetWorkout tylko odczytuje dane z aplikacji Zdrowie, aby pokazać Twoją aktywność. Nie zapisuje ani nie zmienia żadnych Twoich danych w aplikacji Zdrowie.";

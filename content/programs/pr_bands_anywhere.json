@@ -66,6 +66,66 @@
     "ko": {
       "name": "어디서나 밴드 주 3일",
       "summary": "저항 밴드 세트와 도어 앵커로 하는 전신 플랜으로, 여행이나 좁은 방에 딱 맞아요. 주 3회 세션에서 밴드 운동과 간단한 맨몸 운동을 섞어서 해요."
+    },
+    "zh-Hant": {
+      "name": "彈力帶隨處練 每週 3 天",
+      "summary": "只需一組彈力帶和門框固定扣的全身課表，出差旅行或小房間都能練。每週三次，結合彈力帶訓練和簡單的徒手動作。"
+    },
+    "pl": {
+      "name": "Gumy wszędzie 3 dni",
+      "summary": "Plan na całe ciało z zestawem gum oporowych i mocowaniem do drzwi, idealny w podróży lub w małym pokoju. Trzy sesje w tygodniu łączą ćwiczenia z gumami z prostymi ruchami z masą ciała."
+    },
+    "nl": {
+      "name": "Overal met banden 3 dagen",
+      "summary": "Een full-body schema voor een set weerstandsbanden en een deuranker, ideaal op reis of in een kleine ruimte. Drie sessies per week combineren werk met banden met eenvoudige oefeningen met lichaamsgewicht."
+    },
+    "ar": {
+      "name": "حبال المقاومة في أي مكان · 3 أيام",
+      "summary": "خطة للجسم كله باستخدام مجموعة حبال مقاومة ومثبت باب، مثالية للسفر أو لغرفة صغيرة. ثلاث حصص أسبوعيًا تمزج تمارين الحبال مع حركات بسيطة بوزن الجسم."
+    },
+    "he": {
+      "name": "גומיות בכל מקום, 3 ימים",
+      "summary": "תוכנית גוף מלא לסט גומיות התנגדות ועוגן לדלת, מושלמת לנסיעות או לחדר קטן. שלושה אימונים בשבוע משלבים עבודה עם גומיות ותרגילי משקל גוף פשוטים."
+    },
+    "id": {
+      "name": "Resistance Band di Mana Saja 3 Hari",
+      "summary": "Rencana seluruh tubuh untuk satu set resistance band dan door anchor, cocok untuk bepergian atau ruangan kecil. Tiga sesi seminggu memadukan latihan band dengan gerakan berat badan yang sederhana."
+    },
+    "vi": {
+      "name": "Dây kháng lực mọi nơi 3 buổi/tuần",
+      "summary": "Kế hoạch toàn thân cho một bộ dây kháng lực và móc gắn cửa, lý tưởng khi đi du lịch hoặc ở phòng nhỏ. Ba buổi mỗi tuần kết hợp bài tập với dây và các động tác trọng lượng cơ thể đơn giản."
+    },
+    "th": {
+      "name": "ยางยืดฝึกได้ทุกที่ 3 วัน/สัปดาห์",
+      "summary": "แผนฝึกทั้งร่างกายสำหรับชุดยางยืดออกกำลังกายและตัวยึดประตู เหมาะกับการเดินทางหรือห้องเล็กๆ ฝึกสัปดาห์ละสามครั้ง ผสมท่ายางยืดกับท่าบอดี้เวทง่ายๆ"
+    },
+    "sv": {
+      "name": "Gummiband överallt 3 dagar",
+      "summary": "Ett helkroppsprogram för ett set gummiband och ett dörrankare, perfekt på resan eller i ett litet rum. Tre pass i veckan blandar bandövningar med enkla kroppsviktsövningar."
+    },
+    "da": {
+      "name": "Elastik overalt 3 dage",
+      "summary": "En helkropsplan til et sæt træningselastikker og et døranker, ideel på rejsen eller i et lille rum. Tre træninger om ugen blander elastikøvelser med enkle kropsvægtsøvelser."
+    },
+    "nb": {
+      "name": "Strikk overalt 3 dager",
+      "summary": "En helkroppsplan for et sett treningsstrikker og et dørfeste, perfekt på reise eller i et lite rom. Tre økter i uken blander strikkøvelser med enkle kroppsvektøvelser."
+    },
+    "cs": {
+      "name": "Gumy kdekoli – 3 dny",
+      "summary": "Celotělový plán pro sadu odporových gum a kotvu do dveří, ideální na cesty nebo do malé místnosti. Tři tréninky týdně kombinují cviky s gumou a jednoduché cviky s vlastní vahou."
+    },
+    "ro": {
+      "name": "Benzi oriunde, 3 zile",
+      "summary": "Un plan full body pentru un set de benzi elastice și o ancoră de ușă, ideal în călătorii sau într-o cameră mică. Trei antrenamente pe săptămână combină lucrul cu benzi cu mișcări simple cu greutatea corpului."
+    },
+    "uk": {
+      "name": "Гумові петлі будь-де, 3 дні",
+      "summary": "План на все тіло з набором гумових петель і кріпленням для дверей, ідеальний для подорожей або невеликої кімнати. Три тренування на тиждень поєднують вправи з петлями та прості вправи з власною вагою."
+    },
+    "hu": {
+      "name": "Gumiszalaggal bárhol, heti 3 nap",
+      "summary": "Teljes testes terv egy gumiszalag-készlethez és egy ajtórögzítőhöz, ideális utazáshoz vagy kis szobába. Heti három edzés, gumiszalagos gyakorlatok egyszerű saját testsúlyos mozdulatokkal vegyítve."
     }
   },
   "days": [

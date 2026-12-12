@@ -1,0 +1,56 @@
+App Store listing, Polish (pl), for the first version with Polish. Enter it
+with that version and Polish screenshots. "Plan" means a training program
+throughout. Apple Health is called "Zdrowie" in Polish. The keywords repeat
+no word of the name or subtitle: the App Store already matches those.
+
+NAME
+GetWorkout: Trening i siłownia
+
+SUBTITLE
+Plan treningowy i ćwiczenia 3D
+
+KEYWORDS
+dziennik,siła,mięśnie,fitness,kulturystyka,hantle,sztanga,rozpiska,split,gym,przysiad,masa,redukcja
+
+PROMOTIONAL TEXT
+Odpowiedz na dziesięć pytań i dostań plan dopasowany do Twojego tygodnia. Każde ćwiczenie w 3D, częste błędy zaznaczone na modelu i siła, która rośnie na wykresie.
+
+SUBSCRIPTION DESCRIPTION
+Plany, pełne postępy, talerze i kalkulatory
+
+WHAT'S NEW
+- Nowy start: odpowiedz na dziesięć pytań i dostań plan dopasowany do Twojego celu, dni i sprzętu, rozpisany na Twój tydzień.
+- Regeneracja: zobacz, które mięśnie są gotowe, regenerują się lub są zmęczone, z przodu i z tyłu ciała 3D.
+- Czystsze ekrany i wiele poprawek w całej aplikacji.
+- GetWorkout jest teraz dostępny po polsku.
+
+DESCRIPTION
+Dostań plan dopasowany do Twojego tygodnia, poznaj każde ćwiczenie w 3D i zapisuj każdą serię.
+
+PLAN DLA CIEBIE
+Odpowiedz na dziesięć krótkich pytań o cel, poziom, dni i sprzęt, a dostaniesz pasujący plan rozpisany na Twój tydzień, gotowy do startu jeszcze dziś. Możesz też wybrać jeden z 29 gotowych planów na siłownię, do domu, z hantlami, kettlebell, gumami lub z masą ciała, pozwolić generatorowi ułożyć plan albo stworzyć własny z supersetami i circuitami.
+
+KAŻDE ĆWICZENIE W 3D
+419 ćwiczeń, każde animowane na modelu 3D dopasowanym do Ciebie, z pracującymi mięśniami w kolorze. 795 częstych błędów odtwarzanych na modelu, z problematycznym miejscem zaznaczonym na czerwono, obok przygotowania, kolejnych kroków i wskazówek.
+
+DZIENNIK TRENINGOWY
+Każda seria pokazuje, ile podniesiono ostatnio, i dzisiejszy cel. Przyciski do ciężaru i powtórzeń, ocena wysiłku jednym stuknięciem, serie rozgrzewkowe, talerze do założenia na każdą stronę, stoper do serii na czas i timer przerwy na ekranie blokady z przyciskami −15 s, +15 s i Pomiń.
+
+POSTĘPY
+Szacowany ciężar maksymalny i rekordy dla każdego ćwiczenia, tygodniowe serie na mięsień względem celu, mapa regeneracji, waga ze średnią 7-dniową na drodze do celu, tkanka tłuszczowa, obwody i zdjęcia postępów z półprzezroczystą nakładką. Kroki i cardio są pobierane z aplikacji Zdrowie.
+
+ZA DARMO
+Zapis treningów, historia i kalendarz, biblioteka ćwiczeń z animacjami 3D i błędami, 6 gotowych planów i do 3 zapisanych planów, rekordy, wykresy siły i sylwetki z ostatnich 2 tygodni, Twoje 3 najczęściej trenowane mięśnie, waga i tkanka tłuszczowa, obwody i zdjęcia postępów porównane z poprzednim dniem, cardio, kroki oraz trening i timer przerwy na ekranie blokady.
+
+PREMIUM
+- Generator planów i 23 kolejne gotowe plany
+- Nielimitowane plany
+- Pełne postępy: każdy zakres wykresu, każdy mięsień, 12-tygodniowy trend objętości i wszystkie dane sylwetki
+- Porównanie zdjęć i obwodów z dowolnym dniem
+- Rozkład talerzy i kalkulatory
+- Zaawansowana rozgrzewka, inteligentna progresja i mapa regeneracji
+
+GetWorkout Premium to automatycznie odnawiana subskrypcja z opcją miesięczną i roczną; opcja roczna zaczyna się od 7-dniowego darmowego okresu próbnego. Płatność zostaje pobrana z Twojego konta Apple po potwierdzeniu zakupu lub po zakończeniu okresu próbnego. Subskrypcja odnawia się automatycznie, chyba że zostanie anulowana co najmniej 24 godziny przed końcem bieżącego okresu, a opłata za odnowienie zostaje pobrana z konta w ciągu 24 godzin przed końcem okresu. Aby uniknąć opłaty, anuluj okres próbny co najmniej 24 godziny przed jego końcem. Subskrypcją możesz zarządzać lub ją anulować w dowolnym momencie w Konto Apple › Subskrypcje. Niewykorzystana część darmowego okresu próbnego przepada w chwili wykupienia subskrypcji.
+
+Polityka prywatności: https://getworkout-prod.web.app/privacy
+Warunki korzystania: https://getworkout-prod.web.app/terms

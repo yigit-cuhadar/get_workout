@@ -67,6 +67,66 @@
     "ko": {
       "name": "맨몸 운동 단계 올리기 주 3일",
       "summary": "기초와 고급 맨몸 운동 사이의 단계예요: 철봉과 딥스 바에서 완전한 풀업, 딥스, 한 발 스쿼트, 더 어려운 푸시업 변형을 해요. 맨몸 운동으로는 부하를 줄 방법이 적어서 측면 삼각근과 이두는 직접 자극이 적어요."
+    },
+    "zh-Hant": {
+      "name": "徒手進階 每週 3 天",
+      "summary": "介於基礎和高階徒手訓練之間的階段：在單槓和雙槓上練標準引體向上、雙槓撐體、單腳深蹲和更難的伏地挺身變化式。側三角和二頭肌的直接訓練較少，因為徒手訓練很難對它們加負荷。"
+    },
+    "pl": {
+      "name": "Progresje z masą ciała 3 dni",
+      "summary": "Krok między podstawami a zaawansowaną kalisteniką: pełne podciągania, dipy, przysiady na jednej nodze i trudniejsze pompki na drążku i poręczach. Boczne barki i biceps dostają mniej bezpośredniej pracy, bo z masą ciała trudno je obciążyć."
+    },
+    "nl": {
+      "name": "Lichaamsgewicht progressies 3 dagen",
+      "summary": "De stap tussen de basis en gevorderde calisthenics: volledige pull-ups, dips, squats op één been en zwaardere push-upvarianten aan een optrekstang en dipbars. Zijkant schouders en biceps krijgen minder direct werk, omdat je ze met lichaamsgewicht maar op weinig manieren kunt belasten."
+    },
+    "ar": {
+      "name": "تدرج وزن الجسم · 3 أيام",
+      "summary": "الخطوة بين الأساسيات والكاليسثنكس المتقدم: عقلة كاملة ومتوازي وسكوات على رجل واحدة وأشكال أصعب من الضغط، على بار العقلة وبار المتوازي. يحصل الكتف الجانبي والبايسبس على عمل مباشر أقل، لأن تمارين وزن الجسم توفر طرقًا قليلة لتحميلهما."
+    },
+    "he": {
+      "name": "התקדמות במשקל גוף, 3 ימים",
+      "summary": "השלב שבין היסודות לקליסתניקס מתקדם: עליות מתח מלאות, מקבילים, סקוואט על רגל אחת ווריאציות קשות יותר של שכיבות סמיכה על מוט מתח ומקבילים. הכתף האמצעית והיד הקדמית מקבלות פחות עבודה ישירה, כי באימון משקל גוף יש מעט דרכים להעמיס עליהן."
+    },
+    "id": {
+      "name": "Progresi Berat Badan 3 Hari",
+      "summary": "Langkah antara dasar dan calisthenics lanjutan: pull-up penuh, dip, squat satu kaki, dan variasi push-up yang lebih sulit di palang pull-up dan palang dip. Bahu samping dan bisep mendapat latihan langsung lebih sedikit, karena latihan berat badan punya sedikit cara untuk membebaninya."
+    },
+    "vi": {
+      "name": "Trọng lượng cơ thể nâng bậc 3 buổi/tuần",
+      "summary": "Bước chuyển giữa cơ bản và calisthenics nâng cao: hít xà trọn vẹn, dip, squat một chân và các biến thể chống đẩy khó hơn trên xà đơn và xà kép. Vai giữa và tay trước được tập trực tiếp ít hơn, vì tập trọng lượng cơ thể có ít cách để tạo tải cho chúng."
+    },
+    "th": {
+      "name": "บอดี้เวทขั้นต่อไป 3 วัน/สัปดาห์",
+      "summary": "ขั้นระหว่างพื้นฐานกับคาลิสเธนิกส์ขั้นสูง: Pull-up เต็มรูปแบบ Dip, Squat ขาเดียว และ Push-up แบบที่ยากขึ้น บนบาร์โหนและบาร์ดิป ไหล่ข้างและหน้าแขนได้งานตรงน้อยลง เพราะการฝึกบอดี้เวทมีวิธีโหลดส่วนเหล่านี้ไม่มาก"
+    },
+    "sv": {
+      "name": "Kroppsviktsprogression 3 dagar",
+      "summary": "Steget mellan grunderna och avancerad calisthenics: hela chins, dips, enbensknäböj och tuffare varianter av armhävningar på chinsstång och dipsstänger. Sidodelta och biceps får mindre direkt arbete, eftersom kroppsviktsträning har få sätt att belasta dem."
+    },
+    "da": {
+      "name": "Kropsvægt progressioner 3 dage",
+      "summary": "Trinnet mellem basis og avanceret calisthenics: hele pull-ups, dips, etbens-squats og sværere varianter af armstrækninger på en pull-up-stang og et dipstativ. Sideskuldre og biceps får mindre direkte arbejde, da kropsvægtstræning har få måder at belaste dem på."
+    },
+    "nb": {
+      "name": "Kroppsvekt progresjon 3 dager",
+      "summary": "Steget mellom det grunnleggende og avansert calisthenics: fulle chins, dips, ettbeins knebøy og tyngre push-up-varianter på chinsstang og dipsstativ. Sideskuldre og biceps får mindre direkte arbeid, siden kroppsvekttrening har få måter å belaste dem på."
+    },
+    "cs": {
+      "name": "Progrese s vlastní vahou – 3 dny",
+      "summary": "Krok mezi základy a pokročilou kalistenikou: celé shyby, dipy, dřepy na jedné noze a těžší varianty kliků na hrazdě a bradlech. Boční ramena a biceps dostanou méně přímé práce, protože s vlastní vahou je jde zatížit jen málo způsoby."
+    },
+    "ro": {
+      "name": "Progresii cu greutatea corpului, 3 zile",
+      "summary": "Pasul dintre bază și calisthenics avansat: tracțiuni complete, dipsuri, genuflexiuni pe un picior și variante mai grele de flotări, pe bară de tracțiuni și paralele. Deltoizii laterali și bicepsul primesc mai puțin lucru direct, pentru că antrenamentul cu greutatea corpului are puține moduri de a-i încărca."
+    },
+    "uk": {
+      "name": "Прогресії з власною вагою, 3 дні",
+      "summary": "Крок між основами й просунутим калістенікс: повні підтягування, віджимання на брусах, присідання на одній нозі та складніші варіанти віджимань на турніку й брусах. Середні дельти й біцепс отримують менше прямої роботи, бо з власною вагою їх важко навантажити."
+    },
+    "hu": {
+      "name": "Saját testsúlyos progressziók, heti 3 nap",
+      "summary": "A lépcsőfok az alapok és a haladó calisthenics között: teljes húzódzkodás, tolódzkodás, egylábas guggolás és nehezebb fekvőtámasz-változatok húzódzkodó rúdon és tolódzkodó korláton. Az oldalsó váll és a bicepsz kevesebb közvetlen munkát kap, mert saját testsúllyal kevés módon lehet őket terhelni."
     }
   },
   "days": [

@@ -80,6 +80,66 @@
     "ko": {
       "name": "고급 근비대 주 5일",
       "summary": "가슴과 등은 두 번, 하체는 대퇴사두 날과 햄스트링·둔근 날로 두 번, 여기에 어깨와 팔 전용 세션이 더해져요. 경험 많은 리프터를 위한 superset 중심의 높은 주간 볼륨이에요."
+    },
+    "zh-Hant": {
+      "name": "進階增肌 每週 5 天",
+      "summary": "胸和背各練兩次，腿也練兩次：一天主攻股四頭肌，一天主攻腿後肌和臀部，另外還有一次專練肩膀和手臂。搭配 Superset 的高訓練量課表，適合有經驗的訓練者。"
+    },
+    "pl": {
+      "name": "Hipertrofia zaawansowana 5 dni",
+      "summary": "Klatka i plecy dwa razy, nogi dwa razy (dzień czworogłowych oraz dzień dwugłowych ud i pośladków), do tego osobna sesja na barki i ręce. Duża objętość tygodniowa z supersetami dla doświadczonych."
+    },
+    "nl": {
+      "name": "Hypertrofie gevorderd 5 dagen",
+      "summary": "Borst en rug twee keer, benen twee keer met een quadricepsdag en een dag voor hamstrings en billen, plus een eigen sessie voor schouders en armen. Hoog weekvolume met supersets voor ervaren lifters."
+    },
+    "ar": {
+      "name": "تضخيم للمتقدمين · 5 أيام",
+      "summary": "الصدر والظهر مرتين، والأرجل مرتين بيوم للفخذ الأمامي ويوم للفخذ الخلفي والأرداف، إضافة إلى حصة مخصصة للأكتاف والذراعين. حجم أسبوعي عالٍ مع سوبر سيت لأصحاب الخبرة."
+    },
+    "he": {
+      "name": "היפרטרופיה למתקדמים, 5 ימים",
+      "summary": "חזה וגב פעמיים, רגליים פעמיים עם יום ארבע ראשי ויום המסטרינג וישבן, ועוד אימון ייעודי לכתפיים ולידיים. נפח שבועי גבוה עם סופרסטים למתאמנים מנוסים."
+    },
+    "id": {
+      "name": "Hipertrofi Lanjutan 5 Hari",
+      "summary": "Dada dan punggung dua kali, kaki dua kali dengan satu hari paha depan dan satu hari hamstring dan bokong, plus satu sesi khusus bahu dan lengan. Volume mingguan tinggi dengan superset untuk lifter berpengalaman."
+    },
+    "vi": {
+      "name": "Tăng cơ nâng cao 5 buổi/tuần",
+      "summary": "Ngực và lưng hai lần, chân hai lần với một ngày đùi trước và một ngày đùi sau và mông, cùng một buổi riêng cho vai và tay. Khối lượng tập hằng tuần cao với superset, dành cho người tập có kinh nghiệm."
+    },
+    "th": {
+      "name": "สร้างกล้ามขั้นสูง 5 วัน/สัปดาห์",
+      "summary": "อกและหลังสองครั้ง ขาสองครั้งแบ่งเป็นวันต้นขาหน้าและวันต้นขาหลังกับก้น พร้อมวันไหล่และแขนโดยเฉพาะ วอลุ่มรายสัปดาห์สูงพร้อมซูเปอร์เซ็ต สำหรับผู้ที่ฝึกมาอย่างมีประสบการณ์"
+    },
+    "sv": {
+      "name": "Avancerad hypertrofi 5 dagar",
+      "summary": "Bröst och rygg två gånger, ben två gånger med en framsidesdag och en dag för baksida lår och rumpa, plus ett eget pass för axlar och armar. Hög veckovolym med superset för erfarna lyftare."
+    },
+    "da": {
+      "name": "Avanceret hypertrofi 5 dage",
+      "summary": "Bryst og ryg to gange, ben to gange med en forlårsdag og en dag for baglår og balder, plus en træning kun for skuldre og arme. Høj ugentlig volumen med supersets til erfarne løftere."
+    },
+    "nb": {
+      "name": "Avansert hypertrofi 5 dager",
+      "summary": "Bryst og rygg to ganger, bein to ganger med en quadricepsdag og en dag for hamstrings og sete, pluss en egen økt for skuldre og armer. Høyt ukentlig volum med supersets for erfarne løftere."
+    },
+    "cs": {
+      "name": "Pokročilá hypertrofie – 5 dní",
+      "summary": "Prsa a záda dvakrát, nohy dvakrát (den na kvadricepsy a den na hamstringy a hýždě) a k tomu samostatný trénink ramen a rukou. Vysoký týdenní objem se supersety pro zkušené cvičence."
+    },
+    "ro": {
+      "name": "Hipertrofie avansată, 5 zile",
+      "summary": "Piept și spate de două ori, picioare de două ori, cu o zi de cvadricepși și una de femurali și fesieri, plus un antrenament dedicat umerilor și brațelor. Volum săptămânal mare, cu superseturi, pentru cei cu experiență."
+    },
+    "uk": {
+      "name": "Гіпертрофія для просунутих, 5 днів",
+      "summary": "Груди та спина двічі, ноги двічі (день на квадрицепси й день на біцепс стегна та сідниці), плюс окреме тренування плечей і рук. Великий тижневий обʼєм із суперсетами для досвідчених атлетів."
+    },
+    "hu": {
+      "name": "Haladó hipertrófia, heti 5 nap",
+      "summary": "Mell és hát kétszer, láb kétszer egy combfeszítő- és egy combhajlító-farizom nappal, plusz egy külön váll- és karedzés. Magas heti volumen supersetekkel, tapasztalt edzőknek."
     }
   },
   "days": [

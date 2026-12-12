@@ -75,6 +75,66 @@
     "ko": {
       "name": "Upper/Lower 주 4일",
       "summary": "무거운 복합 운동과 머신·케이블 운동을 짝지은 상체 세션 두 번과 하체 세션 두 번이 매주 있어요. 전신 운동이 익숙해졌을 때 균형 잡힌 다음 단계예요."
+    },
+    "zh-Hant": {
+      "name": "Upper/Lower 每週 4 天",
+      "summary": "每週兩次上半身、兩次下半身，結合大重量多關節動作與器械和滑輪訓練。當全身訓練已經駕輕就熟，這是均衡的下一步。"
+    },
+    "pl": {
+      "name": "Upper/Lower 4 dni",
+      "summary": "Dwie sesje na górę i dwie na dół ciała w tygodniu, łączące ciężkie ćwiczenia wielostawowe z pracą na maszynach i wyciągach. Zrównoważony kolejny krok, gdy trening Full Body staje się rutyną."
+    },
+    "nl": {
+      "name": "Upper/Lower 4 dagen",
+      "summary": "Twee bovenlichaam- en twee onderlichaamsessies per week, met zware compound-oefeningen naast werk op machines en kabels. Een gebalanceerde volgende stap zodra full-body training routine voelt."
+    },
+    "ar": {
+      "name": "Upper/Lower · 4 أيام",
+      "summary": "حصتان للجزء العلوي وحصتان للجزء السفلي أسبوعيًا، تجمع التمارين المركبة الثقيلة مع تمارين الأجهزة والكابلات. خطوة تالية متوازنة عندما يصبح تدريب الجسم كله روتينيًا."
+    },
+    "he": {
+      "name": "Upper/Lower, 4 ימים",
+      "summary": "שני אימוני פלג גוף עליון ושניים של פלג גוף תחתון בשבוע, שמשלבים תרגילים מורכבים כבדים עם עבודה על מכונות וכבלים. הצעד הבא המאוזן כשאימוני גוף מלא כבר הפכו לשגרה."
+    },
+    "id": {
+      "name": "Upper/Lower 4 Hari",
+      "summary": "Dua sesi tubuh bagian atas dan dua sesi tubuh bagian bawah seminggu, memadukan gerakan compound berat dengan latihan mesin dan kabel. Langkah lanjutan yang seimbang begitu latihan full body sudah terasa rutin."
+    },
+    "vi": {
+      "name": "Upper/Lower 4 buổi/tuần",
+      "summary": "Hai buổi thân trên và hai buổi thân dưới mỗi tuần, kết hợp các bài đa khớp nặng với bài tập trên máy và cáp. Bước tiếp theo cân bằng khi tập toàn thân đã trở nên quen thuộc."
+    },
+    "th": {
+      "name": "Upper/Lower 4 วัน/สัปดาห์",
+      "summary": "ฝึกร่างกายส่วนบนสองครั้งและส่วนล่างสองครั้งต่อสัปดาห์ จับคู่ท่าหลายข้อต่อหนักๆ กับท่าบนเครื่องและเคเบิล ขั้นต่อไปที่สมดุลเมื่อการฝึกทั้งร่างกายเริ่มเป็นกิจวัตร"
+    },
+    "sv": {
+      "name": "Upper/Lower 4 dagar",
+      "summary": "Två överkropps- och två underkroppspass i veckan som kombinerar tunga baslyft med maskin- och kabelövningar. Ett balanserat nästa steg när helkroppsträning börjar kännas som rutin."
+    },
+    "da": {
+      "name": "Upper/Lower 4 dage",
+      "summary": "To overkrops- og to underkropstræninger om ugen, der kombinerer tunge flerledsløft med maskiner og kabler. Et afbalanceret næste skridt, når helkropstræning er blevet rutine."
+    },
+    "nb": {
+      "name": "Upper/Lower 4 dager",
+      "summary": "To overkroppsøkter og to underkroppsøkter i uken som kombinerer tunge flerleddsløft med maskin- og kabeløvelser. Et balansert neste steg når helkroppstrening har blitt rutine."
+    },
+    "cs": {
+      "name": "Upper/Lower – 4 dny",
+      "summary": "Dva tréninky horní a dva dolní poloviny těla týdně, které spojují těžké vícekloubové cviky s prací na strojích a kladkách. Vyvážený další krok, jakmile ti celotělový trénink zevšední."
+    },
+    "ro": {
+      "name": "Upper/Lower, 4 zile",
+      "summary": "Două antrenamente pentru partea de sus și două pentru partea de jos pe săptămână, combinând exerciții compuse grele cu lucru la aparate și scripeți. Un pas următor echilibrat după ce antrenamentul full body a devenit rutină."
+    },
+    "uk": {
+      "name": "Upper/Lower, 4 дні",
+      "summary": "Два тренування на верх і два на низ тіла на тиждень, де важкі базові вправи поєднуються з роботою в тренажерах і блоках. Збалансований наступний крок, коли тренування на все тіло вже стали звичними."
+    },
+    "hu": {
+      "name": "Upper/Lower, heti 4 nap",
+      "summary": "Heti két felsőtest- és két alsótest-edzés, nehéz összetett gyakorlatokat gépes és csigás munkával párosítva. Kiegyensúlyozott következő lépés, ha a teljes testes edzés már rutinná vált."
     }
   },
   "days": [

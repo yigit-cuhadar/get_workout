@@ -334,7 +334,7 @@
  "programsLoadFailed": "تعذر تحميل برامجك",
  "programsMine": "برامجك",
  "programsOther": "برامج أخرى",
- "programsLimitCount": "{count} من أصل {limit}",
+ "programsLimitCount": "البرامج: {count} من {limit}",
  "programsOverLimit": "تتضمن الخطة المجانية {limit} برامج. لديك {count}: ستبقى كلها، ويمكنك إضافة برامج جديدة عندما يصبح لديك أقل من {limit}، أو مع Premium.",
  "programWritesRejected": "تعذر حفظ تغيير على برامجك.",
  "programsEmptyTitle": "لا برامج بعد",

@@ -67,6 +67,66 @@
     "ko": {
       "name": "체지방 감량 Circuit 주 3일",
       "summary": "라운드 사이 휴식이 짧은 덤벨·맨몸 circuit을 주 3회 해요. 땀나게 바쁘게 전신을 운동하는 방법이고, 적당한 식단과 함께하면 좋아요."
+    },
+    "zh-Hant": {
+      "name": "精實 Circuit 每週 3 天",
+      "summary": "每週三次啞鈴和徒手 Circuit，每輪之間休息時間短。節奏緊湊、讓你大量流汗的全身訓練，搭配合理飲食效果更好。"
+    },
+    "pl": {
+      "name": "Obwody na rzeźbę 3 dni",
+      "summary": "Circuity z hantlami i masą ciała z krótkimi przerwami między rundami, trzy razy w tygodniu. Intensywny, potliwy sposób na trening całego ciała, który dobrze współgra z rozsądną dietą."
+    },
+    "nl": {
+      "name": "Circuits voor droogtrainen 3 dagen",
+      "summary": "Circuits met dumbbells en lichaamsgewicht met korte rust tussen de rondes, drie keer per week. Een drukke, zweterige manier om je hele lichaam te trainen die goed samengaat met verstandig eten."
+    },
+    "ar": {
+      "name": "سيركت التنشيف · 3 أيام",
+      "summary": "سيركت بالدمبل ووزن الجسم مع راحة قصيرة بين الجولات، ثلاث مرات أسبوعيًا. طريقة نشيطة ومعرقة لتدريب الجسم كله تتماشى جيدًا مع أكل متوازن."
+    },
+    "he": {
+      "name": "סירקיטים לחיטוב, 3 ימים",
+      "summary": "סירקיטים עם משקולות יד ומשקל גוף ומנוחות קצרות בין הסבבים, שלוש פעמים בשבוע. דרך אינטנסיבית ומזיעה לאמן את כל הגוף שמשתלבת היטב עם תזונה נבונה."
+    },
+    "id": {
+      "name": "Circuit Badan Ramping 3 Hari",
+      "summary": "Circuit dengan dumbel dan berat badan dengan istirahat singkat antar putaran, tiga kali seminggu. Cara padat dan berkeringat untuk melatih seluruh tubuh, cocok dipadukan dengan pola makan yang baik."
+    },
+    "vi": {
+      "name": "Circuit siết dáng 3 buổi/tuần",
+      "summary": "Các circuit với tạ đơn và trọng lượng cơ thể, nghỉ ngắn giữa các vòng, ba lần mỗi tuần. Một cách tập toàn thân sôi động, đổ nhiều mồ hôi và rất hợp với chế độ ăn hợp lý."
+    },
+    "th": {
+      "name": "เซอร์กิตกระชับหุ่น 3 วัน/สัปดาห์",
+      "summary": "เซอร์กิตดัมเบลและบอดี้เวทที่พักสั้นระหว่างรอบ สัปดาห์ละสามครั้ง วิธีฝึกทั้งร่างกายแบบกระฉับกระเฉงเหงื่อออก ที่เข้ากันดีกับการกินอย่างพอดี"
+    },
+    "sv": {
+      "name": "Deffcircuits 3 dagar",
+      "summary": "Circuits med hantlar och kroppsvikt med korta vilor mellan varven, tre gånger i veckan. Ett intensivt och svettigt sätt att träna hela kroppen som passar bra ihop med vettig kost."
+    },
+    "da": {
+      "name": "Definition-circuits 3 dage",
+      "summary": "Circuits med håndvægte og kropsvægt med korte pauser mellem runderne, tre gange om ugen. En travl og svedig måde at træne hele kroppen på, der passer godt sammen med fornuftig kost."
+    },
+    "nb": {
+      "name": "Definisjons-circuits 3 dager",
+      "summary": "Circuits med manualer og kroppsvekt med korte pauser mellom rundene, tre ganger i uken. En intens og svett måte å trene hele kroppen på som passer godt sammen med fornuftig kosthold."
+    },
+    "cs": {
+      "name": "Circuity na rýsování – 3 dny",
+      "summary": "Circuity s jednoručkami a vlastní vahou s krátkými pauzami mezi koly, třikrát týdně. Svižný a zpocený způsob, jak procvičit celé tělo, který se dobře doplní s rozumným jídlem."
+    },
+    "ro": {
+      "name": "Circuite pentru definire, 3 zile",
+      "summary": "Circuite cu gantere și greutatea corpului, cu pauze scurte între ture, de trei ori pe săptămână. Un mod alert și transpirat de a lucra tot corpul, care merge bine cu o alimentație echilibrată."
+    },
+    "uk": {
+      "name": "Кругові на рельєф, 3 дні",
+      "summary": "Кругові тренування з гантелями та власною вагою з коротким відпочинком між колами, тричі на тиждень. Насичений, енергійний спосіб тренувати все тіло, що добре поєднується з розумним харчуванням."
+    },
+    "hu": {
+      "name": "Szálkásító circuitek, heti 3 nap",
+      "summary": "Kézisúlyzós és saját testsúlyos circuitek rövid pihenőkkel a körök között, hetente háromszor. Pörgős, izzasztó módja az egész test edzésének, ami jól kiegészíti a tudatos étkezést."
     }
   },
   "days": [

@@ -8,7 +8,7 @@
  "setup": ["Z pozice na všech čtyřech přesuň jedno koleno dopředu za zápěstí na stejné straně.", "Druhou nohu natáhni rovně dozadu."],
  "execution": ["Spusť boky k zemi, a pokud je to příjemné, předkloň se přes přední nohu.", "Vydrž a pak vyměň strany."],
  "mistakes": ["Tlačení předního kolena do bolesti.", "Přenášení váhy na jeden bok."],
- "safety": "Když ucítíš bolest v předním koleni, poleví.",
+ "safety": "Když ucítíš bolest v předním koleni, uber.",
  "cues": ["Boky rovně"]},
 "ex_cat_cow": {"name": "Cat-Cow", "aliases": ["Cat-Camel", "Kočka-kráva", "Kočičí hřbet"],
  "setup": ["Klekni na všechny čtyři, dlaně pod rameny a kolena pod boky.", "Začni s rovnými zády."],

@@ -1,7 +1,7 @@
 {
  "ex_barbell_back_squat": {
   "name": "Barbell Back Squat",
-  "aliases": ["Back Squat", "High-Bar Squat", "Low-Bar Squat", "Knebøy", "Knebøy med stang", "Baköy"],
+  "aliases": ["Back Squat", "High-Bar Squat", "Low-Bar Squat", "Knebøy", "Knebøy med stang", "Knebøy med stang på ryggen"],
   "setup": ["Legg stanga i stativet i høyde med midten av brystet.", "Gå inn under den og legg den over øvre del av ryggen, ikke på nakken.", "Gå ut med stanga og stå med føttene i ca. skulderbredde og tærne litt utover."],
   "execution": ["Ta et stort pust og spenn kjernen.", "Sett deg ned mellom hælene ved å bøye knær og hofter samtidig, med brystet oppe.", "Gå så dypt du klarer med nøytral rygg, og press deg opp gjennom hele foten."],
   "mistakes": ["Lar knærne falle innover.", "Hoftene går opp først så brystet faller fram.", "Løfter hælene."],
