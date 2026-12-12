@@ -40,7 +40,7 @@ const _sets = {
 /// Logical size of the stage; [_ratio] pixels per point.
 const _width = 300.0;
 const _height = 500.0;
-const _ratio = 6.0;
+const _ratio = 8.0;
 
 // The app's light palette (forge_preset, app/theme.dart) and
 // `muscleHeatColor`'s scale, which reaches heat-high at 20 sets.
@@ -77,6 +77,7 @@ void main() {
         final camera = ModelViewerController(
           yaw: yaw * math.pi / 180,
           pitch: 0.08,
+          zoom: 1.9,
         );
         await tester.pumpWidget(
           Directionality(
