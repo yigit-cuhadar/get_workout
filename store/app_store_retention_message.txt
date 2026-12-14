@@ -1,0 +1,125 @@
+App Store retention message "Cancel: 1 month free", shown on the App Store's
+cancel sheet for both subscriptions with their free-month retention offer
+(SPEC: Feature notes > Subscription and paywall > Manage subscription).
+Header at most 66 characters; body at most 144, naming no offer or price.
+Locales as App Store Connect names them.
+
+ARABIC
+HEADER: برنامجك وتقدمك بانتظارك
+BODY: بدون Premium ستفقد منشئ البرامج وتقدمك الكامل وخريطة التعافي والأقراص والحاسبات.
+
+CHINESE (TRADITIONAL)
+HEADER: 你的課表和進度都在等你
+BODY: 沒有 Premium，你將失去課表產生器、完整進度、恢復地圖、槓片配置與計算機。
+
+CZECH
+HEADER: Tvůj program a pokrok na tebe čekají
+BODY: Bez Premium přijdeš o generátor programů, celý pokrok, mapu regenerace, kotouče a kalkulačky.
+
+DANISH
+HEADER: Dit program og din fremgang venter
+BODY: Uden Premium mister du programgeneratoren, al din fremgang, restitutionskortet, skiver og beregnere.
+
+DUTCH
+HEADER: Je programma en voortgang wachten op je
+BODY: Zonder Premium verlies je de programmagenerator, al je voortgang, de herstelkaart, schijven en calculators.
+
+ENGLISH (AUSTRALIA)
+HEADER: Your program and progress are waiting
+BODY: Without Premium you lose the program generator, your full progress, the recovery map, plates and calculators.
+
+ENGLISH (CANADA)
+HEADER: Your program and progress are waiting
+BODY: Without Premium you lose the program generator, your full progress, the recovery map, plates and calculators.
+
+ENGLISH (U.K.)
+HEADER: Your programme and progress are waiting
+BODY: Without Premium you lose the programme generator, your full progress, the recovery map, plates and calculators.
+
+ENGLISH (U.S.)
+HEADER: Your program and progress are waiting
+BODY: Without Premium you lose the program generator, your full progress, the recovery map, plates and calculators.
+
+FRENCH
+HEADER: Ton programme et ta progression t'attendent
+BODY: Sans Premium, tu perds le générateur de programmes, toute ta progression, la carte de récupération, les disques et les calculateurs.
+
+FRENCH (CANADA)
+HEADER: Ton programme et ta progression t'attendent
+BODY: Sans Premium, tu perds le générateur de programmes, toute ta progression, la carte de récupération, les disques et les calculateurs.
+
+GERMAN
+HEADER: Dein Plan und dein Fortschritt warten
+BODY: Ohne Premium verlierst du den Plangenerator, deinen ganzen Fortschritt, die Erholungskarte, Scheiben und Rechner.
+
+HEBREW
+HEADER: התוכנית וההתקדמות שלך מחכות לך
+BODY: בלי Premium תאבד את מחולל התוכניות, את כל ההתקדמות, את מפת ההתאוששות, את הפלטות ואת המחשבונים.
+
+HUNGARIAN
+HEADER: A programod és a fejlődésed vár rád
+BODY: Premium nélkül elveszíted a programgenerátort, a teljes fejlődésedet, a regenerációs térképet, a tárcsákat és a kalkulátorokat.
+
+INDONESIAN
+HEADER: Program dan progresmu menunggumu
+BODY: Tanpa Premium kamu kehilangan pembuat program, progres lengkapmu, peta pemulihan, piringan, dan kalkulator.
+
+ITALIAN
+HEADER: Il tuo programma e i tuoi progressi ti aspettano
+BODY: Senza Premium perdi il generatore di programmi, tutti i tuoi progressi, la mappa del recupero, i dischi e i calcolatori.
+
+JAPANESE
+HEADER: あなたのプログラムと進捗が待っています
+BODY: Premiumがないと、プログラムジェネレーター、すべての進捗、回復マップ、プレートと計算ツールが使えなくなります。
+
+KOREAN
+HEADER: 프로그램과 진행 상황이 기다리고 있어요
+BODY: Premium이 없으면 프로그램 생성기, 전체 진행 상황, 회복 지도, 원판과 계산기를 쓸 수 없어요.
+
+NORWEGIAN
+HEADER: Programmet og fremgangen din venter
+BODY: Uten Premium mister du programgeneratoren, all fremgangen din, restitusjonskartet, skiver og kalkulatorer.
+
+POLISH
+HEADER: Twój plan i postępy czekają
+BODY: Bez Premium tracisz generator planów, pełne postępy, mapę regeneracji, talerze i kalkulatory.
+
+PORTUGUESE (BRAZIL)
+HEADER: Seu programa e seu progresso estão esperando
+BODY: Sem o Premium, você perde o gerador de programas, todo o seu progresso, o mapa de recuperação, as anilhas e as calculadoras.
+
+PORTUGUESE (PORTUGAL)
+HEADER: O seu programa e o seu progresso esperam por si
+BODY: Sem o Premium, perde o gerador de programas, todo o seu progresso, o mapa de recuperação, os discos e as calculadoras.
+
+ROMANIAN
+HEADER: Programul și progresul tău te așteaptă
+BODY: Fără Premium pierzi generatorul de programe, tot progresul, harta de recuperare, discurile și calculatoarele.
+
+SPANISH (MEXICO)
+HEADER: Tu programa y tu progreso te esperan
+BODY: Sin Premium pierdes el generador de programas, todo tu progreso, el mapa de recuperación, los discos y las calculadoras.
+
+SPANISH (SPAIN)
+HEADER: Tu programa y tu progreso te esperan
+BODY: Sin Premium pierdes el generador de programas, todo tu progreso, el mapa de recuperación, los discos y las calculadoras.
+
+SWEDISH
+HEADER: Ditt program och dina framsteg väntar
+BODY: Utan Premium förlorar du programgeneratorn, alla dina framsteg, återhämtningskartan, viktskivor och kalkylatorer.
+
+THAI
+HEADER: โปรแกรมและความก้าวหน้าของคุณรออยู่
+BODY: หากไม่มี Premium คุณจะเสียตัวสร้างโปรแกรม ความก้าวหน้าทั้งหมด แผนที่การฟื้นตัว แผ่นน้ำหนัก และเครื่องคำนวณ
+
+TURKISH
+HEADER: Programın ve ilerlemen seni bekliyor
+BODY: Premium olmadan program oluşturucuyu, tüm ilerlemeni, toparlanma haritasını, plakaları ve hesaplayıcıları kaybedersin.
+
+UKRAINIAN
+HEADER: Твоя програма і прогрес чекають
+BODY: Без Premium ти втрачаєш генератор програм, увесь прогрес, карту відновлення, диски й калькулятори.
+
+VIETNAMESE
+HEADER: Chương trình và tiến độ của bạn đang chờ
+BODY: Không có Premium, bạn sẽ mất tính năng tạo chương trình tự động, toàn bộ tiến độ, bản đồ hồi phục, bánh tạ và công cụ tính.

@@ -5,7 +5,7 @@ the sections they point to.
 
 ## Now
 
-Updated 2026-12-12. Keep this block and Open true with every change.
+Updated 2026-12-14. Keep this block and Open true with every change.
 
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
   1.0.0 (build 326: Forge v0.80.0, all of Group 16 and the owner's
@@ -92,6 +92,11 @@ Updated 2026-12-12. Keep this block and Open true with every change.
   order through Unicode isolates in their ARB files, Arabic dates use
   Western digits, and the charts' date labels stay under their ends
   (Forge v0.118.0).
+  App Store Connect (2026-12-14): billing grace period, win-back offers,
+  accessibility labels, a featuring nomination, iPhone-only availability
+  and the cancel-sheet retention message are set (Feature notes ›
+  Subscription and paywall); Customer Center is on in the app, in no build
+  yet and not tried on a device.
 - **Next**:
   1. Release 1.1.0 once Apple approves it (Open › Waits outside).
   2. Google Play: the review of the closed test (Open › Waits outside),
@@ -100,8 +105,9 @@ Updated 2026-12-12. Keep this block and Open true with every change.
 - **Waits on the owner**: trying Slate+ on the phone; rest alert and rest card on the phone; two playback details to
   draw and ask; real-device checks; the closed test's testers joining once
   it is approved (all under Open).
-- **Waits outside**: App Review of 1.1.0; Google's review of the Play
-  closed test; Apple's verification of the trader status (Open).
+- **Waits outside**: App Review of 1.1.0 and of the cancel-sheet retention
+  message; Google's review of the Play closed test; Apple's verification of
+  the trader status (Open).
 
 ## Product
 
@@ -360,7 +366,9 @@ behaviour and traps are under Feature notes.
   changes nothing, swiped away then back to the app it returns, a press
   with the app killed applies when the app is opened within 4 h
   (`workoutIdleLimit`) and is dropped after; Manage subscription opens
-  the store's page. In the panels: Sync from RevenueCat and the refunds
+  RevenueCat's Customer Center for a subscriber (on since 2026-12-14),
+  its cancel path offering the free month, and the store's page where it
+  cannot show. In the panels: Sync from RevenueCat and the refunds
   and billing issues card.
 - **Firebase custom dimension `obstacle`** (2026-12-11): register the
   `onboarding_obstacle` event's `obstacle` parameter as an event-scoped
@@ -391,7 +399,10 @@ behaviour and traps are under Feature notes.
   listed component (2026-12-03).
 - **Large text beyond Today and Progress** is still unchecked screen by
   screen; the muscle rows that overlapped are fixed (Forge v0.84.0's
-  BandBar).
+  BandBar). Each accessibility feature checked across the common tasks
+  (Larger Text, VoiceOver, Reduced Motion, contrast) can then be added to
+  App Store Connect's accessibility labels, which declare only Dark
+  Interface (Feature notes › Subscription and paywall › App Store listing).
 - **Screens with fuller data** (`tool/seed_demo.dart` fills a dev account):
   Body with several weigh-ins, measurement days and photos; the
   past-workout band's four figures; the Cardio distance tile ("18.4 km" may
@@ -403,9 +414,7 @@ behaviour and traps are under Feature notes.
 - **Animations, rig**: compare with Tripo's rig, only if Blender's weights
   prove too weak.
 - **Legal pages, not verified**: the Cloud Storage bucket's region (the
-  policy says europe-west1); whether App Privacy's 16 types include
-  Advertising Data for Apple Search Ads attribution (Feature notes ›
-  Subscription and paywall).
+  policy says europe-west1).
 - **App Check**, per project: add each debug build's token on dev; watch
   metrics per product, then enforce per product and add
   `enforceAppCheck: true` to the app's callables (Feature notes › Account
@@ -462,12 +471,6 @@ behaviour and traps are under Feature notes.
 - **Subscription trial** not checked: the owner's Apple ID already
   subscribed in the group, and the dev sandbox tester's sign-in looped after
   the verification code (2026-11-24).
-- **RevenueCat dashboard**: enable Customer Center (Pro plan, free below
-  2.5k USD monthly revenue), set its accent to the app's, map both products
-  to their promotional offer on the Cancel path; then an agent passes
-  `customerCenter: true` to `PurchasesModule`
-  (`lib/features/subscription/subscription_module.dart`), until which
-  Manage subscription opens the store's page.
 - **Workout on the lock screen (iOS)**: on a phone (2026-11-30) the rest
   stayed at 0:00 and its notification did not come; both were changed the
   same day and wait for a phone check, as does the rest card's new layout
@@ -508,8 +511,9 @@ behaviour and traps are under Feature notes.
 - **Google's review of the Play closed test** (sent 2026-12-01): the alpha
   rollout of 326 and the first App content declarations, store listing
   and store settings. Record the result here and in Now.
-- **Win-back offers**: the subscriptions are approved (2026-12-12); one
-  per plan (Feature notes › Subscription and paywall › Win-back offer).
+- **App Review of the cancel-sheet retention message** (sent 2026-12-14,
+  its own submission; Feature notes › Subscription and paywall › Manage
+  subscription).
 - **Android, unchecked**: what the emulator could not show (Feature notes ›
   App shell, settings and onboarding › Android) waits for a real Android
   phone, at the latest the closed test's.
@@ -1030,8 +1034,8 @@ Looks and screen text are in the studio and ARB files.
     it. Apple Ads ad groups must not use age or gender targeting (Apple
     returns no attribution for them).
   - App Store privacy (before release, with the labels in Open questions):
-    App Privacy gets Usage Data › Advertising Data, linked to the user,
-    purposes Analytics and App Functionality, not tracking; no ATT prompt,
+    App Privacy has Usage Data › Advertising Data, linked to the user,
+    purposes Analytics and Product Personalization, not tracking; no ATT prompt,
     no `NSUserTrackingUsageDescription`, privacy manifest unchanged
     (AdServices is not a required-reason API). Privacy policy should say
     Apple Search Ads installs are recognised to choose the subscription
@@ -1080,19 +1084,28 @@ Looks and screen text are in the studio and ARB files.
   eligible); buying applies it. Others and Android see the paywall
   unchanged. Fake store offers it once the subscription ended ("End
   subscription now (win-back)" row).
-  - Not created in App Store Connect yet: refused until the subscriptions
-    are approved (STATE_ERROR.NON_APPROVED_SUBSCRIPTION). After first
-    approval create one per plan: 1 month free, eligibility paid ≥1 month
-    and lapsed 1-12 months, no wait between offers, priority high, not
-    promoted on the App Store.
-- **Manage subscription**: opens the store's manage page; if that fails, a
-  snackbar. Customer Center is not set up in RevenueCat yet, so
-  `PurchasesModule` keeps `customerCenter` false (Open › Waits on the owner
-  › RevenueCat dashboard). Once it is, on iOS RevenueCat's Customer Center
-  (themed in the dashboard) shows instead, its cancel path first offering
-  the "1 month free" promotional offer; a claimed month or change arrives
-  via the entitlement stream; where it cannot show (fake store, error) and
-  on Android the store's page still opens.
+  - App Store Connect (2026-12-14, live two days later): `winback_1m_free`
+    (monthly) and `winback_1m_free_yearly` (yearly), 1 month free in all
+    175 territories, eligibility paid ≥1 month and lapsed 1-12 months, no
+    wait between offers, priority high, not promoted on the App Store. The
+    API refuses one before the subscription is approved and one starting
+    sooner than two days ahead.
+- **Manage subscription**: RevenueCat's Customer Center (`customerCenter:
+  true` since 2026-12-14), set up in its dashboard: the app's accent in
+  light and dark, and the cancel path's feedback survey offering
+  "Cancellation Retention Discount", the "1 month free" promotional offer
+  of each plan (`retention_1m_free`, `retention_1m_free_yearly`). A claimed
+  month or change arrives via the entitlement stream; where it cannot show
+  (fake store, error) and on Android the store's manage page opens; if that
+  fails, a snackbar.
+  - Cancelling from the App Store's own subscription page shows Apple's
+    retention message "Cancel: 1 month free" (the owner chose both,
+    2026-12-14): its header and body per locale are
+    `store/app_store_retention_message.txt`, no image; each plan offers its
+    retention offer `cancel_sheet_1m_free_monthly` /
+    `cancel_sheet_1m_free_yearly` (1 month free, paid ≥1 month, 12 months
+    between offers, 175 territories). Created on the App Store Connect
+    website; sent to App Review 2026-12-14.
 - **Paywall A/B/C test** (Remote Config + A/B Testing, `forge_remote_config`):
   string `paywall_layout` = `a` (list), `b` (cards), `c` (one plan); default
   `b`, empty or unknown = B (Forge's `paywallLayoutDefault`). Every arm
@@ -1137,6 +1150,10 @@ Looks and screen text are in the studio and ARB files.
   sandbox and production → prod (TestFlight and App Review buy in the
   sandbox with prod builds; each project skips unknown uids), each with its
   own `REVENUECAT_WEBHOOK_AUTHORIZATION`. TestFlight internal group "Team".
+  Billing grace period 16 days for all renewals, sandbox too (2026-12-14).
+  The owner's picks (2026-12-14): Family Sharing off (Apple cannot turn it
+  off again), no "Monthly with a 12-Month Commitment" plan, multiseat
+  purchases allowed (Apple's default).
   Google Play: the same product ids, each with one base plan (`monthly`
   P1M, `yearly` P1Y, 7-day grace period), prices converted from USD by Play
   for 174 regions, and on `yearly` the offer `free-trial` (7 days, users who
@@ -1165,10 +1182,17 @@ Looks and screen text are in the studio and ARB files.
   and sandbox) go to RevenueCat.
   1.0.0 is sold in US, UK, Canada, Australia, New Zealand and Ireland
   (Ireland sells nothing before the trader status) until the countries of
-  Decisions › Countries are entered; iPhone only. The next
+  Decisions › Countries are entered; iPhone only: availability on Apple
+  silicon Macs and Vision Pro is off (2026-12-14). The next
   version's listing is `store/app_store_en.txt` (name "GetWorkout:
   Fitness & Gym Plan") with the screenshots of
-  `design/canvas/store-screenshots-next.html`.
+  `design/canvas/store-screenshots-next.html`; the fifteen languages added
+  2026-12-12 show the English screenshots (the owner's pick, 2026-12-14).
+  Accessibility labels (iPhone, published 2026-12-14): Dark Interface only,
+  the one feature checked across the app (Open › An agent can do now,
+  large text). Featuring nomination "GetWorkout 1.1: a fitting program, in
+  24 languages" (app enhancements, iPhone, publishing three days after it)
+  sent 2026-12-14.
 - **App Store submission**: 1.0.0 with both subscriptions, manual release;
   free, content rights "no third-party content", regulated medical device
   "No". The medical device declaration and attaching an app's first
