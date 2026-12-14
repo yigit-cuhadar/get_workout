@@ -84,6 +84,10 @@ void main() {
       ],
     );
     addTearDown(router.dispose);
+    // A phone: wider, the page puts the ways in beside the active program.
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: [
