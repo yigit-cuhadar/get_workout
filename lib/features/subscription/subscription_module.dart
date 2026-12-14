@@ -131,12 +131,12 @@ class SubscriptionModule implements FeatureModule {
 
   @override
   void register(GetIt sl) {
-    // Without `customerCenter: true` Manage subscription opens the store's
-    // page; it is turned on with Customer Center's setup in RevenueCat
-    // (SPEC › Open › Waits on the owner).
+    // Customer Center is set up in RevenueCat's dashboard (Feature notes ›
+    // Subscription and paywall › Manage subscription).
     PurchasesModule(
       entitlementId: premiumEntitlementId,
       backend: backend,
+      customerCenter: true,
     ).register(sl);
     sl
       ..registerLazySingleton(
