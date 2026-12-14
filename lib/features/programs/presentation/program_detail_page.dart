@@ -98,21 +98,23 @@ class _ProgramDetailPageState extends State<ProgramDetailPage> {
         final l10n = AppLocalizations.of(context);
         return Scaffold(
           appBar: const ForgeAppBar(title: ''),
-          body: switch (state.status) {
-            ProgramListStatus.failure => ErrorView(
-              title: l10n.programsLoadFailedTitle,
-              message: l10n.loadFailedDetail,
-              retryLabel: l10n.retry,
-              onRetry: context.read<ProgramListCubit>().retry,
-            ),
-            ProgramListStatus.ready when !_waiting => EmptyView(
-              message: l10n.programNotFound,
-            ),
-            _ => const SingleChildScrollView(
-              padding: EdgeInsets.all(Gap.md),
-              child: LoadingView(),
-            ),
-          },
+          body: PageBody(
+            child: switch (state.status) {
+              ProgramListStatus.failure => ErrorView(
+                title: l10n.programsLoadFailedTitle,
+                message: l10n.loadFailedDetail,
+                retryLabel: l10n.retry,
+                onRetry: context.read<ProgramListCubit>().retry,
+              ),
+              ProgramListStatus.ready when !_waiting => EmptyView(
+                message: l10n.programNotFound,
+              ),
+              _ => const SingleChildScrollView(
+                padding: EdgeInsets.all(Gap.md),
+                child: LoadingView(),
+              ),
+            },
+          ),
         );
       },
     ),
@@ -177,36 +179,38 @@ class _ProgramDetailView extends StatelessWidget {
               ),
             ],
           ),
-          body: ListView(
-            padding: const EdgeInsets.all(Gap.md),
-            children: [
-              _Band(
-                program: program,
-                list: list,
-                busy: state.isBusy,
-                actions: actions,
-              ),
-              // While the premium status of a premium copy is unknown, the
-              // card waits too.
-              if (list.access(program) != ProgramAccess.waiting) ...[
-                const SizedBox(height: Gap.sm),
-                ProgramVolumeSection(
+          body: PageBody(
+            child: ListView(
+              padding: const EdgeInsets.all(Gap.md),
+              children: [
+                _Band(
                   program: program,
-                  daysAWeek: list.daysAWeek(program),
-                  onOpen: () => context.go(Routes.programVolume(program.id!)),
-                  onUnlock: list.premium == false
-                      ? () => unawaited(premium.showMuscleVolume(context))
-                      : null,
+                  list: list,
+                  busy: state.isBusy,
+                  actions: actions,
+                ),
+                // While the premium status of a premium copy is unknown, the
+                // card waits too.
+                if (list.access(program) != ProgramAccess.waiting) ...[
+                  const SizedBox(height: Gap.sm),
+                  ProgramVolumeSection(
+                    program: program,
+                    daysAWeek: list.daysAWeek(program),
+                    onOpen: () => context.go(Routes.programVolume(program.id!)),
+                    onUnlock: list.premium == false
+                        ? () => unawaited(premium.showMuscleVolume(context))
+                        : null,
+                  ),
+                ],
+                ProgramDaysHeader(l10n.programDays),
+                _Days(
+                  program: program,
+                  // Where the user is in the program; the start of one not
+                  // running.
+                  open: active == null ? 0 : list.nextDayIndex,
                 ),
               ],
-              ProgramDaysHeader(l10n.programDays),
-              _Days(
-                program: program,
-                // Where the user is in the program; the start of one not
-                // running.
-                open: active == null ? 0 : list.nextDayIndex,
-              ),
-            ],
+            ),
           ),
         );
       },

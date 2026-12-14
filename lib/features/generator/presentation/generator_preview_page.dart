@@ -108,74 +108,76 @@ class _PreviewView extends StatelessWidget {
         );
         return Scaffold(
           appBar: ForgeAppBar(title: l10n.generatorPreviewTitle),
-          body: switch (state.status) {
-            // The rows need the library to be named.
-            PreviewStatus.building ||
-            PreviewStatus.ready when state.libraryFailed => ListView(
-              padding: padding,
-              children: [
-                ErrorView(
-                  title: l10n.libraryLoadFailed,
-                  message: l10n.loadFailedDetail,
-                  retryLabel: l10n.retry,
-                  onRetry: cubit.retryLibrary,
-                  card: true,
-                ),
-              ],
-            ),
-            PreviewStatus.building => ListView(
-              padding: padding,
-              children: [
-                SurfaceCard(
-                  child: WorkingView(
-                    title: l10n.generatorBuildingTitle,
-                    message: l10n.generatorBuilding(
-                      answers.daysPerWeek,
-                      answers.sessionMinutes,
+          body: PageBody(
+            child: switch (state.status) {
+              // The rows need the library to be named.
+              PreviewStatus.building ||
+              PreviewStatus.ready when state.libraryFailed => ListView(
+                padding: padding,
+                children: [
+                  ErrorView(
+                    title: l10n.libraryLoadFailed,
+                    message: l10n.loadFailedDetail,
+                    retryLabel: l10n.retry,
+                    onRetry: cubit.retryLibrary,
+                    card: true,
+                  ),
+                ],
+              ),
+              PreviewStatus.building => ListView(
+                padding: padding,
+                children: [
+                  SurfaceCard(
+                    child: WorkingView(
+                      title: l10n.generatorBuildingTitle,
+                      message: l10n.generatorBuilding(
+                        answers.daysPerWeek,
+                        answers.sessionMinutes,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-            PreviewStatus.offline => error(
-              l10n.offlineTitle,
-              l10n.generatorOffline,
-            ),
-            PreviewStatus.notPremium => error(
-              l10n.generatorNotPremiumTitle,
-              l10n.generatorNotPremium,
-            ),
-            PreviewStatus.unavailable => error(
-              l10n.generatorUnavailableTitle,
-              l10n.generatorUnavailable,
-            ),
-            PreviewStatus.failure => error(
-              l10n.generatorFailed,
-              l10n.loadFailedDetail,
-            ),
-            PreviewStatus.noProgram => ListView(
-              padding: padding,
-              children: [
-                EmptyView(
-                  icon: ForgeIcons.info,
-                  message: l10n.generatorNoProgram,
-                  actions: [
-                    ForgeButton(
-                      label: l10n.generatorChangeAnswers,
-                      variant: ForgeButtonVariant.secondary,
-                      onPressed: () => context.pop(),
-                    ),
-                  ],
-                  card: true,
-                ),
-              ],
-            ),
-            PreviewStatus.ready => _Program(
-              program: program!,
-              answers: answers,
-              state: state,
-            ),
-          },
+                ],
+              ),
+              PreviewStatus.offline => error(
+                l10n.offlineTitle,
+                l10n.generatorOffline,
+              ),
+              PreviewStatus.notPremium => error(
+                l10n.generatorNotPremiumTitle,
+                l10n.generatorNotPremium,
+              ),
+              PreviewStatus.unavailable => error(
+                l10n.generatorUnavailableTitle,
+                l10n.generatorUnavailable,
+              ),
+              PreviewStatus.failure => error(
+                l10n.generatorFailed,
+                l10n.loadFailedDetail,
+              ),
+              PreviewStatus.noProgram => ListView(
+                padding: padding,
+                children: [
+                  EmptyView(
+                    icon: ForgeIcons.info,
+                    message: l10n.generatorNoProgram,
+                    actions: [
+                      ForgeButton(
+                        label: l10n.generatorChangeAnswers,
+                        variant: ForgeButtonVariant.secondary,
+                        onPressed: () => context.pop(),
+                      ),
+                    ],
+                    card: true,
+                  ),
+                ],
+              ),
+              PreviewStatus.ready => _Program(
+                program: program!,
+                answers: answers,
+                state: state,
+              ),
+            },
+          ),
           // Off while the program is being built, and Regenerate while it
           // is saved.
           bottomNavigationBar: switch (state.status) {

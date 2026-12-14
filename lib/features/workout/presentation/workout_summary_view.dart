@@ -151,78 +151,85 @@ class _WorkoutSummaryViewState extends State<WorkoutSummaryView> {
               ),
           ],
         ),
-        body: ListView(
-          padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
-          children: [
-            FeaturedCard(
-              form: FeaturedCardForm.block,
-              eyebrow: l10n.summaryDoneOn(date.format(workout.startedAt)),
-              title: day,
-              note: compare.isEmpty ? null : compare.join(' · '),
-              stats: _stats(l10n, summary, date),
-            ),
-            const SizedBox(height: 10),
-            if (summary.records.isEmpty)
-              RecordList.message(
-                message: switch (summary) {
-                  WorkoutSummary(firstWorkout: true) =>
-                    l10n.summaryFirstRecords,
-                  WorkoutSummary(:final closest?) =>
-                    '${l10n.summaryNoRecords} '
-                        '${l10n.summaryClosest(closest.name, l10n.liftedWeightText(closest.kg, unit))}',
-                  _ => l10n.summaryNoRecords,
-                },
-              )
-            else
-              RecordList(
-                records: [
-                  for (final record in summary.records)
-                    RecordItem(
-                      name: record.name,
-                      detail: [
-                        for (final kind in record.kinds) l10n.recordName(kind),
-                      ].join(' · '),
-                      value: l10n.setText(record.set, record.loggingType, unit),
-                      gain: _gain(l10n, record, unit),
+        body: PageBody(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
+            children: [
+              FeaturedCard(
+                form: FeaturedCardForm.block,
+                eyebrow: l10n.summaryDoneOn(date.format(workout.startedAt)),
+                title: day,
+                note: compare.isEmpty ? null : compare.join(' · '),
+                stats: _stats(l10n, summary, date),
+              ),
+              const SizedBox(height: 10),
+              if (summary.records.isEmpty)
+                RecordList.message(
+                  message: switch (summary) {
+                    WorkoutSummary(firstWorkout: true) =>
+                      l10n.summaryFirstRecords,
+                    WorkoutSummary(:final closest?) =>
+                      '${l10n.summaryNoRecords} '
+                          '${l10n.summaryClosest(closest.name, l10n.liftedWeightText(closest.kg, unit))}',
+                    _ => l10n.summaryNoRecords,
+                  },
+                )
+              else
+                RecordList(
+                  records: [
+                    for (final record in summary.records)
+                      RecordItem(
+                        name: record.name,
+                        detail: [
+                          for (final kind in record.kinds)
+                            l10n.recordName(kind),
+                        ].join(' · '),
+                        value: l10n.setText(
+                          record.set,
+                          record.loggingType,
+                          unit,
+                        ),
+                        gain: _gain(l10n, record, unit),
+                      ),
+                  ],
+                ),
+              if (summary.muscleSets.values.any((sets) => sets > 0)) ...[
+                const SizedBox(height: 10),
+                WorkedMuscles(
+                  model: model,
+                  sets: summary.muscleSets,
+                  title: l10n.summaryWorkedToday,
+                ),
+              ],
+              if (workout.exercises.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                SetTableList(
+                  title: l10n.summaryYourSets,
+                  tables: exerciseSetTables(
+                    l10n,
+                    workout.exercises,
+                    (i, group) => ExerciseSetTable(
+                      exercise: workout.exercises[i],
+                      group: group,
                     ),
-                ],
-              ),
-            if (summary.muscleSets.values.any((sets) => sets > 0)) ...[
-              const SizedBox(height: 10),
-              WorkedMuscles(
-                model: model,
-                sets: summary.muscleSets,
-                title: l10n.summaryWorkedToday,
-              ),
-            ],
-            if (workout.exercises.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              SetTableList(
-                title: l10n.summaryYourSets,
-                tables: exerciseSetTables(
-                  l10n,
-                  workout.exercises,
-                  (i, group) => ExerciseSetTable(
-                    exercise: workout.exercises[i],
-                    group: group,
                   ),
                 ),
-              ),
-            ],
-            if (summary.programUnknown) ...[
-              const SizedBox(height: 10),
-              NoticeBanner(
-                icon: ForgeIcons.info,
-                title: l10n.summaryProgramNotUpdated,
-                message: l10n.workoutProgramUnknown,
-                action: ForgeButton(
-                  label: l10n.summaryOpenPrograms,
-                  variant: ForgeButtonVariant.secondary,
-                  onPressed: () => _leave(() => context.go(Routes.programs)),
+              ],
+              if (summary.programUnknown) ...[
+                const SizedBox(height: 10),
+                NoticeBanner(
+                  icon: ForgeIcons.info,
+                  title: l10n.summaryProgramNotUpdated,
+                  message: l10n.workoutProgramUnknown,
+                  action: ForgeButton(
+                    label: l10n.summaryOpenPrograms,
+                    variant: ForgeButtonVariant.secondary,
+                    onPressed: () => _leave(() => context.go(Routes.programs)),
+                  ),
                 ),
-              ),
+              ],
             ],
-          ],
+          ),
         ),
         bottomNavigationBar: secondary == null
             ? ForgeBottomActionBar(primary: done)

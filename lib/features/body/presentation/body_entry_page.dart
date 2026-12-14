@@ -45,19 +45,21 @@ class StoredEntry extends StatelessWidget {
         final l10n = AppLocalizations.of(context);
         return Scaffold(
           appBar: AppBar(title: Text(title)),
-          body: switch (state.status) {
-            BodyListStatus.loading => const LoadingView(),
-            BodyListStatus.failure => ErrorView(
-              title: l10n.bodyLoadFailed,
-              message: l10n.loadFailedDetail,
-              retryLabel: l10n.retry,
-              onRetry: context.read<BodyListCubit>().retry,
-            ),
-            BodyListStatus.ready => EmptyView(
-              title: l10n.bodyNotFoundTitle,
-              message: l10n.bodyNotFound,
-            ),
-          },
+          body: PageBody(
+            child: switch (state.status) {
+              BodyListStatus.loading => const LoadingView(),
+              BodyListStatus.failure => ErrorView(
+                title: l10n.bodyLoadFailed,
+                message: l10n.loadFailedDetail,
+                retryLabel: l10n.retry,
+                onRetry: context.read<BodyListCubit>().retry,
+              ),
+              BodyListStatus.ready => EmptyView(
+                title: l10n.bodyNotFoundTitle,
+                message: l10n.bodyNotFound,
+              ),
+            },
+          ),
         );
       },
     ),
@@ -145,70 +147,72 @@ class _EntryViewState extends State<_EntryView> {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(Gap.md),
-        children: [
-          ListRowCard(
-            children: [
-              ListRow(
-                title: l10n.bodyWeightTitle,
-                value: weight == null
-                    ? l10n.bodyNoValue
-                    : l10n.bodyWeight(weight, settings.weightUnit),
-                dataValue: true,
-              ),
-              if (entry.isWeightOnly)
+      body: PageBody(
+        child: ListView(
+          padding: const EdgeInsets.all(Gap.md),
+          children: [
+            ListRowCard(
+              children: [
                 ListRow(
-                  title: l10n.bodyDate,
-                  value: dayTimeText(context, entry.date),
+                  title: l10n.bodyWeightTitle,
+                  value: weight == null
+                      ? l10n.bodyNoValue
+                      : l10n.bodyWeight(weight, settings.weightUnit),
                   dataValue: true,
                 ),
-              if (bodyFat != null)
-                ListRow(
-                  title: l10n.bodyFatTitle,
-                  value: l10n.bodyFat(bodyFat),
-                  dataValue: true,
-                ),
-              for (final group in pairedMeasurements(
-                entry.measurements.keys.toSet(),
-              ))
-                ListRow(
-                  title: l10n.measurementGroupName(group),
-                  value: switch (group) {
-                    [final left, final right] => l10n.bodyPair(
-                      length(left),
-                      length(right),
-                    ),
-                    _ => length(group.single),
-                  },
-                  dataValue: true,
-                ),
-            ],
-          ),
-          if (comparable) ...[
-            const SizedBox(height: Gap.md),
-            ForgeButton(
-              label: l10n.bodyCompare,
-              leadingIcon: ForgeIcons.compare,
-              variant: ForgeButtonVariant.secondary,
-              onPressed: _deleting
-                  ? null
-                  : () => context.go(Routes.bodyEntryCompare(entry.id)),
-            ),
-          ],
-          if (entry.photos.isNotEmpty) ...[
-            const SizedBox(height: Gap.md),
-            PhotoRows([
-              for (final pose in PhotoPose.values)
-                if (entry.photos[pose] case final path?)
-                  BodyPhoto(
-                    file: files[path],
-                    label: l10n.poseName(pose),
-                    missingText: l10n.bodyPhotoMissing,
+                if (entry.isWeightOnly)
+                  ListRow(
+                    title: l10n.bodyDate,
+                    value: dayTimeText(context, entry.date),
+                    dataValue: true,
                   ),
-            ]),
+                if (bodyFat != null)
+                  ListRow(
+                    title: l10n.bodyFatTitle,
+                    value: l10n.bodyFat(bodyFat),
+                    dataValue: true,
+                  ),
+                for (final group in pairedMeasurements(
+                  entry.measurements.keys.toSet(),
+                ))
+                  ListRow(
+                    title: l10n.measurementGroupName(group),
+                    value: switch (group) {
+                      [final left, final right] => l10n.bodyPair(
+                        length(left),
+                        length(right),
+                      ),
+                      _ => length(group.single),
+                    },
+                    dataValue: true,
+                  ),
+              ],
+            ),
+            if (comparable) ...[
+              const SizedBox(height: Gap.md),
+              ForgeButton(
+                label: l10n.bodyCompare,
+                leadingIcon: ForgeIcons.compare,
+                variant: ForgeButtonVariant.secondary,
+                onPressed: _deleting
+                    ? null
+                    : () => context.go(Routes.bodyEntryCompare(entry.id)),
+              ),
+            ],
+            if (entry.photos.isNotEmpty) ...[
+              const SizedBox(height: Gap.md),
+              PhotoRows([
+                for (final pose in PhotoPose.values)
+                  if (entry.photos[pose] case final path?)
+                    BodyPhoto(
+                      file: files[path],
+                      label: l10n.poseName(pose),
+                      missingText: l10n.bodyPhotoMissing,
+                    ),
+              ]),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

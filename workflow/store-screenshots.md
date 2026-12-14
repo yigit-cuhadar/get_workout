@@ -63,6 +63,36 @@ screenshot, since longer languages wrap.
    app's own model behind the `benchm` figure.
 9. `python3 tool/store/feature.py <lang>` for the Play feature graphic.
 
+## iPhone Duo
+
+Five 2853x2007 screenshots of the unfolded inner screen in landscape
+(App Store Connect's `APP_IPHONE_DUO` display type), English only for
+now: today, benchm, logger, plan, strength, with the iPhone set's
+captions. `design/canvas/store-screenshots-duo.html` shows them.
+
+| Path | Holds |
+|---|---|
+| `store/screenshots/captures_duo/<lang>/` | Inner-screen captures, 2853x2007: `today`, `exercise_bench`, `logger`, `program` (the Programs tab), `progress` (the Progress tab) |
+| `store/screenshots/<lang>/duo/` | The finished screenshots, `NN_<screen>.png` |
+| `tool/store/compose_duo.py` | Captures + captions → finished screenshots; fills the status column at the right edge with the page's ground and draws its own status pill |
+
+1. On the iPhone Duo simulator, onboarding and `prep_user.sh` as steps
+   1–6 above (in the closed posture; tap points differ from the iPhone
+   17's, so check them on a screenshot), then open it (`set_posture
+   open`). A first open can stay black: close and open again.
+2. `xcrun simctl io <udid> screenshot` takes the outer screen. Take the
+   inner one by its display: `xcrun simctl io <udid> enumerate` lists the
+   port whose default size is 2007x2853; pass its UUID as `--display`.
+3. Captures, each tip dismissed: `today` (Today); `program` (Programs);
+   `progress` (Progress); `exercise_bench` (Exercises, search, Barbell
+   Bench Press, then the play button of "Flaring the elbows" so the
+   model marks it); `logger` (Today, Start, "Not now" to the rest alert,
+   both warm-ups logged).
+4. `python3 tool/store/compose_duo.py <lang>` and look at all five.
+5. Upload to the editable version, once there is one:
+   `tools/asc_screenshots.py <app id> APP_IPHONE_DUO en-US
+   apps/get_workout/store/screenshots/en/duo/*.png` from the forge root.
+
 ## Afterwards
 
 Put the simulator's language back, delete `build/` and the worktree's

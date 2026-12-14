@@ -135,27 +135,29 @@ class _BuilderView extends StatelessWidget {
                     ),
                 ],
               ),
-              body: switch (state.status) {
-                ProgramBuilderStatus.notFound => EmptyView(
-                  message: l10n.programNotFound,
-                ),
-                ProgramBuilderStatus.loadFailed => ErrorView(
-                  title: l10n.programsLoadFailedTitle,
-                  message: l10n.loadFailedDetail,
-                  retryLabel: l10n.retry,
-                  onRetry: cubit.load,
-                ),
-                _ => switch (catalogue) {
-                  CatalogueFailed() => ErrorView(
-                    title: l10n.libraryLoadFailed,
+              body: PageBody(
+                child: switch (state.status) {
+                  ProgramBuilderStatus.notFound => EmptyView(
+                    message: l10n.programNotFound,
+                  ),
+                  ProgramBuilderStatus.loadFailed => ErrorView(
+                    title: l10n.programsLoadFailedTitle,
                     message: l10n.loadFailedDetail,
                     retryLabel: l10n.retry,
-                    onRetry: context.read<ExerciseCatalogueCubit>().retry,
+                    onRetry: cubit.load,
                   ),
-                  _ when !ready => const _Skeleton(),
-                  _ => _Form(picker: picker),
+                  _ => switch (catalogue) {
+                    CatalogueFailed() => ErrorView(
+                      title: l10n.libraryLoadFailed,
+                      message: l10n.loadFailedDetail,
+                      retryLabel: l10n.retry,
+                      onRetry: context.read<ExerciseCatalogueCubit>().retry,
+                    ),
+                    _ when !ready => const _Skeleton(),
+                    _ => _Form(picker: picker),
+                  },
                 },
-              },
+              ),
             ),
           );
         },

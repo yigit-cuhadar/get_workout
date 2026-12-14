@@ -80,16 +80,18 @@ class _CardioListViewState extends State<_CardioListView> {
       },
       builder: (context, state) => Scaffold(
         appBar: ForgeAppBar(title: l10n.cardioTitle),
-        body: switch (state.status) {
-          CardioListStatus.loading => const _Loading(),
-          CardioListStatus.failure => ErrorView(
-            title: l10n.cardioLoadFailed,
-            message: l10n.loadFailedDetail,
-            retryLabel: l10n.retry,
-            onRetry: _cubit.retry,
-          ),
-          CardioListStatus.ready => _Sessions(state),
-        },
+        body: PageBody(
+          child: switch (state.status) {
+            CardioListStatus.loading => const _Loading(),
+            CardioListStatus.failure => ErrorView(
+              title: l10n.cardioLoadFailed,
+              message: l10n.loadFailedDetail,
+              retryLabel: l10n.retry,
+              onRetry: _cubit.retry,
+            ),
+            CardioListStatus.ready => _Sessions(state),
+          },
+        ),
         bottomNavigationBar: state.status == CardioListStatus.ready
             ? ForgeBottomActionBar(
                 primary: ForgeButton(

@@ -117,44 +117,48 @@ class _BodyViewState extends State<_BodyView> {
       },
       child: Scaffold(
         appBar: ForgeAppBar(title: l10n.bodyTitle),
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, 0),
-              child: ForgeSegmentedControl<bool>(
-                segments: [
-                  ForgeSegment(value: false, label: l10n.bodyOverview),
-                  ForgeSegment(value: true, label: l10n.bodyCompare),
-                ],
-                selected: _compare,
-                onChanged: _show,
+        body: PageBody(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, 0),
+                child: ForgeSegmentedControl<bool>(
+                  segments: [
+                    ForgeSegment(value: false, label: l10n.bodyOverview),
+                    ForgeSegment(value: true, label: l10n.bodyCompare),
+                  ],
+                  selected: _compare,
+                  onChanged: _show,
+                ),
               ),
-            ),
-            Expanded(
-              child: BlocBuilder<BodyListCubit, BodyListState>(
-                builder: (context, state) => switch (state.status) {
-                  BodyListStatus.ready when state.entries.isEmpty =>
-                    const _Empty(),
-                  _ when _compare => const MeasurementComparison(compare: true),
-                  BodyListStatus.loading => const _OverviewLoading(),
-                  BodyListStatus.failure => ListView(
-                    padding: const EdgeInsets.all(Gap.md),
-                    children: [
-                      ErrorView(
-                        title: l10n.bodyLoadFailed,
-                        message: l10n.loadFailedDetail,
-                        retryLabel: l10n.retry,
-                        onRetry: context.read<BodyListCubit>().retry,
-                        card: true,
-                      ),
-                    ],
-                  ),
-                  BodyListStatus.ready => _Overview(state),
-                },
+              Expanded(
+                child: BlocBuilder<BodyListCubit, BodyListState>(
+                  builder: (context, state) => switch (state.status) {
+                    BodyListStatus.ready when state.entries.isEmpty =>
+                      const _Empty(),
+                    _ when _compare => const MeasurementComparison(
+                      compare: true,
+                    ),
+                    BodyListStatus.loading => const _OverviewLoading(),
+                    BodyListStatus.failure => ListView(
+                      padding: const EdgeInsets.all(Gap.md),
+                      children: [
+                        ErrorView(
+                          title: l10n.bodyLoadFailed,
+                          message: l10n.loadFailedDetail,
+                          retryLabel: l10n.retry,
+                          onRetry: context.read<BodyListCubit>().retry,
+                          card: true,
+                        ),
+                      ],
+                    ),
+                    BodyListStatus.ready => _Overview(state),
+                  },
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

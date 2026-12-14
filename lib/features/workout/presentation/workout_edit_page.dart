@@ -139,28 +139,30 @@ class _EditView extends StatelessWidget {
                     ),
                 ],
               ),
-              body: switch (state.status) {
-                WorkoutEditStatus.missing => EmptyView(
-                  message: l10n.historyNotFound,
-                ),
-                WorkoutEditStatus.syncing => EmptyView(
-                  message: l10n.historySyncing,
-                ),
-                WorkoutEditStatus.failure => ErrorView(
-                  title: l10n.historyLoadFailed,
-                  message: l10n.loadFailedDetail,
-                  retryLabel: l10n.retry,
-                  onRetry: cubit.retry,
-                ),
-                _ when !editing => const LoadingView(),
-                _ => Column(
-                  children: [
-                    if (state.status != WorkoutEditStatus.editing)
-                      Progress.indeterminate(label: l10n.workoutSaving),
-                    Expanded(child: _Form(state, routes)),
-                  ],
-                ),
-              },
+              body: PageBody(
+                child: switch (state.status) {
+                  WorkoutEditStatus.missing => EmptyView(
+                    message: l10n.historyNotFound,
+                  ),
+                  WorkoutEditStatus.syncing => EmptyView(
+                    message: l10n.historySyncing,
+                  ),
+                  WorkoutEditStatus.failure => ErrorView(
+                    title: l10n.historyLoadFailed,
+                    message: l10n.loadFailedDetail,
+                    retryLabel: l10n.retry,
+                    onRetry: cubit.retry,
+                  ),
+                  _ when !editing => const LoadingView(),
+                  _ => Column(
+                    children: [
+                      if (state.status != WorkoutEditStatus.editing)
+                        Progress.indeterminate(label: l10n.workoutSaving),
+                      Expanded(child: _Form(state, routes)),
+                    ],
+                  ),
+                },
+              ),
             ),
           );
         },

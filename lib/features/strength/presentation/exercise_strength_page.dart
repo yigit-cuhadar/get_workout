@@ -74,56 +74,63 @@ class _StrengthView extends StatelessWidget {
       listener: (_, settings) => cubit.setUnit(settings.settings.weightUnit),
       child: Scaffold(
         appBar: ForgeAppBar(title: l10n.strengthTitle),
-        body: ListView(
-          padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
-          children: [
-            for (final part in [
-              ListRowCard(
-                children: [
-                  ListRow(
-                    title: l10n.strengthExercise,
-                    value: removed ? l10n.strengthRemovedExercise : name ?? '',
-                    end: ListRowEnd.chevron,
-                    onTap: () => _pickExercise(context),
-                  ),
-                ],
-              ),
-              ...switch (state.status) {
-                ExerciseStrengthStatus.loading => [
-                  Chart.loading(title: l10n.strengthChartTitle),
-                  ListRowCard(
-                    children: [
-                      for (var i = 0; i < _loadingRows; i++)
-                        ListRow.loading(index: i),
-                    ],
-                  ),
-                ],
-                ExerciseStrengthStatus.failure => [
-                  ErrorView(
-                    title: l10n.strengthLoadFailed,
-                    message: l10n.loadFailedDetail,
-                    retryLabel: l10n.retry,
-                    onRetry: cubit.retry,
-                  ),
-                ],
-                ExerciseStrengthStatus.ready when !state.trained => [
-                  EmptyView(
-                    title: name == null
-                        ? l10n.strengthNoSessionsYet
-                        : l10n.strengthNoSessions(name),
-                    message: l10n.strengthNotDone,
-                  ),
-                ],
-                ExerciseStrengthStatus.ready => _strength(
-                  context,
-                  state,
-                  exercise: exercise,
-                  name: name,
+        body: PageBody(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
+            children: [
+              for (final part in [
+                ListRowCard(
+                  children: [
+                    ListRow(
+                      title: l10n.strengthExercise,
+                      value: removed
+                          ? l10n.strengthRemovedExercise
+                          : name ?? '',
+                      end: ListRowEnd.chevron,
+                      onTap: () => _pickExercise(context),
+                    ),
+                  ],
                 ),
-              },
-            ])
-              Padding(padding: const EdgeInsets.only(bottom: 10), child: part),
-          ],
+                ...switch (state.status) {
+                  ExerciseStrengthStatus.loading => [
+                    Chart.loading(title: l10n.strengthChartTitle),
+                    ListRowCard(
+                      children: [
+                        for (var i = 0; i < _loadingRows; i++)
+                          ListRow.loading(index: i),
+                      ],
+                    ),
+                  ],
+                  ExerciseStrengthStatus.failure => [
+                    ErrorView(
+                      title: l10n.strengthLoadFailed,
+                      message: l10n.loadFailedDetail,
+                      retryLabel: l10n.retry,
+                      onRetry: cubit.retry,
+                    ),
+                  ],
+                  ExerciseStrengthStatus.ready when !state.trained => [
+                    EmptyView(
+                      title: name == null
+                          ? l10n.strengthNoSessionsYet
+                          : l10n.strengthNoSessions(name),
+                      message: l10n.strengthNotDone,
+                    ),
+                  ],
+                  ExerciseStrengthStatus.ready => _strength(
+                    context,
+                    state,
+                    exercise: exercise,
+                    name: name,
+                  ),
+                },
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: part,
+                ),
+            ],
+          ),
         ),
       ),
     );

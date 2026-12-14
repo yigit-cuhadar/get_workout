@@ -141,95 +141,99 @@ class _Loading extends StatelessWidget {
     );
     const bubble = SkeletonBar(width: 40, height: 40, radius: 20);
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: ForgeAppBar.height),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, Gap.md, 14, Gap.xs),
-                child: Row(
-                  spacing: 10,
-                  children: [
-                    ForgeIcon(ForgeIcons.expandMore, color: colors.inkMuted),
-                    const Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 6,
-                        children: [
-                          SkeletonBar(widthFactor: 0.3, height: 24),
-                          SkeletonBar(widthFactor: 0.45, height: 10),
-                        ],
+      body: PageBody(
+        child: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minHeight: ForgeAppBar.height,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, Gap.md, 14, Gap.xs),
+                  child: Row(
+                    spacing: 10,
+                    children: [
+                      ForgeIcon(ForgeIcons.expandMore, color: colors.inkMuted),
+                      const Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: 6,
+                          children: [
+                            SkeletonBar(widthFactor: 0.3, height: 24),
+                            SkeletonBar(widthFactor: 0.45, height: 10),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: Gap.sm,
-                  children: [
-                    card(const [
-                      SkeletonBar(widthFactor: 0.45, height: 14),
-                      SkeletonBar(widthFactor: 0.7, height: 10),
-                      SkeletonBar(widthFactor: 0.5, height: 10),
-                      Wrap(
-                        spacing: Gap.sm,
-                        children: [bubble, bubble, bubble, bubble, bubble],
-                      ),
-                    ]),
-                    for (var i = 0; i < 2; i++)
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: Gap.sm,
+                    children: [
                       card(const [
                         SkeletonBar(widthFactor: 0.45, height: 14),
-                        SkeletonBar(widthFactor: 0.4, height: 10),
+                        SkeletonBar(widthFactor: 0.7, height: 10),
+                        SkeletonBar(widthFactor: 0.5, height: 10),
+                        Wrap(
+                          spacing: Gap.sm,
+                          children: [bubble, bubble, bubble, bubble, bubble],
+                        ),
                       ]),
-                  ],
+                      for (var i = 0; i < 2; i++)
+                        card(const [
+                          SkeletonBar(widthFactor: 0.45, height: 14),
+                          SkeletonBar(widthFactor: 0.4, height: 10),
+                        ]),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            SetPanel.showing(
-              child: Padding(
-                padding: SetPanel.padding,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 12,
-                  children: [
-                    const SkeletonBar(widthFactor: 0.5, height: 14),
-                    const Row(
-                      spacing: 10,
-                      children: [
-                        Expanded(
-                          child: SkeletonBar(
-                            widthFactor: 1,
-                            height: 50,
-                            radius: 25,
+              SetPanel.showing(
+                child: Padding(
+                  padding: SetPanel.padding,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 12,
+                    children: [
+                      const SkeletonBar(widthFactor: 0.5, height: 14),
+                      const Row(
+                        spacing: 10,
+                        children: [
+                          Expanded(
+                            child: SkeletonBar(
+                              widthFactor: 1,
+                              height: 50,
+                              radius: 25,
+                            ),
                           ),
-                        ),
-                        Expanded(
-                          child: SkeletonBar(
-                            widthFactor: 1,
-                            height: 50,
-                            radius: 25,
+                          Expanded(
+                            child: SkeletonBar(
+                              widthFactor: 1,
+                              height: 50,
+                              radius: 25,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    SkeletonBar(
-                      widthFactor: 1,
-                      height: 52,
-                      radius: style.radii.md,
-                    ),
-                  ],
+                        ],
+                      ),
+                      SkeletonBar(
+                        widthFactor: 1,
+                        height: 52,
+                        radius: style.radii.md,
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -259,90 +263,95 @@ class _ActiveWorkout extends StatelessWidget {
       },
       child: Scaffold(
         appBar: _Header(state),
-        body: Column(
-          children: [
-            if (state.status == WorkoutStatus.finishing)
-              Progress.indeterminate(label: l10n.workoutSaving),
-            Expanded(
-              child: SetBarLayout(
-                // A done set's effort steps show whole, without scrolling.
-                fullHeight: state.effortRowRef != null,
-                panel: workout.isEmpty
-                    ? const SizedBox.shrink()
-                    : _Panel(state: state),
-                content: CustomScrollView(
-                  slivers: [
-                    SliverList.list(
-                      children: [
-                        if (autoWarmupsTipDue(seen, added: state.warmupsAdded))
-                          Padding(
-                            padding: const EdgeInsets.all(Gap.sm),
-                            child: TipBanner(
-                              message: l10n.tipAutoWarmups,
-                              dismissLabel: l10n.tipDismiss,
-                              onDismiss: () => context
-                                  .read<SettingsCubit>()
-                                  .tipSeen(Tip.autoWarmups),
-                            ),
-                          ),
-                        if (workout.isEmpty)
-                          Padding(
-                            padding: const EdgeInsets.all(Gap.sm),
-                            // In place of the exercise cards.
-                            child: EmptyView(
-                              icon: ForgeIcons.fitnessCenter,
-                              message: l10n.workoutEmpty,
-                              card: true,
-                              actions: [
-                                ForgeButton(
-                                  label: l10n.programAddExercises,
-                                  leadingIcon: ForgeIcons.add,
-                                  onPressed: add,
-                                ),
-                              ],
-                            ),
-                          ),
-                      ],
-                    ),
-                    ExerciseCards(
-                      state: state,
-                      editor: cubit,
-                      running: cubit,
-                      picker: Routes.workoutPicker,
-                      exerciseRoute: Routes.workoutExercise,
-                    ),
-                    SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(
-                        Gap.sm,
-                        0,
-                        Gap.sm,
-                        Gap.xl,
-                      ),
-                      sliver: SliverList.list(
+        body: PageBody(
+          child: Column(
+            children: [
+              if (state.status == WorkoutStatus.finishing)
+                Progress.indeterminate(label: l10n.workoutSaving),
+              Expanded(
+                child: SetBarLayout(
+                  // A done set's effort steps show whole, without scrolling.
+                  fullHeight: state.effortRowRef != null,
+                  panel: workout.isEmpty
+                      ? const SizedBox.shrink()
+                      : _Panel(state: state),
+                  content: CustomScrollView(
+                    slivers: [
+                      SliverList.list(
                         children: [
-                          if (!workout.isEmpty && !full)
+                          if (autoWarmupsTipDue(
+                            seen,
+                            added: state.warmupsAdded,
+                          ))
                             Padding(
                               padding: const EdgeInsets.all(Gap.sm),
-                              child: ForgeAddButton(
-                                label: l10n.programAddExercises,
-                                onPressed: add,
+                              child: TipBanner(
+                                message: l10n.tipAutoWarmups,
+                                dismissLabel: l10n.tipDismiss,
+                                onDismiss: () => context
+                                    .read<SettingsCubit>()
+                                    .tipSeen(Tip.autoWarmups),
                               ),
                             ),
-                          Padding(
-                            padding: const EdgeInsets.all(Gap.sm),
-                            child: WorkoutNoteCard(
-                              note: workout.note,
-                              onSaved: cubit.setNote,
+                          if (workout.isEmpty)
+                            Padding(
+                              padding: const EdgeInsets.all(Gap.sm),
+                              // In place of the exercise cards.
+                              child: EmptyView(
+                                icon: ForgeIcons.fitnessCenter,
+                                message: l10n.workoutEmpty,
+                                card: true,
+                                actions: [
+                                  ForgeButton(
+                                    label: l10n.programAddExercises,
+                                    leadingIcon: ForgeIcons.add,
+                                    onPressed: add,
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
                         ],
                       ),
-                    ),
-                  ],
+                      ExerciseCards(
+                        state: state,
+                        editor: cubit,
+                        running: cubit,
+                        picker: Routes.workoutPicker,
+                        exerciseRoute: Routes.workoutExercise,
+                      ),
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(
+                          Gap.sm,
+                          0,
+                          Gap.sm,
+                          Gap.xl,
+                        ),
+                        sliver: SliverList.list(
+                          children: [
+                            if (!workout.isEmpty && !full)
+                              Padding(
+                                padding: const EdgeInsets.all(Gap.sm),
+                                child: ForgeAddButton(
+                                  label: l10n.programAddExercises,
+                                  onPressed: add,
+                                ),
+                              ),
+                            Padding(
+                              padding: const EdgeInsets.all(Gap.sm),
+                              child: WorkoutNoteCard(
+                                note: workout.note,
+                                onSaved: cubit.setNote,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

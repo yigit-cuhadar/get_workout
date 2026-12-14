@@ -65,26 +65,28 @@ class CustomExerciseEditPage extends StatelessWidget {
           final l10n = AppLocalizations.of(context);
           return Scaffold(
             appBar: ForgeAppBar(title: l10n.customEditTitle),
-            body: switch (state) {
-              CatalogueFailed() => ListView(
-                padding: _padding,
-                children: [
-                  ErrorView(
-                    title: l10n.libraryLoadFailed,
-                    message: l10n.loadFailedDetail,
-                    retryLabel: l10n.retry,
-                    onRetry: context.read<ExerciseCatalogueCubit>().retry,
-                    card: true,
-                  ),
-                ],
-              ),
-              CatalogueReady() when state.knows(exerciseId) => EmptyView(
-                title: l10n.detailNotFoundTitle,
-                message: l10n.detailNotFound,
-              ),
-              // Still waiting for the user's custom exercises.
-              CatalogueLoading() || CatalogueReady() => const _Loading(),
-            },
+            body: PageBody(
+              child: switch (state) {
+                CatalogueFailed() => ListView(
+                  padding: _padding,
+                  children: [
+                    ErrorView(
+                      title: l10n.libraryLoadFailed,
+                      message: l10n.loadFailedDetail,
+                      retryLabel: l10n.retry,
+                      onRetry: context.read<ExerciseCatalogueCubit>().retry,
+                      card: true,
+                    ),
+                  ],
+                ),
+                CatalogueReady() when state.knows(exerciseId) => EmptyView(
+                  title: l10n.detailNotFoundTitle,
+                  message: l10n.detailNotFound,
+                ),
+                // Still waiting for the user's custom exercises.
+                CatalogueLoading() || CatalogueReady() => const _Loading(),
+              },
+            ),
           );
         },
       );
@@ -178,126 +180,131 @@ class _FormViewState extends State<_FormView> {
                   ),
                 ],
               ),
-              body: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (state.isSaving)
-                    Progress.indeterminate(label: l10n.workoutSaving),
-                  Expanded(
-                    child: ListView(
-                      padding: _padding,
-                      children: [
-                        ForgeTextField(
-                          label: l10n.customName,
-                          hint: l10n.customNameHint,
-                          controller: _name,
-                          inputFormatters: [
-                            maxLengthFormatter(
-                              CustomExerciseLimits.maxNameLength,
-                            ),
-                          ],
-                          errorText:
-                              error(CustomExerciseIssue.nameMissing) ??
-                              error(CustomExerciseIssue.nameTooLong),
-                          onChanged: _cubit.setName,
-                        ),
-                        const SizedBox(height: _gap),
-                        ListRowCard(
-                          children: [
-                            ListRow(
-                              title: l10n.customMainMuscles,
-                              value: names(
-                                _inOrder(Muscle.values, state.mainMuscles),
-                                l10n.muscleName,
+              body: PageBody(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (state.isSaving)
+                      Progress.indeterminate(label: l10n.workoutSaving),
+                    Expanded(
+                      child: ListView(
+                        padding: _padding,
+                        children: [
+                          ForgeTextField(
+                            label: l10n.customName,
+                            hint: l10n.customNameHint,
+                            controller: _name,
+                            inputFormatters: [
+                              maxLengthFormatter(
+                                CustomExerciseLimits.maxNameLength,
                               ),
-                              error: musclesError,
-                              missing: musclesError != null,
-                              end: ListRowEnd.chevron,
-                              onTap: () => _pick(
+                            ],
+                            errorText:
+                                error(CustomExerciseIssue.nameMissing) ??
+                                error(CustomExerciseIssue.nameTooLong),
+                            onChanged: _cubit.setName,
+                          ),
+                          const SizedBox(height: _gap),
+                          ListRowCard(
+                            children: [
+                              ListRow(
                                 title: l10n.customMainMuscles,
-                                values: Muscle.values,
-                                selected: state.mainMuscles,
-                                labelOf: l10n.muscleName,
-                                onSaved: _cubit.setMainMuscles,
+                                value: names(
+                                  _inOrder(Muscle.values, state.mainMuscles),
+                                  l10n.muscleName,
+                                ),
+                                error: musclesError,
+                                missing: musclesError != null,
+                                end: ListRowEnd.chevron,
+                                onTap: () => _pick(
+                                  title: l10n.customMainMuscles,
+                                  values: Muscle.values,
+                                  selected: state.mainMuscles,
+                                  labelOf: l10n.muscleName,
+                                  onSaved: _cubit.setMainMuscles,
+                                ),
                               ),
-                            ),
-                            ListRow(
-                              title: l10n.customSecondaryMuscles,
-                              value:
-                                  names(
-                                    _inOrder(
-                                      Muscle.values,
-                                      state.secondaryMuscles,
-                                    ),
-                                    l10n.muscleName,
-                                  ) ??
-                                  l10n.customOptional,
-                              end: ListRowEnd.chevron,
-                              onTap: () => _pick(
+                              ListRow(
                                 title: l10n.customSecondaryMuscles,
-                                values: [
-                                  for (final muscle in Muscle.values)
-                                    if (!state.mainMuscles.contains(muscle))
-                                      muscle,
-                                ],
-                                selected: state.secondaryMuscles,
-                                labelOf: l10n.muscleName,
-                                onSaved: _cubit.setSecondaryMuscles,
+                                value:
+                                    names(
+                                      _inOrder(
+                                        Muscle.values,
+                                        state.secondaryMuscles,
+                                      ),
+                                      l10n.muscleName,
+                                    ) ??
+                                    l10n.customOptional,
+                                end: ListRowEnd.chevron,
+                                onTap: () => _pick(
+                                  title: l10n.customSecondaryMuscles,
+                                  values: [
+                                    for (final muscle in Muscle.values)
+                                      if (!state.mainMuscles.contains(muscle))
+                                        muscle,
+                                  ],
+                                  selected: state.secondaryMuscles,
+                                  labelOf: l10n.muscleName,
+                                  onSaved: _cubit.setSecondaryMuscles,
+                                ),
                               ),
-                            ),
-                            ListRow(
-                              title: l10n.customEquipment,
-                              value:
-                                  names(
-                                    _inOrder(Equipment.values, state.equipment),
-                                    l10n.equipmentName,
-                                  ) ??
-                                  l10n.customOptional,
-                              error: equipmentError,
-                              missing: equipmentError != null,
-                              end: ListRowEnd.chevron,
-                              onTap: () => _pick(
+                              ListRow(
                                 title: l10n.customEquipment,
-                                values: Equipment.values,
-                                selected: state.equipment,
-                                labelOf: l10n.equipmentName,
-                                onSaved: _cubit.setEquipment,
+                                value:
+                                    names(
+                                      _inOrder(
+                                        Equipment.values,
+                                        state.equipment,
+                                      ),
+                                      l10n.equipmentName,
+                                    ) ??
+                                    l10n.customOptional,
+                                error: equipmentError,
+                                missing: equipmentError != null,
+                                end: ListRowEnd.chevron,
+                                onTap: () => _pick(
+                                  title: l10n.customEquipment,
+                                  values: Equipment.values,
+                                  selected: state.equipment,
+                                  labelOf: l10n.equipmentName,
+                                  onSaved: _cubit.setEquipment,
+                                ),
                               ),
-                            ),
-                            ListRow(
-                              title: l10n.customLoggingType,
-                              value: l10n.loggingTypeName(state.loggingType),
-                              end: ListRowEnd.chevron,
-                              onTap: () async {
-                                final type = await showChoiceSheet(
-                                  context,
-                                  title: l10n.customLoggingType,
-                                  values: LoggingType.values,
-                                  selected: state.loggingType,
-                                  labelOf: l10n.loggingTypeName,
-                                );
-                                if (type != null) _cubit.setLoggingType(type);
-                              },
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: _gap),
-                        ForgeTextField(
-                          label: l10n.customNote,
-                          controller: _note,
-                          multiline: true,
-                          inputFormatters: [
-                            maxLengthFormatter(
-                              CustomExerciseLimits.maxNoteLength,
-                            ),
-                          ],
-                          errorText: error(CustomExerciseIssue.noteTooLong),
-                          onChanged: _cubit.setNote,
-                        ),
-                      ],
+                              ListRow(
+                                title: l10n.customLoggingType,
+                                value: l10n.loggingTypeName(state.loggingType),
+                                end: ListRowEnd.chevron,
+                                onTap: () async {
+                                  final type = await showChoiceSheet(
+                                    context,
+                                    title: l10n.customLoggingType,
+                                    values: LoggingType.values,
+                                    selected: state.loggingType,
+                                    labelOf: l10n.loggingTypeName,
+                                  );
+                                  if (type != null) _cubit.setLoggingType(type);
+                                },
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: _gap),
+                          ForgeTextField(
+                            label: l10n.customNote,
+                            controller: _note,
+                            multiline: true,
+                            inputFormatters: [
+                              maxLengthFormatter(
+                                CustomExerciseLimits.maxNoteLength,
+                              ),
+                            ],
+                            errorText: error(CustomExerciseIssue.noteTooLong),
+                            onChanged: _cubit.setNote,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           );

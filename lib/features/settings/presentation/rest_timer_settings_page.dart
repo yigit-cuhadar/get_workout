@@ -31,52 +31,55 @@ class RestTimerSettingsPage extends StatelessWidget {
         cubit.update(settings.copyWith(restTimer: rest));
     return Scaffold(
       appBar: ForgeAppBar(title: l10n.settingsRestTimer),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
-        children: [
-          ListRowCard(
-            children: [
-              ListRow(
-                title: l10n.settingsRestTimer,
-                detail: l10n.settingsRestTimerOn,
-                trailing: ForgeSwitch(
-                  value: rest.enabled,
-                  onChanged: (on) => updateRest(rest.copyWith(enabled: on)),
-                ),
-              ),
-              // A rest timer that is off has nothing to set.
-              if (rest.enabled) ...[
-                ChoiceSettingRow(
-                  title: l10n.settingsRestDefault,
-                  values: ({
-                    ...RestTimerSettings.choicesS,
-                    rest.defaultS,
-                  }.toList()..sort()),
-                  selected: rest.defaultS,
-                  labelOf: l10n.restClock,
-                  onChanged: (seconds) =>
-                      updateRest(rest.copyWith(defaultS: seconds)),
-                ),
+      body: PageBody(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
+          children: [
+            ListRowCard(
+              children: [
                 ListRow(
-                  title: l10n.settingsRestNotify,
+                  title: l10n.settingsRestTimer,
+                  detail: l10n.settingsRestTimerOn,
                   trailing: ForgeSwitch(
-                    value: rest.notify ?? false,
-                    onChanged: (on) => _setNotify(context, on),
+                    value: rest.enabled,
+                    onChanged: (on) => updateRest(rest.copyWith(enabled: on)),
                   ),
                 ),
-                ChoiceSettingRow(
-                  title: l10n.settingsRestAlert,
-                  values: RestAlert.values,
-                  selected: rest.alert,
-                  labelOf: (alert) => alert == const RestTimerSettings().alert
-                      ? l10n.settingDefault(l10n.restAlertLabel(alert))
-                      : l10n.restAlertLabel(alert),
-                  onChanged: (alert) => updateRest(rest.copyWith(alert: alert)),
-                ),
+                // A rest timer that is off has nothing to set.
+                if (rest.enabled) ...[
+                  ChoiceSettingRow(
+                    title: l10n.settingsRestDefault,
+                    values: ({
+                      ...RestTimerSettings.choicesS,
+                      rest.defaultS,
+                    }.toList()..sort()),
+                    selected: rest.defaultS,
+                    labelOf: l10n.restClock,
+                    onChanged: (seconds) =>
+                        updateRest(rest.copyWith(defaultS: seconds)),
+                  ),
+                  ListRow(
+                    title: l10n.settingsRestNotify,
+                    trailing: ForgeSwitch(
+                      value: rest.notify ?? false,
+                      onChanged: (on) => _setNotify(context, on),
+                    ),
+                  ),
+                  ChoiceSettingRow(
+                    title: l10n.settingsRestAlert,
+                    values: RestAlert.values,
+                    selected: rest.alert,
+                    labelOf: (alert) => alert == const RestTimerSettings().alert
+                        ? l10n.settingDefault(l10n.restAlertLabel(alert))
+                        : l10n.restAlertLabel(alert),
+                    onChanged: (alert) =>
+                        updateRest(rest.copyWith(alert: alert)),
+                  ),
+                ],
               ],
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }

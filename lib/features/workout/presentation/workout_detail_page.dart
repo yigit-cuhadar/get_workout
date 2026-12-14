@@ -102,19 +102,21 @@ class _DetailView extends StatelessWidget {
                 ),
             ],
           ),
-          body: switch (state.status) {
-            WorkoutDetailStatus.missing => EmptyView(
-              message: l10n.historyNotFound,
-            ),
-            WorkoutDetailStatus.failure when workout == null => ErrorView(
-              title: l10n.historyLoadFailed,
-              message: l10n.loadFailedDetail,
-              retryLabel: l10n.retry,
-              onRetry: cubit.retry,
-            ),
-            _ when workout == null => const _Loading(),
-            _ => _Workout(state, workout),
-          },
+          body: PageBody(
+            child: switch (state.status) {
+              WorkoutDetailStatus.missing => EmptyView(
+                message: l10n.historyNotFound,
+              ),
+              WorkoutDetailStatus.failure when workout == null => ErrorView(
+                title: l10n.historyLoadFailed,
+                message: l10n.loadFailedDetail,
+                retryLabel: l10n.retry,
+                onRetry: cubit.retry,
+              ),
+              _ when workout == null => const _Loading(),
+              _ => _Workout(state, workout),
+            },
+          ),
         );
       },
     );

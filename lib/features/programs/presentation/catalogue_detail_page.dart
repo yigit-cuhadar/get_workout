@@ -146,9 +146,11 @@ class _CatalogueDetailView extends StatelessWidget {
                 ),
             ],
           ),
-          body:
-              body ??
-              _Program(program: program!, state: state, premium: premium),
+          body: PageBody(
+            child:
+                body ??
+                _Program(program: program!, state: state, premium: premium),
+          ),
           bottomNavigationBar: body == null
               ? _Action(state: state, premium: premium)
               : null,

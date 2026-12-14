@@ -35,18 +35,20 @@ class CalculatorsPage extends StatelessWidget {
     );
     return Scaffold(
       appBar: ForgeAppBar(title: l10n.calculatorsTitle),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: calculatorGap,
-            children: [
-              group(l10n.calcGroupBody, false),
-              group(l10n.calcGroupTraining, true),
-            ],
-          ),
-        ],
+      body: PageBody(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: calculatorGap,
+              children: [
+                group(l10n.calcGroupBody, false),
+                group(l10n.calcGroupTraining, true),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

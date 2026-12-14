@@ -286,47 +286,49 @@ class _PickerViewState extends State<_PickerView> {
                 ),
             ],
           ),
-          body: Padding(
-            padding: const EdgeInsets.only(top: Gap.xs),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (widget.form == ExercisePickerForm.swap &&
-                    widget.logged + widget.warmups > 0)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      Gap.md + Gap.xs,
-                      0,
-                      Gap.md + Gap.xs,
-                      Gap.sm,
-                    ),
-                    child: Text(
-                      _swapNote(l10n, widget.logged, widget.warmups),
-                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                        color: ForgeStyle.of(context).colors.inkMuted,
+          body: PageBody(
+            child: Padding(
+              padding: const EdgeInsets.only(top: Gap.xs),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (widget.form == ExercisePickerForm.swap &&
+                      widget.logged + widget.warmups > 0)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        Gap.md + Gap.xs,
+                        0,
+                        Gap.md + Gap.xs,
+                        Gap.sm,
+                      ),
+                      child: Text(
+                        _swapNote(l10n, widget.logged, widget.warmups),
+                        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                          color: ForgeStyle.of(context).colors.inkMuted,
+                        ),
                       ),
                     ),
+                  Expanded(
+                    child: LibraryListView(
+                      similar: similar,
+                      replacing: widget.exerciseId,
+                      onCreate: _create,
+                      tileBuilder: (context, exercise) => picker.multiple
+                          ? ExerciseTile(
+                              exercise,
+                              selected: state.isSelected(exercise),
+                              enabled: !full || state.isSelected(exercise),
+                              onSelect: () => picker.toggle(exercise),
+                            )
+                          : ExerciseTile(
+                              exercise,
+                              tag: relations[exercise.id],
+                              onOpen: () => picker.toggle(exercise),
+                            ),
+                    ),
                   ),
-                Expanded(
-                  child: LibraryListView(
-                    similar: similar,
-                    replacing: widget.exerciseId,
-                    onCreate: _create,
-                    tileBuilder: (context, exercise) => picker.multiple
-                        ? ExerciseTile(
-                            exercise,
-                            selected: state.isSelected(exercise),
-                            enabled: !full || state.isSelected(exercise),
-                            onSelect: () => picker.toggle(exercise),
-                          )
-                        : ExerciseTile(
-                            exercise,
-                            tag: relations[exercise.id],
-                            onOpen: () => picker.toggle(exercise),
-                          ),
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           bottomNavigationBar: picker.multiple && !keyboard

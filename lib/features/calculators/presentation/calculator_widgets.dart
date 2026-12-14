@@ -45,19 +45,26 @@ class CalculatorScaffold<C extends Cubit<Object?>> extends StatelessWidget {
     );
     return Scaffold(
       appBar: ForgeAppBar(title: title),
-      body: BlocProvider<C>(
-        key: ValueKey(units),
-        create: (_) => create(units),
-        child: Builder(
-          builder: (context) => ListView(
-            padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: calculatorGap,
-                children: children(context, format),
+      body: PageBody(
+        child: BlocProvider<C>(
+          key: ValueKey(units),
+          create: (_) => create(units),
+          child: Builder(
+            builder: (context) => ListView(
+              padding: const EdgeInsets.fromLTRB(
+                Gap.md,
+                Gap.xs,
+                Gap.md,
+                Gap.md,
               ),
-            ],
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: calculatorGap,
+                  children: children(context, format),
+                ),
+              ],
+            ),
           ),
         ),
       ),

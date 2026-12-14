@@ -54,65 +54,67 @@ class _VolumeView extends StatelessWidget {
     final free = context.watchPremium() == PremiumStatus.free;
     return Scaffold(
       appBar: ForgeAppBar(title: l10n.volumeTitle),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
-        children: [
-          for (final part in [
-            _WeekSelector(state),
-            // While another week loads the one before stays, so the model
-            // keeps its camera and nothing flashes.
-            ...switch (state.status) {
-              VolumeStatus.failure => [
-                ErrorView(
-                  title: l10n.volumeLoadFailed,
-                  message: l10n.loadFailedDetail,
-                  retryLabel: l10n.retry,
-                  onRetry: cubit.retry,
-                ),
-              ],
-              _ when shown == null => [
-                const VolumeModel(sets: {}),
-                SectionCard.loading(
-                  title: l10n.volumeSetsPerMuscle,
-                  onTap: null,
-                ),
-              ],
-              _ when shown.entries.isEmpty => [
-                EmptyView(
-                  title: state.isThisWeek
-                      ? l10n.volumeNoSetsThisWeek
-                      : l10n.volumeNoSetsThatWeek,
-                  message: l10n.volumeNoSetsDetail,
-                ),
-                _TotalTrend(state, free: free),
-              ],
-              _ => [
-                VolumeModel(
-                  sets: shown.sets,
-                  semanticLabel: l10n.volumeModelLabel(
-                    weekRangeText(context, state.week),
+      body: PageBody(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
+          children: [
+            for (final part in [
+              _WeekSelector(state),
+              // While another week loads the one before stays, so the model
+              // keeps its camera and nothing flashes.
+              ...switch (state.status) {
+                VolumeStatus.failure => [
+                  ErrorView(
+                    title: l10n.volumeLoadFailed,
+                    message: l10n.loadFailedDetail,
+                    retryLabel: l10n.retry,
+                    onRetry: cubit.retry,
                   ),
-                  onOpen: (muscle) => _showMuscle(context, muscle),
-                ),
-                VolumeMuscleList(
-                  muscles: [
-                    for (final muscle in shown.musclesBySets)
-                      (muscle: muscle, sets: shown.splitOf(muscle)),
-                  ],
-                  total: shown.totalSets,
-                  onOpen: (muscle) => _showMuscle(context, muscle),
-                  onUnlock: free
-                      ? () => unawaited(
-                          context.unlockPremium(PremiumFeature.muscleVolume),
-                        )
-                      : null,
-                ),
-                _TotalTrend(state, free: free),
-              ],
-            },
-          ])
-            Padding(padding: const EdgeInsets.only(bottom: 10), child: part),
-        ],
+                ],
+                _ when shown == null => [
+                  const VolumeModel(sets: {}),
+                  SectionCard.loading(
+                    title: l10n.volumeSetsPerMuscle,
+                    onTap: null,
+                  ),
+                ],
+                _ when shown.entries.isEmpty => [
+                  EmptyView(
+                    title: state.isThisWeek
+                        ? l10n.volumeNoSetsThisWeek
+                        : l10n.volumeNoSetsThatWeek,
+                    message: l10n.volumeNoSetsDetail,
+                  ),
+                  _TotalTrend(state, free: free),
+                ],
+                _ => [
+                  VolumeModel(
+                    sets: shown.sets,
+                    semanticLabel: l10n.volumeModelLabel(
+                      weekRangeText(context, state.week),
+                    ),
+                    onOpen: (muscle) => _showMuscle(context, muscle),
+                  ),
+                  VolumeMuscleList(
+                    muscles: [
+                      for (final muscle in shown.musclesBySets)
+                        (muscle: muscle, sets: shown.splitOf(muscle)),
+                    ],
+                    total: shown.totalSets,
+                    onOpen: (muscle) => _showMuscle(context, muscle),
+                    onUnlock: free
+                        ? () => unawaited(
+                            context.unlockPremium(PremiumFeature.muscleVolume),
+                          )
+                        : null,
+                  ),
+                  _TotalTrend(state, free: free),
+                ],
+              },
+            ])
+              Padding(padding: const EdgeInsets.only(bottom: 10), child: part),
+          ],
+        ),
       ),
     );
   }

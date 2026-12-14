@@ -51,30 +51,32 @@ class ProfileDetailsPage extends StatelessWidget {
     ];
     return Scaffold(
       appBar: ForgeAppBar(title: l10n.profileDetails),
-      body: state.status == ProfileStatus.unavailable
-          ? _Unavailable(l10n)
-          : ListView(
-              padding: const EdgeInsets.fromLTRB(
-                Gap.md,
-                Gap.xs,
-                Gap.md,
-                Gap.md,
-              ),
-              children: [
-                SettingsColumn(
-                  children: [
-                    SettingsGroup(
-                      title: l10n.profileSectionBody,
-                      rows: rows(body),
-                    ),
-                    SettingsGroup(
-                      title: l10n.profileSectionTraining,
-                      rows: rows(training),
-                    ),
-                  ],
+      body: PageBody(
+        child: state.status == ProfileStatus.unavailable
+            ? _Unavailable(l10n)
+            : ListView(
+                padding: const EdgeInsets.fromLTRB(
+                  Gap.md,
+                  Gap.xs,
+                  Gap.md,
+                  Gap.md,
                 ),
-              ],
-            ),
+                children: [
+                  SettingsColumn(
+                    children: [
+                      SettingsGroup(
+                        title: l10n.profileSectionBody,
+                        rows: rows(body),
+                      ),
+                      SettingsGroup(
+                        title: l10n.profileSectionTraining,
+                        rows: rows(training),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+      ),
     );
   }
 }
@@ -94,19 +96,21 @@ class ProfileQuestionPage extends StatelessWidget {
     );
     return Scaffold(
       appBar: ForgeAppBar(title: l10n.fieldName(field)),
-      body: switch (status) {
-        ProfileStatus.loading => _QuestionLoading(field),
-        ProfileStatus.unavailable => _Unavailable(l10n),
-        // A user change starts the answer over from the new user's profile.
-        ProfileStatus.loaded => BlocProvider(
-          key: ValueKey(uid),
-          create: (context) => ProfileFormCubit.edit(
-            field: field,
-            initial: context.read<ProfileCubit>().state.profile,
+      body: PageBody(
+        child: switch (status) {
+          ProfileStatus.loading => _QuestionLoading(field),
+          ProfileStatus.unavailable => _Unavailable(l10n),
+          // A user change starts the answer over from the new user's profile.
+          ProfileStatus.loaded => BlocProvider(
+            key: ValueKey(uid),
+            create: (context) => ProfileFormCubit.edit(
+              field: field,
+              initial: context.read<ProfileCubit>().state.profile,
+            ),
+            child: const _QuestionForm(),
           ),
-          child: const _QuestionForm(),
-        ),
-      },
+        },
+      ),
     );
   }
 }

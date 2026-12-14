@@ -120,28 +120,29 @@ class _TodayViewState extends State<_TodayView> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: ForgeAppBar(title: AppLocalizations.of(context).tabToday),
-    body: MultiBlocListener(
-      listeners: [
-        BlocListener<SettingsCubit, SettingsState>(
-          listenWhen: (previous, current) =>
-              previous.settings.stepGoal != current.settings.stepGoal,
-          listener: (_, _) => _loadSteps(),
+    body: PageBody(
+      wide: true,
+      child: MultiBlocListener(
+        listeners: [
+          BlocListener<SettingsCubit, SettingsState>(
+            listenWhen: (previous, current) =>
+                previous.settings.stepGoal != current.settings.stepGoal,
+            listener: (_, _) => _loadSteps(),
+          ),
+          BlocListener<ReviewPromptCubit, ReviewPromptState>(
+            listener: (context, state) {
+              // Covered meanwhile: this version's ask is spent unseen.
+              if (state == ReviewPromptState.ask &&
+                  tabInFront(context, Routes.today)) {
+                unawaited(askForReview(context, Routes.todayFeedback));
+              }
+            },
+          ),
+        ],
+        child: const SingleChildScrollView(
+          padding: EdgeInsets.all(Gap.md),
+          child: CardColumns(spacing: Gap.sm, children: _cards),
         ),
-        BlocListener<ReviewPromptCubit, ReviewPromptState>(
-          listener: (context, state) {
-            // Covered meanwhile: this version's ask is spent unseen.
-            if (state == ReviewPromptState.ask &&
-                tabInFront(context, Routes.today)) {
-              unawaited(askForReview(context, Routes.todayFeedback));
-            }
-          },
-        ),
-      ],
-      child: ListView.separated(
-        padding: const EdgeInsets.all(Gap.md),
-        itemCount: _cards.length,
-        separatorBuilder: (_, _) => const SizedBox(height: Gap.sm),
-        itemBuilder: (_, index) => _cards[index],
       ),
     ),
   );

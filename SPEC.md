@@ -99,8 +99,15 @@ Updated 2026-12-14. Keep this block and Open true with every change.
   yet and not tried on a device. The product page's header and search
   results images and both subscriptions' promotions wait for a review slot
   (Open › Waits outside).
+  iPhone Duo (2026-12-14, Forge v0.119.0): every page keeps out of the
+  outer screen's side status column and the wide inner screen's layout
+  follows Decisions › Wide screens; checked on the iPhone Duo simulator
+  closed, half open and open. Its five App Store screenshots
+  (`design/canvas/store-screenshots-duo.html`) wait for the next version
+  (Open › Waits outside).
 - **Next**:
-  1. Release 1.1.0 once Apple approves it (Open › Waits outside).
+  1. Release 1.1.0 once Apple approves it, then create the next version
+     and upload the iPhone Duo screenshots (Open › Waits outside).
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
      the owner › Google Play).
@@ -108,8 +115,9 @@ Updated 2026-12-14. Keep this block and Open true with every change.
   draw and ask; real-device checks; the closed test's testers joining once
   it is approved (all under Open).
 - **Waits outside**: App Review of 1.1.0 and of the cancel-sheet retention
-  message, then the creative assets and promoted subscriptions; Google's review of the Play closed test; Apple's verification of
-  the trader status (Open).
+  message, then the creative assets and promoted subscriptions; Google's
+  review of the Play closed test; Apple's verification of the trader
+  status; the next iOS version, for the iPhone Duo screenshots (Open).
 
 ## Product
 
@@ -131,6 +139,10 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   committed. Firebase client config files are not secrets; security rests on
   Firestore and Storage rules.
 - **Platforms**: iOS + Android. Admin panel is Flutter web from this repo.
+- **Wide screens** (the unfolded iPhone Duo, landscape): Today, Programs
+  and Progress lay their cards in two columns (forge `CardColumns`); every
+  other page is a centred 600pt column (`PageBody`), clear of the side
+  safe area (the owner's pick, 2026-12-14).
 - **Language**: en, tr, es, de, fr, pt (Brazilian, code `pt`), it, ja, ko,
   and since 2026-12-12 zh-Hant, pl, nl, ar, he, id, vi, th, sv, da, nb, cs,
   ro, uk, hu; everything beyond en/tr is machine-translated, no native
@@ -510,6 +522,12 @@ behaviour and traps are under Feature notes.
   form; the owner enters the email and SMS codes and uploads the
   identification documents of its last step, without which nothing is
   saved.
+- **iPhone Duo screenshots** (`store/screenshots/en/duo/`,
+  `workflow/store-screenshots.md` › iPhone Duo): App Store Connect takes
+  them only on an editable version, and 1.1.0 is in review. Once the next
+  version exists, upload them to its en-US `APP_IPHONE_DUO` set with
+  `tools/asc_screenshots.py`; other languages have none yet. They earn
+  the "made for iPhone Duo" mark.
 - **Google's review of the Play closed test** (sent 2026-12-01): the alpha
   rollout of 326 and the first App content declarations, store listing
   and store settings. Record the result here and in Now.
@@ -1201,6 +1219,9 @@ Looks and screen text are in the studio and ARB files.
   Fitness & Gym Plan") with the screenshots of
   `design/canvas/store-screenshots-next.html`; the fifteen languages added
   2026-12-12 show the English screenshots (the owner's pick, 2026-12-14).
+  iPhone Duo: five 2853x2007 English screenshots of the unfolded screen
+  (`design/canvas/store-screenshots-duo.html`), for the next version
+  (Open › Waits outside › iPhone Duo screenshots).
   Accessibility labels (iPhone, published 2026-12-14): Dark Interface only,
   the one feature checked across the app (Open › An agent can do now,
   large text). Featuring nomination "GetWorkout 1.1: a fitting program, in
