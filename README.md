@@ -47,12 +47,21 @@ and watch your strength climb.
 
 ## What it does
 
-| | |
-|---|---|
-| **A plan that fits you** | Ten questions about your goal, level, days and equipment give a program laid out over your week. Or pick one of 29 ready-made programs, let the generator build one, or write your own with supersets and circuits. |
-| **Every exercise in 3D** | 419 exercises, each animated on a 3D body with the muscles it works in color. 795 common mistakes play on the model with the problem area ringed in red. |
-| **A logger that keeps up** | Every set shows what you lifted last time and today's target. Warm-up sets, the plates to load per side, effort in one tap, and a rest timer on the lock screen with −15 s, +15 s and Skip. |
-| **Progress you can see** | Estimated one-rep max and records for every lift, weekly sets per muscle on the body, a recovery map, body weight with a 7-day average, measurements and progress photos. Steps and cardio come in from Apple Health. |
+### A plan that fits you
+
+Ten questions about your goal, level, days and equipment give a program laid out over your week. Or pick one of 29 ready-made programs, let the generator build one, or write your own with supersets and circuits.
+
+### Every exercise in 3D
+
+419 exercises, each animated on a 3D body with the muscles it works in color. 795 common mistakes play on the model with the problem area ringed in red.
+
+### A logger that keeps up
+
+Every set shows what you lifted last time and today's target. Warm-up sets, the plates to load per side, effort in one tap, and a rest timer on the lock screen with −15 s, +15 s and Skip.
+
+### Progress you can see
+
+Estimated one-rep max and records for every lift, weekly sets per muscle on the body, a recovery map, body weight with a 7-day average, measurements and progress photos. Steps and cardio come in from Apple Health.
 
 ## In numbers
 
