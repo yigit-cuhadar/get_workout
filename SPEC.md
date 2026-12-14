@@ -96,7 +96,9 @@ Updated 2026-12-14. Keep this block and Open true with every change.
   accessibility labels, a featuring nomination, iPhone-only availability
   and the cancel-sheet retention message are set (Feature notes ›
   Subscription and paywall); Customer Center is on in the app, in no build
-  yet and not tried on a device.
+  yet and not tried on a device. The product page's header and search
+  results images and both subscriptions' promotions wait for a review slot
+  (Open › Waits outside).
   iPhone Duo (2026-12-14, Forge v0.119.0): every page keeps out of the
   outer screen's side status column and the wide inner screen's layout
   follows Decisions › Wide screens; checked on the iPhone Duo simulator
@@ -113,9 +115,9 @@ Updated 2026-12-14. Keep this block and Open true with every change.
   draw and ask; real-device checks; the closed test's testers joining once
   it is approved (all under Open).
 - **Waits outside**: App Review of 1.1.0 and of the cancel-sheet retention
-  message; Google's review of the Play closed test; Apple's verification of
-  the trader status; the next iOS version, for the iPhone Duo screenshots
-  (Open).
+  message, then the creative assets and promoted subscriptions; Google's
+  review of the Play closed test; Apple's verification of the trader
+  status; the next iOS version, for the iPhone Duo screenshots (Open).
 
 ## Product
 
@@ -532,6 +534,14 @@ behaviour and traps are under Feature notes.
 - **App Review of the cancel-sheet retention message** (sent 2026-12-14,
   its own submission; Feature notes › Subscription and paywall › Manage
   subscription).
+- **Creative assets and promoted subscriptions** (Feature notes ›
+  Subscription and paywall › App Store listing), behind the two reviews
+  above: Apple takes no third submission while two are in review. Once one
+  ends, submit the draft holding `header.png` and `search.png` (Asset
+  Library). Once 1.1.0's subscription changes are approved, an agent
+  uploads `promo_yearly.png` and `promo_monthly.png` as the subscriptions'
+  images (`subscriptionImages`; refused while a change is pending review)
+  and submits them with the two promoted purchases.
 - **Android, unchecked**: what the emulator could not show (Feature notes ›
   App shell, settings and onboarding › Android) waits for a real Android
   phone, at the latest the closed test's.
@@ -1171,7 +1181,10 @@ Looks and screen text are in the studio and ARB files.
   Billing grace period 16 days for all renewals, sandbox too (2026-12-14).
   The owner's picks (2026-12-14): Family Sharing off (Apple cannot turn it
   off again), no "Monthly with a 12-Month Commitment" plan, multiseat
-  purchases allowed (Apple's default).
+  purchases allowed (Apple's default); no App Preview video, no in-app
+  event and no offer codes for now. App Store Small Business Program
+  (15% commission) since 2026-12-12, entered as the start date of
+  RevenueCat's iOS app so its revenue counts 15%.
   Google Play: the same product ids, each with one base plan (`monthly`
   P1M, `yearly` P1Y, 7-day grace period), prices converted from USD by Play
   for 174 regions, and on `yearly` the offer `free-trial` (7 days, users who
@@ -1214,6 +1227,15 @@ Looks and screen text are in the studio and ARB files.
   large text). Featuring nomination "GetWorkout 1.1: a fitting program, in
   24 languages" (app enhancements, iPhone, publishing three days after it)
   sent 2026-12-14.
+  Creative assets (iOS 27's App Store), from `tool/store/creative.py` into
+  `store/creative/`, without text so one set serves every language: the
+  product page header (`header.png`, 3840x1646) and the search results
+  image (`search.png`, 3840x2560), the screenshots' 3D figures on the
+  slate background inside Apple's art safe area; uploaded to the Asset
+  Library 2026-12-14. Both subscriptions are promoted on the product page,
+  yearly first (promoted purchases created 2026-12-14, visible to all),
+  with `promo_yearly.png` and `promo_monthly.png` (1024x1024) as their
+  images; RevenueCat completes a purchase started there.
 - **App Store submission**: 1.0.0 with both subscriptions, manual release;
   free, content rights "no third-party content", regulated medical device
   "No". The medical device declaration and attaching an app's first
