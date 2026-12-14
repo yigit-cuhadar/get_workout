@@ -185,70 +185,72 @@ class _MeasurementDayViewState extends State<_MeasurementDayView> {
                       ),
                   ],
                 ),
-                body: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        Gap.md,
-                        Gap.sm,
-                        Gap.md,
-                        Gap.md,
-                      ),
-                      child: StepProgress(
-                        count: MeasureStep.values.length,
-                        current: state.step.index + 1,
-                        caption: switch (widget.entry) {
-                          final entry? => l10n.bodyStepCaptionDated(
-                            l10n.bodyShortDayDate(entry.date),
-                            caption,
-                          ),
-                          null => caption,
-                        },
-                      ),
-                    ),
-                    Expanded(
-                      child: camera != null
-                          ? Padding(
-                              padding: const EdgeInsets.fromLTRB(
-                                Gap.md,
-                                0,
-                                Gap.md,
-                                Gap.md,
-                              ),
-                              child: PoseCamera(
-                                key: ValueKey(camera),
-                                pose: l10n.poseName(camera),
-                                step: camera.index + 1,
-                                total: PhotoPose.values.length,
-                                ghostFile: state.ghosts[camera],
-                                onCaptured: _cubit.photoTaken,
-                              ),
-                            )
-                          : state.step == MeasureStep.weight
-                          ? _weightPage(context, state)
-                          : ListView(
-                              // A scroll position of its own per step, so
-                              // each step opens at the top.
-                              key: ValueKey(state.step),
-                              padding: _contentPadding,
-                              children: [
-                                Text(
-                                  _stepName(l10n, state.step),
-                                  style: _heading(context),
-                                ),
-                                const SizedBox(height: Gap.md),
-                                ...switch (state.step) {
-                                  MeasureStep.measurements => _measurements(
-                                    context,
-                                    state,
-                                  ),
-                                  _ => _photos(context, state),
-                                },
-                              ],
+                body: PageBody(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          Gap.md,
+                          Gap.sm,
+                          Gap.md,
+                          Gap.md,
+                        ),
+                        child: StepProgress(
+                          count: MeasureStep.values.length,
+                          current: state.step.index + 1,
+                          caption: switch (widget.entry) {
+                            final entry? => l10n.bodyStepCaptionDated(
+                              l10n.bodyShortDayDate(entry.date),
+                              caption,
                             ),
-                    ),
-                  ],
+                            null => caption,
+                          },
+                        ),
+                      ),
+                      Expanded(
+                        child: camera != null
+                            ? Padding(
+                                padding: const EdgeInsets.fromLTRB(
+                                  Gap.md,
+                                  0,
+                                  Gap.md,
+                                  Gap.md,
+                                ),
+                                child: PoseCamera(
+                                  key: ValueKey(camera),
+                                  pose: l10n.poseName(camera),
+                                  step: camera.index + 1,
+                                  total: PhotoPose.values.length,
+                                  ghostFile: state.ghosts[camera],
+                                  onCaptured: _cubit.photoTaken,
+                                ),
+                              )
+                            : state.step == MeasureStep.weight
+                            ? _weightPage(context, state)
+                            : ListView(
+                                // A scroll position of its own per step, so
+                                // each step opens at the top.
+                                key: ValueKey(state.step),
+                                padding: _contentPadding,
+                                children: [
+                                  Text(
+                                    _stepName(l10n, state.step),
+                                    style: _heading(context),
+                                  ),
+                                  const SizedBox(height: Gap.md),
+                                  ...switch (state.step) {
+                                    MeasureStep.measurements => _measurements(
+                                      context,
+                                      state,
+                                    ),
+                                    _ => _photos(context, state),
+                                  },
+                                ],
+                              ),
+                      ),
+                    ],
+                  ),
                 ),
                 bottomNavigationBar: _actions(l10n, state, busy),
               ),

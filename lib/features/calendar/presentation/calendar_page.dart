@@ -140,24 +140,26 @@ class _CalendarViewState extends State<_CalendarView> {
               ),
             ],
           ),
-          body: SingleChildScrollView(
-            padding: const EdgeInsets.all(Gap.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: Gap.sm,
-              children: [
-                PeriodSelector(
-                  period: DateFormat.yMMMM(l10n.localeName)
-                      .format(state.month.toLocalDateTime()),
-                  onPrevious: () => _move(-1),
-                  onNext: () => _move(1),
-                  onPeriodTap: _pickMonth,
-                  previousLabel: l10n.calendarPreviousMonth,
-                  nextLabel: l10n.calendarNextMonth,
-                ),
-                _Month(state, selected: tapped, onDayTap: _tap),
-                ..._list(context, state, tapped),
-              ],
+          body: PageBody(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(Gap.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: Gap.sm,
+                children: [
+                  PeriodSelector(
+                    period: DateFormat.yMMMM(l10n.localeName)
+                        .format(state.month.toLocalDateTime()),
+                    onPrevious: () => _move(-1),
+                    onNext: () => _move(1),
+                    onPeriodTap: _pickMonth,
+                    previousLabel: l10n.calendarPreviousMonth,
+                    nextLabel: l10n.calendarNextMonth,
+                  ),
+                  _Month(state, selected: tapped, onDayTap: _tap),
+                  ..._list(context, state, tapped),
+                ],
+              ),
             ),
           ),
         );

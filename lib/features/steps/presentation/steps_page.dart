@@ -74,7 +74,7 @@ class _StepsViewState extends State<_StepsView> {
       child: BlocBuilder<StepsCubit, StepsState>(
         builder: (context, state) => Scaffold(
           appBar: ForgeAppBar(title: l10n.stepsTitle),
-          body: _body(context, state),
+          body: PageBody(child: _body(context, state)),
         ),
       ),
     );

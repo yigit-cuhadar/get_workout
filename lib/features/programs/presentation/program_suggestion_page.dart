@@ -573,18 +573,20 @@ class _Plan extends StatelessWidget {
                 days: days,
                 locked: locked,
               ),
-              Padding(
-                padding: const EdgeInsets.all(Gap.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 10,
-                  children: [
-                    if (fit.isNotEmpty) _Fit(fit),
-                    if (days != null && days.isNotEmpty) ...[
-                      const _WeeklySets(),
-                      _FirstWorkout(days.first, shown: _firstShown),
+              PageBody(
+                child: Padding(
+                  padding: const EdgeInsets.all(Gap.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 10,
+                    children: [
+                      if (fit.isNotEmpty) _Fit(fit),
+                      if (days != null && days.isNotEmpty) ...[
+                        const _WeeklySets(),
+                        _FirstWorkout(days.first, shown: _firstShown),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ],
@@ -595,30 +597,37 @@ class _Plan extends StatelessWidget {
               color: colors.surface,
               border: Border(top: BorderSide(color: colors.line)),
             ),
-            child: SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(Gap.md, 12, Gap.md, Gap.md),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: Gap.sm,
-                  children: [
-                    ForgeButton(
-                      label: l10n.planContinue,
-                      size: ForgeButtonSize.large,
-                      loading: busy,
-                      onPressed: leaving || busy || !enabled
-                          ? null
-                          : () => flow.choose(SuggestionExit.start),
-                    ),
-                    ForgeButton(
-                      label: l10n.suggestionSeeOthers,
-                      onPressed: leaving
-                          ? null
-                          : () => flow.choose(SuggestionExit.others),
-                      variant: ForgeButtonVariant.text,
-                    ),
-                  ],
+            child: PageBody(
+              child: SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    Gap.md,
+                    12,
+                    Gap.md,
+                    Gap.md,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: Gap.sm,
+                    children: [
+                      ForgeButton(
+                        label: l10n.planContinue,
+                        size: ForgeButtonSize.large,
+                        loading: busy,
+                        onPressed: leaving || busy || !enabled
+                            ? null
+                            : () => flow.choose(SuggestionExit.start),
+                      ),
+                      ForgeButton(
+                        label: l10n.suggestionSeeOthers,
+                        onPressed: leaving
+                            ? null
+                            : () => flow.choose(SuggestionExit.others),
+                        variant: ForgeButtonVariant.text,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

@@ -29,7 +29,7 @@ class ExercisesPage extends StatelessWidget {
     ],
     child: Scaffold(
       appBar: ForgeAppBar(title: AppLocalizations.of(context).tabExercises),
-      body: const _ExercisesView(),
+      body: const PageBody(child: _ExercisesView()),
     ),
   );
 }

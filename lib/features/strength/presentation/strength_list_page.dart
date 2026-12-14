@@ -20,9 +20,11 @@ class StrengthListPage extends StatelessWidget {
     create: (_) => sl<StrengthListCubit>(),
     child: Scaffold(
       appBar: ForgeAppBar(title: AppLocalizations.of(context).strengthTitle),
-      body: StrengthSearch(
-        padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
-        onPick: (context, id) => context.go(Routes.strengthExercise(id)),
+      body: PageBody(
+        child: StrengthSearch(
+          padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
+          onPick: (context, id) => context.go(Routes.strengthExercise(id)),
+        ),
       ),
     ),
   );

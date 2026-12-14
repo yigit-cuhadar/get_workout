@@ -138,15 +138,16 @@ class _ProgressViewState extends State<_ProgressView> {
     ];
     return Scaffold(
       appBar: ForgeAppBar(title: AppLocalizations.of(context).tabProgress),
-      body: BlocListener<SettingsCubit, SettingsState>(
-        listenWhen: (previous, current) =>
-            previous.settings.stepGoal != current.settings.stepGoal,
-        listener: (_, _) => _loadSteps(),
-        child: ListView.separated(
-          padding: const EdgeInsets.all(Gap.md),
-          itemCount: cards.length,
-          separatorBuilder: (_, _) => const SizedBox(height: Gap.sm),
-          itemBuilder: (_, index) => cards[index],
+      body: PageBody(
+        wide: true,
+        child: BlocListener<SettingsCubit, SettingsState>(
+          listenWhen: (previous, current) =>
+              previous.settings.stepGoal != current.settings.stepGoal,
+          listener: (_, _) => _loadSteps(),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(Gap.md),
+            child: CardColumns(spacing: Gap.sm, children: cards),
+          ),
         ),
       ),
     );

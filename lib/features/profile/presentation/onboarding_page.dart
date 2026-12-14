@@ -221,45 +221,54 @@ class _Welcome extends StatelessWidget {
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.lg, Gap.lg, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: Gap.sm + Gap.xs,
-                children: [
-                  Text(l10n.onboardingWelcomeTitle, style: text.headlineMedium),
-                  Text(
-                    l10n.onboardingWelcomeSubtitle(onboardingQuestions.length),
-                    style: text.bodyLarge!.copyWith(color: colors.inkMuted),
-                  ),
-                ],
+            PageBody(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.lg, Gap.lg, 0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: Gap.sm + Gap.xs,
+                  children: [
+                    Text(
+                      l10n.onboardingWelcomeTitle,
+                      style: text.headlineMedium,
+                    ),
+                    Text(
+                      l10n.onboardingWelcomeSubtitle(
+                        onboardingQuestions.length,
+                      ),
+                      style: text.bodyLarge!.copyWith(color: colors.inkMuted),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(Gap.md),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: Gap.sm,
-            children: [
-              ForgeButton(
-                label: l10n.onboardingGetStarted,
-                onPressed: context.read<ProfileFormCubit>().start,
-                size: ForgeButtonSize.large,
-              ),
-              // Nothing is stored before the last question, so a
-              // returning user leaves no profile behind on the guest.
-              if (guest)
+      bottomNavigationBar: PageBody(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(Gap.md),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: Gap.sm,
+              children: [
                 ForgeButton(
-                  label: l10n.accountHaveOne,
-                  onPressed: () => context.go(Routes.onboardingSignIn),
-                  variant: ForgeButtonVariant.text,
+                  label: l10n.onboardingGetStarted,
+                  onPressed: context.read<ProfileFormCubit>().start,
+                  size: ForgeButtonSize.large,
                 ),
-            ],
+                // Nothing is stored before the last question, so a
+                // returning user leaves no profile behind on the guest.
+                if (guest)
+                  ForgeButton(
+                    label: l10n.accountHaveOne,
+                    onPressed: () => context.go(Routes.onboardingSignIn),
+                    variant: ForgeButtonVariant.text,
+                  ),
+              ],
+            ),
           ),
         ),
       ),

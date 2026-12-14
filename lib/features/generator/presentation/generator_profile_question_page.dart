@@ -26,9 +26,11 @@ class GeneratorProfileQuestionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: ForgeAppBar(title: AppLocalizations.of(context).fieldName(field)),
-    body: BlocProvider(
-      create: (_) => ProfileFormCubit.edit(field: field, initial: initial),
-      child: const _Form(),
+    body: PageBody(
+      child: BlocProvider(
+        create: (_) => ProfileFormCubit.edit(field: field, initial: initial),
+        child: const _Form(),
+      ),
     ),
   );
 }

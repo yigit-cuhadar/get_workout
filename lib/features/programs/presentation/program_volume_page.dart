@@ -32,42 +32,44 @@ class ProgramVolumePage extends StatelessWidget {
       value: sl<ProgramListCubit>(),
       child: Scaffold(
         appBar: ForgeAppBar(title: l10n.programVolumePageTitle),
-        body: BlocBuilder<ProgramListCubit, ProgramListState>(
-          builder: (context, list) {
-            final catalogue = context.watch<ExerciseCatalogueCubit>();
-            final program = list.program(id);
-            return switch ((list.status, catalogue.state)) {
-              (ProgramListStatus.failure, _) => ErrorView(
-                title: l10n.programsLoadFailedTitle,
-                message: l10n.loadFailedDetail,
-                retryLabel: l10n.retry,
-                onRetry: context.read<ProgramListCubit>().retry,
-              ),
-              (ProgramListStatus.ready, _) when program == null => EmptyView(
-                title: l10n.programNotFoundTitle,
-                message: l10n.programNotFound,
-              ),
-              (_, CatalogueFailed()) => ErrorView(
-                title: l10n.programVolumeLoadFailed,
-                message: l10n.loadFailedDetail,
-                retryLabel: l10n.retry,
-                onRetry: catalogue.retry,
-              ),
-              (ProgramListStatus.ready, CatalogueReady(:final exercises)) =>
-                _Volume(
-                  name: program!.name,
-                  onUnlock: list.premium == false
-                      ? () => unawaited(
-                          sl<PremiumPrompt>().showMuscleVolume(context),
-                        )
-                      : null,
-                  volume: programVolume(program, {
-                    for (final exercise in exercises) exercise.id: exercise,
-                  }, timesAWeek: list.daysAWeek(program)),
+        body: PageBody(
+          child: BlocBuilder<ProgramListCubit, ProgramListState>(
+            builder: (context, list) {
+              final catalogue = context.watch<ExerciseCatalogueCubit>();
+              final program = list.program(id);
+              return switch ((list.status, catalogue.state)) {
+                (ProgramListStatus.failure, _) => ErrorView(
+                  title: l10n.programsLoadFailedTitle,
+                  message: l10n.loadFailedDetail,
+                  retryLabel: l10n.retry,
+                  onRetry: context.read<ProgramListCubit>().retry,
                 ),
-              _ => const LoadingView(),
-            };
-          },
+                (ProgramListStatus.ready, _) when program == null => EmptyView(
+                  title: l10n.programNotFoundTitle,
+                  message: l10n.programNotFound,
+                ),
+                (_, CatalogueFailed()) => ErrorView(
+                  title: l10n.programVolumeLoadFailed,
+                  message: l10n.loadFailedDetail,
+                  retryLabel: l10n.retry,
+                  onRetry: catalogue.retry,
+                ),
+                (ProgramListStatus.ready, CatalogueReady(:final exercises)) =>
+                  _Volume(
+                    name: program!.name,
+                    onUnlock: list.premium == false
+                        ? () => unawaited(
+                            sl<PremiumPrompt>().showMuscleVolume(context),
+                          )
+                        : null,
+                    volume: programVolume(program, {
+                      for (final exercise in exercises) exercise.id: exercise,
+                    }, timesAWeek: list.daysAWeek(program)),
+                  ),
+                _ => const LoadingView(),
+              };
+            },
+          ),
         ),
       ),
     );
@@ -94,53 +96,56 @@ class CatalogueVolumePage extends StatelessWidget {
       ],
       child: Scaffold(
         appBar: ForgeAppBar(title: l10n.programVolumePageTitle),
-        body: BlocBuilder<CatalogueDetailCubit, CatalogueDetailState>(
-          builder: (context, state) {
-            final catalogue = context.watch<ExerciseCatalogueCubit>();
-            final program = state.program;
-            final premium = context
-                .watch<ProgramCatalogueCubit>()
-                .state
-                .premium;
-            return switch ((state.status, catalogue.state)) {
-              (CatalogueDetailStatus.notFound, _) => EmptyView(
-                message: l10n.catalogueNotFound,
-              ),
-              (
-                CatalogueDetailStatus.offline || CatalogueDetailStatus.failure,
-                _,
-              ) =>
-                ErrorView(
-                  title: l10n.catalogueLoadFailedTitle,
+        body: PageBody(
+          child: BlocBuilder<CatalogueDetailCubit, CatalogueDetailState>(
+            builder: (context, state) {
+              final catalogue = context.watch<ExerciseCatalogueCubit>();
+              final program = state.program;
+              final premium = context
+                  .watch<ProgramCatalogueCubit>()
+                  .state
+                  .premium;
+              return switch ((state.status, catalogue.state)) {
+                (CatalogueDetailStatus.notFound, _) => EmptyView(
+                  message: l10n.catalogueNotFound,
+                ),
+                (
+                  CatalogueDetailStatus.offline ||
+                      CatalogueDetailStatus.failure,
+                  _,
+                ) =>
+                  ErrorView(
+                    title: l10n.catalogueLoadFailedTitle,
+                    message: l10n.loadFailedDetail,
+                    retryLabel: l10n.retry,
+                    onRetry: context.read<CatalogueDetailCubit>().retry,
+                  ),
+                (_, CatalogueFailed()) => ErrorView(
+                  title: l10n.programVolumeLoadFailed,
                   message: l10n.loadFailedDetail,
                   retryLabel: l10n.retry,
-                  onRetry: context.read<CatalogueDetailCubit>().retry,
+                  onRetry: catalogue.retry,
                 ),
-              (_, CatalogueFailed()) => ErrorView(
-                title: l10n.programVolumeLoadFailed,
-                message: l10n.loadFailedDetail,
-                retryLabel: l10n.retry,
-                onRetry: catalogue.retry,
-              ),
-              (CatalogueDetailStatus.ready, CatalogueReady(:final exercises))
-                  when program != null =>
-                _Volume(
-                  name: program.text(language).name,
-                  onUnlock: premium == false
-                      ? () => unawaited(
-                          sl<PremiumPrompt>().showMuscleVolume(context),
-                        )
-                      : null,
-                  volume: programVolume(program.copy(state.days, language), {
-                    for (final exercise in exercises) exercise.id: exercise,
-                  }),
+                (CatalogueDetailStatus.ready, CatalogueReady(:final exercises))
+                    when program != null =>
+                  _Volume(
+                    name: program.text(language).name,
+                    onUnlock: premium == false
+                        ? () => unawaited(
+                            sl<PremiumPrompt>().showMuscleVolume(context),
+                          )
+                        : null,
+                    volume: programVolume(program.copy(state.days, language), {
+                      for (final exercise in exercises) exercise.id: exercise,
+                    }),
+                  ),
+                _ => const SingleChildScrollView(
+                  padding: EdgeInsets.all(Gap.md),
+                  child: LoadingView(),
                 ),
-              _ => const SingleChildScrollView(
-                padding: EdgeInsets.all(Gap.md),
-                child: LoadingView(),
-              ),
-            };
-          },
+              };
+            },
+          ),
         ),
       ),
     );

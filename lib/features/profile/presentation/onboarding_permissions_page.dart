@@ -205,19 +205,21 @@ class _StepPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, Gap.lg, 20, 0),
-            child: StepProgress(
-              count: onboardingQuestions.length,
-              current: onboardingQuestions.length,
+    body: PageBody(
+      child: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, Gap.lg, 20, 0),
+              child: StepProgress(
+                count: onboardingQuestions.length,
+                current: onboardingQuestions.length,
+              ),
             ),
-          ),
-          Expanded(child: prompt),
-        ],
+            Expanded(child: prompt),
+          ],
+        ),
       ),
     ),
   );

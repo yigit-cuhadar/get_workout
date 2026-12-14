@@ -98,32 +98,48 @@ class _DetailView extends StatelessWidget {
             ],
           ],
         ),
-        body: switch (state) {
-          DetailLoading() || DetailDeleted() => const _Loading(),
-          DetailFailed() => ListView(
-            padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
-            children: [
-              ErrorView(
-                title: l10n.libraryLoadFailed,
-                message: l10n.loadFailedDetail,
-                retryLabel: l10n.retry,
-                onRetry: context.read<ExerciseCatalogueCubit>().retry,
-                card: true,
+        body: PageBody(
+          child: switch (state) {
+            DetailLoading() || DetailDeleted() => const _Loading(),
+            DetailFailed() => ListView(
+              padding: const EdgeInsets.fromLTRB(
+                Gap.md,
+                Gap.xs,
+                Gap.md,
+                Gap.md,
               ),
-            ],
-          ),
-          DetailNotFound() => ListView(
-            padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
-            children: [
-              EmptyView(
-                icon: ForgeIcons.search,
-                message: l10n.detailNotFound,
-                card: true,
+              children: [
+                ErrorView(
+                  title: l10n.libraryLoadFailed,
+                  message: l10n.loadFailedDetail,
+                  retryLabel: l10n.retry,
+                  onRetry: context.read<ExerciseCatalogueCubit>().retry,
+                  card: true,
+                ),
+              ],
+            ),
+            DetailNotFound() => ListView(
+              padding: const EdgeInsets.fromLTRB(
+                Gap.md,
+                Gap.xs,
+                Gap.md,
+                Gap.md,
               ),
-            ],
-          ),
-          DetailReady() => _DetailBody(state, exerciseRoute, preview: preview),
-        },
+              children: [
+                EmptyView(
+                  icon: ForgeIcons.search,
+                  message: l10n.detailNotFound,
+                  card: true,
+                ),
+              ],
+            ),
+            DetailReady() => _DetailBody(
+              state,
+              exerciseRoute,
+              preview: preview,
+            ),
+          },
+        ),
       ),
     );
   }

@@ -30,22 +30,28 @@ class BarPlatesPage extends StatelessWidget {
     final unit = units.weight;
     return Scaffold(
       appBar: ForgeAppBar(title: l10n.settingsBarPlates),
-      body: BlocProvider(
-        key: ValueKey(unit),
-        create: (context) => BarPlatesCubit(
-          sl(),
-          sl(),
-          weightUnit: unit,
-          plates: context.read<SettingsCubit>().state.settings.plates,
-        ),
-        child: BlocListener<SettingsCubit, SettingsState>(
-          listenWhen: (previous, current) =>
-              previous.settings.plates != current.settings.plates,
-          listener: (context, state) => context
-              .read<BarPlatesCubit>()
-              .platesChanged(state.settings.plates),
-          child: _Equipment(
-            CalculatorFormat(l10n, weightUnit: unit, lengthUnit: units.length),
+      body: PageBody(
+        child: BlocProvider(
+          key: ValueKey(unit),
+          create: (context) => BarPlatesCubit(
+            sl(),
+            sl(),
+            weightUnit: unit,
+            plates: context.read<SettingsCubit>().state.settings.plates,
+          ),
+          child: BlocListener<SettingsCubit, SettingsState>(
+            listenWhen: (previous, current) =>
+                previous.settings.plates != current.settings.plates,
+            listener: (context, state) => context
+                .read<BarPlatesCubit>()
+                .platesChanged(state.settings.plates),
+            child: _Equipment(
+              CalculatorFormat(
+                l10n,
+                weightUnit: unit,
+                lengthUnit: units.length,
+              ),
+            ),
           ),
         ),
       ),

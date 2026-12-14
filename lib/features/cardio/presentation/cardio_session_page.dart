@@ -40,16 +40,20 @@ class CardioSessionPage extends StatelessWidget {
           if (session != null) return _Session(session);
           return Scaffold(
             appBar: ForgeAppBar(title: l10n.cardioTitle),
-            body: switch (state.status) {
-              CardioListStatus.loading => const _Loading(),
-              CardioListStatus.failure => ErrorView(
-                title: l10n.cardioLoadFailed,
-                message: l10n.loadFailedDetail,
-                retryLabel: l10n.retry,
-                onRetry: context.read<CardioListCubit>().retry,
-              ),
-              CardioListStatus.ready => EmptyView(message: l10n.cardioNotFound),
-            },
+            body: PageBody(
+              child: switch (state.status) {
+                CardioListStatus.loading => const _Loading(),
+                CardioListStatus.failure => ErrorView(
+                  title: l10n.cardioLoadFailed,
+                  message: l10n.loadFailedDetail,
+                  retryLabel: l10n.retry,
+                  onRetry: context.read<CardioListCubit>().retry,
+                ),
+                CardioListStatus.ready => EmptyView(
+                  message: l10n.cardioNotFound,
+                ),
+              },
+            ),
           );
         },
       ),
@@ -124,60 +128,65 @@ class _Session extends StatelessWidget {
             ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(Gap.md),
-        children: [
-          Semantics(header: true, child: Text(type, style: text.headlineSmall)),
-          const SizedBox(height: Gap.xs),
-          Text(
-            '${l10n.planDate(CalendarDate.of(start))} · '
-            '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(start))}',
-            style: text.bodyMedium!.copyWith(color: style.colors.inkMuted),
-          ),
-          if (session.fromHealth) ...[
-            const SizedBox(height: Gap.sm),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: ForgeTag(
-                healthSourceName(context, session),
-                kind: ForgeTagKind.source,
-              ),
+      body: PageBody(
+        child: ListView(
+          padding: const EdgeInsets.all(Gap.md),
+          children: [
+            Semantics(
+              header: true,
+              child: Text(type, style: text.headlineSmall),
             ),
             const SizedBox(height: Gap.xs),
             Text(
-              l10n.cardioFromHealth(store),
-              style: text.bodySmall!.copyWith(color: style.colors.inkMuted),
+              '${l10n.planDate(CalendarDate.of(start))} · '
+              '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(start))}',
+              style: text.bodyMedium!.copyWith(color: style.colors.inkMuted),
             ),
-          ],
-          const SizedBox(height: Gap.md),
-          _Tiles([
-            if (distance != null)
-              StatTile.figure(
-                figure: l10n.distanceText(distance, unit),
-                caption: l10n.cardioStatDistance,
+            if (session.fromHealth) ...[
+              const SizedBox(height: Gap.sm),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: ForgeTag(
+                  healthSourceName(context, session),
+                  kind: ForgeTagKind.source,
+                ),
               ),
-            StatTile.figure(
-              figure: formatDuration(session.duration),
-              caption: l10n.cardioStatTime,
-            ),
-            if (distance != null) ?_rate(l10n, unit),
-          ]),
-          if (rows.isNotEmpty) ...[
+              const SizedBox(height: Gap.xs),
+              Text(
+                l10n.cardioFromHealth(store),
+                style: text.bodySmall!.copyWith(color: style.colors.inkMuted),
+              ),
+            ],
             const SizedBox(height: Gap.md),
-            ListRowCard(children: rows),
-          ],
-          if (!session.fromHealth) ...[
-            const SizedBox(height: Gap.lg),
-            SizedBox(
-              width: double.infinity,
-              child: ForgeButton(
-                label: l10n.cardioDelete,
-                variant: ForgeButtonVariant.danger,
-                onPressed: () => _delete(context),
+            _Tiles([
+              if (distance != null)
+                StatTile.figure(
+                  figure: l10n.distanceText(distance, unit),
+                  caption: l10n.cardioStatDistance,
+                ),
+              StatTile.figure(
+                figure: formatDuration(session.duration),
+                caption: l10n.cardioStatTime,
               ),
-            ),
+              if (distance != null) ?_rate(l10n, unit),
+            ]),
+            if (rows.isNotEmpty) ...[
+              const SizedBox(height: Gap.md),
+              ListRowCard(children: rows),
+            ],
+            if (!session.fromHealth) ...[
+              const SizedBox(height: Gap.lg),
+              SizedBox(
+                width: double.infinity,
+                child: ForgeButton(
+                  label: l10n.cardioDelete,
+                  variant: ForgeButtonVariant.danger,
+                  onPressed: () => _delete(context),
+                ),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

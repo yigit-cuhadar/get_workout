@@ -94,42 +94,44 @@ class _CatalogueViewState extends State<_CatalogueView> {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: ForgeAppBar(title: l10n.catalogueTitle),
-      body: BlocBuilder<ProgramCatalogueCubit, ProgramCatalogueState>(
-        builder: (context, state) => ListView(
-          padding: const EdgeInsets.all(Gap.md),
-          children: [
-            ForgeSearchField(
-              hint: l10n.catalogueSearchHint,
-              clearLabel: l10n.catalogueClearSearch,
-              controller: _search,
-              onChanged: _cubit.search,
-            ),
-            const SizedBox(height: Gap.sm),
-            ...switch (state.status) {
-              ProgramCatalogueStatus.loading => [
-                _FilterChips(state),
-                const SizedBox(height: Gap.sm),
-                const LoadingView(),
-              ],
-              ProgramCatalogueStatus.offline => [
-                ErrorView(
-                  title: l10n.catalogueOfflineTitle,
-                  message: l10n.catalogueOfflineDetail,
-                  retryLabel: l10n.retry,
-                  onRetry: _cubit.retry,
-                ),
-              ],
-              ProgramCatalogueStatus.failure => [
-                ErrorView(
-                  title: l10n.catalogueLoadFailedTitle,
-                  message: l10n.loadFailedDetail,
-                  retryLabel: l10n.retry,
-                  onRetry: _cubit.retry,
-                ),
-              ],
-              ProgramCatalogueStatus.ready => _programs(context, state),
-            },
-          ],
+      body: PageBody(
+        child: BlocBuilder<ProgramCatalogueCubit, ProgramCatalogueState>(
+          builder: (context, state) => ListView(
+            padding: const EdgeInsets.all(Gap.md),
+            children: [
+              ForgeSearchField(
+                hint: l10n.catalogueSearchHint,
+                clearLabel: l10n.catalogueClearSearch,
+                controller: _search,
+                onChanged: _cubit.search,
+              ),
+              const SizedBox(height: Gap.sm),
+              ...switch (state.status) {
+                ProgramCatalogueStatus.loading => [
+                  _FilterChips(state),
+                  const SizedBox(height: Gap.sm),
+                  const LoadingView(),
+                ],
+                ProgramCatalogueStatus.offline => [
+                  ErrorView(
+                    title: l10n.catalogueOfflineTitle,
+                    message: l10n.catalogueOfflineDetail,
+                    retryLabel: l10n.retry,
+                    onRetry: _cubit.retry,
+                  ),
+                ],
+                ProgramCatalogueStatus.failure => [
+                  ErrorView(
+                    title: l10n.catalogueLoadFailedTitle,
+                    message: l10n.loadFailedDetail,
+                    retryLabel: l10n.retry,
+                    onRetry: _cubit.retry,
+                  ),
+                ],
+                ProgramCatalogueStatus.ready => _programs(context, state),
+              },
+            ],
+          ),
         ),
       ),
     );

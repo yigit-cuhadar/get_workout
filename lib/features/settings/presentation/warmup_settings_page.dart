@@ -119,98 +119,105 @@ class WarmupSettingsPage extends StatelessWidget {
     final cubit = context.read<SettingsCubit>();
     return Scaffold(
       appBar: ForgeAppBar(title: l10n.warmupTitle),
-      body: BlocBuilder<SettingsCubit, SettingsState>(
-        builder: (context, state) {
-          final settings = state.settings;
-          final warmups = settings.warmups;
-          void set(WarmupSettings changed) {
-            cubit.update(settings.copyWith(warmups: changed));
-            // Its tip has nothing left to tell.
-            cubit.tipSeen(Tip.autoWarmups);
-          }
-
-          final scheme = warmups.scheme;
-          final locked = context.watchPremium() == PremiumStatus.free;
-
-          Future<void> select(WarmupScheme option) async {
-            if (option != WarmupScheme.custom) {
-              set(warmups.copyWith(scheme: option));
-              return;
+      body: PageBody(
+        child: BlocBuilder<SettingsCubit, SettingsState>(
+          builder: (context, state) {
+            final settings = state.settings;
+            final warmups = settings.warmups;
+            void set(WarmupSettings changed) {
+              cubit.update(settings.copyWith(warmups: changed));
+              // Its tip has nothing left to tell.
+              cubit.tipSeen(Tip.autoWarmups);
             }
-            if (option != scheme &&
-                !(await _unlocked(context) && context.mounted)) {
-              return;
-            }
-            // The settings may have changed under the paywall.
-            final fresh = cubit.state.settings;
-            unawaited(
-              cubit.update(fresh.copyWith(warmups: fresh.warmups.toCustom())),
-            );
-            unawaited(cubit.tipSeen(Tip.autoWarmups));
-          }
 
-          return ListView(
-            padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
-            children: [
-              SettingsColumn(
-                children: [
-                  ListRowCard(
-                    children: [
-                      for (final option in WarmupScheme.values)
-                        Semantics(
-                          inMutuallyExclusiveGroup: true,
-                          checked: option == scheme,
-                          child: ListRow(
-                            leading: RadioMark(selected: option == scheme),
-                            title: l10n.warmupSchemeName(option),
-                            detail: l10n.warmupSchemeValue(
-                              option,
-                              warmups.custom,
-                            ),
-                            trailing: locked && option == WarmupScheme.custom
-                                ? ForgeTag(
-                                    l10n.cataloguePremium,
-                                    kind: ForgeTagKind.premium,
-                                  )
-                                : null,
-                            onTap: () => select(option),
-                          ),
-                        ),
-                    ],
-                  ),
-                  switch (scheme) {
-                    WarmupScheme.off => null,
-                    WarmupScheme.custom => _CustomSets(
-                      steps: warmups.custom,
-                      locked: locked,
-                      onChanged: (custom) =>
-                          set(warmups.copyWith(custom: custom)),
-                    ),
-                    _ => _Example(scheme, settings.weightUnit),
-                  },
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SectionLabel(l10n.warmupScopeTitle),
-                      ForgeSegmentedControl<WarmupScope>(
-                        segments: [
-                          for (final scope in WarmupScope.values)
-                            ForgeSegment(
-                              value: scope,
-                              label: l10n.warmupScopeLabel(scope),
-                            ),
-                        ],
-                        selected: warmups.scope,
-                        onChanged: (scope) =>
-                            set(warmups.copyWith(scope: scope)),
-                      ),
-                    ],
-                  ),
-                ].nonNulls.toList(),
+            final scheme = warmups.scheme;
+            final locked = context.watchPremium() == PremiumStatus.free;
+
+            Future<void> select(WarmupScheme option) async {
+              if (option != WarmupScheme.custom) {
+                set(warmups.copyWith(scheme: option));
+                return;
+              }
+              if (option != scheme &&
+                  !(await _unlocked(context) && context.mounted)) {
+                return;
+              }
+              // The settings may have changed under the paywall.
+              final fresh = cubit.state.settings;
+              unawaited(
+                cubit.update(fresh.copyWith(warmups: fresh.warmups.toCustom())),
+              );
+              unawaited(cubit.tipSeen(Tip.autoWarmups));
+            }
+
+            return ListView(
+              padding: const EdgeInsets.fromLTRB(
+                Gap.md,
+                Gap.xs,
+                Gap.md,
+                Gap.md,
               ),
-            ],
-          );
-        },
+              children: [
+                SettingsColumn(
+                  children: [
+                    ListRowCard(
+                      children: [
+                        for (final option in WarmupScheme.values)
+                          Semantics(
+                            inMutuallyExclusiveGroup: true,
+                            checked: option == scheme,
+                            child: ListRow(
+                              leading: RadioMark(selected: option == scheme),
+                              title: l10n.warmupSchemeName(option),
+                              detail: l10n.warmupSchemeValue(
+                                option,
+                                warmups.custom,
+                              ),
+                              trailing: locked && option == WarmupScheme.custom
+                                  ? ForgeTag(
+                                      l10n.cataloguePremium,
+                                      kind: ForgeTagKind.premium,
+                                    )
+                                  : null,
+                              onTap: () => select(option),
+                            ),
+                          ),
+                      ],
+                    ),
+                    switch (scheme) {
+                      WarmupScheme.off => null,
+                      WarmupScheme.custom => _CustomSets(
+                        steps: warmups.custom,
+                        locked: locked,
+                        onChanged: (custom) =>
+                            set(warmups.copyWith(custom: custom)),
+                      ),
+                      _ => _Example(scheme, settings.weightUnit),
+                    },
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SectionLabel(l10n.warmupScopeTitle),
+                        ForgeSegmentedControl<WarmupScope>(
+                          segments: [
+                            for (final scope in WarmupScope.values)
+                              ForgeSegment(
+                                value: scope,
+                                label: l10n.warmupScopeLabel(scope),
+                              ),
+                          ],
+                          selected: warmups.scope,
+                          onChanged: (scope) =>
+                              set(warmups.copyWith(scope: scope)),
+                        ),
+                      ],
+                    ),
+                  ].nonNulls.toList(),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

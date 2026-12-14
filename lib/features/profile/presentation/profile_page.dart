@@ -61,33 +61,40 @@ class ProfilePage extends StatelessWidget {
         ],
         child: Scaffold(
           appBar: ForgeAppBar(title: l10n.tabProfile),
-          body: ListView(
-            padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
-            children: [
-              SettingsColumn(
-                children: [
-                  const _Header(),
-                  const PremiumCard(),
-                  SettingsGroup(
-                    title: l10n.profileYou,
-                    rows: [
-                      ListRow(
-                        title: l10n.profileDetails,
-                        detail: l10n.profileDetailsDetail,
-                        end: ListRowEnd.chevron,
-                        onTap: () => context.go(Routes.profileDetails),
-                      ),
-                    ],
-                  ),
-                  const WorkoutSettingsGroups(),
-                  const ReminderSettingsGroup(),
-                  const ConnectedAppsGroup(),
-                  const AppearanceGroup(),
-                  const HelpPrivacySection(),
-                  ...devTools,
-                ],
+          body: PageBody(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(
+                Gap.md,
+                Gap.xs,
+                Gap.md,
+                Gap.md,
               ),
-            ],
+              children: [
+                SettingsColumn(
+                  children: [
+                    const _Header(),
+                    const PremiumCard(),
+                    SettingsGroup(
+                      title: l10n.profileYou,
+                      rows: [
+                        ListRow(
+                          title: l10n.profileDetails,
+                          detail: l10n.profileDetailsDetail,
+                          end: ListRowEnd.chevron,
+                          onTap: () => context.go(Routes.profileDetails),
+                        ),
+                      ],
+                    ),
+                    const WorkoutSettingsGroups(),
+                    const ReminderSettingsGroup(),
+                    const ConnectedAppsGroup(),
+                    const AppearanceGroup(),
+                    const HelpPrivacySection(),
+                    ...devTools,
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

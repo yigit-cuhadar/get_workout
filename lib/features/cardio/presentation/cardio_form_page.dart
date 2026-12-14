@@ -50,16 +50,20 @@ class CardioEditPage extends StatelessWidget {
           final l10n = AppLocalizations.of(context);
           return Scaffold(
             appBar: AppBar(title: Text(l10n.cardioEditTitle)),
-            body: switch (state.status) {
-              CardioListStatus.loading => const LoadingView(),
-              CardioListStatus.failure => ErrorView(
-                title: l10n.cardioLoadFailed,
-                message: l10n.loadFailedDetail,
-                retryLabel: l10n.retry,
-                onRetry: context.read<CardioListCubit>().retry,
-              ),
-              CardioListStatus.ready => EmptyView(message: l10n.cardioNotFound),
-            },
+            body: PageBody(
+              child: switch (state.status) {
+                CardioListStatus.loading => const LoadingView(),
+                CardioListStatus.failure => ErrorView(
+                  title: l10n.cardioLoadFailed,
+                  message: l10n.loadFailedDetail,
+                  retryLabel: l10n.retry,
+                  onRetry: context.read<CardioListCubit>().retry,
+                ),
+                CardioListStatus.ready => EmptyView(
+                  message: l10n.cardioNotFound,
+                ),
+              },
+            ),
           );
         },
       ),
@@ -156,130 +160,132 @@ class _CardioFormViewState extends State<_CardioFormView> {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(Gap.md),
-        children: [
-          ListRowCard(
-            children: [
-              ListRow(
-                title: l10n.cardioType,
-                value: l10n.typeName(type),
-                end: ListRowEnd.chevron,
-                onTap: () => _pickType(type),
-              ),
-              ListRow(
-                title: l10n.cardioDateTime,
-                value: dayTimeText(context, state.date),
-                error: state.issues.contains(CardioIssue.dateInFuture)
-                    ? l10n.cardioErrorDateInFuture
-                    : null,
-                dataValue: true,
-                end: ListRowEnd.chevron,
-                onTap: () => _pickDateTime(state.date),
-              ),
-              ListRow(
-                title: l10n.cardioDuration,
-                value: missingDuration
-                    ? noValue
-                    : formatDuration(state.duration),
-                missing: missingDuration,
-                error: missingDuration ? l10n.cardioErrorDuration : null,
-                dataValue: true,
-                end: ListRowEnd.chevron,
-                onTap: () => _pickDuration(state.duration),
-              ),
-              if (type.distance)
+      body: PageBody(
+        child: ListView(
+          padding: const EdgeInsets.all(Gap.md),
+          children: [
+            ListRowCard(
+              children: [
                 ListRow(
-                  title: l10n.cardioDistanceRow,
-                  value: switch (state.distance) {
-                    final distance? => _distanceText(l10n, distance),
-                    null => noValue,
-                  },
+                  title: l10n.cardioType,
+                  value: l10n.typeName(type),
+                  end: ListRowEnd.chevron,
+                  onTap: () => _pickType(type),
+                ),
+                ListRow(
+                  title: l10n.cardioDateTime,
+                  value: dayTimeText(context, state.date),
+                  error: state.issues.contains(CardioIssue.dateInFuture)
+                      ? l10n.cardioErrorDateInFuture
+                      : null,
                   dataValue: true,
                   end: ListRowEnd.chevron,
-                  onTap: () => _pickNumber(
+                  onTap: () => _pickDateTime(state.date),
+                ),
+                ListRow(
+                  title: l10n.cardioDuration,
+                  value: missingDuration
+                      ? noValue
+                      : formatDuration(state.duration),
+                  missing: missingDuration,
+                  error: missingDuration ? l10n.cardioErrorDuration : null,
+                  dataValue: true,
+                  end: ListRowEnd.chevron,
+                  onTap: () => _pickDuration(state.duration),
+                ),
+                if (type.distance)
+                  ListRow(
                     title: l10n.cardioDistanceRow,
-                    unit: l10n.distanceUnitLabel(widget.unit),
-                    bounds: _Bounds.distance(widget.unit),
-                    error: l10n.cardioErrorDistance,
-                    value: state.distance,
-                    onPicked: _cubit.setDistance,
-                  ),
-                ),
-              ListRow(
-                title: l10n.cardioCaloriesRow,
-                value: switch (state.calories) {
-                  final kcal? => l10n.cardioKcal(kcal),
-                  null => noValue,
-                },
-                dataValue: true,
-                end: ListRowEnd.chevron,
-                onTap: () => _pickNumber(
-                  title: l10n.cardioCaloriesRow,
-                  unit: l10n.cardioUnitKcal,
-                  bounds: _Bounds.calories,
-                  error: l10n.cardioErrorCalories,
-                  value: state.calories?.toDouble(),
-                  onPicked: (value) => _cubit.setCalories(value?.round()),
-                ),
-              ),
-              ListRow(
-                title: l10n.cardioHeartRateRow,
-                value: switch (state.heartRate) {
-                  final bpm? => l10n.cardioBpm(bpm),
-                  null => noValue,
-                },
-                dataValue: true,
-                end: ListRowEnd.chevron,
-                onTap: () => _pickNumber(
-                  title: l10n.cardioHeartRateRow,
-                  unit: l10n.cardioUnitBpm,
-                  bounds: _Bounds.heartRate,
-                  error: l10n.cardioErrorHeartRate,
-                  value: state.heartRate?.toDouble(),
-                  onPicked: (value) => _cubit.setHeartRate(value?.round()),
-                ),
-              ),
-              if (type.incline)
-                ListRow(
-                  title: l10n.cardioInclineRow,
-                  value: switch (state.incline) {
-                    final incline? => l10n.cardioInclinePercent(
-                      formatDecimal(incline, 1),
+                    value: switch (state.distance) {
+                      final distance? => _distanceText(l10n, distance),
+                      null => noValue,
+                    },
+                    dataValue: true,
+                    end: ListRowEnd.chevron,
+                    onTap: () => _pickNumber(
+                      title: l10n.cardioDistanceRow,
+                      unit: l10n.distanceUnitLabel(widget.unit),
+                      bounds: _Bounds.distance(widget.unit),
+                      error: l10n.cardioErrorDistance,
+                      value: state.distance,
+                      onPicked: _cubit.setDistance,
                     ),
+                  ),
+                ListRow(
+                  title: l10n.cardioCaloriesRow,
+                  value: switch (state.calories) {
+                    final kcal? => l10n.cardioKcal(kcal),
                     null => noValue,
                   },
                   dataValue: true,
                   end: ListRowEnd.chevron,
                   onTap: () => _pickNumber(
-                    title: l10n.cardioInclineRow,
-                    unit: l10n.cardioUnitPercent,
-                    bounds: _Bounds.incline,
-                    error: l10n.cardioErrorIncline,
-                    value: state.incline,
-                    onPicked: _cubit.setIncline,
+                    title: l10n.cardioCaloriesRow,
+                    unit: l10n.cardioUnitKcal,
+                    bounds: _Bounds.calories,
+                    error: l10n.cardioErrorCalories,
+                    value: state.calories?.toDouble(),
+                    onPicked: (value) => _cubit.setCalories(value?.round()),
                   ),
                 ),
-              ListRow(
-                title: l10n.cardioNote,
-                value: state.note.trim().isEmpty ? noValue : state.note,
-                end: ListRowEnd.chevron,
-                onTap: () => _editNote(state.note),
+                ListRow(
+                  title: l10n.cardioHeartRateRow,
+                  value: switch (state.heartRate) {
+                    final bpm? => l10n.cardioBpm(bpm),
+                    null => noValue,
+                  },
+                  dataValue: true,
+                  end: ListRowEnd.chevron,
+                  onTap: () => _pickNumber(
+                    title: l10n.cardioHeartRateRow,
+                    unit: l10n.cardioUnitBpm,
+                    bounds: _Bounds.heartRate,
+                    error: l10n.cardioErrorHeartRate,
+                    value: state.heartRate?.toDouble(),
+                    onPicked: (value) => _cubit.setHeartRate(value?.round()),
+                  ),
+                ),
+                if (type.incline)
+                  ListRow(
+                    title: l10n.cardioInclineRow,
+                    value: switch (state.incline) {
+                      final incline? => l10n.cardioInclinePercent(
+                        formatDecimal(incline, 1),
+                      ),
+                      null => noValue,
+                    },
+                    dataValue: true,
+                    end: ListRowEnd.chevron,
+                    onTap: () => _pickNumber(
+                      title: l10n.cardioInclineRow,
+                      unit: l10n.cardioUnitPercent,
+                      bounds: _Bounds.incline,
+                      error: l10n.cardioErrorIncline,
+                      value: state.incline,
+                      onPicked: _cubit.setIncline,
+                    ),
+                  ),
+                ListRow(
+                  title: l10n.cardioNote,
+                  value: state.note.trim().isEmpty ? noValue : state.note,
+                  end: ListRowEnd.chevron,
+                  onTap: () => _editNote(state.note),
+                ),
+              ],
+            ),
+            if (rate != null) ...[
+              const SizedBox(height: Gap.sm),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Gap.xs),
+                child: Text(
+                  rate,
+                  style: Theme.of(context).textTheme.bodyMedium!
+                      .copyWith(color: ForgeStyle.of(context).colors.inkMuted),
+                ),
               ),
             ],
-          ),
-          if (rate != null) ...[
-            const SizedBox(height: Gap.sm),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Gap.xs),
-              child: Text(
-                rate,
-                style: Theme.of(context).textTheme.bodyMedium!
-                    .copyWith(color: ForgeStyle.of(context).colors.inkMuted),
-              ),
-            ),
           ],
-        ],
+        ),
       ),
     );
   }

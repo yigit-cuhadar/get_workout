@@ -19,7 +19,7 @@ class MeasurementSummaryPage extends StatelessWidget {
     create: (_) => sl<MeasurementSummaryCubit>(param1: id),
     child: Scaffold(
       appBar: ForgeAppBar(title: AppLocalizations.of(context).bodySummaryTitle),
-      body: const MeasurementComparison(compare: false),
+      body: const PageBody(child: MeasurementComparison(compare: false)),
     ),
   );
 }

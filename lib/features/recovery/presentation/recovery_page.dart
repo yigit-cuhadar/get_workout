@@ -74,9 +74,11 @@ class _RecoveryViewState extends State<_RecoveryView> {
     }
     return Scaffold(
       appBar: ForgeAppBar(title: l10n.recoveryTitle),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
-        children: [body],
+      body: PageBody(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
+          children: [body],
+        ),
       ),
     );
   }

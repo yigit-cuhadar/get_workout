@@ -34,7 +34,10 @@ class ProgramsPage extends StatelessWidget {
     value: sl<ProgramListCubit>(),
     child: Scaffold(
       appBar: ForgeAppBar(title: AppLocalizations.of(context).tabPrograms),
-      body: _ProgramsView(premium: sl<PremiumPrompt>()),
+      body: PageBody(
+        wide: true,
+        child: _ProgramsView(premium: sl<PremiumPrompt>()),
+      ),
     ),
   );
 }
@@ -121,99 +124,123 @@ class _Programs extends StatelessWidget {
     final active = state.activeProgram;
     final others = state.otherPrograms;
     final access = active == null ? null : state.access(active);
-    return ListView(
+    // Independent blocks: the active program, the ways to a new one, the
+    // others.
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(Gap.md),
-      children: [
-        if (active == null)
-          FeaturedCard(
-            form: FeaturedCardForm.prompt,
-            eyebrow: l10n.programsStartEyebrow,
-            title: l10n.programsStartTitle,
-            note: l10n.programsStartDetail,
-          )
-        else ...[
-          BlocProvider(
-            key: ValueKey(active.id),
-            create: (_) =>
-                sl<ProgramDetailCubit>(param1: active.id, param2: false),
-            child: _ActiveProgram(state, active, premium: premium),
-          ),
-          // Kept, not stopped: it carries on once premium is back.
-          if (access == ProgramAccess.locked) ...[
-            const SizedBox(height: Gap.sm),
-            NoticeBanner(
-              icon: ForgeIcons.lock,
-              title: l10n.programPremiumEndedTitle,
-              message: l10n.programPremiumEndedBody(active.name),
-              action: ForgeButton(
-                label: l10n.programSeePremium,
-                variant: ForgeButtonVariant.secondary,
-                onPressed: () => premium.show(context),
-              ),
-            ),
-          ],
-        ],
-        const SizedBox(height: Gap.sm),
-        ListRowCard(
-          children: [
-            ListRow(
-              title: l10n.catalogueTitle,
-              detail: l10n.programsCatalogueInfo,
-              end: ListRowEnd.chevron,
-              onTap: () => context.go(Routes.catalogue),
-            ),
-            const GeneratorEntry(),
-            ListRow(
-              title: l10n.programNew,
-              detail: state.premium == false
-                  ? l10n.programsLimitCount(
-                      state.programs.length,
-                      freeProgramLimit,
-                    )
-                  : l10n.programNewInfo,
-              // A row at the limit keeps full colour and opens the paywall.
-              trailing: state.atProgramLimit
-                  ? ForgeTag(l10n.cataloguePremium, kind: ForgeTagKind.premium)
-                  : null,
-              end: state.atProgramLimit ? ListRowEnd.none : ListRowEnd.chevron,
-              onTap: () => _newProgram(context, premium),
-            ),
-          ],
-        ),
-        if (state.overProgramLimit) ...[
-          const SizedBox(height: Gap.sm),
-          NoticeBanner.line(
-            icon: ForgeIcons.info,
-            message: l10n.programsOverLimit(
-              state.programs.length,
-              freeProgramLimit,
-            ),
-          ),
-        ],
-        if (state.programs.isEmpty) ...[
-          const SizedBox(height: Gap.sm),
-          // The rows above lead to the catalogue.
-          EmptyView(
-            title: l10n.programsEmptyTitle,
-            message: l10n.programsEmptyDetail,
-            card: true,
-            compact: true,
-          ),
-        ],
-        if (others.isNotEmpty) ...[
-          const SizedBox(height: Gap.sm),
-          SectionLabel(active == null ? l10n.programsMine : l10n.programsOther),
-          ListRowCard(
+      child: CardColumns(
+        spacing: Gap.sm,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final program in others)
-                _ProgramRow(
-                  program,
-                  locked: state.access(program) == ProgramAccess.locked,
+              if (active == null)
+                FeaturedCard(
+                  form: FeaturedCardForm.prompt,
+                  eyebrow: l10n.programsStartEyebrow,
+                  title: l10n.programsStartTitle,
+                  note: l10n.programsStartDetail,
+                )
+              else ...[
+                BlocProvider(
+                  key: ValueKey(active.id),
+                  create: (_) =>
+                      sl<ProgramDetailCubit>(param1: active.id, param2: false),
+                  child: _ActiveProgram(state, active, premium: premium),
                 ),
+                // Kept, not stopped: it carries on once premium is back.
+                if (access == ProgramAccess.locked) ...[
+                  const SizedBox(height: Gap.sm),
+                  NoticeBanner(
+                    icon: ForgeIcons.lock,
+                    title: l10n.programPremiumEndedTitle,
+                    message: l10n.programPremiumEndedBody(active.name),
+                    action: ForgeButton(
+                      label: l10n.programSeePremium,
+                      variant: ForgeButtonVariant.secondary,
+                      onPressed: () => premium.show(context),
+                    ),
+                  ),
+                ],
+              ],
             ],
           ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ListRowCard(
+                children: [
+                  ListRow(
+                    title: l10n.catalogueTitle,
+                    detail: l10n.programsCatalogueInfo,
+                    end: ListRowEnd.chevron,
+                    onTap: () => context.go(Routes.catalogue),
+                  ),
+                  const GeneratorEntry(),
+                  ListRow(
+                    title: l10n.programNew,
+                    detail: state.premium == false
+                        ? l10n.programsLimitCount(
+                            state.programs.length,
+                            freeProgramLimit,
+                          )
+                        : l10n.programNewInfo,
+                    // A row at the limit keeps full colour and opens the paywall.
+                    trailing: state.atProgramLimit
+                        ? ForgeTag(
+                            l10n.cataloguePremium,
+                            kind: ForgeTagKind.premium,
+                          )
+                        : null,
+                    end: state.atProgramLimit
+                        ? ListRowEnd.none
+                        : ListRowEnd.chevron,
+                    onTap: () => _newProgram(context, premium),
+                  ),
+                ],
+              ),
+              if (state.overProgramLimit) ...[
+                const SizedBox(height: Gap.sm),
+                NoticeBanner.line(
+                  icon: ForgeIcons.info,
+                  message: l10n.programsOverLimit(
+                    state.programs.length,
+                    freeProgramLimit,
+                  ),
+                ),
+              ],
+              if (state.programs.isEmpty) ...[
+                const SizedBox(height: Gap.sm),
+                // The rows above lead to the catalogue.
+                EmptyView(
+                  title: l10n.programsEmptyTitle,
+                  message: l10n.programsEmptyDetail,
+                  card: true,
+                  compact: true,
+                ),
+              ],
+            ],
+          ),
+          if (others.isNotEmpty)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SectionLabel(
+                  active == null ? l10n.programsMine : l10n.programsOther,
+                ),
+                ListRowCard(
+                  children: [
+                    for (final program in others)
+                      _ProgramRow(
+                        program,
+                        locked: state.access(program) == ProgramAccess.locked,
+                      ),
+                  ],
+                ),
+              ],
+            ),
         ],
-      ],
+      ),
     );
   }
 }

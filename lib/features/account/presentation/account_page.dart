@@ -30,49 +30,59 @@ class AccountPage extends StatelessWidget {
       create: (_) => sl<SyncStatusCubit>(),
       child: Scaffold(
         appBar: ForgeAppBar(title: l10n.accountTitle),
-        body: BlocBuilder<AuthCubit, AuthState>(
-          builder: (context, state) => ListView(
-            padding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.md, Gap.md),
-            children: [
-              SettingsColumn(
-                children: switch (state) {
-                  Authenticated(:final user) when user.isAnonymous => [
-                    const _GuestCard(),
-                    SectionLabel(l10n.accountSubscription),
-                    const ListRowCard(children: [_SubscriptionRow()]),
-                    ListRowCard(children: [_deleteRow(context, l10n, true)]),
-                  ],
-                  Authenticated(:final user) => [
-                    _MemberCard(user),
-                    SectionLabel(l10n.accountSubscription),
-                    const ListRowCard(children: [_SubscriptionRow()]),
-                    ListRowCard(
-                      children: [
-                        ListRow(
-                          title: l10n.accountSignOut,
-                          onTap: () => _signOut(context),
-                        ),
-                        _deleteRow(context, l10n, false),
-                      ],
-                    ),
-                  ],
-                  _ => [
-                    const ListRowCard(
-                      children: [
-                        ListRow.loading(),
-                        ListRow.loading(index: 1),
-                        ListRow.loading(index: 2),
-                      ],
-                    ),
-                    SectionLabel(l10n.accountSubscription),
-                    const ListRowCard(children: [ListRow.loading()]),
-                    const ListRowCard(
-                      children: [ListRow.loading(), ListRow.loading(index: 1)],
-                    ),
-                  ],
-                },
+        body: PageBody(
+          child: BlocBuilder<AuthCubit, AuthState>(
+            builder: (context, state) => ListView(
+              padding: const EdgeInsets.fromLTRB(
+                Gap.md,
+                Gap.xs,
+                Gap.md,
+                Gap.md,
               ),
-            ],
+              children: [
+                SettingsColumn(
+                  children: switch (state) {
+                    Authenticated(:final user) when user.isAnonymous => [
+                      const _GuestCard(),
+                      SectionLabel(l10n.accountSubscription),
+                      const ListRowCard(children: [_SubscriptionRow()]),
+                      ListRowCard(children: [_deleteRow(context, l10n, true)]),
+                    ],
+                    Authenticated(:final user) => [
+                      _MemberCard(user),
+                      SectionLabel(l10n.accountSubscription),
+                      const ListRowCard(children: [_SubscriptionRow()]),
+                      ListRowCard(
+                        children: [
+                          ListRow(
+                            title: l10n.accountSignOut,
+                            onTap: () => _signOut(context),
+                          ),
+                          _deleteRow(context, l10n, false),
+                        ],
+                      ),
+                    ],
+                    _ => [
+                      const ListRowCard(
+                        children: [
+                          ListRow.loading(),
+                          ListRow.loading(index: 1),
+                          ListRow.loading(index: 2),
+                        ],
+                      ),
+                      SectionLabel(l10n.accountSubscription),
+                      const ListRowCard(children: [ListRow.loading()]),
+                      const ListRowCard(
+                        children: [
+                          ListRow.loading(),
+                          ListRow.loading(index: 1),
+                        ],
+                      ),
+                    ],
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),

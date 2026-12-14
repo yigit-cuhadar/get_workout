@@ -136,27 +136,29 @@ class _Unloaded extends StatelessWidget {
     final retry = context.read<GeneratorQuestionsCubit>().retry;
     return Scaffold(
       appBar: ForgeAppBar(title: l10n.generatorTitle),
-      body: switch (status) {
-        OptionsStatus.loading || OptionsStatus.ready => const LoadingView(),
-        OptionsStatus.offline => ErrorView(
-          title: l10n.offlineTitle,
-          message: l10n.generatorOffline,
-          retryLabel: l10n.retry,
-          onRetry: retry,
-        ),
-        OptionsStatus.unavailable => ErrorView(
-          title: l10n.generatorNotYetTitle,
-          message: l10n.generatorNotYet,
-          retryLabel: l10n.retry,
-          onRetry: retry,
-        ),
-        OptionsStatus.failure => ErrorView(
-          title: l10n.generatorOptionsFailed,
-          message: l10n.loadFailedDetail,
-          retryLabel: l10n.retry,
-          onRetry: retry,
-        ),
-      },
+      body: PageBody(
+        child: switch (status) {
+          OptionsStatus.loading || OptionsStatus.ready => const LoadingView(),
+          OptionsStatus.offline => ErrorView(
+            title: l10n.offlineTitle,
+            message: l10n.generatorOffline,
+            retryLabel: l10n.retry,
+            onRetry: retry,
+          ),
+          OptionsStatus.unavailable => ErrorView(
+            title: l10n.generatorNotYetTitle,
+            message: l10n.generatorNotYet,
+            retryLabel: l10n.retry,
+            onRetry: retry,
+          ),
+          OptionsStatus.failure => ErrorView(
+            title: l10n.generatorOptionsFailed,
+            message: l10n.loadFailedDetail,
+            retryLabel: l10n.retry,
+            onRetry: retry,
+          ),
+        },
+      ),
     );
   }
 }
