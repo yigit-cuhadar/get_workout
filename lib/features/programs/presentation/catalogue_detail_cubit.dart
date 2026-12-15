@@ -238,8 +238,13 @@ class CatalogueDetailCubit extends Cubit<CatalogueDetailState> {
 
   /// Stores a copy of the program as one of the user's, through the
   /// builder's validation, for [intent]: to start it at once on
-  /// [schedule], replacing any active program, or to edit it.
-  Future<void> copy(CopyIntent intent, {Map<int, int>? schedule}) async {
+  /// [schedule], replacing any active program, or to edit it; [onboarding]
+  /// when onboarding's suggestion starts it.
+  Future<void> copy(
+    CopyIntent intent, {
+    Map<int, int>? schedule,
+    bool onboarding = false,
+  }) async {
     final program = _program;
     final uid = _getCurrentUser()?.id;
     final exercises = _exercises.state;
@@ -285,7 +290,7 @@ class CatalogueDetailCubit extends Cubit<CatalogueDetailState> {
         schedule: schedule!,
       ));
       if (started.isOk) {
-        unawaited(_analytics.programStart(stored, onboarding: false));
+        unawaited(_analytics.programStart(stored, onboarding: onboarding));
       }
       if (isClosed) return;
       if (started.failureOrNull case final failure?) {
@@ -314,7 +319,7 @@ class CatalogueDetailCubit extends Cubit<CatalogueDetailState> {
   /// they can, else once they unlock or load, reading them again if they
   /// stopped trying. Gives up as [CopyStatus.failed] when they cannot
   /// come: the unlock stopped retrying, offline, gone, or the exercises
-  /// missing.
+  /// missing. Only onboarding's suggestion queues a copy.
   void copyOnceReady(CopyIntent intent, {Map<int, int>? schedule}) {
     if (state.copyStatus != CopyStatus.idle) return;
     emit(
@@ -339,7 +344,7 @@ class CatalogueDetailCubit extends Cubit<CatalogueDetailState> {
     if (ready && state.useStatus == UseStatus.ready) {
       final schedule = state.queuedSchedule;
       emit(state.copyWith(queuedCopy: () => null, queuedSchedule: () => null));
-      unawaited(copy(intent, schedule: schedule));
+      unawaited(copy(intent, schedule: schedule, onboarding: true));
     } else if (_stalled ||
         status == CatalogueDetailStatus.notFound ||
         (ready && state.useStatus != UseStatus.waiting)) {
