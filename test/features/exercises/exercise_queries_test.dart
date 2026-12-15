@@ -165,6 +165,76 @@ void main() {
       );
     });
 
+    test('ignores what a typist of the later languages leaves out', () {
+      List<String> found(String language, String text, String query) => ids(
+        searchExercises(
+          [
+            exercise(
+              'squat',
+              name: 'Squat',
+              translations: {language: ExerciseText(name: text)},
+            ),
+          ],
+          query,
+          language: language,
+        ),
+      );
+      // Greek tonos and dialytika, and the final sigma.
+      expect(found('el', 'Καθίσματα', 'ΚΑΘΙΣΜΑΤΑ'), ['squat']);
+      expect(found('el', 'Προβολείς', 'προβολεισ'), ['squat']);
+      expect(found('el', 'Πρωτεΐνη', 'πρωτεινη'), ['squat']);
+      // Russian ё typed as е.
+      expect(found('ru', 'Жим лёжа', 'жим лежа'), ['squat']);
+      // Croatian, Slovak and Catalan letters, and Catalan's l·l.
+      expect(found('hr', 'Čučanj s đonom', 'cucanj s donom'), ['squat']);
+      expect(found('sk', 'Ľahký drep s činkou', 'lahky drep s cinkou'), [
+        'squat',
+      ]);
+      expect(found('ca', 'Esquat a la cama', 'esquat a la cama'), ['squat']);
+      expect(found('ca', 'Elevació de turmells', 'elevacio de turmells'), [
+        'squat',
+      ]);
+      expect(found('ca', 'Col·locació', 'collocacio'), ['squat']);
+      expect(found('ca', 'Col·locació', 'col.locacio'), ['squat']);
+      // Finnish ä and ö.
+      expect(found('fi', 'Kyykky käsipainoilla', 'kasipainoilla'), ['squat']);
+      expect(found('fi', 'Pystypunnerrus seisten, töllä', 'tolla'), ['squat']);
+    });
+
+    test("keeps Hindi's vowel signs and virama, drops only its nukta", () {
+      List<String> found(String query) => ids(
+        searchExercises(
+          [
+            exercise(
+              'squat',
+              name: 'Squat',
+              translations: {
+                // Kept English terms, as Hindi writes them.
+                'hi': const ExerciseText(name: 'स्क्वाट', aliases: ['बैठक']),
+              },
+            ),
+            exercise(
+              'calf',
+              name: 'Calf raise',
+              translations: {
+                'hi': const ExerciseText(name: 'काफ़ रेज़', aliases: ['बैठ']),
+              },
+            ),
+          ],
+          query,
+          language: 'hi',
+        ),
+      );
+      expect(found('स्क्वाट'), ['squat']);
+      // Without its vowel sign or virama it is another word.
+      expect(found('सकवट'), isEmpty);
+      expect(found('बैठक'), ['squat']);
+      // The nukta, often left out, matters not.
+      expect(found('काफ रेज'), ['calf']);
+      // Its precomposed letter too (U+095E, फ़).
+      expect(found('का\u095E'), ['calf']);
+    });
+
     test('searches the requested language, falling back to English', () {
       final squat = exercise(
         'squat',

@@ -49,6 +49,15 @@
 		<string>ro</string>
 		<string>uk</string>
 		<string>hu</string>
+		<string>zh-Hans</string>
+		<string>ru</string>
+		<string>ca</string>
+		<string>hr</string>
+		<string>sk</string>
+		<string>el</string>
+		<string>fi</string>
+		<string>hi</string>
+		<string>ms</string>
 	</array>
 	<key>FirebaseMessagingAutoInitEnabled</key>
 	<false/>

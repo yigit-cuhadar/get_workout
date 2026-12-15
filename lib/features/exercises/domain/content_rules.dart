@@ -32,7 +32,8 @@ final sensitiveAreas = _codes(SensitiveArea.values);
 const languages = {
   'en', 'tr', 'es', 'de', 'fr', 'pt', 'it', 'ja', 'ko', //
   'zh-Hant', 'pl', 'nl', 'ar', 'he', 'id', 'vi', 'th', //
-  'sv', 'da', 'nb', 'cs', 'ro', 'uk', 'hu', //
+  'sv', 'da', 'nb', 'cs', 'ro', 'uk', 'hu', 'zh-Hans', 'ru', //
+  'ca', 'hr', 'sk', 'el', 'fi', 'hi', 'ms', //
 };
 
 // Per-exercise limits.

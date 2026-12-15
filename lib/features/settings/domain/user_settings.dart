@@ -63,12 +63,22 @@ enum AppLanguage {
   czech('cs'),
   romanian('ro'),
   ukrainian('uk'),
-  hungarian('hu');
+  hungarian('hu'),
+  chineseSimplified('zh-Hans'),
+  russian('ru'),
+  catalan('ca'),
+  croatian('hr'),
+  slovak('sk'),
+  greek('el'),
+  finnish('fi'),
+  hindi('hi'),
+  malay('ms');
 
   const AppLanguage(this.code);
 
   /// The app's code of the language (`settings.language`, content's
-  /// `l10n.<code>`): ISO 639-1, but `zh-Hant`; null when [automatic].
+  /// `l10n.<code>`): ISO 639-1, but Chinese is `zh-Hans` or `zh-Hant` by
+  /// script; null when [automatic].
   final String? code;
 }
 

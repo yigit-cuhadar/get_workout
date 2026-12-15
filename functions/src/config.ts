@@ -87,7 +87,8 @@ export const announcementsConfig: AnnouncementsConfig = {
   locales: [
     "en", "tr", "es", "de", "fr", "pt", "it", "ja", "ko",
     "zh-Hant", "pl", "nl", "ar", "he", "id", "vi", "th",
-    "sv", "da", "nb", "cs", "ro", "uk", "hu",
+    "sv", "da", "nb", "cs", "ro", "uk", "hu", "zh-Hans", "ru",
+    "ca", "hr", "sk", "el", "fi", "hi", "ms",
   ],
   topicPrefix: "announcements",
   androidChannel: "workout",
