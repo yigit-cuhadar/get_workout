@@ -1,5 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:camera_platform_interface/camera_platform_interface.dart';
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_core/forge_core.dart';
@@ -16,6 +17,7 @@ import 'package:get_workout/features/body/presentation/measurement_day_cubit.dar
 import 'package:get_workout/features/body/presentation/measurement_summary_cubit.dart';
 import 'package:get_workout/features/body/presentation/measurement_summary_page.dart';
 import 'package:get_workout/features/body/presentation/weight_form_cubit.dart';
+import 'package:get_workout/features/body/presentation/widgets/pose_camera.dart';
 import 'package:get_workout/features/cardio/presentation/cardio_list_cubit.dart';
 import 'package:get_workout/features/profile/domain/profile_usecases.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';
@@ -81,8 +83,11 @@ void main() {
     ),
   );
 
-  void registerBody(TrainingWorld world, _LiveBodyRepository entries) {
-    final store = FakePhotoStore();
+  void registerBody(
+    TrainingWorld world,
+    _LiveBodyRepository entries,
+    FakePhotoStore store,
+  ) {
     final sync = BodyPhotoSync(FakeBackupQueue(), store, FakeBackup(), entries);
     final syncWeight = syncProfileWeight(entries, world.profiles);
     final save = SaveBodyEntry(
@@ -171,12 +176,14 @@ void main() {
 
   Future<TrainingWorld> start(
     WidgetTester tester,
-    _LiveBodyRepository entries,
-  ) async {
+    _LiveBodyRepository entries, {
+    FakePhotoStore? photos,
+  }) async {
     final app = world(entries);
     await app.start(
       tester,
-      registerMore: (world) => registerBody(world, entries),
+      registerMore: (world) =>
+          registerBody(world, entries, photos ?? FakePhotoStore()),
     );
     await openTab(tester, 'Progress');
     return app;
@@ -206,16 +213,23 @@ void main() {
     await app.stop(tester);
   });
 
+  testWidgets('a weight dragged on the ruler is the one saved', (tester) async {
+    final entries = _LiveBodyRepository();
+    final app = await start(tester, entries);
+
+    await tapText(tester, 'Log weight');
+    await dragRuler(tester, wholeNumbers: 2);
+    expect(tester.widget<NumberPicker>(find.byType(NumberPicker)).value, 83.5);
+    await tapOn(tester, find.widgetWithText(ForgeButton, 'Save'));
+
+    expect(entries.entries.values.single.weightKg, 83.5);
+    expect(find.textContaining('83.5'), findsWidgets);
+
+    await app.stop(tester);
+  });
+
   testWidgets('a measurement day steps through to its summary', (tester) async {
-    // The test font draws every glyph a full em wide, which overflows the
-    // number boxes' "Left" and "Right"; real fonts fit.
-    final onError = FlutterError.onError;
-    FlutterError.onError = (details) {
-      if (!details.exceptionAsString().contains('overflowed')) {
-        onError!(details);
-      }
-    };
-    addTearDown(() => FlutterError.onError = onError);
+    ignoreOverflows();
     final entries = _LiveBodyRepository();
     final app = await start(tester, entries);
 
@@ -242,4 +256,74 @@ void main() {
 
     await app.stop(tester);
   });
+
+  testWidgets('a measurement photo is shown on its tile, kept on save and '
+      'shown on the summary', (tester) async {
+    final entries = _LiveBodyRepository();
+    ignoreOverflows();
+    final photos = FakePhotoStore();
+    final app = await start(tester, entries, photos: photos);
+
+    await tapText(tester, 'Measurement day');
+    await tapText(tester, 'Next · measurements');
+    await tapText(tester, 'Next · photos');
+    await tapText(tester, 'Front');
+    expect(find.byType(PoseCamera), findsOneWidget);
+    await tapOn(tester, find.bySemanticsLabel('Take photo'));
+
+    expect(find.byType(PoseCamera), findsNothing);
+    expect(find.text('Add photo'), findsNWidgets(3));
+    expect(fileImage('/tmp/0.jpg'), findsOneWidget);
+    await tapOn(tester, find.widgetWithText(ForgeButton, 'Save'));
+
+    final entry = entries.entries.values.single;
+    final path = entry.photos[PhotoPose.front]!;
+    expect(entry.photos.keys, [PhotoPose.front]);
+    expect(photos.files[path], 'local/$path');
+    expect(find.byType(MeasurementSummaryPage), findsOneWidget);
+    expect(fileImage('local/$path'), findsOneWidget);
+
+    await app.stop(tester);
+  });
 }
+
+/// The test font draws every glyph a full em wide, which overflows the
+/// measurement day's number boxes' "Left" and "Right"; real fonts fit.
+void ignoreOverflows() {
+  final onError = FlutterError.onError;
+  FlutterError.onError = (details) {
+    if (!details.exceptionAsString().contains('overflowed')) {
+      onError!(details);
+    }
+  };
+  addTearDown(() => FlutterError.onError = onError);
+}
+
+/// Drags the ruler on screen [wholeNumbers] to the left, toward larger
+/// values, and lets go at rest so it settles on the step it was dragged to.
+Future<void> dragRuler(WidgetTester tester, {required int wholeNumbers}) async {
+  final ruler = tester.getRect(find.byType(NumberPicker));
+  final unit = ruler.width / NumberPicker.rulerSpan;
+  final gesture = await tester.startGesture(
+    ruler.bottomCenter - const Offset(0, 20),
+  );
+  // The move that wins the gesture moves nothing.
+  await gesture.moveBy(const Offset(-kTouchSlop - 1, 0));
+  await tester.pump(const Duration(milliseconds: 16));
+  for (var i = 0; i < wholeNumbers * 4; i++) {
+    await gesture.moveBy(Offset(-unit / 4, 0));
+    await tester.pump(const Duration(milliseconds: 16));
+  }
+  // Still for longer than a fling's samples count.
+  await tester.pump(const Duration(milliseconds: 200));
+  await gesture.up();
+  await settle(tester);
+}
+
+/// The image of the photo [file].
+Finder fileImage(String file) => find.byWidgetPredicate(
+  (widget) =>
+      widget is Image &&
+      widget.image is FileImage &&
+      (widget.image as FileImage).file.path == file,
+);
