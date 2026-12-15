@@ -105,7 +105,8 @@ Updated 2026-12-15. Keep this block and Open true with every change.
   closed, half open and open. Its five App Store screenshots
   (`design/canvas/store-screenshots-duo.html`) wait for the next version
   (Open › Waits outside).
-  Forge v0.122.0 is pinned (2026-12-15), in no build yet: forge_ui's
+  Forge v0.122.0 is pinned (2026-12-15), in no build yet and not yet
+  checked on the simulator: forge_ui's
   `ChangeTag`, `UnitFigure` and `StatTile.lead`/`fact` replace the app's
   copies (the change tag's text a little darker, by the forge's rule),
   and forge_motion's travelling clips run on through their seam. Since
