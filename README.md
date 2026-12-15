@@ -98,8 +98,8 @@ design studio and run the store uploads.
 - **Tests and CI**: more than 270 test files (`bloc_test`, `mocktail`,
   `fake_cloud_firestore`); GitHub Actions runs format, analyze, content
   validation, the tests and the Firestore rules tests on every pull request.
-- **`SPEC.md`** is the app's state: decisions, data model, feature notes and
-  what is next. Any agent in any tool resumes the work from there.
+- **`SPEC.md`** is the app's state: decisions, open work and what is next;
+  `spec/` holds the data model and how each area behaves. Any agent in any tool resumes the work from there.
 
 ## License
 

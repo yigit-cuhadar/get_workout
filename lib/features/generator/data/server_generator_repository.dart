@@ -13,7 +13,7 @@ import '../domain/generator_options.dart';
 import '../domain/generator_repository.dart';
 
 /// Generates through the callable `generateProgram` and reads what the
-/// questions offer from `generator/options` (SPEC.md, Cloud Functions and
+/// questions offer from `generator/options` (spec/data-model.md, Cloud Functions and
 /// Data model).
 class ServerGeneratorRepository implements GeneratorRepository {
   const ServerGeneratorRepository(this._functions, this._firestore);

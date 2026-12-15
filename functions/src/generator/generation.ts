@@ -254,7 +254,7 @@ async function publishedRules(input: Json, deps: GenerateDeps) {
   }
 }
 
-/** A program for the caller's answers; see SPEC.md, `generateProgram`. */
+/** A program for the caller's answers; see spec/data-model.md, `generateProgram`. */
 export async function generateFor(
   auth: CallableRequest["auth"],
   data: unknown,

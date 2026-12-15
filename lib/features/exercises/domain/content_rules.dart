@@ -1,4 +1,4 @@
-// The content rules of the exercise library (SPEC.md, "Vocabulary" and
+// The content rules of the exercise library (spec/vocabulary.md and
 // `exercises/{id}`), checked on the content-file shape of an exercise: the
 // map of `content/exercises/*.json`, with its `id` and `status`, and
 // `equipmentAlternatives` as lists of codes.

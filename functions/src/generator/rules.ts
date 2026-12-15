@@ -1,4 +1,4 @@
-// The generator's rules (SPEC.md, Data model, `generator/rules`): their
+// The generator's rules (spec/data-model.md, `generator/rules`): their
 // shape, the one validator the panel, the seed import and the publish
 // share, and what the app is told of them (`generator/options`).
 import {

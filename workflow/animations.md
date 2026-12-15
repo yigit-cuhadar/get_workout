@@ -2,7 +2,7 @@
 
 How this app's exercise animation recipes are written, checked and
 released. Where the work stands, and how recipes reach Firestore and the
-app, are in `SPEC.md` › Feature notes › Exercise animations. The recipe and
+app, are in `spec/exercise-animations.md`. The recipe and
 kit format, and how the solver moves between keys, are forge_motion's
 library documentation (its API docs); its `tool/` holds the solver in
 Python and the tools that check and render recipes.
@@ -47,8 +47,8 @@ Python and the tools that check and render recipes.
   again, commit the files, and they reach users with the next app release;
   until then that exercise shows the dumbbell. A test fails when an approved
   live exercise has no files.
-- **Status**: only `approved` recipes are imported. The count in
-  `SPEC.md`'s Where it stands is the only state kept.
+- **Status**: only `approved` recipes are imported; the recipe's own status
+  is the only state kept.
 - **Order** (popular first): whole families, the family whose most
   popular exercise still lacks an approved recipe first, then
   `familyRank`; equipment group is only printed. A batch is about 15
@@ -61,7 +61,7 @@ Python and the tools that check and render recipes.
   key poses and correcting until `validate.py` and the checks below pass;
   (3) each writer checks its own sheets against the checks and the
   exercise's `setup`, `execution`, `mistakes` and `cues` (no Reviewer:
-  only code features get one); fixes go back through 2; (4) statuses become `approved`, the count in `SPEC.md` is updated,
+  only code features get one); fixes go back through 2; (4) statuses become `approved`,
   the PR opens with auto-merge, and once merged the batch is imported to
   dev and prod (standing exception to asking before prod); (5) the owner
   is told what shipped, a line per exercise on what to look at. A mistake

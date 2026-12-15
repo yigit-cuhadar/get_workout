@@ -1,4 +1,4 @@
-/// The stored vocabulary of an exercise (SPEC.md, "Vocabulary"). Every value
+/// The stored vocabulary of an exercise (spec/vocabulary.md). Every value
 /// carries the string code it is stored as.
 abstract interface class Coded {
   String get code;

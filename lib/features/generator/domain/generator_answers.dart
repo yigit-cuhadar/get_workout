@@ -22,7 +22,7 @@ bool equipmentStyleApplies(Set<Equipment> equipment) =>
     equipment.any(_machineKinds.contains) &&
     equipment.any(_freeWeightKinds.contains);
 
-/// The answers a program is generated from (SPEC.md, `generateProgram`).
+/// The answers a program is generated from (spec/data-model.md, `generateProgram`).
 class GeneratorAnswers extends Equatable {
   const GeneratorAnswers({
     required this.goal,

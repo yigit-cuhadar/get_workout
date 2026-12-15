@@ -77,7 +77,7 @@ void main() {
       'gripWidth': GripWidth.values,
     };
 
-    test('has the sizes SPEC.md lists', () {
+    test('has the agreed sizes', () {
       expect(lists.map((name, values) => MapEntry(name, values.length)), {
         'loggingType': 6,
         'muscle': 18,

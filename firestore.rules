@@ -355,7 +355,7 @@ service cloud.firestore {
         && data.history.size() <= 1000;
     }
 
-    // SPEC.md, "Vocabulary"; keep in step with lib/.../vocabulary.dart.
+    // spec/vocabulary.md; keep in step with lib/.../vocabulary.dart.
     function loggingTypes() {
       return ['reps', 'weight_reps', 'weighted_bodyweight',
         'assisted_bodyweight', 'duration', 'weight_duration'];

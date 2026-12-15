@@ -1,4 +1,4 @@
-// The codes the generator works with (SPEC.md, "Vocabulary"). A Dart test
+// The codes the generator works with (spec/vocabulary.md). A Dart test
 // (`test/tool/generator_vocabulary_test.dart`) holds each list equal to the
 // app's `vocabulary.dart`.
 

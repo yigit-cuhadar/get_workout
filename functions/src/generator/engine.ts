@@ -1,4 +1,4 @@
-// The program generator (SPEC.md, "Program generator, rebuild"): a week of
+// The program generator (spec/programs.md): a week of
 // training from the user's answers, the rules and the live exercises. Pure:
 // the same inputs give the same program.
 //
