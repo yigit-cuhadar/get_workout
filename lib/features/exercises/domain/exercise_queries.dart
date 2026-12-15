@@ -292,6 +292,8 @@ final _plainLetters = {
     'ω': 'ώ',
     'σ': 'ς',
     'е': 'ё',
+    'и': 'й',
+    'і': 'ї',
     // Devanagari's letters with a nukta, without it.
     '\u0915': '\u0958',
     '\u0916': '\u0959',
@@ -301,6 +303,9 @@ final _plainLetters = {
     '\u0922': '\u095D',
     '\u092B': '\u095E',
     '\u092F': '\u095F',
+    '\u0928': '\u0929',
+    '\u0930': '\u0931',
+    '\u0933': '\u0934',
   }.entries)
     for (final char in accented.split('')) char: plain,
 };

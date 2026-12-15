@@ -196,6 +196,15 @@ void main() {
       ]);
       expect(found('ca', 'Col·locació', 'collocacio'), ['squat']);
       expect(found('ca', 'Col·locació', 'col.locacio'), ['squat']);
+      // Precomposed and decomposed letters fold alike, on either side.
+      for (final (language, precomposed, decomposed) in const [
+        ('ru', 'Жим лёжа', 'Жим ле\u0308жа'),
+        ('ru', 'Жим стойкой', 'Жим стои\u0306кой'),
+        ('uk', 'Присідання на їжу', 'Присідання на і\u0308жу'),
+      ]) {
+        expect(found(language, precomposed, decomposed), ['squat']);
+        expect(found(language, decomposed, precomposed), ['squat']);
+      }
       // Finnish ä and ö.
       expect(found('fi', 'Kyykky käsipainoilla', 'kasipainoilla'), ['squat']);
       expect(found('fi', 'Pystypunnerrus seisten, töllä', 'tolla'), ['squat']);
@@ -233,6 +242,38 @@ void main() {
       expect(found('काफ रेज'), ['calf']);
       // Its precomposed letter too (U+095E, फ़).
       expect(found('का\u095E'), ['calf']);
+    });
+
+    test('Devanagari letters with a nukta fold alike in either form', () {
+      for (final (precomposed, decomposed) in const [
+        ('\u0929', '\u0928\u093C'),
+        ('\u0931', '\u0930\u093C'),
+        ('\u0934', '\u0933\u093C'),
+        ('\u095E', '\u092B\u093C'),
+      ]) {
+        for (final (text, query) in [
+          (precomposed, decomposed),
+          (decomposed, precomposed),
+        ]) {
+          expect(
+            ids(
+              searchExercises(
+                [
+                  exercise(
+                    'squat',
+                    name: 'Squat',
+                    translations: {'hi': ExerciseText(name: 'क$text')},
+                  ),
+                ],
+                'क$query',
+                language: 'hi',
+              ),
+            ),
+            ['squat'],
+            reason: '$text / $query',
+          );
+        }
+      }
     });
 
     test('searches the requested language, falling back to English', () {

@@ -16,7 +16,6 @@ are Traditional. The code is what settings, `l10n.<code>`, the generator's
 `lang` and topic `announcements_<code>` use. A Chinese phone gets its
 script, else its region's: TW, HK and MO Traditional, any other Simplified
 (`resolvePhoneLocale`, which `MaterialApp` resolves with too). UI strings via
-UI strings via
 `gen_l10n` ARB files; exercise and program text per language (`l10n.<code>`),
 missing falls back to English. Generator texts live in the rules: new texts go
 into the seed and, on a project that already has rules, are published as its
