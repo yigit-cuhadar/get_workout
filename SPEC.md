@@ -122,8 +122,9 @@ Updated 2026-12-15. Keep this block and Open true with every change.
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
      the owner › Google Play).
-- **Waits on the owner**: a look at the plate carry's new walk; the
-  `gcloud` login for Analytics edits; trying Slate+ on the phone; rest alert and rest card on the phone; two playback details to
+- **Waits on the owner**: a look at the plate carry's new walk and the
+  gear-release animations page; the Analytics custom dimensions in the
+  console; trying Slate+ on the phone; rest alert and rest card on the phone; two playback details to
   draw and ask; real-device checks; the closed test's testers joining once
   it is approved (all under Open).
 - **Waits outside**: App Review of 1.1.0 and of the cancel-sheet retention
@@ -411,8 +412,6 @@ behaviour and traps are under Feature notes.
   Body with several weigh-ins, measurement days and photos; the
   past-workout band's four figures; the Cardio distance tile ("18.4 km" may
   wrap).
-- **Animations, gear that leaves the hands** inside a clip is not drawn: a
-  slam or throw stops at the release (Feature notes › Exercise animations).
 - **Animations, rig**: compare with Tripo's rig, only if Blender's weights
   prove too weak.
 - **App Check**, per project: add each debug build's token on dev. The
@@ -426,6 +425,22 @@ behaviour and traps are under Feature notes.
 
 ### Waits on the owner
 
+- **Gear that leaves the hands** (2026-12-15): six approved recipes
+  changed, waiting for the owner's look on `design/canvas/gear-release.html`
+  (published as https://claude.ai/artifact/Gxdxf6b9kfjpqxpqKLgLae)
+  (loops in `design/canvas/gear-release/`). The medicine ball slam
+  bounces and is picked up in a flat-back squat (its unshown face-bounce
+  mistake is shown; the rounded back is now at the pick-up); the wall ball
+  flies to target height and is caught; the chest pass and the
+  rotational throw rebound off a wall (the `wall` kit; the chest pass's
+  "too close" mistake is shown, its view turned to -78°); the dumbbell
+  bench press's dropped dumbbells and the stability ball back extension's
+  rolling ball are shown. New kits `medicine_ball_thrown`,
+  `dumbbells_dropped`, `stability_ball_rolling`. Nothing is imported and
+  no thumbnail rendered: once approved, an agent renders the six
+  exercises' thumbnails, commits them and imports to dev and prod (no
+  app build needed, the solver is unchanged); a pick the owner rejects
+  goes back as `fix`.
 - **Plate pinch carry's new walk** (2026-12-15): Forge v0.122.0 lets a
   travelling clip run on through its seam, so feet stay with the floor
   (drift from up to 26 cm to under 4 mm) and correct form and the palm
@@ -435,13 +450,17 @@ behaviour and traps are under Feature notes.
   https://claude.ai/artifact/KdqeWidgsAb9ipw1piekP6). Once approved:
   render its thumbnails again, import to dev, and to prod once a build
   with v0.122.0 is out (the phone solves recipes itself).
-- **Analytics edit access** (2026-12-15): the Firebase CLI's token lacks
-  `analytics.edit`. Once the owner runs `gcloud auth
-  application-default login --scopes=https://www.googleapis.com/auth/analytics.edit,https://www.googleapis.com/auth/cloud-platform`,
-  an agent registers the `onboarding_obstacle` event's `obstacle`
-  parameter as an event-scoped custom dimension on dev and prod
-  (Analytics Admin API, properties in `LOCAL.md`), so reports can split
-  by it.
+- **Analytics custom dimensions** (2026-12-15), in the console on prod
+  only (Admin › Custom definitions; dev is test data): no API route is
+  open, as the Firebase CLI's token lacks `analytics.edit` and Google
+  blocks that scope for gcloud's own client. Event-scoped: `obstacle`
+  (`onboarding_obstacle`), `moment` (paywall events), `plan`
+  (`paywall_purchase`), `feature` (`premium_lock_tap`), `step`
+  (`onboarding_step`), `source` (`program_start`, workouts); user-scoped:
+  `goal`, `level`, `days_per_week`, `premium`, `acquisition`. Optional
+  metrics: `duration_min` and `sets` of `workout_complete`. BigQuery
+  already holds every parameter; registering only adds ready reports,
+  from that day on.
 
 - **Slate+ on the phone** (2026-12-04): built, and seen on the simulator
   with demo data: Today, the workout header, Progress in light and dark,
