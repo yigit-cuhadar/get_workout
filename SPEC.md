@@ -1897,8 +1897,8 @@ Decided 2026-12-01 for Group 16; looks in
   Movement / Muscles on the stage; with none, while loading or on failure
   it shows the still front/back pair; a custom exercise keeps its short
   page. Under the animation or still pair on both tabs the legend names
-  main and secondary muscles by colour, left out while the model has
-  failed. The stage plays correct form; a mistake with a clip plays from
+  main and secondary muscles by colour, also under the error while the
+  model has failed (its message says the muscles are listed below). The stage plays correct form; a mistake with a clip plays from
   its play button in Common mistakes (How to do it), the stage's foot then
   naming it with × back to correct form; tapping that play button again
   does the same. A mistake with `shown: false` has no play button. The

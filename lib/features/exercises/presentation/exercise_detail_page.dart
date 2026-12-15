@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/widgets/muscle_model.dart';
-import '../../../core/widgets/unit_figure.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../analytics/domain/analytics.dart';
 import '../../settings/domain/user_settings.dart';
@@ -607,9 +606,9 @@ class _Performance extends StatelessWidget {
         spacing: Gap.sm,
         children: [
           if (bestE1rm case final entry?)
-            _BestE1rmCard(
-              caption: l10n.recordName(entry.kind),
-              value: l10n.estimatedWeightNumber(entry.record.value, unit),
+            StatTile.lead(
+              label: l10n.recordName(entry.kind),
+              figure: l10n.estimatedWeightNumber(entry.record.value, unit),
               unit: l10n.weightUnitLabel(unit),
               trend: [
                 for (final session in state.sessions.reversed)
@@ -623,8 +622,8 @@ class _Performance extends StatelessWidget {
               children: [
                 if (state.sessions.firstOrNull case final last?)
                   Expanded(
-                    child: _FactCard(
-                      caption: l10n.performanceLastTime(
+                    child: StatTile.fact(
+                      label: l10n.performanceLastTime(
                         l10n.shortDate(last.date),
                       ),
                       value: switch (last.bestSet) {
@@ -641,8 +640,8 @@ class _Performance extends StatelessWidget {
                 for (final entry in state.records)
                   if (entry.kind == RecordKind.heaviestWeight)
                     Expanded(
-                      child: _FactCard(
-                        caption: l10n.recordName(entry.kind),
+                      child: StatTile.fact(
+                        label: l10n.recordName(entry.kind),
                         value: l10n.recordValue(entry, type, unit),
                       ),
                     ),
@@ -679,121 +678,6 @@ class _Performance extends StatelessWidget {
           previous.settings.weightUnit != current.settings.weightUnit,
       listener: (_, settings) => cubit.setUnit(settings.settings.weightUnit),
       child: body,
-    );
-  }
-}
-
-/// A card of the Performance tab, in the flat Forge card's look.
-class _PerformanceCard extends StatelessWidget {
-  const _PerformanceCard({required this.padding, required this.child});
-
-  final EdgeInsets padding;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final style = ForgeStyle.of(context);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: style.colors.surface,
-        borderRadius: BorderRadius.circular(style.radii.lg),
-        border: style.cardBorder == 0
-            ? null
-            : Border.all(color: style.colors.line, width: style.cardBorder),
-      ),
-      child: Padding(padding: padding, child: child),
-    );
-  }
-}
-
-/// The best estimated 1RM: its [caption] over its figure, and at the right
-/// a small line of the sessions' best e1RM, [trend] oldest first, once
-/// there are two.
-class _BestE1rmCard extends StatelessWidget {
-  const _BestE1rmCard({
-    required this.caption,
-    required this.value,
-    required this.unit,
-    required this.trend,
-  });
-
-  final String caption;
-  final String value;
-  final String unit;
-  final List<double> trend;
-
-  @override
-  Widget build(BuildContext context) {
-    final style = ForgeStyle.of(context);
-    return _PerformanceCard(
-      padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: 14),
-      child: Row(
-        spacing: Gap.md,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 2,
-              children: [
-                Text(
-                  caption,
-                  style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                    fontWeight: FontWeight.w400,
-                    color: style.colors.inkMuted,
-                  ),
-                ),
-                UnitFigure(value, unit: unit),
-              ],
-            ),
-          ),
-          if (trend.length >= 2)
-            SizedBox(width: 124, height: 40, child: TrendLine(values: trend)),
-        ],
-      ),
-    );
-  }
-}
-
-/// A small fact: its [caption] over its [value] on one line, scaled down
-/// rather than wrapped.
-class _FactCard extends StatelessWidget {
-  const _FactCard({required this.caption, required this.value});
-
-  final String caption;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final style = ForgeStyle.of(context);
-    return _PerformanceCard(
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 4,
-        children: [
-          Text(
-            caption,
-            style: Theme.of(context).textTheme.labelMedium!.copyWith(
-              fontWeight: FontWeight.w400,
-              color: style.colors.inkMuted,
-            ),
-          ),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(
-              value,
-              maxLines: 1,
-              softWrap: false,
-              style: style.dataLg.copyWith(
-                fontSize: 20,
-                height: 26 / 20,
-                color: style.colors.ink,
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -1160,7 +1044,6 @@ class _HeroState extends State<_Hero> {
     return ExerciseStage(
       main: main,
       secondary: secondary,
-      legend: model is! BodyModelFailed,
       overlays: [
         if (ready != null)
           PositionedDirectional(

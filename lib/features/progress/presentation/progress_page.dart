@@ -8,7 +8,6 @@ import 'package:intl/intl.dart';
 import '../../../app/router.dart';
 import '../../../app/theme.dart';
 import '../../../core/widgets/volume_band.dart';
-import '../../../core/widgets/unit_figure.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../body/domain/body_stats.dart';
 import '../../body/presentation/body_list_cubit.dart';
@@ -255,16 +254,20 @@ class _BodyCard extends StatelessWidget {
                   unit: l10n.weightUnitLabel(unit),
                 ),
                 if (snapshot.change case (:final kg, :final weeks))
-                  _ChangeTag(
+                  ChangeTag(
                     l10n.progressBodyChange(
                       l10n.bodyWeightChange(kg, unit),
                       l10n.progressWeeks(weeks),
                     ),
-                    tone: weightChangeTone(
+                    isGood: switch (weightChangeTone(
                       from: snapshot.weights.first.kg,
                       to: snapshot.weights.last.kg,
                       targetKg: target,
-                    ),
+                    )) {
+                      ChangeTone.good => true,
+                      ChangeTone.bad => false,
+                      ChangeTone.neutral => null,
+                    },
                   ),
               ],
             ),
@@ -297,45 +300,6 @@ class _BodyCard extends StatelessWidget {
       startLabel: l10n.bodyShortDate(weights.first.date),
       endLabel: l10n.bodyShortDate(weights.last.date),
       semanticLabel: l10n.progressBodyTrend,
-    );
-  }
-}
-
-/// A weight change as a soft tag: success toward the target weight, danger
-/// away from it, neutral otherwise.
-class _ChangeTag extends StatelessWidget {
-  const _ChangeTag(this.label, {required this.tone});
-
-  final String label;
-  final ChangeTone tone;
-
-  @override
-  Widget build(BuildContext context) {
-    final style = ForgeStyle.of(context);
-    final colors = style.colors;
-    final (fill, ink) = switch (tone) {
-      ChangeTone.good => (
-        Color.lerp(colors.surface, colors.success, 0.14)!,
-        colors.success,
-      ),
-      ChangeTone.bad => (
-        Color.lerp(colors.surface, colors.danger, 0.14)!,
-        colors.danger,
-      ),
-      ChangeTone.neutral => (colors.surfaceSunken, colors.inkMuted),
-    };
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: fill,
-        borderRadius: const BorderRadius.all(Radius.circular(6)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: 2),
-        child: Text(
-          label,
-          style: style.data.copyWith(fontWeight: FontWeight.w500, color: ink),
-        ),
-      ),
     );
   }
 }

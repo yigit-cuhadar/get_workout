@@ -478,12 +478,12 @@ void main() {
     });
 
     // The weight went 82.8 to 82.4 kg.
-    for (final (target, tone) in [
-      (80.0, 'success'),
-      (85.0, 'danger'),
-      (null, 'neutral'),
+    for (final (target, isGood) in [
+      (80.0, true),
+      (85.0, false),
+      (null, null),
     ]) {
-      testWidgets('the change is $tone with a target of $target', (
+      testWidgets('the change is good: $isGood with a target of $target', (
         tester,
       ) async {
         when(() => profile.state).thenReturn(
@@ -494,30 +494,9 @@ void main() {
         );
         await pumpProgress(tester);
 
-        final palette = colors(tester);
-        final tag = find.text('−0.4 kg in 1 week');
-        expect(tester.widget<Text>(tag).style!.color, switch (tone) {
-          'success' => palette.success,
-          'danger' => palette.danger,
-          _ => palette.inkMuted,
-        });
-        final fill =
-            tester
-                    .widget<DecoratedBox>(
-                      find
-                          .ancestor(
-                            of: tag,
-                            matching: find.byType(DecoratedBox),
-                          )
-                          .first,
-                    )
-                    .decoration
-                as BoxDecoration;
-        expect(fill.color, switch (tone) {
-          'success' => Color.lerp(palette.surface, palette.success, 0.14),
-          'danger' => Color.lerp(palette.surface, palette.danger, 0.14),
-          _ => palette.surfaceSunken,
-        });
+        final tag = tester.widget<ChangeTag>(find.byType(ChangeTag));
+        expect(tag.label, '−0.4 kg in 1 week');
+        expect(tag.isGood, isGood);
       });
     }
   });
