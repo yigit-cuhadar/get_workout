@@ -11,7 +11,7 @@ import '../workout/presentation/active_workout_cubit.dart';
 import 'data/device_account_data.dart';
 
 /// Registers `forge_account` over `settings.analyticsConsent` of
-/// `users/{uid}` and the callable `deleteAccount` (SPEC's Cloud Functions),
+/// `users/{uid}` and the callable `deleteAccount` (spec/data-model.md),
 /// with what this device keeps of a user. Needs `AuthModule`,
 /// `NotificationsModule`, `WorkoutModule`, `BodyModule` (whose kept
 /// workouts and photos deletion removes) and `AnalyticsModule`, and the

@@ -8,7 +8,7 @@ import '../../workout/domain/workout.dart';
 /// The main and secondary muscles of an exercise.
 typedef ExerciseMuscles = ({List<Muscle> main, List<Muscle> secondary});
 
-/// The reference band of weekly sets per muscle (SPEC.md, "Volume"). It
+/// The reference band of weekly sets per muscle. It
 /// judges any week of any user, so it does not depend on their level.
 abstract final class VolumeRange {
   static const min = 10;

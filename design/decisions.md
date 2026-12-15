@@ -1,8 +1,8 @@
 # GetWorkout design decisions
 
 What was offered and picked in each design batch, one row per batch; a pick
-a later row replaces leaves the row. Looks live in `studio.html`; rules that
-bind behaviour are in `SPEC.md` › Design and Feature notes. Read this only
+a later row replaces leaves the row. Looks live in the code and Widgetbook; rules that
+bind behaviour are in `SPEC.md` › Design and `spec/`. Read this only
 when a design question touches an earlier pick. A canvas is a file or
 folder in `design/canvas/`; a row whose canvas could not be copied out of
 claude.ai still links to the lost artifact.
@@ -42,7 +42,7 @@ claude.ai still links to the lost artifact.
 | Training days, Simple and Custom | A Simple / Custom switch tops the sheet; Simple picks exactly as many weekdays as the program has days; Custom is the per-day sheet | `design/canvas/release-readiness/` |
 | Release readiness | Update required: one-button page; update offer: a sheet once at start; maintenance: page with Try again; email verification detected by itself, a wrong address changed on the same account; Help & feedback takes a message and an email; review question is a dialog over the summary that also thanks and offers writing to us; RevenueCat's Customer Center with a one-month-free offer at cancel; win-back tag on plan cards; dark body model halfway between surface and ink; no explicit consent for body data. Days per week: info line and Recommended tag, nothing preselected, 3 / 4 / 5 days by level | `design/canvas/release-readiness/` |
 | Review prompt and the workout paywall | A free user's summary that asks for a review still leaves through the workout paywall: ask while the summary shows, paywall on Done | `design/canvas/review-prompt-and-paywall/` |
-| Program recommendations | Scoring: Feature notes › Programs; the catalogue opens filtered to the user's equipment type, a custom set counting as the most similar preset; one "Recommended for you" section of up to three, not repeated below; chosen filters lead the chip line; the default filter counts as a filter; onboarding suggests the best match even when Premium, started through the paywall, and closing that paywall skips onboarding's own | `design/canvas/program-recommendations/` |
+| Program recommendations | Scoring: `spec/programs.md`; the catalogue opens filtered to the user's equipment type, a custom set counting as the most similar preset; one "Recommended for you" section of up to three, not repeated below; chosen filters lead the chip line; the default filter counts as a filter; onboarding suggests the best match even when Premium, started through the paywall, and closing that paywall skips onboarding's own | `design/canvas/program-recommendations/` |
 | Admin dashboard reports | Ten tiles over Growth, Funnel, Retention, Revenue, Usage, Quality, for 7, 30, 90 days or a custom range, each with change against the period before | `design/canvas/admin-dashboard-reports/` |
 | Admin rework, batch 1 | Left menu in groups (People, Content, App), opening on Dashboard; the user page's actions; Support inbox and App settings pages | `design/canvas/admin-rework-1/` |
 | Admin rework, batch 2 | Exercises and Programs as tables with a filter column and a one-line health summary; editors with Save, Save as draft, Retire | `design/canvas/admin-rework-2/` |

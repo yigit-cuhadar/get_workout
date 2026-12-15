@@ -1,5 +1,5 @@
 // The generator's rules as the admin panel reads, checks and publishes them
-// (SPEC.md, Data model, `generator/rules` and `generator/options`).
+// (spec/data-model.md, `generator/rules` and `generator/options`).
 import {
   DocumentReference,
   FieldValue,

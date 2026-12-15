@@ -4,7 +4,7 @@ import 'vocabulary.dart';
 
 /// What working sets gave one muscle: [main] sets where it is a main muscle
 /// and [assisting] sets where it is a secondary one. The [total] counts
-/// the first whole and the second at half (SPEC.md, "Volume").
+/// the first whole and the second at half.
 class MuscleSets extends Equatable {
   const MuscleSets({this.main = 0, this.assisting = 0});
 
@@ -28,7 +28,7 @@ class MuscleSets extends Equatable {
 
 /// The sets [sets] working sets of one exercise give each of its muscles:
 /// as main sets for every main muscle, as assisting sets for every
-/// secondary one (SPEC.md, "Volume"). Programs and done workouts count
+/// secondary one. Programs and done workouts count
 /// with this alike.
 Map<Muscle, MuscleSets> muscleSets({
   required Iterable<Muscle> main,

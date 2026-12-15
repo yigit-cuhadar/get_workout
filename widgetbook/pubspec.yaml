@@ -11,17 +11,17 @@ dependencies:
   forge_ui:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 4fd1bbd2983629efb6afbf75c326d59af6f3fdfb
+      ref: 81f70feeeb6faf4afe4f3496f3c12ebef0d17c04
       path: packages/forge_ui
   forge_model_viewer:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 4fd1bbd2983629efb6afbf75c326d59af6f3fdfb
+      ref: 81f70feeeb6faf4afe4f3496f3c12ebef0d17c04
       path: packages/forge_model_viewer
   forge_motion:
     git:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
-      ref: 4fd1bbd2983629efb6afbf75c326d59af6f3fdfb
+      ref: 81f70feeeb6faf4afe4f3496f3c12ebef0d17c04
       path: packages/forge_motion
   get_workout:
     path: ..

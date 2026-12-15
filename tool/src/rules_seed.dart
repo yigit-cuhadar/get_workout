@@ -1,4 +1,4 @@
-// Seeding the program generator's rules (SPEC.md, `generator/rules`) from
+// Seeding the program generator's rules (spec/data-model.md, `generator/rules`) from
 // content/generator/rules.json. The validator lives only in the functions,
 // so the file is checked by their built CLI through Node.
 import 'dart:convert';

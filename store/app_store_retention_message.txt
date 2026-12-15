@@ -1,6 +1,6 @@
 App Store retention message "Cancel: 1 month free", shown on the App Store's
 cancel sheet for both subscriptions with their free-month retention offer
-(SPEC: Feature notes > Subscription and paywall > Manage subscription).
+(spec/subscription-and-paywall.md > Manage subscription).
 Header at most 66 characters; body at most 144, naming no offer or price.
 Locales as App Store Connect names them.
 

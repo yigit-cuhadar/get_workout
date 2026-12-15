@@ -6,7 +6,7 @@ import '../../workout/domain/workout.dart';
 /// How ready a muscle is to be trained.
 enum Readiness { ready, recovering, tired }
 
-/// The numbers of the recovery model (SPEC.md, "Premium scope").
+/// The numbers of the recovery model (spec/premium-scope.md).
 abstract final class RecoveryRules {
   static const mainShare = 1.0;
   static const secondaryShare = 0.5;

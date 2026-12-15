@@ -3,7 +3,7 @@
 Built with MobileAppForge. This repo is cloned at `apps/get_workout` inside the
 forge; follow the forge's `AGENTS.md`.
 
-- State of the app and what to do next: `SPEC.md`. The app's own procedures: `workflow/` (`animations.md`: writing exercise animations).
+- State of the app and what to do next: `SPEC.md`. How its features behave: `spec/`, one file per area. The app's own procedures: `workflow/` (`animations.md`: writing exercise animations).
 - Run: `flutter run` (debug and profile use the dev Firebase project, release uses prod)
 - Check before every commit: `dart format lib tool test && flutter analyze && flutter test`
 - Security rules tests (`rules_test/`) run on the Firebase Emulator in CI only, never on this machine
@@ -18,4 +18,4 @@ Firebase project read a Google access token for it from `GOOGLE_ACCESS_TOKEN`.
 - `seed_demo.dart`: fills a dev account with demo data for store screenshots
 - `set_admin.sh`: grants or revokes the admin claim
 - `set_premium.sh`: grants or removes server-side Premium on a dev project
-- `animation/`: the exercise animation tools (see SPEC › Exercise animations)
+- `animation/`: the exercise animation tools (see `spec/exercise-animations.md`)

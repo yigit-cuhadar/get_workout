@@ -131,8 +131,7 @@ class SubscriptionModule implements FeatureModule {
 
   @override
   void register(GetIt sl) {
-    // Customer Center is set up in RevenueCat's dashboard (Feature notes ›
-    // Subscription and paywall › Manage subscription).
+    // Customer Center is set up in RevenueCat's dashboard (`spec/subscription-and-paywall.md` › Manage subscription).
     PurchasesModule(
       entitlementId: premiumEntitlementId,
       backend: backend,

@@ -1,4 +1,4 @@
-// The rules of the ready-made programs (SPEC.md, `programs/{id}` and
+// The rules of the ready-made programs (spec/data-model.md, `programs/{id}` and
 // `programs/{id}/detail/main`), checked on the content-file shape: the map
 // of one `content/programs/<id>.json`, with its `id`, the card fields and
 // `days` together.
@@ -24,7 +24,7 @@ final equipmentProfiles = [
 ];
 const summarySentences = (min: 1, max: 2);
 
-// The catalogue's split of live programs (SPEC.md, "Monetization").
+// The catalogue's split of live programs (SPEC.md › Decisions).
 const freePrograms = 6;
 const premiumPrograms = 23;
 
@@ -485,7 +485,7 @@ void _checkWithApp(
 }
 
 /// The weekly numbers of a program: the app's estimate of each day's
-/// minutes and the sets each muscle gets in a week (SPEC.md, "Volume").
+/// minutes and the sets each muscle gets in a week.
 class ProgramSummary {
   const ProgramSummary({required this.minutesPerDay, required this.weeklySets});
 

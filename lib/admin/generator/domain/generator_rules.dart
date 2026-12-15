@@ -58,7 +58,7 @@ int _jsonHash(Object? value) => switch (value) {
   _ => value.hashCode,
 };
 
-/// The generator's rules (SPEC.md, Data model, `generator/rules`) as the
+/// The generator's rules (spec/data-model.md, `generator/rules`) as the
 /// JSON the server speaks, unknown fields included. Never changed in place:
 /// [set] and the list helpers copy the objects on the way to the change.
 class GeneratorRules {
