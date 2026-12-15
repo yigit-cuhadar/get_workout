@@ -5,7 +5,7 @@ the sections they point to.
 
 ## Now
 
-Updated 2026-12-14. Keep this block and Open true with every change.
+Updated 2026-12-15. Keep this block and Open true with every change.
 
 - **State**: groups 1-14 and Group 15's animation code are on main. iOS
   1.0.0 (build 326: Forge v0.80.0, all of Group 16 and the owner's
@@ -402,16 +402,6 @@ behaviour and traps are under Feature notes.
   recorded-ankle check. A travelling clip should not ease at its seam
   (both solvers in `forge_motion`). Until then a walk keeps slightly
   bent knees (`ex_plate_pinch_carry`, the walk fixture).
-- **Exercise page parts** (2026-11-27): studio component cards and
-  Widgetbook use cases are owed for the stage (Widgetbook exists), the
-  playing-mistake strip, the page's tab bar (Material TabBar in Forge's
-  theme, no Forge component yet), the motion view, the playback buttons,
-  the workout card's play button and the similar-exercise rows.
-- **Studio, not confirmed as drawn afterwards** (2026-11-15): the states
-  built from standard forms on the Programs tab and the workout screen, and
-  the admin pages (no admin component is tagged in the studio page).
-  Forge's RadioMark, ListRowCard and PlateBar are tagged by the nearest
-  listed component (2026-12-03).
 - **Large text beyond Today and Progress** is still unchecked screen by
   screen; the muscle rows that overlapped are fixed (Forge v0.84.0's
   BandBar). Each accessibility feature checked across the common tasks
@@ -436,6 +426,12 @@ behaviour and traps are under Feature notes.
   and privacy › App Check).
 
 ### Waits on the owner
+
+- **Admin pages in the studio** (2026-12-15): the studio draws no admin
+  page, and no studio has components for forge_admin's parts (page
+  header, filter column, tables, editors' save bar); whether to draw them
+  (Forge components first, then the app's boards) or leave the admin panel
+  to its canvases is the owner's call.
 
 - **Slate+ on the phone** (2026-12-04): built, and seen on the simulator
   with demo data: Today, the workout header, Progress in light and dark,

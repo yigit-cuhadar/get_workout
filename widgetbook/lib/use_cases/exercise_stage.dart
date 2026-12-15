@@ -58,3 +58,24 @@ Widget exerciseStageLoading(BuildContext context) => ListView(
     ),
   ],
 );
+
+@widgetbook.UseCase(name: 'Model failed', type: ExerciseStage)
+Widget exerciseStageFailed(BuildContext context) => ListView(
+  children: [
+    ExerciseStage(
+      main: const [Muscle.pec],
+      secondary: const [Muscle.frontDelt, Muscle.triceps],
+      legend: false,
+      child: Padding(
+        padding: const EdgeInsets.all(Gap.md),
+        child: ErrorView(
+          title: "Couldn't load the model",
+          message: 'The muscles it works are listed below.',
+          retryLabel: 'Retry',
+          onRetry: () {},
+          compact: true,
+        ),
+      ),
+    ),
+  ],
+);

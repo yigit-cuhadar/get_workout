@@ -18,6 +18,11 @@ dependencies:
       url: https://github.com/yigit-cuhadar/MobileAppForge.git
       ref: 62854d1a05e2f3c707c339b134dfabe66584a200
       path: packages/forge_model_viewer
+  forge_motion:
+    git:
+      url: https://github.com/yigit-cuhadar/MobileAppForge.git
+      ref: 62854d1a05e2f3c707c339b134dfabe66584a200
+      path: packages/forge_motion
   get_workout:
     path: ..
   widgetbook: ^3.25.0
