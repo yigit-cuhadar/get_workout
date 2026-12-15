@@ -112,7 +112,7 @@ Updated 2026-12-15. Keep this block and Open true with every change.
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
      the owner › Google Play).
-- **Waits on the owner**: trying Slate+ on the phone; rest alert and rest card on the phone; two playback details to
+- **Waits on the owner**: the gear-release animations page; trying Slate+ on the phone; rest alert and rest card on the phone; two playback details to
   draw and ask; real-device checks; the closed test's testers joining once
   it is approved (all under Open).
 - **Waits outside**: App Review of 1.1.0 and of the cancel-sheet retention
@@ -413,8 +413,6 @@ behaviour and traps are under Feature notes.
   wrap).
 - **Flow tests** do not cover dragging the weight ruler or taking a
   measurement photo.
-- **Animations, gear that leaves the hands** inside a clip is not drawn: a
-  slam or throw stops at the release (Feature notes › Exercise animations).
 - **Animations, rig**: compare with Tripo's rig, only if Blender's weights
   prove too weak.
 - **Legal pages, not verified**: the Cloud Storage bucket's region (the
@@ -425,6 +423,22 @@ behaviour and traps are under Feature notes.
   and privacy › App Check).
 
 ### Waits on the owner
+
+- **Gear that leaves the hands** (2026-12-15): six approved recipes
+  changed, waiting for the owner's look on `design/canvas/gear-release.html`
+  (loops in `design/canvas/gear-release/`). The medicine ball slam
+  bounces and is picked up in a flat-back squat (its unshown face-bounce
+  mistake is shown; the rounded back is now at the pick-up); the wall ball
+  flies to target height and is caught; the chest pass and the
+  rotational throw rebound off a wall (the `wall` kit; the chest pass's
+  "too close" mistake is shown, its view turned to -78°); the dumbbell
+  bench press's dropped dumbbells and the stability ball back extension's
+  rolling ball are shown. New kits `medicine_ball_thrown`,
+  `dumbbells_dropped`, `stability_ball_rolling`. Nothing is imported and
+  no thumbnail rendered: once approved, an agent renders the six
+  exercises' thumbnails, commits them and imports to dev and prod (no
+  app build needed, the solver is unchanged); a pick the owner rejects
+  goes back as `fix`.
 
 - **Admin pages in the studio** (2026-12-15): the studio draws no admin
   page, and no studio has components for forge_admin's parts (page

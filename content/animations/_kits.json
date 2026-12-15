@@ -134,6 +134,18 @@
       {"cyl": [{"between": [{"between": [{"hand": "$side", "at": "$a"}, {"hand": "$other", "at": "$b"}], "t": 0.5}, {"hand": "$side", "at": "$bell"}], "t": 1.5}, {"between": [{"between": [{"hand": "$side", "at": "$a"}, {"hand": "$other", "at": "$b"}], "t": 0.5}, {"hand": "$side", "at": "$bell"}], "t": 1.56}], "r": 0.08, "colour": "plate"}
     ]
   },
+  "dumbbells_dropped": {
+    "status": "approved",
+    "values": {"head": 0.055, "free": 0, "x1": 0.27, "x2": 0.53, "y": 0, "z": 0.055},
+    "pieces": [
+      {"cyl": [{"between": [{"hand": "L", "at": [0, 0, -0.07]}, {"between": [["$x1", "$y", "$z"], ["$x2", "$y", "$z"]], "t": 0.2308}], "t": "$free"}, {"between": [{"hand": "L", "at": [0, 0, 0.07]}, {"between": [["$x1", "$y", "$z"], ["$x2", "$y", "$z"]], "t": 0.7692}], "t": "$free"}], "r": 0.014, "colour": "steel"},
+      {"cyl": [{"between": [{"hand": "L", "at": [0, 0, -0.07]}, {"between": [["$x1", "$y", "$z"], ["$x2", "$y", "$z"]], "t": 0.2308}], "t": "$free"}, {"between": [{"hand": "L", "at": [0, 0, -0.13]}, ["$x1", "$y", "$z"]], "t": "$free"}], "r": "$head", "colour": "plate"},
+      {"cyl": [{"between": [{"hand": "L", "at": [0, 0, 0.07]}, {"between": [["$x1", "$y", "$z"], ["$x2", "$y", "$z"]], "t": 0.7692}], "t": "$free"}, {"between": [{"hand": "L", "at": [0, 0, 0.13]}, ["$x2", "$y", "$z"]], "t": "$free"}], "r": "$head", "colour": "plate"},
+      {"cyl": [{"between": [{"hand": "R", "at": [0, 0, -0.07]}, {"between": [[0, "$y", "$z"], {"between": [["$x1", "$y", "$z"], ["$x2", "$y", "$z"]], "t": 0.7692}], "t": -1}], "t": "$free"}, {"between": [{"hand": "R", "at": [0, 0, 0.07]}, {"between": [[0, "$y", "$z"], {"between": [["$x1", "$y", "$z"], ["$x2", "$y", "$z"]], "t": 0.2308}], "t": -1}], "t": "$free"}], "r": 0.014, "colour": "steel"},
+      {"cyl": [{"between": [{"hand": "R", "at": [0, 0, -0.07]}, {"between": [[0, "$y", "$z"], {"between": [["$x1", "$y", "$z"], ["$x2", "$y", "$z"]], "t": 0.7692}], "t": -1}], "t": "$free"}, {"between": [{"hand": "R", "at": [0, 0, -0.13]}, {"between": [[0, "$y", "$z"], ["$x2", "$y", "$z"]], "t": -1}], "t": "$free"}], "r": "$head", "colour": "plate"},
+      {"cyl": [{"between": [{"hand": "R", "at": [0, 0, 0.07]}, {"between": [[0, "$y", "$z"], {"between": [["$x1", "$y", "$z"], ["$x2", "$y", "$z"]], "t": 0.2308}], "t": -1}], "t": "$free"}, {"between": [{"hand": "R", "at": [0, 0, 0.13]}, {"between": [[0, "$y", "$z"], ["$x1", "$y", "$z"]], "t": -1}], "t": "$free"}], "r": "$head", "colour": "plate"}
+    ]
+  },
   "incline_bench": {
     "status": "approved",
     "values": {"top_y": 0.636, "top_z": 1.021},
@@ -301,6 +313,13 @@
       {"ball": [0, 0, "$r"], "r": "$r", "colour": "pad"}
     ]
   },
+  "stability_ball_rolling": {
+    "status": "approved",
+    "values": {"r": 0.32, "roll": 0},
+    "pieces": [
+      {"ball": [0, "$roll", "$r"], "r": "$r", "colour": "pad"}
+    ]
+  },
   "stability_ball_feet": {
     "status": "approved",
     "values": {"r": 0.32},
@@ -326,6 +345,13 @@
     "values": {"r": 0.11},
     "pieces": [
       {"ball": {"grips": [0, 0, 0]}, "r": "$r", "colour": "plate"}
+    ]
+  },
+  "medicine_ball_thrown": {
+    "status": "approved",
+    "values": {"r": 0.11, "free": 0, "bx": 0, "by": 0, "bz": 0.11},
+    "pieces": [
+      {"ball": {"between": [{"grips": [0, 0, 0]}, ["$bx", "$by", "$bz"]], "t": "$free"}, "r": "$r", "colour": "plate"}
     ]
   },
   "medicine_ball_knees": {
