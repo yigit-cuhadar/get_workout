@@ -210,8 +210,16 @@ Everything still open, each item once; an item goes when done.
   `enforceAppCheck: true` to the app's callables
   (`spec/account-and-privacy.md` › App Check).
 
+- **BigQuery on dev**: once its first export lands, set the Analytics
+  dataset's default table expiration to 425 days, as on prod.
+- **Events on Android** (`spec/analytics.md`): seen only on the iOS simulator.
+
 ### Waits on the owner
 
+- **RevenueCat's Apple Search Ads set-up** for the hard paywall: the steps are
+  in `spec/subscription-and-paywall.md` › Hard paywall for paid traffic.
+- **Email change**: confirming one and landing on the new address, not checked
+  on a device (`spec/account-and-privacy.md`).
 - **Gear that leaves the hands** (2026-12-15): six approved recipes changed,
   waiting for the owner's look on `design/canvas/gear-release.html` (published
   as https://claude.ai/artifact/Gxdxf6b9kfjpqxpqKLgLae) (loops in
@@ -318,6 +326,8 @@ Everything still open, each item once; an item goes when done.
 
 ### Waits outside
 
+- **Featuring nomination** "GetWorkout 1.1: a fitting program, in 24
+  languages", sent to Apple: publishing three days after 1.1.0.
 - **App Review of 1.1.0** (sent 2026-12-12; manual release, no phased release;
   rejected 2026-12-15 under 3.1.2(c), the trial outshining the billed amount,
   and sent again with the paywall's prices fixed): with it, the second

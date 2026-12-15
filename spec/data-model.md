@@ -1,8 +1,8 @@
 # Data model
 
 Firestore. Server timestamps; client-generated ids. Codes are in
-`spec/vocabulary.md`. Who may read and write each path, and every field
-limit, is the table at the top of `firestore.rules`.
+`spec/vocabulary.md`. Who may read and write each path, and every field limit,
+is the table at the top of `firestore.rules`.
 
 ## Content
 
@@ -51,14 +51,14 @@ approved. Muscles are the exercise's own.
 
 **`programs/{id}`** (catalogue card): `status`, `premium`, `level`, `goal`,
 `daysPerWeek`, `lengthWeeks?`, `equipment[]`, `minutes` (`{min, max}`),
-`dayList[]` (`{name, exercises}`, so a locked premium program lists its
-days), `equipmentProfile` (`full_gym` \| `home_gym` \| `dumbbells` \|
-`bodyweight` \| `bands`, for filtering; every exercise fits it directly or
-through an alternative set), `order` (unique int, default sort),
-`l10n.<lang>.{name, summary}`, `updatedAt`, `contentHash`. The content
-validator computes and checks `equipment`, `minutes` and `dayList`; a card
-without readable `minutes` or `dayList` shows without them. Seeded from
-`content/programs/<id>.json`, card and `days` together.
+`dayList[]` (`{name, exercises}`, so a locked premium program lists its days),
+`equipmentProfile` (`full_gym` \| `home_gym` \| `dumbbells` \| `bodyweight` \|
+`bands`, for filtering; every exercise fits it directly or through an
+alternative set), `order` (unique int, default sort), `l10n.<lang>.{name,
+summary}`, `updatedAt`, `contentHash`. The content validator computes and
+checks `equipment`, `minutes` and `dayList`; a card without readable `minutes`
+or `dayList` shows without them. Seeded from `content/programs/<id>.json`,
+card and `days` together.
 
 **`programs/{id}/detail/main`**: `days[]` (shape below, no `targetKg`),
 `updatedAt`, `contentHash`. Readable when the program is not premium
@@ -82,16 +82,16 @@ Read and written by the owner only, unless noted.
   - `themeMode` (`system` \| `light` \| `dark`), `language` and `weekStart`
     (absent or unknown is automatic);
   - `effortScale` (`feel` \| `rir` \| `rpe`; the legacy `off` reads as
-    `feel`), `askEffort` (absent is true), `progression` (`off` \|
-    `autofill`; absent is suggest);
+    `feel`), `askEffort` (absent is true), `progression` (`off` \| `autofill`;
+    absent is suggest);
   - `restTimer` (`enabled`, `defaultS`, `notify`, `alert`: `chimeVibrate` \|
     `chime` \| `vibrate` \| `off`), `keepScreenOn` (absent is true);
-  - `warmups` (`scheme`: `off` \| `light` \| `standard` \| `full` \|
-    `custom`; `custom[]` of `{percent, reps}`; `scope`: `every` \|
-    `firstPerMuscle`); `autoWarmups` is its legacy form;
-  - `barWeightKg`, `ezBarWeightKg`, `trapBarWeightKg`, `plates[]`
-    (`{weightKg, pairs}`), only while customised; `platesInWorkout` only when
-    off, `platesCollapsed` only when collapsed;
+  - `warmups` (`scheme`: `off` \| `light` \| `standard` \| `full` \| `custom`;
+    `custom[]` of `{percent, reps}`; `scope`: `every` \| `firstPerMuscle`);
+    `autoWarmups` is its legacy form;
+  - `barWeightKg`, `ezBarWeightKg`, `trapBarWeightKg`, `plates[]` (`{weightKg,
+    pairs}`), only while customised; `platesInWorkout` only when off,
+    `platesCollapsed` only when collapsed;
   - `reminders.workout` (`enabled`, `minute`), `reminders.measurement`
     (`enabled`, `everyWeeks` 1, 2 or 4, `from`, `minute`);
   - `stepGoal`, `trackedMeasurements[]`, `strengthCardExerciseId` (absent is
@@ -100,13 +100,13 @@ Read and written by the owner only, unless noted.
     feature (`spec/account-and-privacy.md` › Analytics consent).
 - `progressionSteps`: exercise id to weight step in kg, at most 1,000.
 - `favoriteExerciseIds[]`.
-- `activeProgram`: `programId`, `schedule` (ISO weekday `"1"`-`"7"` to
-  program day index 0-6; 1-7 entries; a day may be on several weekdays or
-  none), `nextDayIndex`, `nextDate` (`YYYY-MM-DD`), `movedFrom?`
-  (`YYYY-MM-DD`, the next day's planned date before it was moved earlier;
-  training weekdays up to it rest), `startedAt` (device clock). Legacy: one
-  with `weekdays[]` instead of `schedule` reads as those weekdays doing the
-  days in turn, until the next write replaces it.
+- `activeProgram`: `programId`, `schedule` (ISO weekday `"1"`-`"7"` to program
+  day index 0-6; 1-7 entries; a day may be on several weekdays or none),
+  `nextDayIndex`, `nextDate` (`YYYY-MM-DD`), `movedFrom?` (`YYYY-MM-DD`, the
+  next day's planned date before it was moved earlier; training weekdays up to
+  it rest), `startedAt` (device clock). Legacy: one with `weekdays[]` instead
+  of `schedule` reads as those weekdays doing the days in turn, until the next
+  write replaces it.
 - Old documents may hold `exerciseNotes`, which nothing reads.
 
 **`users/{uid}/customExercises/{id}`**: id `custom_` + 20 letters or digits;
@@ -116,14 +116,14 @@ rules cannot count.
 
 **`users/{uid}/programs/{id}`**: `name` (1-60), `origin` (`own` \| `catalog`
 \| `generated`), `sourceId?`, `lengthWeeks?` (1-52), `days[]` (1-7),
-`premium?` (true on a copy of a premium ready-made program and its
-duplicates; `spec/programs.md`), `updatedAt`. Starting a catalogue program
-copies it here, so catalogue edits do not change it.
+`premium?` (true on a copy of a premium ready-made program and its duplicates;
+`spec/programs.md`), `updatedAt`. Starting a catalogue program copies it here,
+so catalogue edits do not change it.
 
 - `days[]`: `name` (at most 40, may be empty), `items[]` (1-20)
 - `items[]`: `exerciseId`, `sets` (1-10), `repMin`/`repMax` or `durationS`,
-  `restS`, `targetKg?`, `group?` (same letter: a superset of 2 or a circuit
-  of 3+; rest runs after the last item of each round)
+  `restS`, `targetKg?`, `group?` (same letter: a superset of 2 or a circuit of
+  3+; rest runs after the last item of each round)
 
 **`users/{uid}/workouts/{id}`**: `startedAt`, `finishedAt` (not before
 `startedAt`), `programId?`, `dayIndex?`, `name` (1-100), `note?` (at most
@@ -140,12 +140,11 @@ are refused.
 `bestE1rm`, `bestSetVolume`, `mostReps`, `longestDuration`; each `value`,
 `date`, `workoutId`), `last` (`date`, `workoutId`, `sets` of the latest
 workout: "last time"), `history[]` (one point per workout, at most 1,000:
-`date`, `workoutId`, `bestE1rmKg?`, `volumeKg`, `set`, `workoutName`,
-`failed` when a working set was Failed). `set` is the set that made the
-record, or the workout's best working set. Unknown fields are refused.
-Rebuilt from that exercise's workouts whenever one is edited or deleted;
-stats lacking `set` or `workoutName` are rebuilt when their Strength page
-opens.
+`date`, `workoutId`, `bestE1rmKg?`, `volumeKg`, `set`, `workoutName`, `failed`
+when a working set was Failed). `set` is the set that made the record, or the
+workout's best working set. Unknown fields are refused. Rebuilt from that
+exercise's workouts whenever one is edited or deleted; stats lacking `set` or
+`workoutName` are rebuilt when their Strength page opens.
 
 **`users/{uid}/cardio/{id}`**: `type`, `date`, `durationS` (1-86,400),
 `distanceKm?`, `calories?`, `avgHeartRate?`, `incline?`, `note?` (at most
@@ -153,25 +152,25 @@ opens.
 
 **`users/{uid}/bodyEntries/{id}`**: `date`, `weightKg?`, `measurements` (cm:
 neck, shoulders, chest, waist, abdomen, hips, left/right upper arm, forearm,
-thigh, calf), `photos` (`front` \| `right` \| `left` \| `back` to the
-storage path, which holds the revision; see Storage). Body fat is derived
-from the measurements and the profile, never stored. A quick weight log has
-only `weightKg`; a measurement day fills all three.
+thigh, calf), `photos` (`front` \| `right` \| `left` \| `back` to the storage
+path, which holds the revision; see Storage). Body fat is derived from the
+measurements and the profile, never stored. A quick weight log has only
+`weightKg`; a measurement day fills all three.
 
 **`users/{uid}/devices/{installId}`**: `model`, `platform` (`ios` \|
 `android`), `osVersion`, `appVersion`, `pushToken?` (FCM token, absent while
 none), `lastSeenAt` (server time, also the token's update time). Created and
-updated by the owner's app, read only by admins and functions. `installId`
-is 32 random hex digits made on first run and kept in the app's support
+updated by the owner's app, read only by admins and functions. `installId` is
+32 random hex digits made on first run and kept in the app's support
 directory: it survives updates, a reinstall gets a new one. When the app
 writes it: `spec/admin-panel.md` › Device records.
 
 **`users/{uid}/feedback/{id}`** (Help & feedback): `uid`, `email?` (reply
-address), `message` (1-2,000), `source` (`profile` \| `rating`),
-`appVersion`, `platform`, `osVersion`, `deviceModel`, `locale`, `status`
-(`open` \| `replied` \| `closed`; the panel shows `open` as New),
-`createdAt`, `lastReplyAt` once replied. The owner, guests included, may only
-create. Admins read through the collection group `feedback` (index in
+address), `message` (1-2,000), `source` (`profile` \| `rating`), `appVersion`,
+`platform`, `osVersion`, `deviceModel`, `locale`, `status` (`open` \|
+`replied` \| `closed`; the panel shows `open` as New), `createdAt`,
+`lastReplyAt` once replied. The owner, guests included, may only create.
+Admins read through the collection group `feedback` (index in
 `firestore.indexes.json`) and change only `status`, to `replied` only once
 `lastReplyAt` exists.
 
@@ -188,25 +187,25 @@ subcollections added later included.
 No client writes any of these.
 
 **`entitlements/{uid}`**: `premium`, `expiresAt` (Firestore timestamp; the
-webhook converts), `productId` (absent when no event named one),
-`lastEventMs` and `lastEventIds` (ordering, redelivery). Written by the
-RevenueCat webhook, by the admin panel's `adminGrantPremium`,
-`adminRevokePremium` and `adminSyncPremium` (which rewrite it from
-RevenueCat) and by `tool/set_premium.sh` on dev. Read by the owner only. The
-rules use only `premium` and `expiresAt`.
+webhook converts), `productId` (absent when no event named one), `lastEventMs`
+and `lastEventIds` (ordering, redelivery). Written by the RevenueCat webhook,
+by the admin panel's `adminGrantPremium`, `adminRevokePremium` and
+`adminSyncPremium` (which rewrite it from RevenueCat) and by
+`tool/set_premium.sh` on dev. Read by the owner only. The rules use only
+`premium` and `expiresAt`.
 
 **`announcements/{requestId}`** (read by admins): `locale`, `title`, `body`,
 `audience` (`everyone` \| `free` \| `premium`; absent is everyone), `link?`
 (app path; absent is Today), `status` (`scheduled`, `sending`, `sent`,
 `failed`, `cancelled`), `sentBy` (uid), `senderEmail?` (absent on older rows;
-the history shows the uid), `requestedAt`, `scheduledFor?`, once sent
-`sentAt` and `messageId` (FCM), once cancelled `cancelledBy` and
-`cancelledAt`. Tests are not recorded.
+the history shows the uid), `requestedAt`, `scheduledFor?`, once sent `sentAt`
+and `messageId` (FCM), once cancelled `cancelledBy` and `cancelledAt`. Tests
+are not recorded.
 
 **`generator/rules`** (no client access): `version` (int from 1),
 `publishedAt`, `publishedBy` (uid, or `import` for the seed),
-`publishedByEmail`, `note?`, `restores?` (the version a restore brought
-back), `rules`. Every publish also writes a write-once copy to
+`publishedByEmail`, `note?`, `restores?` (the version a restore brought back),
+`rules`. Every publish also writes a write-once copy to
 `generator/rules/versions/{n}`. Seeded from `content/generator/rules.json`.
 The shape of `rules` is the validator in `functions/src/generator/rules.ts`;
 what each part does: `spec/programs.md`.
@@ -233,24 +232,24 @@ only, JPEG, at most 5 MB.
 
 Exported from `functions/src/index.ts`, configured in
 `functions/src/config.ts`. Inputs, outputs and refusal codes
-(`details.reason`, mapped by app and panel) are in each function's file,
-the shared ones in the forge's `packages/forge_functions/src`; below is only
-what the code does not make obvious. Admin functions need the `admin` custom
-claim, set by `tool/set_admin.sh`.
+(`details.reason`, mapped by app and panel) are in each function's file, the
+shared ones in the forge's `packages/forge_functions/src`; below is only what
+the code does not make obvious. Admin functions need the `admin` custom claim,
+set by `tool/set_admin.sh`.
 
 ### Accounts
 
-- `deleteAccount` (callable): deletes the caller's `users/{uid}`
-  recursively, `entitlements/{uid}`, Storage `users/{uid}/` and, last, the
-  auth user, so a partial failure can be retried; a step succeeds when
-  nothing is left. An account with a provider must have signed in within 5
-  minutes. With a fresh Apple authorization code it first revokes the user's
-  Apple tokens, using a client secret signed by the secret
-  `APPLE_SIGN_IN_KEY` (the .p8 of key W3KP8AP8K2; team, key and client id in
-  `config.ts`); if Apple refuses, nothing is deleted. After the auth user is
-  gone it deletes `entitlements/{uid}` again, so a racing webhook event
-  leaves nothing; later events skip the uid. RevenueCat keeps its customer
-  and events until the store subscription, the user's to cancel, ends.
+- `deleteAccount` (callable): deletes the caller's `users/{uid}` recursively,
+  `entitlements/{uid}`, Storage `users/{uid}/` and, last, the auth user, so a
+  partial failure can be retried; a step succeeds when nothing is left. An
+  account with a provider must have signed in within 5 minutes. With a fresh
+  Apple authorization code it first revokes the user's Apple tokens, using a
+  client secret signed by the secret `APPLE_SIGN_IN_KEY` (the .p8 of key
+  W3KP8AP8K2; team, key and client id in `config.ts`); if Apple refuses,
+  nothing is deleted. After the auth user is gone it deletes
+  `entitlements/{uid}` again, so a racing webhook event leaves nothing; later
+  events skip the uid. RevenueCat keeps its customer and events until the
+  store subscription, the user's to cancel, ends.
 - `guestCleanupNightly` (scheduled): deletes, as `deleteAccount` does, every
   guest (no linked provider) unused for 90 days and without
   `entitlements/{uid}`. This also removes guests left behind by signing in to
@@ -266,18 +265,18 @@ claim, set by `tool/set_admin.sh`.
   topic, `announcements_<locale>` plus `_free` or `_premium`.
   - Idempotent per request id: never sent twice. Only an FCM error that
     certainly means "not accepted" records `failed`, and a retry of the same
-    id may then resend; any other error leaves it `sending`, never sent
-    again. Different text or another link needs a new id.
+    id may then resend; any other error leaves it `sending`, never sent again.
+    Different text or another link needs a new id.
   - `link` must be an app path (forge's `isAppLink`: one leading `/`, at most
-    256 characters, no whitespace, control character or backslash, `%`
-    escapes that decode as UTF-8); sent as FCM `data.link`.
-  - Scheduled, 1 minute to 30 days ahead (Cloud Tasks' limit), is a Cloud
-    Task named after the request id that sends only a request still
-    `scheduled`, so a cancelled or doubly delivered one sends nothing. A
-    failed scheduled send is recorded, never retried.
+    256 characters, no whitespace, control character or backslash, `%` escapes
+    that decode as UTF-8); sent as FCM `data.link`.
+  - Scheduled, 1 minute to 30 days ahead (Cloud Tasks' limit), is a Cloud Task
+    named after the request id that sends only a request still `scheduled`, so
+    a cancelled or doubly delivered one sends nothing. A failed scheduled send
+    is recorded, never retried.
   - A test goes only to the push tokens of the caller's own devices.
-- `sendSupportReply` (admin callable, secret `SUPPORT_GMAIL_APP_PASSWORD`,
-  the Gmail app password of getworkout.support@gmail.com): emails the reply
+- `sendSupportReply` (admin callable, secret `SUPPORT_GMAIL_APP_PASSWORD`, the
+  Gmail app password of getworkout.support@gmail.com): emails the reply
   through Gmail SMTP to the thread's `email`, stores it under `replies` and
   sets the thread `replied` (or `closed`) with `lastReplyAt`. Idempotent in
   the same way: only a failure certainly before handover records `failed`;
@@ -296,8 +295,8 @@ claim, set by `tool/set_admin.sh`.
     the key lacks a permission.
   - The list reads and sorts every Auth user per call, as Auth lists in no
     useful order; fine to tens of thousands.
-  - The Premium tag follows RevenueCat, else the server's record. A grant is
-    a RevenueCat promotional `premium`; revoke ends only promotional grants;
+  - The Premium tag follows RevenueCat, else the server's record. A grant is a
+    RevenueCat promotional `premium`; revoke ends only promotional grants;
     store subscriptions are never touched.
   - A changed admin claim reaches the user's token within an hour. An admin
     cannot demote or delete themself.

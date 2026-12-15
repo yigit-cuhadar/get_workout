@@ -8,13 +8,13 @@ Dashboard; no second analytics tool.
 On for every user until "Share usage data" is turned off; how the answer is
 read and followed: `spec/account-and-privacy.md` › Analytics consent.
 
-- Analytics and Crashlytics collect in prod release builds and, for
-  DebugView, in debug and profile builds into dev.
+- Analytics and Crashlytics collect in prod release builds and, for DebugView,
+  in debug and profile builds into dev.
 - Never the advertising ID, Android ID or IDFV, and no ad personalisation
   signals (the manifest removes the `AD_ID` permission).
-- Until the stored answer is known, Forge's telemetry holds events and
-  screens (at most 100): sent in order once collection starts, dropped on a
-  no or a change of user. User id and properties are set once it starts.
+- Until the stored answer is known, Forge's telemetry holds events and screens
+  (at most 100): sent in order once collection starts, dropped on a no or a
+  change of user. User id and properties are set once it starts.
 - The Firebase uid is the Analytics user id and RevenueCat's app user id, so
   events join with Firestore and RevenueCat in BigQuery. It is cleared on
   sign-out and reset on account deletion.
@@ -28,8 +28,8 @@ logs none.
 
 ## Events and user properties
 
-The catalogue is `lib/features/analytics/domain/analytics.dart`. Rules it
-does not say:
+The catalogue is `lib/features/analytics/domain/analytics.dart`. Rules it does
+not say:
 
 - snake_case names. Parameter values are codes and content ids, never free
   text. Flags are the strings `"true"` and `"false"`: Analytics takes no
@@ -84,11 +84,11 @@ crash reports are affected.
   for the crash-free rates.
 - The privacy policy's 14 months is Google Analytics' event and user data
   retention on both properties (prod 565341735, dev 565325900, account
-  146870395), and the default expiration of the BigQuery datasets: 425 days
-  on prod's `analytics_565341735`, and on `firebase_crashlytics` and
-  `firebase_sessions` of both projects. A new dataset needs it set by hand.
-- Open: set the same default table expiration on dev's
-  `analytics_565325900` once its first export has landed.
+  146870395), the 425-day default table expiration of prod's
+  `analytics_565341735`, and the default partition expiration of
+  `firebase_crashlytics` and `firebase_sessions` on both projects.
+- Open: set the same default table expiration on dev's `analytics_565325900`
+  once its first export has landed.
 
 ## Dashboard functions
 
@@ -113,7 +113,7 @@ shows its own data.
   dev, and join Analytics through the user id. Account deletion clears the uid
   from its events (sums kept), before and again after the sign-in goes.
 - `dashboardBilling` lists the latest events with a `billingProblem`, for the
-  refunds and billing issues card; events stored before December 2026 have
+  refunds and billing issues card; events stored before Forge v0.112.0 have
   none.
 - Users in crash-free and top issues are Crashlytics installations against
   Analytics' active app instances.

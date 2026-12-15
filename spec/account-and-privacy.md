@@ -2,8 +2,8 @@
 
 ## Account page
 
-- The Data row reads backed up when the server takes pending writes within
-  2 s, so a normal write never flashes "Waiting to sync". No time is recorded.
+- The Data row reads backed up when the server takes pending writes within 2
+  s, so a normal write never flashes "Waiting to sync". No time is recorded.
 - Subscription row: the paywall when free, Manage subscription for a
   subscription, nothing while checking or with lifetime Premium.
 - A failed sign-out offers Retry, which signs out without asking again.
@@ -15,14 +15,14 @@
 Built by `forge_account`, wired in `lib/features/account`. What is collected
 when it is on: `spec/analytics.md` › Collection.
 
-- `settings.analyticsConsent` is per user, never per device, guests
-  included: linking keeps it, signing in to an existing account takes that
-  account's answer. False is off; true and absent (never answered) collect.
+- `settings.analyticsConsent` is per user, never per device, guests included:
+  linking keeps it, signing in to an existing account takes that account's
+  answer. False is off; true and absent (never answered) collect.
 - Nobody is asked: no consent page. The "Share usage data" switch (Profile →
   Privacy) saves an explicit true or false.
-- Collection starts off natively (Info.plist, AndroidManifest.xml), so a
-  fresh install collects nothing until the signed-in user's answer is known.
-  Later launches start from that user's last answer on this device.
+- Collection starts off natively (Info.plist, AndroidManifest.xml), so a fresh
+  install collects nothing until the signed-in user's answer is known. Later
+  launches start from that user's last answer on this device.
 - When the user changes or is unknown, collection is off until their stored
   answer is read, and stays off if the read fails. An absent answer counts as
   yes only from the server: a cached copy without one may predate a no given
@@ -35,8 +35,8 @@ when it is on: `spec/analytics.md` › Collection.
 
 `legal/` holds the privacy policy, the terms, `kvkk.html` (Turkish KVKK
 notice) and `support.html`, live on prod at `/privacy`, `/terms`, `/kvkk` and
-`/support`. The app links only the policy (Profile → Privacy, in the
-browser); the policy links the KVKK notice. `LegalLinks.privacyUrl`
+`/support`. The app links only the policy (Profile → Privacy, in the browser);
+the policy links the KVKK notice. `LegalLinks.privacyUrl`
 (`lib/app/legal_links.dart`) is the only place the address is written: the
 Android build reads that line into `R.string.privacy_policy_url` for Health
 Connect's `PrivacyPolicyActivity`.
@@ -44,8 +44,8 @@ Connect's `PrivacyPolicyActivity`.
 What the texts rest on, the owner's decisions:
 
 - body data rests on performance of the contract, with no consent step;
-- analytics rest on legitimate interest with an opt-out; the owner accepts
-  the KVKK/GDPR risk of not asking first;
+- analytics rest on legitimate interest with an opt-out; the owner accepts the
+  KVKK/GDPR risk of not asking first;
 - the controller is the owner, by name and full address;
 - analytics data is kept 14 months. Account deletion leaves analytics and
   crash data until they expire (14 months; Crashlytics 90 days), the
@@ -75,8 +75,8 @@ cancelled.
    (`spec/data-model.md` › Cloud Functions).
 2. An account with a credential needs a sign-in from the last 5 minutes, else
    the app asks for a renewed one (password, or a button per linked provider)
-   and goes on with no second tap. A guest skips that. Picking another
-   account in the provider's sheet brings the dialog back, saying so.
+   and goes on with no second tap. A guest skips that. Picking another account
+   in the provider's sheet brings the dialog back, saying so.
 3. With Apple linked it is always Apple first: the app signs in with Apple
    again and passes the fresh authorization code, with which `deleteAccount`
    revokes the app's Apple tokens before deleting anything (App Store
@@ -95,8 +95,8 @@ cancelled.
    starts at onboarding. A local leftover is logged, not reported.
 - If only the sign-in is left (the function's `details.reason`), the user
   stays held on the page, which offers only a retry.
-- A function not deployed or not callable shows as not available yet, never
-  as done. Any other failure before the data went gives the workout back.
+- A function not deployed or not callable shows as not available yet, never as
+  done. Any other failure before the data went gives the workout back.
 
 ## Email verification
 
@@ -136,8 +136,8 @@ Blocking: `forge_auth`'s `EmailVerificationPage` at `/verify-email`.
 - Legal pages: hosting target `legal` on prod, https://getworkout-prod.web.app
   (`firebase deploy --only hosting:legal --project getworkout-prod`).
 - Admin panel: target `admin`, getworkout-dev.web.app on dev and
-  getworkout-admin.web.app on prod, deployed with
-  `tool/deploy_admin.sh <dev|prod>`.
+  getworkout-admin.web.app on prod, deployed with `tool/deploy_admin.sh
+  <dev|prod>`.
 
 ## Google sign-in set-up
 
@@ -154,11 +154,11 @@ list.
 - App Attest is registered for the iOS app on dev and prod, Play Integrity on
   prod. The iOS target is 15.0, so forge_firebase's DeviceCheck fallback
   (below iOS 14) never runs and needs no DeviceCheck key.
-- Storage and the app's callables can be enforced once nearly every request
-  is verified. Firestore, `sendAnnouncement` and the other admin callables
-  cannot until the admin web build, which does not activate App Check, gets a
+- Storage and the app's callables can be enforced once nearly every request is
+  verified. Firestore, `sendAnnouncement` and the other admin callables cannot
+  until the admin web build, which does not activate App Check, gets a
   reCAPTCHA Enterprise provider. `revenueCatWebhook` is HTTP and stays as is.
-- A debug build prints its token in the native log; add it under App Check ›
-  Apps › Manage debug tokens on dev, one per install.
-- Enforcing is per product (API `services/<service>`,
-  `enforcementMode: ENFORCED`).
+- A debug build prints its token in the native log; add it to the dev project
+  in the console (App Check, Apps, Manage debug tokens), one per install.
+- Enforcing is per product (API `services/<service>`, `enforcementMode:
+  ENFORCED`).
