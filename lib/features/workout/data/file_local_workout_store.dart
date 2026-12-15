@@ -152,6 +152,7 @@ class FileLocalWorkoutStore implements LocalWorkoutStore {
     },
     'finished': [for (final w in workouts.finished) _workoutToJson(w)],
     'staleStats': [...workouts.staleStats],
+    if (workouts.refused.isNotEmpty) 'refused': [...workouts.refused],
   };
 
   /// Null for an unknown version or content that is not a known shape.
@@ -194,6 +195,11 @@ class FileLocalWorkoutStore implements LocalWorkoutStore {
       staleStats: {
         for (final id in stale)
           if (id is String) id,
+      },
+      refused: {
+        if (json['refused'] case final List<Object?> refused)
+          for (final id in refused)
+            if (id is String) id,
       },
     );
   }

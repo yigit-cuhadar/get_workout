@@ -1,5 +1,4 @@
 import 'package:forge_account/forge_account.dart';
-import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_purchases/forge_purchases.dart';
 
@@ -72,8 +71,62 @@ enum PremiumFeature {
   final String code;
 }
 
+/// What the user tapped that opened the paywall, its `feature`: a lock's
+/// [PremiumFeature] or one of the app's other entrances. A paywall the app
+/// opened by itself has none.
+extension type const PaywallOpener(String code) {
+  PaywallOpener.lock(PremiumFeature feature) : code = feature.code;
+
+  /// Account's subscription row.
+  static const accountRow = PaywallOpener('account_row');
+
+  /// Profile's Premium card.
+  static const premiumCard = PaywallOpener('premium_card');
+}
+
 /// The user property `premium`.
 enum PremiumTier { free, trial, premium }
+
+/// How onboarding's program suggestion was left.
+enum OnboardingExit {
+  /// The suggested program was saved and started.
+  started('started'),
+
+  /// The suggested program was saved, to be started on its page (its days
+  /// were not loaded yet).
+  saved('saved'),
+
+  /// The user's copy of the suggested program already existed; its page
+  /// opened.
+  existingCopy('existing_copy'),
+
+  /// See others: the catalogue.
+  others('others'),
+
+  /// Nothing was suggested.
+  noSuggestion('no_suggestion'),
+
+  /// The suggestion was a premium program and the user closed the paywall.
+  declined('declined');
+
+  const OnboardingExit(this.code);
+  final String code;
+}
+
+/// A device permission the app asks for.
+enum AppPermission { notifications, health }
+
+/// The answer to a permission the app asked for: [unknown] where the
+/// system does not tell (iOS never says whether health data may be read).
+enum PermissionResult {
+  allowed('allowed'),
+  refused('refused'),
+  notNow('not_now'),
+  unknown('unknown');
+
+  const PermissionResult(this.code);
+  final String code;
+}
 
 /// What a tapped notification was about.
 enum NotificationKind {
@@ -109,12 +162,11 @@ class Analytics implements AccountEvents {
   Future<void> acquisition({required bool searchAds}) =>
       _property('acquisition', searchAds ? 'apple_search_ads' : 'organic');
 
-  /// A guest without [method], else how the account signs in.
-  Future<void> account(SignInMethod? method) =>
-      _property('account', method?.name ?? 'guest');
-
   Future<void> hasProgram(bool hasProgram) =>
       _property('has_program', '$hasProgram');
+
+  /// The code of the language the app shows (`AppLanguage.code`).
+  Future<void> appLanguage(String code) => _property('app_language', code);
 
   // Onboarding.
 
@@ -128,16 +180,23 @@ class Analytics implements AccountEvents {
       _log('onboarding_obstacle', {'obstacle': obstacle.code});
 
   /// [programId]: the ready-made program saved from the suggestion.
-  Future<void> onboardingComplete({String? programId}) =>
-      _log('onboarding_complete', {'program_id': ?programId});
+  Future<void> onboardingComplete(OnboardingExit exit, {String? programId}) =>
+      _log('onboarding_complete', {
+        'exit': exit.code,
+        'program_id': ?programId,
+      });
 
-  // Account.
+  /// The user answered the app's request for [permission], or the system's
+  /// prompt that followed.
+  Future<void> permissionResult(
+    AppPermission permission,
+    PermissionResult result,
+  ) => _log('permission_result', {
+    'permission': permission.name,
+    'result': result.code,
+  });
 
-  Future<void> signUp(SignInMethod method) =>
-      _log('sign_up', {'method': method.name});
-
-  Future<void> login(SignInMethod method) =>
-      _log('login', {'method': method.name});
+  // Account: `sign_up` and `login` are forge_analytics' `AccountAnalytics`.
 
   Future<void> signOut() => _log('sign_out');
 
@@ -175,13 +234,14 @@ class Analytics implements AccountEvents {
       _log('workout_start', {'source': source.name});
 
   /// [workoutCount]: the user's workouts with this one; null when it
-  /// could not be counted.
+  /// could not be counted. [selfEnded]: it ended by itself, idle.
   Future<void> workoutComplete({
     required WorkoutSource source,
     required Duration duration,
     required int exercises,
     required int sets,
     required int records,
+    required bool selfEnded,
     int? workoutCount,
   }) => _log('workout_complete', {
     'source': source.name,
@@ -189,6 +249,7 @@ class Analytics implements AccountEvents {
     'exercises': exercises,
     'sets': sets,
     'records': records,
+    'self_ended': '$selfEnded',
     'workout_count': ?workoutCount,
   });
 
@@ -232,35 +293,69 @@ class Analytics implements AccountEvents {
   // Monetization.
 
   /// The A/B test's activation event: the paywall showed its plans, those
-  /// of the store's [offering] (null: the store named none).
+  /// of the store's [offering] (null: the store named none). [opener]
+  /// (here and in the other paywall events): what the user tapped to open
+  /// it; null when the app opened it.
   Future<void> paywallView({
     required PaywallLayout layout,
     required PaywallBenefits benefits,
     required PaywallMoment? moment,
+    required PaywallOpener? opener,
     required String? offering,
   }) => _log('paywall_view', {
     'layout': layout.code,
     'benefits': benefits.code,
     'moment': _moment(moment),
+    'feature': ?opener?.code,
     'offering': ?offering,
   });
 
-  Future<void> paywallClose(PaywallMoment? moment) =>
-      _log('paywall_close', {'moment': _moment(moment)});
+  /// The paywall's plans could not be loaded.
+  Future<void> paywallLoadFail(PaywallMoment? moment) =>
+      _log('paywall_load_fail', {'moment': _moment(moment)});
 
-  /// The A/B test's goal: a plan bought, or its trial started, on the
-  /// paywall. The plan is its period, the same on both stores (their
+  Future<void> paywallClose({
+    required PaywallMoment? moment,
+    required PaywallOpener? opener,
+  }) => _log('paywall_close', {
+    'moment': _moment(moment),
+    'feature': ?opener?.code,
+  });
+
+  /// The A/B test's goal: a plan bought, or its trial started ([trial]),
+  /// on the paywall. The plan is its period, the same on both stores (their
   /// product ids differ).
   Future<void> paywallPurchase({
+    required PlanPeriod plan,
+    required bool trial,
+    required PaywallLayout layout,
+    required PaywallBenefits benefits,
+    required PaywallMoment? moment,
+    required PaywallOpener? opener,
+  }) => _log('paywall_purchase', {
+    'plan': plan.name,
+    'trial': '$trial',
+    'layout': layout.code,
+    'benefits': benefits.code,
+    'moment': _moment(moment),
+    'feature': ?opener?.code,
+  });
+
+  /// A purchase on the paywall that ended without Premium, for [reason].
+  Future<void> paywallPurchaseFail({
+    required PurchaseMiss reason,
     required PlanPeriod plan,
     required PaywallLayout layout,
     required PaywallBenefits benefits,
     required PaywallMoment? moment,
-  }) => _log('paywall_purchase', {
+    required PaywallOpener? opener,
+  }) => _log('paywall_purchase_fail', {
+    'reason': reason.code,
     'plan': plan.name,
     'layout': layout.code,
     'benefits': benefits.code,
     'moment': _moment(moment),
+    'feature': ?opener?.code,
   });
 
   Future<void> restore({required bool premium}) =>

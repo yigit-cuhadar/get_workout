@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:forge_account/forge_account.dart';
+import 'package:forge_analytics/forge_analytics.dart';
 import 'package:forge_notifications/forge_notifications.dart'
     show NotificationAccessState;
 import 'package:get_workout/features/body/presentation/weight_form_cubit.dart';
@@ -580,8 +581,12 @@ void main() {
       when(health.openSettings).thenAnswer((_) async {});
       return health;
     });
-    sl.registerFactoryParam<PremiumPaywallCubit, PaywallMoment?, void>(
-      (moment, _) => PremiumPaywallCubit(
+    sl.registerFactoryParam<
+      PremiumPaywallCubit,
+      PaywallMoment?,
+      PaywallOpener?
+    >(
+      (moment, opener) => PremiumPaywallCubit(
         scheduleTrialReminder: noTrialReminder(),
         trialReminderText: testTrialReminderText,
         analytics: Analytics(paywallTelemetry),
@@ -592,6 +597,7 @@ void main() {
         getBenefits: GetPaywallBenefits(readPaywallBenefits(remoteConfig)),
         isPremium: () => entitlement.isActive,
         moment: moment,
+        opener: opener,
       ),
     );
     sl.registerFactory(() => TrialCubit(GetTrial(GetPaywallOffering(store))));
@@ -2501,19 +2507,23 @@ void main() {
       expect(find.byType(PaywallPage), findsNothing);
       expect(find.text('Welcome to Premium!'), findsOneWidget);
       expect(find.textContaining('Free trial until'), findsOneWidget);
+      // Opened from Profile's card.
       verify(
         () => paywallTelemetry.logEvent('paywall_view', {
           'layout': 'b',
           'benefits': 'rows',
           'moment': 'user',
+          'feature': 'premium_card',
         }),
       ).called(1);
       verify(
         () => paywallTelemetry.logEvent('paywall_purchase', {
           'plan': 'yearly',
+          'trial': 'true',
           'layout': 'b',
           'benefits': 'rows',
           'moment': 'user',
+          'feature': 'premium_card',
         }),
       ).called(1);
     });
@@ -2538,6 +2548,7 @@ void main() {
           'layout': 'a',
           'benefits': 'rows',
           'moment': 'user',
+          'feature': 'premium_card',
         }),
       ).called(1);
     });
@@ -2563,6 +2574,7 @@ void main() {
           'layout': 'c',
           'benefits': 'rows',
           'moment': 'user',
+          'feature': 'premium_card',
         }),
       ).called(1);
     });

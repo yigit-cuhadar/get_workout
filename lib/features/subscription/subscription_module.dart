@@ -173,8 +173,12 @@ class SubscriptionModule implements FeatureModule {
         () => TrialReminderSession(entitlement: sl(), cancel: sl()),
         dispose: (session) => session.cancel(),
       )
-      ..registerFactoryParam<PremiumPaywallCubit, PaywallMoment?, void>(
-        (moment, _) => PremiumPaywallCubit(
+      ..registerFactoryParam<
+        PremiumPaywallCubit,
+        PaywallMoment?,
+        PaywallOpener?
+      >(
+        (moment, opener) => PremiumPaywallCubit(
           getOffering: sl<GetPaywallOffering>(),
           purchasePlan: sl(),
           restorePurchases: sl(),
@@ -195,6 +199,7 @@ class SubscriptionModule implements FeatureModule {
             );
           },
           moment: moment,
+          opener: opener,
         ),
       );
     if (kDebugMode) {

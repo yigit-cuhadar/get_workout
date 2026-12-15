@@ -220,7 +220,9 @@ class _SubscriptionRow extends StatelessWidget {
       (EntitlementCubit cubit) => SubscriptionSummary.of(cubit.state),
     );
     final VoidCallback? onTap = switch (summary) {
-      SubscriptionFree() => () => context.openPaywall(),
+      SubscriptionFree() => () => context.openPaywall(
+        opener: PaywallOpener.accountRow,
+      ),
       SubscriptionChecking() || SubscriptionLifetime() => null,
       _ => context.manageSubscription,
     };

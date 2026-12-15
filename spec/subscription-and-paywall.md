@@ -217,8 +217,9 @@ are set up in the console only.
   and a failure leaves the defaults.
 - `paywall_view` (activation) fires once per paywall open, when plans first
   show to a non-Premium user; `paywall_purchase` (goal) per purchase or trial
-  start that granted Premium on the paywall. A pending purchase approved later
-  and a restore are not counted.
+  start that granted Premium on the paywall, a pending one approved while it
+  is still open included. One approved after it closed and a restore are not
+  counted.
 - Remote Config is fetched for every user; one who turned "Share usage data"
   off gets an arm but is never measured, and the privacy policy says so.
 

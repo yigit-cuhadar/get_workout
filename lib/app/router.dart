@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:forge_account/forge_account.dart';
+import 'package:forge_analytics/forge_analytics.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_support/forge_support.dart';
 import 'package:forge_ui/forge_ui.dart';
@@ -320,6 +321,10 @@ abstract final class Routes {
   /// The paywall the app shows by itself at [moment].
   static String paywallAt(PaywallMoment moment) =>
       '$paywall?moment=${moment.name}';
+
+  /// The paywall the user opened with [opener].
+  static String paywallFor(PaywallOpener opener) =>
+      '$paywall?feature=${opener.code}';
 }
 
 /// Whether [location] is past the start (splash, retry, onboarding and the
@@ -628,9 +633,15 @@ GoRouter buildRouter(
         'paywall',
         path: Routes.paywall,
         pageBuilder: (context, state) {
-          final moment = PaywallMoment.values
-              .asNameMap()[state.uri.queryParameters['moment']];
-          final page = PaywallPage(moment: moment);
+          final query = state.uri.queryParameters;
+          final moment = PaywallMoment.values.asNameMap()[query['moment']];
+          final page = PaywallPage(
+            moment: moment,
+            opener: switch (query['feature']) {
+              final code? => PaywallOpener(code),
+              null => null,
+            },
+          );
           // One the offering decides may be the hard paywall, so it is full
           // screen and no drag closes it; only its close button does, when
           // it has one.
@@ -1264,10 +1275,7 @@ StatefulShellBranch _tab(
   routes: [_route(screen, path: path, builder: (_, _) => page, routes: routes)],
 );
 
-/// The screen name each route shows, for analytics' screen views.
-final _screens = Expando<String>('screen');
-
-/// A [GoRoute] showing [screen].
+/// A [GoRoute] showing [screen] ([namedScreen]).
 GoRoute _route(
   String screen, {
   required String path,
@@ -1276,41 +1284,17 @@ GoRoute _route(
   GlobalKey<NavigatorState>? parentNavigatorKey,
   GoRouterRedirect? redirect,
   List<RouteBase> routes = const [],
-}) {
-  final route = GoRoute(
+}) => namedScreen(
+  screen,
+  GoRoute(
     path: path,
     builder: builder,
     pageBuilder: pageBuilder,
     parentNavigatorKey: parentNavigatorKey,
     redirect: redirect,
     routes: routes,
-  );
-  _screens[route] = screen;
-  return route;
-}
-
-/// The screen in front in [stack]: the name of its top page's route and
-/// that page's key, which tells another page of the same screen apart.
-/// Null when the route has no name. A dialog or sheet the app opens
-/// without a route is not part of the stack.
-({String name, LocalKey page})? screenInFront(RouteMatchList stack) {
-  RouteMatch? top;
-  void visit(List<RouteMatchBase> matches) {
-    switch (matches.lastOrNull) {
-      case final ShellRouteMatch shell:
-        visit(shell.matches);
-      case final RouteMatch match:
-        top = match;
-      case _:
-    }
-  }
-
-  visit(stack.matches);
-  final match = top;
-  final name = match == null ? null : _screens[match.route];
-  if (match == null || name == null) return null;
-  return (name: name, page: match.pageKey);
-}
+  ),
+);
 
 class _StreamListenable extends ChangeNotifier {
   _StreamListenable(Stream<Object?> stream) {

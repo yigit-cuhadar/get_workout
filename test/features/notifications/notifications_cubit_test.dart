@@ -24,6 +24,7 @@ import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../auth_users.dart';
+import '../../fake_analytics.dart';
 import '../programs/fixtures.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -92,6 +93,7 @@ void main() {
   late bool allowed;
   late bool asked;
   late bool requestGrants;
+  late RecordingTelemetry telemetry;
 
   /// What each sync asked for, in order.
   late List<({ReminderKind kind, List<ReminderNotice> wanted})> syncs;
@@ -124,6 +126,7 @@ void main() {
     allowed = true;
     asked = true;
     requestGrants = true;
+    telemetry = RecordingTelemetry();
     syncs = [];
     knownEntries = {};
     entryChanges = {};
@@ -196,6 +199,7 @@ void main() {
       openSettings: OpenNotificationSettings(device),
       refreshTimeZone: RefreshTimeZone(device),
       followAnnouncements: announcements,
+      analytics: fakeAnalytics(telemetry),
       workoutText: (reminder, language) => (
         title: language == AppLanguage.turkish ? 'Antrenman' : 'Workout',
         body: reminder.day == null
@@ -645,6 +649,12 @@ void main() {
       );
       await pumpEventQueue();
       verify(() => announcements(_en)).called(1);
+      expect(telemetry.logged, [
+        [
+          'permission_result',
+          {'permission': 'notifications', 'result': 'allowed'},
+        ],
+      ]);
       await cubit.close();
     });
 
@@ -674,6 +684,12 @@ void main() {
         cubit.state,
         const NotificationAccessState(allowed: false, asked: true),
       );
+      expect(telemetry.logged, [
+        [
+          'permission_result',
+          {'permission': 'notifications', 'result': 'refused'},
+        ],
+      ]);
       await cubit.close();
     });
 
@@ -702,6 +718,7 @@ void main() {
 
       expect(await cubit.allow(), isTrue);
       verifyNever(device.request);
+      expect(telemetry.logged, isEmpty);
       await cubit.close();
     });
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:forge_core/forge_core.dart';
 import 'package:forge_purchases/forge_purchases.dart';
 
 import '../../analytics/domain/analytics.dart';
@@ -11,11 +12,12 @@ import '../domain/subscription_usecases.dart';
 /// [GetPaywallOffering], the yearly plan comes first and is selected. Logs
 /// the A/B test's events: a view once the plans first show to a user
 /// without Premium (a subscriber's paywall closes at once), and each
-/// purchase; and each restore and the user closing it. A purchase that
-/// starts a trial schedules its reminder, in [trialReminderText]. Opened at
-/// [moment]
-/// (null: by the user); [closable] is the offering's to decide at a moment
-/// that [PaywallMoment.offeringDecides].
+/// purchase, a pending one approved while it is open included; and each
+/// purchase that ended without Premium, the first failed load, each
+/// restore and the user closing it after a view. A purchase that starts a
+/// trial schedules its reminder, in [trialReminderText]. Opened at [moment]
+/// (null: by the user, with [opener]); [closable] is the offering's to
+/// decide at a moment that [PaywallMoment.offeringDecides].
 class PremiumPaywallCubit extends TrackedPaywallCubit {
   PremiumPaywallCubit({
     required super.getOffering,
@@ -28,6 +30,7 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
     required this._scheduleTrialReminder,
     required this._trialReminderText,
     this.moment,
+    this.opener,
     this._now = DateTime.now,
   }) : layout = getLayout(),
        benefits = getBenefits(),
@@ -37,6 +40,7 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
        );
 
   final PaywallMoment? moment;
+  final PaywallOpener? opener;
 
   /// Read once, when the paywall opens.
   final PaywallLayout layout;
@@ -48,13 +52,40 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
   /// The reminder's words, in the app's language when it is scheduled.
   final ({String title, String body}) Function() _trialReminderText;
 
+  bool _viewed = false;
+  bool _loadFailed = false;
+
   @override
-  void viewed(String? offeringId) => unawaited(
-    _analytics.paywallView(
+  void viewed(String? offeringId) {
+    _viewed = true;
+    unawaited(
+      _analytics.paywallView(
+        layout: layout,
+        benefits: benefits,
+        moment: moment,
+        opener: opener,
+        offering: offeringId,
+      ),
+    );
+  }
+
+  /// Once per paywall, retries included.
+  @override
+  void offeringFailed(Failure failure) {
+    if (_loadFailed) return;
+    _loadFailed = true;
+    unawaited(_analytics.paywallLoadFail(moment));
+  }
+
+  @override
+  void purchaseMissed(Plan plan, PurchaseMiss reason) => unawaited(
+    _analytics.paywallPurchaseFail(
+      reason: reason,
+      plan: plan.period,
       layout: layout,
       benefits: benefits,
       moment: moment,
-      offering: offeringId,
+      opener: opener,
     ),
   );
 
@@ -63,9 +94,11 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
     unawaited(
       _analytics.paywallPurchase(
         plan: plan.period,
+        trial: plan.trial != null,
         layout: layout,
         benefits: benefits,
         moment: moment,
+        opener: opener,
       ),
     );
     if (plan.trial case final trial?) {
@@ -85,6 +118,10 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
   void restored({required bool entitled}) =>
       unawaited(_analytics.restore(premium: entitled));
 
-  /// The user closed the paywall without Premium.
-  void dismissed() => unawaited(_analytics.paywallClose(moment));
+  /// The user closed the paywall without Premium; logged only after a
+  /// view, so a paywall that never showed its plans counts no close.
+  void dismissed() {
+    if (!_viewed) return;
+    unawaited(_analytics.paywallClose(moment: moment, opener: opener));
+  }
 }

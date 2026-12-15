@@ -35,7 +35,11 @@ void main() {
     when(() => telemetry.logEvent(any(), any())).thenAnswer((_) async {});
   });
 
-  PremiumPaywallCubit build(List<Plan> plans, {PaywallMoment? moment}) {
+  PremiumPaywallCubit build(
+    List<Plan> plans, {
+    PaywallMoment? moment,
+    PaywallOpener? opener,
+  }) {
     store = FakePurchasesRepository(plans: plans, purchaseDelay: Duration.zero);
     return PremiumPaywallCubit(
       scheduleTrialReminder: noTrialReminder(),
@@ -48,6 +52,7 @@ void main() {
       getBenefits: GetPaywallBenefits(readPaywallBenefits(config)),
       isPremium: () => premium,
       moment: moment,
+      opener: opener,
     );
   }
 
@@ -75,13 +80,18 @@ void main() {
     await cubit.close();
   });
 
-  test('a failed load selects nothing and logs no view', () async {
-    final cubit = build(const []);
+  test('a failed load selects nothing and logs no view but one failed '
+      'load, retries included', () async {
+    final cubit = build(const [], moment: PaywallMoment.workoutDone);
+    await cubit.load();
     await cubit.load();
 
     expect(cubit.state.status, PaywallStatus.loadFailed);
     expect(cubit.state.selected, isNull);
-    verifyNever(() => telemetry.logEvent(any(), any()));
+    verify(
+      () => telemetry.logEvent('paywall_load_fail', {'moment': 'workout_done'}),
+    ).called(1);
+    verifyNever(() => telemetry.logEvent('paywall_view', any()));
     await cubit.close();
   });
 
@@ -153,6 +163,51 @@ void main() {
     await cubit.close();
   });
 
+  test('a paywall the user opened names what opened it in its '
+      'events', () async {
+    final cubit = build(
+      fakePlans,
+      opener: PaywallOpener.lock(PremiumFeature.plates),
+    );
+    await store.configure();
+    await cubit.load();
+    store.failure = const PurchaseFailure(PurchaseFailureReason.cancelled);
+    await cubit.purchase();
+    store.failure = null;
+    await cubit.purchase();
+    cubit.dismissed();
+
+    for (final (event, parameters) in [
+      ('paywall_view', {'layout': 'b', 'benefits': 'rows', 'moment': 'user'}),
+      (
+        'paywall_purchase_fail',
+        {
+          'reason': 'cancelled',
+          'plan': 'yearly',
+          'layout': 'b',
+          'benefits': 'rows',
+          'moment': 'user',
+        },
+      ),
+      (
+        'paywall_purchase',
+        {
+          'plan': 'yearly',
+          'trial': 'true',
+          'layout': 'b',
+          'benefits': 'rows',
+          'moment': 'user',
+        },
+      ),
+      ('paywall_close', {'moment': 'user'}),
+    ]) {
+      verify(
+        () => telemetry.logEvent(event, {...parameters, 'feature': 'plates'}),
+      ).called(1);
+    }
+    await cubit.close();
+  });
+
   test('logs no view for a subscriber', () async {
     premium = true;
     final cubit = build(fakePlans);
@@ -173,6 +228,52 @@ void main() {
     verify(
       () => telemetry.logEvent('paywall_purchase', {
         'plan': 'yearly',
+        'trial': 'true',
+        'layout': 'b',
+        'benefits': 'rows',
+        'moment': 'user',
+      }),
+    ).called(1);
+    await cubit.close();
+  });
+
+  test('a plan bought without a trial is no trial', () async {
+    final cubit = build(fakePlans);
+    await store.configure();
+    await cubit.load();
+    cubit.select(cubit.state.plans.firstWhere((plan) => plan.trial == null));
+    await cubit.purchase();
+
+    verify(
+      () => telemetry.logEvent('paywall_purchase', {
+        'plan': 'monthly',
+        'trial': 'false',
+        'layout': 'b',
+        'benefits': 'rows',
+        'moment': 'user',
+      }),
+    ).called(1);
+    await cubit.close();
+  });
+
+  test('a pending purchase approved while the paywall is open is a '
+      'purchase, once', () async {
+    final cubit = build(fakePlans);
+    await store.configure();
+    await cubit.load();
+    store.failure = const PurchaseFailure(PurchaseFailureReason.pending);
+    await cubit.purchase();
+    expect(cubit.state.outcome, PaywallOutcome.pending);
+    verifyNever(() => telemetry.logEvent('paywall_purchase', any()));
+
+    cubit
+      ..entitlementActivated()
+      ..entitlementActivated();
+
+    verify(
+      () => telemetry.logEvent('paywall_purchase', {
+        'plan': 'yearly',
+        'trial': 'true',
         'layout': 'b',
         'benefits': 'rows',
         'moment': 'user',
@@ -241,8 +342,12 @@ void main() {
     await cubit.close();
   });
 
-  test('logs the user closing it at its moment', () async {
+  test('logs the user closing it at its moment, once it was viewed', () async {
     final cubit = build(fakePlans, moment: PaywallMoment.onboarding);
+    cubit.dismissed();
+    verifyNever(() => telemetry.logEvent('paywall_close', any()));
+
+    await cubit.load();
     cubit.dismissed();
 
     verify(() => telemetry.logEvent('paywall_close', {'moment': 'onboarding'}))
@@ -250,7 +355,17 @@ void main() {
     await cubit.close();
   });
 
-  test('logs no purchase when it does not go through', () async {
+  test('a failed load closed is no close', () async {
+    final cubit = build(const []);
+    await cubit.load();
+    cubit.dismissed();
+
+    verifyNever(() => telemetry.logEvent('paywall_close', any()));
+    await cubit.close();
+  });
+
+  test('a purchase that does not go through is a failed one with its '
+      'reason, no purchase', () async {
     final cubit = build(fakePlans);
     await store.configure();
     await cubit.load();
@@ -258,8 +373,21 @@ void main() {
     await cubit.purchase();
     store.failure = const PurchaseFailure(PurchaseFailureReason.pending);
     await cubit.purchase();
+    store.failure = const NetworkFailure();
+    await cubit.purchase();
 
     verifyNever(() => telemetry.logEvent('paywall_purchase', any()));
+    for (final reason in ['cancelled', 'pending', 'other']) {
+      verify(
+        () => telemetry.logEvent('paywall_purchase_fail', {
+          'reason': reason,
+          'plan': 'yearly',
+          'layout': 'b',
+          'benefits': 'rows',
+          'moment': 'user',
+        }),
+      ).called(1);
+    }
     await cubit.close();
   });
 

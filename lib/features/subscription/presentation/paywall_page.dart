@@ -14,6 +14,7 @@ import '../../../app/theme.dart';
 import '../../../core/widgets/muscle_heat.dart';
 import '../../../core/widgets/muscle_model.dart';
 import '../../../core/widgets/stage_samples.dart';
+import '../../analytics/domain/analytics.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../exercises/presentation/body_model_cubit.dart';
 import '../../notifications/presentation/notifications_cubit.dart';
@@ -28,19 +29,23 @@ import 'subscription_text.dart';
 /// The Premium paywall: Forge's [SubscriptionPlans] fed from
 /// [PremiumPaywallCubit]. Pops with true once the user has Premium, also
 /// when they already had it on opening. Opened at [moment] (null: by the
-/// user), it may not be closable ([PremiumPaywallCubit.closable]): no close
-/// button, back or drag down.
+/// user, with [opener]), it may not be closable
+/// ([PremiumPaywallCubit.closable]): no close button, back or drag down.
 class PaywallPage extends StatefulWidget {
-  const PaywallPage({super.key, this.moment});
+  const PaywallPage({super.key, this.moment, this.opener});
 
   final PaywallMoment? moment;
+  final PaywallOpener? opener;
 
   @override
   State<PaywallPage> createState() => _PaywallPageState();
 }
 
 class _PaywallPageState extends State<PaywallPage> {
-  late final _cubit = sl<PremiumPaywallCubit>(param1: widget.moment)..load();
+  late final _cubit = sl<PremiumPaywallCubit>(
+    param1: widget.moment,
+    param2: widget.opener,
+  )..load();
 
   @override
   void dispose() {
@@ -140,6 +145,8 @@ class _PaywallViewState extends State<_PaywallView> {
           listenWhen: (_, current) => current is EntitlementActive,
           listener: (context, _) {
             if (context.read<PaywallCubit>().state.isBusy) return;
+            // A purchase left pending here and now approved.
+            widget.cubit.entitlementActivated();
             _close(l10n.paywallPremiumActive);
           },
         ),

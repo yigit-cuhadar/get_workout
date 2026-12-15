@@ -421,6 +421,16 @@ service cloud.firestore {
       },
     );
 
+    test('keeps the refused workouts already logged; a file from before '
+        'has none', () async {
+      final withRefused = kept.copyWith(refused: const {'w2'});
+      await store.save('u1', withRefused);
+      expect((await store.load('u1')).valueOrNull, withRefused);
+
+      await store.save('u1', kept);
+      expect((await store.load('u1')).valueOrNull?.refused, isEmpty);
+    });
+
     test('keeps the last set\'s time with the draft only', () async {
       final at = DateTime.fromMillisecondsSinceEpoch(1700000000000);
       final withTime = kept.copyWith(lastSetAt: () => at);

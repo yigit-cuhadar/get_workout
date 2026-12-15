@@ -759,8 +759,12 @@ class TrainingWorld {
           getCurrentUser: currentUser,
         ),
       )
-      ..registerFactoryParam<PremiumPaywallCubit, PaywallMoment?, void>(
-        (moment, _) => PremiumPaywallCubit(
+      ..registerFactoryParam<
+        PremiumPaywallCubit,
+        PaywallMoment?,
+        PaywallOpener?
+      >(
+        (moment, opener) => PremiumPaywallCubit(
           scheduleTrialReminder: noTrialReminder(),
           trialReminderText: testTrialReminderText,
           analytics: Analytics(telemetry),
@@ -783,6 +787,7 @@ class TrainingWorld {
           ),
           isPremium: () => premium,
           moment: moment,
+          opener: opener,
         ),
       )
       ..registerFactory(() => TrialCubit(GetTrial(GetPaywallOffering(store))))

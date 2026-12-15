@@ -19,9 +19,8 @@ has it.
      upload its screenshots (Open › Waits outside).
   2. Once Google approves the closed test, its link goes to the 12 testers for
      14 days (Open › Waits on the owner).
-- **Waits on the owner**: the look at the two animation pages, the Analytics
-  custom dimensions, and the checks on a real phone (Open › Waits on the
-  owner).
+- **Waits on the owner**: the look at the two animation pages and the checks
+  on a real phone (Open › Waits on the owner).
 - **Waits outside**: Apple's reviews and trader verification, Google's review
   (Open › Waits outside).
 
@@ -244,16 +243,6 @@ Everything still open, each item once; an item goes when done.
   https://claude.ai/artifact/KdqeWidgsAb9ipw1piekP6). Once approved: render
   its thumbnails again, import to dev, and to prod once a build with v0.122.0
   is out (the phone solves recipes itself).
-- **Analytics custom dimensions** (2026-12-15), in the console on prod only
-  (Admin › Custom definitions; dev is test data): no API route is open, as the
-  Firebase CLI's token lacks `analytics.edit` and Google blocks that scope for
-  gcloud's own client. Event-scoped: `obstacle` (`onboarding_obstacle`),
-  `moment` (paywall events), `plan` (`paywall_purchase`), `feature`
-  (`premium_lock_tap`), `step` (`onboarding_step`), `source` (`program_start`,
-  workouts); user-scoped: `goal`, `level`, `days_per_week`, `premium`,
-  `acquisition`. Optional metrics: `duration_min` and `sets` of
-  `workout_complete`. BigQuery already holds every parameter; registering only
-  adds ready reports, from that day on.
 
 - **Slate+ on the phone** (2026-12-04): built, and seen on the simulator with
   demo data: Today, the workout header, Progress in light and dark, Strength,

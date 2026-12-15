@@ -731,6 +731,10 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   Future<void> _discard() async {
     final uid = _uid;
     if (uid == null || state.status != WorkoutStatus.active) return;
+    if ((_local, state.workout) case (final local?, final workout?)
+        when local.refused.contains(workout.id)) {
+      _local = local.copyWith(refused: {...local.refused}..remove(workout.id));
+    }
     _emitWorkout(null, status: WorkoutStatus.none, rest: () => null);
     _lastSetAt = null;
     _keep();
@@ -895,6 +899,8 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     }
     emit(state.copyWith(status: WorkoutStatus.finishing));
     _finishes++;
+    // Logged when first finished, before the server refused it.
+    final logged = local.refused.contains(workout.id);
     final programs = _programs.state;
     final dayProgram = programs.programs
         .where((program) => program.id == workout.programId)
@@ -927,6 +933,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
             value.workout,
           ],
           staleStats: {...local.staleStats, ...value.staleStats},
+          refused: {...local.refused}..remove(workout.id),
         );
         emit(
           state.copyWith(
@@ -945,7 +952,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
         _keep();
         _followIdle();
         unawaited(_sync(uid));
-        _logFinished(value);
+        if (!logged) _logFinished(value, selfEnded: selfEnded);
     }
   }
 
@@ -956,7 +963,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
 
   /// `workout_complete`, `first_workout_complete` with the user's first
   /// one, and a `personal_record` for each record it set.
-  void _logFinished(FinishedWorkout finished) {
+  void _logFinished(FinishedWorkout finished, {required bool selfEnded}) {
     final summary = finished.summary;
     final count = finished.workoutCount;
     unawaited(
@@ -968,7 +975,8 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
         exercises: summary.exerciseCount,
         sets: summary.setCount,
         records: summary.records.length,
-        workoutCount: _countOf(finished),
+        selfEnded: selfEnded,
+        workoutCount: count,
       ),
     );
     if (count == 1 || (count == null && summary.firstEver)) {
@@ -1061,7 +1069,8 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
 
   /// Brings back [workout], refused by the server, as the workout in
   /// progress, unless another is in progress or its summary is open; it is
-  /// then tried again after that one.
+  /// then tried again after that one. Finishing it again logs nothing: it
+  /// was logged the first time.
   void _restore(Workout workout) {
     if (state.status != WorkoutStatus.none) return;
     final restored = Workout(
@@ -1079,6 +1088,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
         for (final w in local.finished)
           if (w.id != workout.id) w,
       ],
+      refused: {...local.refused, workout.id},
     );
     _emitWorkout(restored, status: WorkoutStatus.active);
     emit(state.copyWith(restored: () => workout.name));

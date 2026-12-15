@@ -22,9 +22,10 @@ read and followed: `spec/account-and-privacy.md` › Analytics consent.
 ## Screen views
 
 `screen_view` fires whenever another page, sheet or dialog route comes in
-front, tab switches included. The name is the route's, set in
-`lib/app/router.dart`, not the widget class. A dialog or sheet without a route
-logs none.
+front, tab switches included (forge_analytics' `ScreenViews`). The name is the
+route's, set in `lib/app/router.dart`, not the widget class. A dialog or sheet
+without a route logs none. The SDKs' own screen reporting is off in
+`Info.plist` and `AndroidManifest.xml`.
 
 ## Events and user properties
 
@@ -36,7 +37,18 @@ not say:
   booleans.
 - `paywall_view` (the paywall A/B tests' activation event) and
   `paywall_purchase` (their goal) keep their names and their `layout` and
-  `benefits` parameters. `moment` is `user` for a paywall the user opened.
+  `benefits` parameters. `moment` is `user` for a paywall the user opened;
+  `feature` is then what opened it (`PaywallOpener`: a lock's
+  `PremiumFeature`, `account_row` or `premium_card`), left out when the app
+  opened it (a moment, an announcement's link).
+- `paywall_purchase` also counts a pending purchase approved while the
+  paywall is open; `trial` is whether the plan bought carried a free trial.
+  `paywall_purchase_fail` is a purchase that ended without Premium, `reason`
+  forge_purchases' `PurchaseMiss` code (a cancelled sheet included).
+- `paywall_close` only follows a `paywall_view`, so a paywall whose plans
+  never showed counts no close. `paywall_load_fail` is once per paywall,
+  however often Retry fails. `premium_lock_tap` fires on every lock tap, a
+  paywall already open or not.
 - `notification_tap`, not `notification_open`: Analytics reserves that for FCM
   and refuses it. `app_exception` is Crashlytics' own.
 - `premium_lock_tap` has one `PremiumFeature` per lock of
@@ -50,9 +62,22 @@ not say:
 - `workout_count` is the server's count before this workout plus one, left out
   when the server does not answer; `first_workout_complete` then follows the
   summary's own "first ever". `personal_record` is one per record kind beaten.
-- `onboarding_step` fires each time a step shows, Back included; info pages
-  and "plan being prepared" are not steps. `onboarding_complete` fires when
-  the suggestion is left.
+  `self_ended` is a workout that ended by itself after idling.
+- A workout the server refused comes back in progress; finishing it again
+  logs nothing (no `workout_complete`, first workout or records): its id is
+  kept as `refused` with the device's workouts, across launches.
+- `onboarding_step` fires each time a question step shows, Back included; the
+  program, tour and permissions steps once per page. Info pages and "plan
+  being prepared" are not steps. `onboarding_complete` fires when the
+  suggestion is left, `exit` saying how: `started`, `saved` (copied, its days
+  not loaded yet, so its page starts it), `existing_copy`, `others`,
+  `no_suggestion`, `declined` (a premium suggestion whose paywall was closed).
+- `permission_result` is each answer to the app asking for notifications
+  (onboarding, the rest notification before the first workout, the reminder
+  settings) or the health store (onboarding, Steps): `not_now` for the app's
+  own "Not now", else the device's answer; `unknown` where iOS does not tell
+  (health). A refusal the device gave earlier without asking again counts as
+  `refused`; the forge's explanation dialog in Settings logs no `not_now`.
 - `sign_up` is a guest linking (before email verification), `login` signing in
   to an existing account. An account with several methods names one: Apple,
   then Google, then email.
@@ -68,6 +93,17 @@ not say:
 
 Open: events were seen only on the iOS simulator against dev, not yet on
 Android.
+
+## Custom definitions
+
+`analytics/definitions.json` holds the custom dimensions and metrics;
+`analytics_definitions_test.dart` checks each is a parameter or property the
+app sends. They are registered on each property with the forge's
+`tools/ga_definitions.py`. Not registered: `exercise_id` (too many values),
+`index`, `workout_count`, `offering`.
+
+The privacy policy names the analytics in groups with examples and what is
+never sent: an event in an existing group needs no change to it.
 
 ## Crash symbols
 

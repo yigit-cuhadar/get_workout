@@ -536,13 +536,11 @@ class RestTimerCubit extends Cubit<RestTimerState> {
 
   /// The user's answer to [shouldAskNotify]. "Not now" is remembered on
   /// this device only, so other devices still ask; a yes is the user's, on
-  /// every device.
-  Future<void> answerNotify({required bool allow}) async {
-    if (allow) {
-      await setNotify(true);
-    } else {
-      await _decline(const NoParams());
-    }
+  /// every device. Returns whether this device will notify.
+  Future<bool> answerNotify({required bool allow}) async {
+    if (allow) return setNotify(true);
+    await _decline(const NoParams());
+    return false;
   }
 
   /// The user turns the rest notification on (asking this device for

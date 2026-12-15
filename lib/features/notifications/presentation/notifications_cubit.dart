@@ -4,6 +4,7 @@ import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_notifications/forge_notifications.dart';
 
+import '../../analytics/domain/analytics.dart';
 import '../../body/domain/body_usecases.dart';
 import '../../programs/domain/calendar_date.dart';
 import '../../programs/domain/completed_days.dart';
@@ -38,7 +39,8 @@ typedef NotificationText = ({String title, String body});
 /// previous user's at once.
 ///
 /// Its state is whether the device lets the app notify
-/// ([NotificationAccessCubit]).
+/// ([NotificationAccessCubit]); asking the device is a
+/// `permission_result`.
 class NotificationsCubit extends NotificationAccessCubit {
   NotificationsCubit({
     required WatchAuthUser watchAuthUser,
@@ -58,6 +60,7 @@ class NotificationsCubit extends NotificationAccessCubit {
     required this._workoutText,
     required this._measurementText,
     required this._language,
+    required this._analytics,
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now,
        _programs = programs.state {
@@ -108,6 +111,7 @@ class NotificationsCubit extends NotificationAccessCubit {
 
   /// The language code of the announcements followed in [AppLanguage].
   final String Function(AppLanguage language) _language;
+  final Analytics _analytics;
   final DateTime Function() _clock;
   late final StreamSubscription<ProgramListState> _programSubscription;
   late final UserStreamFollower<UserSettings> _settings;
@@ -157,6 +161,12 @@ class NotificationsCubit extends NotificationAccessCubit {
   Future<bool> allow() async {
     if (state.allowed == true) return true;
     final allowed = await super.allow();
+    unawaited(
+      _analytics.permissionResult(
+        AppPermission.notifications,
+        allowed ? PermissionResult.allowed : PermissionResult.refused,
+      ),
+    );
     // Following needs the network; the answer must not wait for it.
     if (allowed) unawaited(_follow());
     return allowed;

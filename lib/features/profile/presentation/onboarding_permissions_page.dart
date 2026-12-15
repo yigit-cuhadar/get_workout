@@ -17,7 +17,9 @@ import 'profile_form_cubit.dart';
 /// After onboarding's tour: the workout reminder unless the device already
 /// lets the app notify, then the health store unless access is granted,
 /// was already asked for on this device, or there is none, then [onDone].
-/// A refused permission moves on silently.
+/// A refused permission moves on silently. Each answer is a
+/// `permission_result`: "Not now" here, the system's answer where it is
+/// asked (`NotificationsCubit.allow`, `AllowStepsAccess`).
 class OnboardingPermissionsPage extends StatelessWidget {
   const OnboardingPermissionsPage({super.key, required this.onDone});
 
@@ -73,6 +75,16 @@ class _StepsState extends State<_Steps> {
 
   void _go(_Step step) {
     if (mounted) setState(() => _step = step);
+  }
+
+  void _notNow(AppPermission permission, _Step next) {
+    unawaited(
+      context.read<Analytics>().permissionResult(
+        permission,
+        PermissionResult.notNow,
+      ),
+    );
+    _go(next);
   }
 
   bool _done = false;
@@ -147,7 +159,7 @@ class _StepsState extends State<_Steps> {
             allowLabel: l10n.onboardingRemindersAllow,
             onAllow: _turnOnReminders,
             skipLabel: l10n.onboardingRemindersNotNow,
-            onSkip: () => _go(_Step.health),
+            onSkip: () => _notNow(AppPermission.notifications, _Step.health),
             page: true,
             asking: _asking,
           ),
@@ -174,7 +186,7 @@ class _StepsState extends State<_Steps> {
                 allowLabel: l10n.onboardingHealthAllow(store),
                 onAllow: _connectHealth,
                 skipLabel: l10n.onboardingHealthSkip,
-                onSkip: () => _go(_Step.done),
+                onSkip: () => _notNow(AppPermission.health, _Step.done),
                 page: true,
                 asking: _asking,
               ),

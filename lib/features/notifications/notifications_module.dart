@@ -105,6 +105,7 @@ class NotificationsModule implements FeatureModule {
           openSettings: sl(),
           refreshTimeZone: sl(),
           followAnnouncements: sl(),
+          analytics: sl(),
           workoutText: (reminder, language) {
             final l10n = localizationsIn(language);
             final day = reminder.day;
