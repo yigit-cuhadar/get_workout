@@ -426,6 +426,7 @@ behaviour and traps are under Feature notes.
 
 - **Gear that leaves the hands** (2026-12-15): six approved recipes
   changed, waiting for the owner's look on `design/canvas/gear-release.html`
+  (published as https://claude.ai/artifact/Gxdxf6b9kfjpqxpqKLgLae)
   (loops in `design/canvas/gear-release/`). The medicine ball slam
   bounces and is picked up in a flat-back squat (its unshown face-bounce
   mistake is shown; the rounded back is now at the pick-up); the wall ball
