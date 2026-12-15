@@ -65,7 +65,6 @@ Widget exerciseStageFailed(BuildContext context) => ListView(
     ExerciseStage(
       main: const [Muscle.pec],
       secondary: const [Muscle.frontDelt, Muscle.triceps],
-      legend: false,
       child: Padding(
         padding: const EdgeInsets.all(Gap.md),
         child: ErrorView(
