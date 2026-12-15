@@ -367,8 +367,10 @@ behaviour and traps are under Feature notes.
 
 ### An agent can do now
 
-- **Italian's exercise-page tab** "Come si esegue" is clipped in the app
-  and so in its screenshot.
+- **Italian's exercise-page screenshot** (`store/screenshots/it/`) shows
+  the tab "Come si esegue" clipped; the app says "Esecuzione" since
+  2026-12-15. Retake it (`workflow/store-screenshots.md`) before the next
+  version's store content goes in.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in
   `design/decisions.md`) are built on Forge v0.114.0 and checked on the

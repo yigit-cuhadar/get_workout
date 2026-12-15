@@ -503,11 +503,16 @@ class _CatalogueBodyState extends State<_CatalogueBody>
               tabs: [
                 for (final tab in _shown)
                   Tab(
-                    text: switch (tab) {
-                      _Tab.howTo => l10n.detailExecution,
-                      _Tab.details => l10n.detailDetailsTab,
-                      _Tab.performance => l10n.detailPerformanceTab,
-                    },
+                    // A label wider than its third of a narrow phone, or
+                    // in larger text, shrinks instead of being cut.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(switch (tab) {
+                        _Tab.howTo => l10n.detailExecution,
+                        _Tab.details => l10n.detailDetailsTab,
+                        _Tab.performance => l10n.detailPerformanceTab,
+                      }),
+                    ),
                   ),
               ],
             ),
