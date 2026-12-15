@@ -105,6 +105,15 @@ Updated 2026-12-15. Keep this block and Open true with every change.
   closed, half open and open. Its five App Store screenshots
   (`design/canvas/store-screenshots-duo.html`) wait for the next version
   (Open › Waits outside).
+  Forge v0.122.0 is pinned (2026-12-15), in no build yet: forge_ui's
+  `ChangeTag`, `UnitFigure` and `StatTile.lead`/`fact` replace the app's
+  copies (the change tag's text a little darker, by the forge's rule),
+  and forge_motion's travelling clips run on through their seam. Since
+  1.1.0 went to review, also on main: `program_start` from onboarding's
+  plan says `onboarding`, the exercise page's tab labels fit every
+  language, and its stage keeps the muscle key while the model has
+  failed. The plate carry's new walk waits on the owner's look (Open ›
+  Waits on the owner).
 - **Next**:
   1. Release 1.1.0 once Apple approves it (sent again after a 3.1.2(c)
      rejection, Open › Waits outside), then create the next version
@@ -112,7 +121,8 @@ Updated 2026-12-15. Keep this block and Open true with every change.
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
      the owner › Google Play).
-- **Waits on the owner**: trying Slate+ on the phone; rest alert and rest card on the phone; two playback details to
+- **Waits on the owner**: a look at the plate carry's new walk; the
+  `gcloud` login for Analytics edits; trying Slate+ on the phone; rest alert and rest card on the phone; two playback details to
   draw and ask; real-device checks; the closed test's testers joining once
   it is approved (all under Open).
 - **Waits outside**: App Review of 1.1.0 and of the cancel-sheet retention
@@ -305,6 +315,9 @@ App-wide decisions only. How each feature behaves is under Feature notes.
   form and its mistakes in the same batch. Gear is designed once: one kit
   per piece of equipment, approved once, named by every exercise using it;
   no exercise draws its own.
+- **Admin panel's looks**: its canvases (`design/canvas/admin-rework-1`,
+  `design/canvas/admin-rework-2`) hold them; the studio draws no admin
+  page (the owner, 2026-12-15).
 
 ## Features
 
@@ -387,20 +400,6 @@ behaviour and traps are under Feature notes.
   its cancel path offering the free month, and the store's page where it
   cannot show. In the panels: Sync from RevenueCat and the refunds
   and billing issues card.
-- **Firebase custom dimension `obstacle`** (2026-12-11): register the
-  `onboarding_obstacle` event's `obstacle` parameter as an event-scoped
-  custom dimension, so reports can split by it.
-
-- **Slate+ widgets that belong in forge_ui** (2026-12-04): the Body card's
-  change tag (a success and a danger tone ForgeTag lacks), `UnitFigure` and
-  the Performance tab's cards are generic and still live in the app; each
-  needs its card in the forge's studio first.
-- **Animations, travelling loops ease at their ends** (2026-11-30): the clip
-  eases at its first and last key while the floor moves evenly, so feet and
-  floor drift apart up to ~12 cm mid-loop; pre-warping the keys breaks the
-  recorded-ankle check. A travelling clip should not ease at its seam
-  (both solvers in `forge_motion`). Until then a walk keeps slightly
-  bent knees (`ex_plate_pinch_carry`, the walk fixture).
 - **Large text beyond Today and Progress** is still unchecked screen by
   screen; the muscle rows that overlapped are fixed (Forge v0.84.0's
   BandBar). Each accessibility feature checked across the common tasks
@@ -417,20 +416,33 @@ behaviour and traps are under Feature notes.
   slam or throw stops at the release (Feature notes › Exercise animations).
 - **Animations, rig**: compare with Tripo's rig, only if Blender's weights
   prove too weak.
-- **Legal pages, not verified**: the Cloud Storage bucket's region (the
-  policy says europe-west1).
-- **App Check**, per project: add each debug build's token on dev; watch
-  metrics per product, then enforce per product and add
+- **App Check**, per project: add each debug build's token on dev. The
+  owner's call (2026-12-15): look at enforcing once 1.1.0 has been out a
+  few days, Storage and the app's callables first, by the console's
+  verified share per product (Cloud Monitoring's
+  `firebaseappcheck.googleapis.com` metrics show only Authentication: on
+  prod 35 requests to 2026-12-15, all valid); then add
   `enforceAppCheck: true` to the app's callables (Feature notes › Account
   and privacy › App Check).
 
 ### Waits on the owner
 
-- **Admin pages in the studio** (2026-12-15): the studio draws no admin
-  page, and no studio has components for forge_admin's parts (page
-  header, filter column, tables, editors' save bar); whether to draw them
-  (Forge components first, then the app's boards) or leave the admin panel
-  to its canvases is the owner's call.
+- **Plate pinch carry's new walk** (2026-12-15): Forge v0.122.0 lets a
+  travelling clip run on through its seam, so feet stay with the floor
+  (drift from up to 26 cm to under 4 mm) and correct form and the palm
+  mistake lock their knees (pelvis 3 cm higher; the shuffle mistake keeps
+  them bent, the owner's call). The owner looks at it first on
+  `design/canvas/plate-carry-walk.html` (published as
+  https://claude.ai/artifact/KdqeWidgsAb9ipw1piekP6). Once approved:
+  render its thumbnails again, import to dev, and to prod once a build
+  with v0.122.0 is out (the phone solves recipes itself).
+- **Analytics edit access** (2026-12-15): the Firebase CLI's token lacks
+  `analytics.edit`. Once the owner runs `gcloud auth
+  application-default login --scopes=https://www.googleapis.com/auth/analytics.edit,https://www.googleapis.com/auth/cloud-platform`,
+  an agent registers the `onboarding_obstacle` event's `obstacle`
+  parameter as an event-scoped custom dimension on dev and prod
+  (Analytics Admin API, properties in `LOCAL.md`), so reports can split
+  by it.
 
 - **Slate+ on the phone** (2026-12-04): built, and seen on the simulator
   with demo data: Today, the workout header, Progress in light and dark,
