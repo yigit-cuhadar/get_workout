@@ -307,7 +307,7 @@ void main() {
       final yearly = hard.state.selected!;
       expect(yearly.trial, const OfferPeriod(7, PeriodUnit.day));
       final l10n = AppLocalizationsEn();
-      expect(l10n.purchaseButton(yearly), r'Try for $0');
+      expect(l10n.purchaseButton(yearly), 'Start 7-day free trial');
       expect(
         l10n.purchaseTerms(yearly),
         contains(r'7 days free, then $39.99 per year'),

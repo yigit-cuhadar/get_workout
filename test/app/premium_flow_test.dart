@@ -43,8 +43,8 @@ void main() {
     final monthly = tester.getTopLeft(find.text(r'$7.99'));
     expect(yearly.dx, lessThan(monthly.dx));
     // The purchase button is the yearly plan's trial.
-    expect(find.text(r'Try for $0'), findsOneWidget);
-    expect(button(tester, r'Try for $0').onPressed, isNotNull);
+    expect(find.text('Start 7-day free trial'), findsOneWidget);
+    expect(button(tester, 'Start 7-day free trial').onPressed, isNotNull);
   });
 
   testWidgets("a purchase from Account's Premium row closes the paywall and "
@@ -57,7 +57,7 @@ void main() {
 
     await tapText(tester, 'GetWorkout Premium');
     expect(find.byType(PaywallPage), findsOneWidget);
-    await tapText(tester, r'Try for $0');
+    await tapText(tester, 'Start 7-day free trial');
 
     expect(find.byType(PaywallPage), findsNothing);
     expect(find.byType(AccountPage), findsOneWidget);
@@ -75,7 +75,7 @@ void main() {
 
     expect(find.text('Nothing to restore.'), findsOneWidget);
     expect(find.byType(PaywallPage), findsOneWidget);
-    expect(button(tester, r'Try for $0').onPressed, isNotNull);
+    expect(button(tester, 'Start 7-day free trial').onPressed, isNotNull);
     expect(app.entitlement.isActive, isFalse);
   });
 
@@ -85,7 +85,7 @@ void main() {
     await openPaywall(tester);
     app.store.failure = const PurchaseFailure(PurchaseFailureReason.pending);
 
-    await tapText(tester, r'Try for $0');
+    await tapText(tester, 'Start 7-day free trial');
     expect(find.text('Waiting for approval'), findsOneWidget);
 
     await tapText(tester, 'Got it');
@@ -116,7 +116,7 @@ void main() {
       find.text('Purchases are not available yet. Try again later.'),
       findsNothing,
     );
-    expect(button(tester, r'Try for $0').onPressed, isNotNull);
+    expect(button(tester, 'Start 7-day free trial').onPressed, isNotNull);
   });
 
   for (final layout in ['a', 'b', 'c']) {

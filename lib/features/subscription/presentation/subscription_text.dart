@@ -146,27 +146,20 @@ extension SubscriptionText on AppLocalizations {
     _ => throw StateError('A win-back offer is free or a discount'),
   };
 
+  /// The main button names the trial, never a price: the App Store wants
+  /// the billed amount to be the paywall's most conspicuous price.
   String purchaseButton(Plan plan) {
-    final intro = plan.intro;
     final trial = plan.trial;
     switch (plan.winBack) {
       case WinBackOffer(free: final free?):
         return free.count == 1
             ? paywallStartWinBack(free.unit.name)
             : paywallStartTrial(_trialLength(free));
-      case WinBackOffer(discount: final discount?):
-        return paywallStartIntro(discount.price);
+      case WinBackOffer(discount: _?):
+        return paywallSubscribe;
     }
     return trial != null
-        ? paywallTryFor(
-            NumberFormat.simpleCurrency(
-              locale: localeName,
-              name: plan.currencyCode,
-              decimalDigits: 0,
-            ).format(0),
-          )
-        : intro != null
-        ? paywallStartIntro(intro.price)
+        ? paywallStartTrial(_trialLength(trial))
         : plan.period == PlanPeriod.lifetime
         ? paywallBuy
         : paywallSubscribe;
