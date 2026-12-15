@@ -388,9 +388,6 @@ behaviour and traps are under Feature notes.
 - **Firebase custom dimension `obstacle`** (2026-12-11): register the
   `onboarding_obstacle` event's `obstacle` parameter as an event-scoped
   custom dimension, so reports can split by it.
-- **`program_start` from the suggestion** (2026-12-11): the program saved
-  from onboarding's plan logs `program_start` with `onboarding` false (the
-  catalogue detail cubit's copy logs it); it should say `onboarding`.
 
 - **Slate+ widgets that belong in forge_ui** (2026-12-04): the Body card's
   change tag (a success and a danger tone ForgeTag lacks), `UnitFigure` and
@@ -3053,8 +3050,8 @@ Dashboard rather than a separate tool.
     out so it is still the user's; `account_delete` once the server deleted
     the data, before collection stops. Deletion resets Analytics, so the next
     guest is a new `first_open`.
-  - `program_start` is `onboarding` when the program page opened from the
-    suggestion starts it; the plan's own start logs it `false` (Open);
+  - `program_start` is `onboarding` when onboarding's plan starts the
+    program, itself or from the program page it opens;
     `program_generate` counts every generation, Regenerate included.
     `exercise_search` is a search typed into an empty field, library or picker.
     `steps_connect`'s `granted` is whether steps can be read (iOS never tells a

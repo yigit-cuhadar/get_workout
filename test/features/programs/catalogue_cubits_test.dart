@@ -509,8 +509,11 @@ void main() {
   });
 
   group('CatalogueDetailCubit', () {
+    late RecordingTelemetry telemetry;
+    setUp(() => telemetry = RecordingTelemetry());
+
     CatalogueDetailCubit detail(String id) => CatalogueDetailCubit(
-      analytics: fakeAnalytics(),
+      analytics: fakeAnalytics(telemetry),
       id,
       language: 'en',
       catalogue: catalogue,
@@ -833,6 +836,27 @@ void main() {
       expect(cubit.state.copyStatus, CopyStatus.copied);
       expect(cubit.state.copyIntent, CopyIntent.start);
       expect(cubit.state.copyId, 'copy1');
+      expect(telemetry.logged, [
+        [
+          'program_start',
+          {'source': 'catalog', 'program_id': free.id, 'premium': 'false'},
+        ],
+      ]);
+    });
+
+    test('a copy onboarding starts is logged as onboarding\'s', () async {
+      final cubit = await open(free.id);
+
+      cubit.copyOnceReady(CopyIntent.start, schedule: const {1: 0, 4: 1});
+      await pumpEventQueue();
+
+      expect(cubit.state.copyStatus, CopyStatus.copied);
+      expect(telemetry.logged, [
+        [
+          'program_start',
+          {'source': 'onboarding', 'program_id': free.id, 'premium': 'false'},
+        ],
+      ]);
     });
 
     test('no copy is made to start without a schedule', () async {
