@@ -411,8 +411,6 @@ behaviour and traps are under Feature notes.
   Body with several weigh-ins, measurement days and photos; the
   past-workout band's four figures; the Cardio distance tile ("18.4 km" may
   wrap).
-- **Flow tests** do not cover dragging the weight ruler or taking a
-  measurement photo.
 - **Animations, gear that leaves the hands** inside a clip is not drawn: a
   slam or throw stops at the release (Feature notes › Exercise animations).
 - **Animations, rig**: compare with Tripo's rig, only if Blender's weights
