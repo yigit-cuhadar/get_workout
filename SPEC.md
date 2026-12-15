@@ -106,7 +106,8 @@ Updated 2026-12-14. Keep this block and Open true with every change.
   (`design/canvas/store-screenshots-duo.html`) wait for the next version
   (Open › Waits outside).
 - **Next**:
-  1. Release 1.1.0 once Apple approves it, then create the next version
+  1. Release 1.1.0 once Apple approves it (sent again after a 3.1.2(c)
+     rejection, Open › Waits outside), then create the next version
      and upload the iPhone Duo screenshots (Open › Waits outside).
   2. Google Play: the review of the closed test (Open › Waits outside),
      then its opt-in link to the 12 testers for 14 days (Open › Waits on
@@ -508,7 +509,8 @@ behaviour and traps are under Feature notes.
 ### Waits outside
 
 - **App Review of 1.1.0** (sent 2026-12-12; manual release, no phased
-  release): with it, the second versions of the subscription group and
+  release; rejected 2026-12-15 under 3.1.2(c), the trial outshining the
+  billed amount, and sent again with the paywall's prices fixed): with it, the second versions of the subscription group and
   both subscriptions (their descriptions in every language). Once approved,
   release it by hand for everyone at once and add the countries of
   Decisions › Countries outside the EU to the app (the EU waits on the
@@ -1099,8 +1101,11 @@ Looks and screen text are in the studio and ARB files.
   app may notify and the trial is longer than that; a dot on the strip's
   line, read by screen readers), and the day the price is charged with
   the price per period. Dates are short, with the year
-  only when it is not this year's. Its button reads "Try for" zero in the
-  plan's currency.
+  only when it is not this year's. Its button names the trial ("Start
+  7-day free trial") and never a price, and a paid intro or win-back
+  discount's button reads "Subscribe": App Review rejected "Try for $0"
+  under 3.1.2(c), which wants the billed amount to be the paywall's most
+  conspicuous price (2026-12-15).
 - **Trial reminder**: a purchase starting a trial schedules one local
   notification two days before the trial ends at 10:00 (none without
   notification permission or for a trial of two days or less), in the

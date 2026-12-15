@@ -101,7 +101,7 @@ void main() {
 
     test('names the trial on the button', () {
       expect(l10n.purchaseButton(monthly), 'Subscribe');
-      expect(l10n.purchaseButton(yearly), r'Try for $0');
+      expect(l10n.purchaseButton(yearly), 'Start 7-day free trial');
     });
 
     test('a row has the price per period, a month and the saving', () {
@@ -225,7 +225,7 @@ void main() {
             ),
           ),
         );
-        expect(l10n.purchaseButton(discounted), r'Start for $0.99');
+        expect(l10n.purchaseButton(discounted), 'Subscribe');
         expect(
           l10n.paywallPlan(discounted, PaywallLayout.list).offer,
           r'Welcome back · $0.99 for 1 month',
@@ -248,7 +248,7 @@ void main() {
       );
 
       test('is stated, then the regular price', () {
-        expect(l10n.purchaseButton(intro), r'Start for $0.99');
+        expect(l10n.purchaseButton(intro), 'Subscribe');
         expect(
           l10n.paywallPlan(intro, PaywallLayout.cards).detail,
           'per month\n\$0.99 per month for 3 months',
@@ -286,7 +286,7 @@ void main() {
           trial: const OfferPeriod(7, PeriodUnit.day),
           intro: intro.intro,
         );
-        expect(l10n.purchaseButton(both), r'Try for $0');
+        expect(l10n.purchaseButton(both), 'Start 7-day free trial');
         expect(
           l10n.purchaseTerms(both),
           startsWith(

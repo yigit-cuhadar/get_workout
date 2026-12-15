@@ -2496,7 +2496,7 @@ void main() {
       expect(find.text('Terms'), findsOneWidget);
       expect(find.text('Privacy'), findsOneWidget);
 
-      await tapVisible(tester, r'Try for $0');
+      await tapVisible(tester, 'Start 7-day free trial');
 
       expect(find.byType(PaywallPage), findsNothing);
       expect(find.text('Welcome to Premium!'), findsOneWidget);
@@ -2623,7 +2623,7 @@ void main() {
       await tapVisible(tester, 'Get Premium');
       store.failure = const PurchaseFailure(PurchaseFailureReason.pending);
 
-      await tapVisible(tester, r'Try for $0');
+      await tapVisible(tester, 'Start 7-day free trial');
       expect(find.byType(PaywallPage), findsOneWidget);
       expect(find.textContaining('waiting for approval'), findsOneWidget);
 
@@ -2650,7 +2650,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(PaywallPage), findsOneWidget);
 
-      await tapVisible(tester, r'Try for $0');
+      await tapVisible(tester, 'Start 7-day free trial');
       expect(find.byType(PaywallPage), findsNothing);
     });
 
@@ -2683,7 +2683,7 @@ void main() {
       await tester.pumpAndSettle();
       store.failure = const PurchaseFailure(PurchaseFailureReason.pending);
 
-      await tapVisible(tester, r'Try for $0');
+      await tapVisible(tester, 'Start 7-day free trial');
       expect(find.textContaining('waiting for approval'), findsOneWidget);
       expect(find.text('Got it'), findsNothing);
       expect(find.bySemanticsLabel('Close'), findsNothing);
