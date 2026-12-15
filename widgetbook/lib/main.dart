@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get_workout/app/theme.dart';
+import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -22,6 +23,9 @@ class GetWorkoutWidgetbook extends StatelessWidget {
     // deprecated package:flutter/material.dart types; these use material_ui.
     appBuilder: (context, child) => MaterialApp(
       debugShowCheckedModeBanner: false,
+      // The app's own widgets read their words from AppLocalizations.
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Material(child: child),
     ),
     addons: [

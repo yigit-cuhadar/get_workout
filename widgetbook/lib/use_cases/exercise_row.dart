@@ -89,23 +89,38 @@ Widget pickerFullRows(BuildContext context) => _card([
 ]);
 
 @widgetbook.UseCase(name: 'Similar exercises', type: ExerciseRow)
-Widget similarRows(BuildContext context) => _card([
-  ExerciseRow(
-    name: 'Dumbbell Bench Press',
-    detail: 'Chest · Dumbbell',
-    relation: 'Alternative',
-    onTap: () {},
+Widget similarRows(BuildContext context) => Padding(
+  padding: const EdgeInsets.all(Gap.md),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const SectionLabel('Variations · 5'),
+      ListRowCard(
+        children: [
+          ExerciseRow(
+            name: 'Incline Bench Press',
+            detail: 'Chest · Barbell, Incline bench',
+            onFavorite: () {},
+            onTap: () {},
+          ),
+          ExerciseRow(
+            name: 'Close-Grip Bench Press',
+            detail: 'Triceps · Barbell',
+            relation: 'Harder',
+            favorite: true,
+            onFavorite: () {},
+            onTap: () {},
+          ),
+          ExerciseRow(
+            name: 'Push-up',
+            detail: 'Chest · Bodyweight',
+            relation: 'Easier',
+            onFavorite: () {},
+            onTap: () {},
+          ),
+          ListRow(title: 'See all (5)', end: ListRowEnd.chevron, onTap: () {}),
+        ],
+      ),
+    ],
   ),
-  ExerciseRow(
-    name: 'Machine Chest Press',
-    detail: 'Chest · Machine',
-    relation: 'Alternative',
-    onTap: () {},
-  ),
-  ExerciseRow(
-    name: 'Incline Bench Press',
-    detail: 'Chest · Barbell',
-    relation: 'Variation',
-    onTap: () {},
-  ),
-]);
+);

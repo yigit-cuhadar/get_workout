@@ -23,6 +23,7 @@ ExerciseCardItem _item(
   String? letter,
   List<String> details = const [],
   ExerciseCardSets? sets,
+  Widget? openAction,
 }) => ExerciseCardItem(
   name: name,
   count: '$done/$total',
@@ -31,6 +32,7 @@ ExerciseCardItem _item(
   letter: letter,
   details: details,
   sets: sets,
+  openAction: openAction,
   onTap: () {},
   onOptions: (_) {},
 );
@@ -102,6 +104,40 @@ Widget exerciseCardOpen(BuildContext context) => _page([
     ),
   ]),
   _card([_item('Incline Dumbbell Press', 0, 3)]),
+]);
+
+// The play button ExerciseMotionButton shows when the exercise has an
+// animation.
+@widgetbook.UseCase(name: 'Open in the workout in progress', type: ExerciseCard)
+Widget exerciseCardOpenRunning(BuildContext context) => _page([
+  _card(form: ExerciseCardForm.open, [
+    _item(
+      'Bench Press',
+      2,
+      4,
+      details: const [
+        'Goal: 4 × 6–8 · 82.5 kg',
+        'Last time: Fri, Nov 6 · 80 kg × 8',
+      ],
+      sets: ExerciseCardSets(
+        warmups: const [],
+        working: [
+          _bubble('1', done: true),
+          _bubble('2', done: true),
+          _bubble('3', current: true),
+          _bubble('4'),
+        ],
+        add: _add(),
+      ),
+      openAction: ForgeIconButton(
+        icon: ForgeIcons.playArrow,
+        label: 'Watch the movement',
+        variant: ForgeIconButtonVariant.ink,
+        fill: ForgeIconButtonFill.sunken,
+        onPressed: () {},
+      ),
+    ),
+  ]),
 ]);
 
 @widgetbook.UseCase(name: 'Circuit', type: ExerciseCard)

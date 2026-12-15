@@ -842,7 +842,7 @@ packages:
     source: git
     version: "0.2.0"
   forge_motion:
-    dependency: transitive
+    dependency: "direct main"
     description:
       path: "packages/forge_motion"
       ref: "62854d1a05e2f3c707c339b134dfabe66584a200"
