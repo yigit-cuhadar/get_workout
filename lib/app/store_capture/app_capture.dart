@@ -27,6 +27,14 @@ import 'capture_handshake.dart';
 import 'capture_health.dart';
 import 'store_capture.dart';
 
+/// Hides the debug banner when the app was launched for the store capture;
+/// called before `runApp`, in debug builds only.
+void hideBannerForStoreCapture() {
+  if (Platform.environment[storeCaptureVariable]?.isNotEmpty ?? false) {
+    WidgetsApp.debugAllowBannerOverride = false;
+  }
+}
+
 /// Takes the store screenshots with `tool/store/capture.sh` when the app
 /// was launched with [storeCaptureVariable]. Debug builds only: called under
 /// `kDebugMode`, so a release build holds none of it.

@@ -127,7 +127,11 @@ capture() {
       error*) echo "$lang: the app stopped: ${name#error }" >&2; return 1 ;;
       seed) "$ROOT/tool/store/prep_user.sh" "$(cat "$dir/uid")" || return 1 ;;
       lock) lock_shot "$out" || return 1 ;;
-      *) xcrun simctl io "$SIM" screenshot "$out/$name.png" >/dev/null 2>&1 || return 1 ;;
+      *)
+        xcrun simctl io "$SIM" screenshot "$out/$name.png" >/dev/null 2>&1 || return 1
+        python3 "$ROOT/tool/store/compose.py" --ribbon "$out/$name.png" ||
+          { rm -f "$out/$name.png"; return 1; }
+        ;;
     esac
     printf '%s\n' "$name" >"$dir/shot.part" && mv "$dir/shot.part" "$dir/shot"
     last=$name

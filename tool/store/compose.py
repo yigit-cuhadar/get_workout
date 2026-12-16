@@ -1,6 +1,7 @@
 """Compose the final 1320x2868 store screenshots of one language.
 
 python3 tool/store/compose.py <lang> [screen...]
+python3 tool/store/compose.py --ribbon <capture.png>...  (fails on a DEBUG ribbon)
 Reads store/screenshots/captures/<lang>/<capture>.png (1206x2622 simulator
 captures), captions.json, crops.json and tool/store/figures; writes
 store/screenshots/<lang>/NN_<screen>.png (CAPS and OUT override both
@@ -80,8 +81,20 @@ def geometry(x, y, w):
                 r=w * .15, ks=sw / 720)
 
 
+def ribbon(im):
+    """Whether a capture shows Flutter's red DEBUG ribbon in its top right
+    corner (a debug build without the capture mode's banner override)."""
+    px, w = im.load(), im.width
+    red = sum(1 for y in range(min(220, im.height)) for x in range(w - 220, w)
+              if px[x, y][0] > 100 and px[x, y][0] - max(px[x, y][1:]) > 70)
+    return red > 200
+
+
 def load(caps, capture):
-    return Image.open(f'{caps}/{capture}.png').convert('RGB')
+    im = Image.open(f'{caps}/{capture}.png').convert('RGB')
+    if ribbon(im):
+        raise SystemExit(f'{caps}/{capture}.png shows the DEBUG ribbon: capture it again')
+    return im
 
 
 def to720(im):
@@ -378,4 +391,9 @@ def main(lang, only):
 
 
 if __name__ == '__main__':
+    if sys.argv[1] == '--ribbon':
+        shown = [p for p in sys.argv[2:] if ribbon(Image.open(p).convert('RGB'))]
+        for p in shown:
+            print(f'{p} shows the DEBUG ribbon', file=sys.stderr)
+        sys.exit(1 if shown else 0)
     main(sys.argv[1], sys.argv[2:])

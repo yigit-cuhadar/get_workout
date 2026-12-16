@@ -46,7 +46,8 @@ lock screen (Settings › Wallpaper; the set's 8B look).
    `--shots a,b` takes some shots only. The calendar's month fills up as
    the month goes on: early in a month it holds mostly planned days. Its
    Apple Health ride is the capture mode's own (`lib/app/store_capture/capture_health.dart`),
-   two days ago.
+   two days ago. The capture mode hides the DEBUG banner; `capture.sh` and
+   `compose.py` refuse a capture that shows its red ribbon.
 2. `python3 tool/store/compose.py <lang>` and check all eight on a contact
    sheet: a card that is not on its source, a tip or a dialog in view. A
    wrong card box goes into `crops.json`.
