@@ -47,7 +47,8 @@ class GetStepsAccess implements UseCase<StepsAccess, NoParams> {
 /// workouts (the Cardio page's sessions). Only the steps answer counts: a
 /// workouts refusal leaves the steps as they are. The answer is a
 /// `steps_connect`, granted when steps can be read: iOS never tells a
-/// refusal apart.
+/// refusal apart; and a `permission_result`, unknown where it does not
+/// tell.
 class AllowStepsAccess implements UseCase<StepsAccess, NoParams> {
   const AllowStepsAccess(this._health, this._prompt, this._analytics);
   final HealthSteps _health;
@@ -62,6 +63,11 @@ class AllowStepsAccess implements UseCase<StepsAccess, NoParams> {
     final steps = (await _health.requestPermission()).map(_access);
     if (steps.valueOrNull case final access?) {
       await _analytics.stepsConnect(granted: access.readable);
+      await _analytics.permissionResult(AppPermission.health, switch (access) {
+        StepsAccess.granted => PermissionResult.allowed,
+        StepsAccess.denied => PermissionResult.refused,
+        _ => PermissionResult.unknown,
+      });
     }
     return steps;
   }

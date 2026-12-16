@@ -2,8 +2,6 @@ import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forge_account/forge_account.dart';
-import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_purchases/forge_purchases.dart';
 import 'package:get_workout/features/analytics/presentation/analytics_session.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
@@ -13,12 +11,11 @@ import 'package:get_workout/features/programs/domain/active_program.dart';
 import 'package:get_workout/features/programs/domain/calendar_date.dart';
 import 'package:get_workout/features/programs/domain/program.dart';
 import 'package:get_workout/features/programs/presentation/program_list_cubit.dart';
+import 'package:get_workout/features/settings/domain/user_settings.dart';
+import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
-import '../../auth_users.dart';
 import '../../fake_analytics.dart';
-
-class MockAuthRepository extends Mock implements AuthRepository {}
 
 class MockProfileCubit extends MockCubit<ProfileState>
     implements ProfileCubit {}
@@ -29,24 +26,32 @@ class MockEntitlementCubit extends MockCubit<EntitlementState>
 class MockProgramListCubit extends MockCubit<ProgramListState>
     implements ProgramListCubit {}
 
+class MockSettingsCubit extends MockCubit<SettingsState>
+    implements SettingsCubit {}
+
 void main() {
-  late AuthUsers users;
   late StreamController<ProfileState> profiles;
   late StreamController<EntitlementState> entitlements;
   late StreamController<ProgramListState> programLists;
+  late StreamController<SettingsState> settingsStates;
   late RecordingTelemetry telemetry;
   late AnalyticsSession session;
 
-  const guest = AuthUser(id: 'g1', isAnonymous: true);
+  /// The properties set as the session started, then cleared.
+  late Map<String, String?> atStart;
+
+  const settings = UserSettings(
+    weightUnit: WeightUnit.kg,
+    lengthUnit: LengthUnit.cm,
+    language: AppLanguage.german,
+  );
 
   setUp(() {
-    users = AuthUsers();
     profiles = StreamController();
     entitlements = StreamController();
     programLists = StreamController();
+    settingsStates = StreamController();
     telemetry = RecordingTelemetry();
-    final auth = MockAuthRepository();
-    when(() => auth.watchUser()).thenAnswer((_) => users.stream);
     final profile = MockProfileCubit();
     when(() => profile.state).thenReturn(const ProfileState());
     when(() => profile.stream).thenAnswer((_) => profiles.stream);
@@ -56,76 +61,40 @@ void main() {
     final programs = MockProgramListCubit();
     when(() => programs.state).thenReturn(const ProgramListState());
     when(() => programs.stream).thenAnswer((_) => programLists.stream);
+    final settingsCubit = MockSettingsCubit();
+    when(() => settingsCubit.state)
+        .thenReturn(const SettingsState(settings, loaded: true));
+    when(() => settingsCubit.stream).thenAnswer((_) => settingsStates.stream);
     session = AnalyticsSession(
-      watchAuthUser: WatchAuthUser(auth),
       profile: profile,
       entitlement: entitlement,
       programs: programs,
-      followUser: FollowAnalyticsUser(telemetry),
+      settings: settingsCubit,
       analytics: fakeAnalytics(telemetry),
     );
+    atStart = {...telemetry.properties};
+    telemetry.properties.clear();
   });
 
   tearDown(() => session.cancel());
 
   Future<void> settle() => Future<void>.delayed(Duration.zero);
 
-  group('accounts', () {
-    test('the user at start is no sign-up or login', () async {
-      users.add(const AuthUser(id: 'u1', signInMethods: {SignInMethod.google}));
-      await settle();
-      expect(telemetry.logged, isEmpty);
-      expect(telemetry.properties['account'], 'google');
-    });
-
-    test('a guest linking an account signs up with its method', () async {
-      users
-        ..add(guest)
-        ..add(const AuthUser(id: 'g1', signInMethods: {SignInMethod.email}));
-      await settle();
-      expect(telemetry.logged, [
-        [
-          'sign_up',
-          {'method': 'email'},
-        ],
-      ]);
-      expect(telemetry.properties['account'], 'email');
-    });
-
-    test('another account signed in to is a login', () async {
-      users
-        ..add(guest)
-        ..add(const AuthUser(id: 'u2', signInMethods: {SignInMethod.apple}));
-      await settle();
-      expect(telemetry.logged, [
-        [
-          'login',
-          {'method': 'apple'},
-        ],
-      ]);
-    });
-
-    test('the new account is followed before its login is logged', () async {
-      users
-        ..add(guest)
-        ..add(const AuthUser(id: 'u2', signInMethods: {SignInMethod.apple}));
-      await settle();
-      expect(telemetry.calls, [
-        'follow:${guest.id}',
-        'follow:u2',
-        'event:login',
-      ]);
-    });
-
-    test('signing out to a new guest is neither', () async {
-      users
-        ..add(const AuthUser(id: 'u1', signInMethods: {SignInMethod.apple}))
-        ..add(null)
-        ..add(guest);
-      await settle();
-      expect(telemetry.logged, isEmpty);
-      expect(telemetry.properties['account'], 'guest');
-    });
+  test('app_language is the code of the language the settings show, set '
+      'when it changes, never from the defaults shown while they '
+      'load', () async {
+    expect(atStart, {'app_language': 'de'});
+    settingsStates
+      ..add(const SettingsState(settings, loaded: true))
+      ..add(SettingsState(settings.copyWith(language: AppLanguage.french)))
+      ..add(
+        SettingsState(
+          settings.copyWith(language: AppLanguage.chineseTraditional),
+          loaded: true,
+        ),
+      );
+    await settle();
+    expect(telemetry.properties, {'app_language': 'zh-Hant'});
   });
 
   test('the profile sets level, goal and days when they change', () async {

@@ -100,7 +100,10 @@ class NotificationsModule implements FeatureModule {
           planMeasurement: const PlanMeasurementReminders(),
           sync: sl(),
           getAccess: sl(),
-          requestAccess: sl(),
+          requestAccess: AskNotificationAccess(
+            sl<RequestNotificationAccess>(),
+            sl(),
+          ),
           getAsked: sl(),
           openSettings: sl(),
           refreshTimeZone: sl(),

@@ -115,6 +115,11 @@
         <meta-data
             android:name="google_analytics_default_allow_ad_personalization_signals"
             android:value="false" />
+        <!-- Screen views are the app's own, named by its routes; the
+             SDK's would name them after MainActivity. -->
+        <meta-data
+            android:name="google_analytics_automatic_screen_reporting_enabled"
+            android:value="false" />
         <!-- Announcements (FCM): no push token until the app allows
              notifications and turns this on; shown by the system while the
              app is in the background on the local notifications' channel

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_ui/forge_ui.dart';
@@ -89,6 +91,7 @@ Future<void> startWorkout(
 /// the system's own question that a yes brings would cover the workout.
 Future<void> _askNotify(BuildContext context) async {
   final timer = context.read<RestTimerCubit>();
+  final analytics = context.read<Analytics>();
   if (!await timer.shouldAskNotify() || !context.mounted) return;
   final l10n = AppLocalizations.of(context);
   final allow = await showForgeDialog<bool>(
@@ -104,7 +107,17 @@ Future<void> _askNotify(BuildContext context) async {
     ),
   );
   // Closed without an answer is a "Not now".
-  await timer.answerNotify(allow: allow ?? false);
+  final allowed = await timer.answerNotify(allow: allow ?? false);
+  unawaited(
+    analytics.permissionResult(
+      AppPermission.notifications,
+      allow != true
+          ? PermissionResult.notNow
+          : allowed
+          ? PermissionResult.allowed
+          : PermissionResult.refused,
+    ),
+  );
 }
 
 /// Starts day [dayIndex] of [program]; see [startWorkout]. A copy of a

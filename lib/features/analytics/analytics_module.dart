@@ -1,3 +1,4 @@
+import 'package:forge_analytics/forge_analytics.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:get_it/get_it.dart';
 
@@ -5,9 +6,9 @@ import 'domain/analytics.dart';
 import 'presentation/analytics_session.dart';
 
 /// Registers the app's analytics over the `Telemetry` of `AppAccountModule`,
-/// and the session that keeps the user properties current. The session
-/// needs `AuthModule`, `ProfileModule`, `ProgramsModule` and
-/// `SubscriptionModule`.
+/// forge_analytics' account analytics (`AuthModule`), and the session that
+/// keeps the user properties current, which needs `ProfileModule`,
+/// `ProgramsModule`, `SettingsModule` and `SubscriptionModule`.
 class AnalyticsModule implements FeatureModule {
   const AnalyticsModule();
 
@@ -16,12 +17,15 @@ class AnalyticsModule implements FeatureModule {
     sl
       ..registerLazySingleton(() => Analytics(sl()))
       ..registerLazySingleton(
+        () => AccountAnalytics(watchAuthUser: sl(), telemetry: sl()),
+        dispose: (analytics) => analytics.cancel(),
+      )
+      ..registerLazySingleton(
         () => AnalyticsSession(
-          watchAuthUser: sl(),
           profile: sl(),
           entitlement: sl(),
           programs: sl(),
-          followUser: sl(),
+          settings: sl(),
           analytics: sl(),
         ),
         dispose: (session) => session.cancel(),

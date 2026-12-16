@@ -81,7 +81,8 @@ class ProgramSuggestionPage extends StatelessWidget {
 }
 
 /// Goes on from the suggestion once [_beforeLeaving] is done, which
-/// completes onboarding: with the suggested [programId] when it was saved.
+/// completes onboarding the way it was left ([OnboardingExit]): with the
+/// suggested [programId] when it was saved.
 class _Leave {
   const _Leave(this._beforeLeaving);
 
@@ -91,12 +92,13 @@ class _Leave {
   /// seen or closed the paywall.
   static Future<void> to(
     BuildContext context,
-    String location, {
+    String location,
+    OnboardingExit exit, {
     String? programId,
     bool paywall = true,
   }) async {
     unawaited(
-      context.read<Analytics>().onboardingComplete(programId: programId),
+      context.read<Analytics>().onboardingComplete(exit, programId: programId),
     );
     if (paywall) await paywallFirst(context);
     if (context.mounted) context.go(location);
@@ -205,9 +207,11 @@ class _PhasesState extends State<_Phases> {
   void _leave(SuggestionFlowState state) {
     switch (state.exit) {
       case SuggestionExit.nothing:
-        unawaited(_Leave.to(context, Routes.today));
+        unawaited(
+          _Leave.to(context, Routes.today, OnboardingExit.noSuggestion),
+        );
       case SuggestionExit.others:
-        unawaited(_Leave.to(context, Routes.catalogue));
+        unawaited(_Leave.to(context, Routes.catalogue, OnboardingExit.others));
       case SuggestionExit.start:
         unawaited(_continue());
       case null:
@@ -223,6 +227,7 @@ class _PhasesState extends State<_Phases> {
       return _Leave.to(
         context,
         Routes.program(id, onboarding: true),
+        OnboardingExit.existingCopy,
         programId: widget.suggestion!.program.id,
       );
     }
@@ -243,11 +248,20 @@ class _PhasesState extends State<_Phases> {
   }
 
   /// The paywall for a locked program: subscribed, it saves once it
-  /// unlocks; closed, the suggestion is passed.
+  /// unlocks; closed, the suggestion is passed. With a page already above
+  /// this one (another paywall), none opens and the suggestion stays.
   Future<void> _unlock() async {
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return _flow.stay();
     final unlocked = await widget.premium!.show(context);
     if (!mounted) return;
-    if (!unlocked) return _Leave.to(context, Routes.today, paywall: false);
+    if (!unlocked) {
+      return _Leave.to(
+        context,
+        Routes.today,
+        OnboardingExit.declined,
+        paywall: false,
+      );
+    }
     // Premium was just bought: no limit applies.
     await _start(bought: true);
   }
@@ -291,16 +305,18 @@ class _PhasesState extends State<_Phases> {
     switch (state.copyStatus) {
       case CopyStatus.copied:
         cubit.copyHandled();
+        final started = state.copyIntent == CopyIntent.start;
         unawaited(
           _Leave.to(
             context,
-            state.copyIntent == CopyIntent.start
+            started
                 ? Routes.today
                 : Routes.program(
                     state.copyId!,
                     created: true,
                     onboarding: true,
                   ),
+            started ? OnboardingExit.started : OnboardingExit.saved,
             programId: programId,
             paywall: false,
           ),

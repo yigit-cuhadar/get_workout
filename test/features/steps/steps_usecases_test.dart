@@ -91,6 +91,37 @@ void main() {
       );
     });
 
+    test('the answer is a steps_connect and a permission_result, unknown '
+        'where iOS does not tell', () async {
+      final telemetry = RecordingTelemetry();
+      final allow = AllowStepsAccess(health, prompt, fakeAnalytics(telemetry));
+      health.grantOnRequest = HealthPermission.denied;
+      await allow();
+      health.grantOnRequest = HealthPermission.granted;
+      await allow();
+      health
+        ..permissionStatus = HealthPermission.undetermined
+        ..grantOnRequest = HealthPermission.undetermined;
+      await allow();
+      expect(
+        [
+          for (final (name, parameters) in telemetry.events)
+            if (name == 'permission_result') parameters['result'],
+        ],
+        ['refused', 'allowed', 'unknown'],
+      );
+      expect(
+        telemetry.events.where((event) => event.$1 == 'steps_connect'),
+        hasLength(3),
+      );
+      expect(
+        telemetry.events
+            .firstWhere((event) => event.$1 == 'permission_result')
+            .$2['permission'],
+        'health',
+      );
+    });
+
     test('asks for workouts in the same request as steps', () async {
       health.workoutsPermissionStatus = HealthPermission.denied;
       await AllowStepsAccess(health, prompt, fakeAnalytics())();

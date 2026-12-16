@@ -379,8 +379,12 @@ class FlowApp {
       when(health.openSettings).thenAnswer((_) async {});
       return health;
     });
-    sl.registerFactoryParam<PremiumPaywallCubit, PaywallMoment?, void>(
-      (moment, _) => PremiumPaywallCubit(
+    sl.registerFactoryParam<
+      PremiumPaywallCubit,
+      PaywallMoment?,
+      PaywallOpener?
+    >(
+      (moment, opener) => PremiumPaywallCubit(
         scheduleTrialReminder: noTrialReminder(),
         trialReminderText: testTrialReminderText,
         analytics: Analytics(paywallTelemetry),
@@ -391,6 +395,7 @@ class FlowApp {
         getBenefits: GetPaywallBenefits(readPaywallBenefits(remoteConfig)),
         isPremium: () => entitlement.isActive,
         moment: moment,
+        opener: opener,
       ),
     );
     sl.registerFactory(() => TrialCubit(GetTrial(GetPaywallOffering(store))));
