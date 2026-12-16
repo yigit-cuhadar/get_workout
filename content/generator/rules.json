@@ -119,6 +119,10 @@
           "name": "Full Body",
           "info": "Každý tréning precvičí celé telo."
         },
+        "el": {
+          "name": "Full Body",
+          "info": "Κάθε προπόνηση γυμνάζει όλο το σώμα."
+        },
         "fi": {
           "name": "Full body",
           "info": "Jokainen treeni treenaa koko kehoa."
@@ -251,6 +255,10 @@
         "sk": {
           "name": "Upper / Lower",
           "info": "Tréningy hornej a dolnej polovice tela sa striedajú."
+        },
+        "el": {
+          "name": "Upper / Lower",
+          "info": "Προπονήσεις πάνω και κάτω μέρους εναλλάξ."
         },
         "fi": {
           "name": "Upper / Lower",
@@ -385,6 +393,10 @@
           "name": "Push / Pull / Legs",
           "info": "Tlakové svaly, ťahové svaly a nohy majú každé svoj tréning."
         },
+        "el": {
+          "name": "Push / Pull / Legs",
+          "info": "Οι μύες ώθησης, οι μύες τραβήγματος και τα πόδια παίρνουν από μία προπόνηση."
+        },
         "fi": {
           "name": "Push / Pull / Legs",
           "info": "Työntävät lihakset, vetävät lihakset ja jalat saavat kukin oman treenin."
@@ -517,6 +529,10 @@
         "sk": {
           "name": "Upper / Lower + Push / Pull / Legs",
           "info": "Dva širšie tréningy a potom tri cielené, takže každý sval trénuješ dvakrát."
+        },
+        "el": {
+          "name": "Upper / Lower + Push / Pull / Legs",
+          "info": "Δύο γενικές προπονήσεις και μετά τρεις εστιασμένες, ώστε κάθε μυς να δουλεύει δύο φορές."
         },
         "fi": {
           "name": "Upper / Lower + Push / Pull / Legs",
@@ -651,6 +667,10 @@
           "name": "Split podľa partií",
           "info": "Po jednom tréningu na prsia, chrbát, nohy, ramená a ruky."
         },
+        "el": {
+          "name": "Split ανά μυϊκή ομάδα",
+          "info": "Μία προπόνηση για στήθος, πλάτη, πόδια, ώμους και χέρια."
+        },
         "fi": {
           "name": "Lihasryhmäjako",
           "info": "Yksi treeni kullekin: rinta, selkä, jalat, olkapäät ja kädet."
@@ -765,6 +785,9 @@
               "name": "Full Body A"
             },
             "sk": {
+              "name": "Full Body A"
+            },
+            "el": {
               "name": "Full Body A"
             },
             "fi": {
@@ -984,6 +1007,9 @@
               "name": "Full Body B"
             },
             "sk": {
+              "name": "Full Body B"
+            },
+            "el": {
               "name": "Full Body B"
             },
             "fi": {
@@ -1230,6 +1256,9 @@
             "sk": {
               "name": "Full Body A"
             },
+            "el": {
+              "name": "Full Body A"
+            },
             "fi": {
               "name": "Full Body A"
             },
@@ -1435,6 +1464,9 @@
               "name": "Full Body B"
             },
             "sk": {
+              "name": "Full Body B"
+            },
+            "el": {
               "name": "Full Body B"
             },
             "fi": {
@@ -1645,6 +1677,9 @@
               "name": "Full Body C"
             },
             "sk": {
+              "name": "Full Body C"
+            },
+            "el": {
               "name": "Full Body C"
             },
             "fi": {
@@ -1883,6 +1918,9 @@
             "sk": {
               "name": "Full Body A"
             },
+            "el": {
+              "name": "Full Body A"
+            },
             "fi": {
               "name": "Full Body A"
             },
@@ -2082,6 +2120,9 @@
             "sk": {
               "name": "Full Body B"
             },
+            "el": {
+              "name": "Full Body B"
+            },
             "fi": {
               "name": "Full Body B"
             },
@@ -2276,6 +2317,9 @@
               "name": "Full Body C"
             },
             "sk": {
+              "name": "Full Body C"
+            },
+            "el": {
               "name": "Full Body C"
             },
             "fi": {
@@ -2487,6 +2531,9 @@
             "sk": {
               "name": "Push"
             },
+            "el": {
+              "name": "Push"
+            },
             "fi": {
               "name": "Push"
             },
@@ -2683,6 +2730,9 @@
             "sk": {
               "name": "Pull"
             },
+            "el": {
+              "name": "Pull"
+            },
             "fi": {
               "name": "Pull"
             },
@@ -2876,6 +2926,9 @@
               "name": "Noge"
             },
             "sk": {
+              "name": "Legs"
+            },
+            "el": {
               "name": "Legs"
             },
             "fi": {
@@ -3107,6 +3160,9 @@
             "sk": {
               "name": "Upper A"
             },
+            "el": {
+              "name": "Upper A"
+            },
             "fi": {
               "name": "Upper A"
             },
@@ -3316,6 +3372,9 @@
               "name": "Lower A"
             },
             "sk": {
+              "name": "Lower A"
+            },
+            "el": {
               "name": "Lower A"
             },
             "fi": {
@@ -3522,6 +3581,9 @@
             "sk": {
               "name": "Upper B"
             },
+            "el": {
+              "name": "Upper B"
+            },
             "fi": {
               "name": "Upper B"
             },
@@ -3731,6 +3793,9 @@
               "name": "Lower B"
             },
             "sk": {
+              "name": "Lower B"
+            },
+            "el": {
               "name": "Lower B"
             },
             "fi": {
@@ -3950,6 +4015,9 @@
             "sk": {
               "name": "Upper"
             },
+            "el": {
+              "name": "Upper"
+            },
             "fi": {
               "name": "Upper"
             },
@@ -4161,6 +4229,9 @@
             "sk": {
               "name": "Lower"
             },
+            "el": {
+              "name": "Lower"
+            },
             "fi": {
               "name": "Lower"
             },
@@ -4365,6 +4436,9 @@
             "sk": {
               "name": "Push"
             },
+            "el": {
+              "name": "Push"
+            },
             "fi": {
               "name": "Push"
             },
@@ -4560,6 +4634,9 @@
             "sk": {
               "name": "Pull"
             },
+            "el": {
+              "name": "Pull"
+            },
             "fi": {
               "name": "Pull"
             },
@@ -4753,6 +4830,9 @@
               "name": "Noge"
             },
             "sk": {
+              "name": "Legs"
+            },
+            "el": {
               "name": "Legs"
             },
             "fi": {
@@ -4981,6 +5061,9 @@
             "sk": {
               "name": "Prsia"
             },
+            "el": {
+              "name": "Στήθος"
+            },
             "fi": {
               "name": "Rinta"
             },
@@ -5178,6 +5261,9 @@
             "sk": {
               "name": "Chrbát"
             },
+            "el": {
+              "name": "Πλάτη"
+            },
             "fi": {
               "name": "Selkä"
             },
@@ -5371,6 +5457,9 @@
             },
             "sk": {
               "name": "Nohy"
+            },
+            "el": {
+              "name": "Πόδια"
             },
             "fi": {
               "name": "Jalat"
@@ -5588,6 +5677,9 @@
             "sk": {
               "name": "Ramená"
             },
+            "el": {
+              "name": "Ώμοι"
+            },
             "fi": {
               "name": "Olkapäät"
             },
@@ -5783,6 +5875,9 @@
             },
             "sk": {
               "name": "Ruky"
+            },
+            "el": {
+              "name": "Χέρια"
             },
             "fi": {
               "name": "Kädet"
@@ -5994,6 +6089,9 @@
             "sk": {
               "name": "Push A"
             },
+            "el": {
+              "name": "Push A"
+            },
             "fi": {
               "name": "Push A"
             },
@@ -6190,6 +6288,9 @@
             "sk": {
               "name": "Pull A"
             },
+            "el": {
+              "name": "Pull A"
+            },
             "fi": {
               "name": "Pull A"
             },
@@ -6383,6 +6484,9 @@
               "name": "Legs A"
             },
             "sk": {
+              "name": "Legs A"
+            },
+            "el": {
               "name": "Legs A"
             },
             "fi": {
@@ -6601,6 +6705,9 @@
             "sk": {
               "name": "Push B"
             },
+            "el": {
+              "name": "Push B"
+            },
             "fi": {
               "name": "Push B"
             },
@@ -6796,6 +6903,9 @@
             "sk": {
               "name": "Pull B"
             },
+            "el": {
+              "name": "Pull B"
+            },
             "fi": {
               "name": "Pull B"
             },
@@ -6989,6 +7099,9 @@
               "name": "Legs B"
             },
             "sk": {
+              "name": "Legs B"
+            },
+            "el": {
               "name": "Legs B"
             },
             "fi": {
