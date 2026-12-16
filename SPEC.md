@@ -19,8 +19,8 @@ has it.
      approved and open the countries (Open › Waits outside).
   2. Once Google approves the closed test, its link goes to the 12 testers for
      14 days (Open › Waits on the owner).
-- **Waits on the owner**: the look at the two animation pages and the checks
-  on a real phone (Open › Waits on the owner).
+- **Waits on the owner**: the checks on a real phone (Open › Waits on the
+  owner).
 - **Waits outside**: Apple's reviews and trader verification, Google's review
   (Open › Waits outside).
 
@@ -263,30 +263,6 @@ Everything still open, each item once; an item goes when done.
   in `spec/subscription-and-paywall.md` › Hard paywall for paid traffic.
 - **Email change**: confirming one and landing on the new address, not checked
   on a device (`spec/account-and-privacy.md`).
-- **Gear that leaves the hands** (2026-12-15): six approved recipes changed,
-  waiting for the owner's look on `design/canvas/gear-release.html` (published
-  as https://claude.ai/artifact/Gxdxf6b9kfjpqxpqKLgLae) (loops in
-  `design/canvas/gear-release/`). The medicine ball slam bounces and is picked
-  up in a flat-back squat (its unshown face-bounce mistake is shown; the
-  rounded back is now at the pick-up); the wall ball flies to target height
-  and is caught; the chest pass and the rotational throw rebound off a wall
-  (the `wall` kit; the chest pass's "too close" mistake is shown, its view
-  turned to -78°); the dumbbell bench press's dropped dumbbells and the
-  stability ball back extension's rolling ball are shown. New kits
-  `medicine_ball_thrown`, `dumbbells_dropped`, `stability_ball_rolling`.
-  Nothing is imported and no thumbnail rendered: once approved, an agent
-  renders the six exercises' thumbnails, commits them and imports to dev and
-  prod (no app build needed, the solver is unchanged); a pick the owner
-  rejects goes back as `fix`.
-- **Plate pinch carry's new walk** (2026-12-15): Forge v0.122.0 lets a
-  travelling clip run on through its seam, so feet stay with the floor (drift
-  from up to 26 cm to under 4 mm) and correct form and the palm mistake lock
-  their knees (pelvis 3 cm higher; the shuffle mistake keeps them bent, the
-  owner's call). The owner looks at it first on
-  `design/canvas/plate-carry-walk.html` (published as
-  https://claude.ai/artifact/KdqeWidgsAb9ipw1piekP6). Once approved: render
-  its thumbnails again, import to dev, and to prod once a build with v0.122.0
-  is out (the phone solves recipes itself).
 
 - **Slate+ on the phone** (2026-12-04): built, and seen on the simulator with
   demo data: Today, the workout header, Progress in light and dark, Strength,
@@ -368,6 +344,8 @@ Everything still open, each item once; an item goes when done.
   in new territories" (Decisions › Countries), and read the availability back:
   on GoodNight the website's confirm switched China on although its box was
   empty.
+- **Plate pinch carry's new walk**: approved and on dev; import it to prod
+  once 1.1.0's new build (Forge v0.122.0) is released.
 - **Apple's verification of the trader status** (EU DSA), sent by the owner
   2026-12-01, before the EU countries of Decisions › Countries: App Store
   Connect › Business › Complete Compliance Requirements, as a trader with the
