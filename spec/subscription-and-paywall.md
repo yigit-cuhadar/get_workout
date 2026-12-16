@@ -266,8 +266,8 @@ The texts per locale are `store/app_store_<locale>.txt`;
   manifest. The paywall capture is both subscriptions' review screenshot.
   Review notes: guest sign-in, every Premium entry point, and the store review
   account of `LOCAL.md` as an optional way to see Premium.
-- The fifteen languages without screenshots of their own show the English ones
-  (the owner's pick).
+- Screenshots are made in every app language; a store locale without an app
+  language shows the English ones.
 - Accessibility labels (iPhone): Dark Interface only, the one feature checked
   across the app.
 - Creative assets (iOS 27's App Store) come from `tool/store/creative.py` into
