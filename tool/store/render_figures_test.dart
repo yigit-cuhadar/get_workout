@@ -1,4 +1,6 @@
-// Draws the exercise lineup of the product page header and search image:
+// Draws the exercise lineup of the product page header, the search image,
+// the promotion images and the Play feature graphic, each exercise done
+// right (no mistake, no rings):
 // the app's own ModelViewer in the app's colours, on a transparent
 // background, trimmed to the figure.
 //   RENDER_FIGURES=tool/store/figures flutter test tool/store/render_figures_test.dart
@@ -21,6 +23,8 @@ import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 /// Exercise figure: file name → (exercise, point in the loop, degrees added
 /// to the recipe's own view, camera zoom).
 const _exercises = {
+  // Done right, so without the mistake rings of bench_elbows_full.
+  'lineup_bench_press': ('ex_barbell_bench_press', 0.5, 0.0, 1.35),
   'lineup_overhead_press': ('ex_overhead_press', 0.5, 0.0, 1.35),
   'lineup_band_lateral_raise': ('ex_band_lateral_raise', 0.5, 0.0, 1.15),
   'lineup_back_squat': ('ex_barbell_back_squat', 0.5, 30.0, 1.35),

@@ -8,8 +8,8 @@ and no alpha, so one set serves all languages. Needs Google Chrome
 (headless). The figures come from tool/store/render_*_test.dart.
 
 Header and search show a lineup of exercises standing on one floor: three
-whole figures inside Apple's art safe area, the bench press mistake in the
-middle and largest, and two more out in the auxiliary area. The gaps
+whole figures inside Apple's art safe area, the bench press in the middle
+and largest, and two more out in the auxiliary area. The gaps
 around the safe area are wide, so a device that crops the asset to about
 the safe area cuts between figures, never through one.
 """
@@ -62,15 +62,15 @@ SEARCH = (836, 765, 2168, 1030)
 # (name, width, height, safe area (x, y, w, h), art as (figure, left, top, height) in pixels)
 ASSETS = [
     ('header', 3840, 1646, HEADER, lineup(
-        HEADER, [('lineup_back_squat', 500), ('bench_elbows_full', 560), ('lineup_deadlift', 620)],
+        HEADER, [('lineup_back_squat', 500), ('lineup_bench_press', 560), ('lineup_deadlift', 620)],
         [('lineup_overhead_press', 560), ('lineup_band_lateral_raise', 540)], 30, 220)),
     ('search', 3840, 2560, SEARCH, lineup(
-        SEARCH, [('lineup_back_squat', 700), ('bench_elbows_full', 760), ('lineup_deadlift', 820)],
-        [('lineup_overhead_press', 640), ('lineup_band_lateral_raise', 560)], 30, 300)),
+        SEARCH, [('lineup_back_squat', 700), ('lineup_bench_press', 760), ('lineup_deadlift', 820)],
+        [('lineup_overhead_press', 560), ('lineup_band_lateral_raise', 540)], 30, 260)),
     ('promo_monthly', 1024, 1024, (112, 72, 800, 880),
      place((112, 72, 800, 880), [('volume_front', .275, 0, 1.0)])),
     ('promo_yearly', 1024, 1024, (72, 112, 880, 800),
-     place((72, 112, 880, 800), [('bench_elbows_full', .03, .12, .74)])),
+     place((72, 112, 880, 800), [('lineup_bench_press', .03, .12, .74)])),
 ]
 
 
