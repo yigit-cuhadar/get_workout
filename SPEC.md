@@ -57,6 +57,10 @@ App-wide decisions only.
   automatically, opened when 1.1.0 is released (the owner's call, for reach);
   the EU ones need Apple's trader status. Google Play the same at its
   production release (`spec/languages.md` › Countries).
+- **App Store marketing URL**: empty, with no landing page to make (the
+  owner's call, 2026-12-17).
+- **Monthly with a 12-month commitment**: not now (the owner); look again
+  once there is sales data.
 - **Store locales**: every locale Apple has, 50 in all. The 11 the app has no
   language for (ten of South Asia, Slovenian) get store text only, say the app
   is in English there and show the English screenshots. Screenshots are made
@@ -197,10 +201,6 @@ Everything still open, each item once; an item goes when done.
     every raw capture (the owner's wish); compose, look, merge, upload with
     `tools/asc_screenshots.py`. Capture after the first week of a month, or
     the calendar shot is mostly empty.
-  - Listings being entered with `tools/asc_listing.py`, read them back: ca, el, fi, hi, hr,
-    ms, ru, sk, zh-Hans and the 11 store-only locales (bn-BD, gu-IN, kn-IN,
-    ml-IN, mr-IN, or-IN, pa-IN, ta-IN, te-IN, ur-PK, sl-SI). The text is
-    machine-made, unread by a native.
   - The new product page header and search image (a lineup of exercises, same
     branch, `store/creative/`) as their own submission; today's approved ones
     stay until then.
@@ -242,20 +242,16 @@ Everything still open, each item once; an item goes when done.
   dataset's default table expiration to 425 days, as on prod.
 - **Events on Android** (`spec/analytics.md`): seen only on the iOS simulator.
 
-- **App Store Connect, complete** (the owner's order, under way; the store
-  screenshots are a task of their own): through the API and, for what it cannot do, the
-  website in Chrome, go through every menu of the app and enter every option
-  that can be set, with an entry of its own in every store language wherever a
-  field is per language. Costly, public or irreversible choices are asked
-  first, one question at a time.
-- **What App Store Connect lacked on 2026-12-16**, for the item above: the
-  marketing and privacy choices URLs; custom product pages per intent
-  (strength program, 3D exercise guide, gym log) tied to keywords; an in-app
-  event for January; an app preview video; offer codes; the win-back offers
-  promoted on the product page (`promotionIntent`); the subscriptions' names,
-  the same English one in every language; both subscriptions at group level 1,
-  so a switch is a crossgrade; Apple's new "Monthly with a 12-Month
-  Commitment". Ask the owner before any that costs or shows publicly.
+- **App Store Connect, what is left** (everything else is entered): the
+  three custom product pages (`store/custom_product_pages.json`, drafts with
+  their texts in 50 locales, en-US keywords) need their screenshots, then a
+  submission; once 1.1.0 is live, keywords in the other locales (Apple takes
+  them only from a live version's). The January in-app event
+  (`store/in_app_event_2027-01.json`, a draft in 50 locales) needs an event
+  card image and a details image or video, none made yet, and its
+  territories widened to every country once 1.1.0 opens them. TestFlight's
+  What to Test goes with each build. Not made: an app preview video, a
+  privacy choices page.
 
 ### Waits on the owner
 
@@ -361,11 +357,9 @@ Everything still open, each item once; an item goes when done.
 - **Google's review of the Play closed test** (sent 2026-12-01): the alpha
   rollout of 326 and the first App content declarations, store listing and
   store settings. Record the result here and in Now.
-- **Promoted subscriptions** (`spec/subscription-and-paywall.md` › App Store
-  listing): once 1.1.0's subscription changes are approved, an agent uploads
-  `promo_yearly.png` and `promo_monthly.png` as the subscriptions' images
-  (`subscriptionImages`; refused while a change is pending review) and submits
-  them with the two promoted purchases.
+- **Promoted subscriptions**: `promo_yearly.png` and `promo_monthly.png` are
+  the subscriptions' images (waiting for review) and both promoted purchases
+  are ready; they go to App Review with 1.1.0.
 - **Android, unchecked**: what the emulator could not show
   (`spec/app-shell-settings-and-onboarding.md` › Android) waits for a real
   Android phone, at the latest the closed test's.
