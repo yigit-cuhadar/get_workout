@@ -361,6 +361,9 @@ Everything still open, each item once; an item goes when done.
 - **Google's review of the Play closed test** (sent 2026-12-01): the alpha
   rollout of 326 and the first App content declarations, store listing and
   store settings. Record the result here and in Now.
+  After it, upload the nine corrected feature graphics
+  (`store/screenshots/<lang>/feature_graphic.png`, branch
+  `store-shots-redesign`): the live ones show the bench press as a mistake.
 - **Promoted subscriptions**: `promo_yearly.png` and `promo_monthly.png` are
   the subscriptions' images (waiting for review) and both promoted purchases
   are ready; they go to App Review with 1.1.0.
