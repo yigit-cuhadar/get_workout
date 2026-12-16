@@ -20,8 +20,9 @@ Usage: GOOGLE_ACCESS_TOKEN=\$(../../tools/google_token.sh) \\
 
 Run from the app root. Only for $_project. Writes, for that user, eight
 weeks ending today: the onboarding answers (onboarding complete), an active
-copy of the ready-made "Upper/Lower 4-Day" program trained Mon, Tue, Thu and
-Fri, about 30 of its workouts with rising weights, the exercise stats
+copy of the ready-made "Upper/Lower 4-Day" program trained on today's
+weekday and the days 1, 3 and 4 after it (so today is a training day, its
+first), about 30 of its workouts with rising weights, the exercise stats
 rebuilt from them, weigh-ins and four measurement days, three cardio
 sessions and a few favourite exercises. No photos.
 

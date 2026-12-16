@@ -59,7 +59,7 @@ void main() {
 
   group('dates', () {
     test('about 30 sessions over eight weeks on the training days, '
-        'the last 1 to 3 days ago, on any weekday', () {
+        'the last 3 days ago, on any weekday', () {
       for (var d = 0; d < 7; d++) {
         final day = today.addDays(d);
         final s = seedOn(day);
@@ -67,10 +67,10 @@ void main() {
         final first = CalendarDate.of(s.workouts.first.startedAt);
         final last = CalendarDate.of(s.workouts.last.startedAt);
         expect(day.daysSince(first), inInclusiveRange(52, 56));
-        expect(day.daysSince(last), inInclusiveRange(1, 3));
+        expect(day.daysSince(last), 3);
         for (final w in s.workouts) {
           final date = CalendarDate.of(w.startedAt);
-          expect(demoSchedule[date.weekday], w.dayIndex);
+          expect(demoSchedule(day)[date.weekday], w.dayIndex);
           expect(w.programId, demoProgramId);
           expect(w.finishedAt!.isAfter(w.startedAt), isTrue);
           expect(
@@ -81,20 +81,16 @@ void main() {
       }
     });
 
-    test('the next day is today or the next training day, with its own '
-        'day, in week 9 of 10', () {
+    test('the next day is today, the first day, in week 9 of 10, on any '
+        'weekday', () {
       for (var d = 0; d < 7; d++) {
         final day = today.addDays(d);
         final s = seedOn(day);
         final active = s.active;
         expect(active.programId, demoProgramId);
-        expect(active.schedule, demoSchedule);
-        expect(active.nextDate.isBefore(day), isFalse);
-        expect(
-          active.nextDate,
-          ProgramSchedule.nextWeekday(demoSchedule.keys, from: day),
-        );
-        expect(active.nextDayIndex, demoSchedule[active.nextDate.weekday]);
+        expect(active.schedule, demoSchedule(day));
+        expect(active.nextDate, day);
+        expect(active.nextDayIndex, 0);
         final schedule = ProgramSchedule(
           active,
           dayCount: s.program.days.length,
@@ -132,7 +128,7 @@ void main() {
       expect(seed.cardio, hasLength(3));
       for (final c in seed.cardio) {
         final date = CalendarDate.of(c.date);
-        expect(demoSchedule.containsKey(date.weekday), isFalse);
+        expect(demoSchedule(today).containsKey(date.weekday), isFalse);
         expect(today.daysSince(date), inInclusiveRange(1, 14));
       }
     });

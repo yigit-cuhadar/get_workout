@@ -42,6 +42,7 @@ import '../features/subscription/presentation/trial_reminder_session.dart';
 import '../features/subscription/subscription_module.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
+import 'store_capture/app_capture.dart';
 import 'theme.dart';
 
 class App extends StatefulWidget {
@@ -155,6 +156,7 @@ class _AppState extends State<App> {
         workout.appShown();
       },
     );
+    if (kDebugMode) unawaited(startStoreCapture(_router));
   }
 
   /// An announcement opens the link of its [payload], if any.

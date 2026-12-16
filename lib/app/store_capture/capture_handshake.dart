@@ -1,0 +1,56 @@
+import 'dart:async';
+import 'dart:io';
+
+/// The folder of the handshake in the app's Documents, which the host
+/// reaches through `xcrun simctl get_app_container`.
+const captureFolder = 'store_capture';
+
+/// The file handshake with `tool/store/capture.sh` in [dir]. The app writes
+/// a request's name to `ready`; the host acts on it (a screenshot, or the
+/// seed) and writes the same name to `shot`. Files are written whole and
+/// renamed into place, so neither side reads half of one.
+class CaptureHandshake {
+  CaptureHandshake(
+    this.dir, {
+    this.poll = const Duration(milliseconds: 250),
+    this.timeout = const Duration(minutes: 5),
+  });
+
+  final Directory dir;
+  final Duration poll;
+
+  /// How long a request waits for the host.
+  final Duration timeout;
+
+  File get _shot => File('${dir.path}/shot');
+
+  /// For the host's seed.
+  Future<void> writeUid(String uid) => _write('uid', uid);
+
+  /// Asks the host for [name] and waits for its answer.
+  Future<void> request(String name) async {
+    if (await _shot.exists()) await _shot.delete();
+    await _write('ready', name);
+    final waited = Stopwatch()..start();
+    while (!await _answered(name)) {
+      if (waited.elapsed > timeout) {
+        throw TimeoutException('The host did not answer "$name"', timeout);
+      }
+      await Future<void>.delayed(poll);
+    }
+  }
+
+  /// Tells the host the capture stopped, without waiting.
+  Future<void> fail(Object error) =>
+      _write('ready', 'error ${'$error'.replaceAll('\n', ' ')}');
+
+  Future<bool> _answered(String name) async =>
+      await _shot.exists() && (await _shot.readAsString()).trim() == name;
+
+  Future<void> _write(String name, String text) async {
+    await dir.create(recursive: true);
+    final part = File('${dir.path}/$name.part');
+    await part.writeAsString(text, flush: true);
+    await part.rename('${dir.path}/$name');
+  }
+}

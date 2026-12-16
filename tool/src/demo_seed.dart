@@ -35,8 +35,13 @@ const demoPrefix = 'demo_';
 const sourceProgramId = 'pr_upper_lower_4_day';
 const demoProgramId = '${demoPrefix}upper_lower_4_day';
 
-/// Monday Upper 1, Tuesday Lower 1, Thursday Upper 2, Friday Lower 2.
-const demoSchedule = {1: 0, 2: 1, 4: 2, 5: 3};
+/// The training weekdays with their days, counted from [today]'s: Upper 1
+/// today, Lower 1 the day after, Upper 2 and Lower 2 three and four days
+/// after, so whatever the weekday, Today shows a training day.
+Map<int, int> demoSchedule(CalendarDate today) => {
+  for (final (day, offset) in const [0, 1, 3, 4].indexed)
+    today.addDays(offset).weekday: day,
+};
 
 /// How long ago the program was started.
 const demoDays = 56;
@@ -224,19 +229,20 @@ DemoSeed buildDemoSeed({
     days: source.days,
   );
   final start = today.addDays(-demoDays);
+  final schedule = demoSchedule(today);
   final started = ProgramSchedule.start(
     programId: demoProgramId,
-    schedule: demoSchedule,
+    schedule: schedule,
     today: start,
     startedAt: _at(start, 8, 10),
   );
   final dates = sessionDates(start: started.nextDate, today: today);
-  final workouts = _workouts(program, catalogue, dates);
+  final workouts = _workouts(program, catalogue, dates, schedule);
   final last = CalendarDate.of(workouts.last.startedAt);
-  final schedule = ProgramSchedule(started, dayCount: program.days.length);
+  final plan = ProgramSchedule(started, dayCount: program.days.length);
   return DemoSeed(
     program: program,
-    active: schedule.complete(on: last),
+    active: plan.complete(on: last),
     workouts: workouts,
     bodyEntries: bodyEntries(start: start, today: today),
     cardio: cardioSessions(today),
@@ -249,9 +255,10 @@ List<CalendarDate> sessionDates({
   required CalendarDate start,
   required CalendarDate today,
 }) {
+  final schedule = demoSchedule(today);
   final training = [
     for (var date = start; date.isBefore(today); date = date.addDays(1))
-      if (demoSchedule.containsKey(date.weekday)) date,
+      if (schedule.containsKey(date.weekday)) date,
   ];
   return [
     for (final (i, date) in training.indexed)
@@ -294,8 +301,9 @@ List<Workout> _workouts(
   Program program,
   Map<String, Exercise> catalogue,
   List<CalendarDate> dates,
+  Map<int, int> schedule,
 ) {
-  final days = [for (final date in dates) demoSchedule[date.weekday]!];
+  final days = [for (final date in dates) schedule[date.weekday]!];
   final counts = <int, int>{};
   for (final day in days) {
     counts[day] = (counts[day] ?? 0) + 1;
@@ -453,16 +461,17 @@ List<BodyEntry> bodyEntries({
   ];
 }
 
-/// Three sessions on the last rest days (Wednesdays and Saturdays) of the
-/// two weeks before [today].
+/// Three sessions on the last rest days two and five days after a week's
+/// Upper 1 ([demoSchedule]) in the two weeks before [today].
 List<CardioSession> cardioSessions(CalendarDate today) {
+  final restDays = {today.addDays(2).weekday, today.addDays(5).weekday};
   final dates = [
     for (var d = 14; d >= 1; d--)
       if (today.addDays(-d) case final date
-          when date.weekday == DateTime.wednesday ||
-              date.weekday == DateTime.saturday)
+          when restDays.contains(date.weekday))
         date,
   ];
+  final lateDay = today.addDays(5).weekday;
   final picked = dates.sublist(math.max(0, dates.length - 3));
   final kinds = [
     (CardioType.treadmillWalk, 35, 3.2, 270, 118, 8.0),
@@ -476,9 +485,7 @@ List<CardioSession> cardioSessions(CalendarDate today) {
         return CardioSession(
           id: '${demoPrefix}c${i + 1}',
           type: type,
-          date: date.weekday == DateTime.saturday
-              ? _at(date, 10, 30)
-              : _at(date, 7, 15),
+          date: date.weekday == lateDay ? _at(date, 10, 30) : _at(date, 7, 15),
           duration: Duration(minutes: minutes),
           distanceKm: km,
           calories: kcal,

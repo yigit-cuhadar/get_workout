@@ -1,0 +1,234 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:forge_auth/forge_auth.dart';
+import 'package:forge_core/forge_core.dart';
+import 'package:forge_purchases/forge_purchases.dart';
+import 'package:go_router/go_router.dart';
+import 'package:path_provider/path_provider.dart';
+
+import '../../features/exercises/domain/vocabulary.dart';
+import '../../features/profile/domain/obstacle.dart';
+import '../../features/profile/presentation/profile_cubit.dart';
+import '../../features/programs/presentation/program_list_cubit.dart';
+import '../../features/settings/domain/user_settings.dart';
+import '../../features/settings/presentation/settings_cubit.dart';
+import '../../features/strength/domain/strength.dart';
+import '../../features/strength/presentation/exercise_strength_cubit.dart';
+import '../../features/subscription/subscription_module.dart';
+import '../../features/today/presentation/today_page.dart';
+import '../../features/workout/presentation/active_workout_cubit.dart';
+import '../../features/workout/presentation/rest_timer_cubit.dart';
+import '../../features/workout/presentation/start_workout.dart';
+import '../router.dart';
+import 'capture_handshake.dart';
+import 'store_capture.dart';
+
+/// Takes the store screenshots with `tool/store/capture.sh` when the app
+/// was launched with [storeCaptureVariable]. Debug builds only: called under
+/// `kDebugMode`, so a release build holds none of it.
+Future<void> startStoreCapture(GoRouter router) async {
+  final request = Platform.environment[storeCaptureVariable];
+  if (request == null || request.isEmpty) return;
+  final documents = await getApplicationDocumentsDirectory();
+  try {
+    await runCapture(
+      request,
+      AppCapture(router),
+      CaptureHandshake(Directory('${documents.path}/$captureFolder')),
+    );
+  } on Object catch (error, stack) {
+    Log.e('capture', 'store capture stopped', error, stack);
+  }
+}
+
+/// The app's side of the capture, on the demo account `tool/seed_demo.dart`
+/// writes: screens opened through the router, and what a user would tap
+/// done through the cubits.
+class AppCapture implements CaptureScreens {
+  AppCapture(this._router);
+
+  final GoRouter _router;
+
+  static const _benchPress = 'ex_barbell_bench_press';
+  static const _timeout = Duration(minutes: 2);
+
+  @override
+  Future<String> signedInUid() async {
+    final state = await _until(sl<AuthCubit>(), (s) => s is Authenticated);
+    return (state as Authenticated).user.id;
+  }
+
+  @override
+  Future<void> prepare() async {
+    final uid = await signedInUid();
+    // The seed completes onboarding.
+    await _until(sl<ProfileCubit>(), (s) => s.uid == uid && s.pastOnboarding);
+    final settings = sl<SettingsCubit>();
+    final loaded = await _until(settings, (s) => s.loaded);
+    await settings.update(
+      loaded.settings.copyWith(
+        seenTips: Tip.values.toSet(),
+        muscleHintPlays: muscleHintLimit,
+      ),
+    );
+    final entitlement = sl<EntitlementCubit>();
+    await _until(entitlement, (s) => s is! EntitlementUnknown);
+    if (!entitlement.isActive) {
+      // The monthly plan has no trial, so no trial reminder is scheduled.
+      final bought = await sl<FakePurchasesRepository>().purchase(
+        fakePlans.first,
+      );
+      if (bought.failureOrNull case final failure?) {
+        throw StateError('Premium not bought: ${failure.message}');
+      }
+      await _until(entitlement, (s) => s is EntitlementActive);
+    }
+    final workout = sl<ActiveWorkoutCubit>();
+    final current = await _until(
+      workout,
+      (s) => s.status != WorkoutStatus.loading,
+    );
+    if (current.inProgress) await workout.discard();
+    final rest = sl<RestTimerCubit>();
+    if (await rest.shouldAskNotify()) await rest.answerNotify(allow: false);
+  }
+
+  @override
+  Future<void> show(Shot shot) async {
+    switch (shot) {
+      case Shot.plan:
+        sl<OnboardingObstacle>().value = Obstacle.dontKnowWhat;
+        // A new guest is sent to the plan by the seed, before the obstacle
+        // was set: away and back builds it again with it.
+        _router.go(Routes.today);
+        await _element((widget) => widget is TodayPage);
+        _router.go(Routes.afterOnboarding);
+      case Shot.today:
+        _router.go(Routes.today);
+        await _toEnd(await _element((widget) => widget is TodayPage));
+      case Shot.progress:
+        _router.go(Routes.progress);
+      case Shot.volume:
+        _router.go(Routes.volume);
+      case Shot.strength:
+        _router.go(Routes.strengthExercise(_benchPress));
+        (await _provided<ExerciseStrengthCubit>()).selectRange(
+          StrengthRange.months6,
+        );
+      case Shot.exerciseBench:
+        _router.go(Routes.exercise(_benchPress));
+      case Shot.exercisesChest:
+        _router.go(Routes.exerciseListOf(Muscle.pec));
+      case Shot.programs:
+        _router.go(Routes.catalogue);
+      case Shot.lock:
+        await _restRunning();
+    }
+  }
+
+  /// Today's program day started, its first exercise's two warm-ups and
+  /// first working set logged, and the rest after it running down to
+  /// [lockDelay].
+  Future<void> _restRunning() async {
+    _router.go(Routes.today);
+    final programs = await _until(
+      sl<ProgramListCubit>(),
+      (s) => s.active != null && s.program(s.active!.programId) != null,
+    );
+    final active = programs.active!;
+    final today = await _element((widget) => widget is TodayPage);
+    final workout = sl<ActiveWorkoutCubit>();
+    // It returns once the workout page closes.
+    unawaited(
+      startProgramDay(
+        today,
+        programs.program(active.programId)!,
+        active.nextDayIndex,
+      ),
+    );
+    await _until(workout, (s) => s.status == WorkoutStatus.active);
+    const working = (exercise: 0, set: 2);
+    for (var set = 0; set <= working.set; set++) {
+      await Future<void>.delayed(const Duration(seconds: 1));
+      workout.toggleDone((exercise: working.exercise, set: set));
+    }
+    final rested = await _until(workout, (s) => s.rest?.after == working);
+    await Future<void>.delayed(lockDelay(rested.rest!.endsAt, DateTime.now()));
+  }
+
+  Future<S> _until<S>(BlocBase<S> cubit, bool Function(S) test) async =>
+      test(cubit.state)
+      ? cubit.state
+      : await cubit.stream.firstWhere(test).timeout(_timeout);
+
+  /// The [T] a page on screen provides, once it is built.
+  Future<T> _provided<T extends StateStreamableSource<Object?>>() async {
+    final provider = await _element((widget) => widget is BlocProvider<T>);
+    T? found;
+    void visit(Element element) {
+      if (found != null) return;
+      try {
+        found = element.read<T>();
+      } on ProviderNotFoundException {
+        // Still above the provider's scope.
+        element.visitChildren(visit);
+      }
+    }
+
+    provider.visitChildren(visit);
+    return found ?? (throw StateError('No $T below its provider'));
+  }
+
+  /// [page]'s vertical list scrolled to its end, once its cards have
+  /// loaded, so the last one (Today's Recovery) shows whole above the tab
+  /// bar.
+  static Future<void> _toEnd(Element page) async {
+    final list = _first(
+      page,
+      (element) =>
+          element is StatefulElement &&
+          element.state is ScrollableState &&
+          (element.state as ScrollableState).position.axis == Axis.vertical,
+    );
+    if (list == null) throw StateError('No list on the page');
+    final position =
+        ((list as StatefulElement).state as ScrollableState).position;
+    await Future<void>.delayed(const Duration(seconds: 2));
+    position.jumpTo(position.maxScrollExtent);
+  }
+
+  /// The first element under [root] passing [test], depth first.
+  static Element? _first(Element root, bool Function(Element element) test) {
+    Element? found;
+    void visit(Element element) {
+      if (found != null) return;
+      if (test(element)) {
+        found = element;
+      } else {
+        element.visitChildren(visit);
+      }
+    }
+
+    root.visitChildren(visit);
+    return found;
+  }
+
+  /// The first element in the tree whose widget passes [test], once a
+  /// frame has built one.
+  Future<Element> _element(bool Function(Widget widget) test) async {
+    final waited = Stopwatch()..start();
+    while (true) {
+      await WidgetsBinding.instance.endOfFrame;
+      final root = WidgetsBinding.instance.rootElement;
+      final found = root == null
+          ? null
+          : _first(root, (element) => test(element.widget));
+      if (found case final element?) return element;
+      if (waited.elapsed > _timeout) throw StateError('Not on screen');
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    }
+  }
+}
