@@ -46,29 +46,6 @@ void main() {
     });
   });
 
-  group('lockDelay', () {
-    final now = DateTime(2026, 12, 16, 9, 41);
-
-    test('waits so the rest has 55 s left once captured', () {
-      final delay = lockDelay(now.add(const Duration(seconds: 150)), now);
-      expect(delay, const Duration(seconds: 89));
-      final captured = now.add(delay).add(lockSettle);
-      expect(
-        now.add(const Duration(seconds: 150)).difference(captured),
-        lockRestLeft,
-      );
-      expect(lockRestLeft, lessThan(const Duration(minutes: 1)));
-    });
-
-    test('a short rest is locked at once', () {
-      expect(
-        lockDelay(now.add(const Duration(seconds: 45)), now),
-        Duration.zero,
-      );
-      expect(lockDelay(now, now), Duration.zero);
-    });
-  });
-
   group('runCapture', () {
     late _MockScreens screens;
     late _MockHandshake host;
@@ -81,7 +58,10 @@ void main() {
       wait: (duration) async => waits.add(duration),
     );
 
-    setUpAll(() => registerFallbackValue(Shot.plan));
+    setUpAll(() {
+      registerFallbackValue(Shot.plan);
+      registerFallbackValue(DateTime(2026));
+    });
 
     setUp(() {
       screens = _MockScreens();
@@ -89,8 +69,9 @@ void main() {
       waits = [];
       when(() => screens.signedInUid()).thenAnswer((_) async => 'u1');
       when(() => screens.prepare()).thenAnswer((_) async {});
-      when(() => screens.show(any())).thenAnswer((_) async {});
+      when(() => screens.show(any())).thenAnswer((_) async => null);
       when(() => host.writeUid(any())).thenAnswer((_) async {});
+      when(() => host.writeRestEnd(any())).thenAnswer((_) async {});
       when(() => host.request(any())).thenAnswer((_) async {});
       when(() => host.fail(any())).thenAnswer((_) async {});
     });
@@ -108,6 +89,18 @@ void main() {
       ]);
       expect(waits, [Shot.plan.settle, Shot.today.settle]);
       verifyNever(() => host.fail(any()));
+    });
+
+    test('the lock screen hands the host its rest end first', () async {
+      final end = DateTime(2026, 12, 16, 9, 44);
+      when(() => screens.show(Shot.lock)).thenAnswer((_) async => end);
+      await run('lock');
+      verifyInOrder([
+        () => screens.show(Shot.lock),
+        () => host.writeRestEnd(end),
+        () => host.request('lock'),
+      ]);
+      verifyNever(() => host.writeRestEnd(any(that: isNot(end))));
     });
 
     test('a failure is told to the host and stops the run', () async {

@@ -50,6 +50,9 @@ SCREENS = {
     'lock': dict(capture='lock', full=True, card=[35, 947, 686, 1214], width=350, radius=36),
 }
 
+# Headlines whose breaks the owner approved; the others are balanced, so no
+# line is left with one word.
+OWN_BREAKS = {'benchm', 'strength', 'sets'}
 RTL = {'ar', 'he'}
 HTML_LANG = {'pt': 'pt-BR', 'zh-Hant': 'zh-Hant-TW', 'zh-Hans': 'zh-Hans-CN'}
 # Fonts for the scripts Geist lacks; Geist keeps the Latin parts (3D, 1RM, digits).
@@ -59,6 +62,10 @@ SCRIPT_FONT = {
     'ar': '"Geeza Pro"', 'he': '"Arial Hebrew"', 'th': '"Sukhumvit Set",Thonburi',
     'hi': '"Kohinoor Devanagari"',
 }
+
+
+def cap_class(scr):
+    return 'cap' if scr in OWN_BREAKS else 'cap bal'
 
 
 def font_stack(lang):
@@ -203,7 +210,7 @@ def stage(lang, scr, caps, work, caption, overrides):
     rtl = lang in RTL
     head, sub = caption[scr]
     pill = f'<span class="pill">{caption["premium"]}</span>' if spec.get('premium') else ''
-    html = f'<div class="cap"{" dir=rtl" if rtl else ""}><h3>{head}</h3><div class="sub">{sub}</div>{pill}</div>'
+    html = f'<div class="{cap_class(scr)}"{" dir=rtl" if rtl else ""}><h3>{head}</h3><div class="sub">{sub}</div>{pill}</div>'
     x, y, w = spec.get('phone', PHONE)
     if rtl:
         x = 390 - x - w
@@ -252,6 +259,7 @@ html[lang=ja] .cap{{word-break:auto-phrase}}
 .cap{{position:absolute;left:28px;right:28px;top:40px;z-index:6;color:#fff}}
 .cap[dir=rtl]{{text-align:right}}
 .cap h3{{margin:0;font-size:31px;line-height:1.08;letter-spacing:-.02em;font-weight:700}}
+.cap.bal h3{{text-wrap:balance}}
 .cap[dir=rtl] h3,html[lang=th] .cap h3,html[lang=hi] .cap h3{{letter-spacing:0;line-height:1.2}}
 .cap .sub{{margin-top:8px;font-size:15px;line-height:1.3;color:#AEB8C6}}
 .pill{{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid #AEB8C6;color:#AEB8C6}}

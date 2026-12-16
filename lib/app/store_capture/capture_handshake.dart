@@ -13,19 +13,25 @@ class CaptureHandshake {
   CaptureHandshake(
     this.dir, {
     this.poll = const Duration(milliseconds: 250),
-    this.timeout = const Duration(minutes: 5),
+    this.timeout = const Duration(minutes: 15),
   });
 
   final Directory dir;
   final Duration poll;
 
-  /// How long a request waits for the host.
+  /// How long a request waits for the host: the lock screen's waits for
+  /// the device to be locked by hand and for the rest to run down.
   final Duration timeout;
 
   File get _shot => File('${dir.path}/shot');
 
   /// For the host's seed.
   Future<void> writeUid(String uid) => _write('uid', uid);
+
+  /// When the running rest ends, in seconds since the epoch, for the host
+  /// to time the lock screen's capture.
+  Future<void> writeRestEnd(DateTime endsAt) =>
+      _write('rest_end', '${endsAt.millisecondsSinceEpoch ~/ 1000}');
 
   /// Asks the host for [name] and waits for its answer.
   Future<void> request(String name) async {

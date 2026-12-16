@@ -97,7 +97,7 @@ class AppCapture implements CaptureScreens {
   }
 
   @override
-  Future<void> show(Shot shot) async {
+  Future<DateTime?> show(Shot shot) async {
     switch (shot) {
       case Shot.plan:
         sl<OnboardingObstacle>().value = Obstacle.dontKnowWhat;
@@ -125,14 +125,14 @@ class AppCapture implements CaptureScreens {
       case Shot.programs:
         _router.go(Routes.catalogue);
       case Shot.lock:
-        await _restRunning();
+        return _restRunning();
     }
+    return null;
   }
 
   /// Today's program day started, its first exercise's two warm-ups and
-  /// first working set logged, and the rest after it running down to
-  /// [lockDelay].
-  Future<void> _restRunning() async {
+  /// first working set logged; the end of the rest after it.
+  Future<DateTime> _restRunning() async {
     _router.go(Routes.today);
     final programs = await _until(
       sl<ProgramListCubit>(),
@@ -156,7 +156,7 @@ class AppCapture implements CaptureScreens {
       workout.toggleDone((exercise: working.exercise, set: set));
     }
     final rested = await _until(workout, (s) => s.rest?.after == working);
-    await Future<void>.delayed(lockDelay(rested.rest!.endsAt, DateTime.now()));
+    return rested.rest!.endsAt;
   }
 
   Future<S> _until<S>(BlocBase<S> cubit, bool Function(S) test) async =>

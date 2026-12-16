@@ -41,6 +41,13 @@ void main() {
     expect(file('uid.part').existsSync(), isFalse);
   });
 
+  test('writes the rest end in whole seconds since the epoch', () async {
+    await handshake.writeRestEnd(
+      DateTime.fromMillisecondsSinceEpoch(1797500000999, isUtc: true),
+    );
+    expect(file('rest_end').readAsStringSync(), '1797500000');
+  });
+
   test('a request waits for the host to answer its name', () async {
     var answered = false;
     final request = handshake.request('today').then((_) => answered = true);

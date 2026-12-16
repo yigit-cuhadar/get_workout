@@ -34,24 +34,25 @@ to left; the scripts Geist lacks use macOS's fonts (`compose.py`
 The debug build (`flutter build ios --simulator --debug`) serves every
 language: its fake store grants Premium, and only a debug build has the
 capture mode. Once per simulator: set a dark navy Color wallpaper for the
-lock screen (Settings › Wallpaper; the set's 8B look) and allow the
-terminal under Accessibility, so `capture.sh` can lock through the
-Simulator menu. The first lock after an install asks to allow the app's
-Live Activities: tap Allow once.
+lock screen (Settings › Wallpaper; the set's 8B look).
 
 1. `SIM=<udid> tool/store/capture.sh --install <lang>...` (or `all`): a
    reboot when the language changes, the capture mode, the seed when the
-   app asks for it (`prep_user.sh`), then each shot. About 5–6 minutes a
-   language, mostly the debug start and the lock's wait for the rest
-   timer to pass under 1:00. `--shots a,b` takes some shots only.
+   app asks for it (`prep_user.sh`), then each shot; the lock screens
+   follow as a group of their own, every language again. At each lock the
+   script waits: press LOCK with the simulator tool, then `touch
+   build/store/locked`; it captures once the program's real rest is under
+   1:00. Tap Allow on the first lock's Live Activities question, once.
+   About 5–6 minutes a language, the lock's wait for the rest included.
+   `--shots a,b` takes some shots only.
 2. `python3 tool/store/compose.py <lang>` and check all eight on a contact
    sheet: a card that is not on its source, a tip or a dialog in view. A
    wrong card box goes into `crops.json`.
 3. `python3 tool/store/feature.py <lang>` for the Play feature graphic.
 
 Untried on the simulator yet: the capture mode as a whole, its lock step
-(cmd-L, cmd-shift-H) and Today scrolled so Recovery shows whole. Until a
-language has new captures its old set stays as it is.
+and Today scrolled so Recovery shows whole. Until a language has new
+captures its old set stays as it is.
 
 ## iPhone Duo
 

@@ -10,10 +10,13 @@
 # --shots takes the names of SHOTS below; all of them by default.
 #
 # One guest serves every language: the first run starts it, later ones
-# reseed it. The lock screen is captured last: Device > Lock in the Simulator
-# app (cmd-L), which needs this terminal allowed to control the computer
-# (System Settings > Privacy & Security > Accessibility). The first lock
-# after an install asks to allow the app's Live Activities, once.
+# reseed it. The lock screens are a group of their own, after every other
+# shot of every language: at each the script waits for whoever drives the
+# simulator to lock it (its LOCK button) and then create build/store/locked;
+# it captures once the rest timer is under a minute. The first lock after an
+# install asks to allow the app's Live Activities: tap Allow once. The next
+# language's reboot unlocks the device; for a rerun in the same language,
+# unlock it by hand.
 set -uo pipefail
 
 SIM=${SIM:?set SIM to the simulator UDID (LOCAL.md)}
@@ -22,12 +25,14 @@ ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 # Shot's order and file names in lib/app/store_capture/store_capture.dart.
 SHOTS="plan today progress volume strength exercise_bench exercises_chest programs lock"
 ALL_LANGS="en tr es de fr pt it ja ko zh-Hant pl nl ar he id vi th sv da nb cs ro uk hu zh-Hans ru ca hr sk el fi hi ms"
-# lockSettle in store_capture.dart: the app times the rest to it.
-LOCK_SETTLE=6
+# The lock screen is captured with this much rest left: under a minute,
+# above it the countdown shows "M:--".
+REST_LEFT=55
+LOCKED=$ROOT/build/store/locked
 # Seconds to wait for the app's next request: a debug start, or a seed.
 WAIT=300
 
-usage() { sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+usage() { sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 
 locale_of() {
   case $1 in
@@ -59,16 +64,13 @@ done
 for lang in "${langs[@]}"; do
   locale_of "$lang" >/dev/null || { echo "Unknown language $lang" >&2; exit 2; }
 done
-final=""
+# The shots asked for, lock aside: those come as a group of their own.
+shots="" lock=0
 for shot in $SHOTS; do
-  [[ $wanted == all || ,$wanted, == *,$shot,* ]] && final=$shot
+  [[ $wanted == all || ,$wanted, == *,$shot,* ]] || continue
+  if [[ $shot == lock ]]; then lock=1; else shots+=${shots:+,}$shot; fi
 done
-[[ -n $final ]] || { echo "No known shot in $wanted" >&2; exit 2; }
-
-simulator() {
-  osascript -e 'tell application "Simulator" to activate' -e 'delay 0.5' \
-    -e "tell application \"System Events\" to keystroke \"$1\" using $2"
-}
+[[ -n $shots || $lock == 1 ]] || { echo "No known shot in $wanted" >&2; exit 2; }
 
 set_language() {
   local current
@@ -96,32 +98,42 @@ next_request() {
   return 1
 }
 
+# The lock screen, once it is locked and the rest is under a minute.
+lock_shot() {
+  local out=$1 left
+  mkdir -p "$(dirname "$LOCKED")" && rm -f "$LOCKED"
+  echo "$lang: lock the simulator now (LOCK), then: touch $LOCKED"
+  until [[ -e $LOCKED ]]; do sleep 1; done
+  rm -f "$LOCKED"
+  left=$(($(cat "$dir/rest_end") - $(date +%s)))
+  ((left > 5)) || { echo "$lang: the rest ran out before the lock" >&2; return 1; }
+  ((left > REST_LEFT)) && sleep $((left - REST_LEFT))
+  xcrun simctl io "$SIM" screenshot "$out/lock.png" >/dev/null 2>&1
+}
+
+# capture <lang> <shots>: one launch in capture mode taking <shots>.
 capture() {
-  local lang=$1 out=$ROOT/store/screenshots/captures/$1 data name last=""
+  local lang=$1 asked=$2 out=$ROOT/store/screenshots/captures/$1 data name last="" final=${2##*,}
   mkdir -p "$out"
   set_language "$lang" || return 1
   data=$(xcrun simctl get_app_container "$SIM" "$APP_ID" data) || return 1
   dir=$data/Documents/store_capture
   rm -rf "$dir" && mkdir -p "$dir"
-  SIMCTL_CHILD_GW_STORE_CAPTURE=$wanted xcrun simctl launch \
+  SIMCTL_CHILD_GW_STORE_CAPTURE=$asked xcrun simctl launch \
     --terminate-running-process "$SIM" "$APP_ID" >/dev/null || return 1
   while :; do
     name=$(next_request) || { echo "$lang: no request from the app" >&2; return 1; }
     case $name in
       error*) echo "$lang: the app stopped: ${name#error }" >&2; return 1 ;;
       seed) "$ROOT/tool/store/prep_user.sh" "$(cat "$dir/uid")" || return 1 ;;
-      lock)
-        simulator l 'command down' || return 1
-        sleep "$LOCK_SETTLE"
-        xcrun simctl io "$SIM" screenshot "$out/lock.png" >/dev/null 2>&1 || return 1
-        simulator h '{command down, shift down}' ;;
+      lock) lock_shot "$out" || return 1 ;;
       *) xcrun simctl io "$SIM" screenshot "$out/$name.png" >/dev/null 2>&1 || return 1 ;;
     esac
     printf '%s\n' "$name" >"$dir/shot.part" && mv "$dir/shot.part" "$dir/shot"
     last=$name
     [[ $name == "$final" ]] && break
   done
-  echo "$lang: done"
+  echo "$lang: $asked done"
 }
 
 if ((install)); then
@@ -129,7 +141,10 @@ if ((install)); then
   xcrun simctl install "$SIM" "$ROOT/build/ios/iphonesimulator/Runner.app" || exit 1
 fi
 failed=()
-for lang in "${langs[@]}"; do
-  capture "$lang" || failed+=("$lang")
-done
+if [[ -n $shots ]]; then
+  for lang in "${langs[@]}"; do capture "$lang" "$shots" || failed+=("$lang"); done
+fi
+if ((lock)); then
+  for lang in "${langs[@]}"; do capture "$lang" lock || failed+=("$lang lock"); done
+fi
 ((${#failed[@]} == 0)) || { echo "Failed: ${failed[*]}" >&2; exit 1; }

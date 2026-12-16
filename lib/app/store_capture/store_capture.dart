@@ -51,21 +51,6 @@ List<Shot> parseShots(String value) {
   ];
 }
 
-/// How long the host waits after locking before it captures; the same in
-/// `tool/store/capture.sh`.
-const lockSettle = Duration(seconds: 6);
-
-/// The rest left when the lock screen is captured: under a minute, as above
-/// it the countdown shows "M:--".
-const lockRestLeft = Duration(seconds: 55);
-
-/// How long to wait, at [now], before asking for the lock screen with a
-/// rest ending at [restEndsAt], so [lockRestLeft] is left once captured.
-Duration lockDelay(DateTime restEndsAt, DateTime now) {
-  final delay = restEndsAt.difference(now) - lockRestLeft - lockSettle;
-  return delay.isNegative ? Duration.zero : delay;
-}
-
 /// What the app does for the capture.
 abstract interface class CaptureScreens {
   /// Waits for the signed-in user.
@@ -75,13 +60,14 @@ abstract interface class CaptureScreens {
   /// progress.
   Future<void> prepare();
 
-  /// Opens [shot]'s screen.
-  Future<void> show(Shot shot);
+  /// Opens [shot]'s screen. For [Shot.lock], a rest is running and its end
+  /// is returned: the host captures once it is under a minute away.
+  Future<DateTime?> show(Shot shot);
 }
 
 /// Takes the shots [request] asks for ([parseShots]): the uid for the
 /// host, the [seedRequest], then each shot shown, left to settle and asked
-/// of the host. A failure is told to the host, then rethrown.
+/// of the host, with the rest's end when the shot has one. A failure is told to the host, then rethrown.
 Future<void> runCapture(
   String request,
   CaptureScreens screens,
@@ -94,8 +80,9 @@ Future<void> runCapture(
     await host.request(seedRequest);
     await screens.prepare();
     for (final shot in shots) {
-      await screens.show(shot);
+      final restEndsAt = await screens.show(shot);
       await wait(shot.settle);
+      if (restEndsAt != null) await host.writeRestEnd(restEndsAt);
       await host.request(shot.file);
     }
   } on Object catch (error) {
