@@ -46,14 +46,8 @@ English); Profile › Appearance › Language overrides it.
 
 ## Countries
 
-Sold where an app language is the main language, both stores. en: US, GB, CA,
-AU, NZ, IE. tr: TR. es: ES, MX, AR, CO, CL, PE, EC, VE, GT, CR, PA, UY, PY,
-BO, DO, SV, HN, NI. de: DE, AT, CH, LU, LI. fr: FR, BE. pt: BR, PT. it: IT.
-ja: JP. ko: KR. zh-Hant: TW, HK, MO. pl: PL. nl: NL (BE has fr). ar: SA, AE,
-QA, KW, BH, OM, EG, JO, MA. he: IL. id: ID. vi: VN. th: TH. sv: SE. da: DK.
-nb: NO. cs: CZ. ro: RO, MD. uk: UA. hu: HU. The EU ones need Apple's trader
-status (EU DSA), whose address, phone and email are public on the App Store.
-- zh-Hans and ru are app languages, yet no reason to sell in mainland China
-  (ICP filing, Google services blocked) or Russia (no App Store payments).
-- The countries of ca, hr, sk, el, fi, hi and ms are not decided; none of
-  them is sold yet.
+Every App Store territory but mainland China (ICP filing, Google services
+blocked), new ones automatically, from 1.1.0's release on; Google Play the
+same at its production release. A country without a listing in its language
+shows the English one. The EU ones need Apple's trader status (EU DSA), whose
+address, phone and email are public on the App Store.

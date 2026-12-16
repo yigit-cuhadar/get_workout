@@ -15,8 +15,9 @@ has it.
 - **Features**: groups 1-16 are built and on main; content, functions and the
   admin panel are live on dev and prod.
 - **Next**:
-  1. Release 1.1.0 by hand once approved, then create the next version and
-     upload its screenshots (Open › Waits outside).
+  1. Release 1.1.0 by hand once approved and open the countries (Open ›
+     Waits outside); then the next version with the new screenshots and the 20
+     new listings (Open › An agent can do now).
   2. Once Google approves the closed test, its link goes to the 12 testers for
      14 days (Open › Waits on the owner).
 - **Waits on the owner**: the look at the two animation pages and the checks
@@ -53,9 +54,14 @@ App-wide decisions only.
   Chinese is Simplified (`zh-Hans`) or Traditional (`zh-Hant`) by the
   phone's script, else its region (TW, HK, MO Traditional). The app follows
   the phone's language; Profile › Appearance › Language overrides it.
-- **Countries**: sold where an app language is the main language, both stores,
-  but not mainland China or Russia (`spec/languages.md` › Countries); the EU
-  ones need Apple's trader status.
+- **Countries**: every App Store territory but mainland China, new ones
+  automatically, opened when 1.1.0 is released (the owner's call, for reach);
+  the EU ones need Apple's trader status. Google Play the same at its
+  production release (`spec/languages.md` › Countries).
+- **Store locales**: every locale Apple has, 50 in all. The 11 the app has no
+  language for (ten of South Asia, Slovenian) get store text only, say the app
+  is in English there and show the English screenshots. Screenshots are made
+  in every app language.
 - **Accounts**: starts as an anonymous Firebase user. Linking email, Google or
   Apple keeps the uid and data. Signing in to an *existing* account from a
   guest session discards guest data after a warning; no merge. Google sign-in
@@ -176,10 +182,22 @@ Everything still open, each item once; an item goes when done.
 - **forge_ui's `ChangeTag`, `UnitFigure` and `StatTile`** replaced the app's
   copies (Forge v0.121.0) and are not yet seen on the simulator: the change
   tag's text is a little darker.
-- **Italian's exercise-page screenshot** (`store/screenshots/it/`) shows the
-  tab "Come si esegue" clipped; the app says "Esecuzione" since 2026-12-15.
-  Retake it (`workflow/store-screenshots.md`) before the next version's store
-  content goes in.
+- **The next version's store content** (App Store Connect takes it only on an
+  editable version, so after 1.1.0):
+  - Screenshots: the redesigned set of eight is drawn and picked on branch
+    `store-shots-redesign` (its `workflow/store-screenshots.md` has the steps,
+    its `design/decisions.md` the picks). Left: run the capture on the
+    simulator, never tried yet, in every app language, looking for app bugs in
+    every raw capture (the owner's wish); compose, look, merge, upload with
+    `tools/asc_screenshots.py`. Capture after the first week of a month, or
+    the calendar shot is mostly empty.
+  - Listings not entered yet, with `tools/asc_listing.py`: ca, el, fi, hi, hr,
+    ms, ru, sk, zh-Hans and the 11 store-only locales (bn-BD, gu-IN, kn-IN,
+    ml-IN, mr-IN, or-IN, pa-IN, ta-IN, te-IN, ur-PK, sl-SI). The text is
+    machine-made, unread by a native.
+  - The new product page header and search image (a lineup of exercises, same
+    branch, `store/creative/`) as their own submission; today's approved ones
+    stay until then.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in `design/decisions.md`)
   are built on Forge v0.114.0 and checked on the iOS simulator; left: an
@@ -217,6 +235,15 @@ Everything still open, each item once; an item goes when done.
 - **BigQuery on dev**: once its first export lands, set the Analytics
   dataset's default table expiration to 425 days, as on prod.
 - **Events on Android** (`spec/analytics.md`): seen only on the iOS simulator.
+
+- **App Store reach, not started** (App Store Connect read menu by menu on
+  2026-12-16; everything else is filled): custom product pages per intent
+  (strength program, 3D exercise guide, gym log) tied to keywords; an in-app
+  event for January; an app preview video; offer codes; the win-back offers
+  promoted on the product page (`promotionIntent`); the subscriptions' names,
+  the same English one in every language; both subscriptions at group level 1,
+  so a switch is a crossgrade; Apple's new "Monthly with a 12-Month
+  Commitment". Ask the owner before any that costs or shows publicly.
 
 ### Waits on the owner
 
@@ -321,15 +348,18 @@ Everything still open, each item once; an item goes when done.
 ### Waits outside
 
 - **Featuring nomination** "GetWorkout 1.1: a fitting program, in 24
-  languages", sent to Apple: publishing three days after 1.1.0.
+  languages", sent to Apple with 7 January 2027 as its date. If 1.1.0 comes
+  out later, move the date through the API (the PATCH needs `"submitted":
+  true` beside it).
 - **App Review of 1.1.0** (sent 2026-12-12; manual release, no phased release;
   rejected 2026-12-15 under 3.1.2(c), the trial outshining the billed amount,
   and sent again with the paywall's prices fixed): with it, the second
   versions of the subscription group and both subscriptions (their
   descriptions in every language). Once approved, release it by hand for
-  everyone at once and add the countries of Decisions › Countries outside the
-  EU to the app (the EU waits on the trader status); Google Play gets the same
-  countries at its production release.
+  everyone at once, turn on every territory but mainland China and "available
+  in new territories" (Decisions › Countries), and read the availability back:
+  on GoodNight the website's confirm switched China on although its box was
+  empty.
 - **Apple's verification of the trader status** (EU DSA), sent by the owner
   2026-12-01, before the EU countries of Decisions › Countries: App Store
   Connect › Business › Complete Compliance Requirements, as a trader with the
@@ -346,13 +376,8 @@ Everything still open, each item once; an item goes when done.
 - **Google's review of the Play closed test** (sent 2026-12-01): the alpha
   rollout of 326 and the first App content declarations, store listing and
   store settings. Record the result here and in Now.
-- **App Review of the cancel-sheet retention message** (sent 2026-12-14, its
-  own submission; `spec/subscription-and-paywall.md` › Manage subscription).
-- **Creative assets and promoted subscriptions**
-  (`spec/subscription-and-paywall.md` › App Store listing), behind the two
-  reviews above: Apple takes no third submission while two are in review. Once
-  one ends, submit the draft holding `header.png` and `search.png` (Asset
-  Library). Once 1.1.0's subscription changes are approved, an agent uploads
+- **Promoted subscriptions** (`spec/subscription-and-paywall.md` › App Store
+  listing): once 1.1.0's subscription changes are approved, an agent uploads
   `promo_yearly.png` and `promo_monthly.png` as the subscriptions' images
   (`subscriptionImages`; refused while a change is pending review) and submits
   them with the two promoted purchases.
