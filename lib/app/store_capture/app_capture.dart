@@ -5,11 +5,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
+import 'package:forge_health/forge_health.dart';
 import 'package:forge_purchases/forge_purchases.dart';
 import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
 
-import '../../features/exercises/domain/vocabulary.dart';
 import '../../features/profile/domain/obstacle.dart';
 import '../../features/profile/presentation/profile_cubit.dart';
 import '../../features/programs/presentation/program_list_cubit.dart';
@@ -24,6 +24,7 @@ import '../../features/workout/presentation/rest_timer_cubit.dart';
 import '../../features/workout/presentation/start_workout.dart';
 import '../router.dart';
 import 'capture_handshake.dart';
+import 'capture_health.dart';
 import 'store_capture.dart';
 
 /// Takes the store screenshots with `tool/store/capture.sh` when the app
@@ -32,6 +33,10 @@ import 'store_capture.dart';
 Future<void> startStoreCapture(GoRouter router) async {
   final request = Platform.environment[storeCaptureVariable];
   if (request == null || request.isEmpty) return;
+  // Before any calendar asks for it.
+  final health = sl<HealthSteps>();
+  await sl.unregister<HealthSteps>();
+  sl.registerSingleton<HealthSteps>(CaptureHealth(health));
   final documents = await getApplicationDocumentsDirectory();
   try {
     await runCapture(
@@ -111,6 +116,8 @@ class AppCapture implements CaptureScreens {
         await _toEnd(await _element((widget) => widget is TodayPage));
       case Shot.progress:
         _router.go(Routes.progress);
+      case Shot.calendar:
+        _router.go(Routes.calendar);
       case Shot.volume:
         _router.go(Routes.volume);
       case Shot.strength:
@@ -120,10 +127,6 @@ class AppCapture implements CaptureScreens {
         );
       case Shot.exerciseBench:
         _router.go(Routes.exercise(_benchPress));
-      case Shot.exercisesChest:
-        _router.go(Routes.exerciseListOf(Muscle.pec));
-      case Shot.programs:
-        _router.go(Routes.catalogue);
       case Shot.lock:
         return _restRunning();
     }

@@ -23,8 +23,9 @@ weeks ending today: the onboarding answers (onboarding complete), an active
 copy of the ready-made "Upper/Lower 4-Day" program trained on today's
 weekday and the days 1, 3 and 4 after it (so today is a training day, its
 first), about 30 of its workouts with rising weights, the exercise stats
-rebuilt from them, weigh-ins and four measurement days, three cardio
-sessions and a few favourite exercises. No photos.
+rebuilt from them, weigh-ins and four measurement days, cardio on two
+rest days a week (but two days ago, the store capture's Apple Health ride)
+and a few favourite exercises. No photos.
 
 Every document it creates has an id starting with "$demoPrefix", so a new
 run replaces the last one's. Exercise stats are rebuilt from the demo

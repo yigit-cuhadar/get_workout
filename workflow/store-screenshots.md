@@ -2,13 +2,12 @@
 
 The eight 1320x2868 App Store and Google Play screenshots per language, as
 `design/canvas/store-screenshots-redesign.html` draws them (row 0 and the
-picks 5C, 6B, 7B, 8B). Order: benchm, strength, sets, library, plan, today,
-body, lock. The fourth is open: `library` (4A) is built; `programs` (4B)
-and `summary` (4C) are defined in `compose.py` and swap in by its `ORDER`.
+picks 4C, 5C, 6B, 7B, 8B). Order: benchm, strength, sets, calendar, plan,
+today, body, lock.
 
 | Path | Holds |
 |---|---|
-| `store/screenshots/captures/<lang>/` | Simulator captures, 1206x2622 (iPhone 17): `exercise_bench`, `strength`, `volume`, `exercises_chest`, `plan`, `today`, `progress`, `lock`, and `programs` for 4B |
+| `store/screenshots/captures/<lang>/` | Simulator captures, 1206x2622 (iPhone 17): `exercise_bench`, `strength`, `volume`, `calendar`, `plan`, `today`, `progress`, `lock` |
 | `store/screenshots/<lang>/` | The finished screenshots, `NN_<screen>.png` |
 | `tool/store/capture.sh` | The unattended captures: language, launch in capture mode, seed, every shot |
 | `lib/app/store_capture/` | The app's capture mode, debug builds only, started by `SIMCTL_CHILD_GW_STORE_CAPTURE` |
@@ -44,14 +43,17 @@ lock screen (Settings › Wallpaper; the set's 8B look).
    build/store/locked`; it captures once the program's real rest is under
    1:00. Tap Allow on the first lock's Live Activities question, once.
    About 5–6 minutes a language, the lock's wait for the rest included.
-   `--shots a,b` takes some shots only.
+   `--shots a,b` takes some shots only. The calendar's month fills up as
+   the month goes on: early in a month it holds mostly planned days. Its
+   Apple Health ride is the capture mode's own (`lib/app/store_capture/capture_health.dart`),
+   two days ago.
 2. `python3 tool/store/compose.py <lang>` and check all eight on a contact
    sheet: a card that is not on its source, a tip or a dialog in view. A
    wrong card box goes into `crops.json`.
 3. `python3 tool/store/feature.py <lang>` for the Play feature graphic.
 
-Untried on the simulator yet: the capture mode as a whole, its lock step
-and Today scrolled so Recovery shows whole. Until a language has new
+Untried on the simulator yet: the capture mode as a whole, its lock step,
+Today scrolled so Recovery shows whole and the calendar's two cards. Until a language has new
 captures its old set stays as it is.
 
 ## iPhone Duo

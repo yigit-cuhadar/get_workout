@@ -9,7 +9,8 @@ Geist lacks. Procedure: workflow/store-screenshots.md.
 
 Every enlarged card is centred on its source and covers it. Its box is found
 in the capture (text length moves it per language); crops.json overrides a
-box per language and screen, in the 720-wide status-bar-free capture space.
+box per language and screen (`<screen>.<n>` for the nth of several cards),
+in the 720-wide status-bar-free capture space.
 """
 import json, os, re, subprocess, sys
 from PIL import Image
@@ -25,24 +26,20 @@ SB_720 = CAP_SB * 720 / CAP_W  # the status bar's height in 720 space
 PAGE = (241, 243, 246)  # the app's page ground behind cards
 PHONE = (62, 220, 266)  # x, y, width on the 390-wide stage
 
-# The fourth place is open: library, programs or summary.
-ORDER = ['benchm', 'strength', 'sets', 'library', 'plan', 'today', 'body', 'lock']
+ORDER = ['benchm', 'strength', 'sets', 'calendar', 'plan', 'today', 'body', 'lock']
 
 # capture: the file in CAPS. card: where the enlarged card's source is, as
 # ('find', anchor y) for a white card found around that row, ('plan',) for the
-# plan page's dark header, or a fixed box; width: the card's width on the
-# stage; figs: (figure, left, top, height) on the stage, drawn over the phone.
+# plan page's dark header, ('month',) and ('week',) for the calendar's month
+# and this week's list, or a fixed box; width: the card's width on the
+# stage; cards: several such cards, top to bottom; figs: (figure, left, top,
+# height) on the stage, drawn over the phone.
 SCREENS = {
     'benchm': dict(capture='exercise_bench', blank=(192, 756), glow=(590, 90, .28),
                    figs=[('bench_elbows_full', -6, 350, 291)]),
     'strength': dict(capture='strength', card=('find', 536), width=330, premium=True),
     'sets': dict(capture='volume', bare=True, glow=(610, 70, .25), figs=[('volume_front', 94, 292, 365)]),
-    'library': dict(capture='exercises_chest', phone=(112, 220, 266), glow=(748, 90, .26),
-                    figs=[('body_chest', -14, 292, 500)]),
-    'programs': dict(capture='programs', premium=True, glow=(752, 90, .26),
-                     figs=[('lineup_back_squat', -8, 632, 176), ('program_goblet_squat', 282, 604, 206),
-                           ('program_push_up', 96, 748, 76)]),
-    'summary': dict(capture='summary', card=('find', 815), width=350),
+    'calendar': dict(capture='calendar', cards=[dict(card=('month',), width=360), dict(card=('week',), width=320)]),
     'plan': dict(capture='plan', card=('plan',), width=370, dark=True,
                  style='outline:1px solid rgba(255,255,255,.16);outline-offset:-1px'),
     'today': dict(capture='today', card=('find', 950), width=350, premium=True),
@@ -126,6 +123,58 @@ def find_card(im, anchor):
     return [28, top - 8, 692, last + 2], first - top
 
 
+def bands(y0, y1, test):
+    """The runs of rows from y0 to y1 (both included) passing test, as
+    (first, last)."""
+    out, start = [], None
+    for y in range(y0, y1 + 2):
+        if y <= y1 and test(y):
+            start = y if start is None else start
+        elif start is not None:
+            out.append((start, y - 1))
+            start = None
+    return out
+
+
+def calendar_boxes(im):
+    """The calendar's month card without its legend (which names the missed
+    mark), and this week's list cut under its last whole row above the tab
+    bar, at most three; both found whichever day starts the week and in
+    either direction."""
+    px, tab = im.load(), tab_top(im.load(), im.height)
+    white = lambda y: min(px[40, y]) >= 245
+    ink = lambda y: any(min(px[x, y]) < 235 for x in range(60, 660, 2))
+    # A divider crosses the card; no line of text does.
+    line = lambda y: sum(min(px[x, y]) < 240 for x in range(60, 660, 4)) > 135
+    month = None
+    for top, bottom in bands(0, tab - 1, white):
+        if bottom - top > 300:  # the month selector above it is a short card
+            month = top, bottom
+            break
+    if month is None:
+        raise SystemExit('no month card')
+    rows = bands(*month, ink)
+    weeks = [b for b in rows if b[1] - b[0] >= 40]  # day circles; the legend is short
+    after = [b for b in rows if b[0] > weeks[-1][1]]
+    cut = (weeks[-1][1] + after[0][0]) // 2 if after else month[1] + 8
+    month_box = [28, month[0] - 8, 692, cut]
+    # The list: the first tall white stretch below the filter and the
+    # section label, dividers and all.
+    on_card = lambda y: white(y) or line(y)
+    for top, bottom in bands(month[1] + 1, tab - 1, on_card):
+        if bottom - top >= 75:
+            break
+    else:
+        raise SystemExit('no list under the month')
+    dividers = [a for a, _ in bands(top, bottom, line)]
+    ends = [d for d in dividers if d < tab - 3][:3]
+    if bottom < tab - 3 and len(ends) < 3:
+        return month_box, [28, top - 8, 692, bottom + 8]
+    if not ends:
+        raise SystemExit('no whole row of the list above the tab bar')
+    return month_box, [28, top - 8, 692, ends[-1]]
+
+
 def plan_header(im):
     """The plan page's dark header: its height follows how each language wraps."""
     px = im.load()
@@ -200,7 +249,7 @@ def card(g, src, box, extra, spec):
     left = sx + (cx2 - cx) * g['ks'] / 2 - w / 2
     top = sy + (cy2 - cy + extra) * g['ks'] / 2 - h / 2
     r = spec.get('radius', 36) * k
-    return top, (f'<div class="crop" style="left:{left}px;top:{top}px;width:{w}px;height:{h}px;border-radius:{r}px;{spec.get("style", "")}">'
+    return top, top + h, (f'<div class="crop" style="left:{left}px;top:{top}px;width:{w}px;height:{h}px;border-radius:{r}px;{spec.get("style", "")}">'
                  f'<div style="height:{(cy2 - cy) * k}px;background:url(file://{src}) {-cx * k}px {-(cy + off) * k}px/{720 * k}px auto no-repeat">'
                  f'</div></div>')
 
@@ -218,15 +267,29 @@ def stage(lang, scr, caps, work, caption, overrides):
     src, top = screen_image(caps, work, scr, spec)
     html += phone(g, src, top, spec, rtl)
     tops = [g['y']]
-    if 'card' in spec:
-        box, extra = spec['card'], 0
-        if scr in overrides:
-            box = overrides[scr]
+    cards = spec.get('cards') or ([spec] if 'card' in spec else [])
+    im720 = to720(load(caps, spec['capture'])) if cards else None
+    found = []
+    for i, c in enumerate(cards):
+        box, extra = c['card'], 0
+        key = scr if len(cards) == 1 else f'{scr}.{i}'
+        if key in overrides:
+            box = overrides[key]
         elif box[0] == 'plan':
-            box = plan_header(to720(load(caps, spec['capture'])))
+            box = plan_header(im720)
         elif box[0] == 'find':
-            box, extra = find_card(to720(load(caps, spec['capture'])), box[1])
-        t, h = card(g, src, box, extra, spec)
+            box, extra = find_card(im720, box[1])
+        elif box[0] in ('month', 'week'):
+            box = calendar_boxes(im720)[box[0] == 'week']
+        found.append((box, extra, {**spec, **c}))
+    # Cards a step narrower until each clears the one above it.
+    for shrink in [1 - i / 100 for i in range(0, 16)]:
+        made = [card(g, src, box, extra, {**c, 'width': c['width'] * shrink}) for box, extra, c in found]
+        if all(b[0] >= a[1] + 8 for a, b in zip(made, made[1:])):
+            break
+    else:
+        print(f'warning: {scr} cards overlap', file=sys.stderr)
+    for t, _, h in made:
         tops.append(t)
         html += h
     if 'glow' in spec:

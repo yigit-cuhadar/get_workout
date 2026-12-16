@@ -1,8 +1,6 @@
-// Draws the store figures that are not a mistake or the volume body: the
-// exercise lineup of the product page header and search image, the programs
-// shot's figures and the body with the chest picked for the Exercises shot. The app's own
-// ModelViewer in the app's colours, on a transparent background, trimmed to
-// the figure.
+// Draws the exercise lineup of the product page header and search image:
+// the app's own ModelViewer in the app's colours, on a transparent
+// background, trimmed to the figure.
 //   RENDER_FIGURES=tool/store/figures flutter test tool/store/render_figures_test.dart
 // Without RENDER_FIGURES the test is skipped, so CI's `flutter test` does not
 // draw.
@@ -21,15 +19,12 @@ import 'package:get_workout/features/exercises/domain/muscle_meshes.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 
 /// Exercise figure: file name → (exercise, point in the loop, degrees added
-/// to the recipe's own view, camera zoom). The lineup stands in the product
-/// page header and search image; the program figures in the programs shot.
+/// to the recipe's own view, camera zoom).
 const _exercises = {
   'lineup_overhead_press': ('ex_overhead_press', 0.5, 0.0, 1.35),
   'lineup_band_lateral_raise': ('ex_band_lateral_raise', 0.5, 0.0, 1.35),
   'lineup_back_squat': ('ex_barbell_back_squat', 0.5, 30.0, 1.35),
   'lineup_deadlift': ('ex_barbell_deadlift', 0.5, 30.0, 1.35),
-  'program_goblet_squat': ('ex_goblet_squat', 0.5, 30.0, 0.95),
-  'program_push_up': ('ex_push_up', 0.3, 30.0, 0.95),
 };
 
 // The app's light palette (forge_preset, app/theme.dart).
@@ -108,14 +103,6 @@ void main() {
           ),
         );
       }
-
-      // Turned a little, as the Exercises tab's body is when it is dragged.
-      tester.view
-        ..physicalSize = const Size(300 * 8, 500 * 8)
-        ..devicePixelRatio = 8;
-      await _shoot(tester, '$out/body_chest.png', body, null, {
-        for (final mesh in Muscle.pec.meshNames) mesh: _main,
-      }, ModelViewerController(yaw: -0.55, pitch: 0.08, zoom: 1.9));
     },
     skip: out == null,
     timeout: const Timeout(Duration(minutes: 10)),
@@ -145,7 +132,7 @@ Future<void> _shoot(
   WidgetTester tester,
   String path,
   Model3D model,
-  ModelMotion? motion,
+  ModelMotion motion,
   Map<String, Color> colors,
   ModelViewerController camera,
 ) async {

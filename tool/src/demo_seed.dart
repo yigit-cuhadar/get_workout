@@ -46,8 +46,10 @@ Map<int, int> demoSchedule(CalendarDate today) => {
 /// How long ago the program was started.
 const demoDays = 56;
 
-/// Program sessions left out, by position, so the history is not perfect.
-const skippedSessions = {6, 21};
+/// Program sessions left out, by position, so the history is not perfect:
+/// an Upper 2 and a Lower 1 of the first two weeks, before the dates any
+/// month showing today can hold, so this month's calendar has none.
+const skippedSessions = {2, 5};
 
 const demoFavorites = [
   'ex_barbell_bench_press',
@@ -461,34 +463,40 @@ List<BodyEntry> bodyEntries({
   ];
 }
 
-/// Three sessions on the last rest days two and five days after a week's
-/// Upper 1 ([demoSchedule]) in the two weeks before [today].
+/// Days before today left free of cardio: the store capture's Apple Health
+/// ride (`lib/app/store_capture/capture_health.dart`) is on it.
+const healthRideDaysAgo = 2;
+
+/// A session on each rest day two and five days after a week's Upper 1
+/// ([demoSchedule]) over the [demoDays] before [today], but the one
+/// [healthRideDaysAgo]; walks, rides and runs in turn.
 List<CardioSession> cardioSessions(CalendarDate today) {
   final restDays = {today.addDays(2).weekday, today.addDays(5).weekday};
   final dates = [
-    for (var d = 14; d >= 1; d--)
+    for (var d = demoDays; d >= 1; d--)
       if (today.addDays(-d) case final date
-          when restDays.contains(date.weekday))
+          when d != healthRideDaysAgo && restDays.contains(date.weekday))
         date,
   ];
   final lateDay = today.addDays(5).weekday;
-  final picked = dates.sublist(math.max(0, dates.length - 3));
-  final kinds = [
+  const kinds = [
     (CardioType.treadmillWalk, 35, 3.2, 270, 118, 8.0),
     (CardioType.stationaryBike, 30, 12.4, 260, 126, null),
     (CardioType.outdoorRun, 28, 5.0, 380, 149, null),
   ];
   return [
-    for (final (i, date) in picked.indexed)
+    for (final (i, date) in dates.indexed)
       () {
-        final (type, minutes, km, kcal, hr, incline) = kinds[i];
+        final (type, minutes, km, kcal, hr, incline) = kinds[i % kinds.length];
+        // A little more each time round.
+        final round = i ~/ kinds.length;
         return CardioSession(
-          id: '${demoPrefix}c${i + 1}',
+          id: '${demoPrefix}c${(i + 1).toString().padLeft(2, '0')}',
           type: type,
           date: date.weekday == lateDay ? _at(date, 10, 30) : _at(date, 7, 15),
-          duration: Duration(minutes: minutes),
-          distanceKm: km,
-          calories: kcal,
+          duration: Duration(minutes: minutes + round),
+          distanceKm: _round(km * (1 + round / 40), 0.1),
+          calories: kcal + 8 * round,
           avgHeartRate: hr,
           incline: incline,
         );

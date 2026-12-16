@@ -5,6 +5,8 @@ import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_workout/features/body/data/firestore_body_repository.dart';
 import 'package:get_workout/features/body/domain/entry_body_fat.dart';
+import 'package:get_workout/features/calendar/domain/calendar_days.dart';
+import 'package:get_workout/features/calendar/domain/calendar_month.dart';
 import 'package:get_workout/features/cardio/data/firestore_cardio_repository.dart';
 import 'package:get_workout/features/exercises/data/firestore_user_library_repository.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
@@ -114,7 +116,7 @@ void main() {
     });
 
     test('weigh-ins every few days from 85.5 to 82 kg, four measurement '
-        'days, cardio on rest days in the last two weeks', () {
+        'days, cardio on two rest days a week', () {
       final entries = seed.bodyEntries;
       expect(entries.first.weightKg, 85.5);
       expect(entries.last.weightKg, 82.0);
@@ -125,11 +127,50 @@ void main() {
         expect(e.weightKg, isNotNull);
         expect(e.measurements.keys, containsAll(bodyFatMeasurements(Sex.male)));
       }
-      expect(seed.cardio, hasLength(3));
+      expect(seed.cardio, hasLength(15));
       for (final c in seed.cardio) {
         final date = CalendarDate.of(c.date);
         expect(demoSchedule(today).containsKey(date.weekday), isFalse);
-        expect(today.daysSince(date), inInclusiveRange(1, 14));
+        expect(today.daysSince(date), inInclusiveRange(1, demoDays));
+      }
+    });
+
+    test("today's month has every training day before today done, cardio "
+        "on two rest days a week but the health ride's, today planned and "
+        'nothing missed, on any date', () {
+      for (var d = 0; d < 62; d++) {
+        final day = CalendarDate(2026, 11, 1).addDays(d);
+        final s = seedOn(day);
+        final range = monthRange(day);
+        final entries = calendarEntries(
+          from: range.from,
+          to: range.to,
+          today: day,
+          workouts: s.workouts,
+          cardio: s.cardio,
+          active: s.active,
+          program: s.program,
+        );
+        final schedule = demoSchedule(day);
+        final restDay = day.addDays(6).weekday;
+        for (
+          var date = range.from;
+          date.isBefore(day);
+          date = date.addDays(1)
+        ) {
+          expect(
+            calendarMarks(entries[date] ?? const []),
+            schedule.containsKey(date.weekday)
+                ? [CalendarMark.workout]
+                : date.weekday == restDay ||
+                      day.daysSince(date) == healthRideDaysAgo
+                ? isEmpty
+                : [CalendarMark.cardio],
+            reason: '$date on $day',
+          );
+        }
+        expect(calendarMarks(entries[day]!), [CalendarMark.planned]);
+        expect(monthCounts(day, (date) => entries[date] ?? []).missed, 0);
       }
     });
   });

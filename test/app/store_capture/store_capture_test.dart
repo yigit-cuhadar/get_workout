@@ -20,9 +20,9 @@ void main() {
         Shot.today,
         Shot.lock,
       ]);
-      expect(parseShots('exercise_bench,exercises_chest'), [
+      expect(parseShots('exercise_bench,calendar'), [
+        Shot.calendar,
         Shot.exerciseBench,
-        Shot.exercisesChest,
       ]);
     });
 
@@ -36,11 +36,10 @@ void main() {
         'plan',
         'today',
         'progress',
+        'calendar',
         'volume',
         'strength',
         'exercise_bench',
-        'exercises_chest',
-        'programs',
         'lock',
       ]);
     });

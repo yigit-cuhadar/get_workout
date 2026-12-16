@@ -23,7 +23,7 @@ SIM=${SIM:?set SIM to the simulator UDID (LOCAL.md)}
 APP_ID=com.getworkout.app
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 # Shot's order and file names in lib/app/store_capture/store_capture.dart.
-SHOTS="plan today progress volume strength exercise_bench exercises_chest programs lock"
+SHOTS="plan today progress calendar volume strength exercise_bench lock"
 ALL_LANGS="en tr es de fr pt it ja ko zh-Hant pl nl ar he id vi th sv da nb cs ro uk hu zh-Hans ru ca hr sk el fi hi ms"
 # The lock screen is captured with this much rest left: under a minute,
 # above it the countdown shows "M:--".

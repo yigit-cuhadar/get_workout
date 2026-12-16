@@ -15,11 +15,10 @@ enum Shot {
   plan('plan', Duration(seconds: 7)),
   today('today', Duration(seconds: 4)),
   progress('progress', Duration(seconds: 4)),
+  calendar('calendar', Duration(seconds: 5)),
   volume('volume', Duration(seconds: 4)),
   strength('strength', Duration(seconds: 4)),
   exerciseBench('exercise_bench', Duration(seconds: 6)),
-  exercisesChest('exercises_chest', Duration(seconds: 6)),
-  programs('programs', Duration(seconds: 4)),
   lock('lock', Duration.zero);
 
   const Shot(this.file, this.settle);
@@ -67,7 +66,8 @@ abstract interface class CaptureScreens {
 
 /// Takes the shots [request] asks for ([parseShots]): the uid for the
 /// host, the [seedRequest], then each shot shown, left to settle and asked
-/// of the host, with the rest's end when the shot has one. A failure is told to the host, then rethrown.
+/// of the host, with the rest's end when the shot has one. A failure is
+/// told to the host, then rethrown.
 Future<void> runCapture(
   String request,
   CaptureScreens screens,
