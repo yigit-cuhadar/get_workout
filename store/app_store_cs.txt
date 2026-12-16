@@ -22,6 +22,7 @@ Programy, celý pokrok, kotouče a kalkulačky
 WHAT'S NEW
 - Nový začátek: odpověz na deset otázek a dostaneš program, který sedí k tvému cíli, dnům a vybavení, rozvržený do tvého týdne.
 - Regenerace: na přední a zadní straně 3D těla uvidíš, které svaly jsou připravené, regenerují nebo jsou unavené.
+- 33 jazyků: GetWorkout teď mluví 33 jazyky, arabština a hebrejština zprava doleva.
 - Přehlednější obrazovky a spousta oprav v celé aplikaci.
 
 DESCRIPTION
@@ -54,3 +55,9 @@ GetWorkout Premium je automaticky obnovované předplatné s měsíčním a roč
 
 Zásady ochrany osobních údajů: https://getworkout-prod.web.app/privacy
 Podmínky použití: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

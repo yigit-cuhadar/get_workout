@@ -25,6 +25,7 @@ Ohjelmat, koko edistyminen, levyt ja laskurit
 WHAT'S NEW
 - Uusi alku: vastaa kymmeneen kysymykseen ja saat tavoitteeseesi, päiviisi ja välineisiisi sopivan ohjelman, jaettuna viikollesi.
 - Palautuminen: näe, mitkä lihakset ovat valmiita, palautumassa tai väsyneitä 3D-kehossa edestä ja takaa.
+- 33 kieltä: GetWorkout toimii nyt 33 kielellä, arabia ja heprea oikealta vasemmalle.
 - Selkeämmät näkymät ja monia korjauksia kaikkialla sovelluksessa.
 
 DESCRIPTION
@@ -57,3 +58,9 @@ GetWorkout Premium on automaattisesti uusiutuva tilaus, jossa on kuukausi- ja vu
 
 Privacy Policy: https://getworkout-prod.web.app/privacy
 Terms of Use: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

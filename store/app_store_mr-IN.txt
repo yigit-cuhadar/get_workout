@@ -28,6 +28,7 @@ SUBSCRIPTION DESCRIPTION
 WHAT'S NEW
 - नवी सुरुवात: दहा प्रश्नांची उत्तरे द्या आणि तुमचे ध्येय, तुमचे दिवस आणि तुमचे साहित्य यांना साजेसा, तुमच्या आठवड्यात मांडलेला प्रोग्राम मिळवा.
 - रिकव्हरी: 3D शरीराच्या पुढच्या आणि मागच्या बाजूवर पाहा कोणते स्नायू तयार आहेत, सावरत आहेत किंवा थकलेले आहेत.
+- 33 भाषा: GetWorkout आता 33 भाषांमध्ये, अरबी आणि हिब्रू उजवीकडून डावीकडे.
 - अधिक नीटनेटक्या स्क्रीन आणि संपूर्ण ॲपमध्ये अनेक दुरुस्त्या.
 
 DESCRIPTION
@@ -62,3 +63,9 @@ GetWorkout Premium हे आपोआप रिन्यू होणारे 
 
 गोपनीयता धोरण: https://getworkout-prod.web.app/privacy
 वापराच्या अटी: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

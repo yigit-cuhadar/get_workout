@@ -23,6 +23,7 @@ SUBSCRIPTION DESCRIPTION
 WHAT'S NEW
 - Новий старт: дай відповідь на десять питань і отримай програму під свою мету, дні та обладнання, розписану на твій тиждень.
 - Відновлення: дивись, які мʼязи готові, відновлюються чи втомлені, на 3D-моделі тіла спереду й ззаду.
+- 33 мови: GetWorkout тепер доступний 33 мовами, арабська та іврит — справа наліво.
 - Чистіші екрани та багато виправлень у всьому застосунку.
 
 DESCRIPTION
@@ -55,3 +56,9 @@ GetWorkout Premium — це підписка з автоматичним пон�
 
 Політика конфіденційності: https://getworkout-prod.web.app/privacy
 Умови використання: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

@@ -9,10 +9,10 @@ NAME
 GetWorkout - 健身计划与训练记录
 
 SUBTITLE
-力量训练与 3D 动作教学
+力量训练、3D 动作教学与肌肉恢复
 
 KEYWORDS
-增肌,减脂,撸铁,健身房,私教,教练,肌肉,卧推,深蹲,硬拉,哑铃,杠铃,壶铃,居家,自重,分化,健美,体脂,打卡,锻炼,塑形,运动,gym,fitness,workout
+增肌,减脂,撸铁,健身房,私教,教练,举铁,卧推,深蹲,硬拉,哑铃,杠铃,壶铃,居家,自重,分化,健美,体脂,打卡,锻炼,塑形,运动,gym,fitness,workout,力量举,体能
 
 PROMOTIONAL TEXT
 回答十个问题，就能得到适合你这一周的训练计划。每个动作都有 3D 演示，常见错误直接在模型上圈出来，看着你的力量一路增长。
@@ -23,6 +23,7 @@ SUBSCRIPTION DESCRIPTION
 WHAT'S NEW
 - 全新开始：回答十个问题，就能得到符合你的目标、训练天数和器材的训练计划，并排进你的一周。
 - 恢复：在 3D 人体的正面和背面，查看哪些肌群已经恢复、正在恢复或处于疲劳。
+- 支持 33 种语言：阿拉伯语和希伯来语从右向左显示。
 - 界面更清爽，并修复了 App 中的许多问题。
 
 DESCRIPTION
@@ -55,3 +56,9 @@ GetWorkout Premium 为自动续订的订阅服务，提供月度订阅和年度�
 
 隐私政策：https://getworkout-prod.web.app/privacy
 使用条款：https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

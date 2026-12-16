@@ -22,6 +22,7 @@ Programe, progres complet, discuri și calculatoare
 WHAT'S NEW
 - Un nou început: răspunde la zece întrebări și primești programul potrivit obiectivului, zilelor și echipamentului tău, așezat pe săptămâna ta.
 - Recuperare: vezi ce mușchi sunt gata, în recuperare sau obosiți, pe fața și spatele unui corp 3D.
+- 33 de limbi: GetWorkout vorbește acum 33 de limbi, araba și ebraica de la dreapta la stânga.
 - Ecrane mai clare și multe remedieri în toată aplicația.
 
 DESCRIPTION
@@ -54,3 +55,9 @@ GetWorkout Premium este un abonament cu reînnoire automată, cu un plan Lunar �
 
 Politica de confidențialitate: https://getworkout-prod.web.app/privacy
 Termeni de utilizare: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

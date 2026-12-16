@@ -5,13 +5,13 @@ The keywords repeat no word of the name or subtitle: the App Store already
 matches those.
 
 NAME
-GetWorkout: 筋トレ記録・フィットネス
+GetWorkout: 筋トレ記録・ジム・フィットネス
 
 SUBTITLE
-筋トレメニュー作成と3D種目解説
+筋トレメニュー作成と3D種目解説・回復マップ
 
 KEYWORDS
-ジム,ウエイト,トレーニング,筋肉,筋力,ベンチプレス,スクワット,デッドリフト,ダンベル,バーベル,プログラム,ワークアウト,ボディメイク,バルクアップ,宅トレ,自重,分割,ノート,ログ,コーチ
+体づくり,ウエイト,トレーニング,筋肉,筋力,ベンチプレス,スクワット,デッドリフト,ダンベル,バーベル,プログラム,ワークアウト,ボディメイク,バルクアップ,宅トレ,自重,分割,ノート,ログ,コーチ
 
 PROMOTIONAL TEXT
 10の質問に答えるだけで、あなたの1週間に合ったプログラムが完成。すべての種目を3Dで確認でき、よくあるミスはモデル上に赤い円で表示。伸びていく筋力をグラフで実感できます。
@@ -22,6 +22,7 @@ SUBSCRIPTION DESCRIPTION
 WHAT'S NEW
 - 新しいスタート：10の質問に答えるだけで、目標、トレーニングする曜日、使える器具に合ったプログラムが、1週間のスケジュールに組まれて届きます。
 - 回復：3D人体モデルの前面と背面で、どの筋肉が準備OKか、回復中か、疲労が大きいかをひと目で確認できます。
+- 33言語に対応：アラビア語とヘブライ語は右から左に表示されます。
 - 画面がより見やすくなり、アプリ全体で多くの不具合を修正しました。
 
 DESCRIPTION
@@ -54,3 +55,9 @@ GetWorkout Premiumは自動更新サブスクリプションで、月額プラ�
 
 プライバシーポリシー：https://getworkout-prod.web.app/privacy
 利用規約：https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

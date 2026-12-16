@@ -23,6 +23,7 @@ SUBSCRIPTION DESCRIPTION
 WHAT'S NEW
 - เริ่มต้นแบบใหม่: ตอบสิบคำถาม แล้วรับโปรแกรมที่เข้ากับเป้าหมาย วันฝึก และอุปกรณ์ของคุณ จัดวางไว้ในสัปดาห์ของคุณเรียบร้อย
 - การฟื้นตัว: ดูว่ากล้ามเนื้อส่วนไหนพร้อม กำลังฟื้นตัว หรือล้า บนร่างกาย 3D ทั้งด้านหน้าและด้านหลัง
+- 33 ภาษา: GetWorkout รองรับ 33 ภาษาแล้ว โดยภาษาอาหรับและฮีบรูแสดงจากขวาไปซ้าย
 - หน้าจอที่สะอาดตาขึ้น และแก้ไขปัญหามากมายทั่วทั้งแอป
 
 DESCRIPTION
@@ -55,3 +56,9 @@ GetWorkout Premium เป็นการสมัครรับแบบต่�
 
 นโยบายความเป็นส่วนตัว: https://getworkout-prod.web.app/privacy
 ข้อกำหนดการใช้งาน: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

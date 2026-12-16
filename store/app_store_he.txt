@@ -23,6 +23,7 @@ SUBSCRIPTION DESCRIPTION
 WHAT'S NEW
 - התחלה חדשה: עונים על עשר שאלות ומקבלים את התוכנית שמתאימה למטרה, לימים ולציוד שלך, פרוסה על פני השבוע.
 - התאוששות: רואים אילו שרירים מוכנים, בהתאוששות או עייפים, בחזית ובגב של גוף בתלת־ממד.
+- 33 שפות: GetWorkout זמין עכשיו ב-33 שפות, וערבית ועברית מימין לשמאל.
 - מסכים נקיים יותר ותיקונים רבים בכל האפליקציה.
 
 DESCRIPTION
@@ -55,3 +56,9 @@ GetWorkout Premium הוא מינוי שמתחדש אוטומטית, עם מסל�
 
 מדיניות פרטיות: https://getworkout-prod.web.app/privacy
 תנאי שימוש: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

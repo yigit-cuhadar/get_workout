@@ -9,10 +9,10 @@ NAME
 GetWorkout: 重訓紀錄・健身課表
 
 SUBTITLE
-訓練計畫與 3D 動作教學
+訓練計畫與 3D 動作教學・肌肉恢復
 
 KEYWORDS
-增肌,減脂,肌肉,肌力,臥推,深蹲,硬舉,啞鈴,槓鈴,菜單,居家,徒手,分化,日誌,教練,運動,體態,健美,體脂,鍛鍊,gym,workout,fitness,tracker,lifting
+增肌,減脂,健身房,肌力,臥推,深蹲,硬舉,啞鈴,槓鈴,菜單,居家,徒手,分化,日誌,教練,運動,體態,健美,體脂,鍛鍊,gym,workout,fitness,tracker,lifting
 
 PROMOTIONAL TEXT
 回答十個問題，就能取得適合你這一週的課表。每個動作都有 3D 示範，常見錯誤直接在模型上圈出來，看著你的力量一路成長。
@@ -23,6 +23,7 @@ SUBSCRIPTION DESCRIPTION
 WHAT'S NEW
 - 全新開始：回答十個問題，就能取得符合你的目標、訓練天數和器材的課表，並排進你的一週。
 - 恢復：在 3D 人體的正面和背面，查看哪些肌群可以訓練、正在恢復或處於疲勞。
+- 支援 33 種語言：阿拉伯語和希伯來語由右至左顯示。
 - 畫面更清爽，並修正了 App 中的許多問題。
 
 DESCRIPTION
@@ -55,3 +56,9 @@ GetWorkout Premium 為自動續訂的訂閱服務，提供月訂閱和年訂閱�
 
 隱私權政策：https://getworkout-prod.web.app/privacy
 使用條款：https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

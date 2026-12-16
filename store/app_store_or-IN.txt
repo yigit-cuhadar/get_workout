@@ -29,6 +29,7 @@ SUBSCRIPTION DESCRIPTION
 WHAT'S NEW
 - ନୂଆ ଆରମ୍ଭ: ଦଶଟି ପ୍ରଶ୍ନର ଉତ୍ତର ଦିଅନ୍ତୁ ଓ ଆପଣଙ୍କ ଲକ୍ଷ୍ୟ, ଆପଣଙ୍କ ଦିନ ଓ ଆପଣଙ୍କ ଉପକରଣ ପାଇଁ ଠିକ ପ୍ରୋଗ୍ରାମ ପାଆନ୍ତୁ, ଆପଣଙ୍କ ସପ୍ତାହରେ ସଜାଯାଇଥିବା।
 - ରିକଭରି: 3D ଶରୀରର ଆଗ ଓ ପଛ ପଟେ ଦେଖନ୍ତୁ କେଉଁ ମାଂସପେଶୀ ପ୍ରସ୍ତୁତ, ରିକଭର ହେଉଛି ବା କ୍ଳାନ୍ତ।
+- 33ଟି ଭାଷା: GetWorkout ଏବେ 33ଟି ଭାଷାରେ, ଆରବୀ ଓ ହିବ୍ରୁ ଡାହାଣରୁ ବାମକୁ।
 - ସଫା ସ୍କ୍ରିନ ଓ ପୂରା ଆପରେ ଅନେକ ସୁଧାର।
 
 DESCRIPTION
@@ -63,3 +64,9 @@ GetWorkout Premium ଏକ ଆପେ ଆପେ ରିନ୍ୟୁ ହେଉଥି
 
 ଗୋପନୀୟତା ନୀତି: https://getworkout-prod.web.app/privacy
 ବ୍ୟବହାର ସର୍ତ୍ତାବଳୀ: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

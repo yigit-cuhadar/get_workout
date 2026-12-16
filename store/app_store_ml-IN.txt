@@ -27,6 +27,7 @@ SUBSCRIPTION DESCRIPTION
 WHAT'S NEW
 - പുതിയ തുടക്കം: പത്ത് ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകൂ, നിങ്ങളുടെ ലക്ഷ്യത്തിനും ദിവസങ്ങൾക്കും ഉപകരണങ്ങൾക്കും ചേരുന്ന പ്രോഗ്രാം നേടൂ, നിങ്ങളുടെ ആഴ്ചയിലുടനീളം ക്രമീകരിച്ച്.
 - റിക്കവറി: ഏതൊക്കെ മസിലുകൾ തയ്യാറാണ്, റിക്കവർ ആയിക്കൊണ്ടിരിക്കുന്നു, അല്ലെങ്കിൽ ക്ഷീണിച്ചിരിക്കുന്നു എന്ന് ഒരു 3D ബോഡിയുടെ മുന്നിലും പിന്നിലും കാണൂ.
+- 33 ഭാഷകൾ: GetWorkout ഇപ്പോൾ 33 ഭാഷകളിൽ, അറബിയും ഹീബ്രുവും വലത്തുനിന്ന് ഇടത്തോട്ട്.
 - കൂടുതൽ വൃത്തിയുള്ള സ്ക്രീനുകളും ആപ്പിലുടനീളം നിരവധി പരിഹാരങ്ങളും.
 
 DESCRIPTION
@@ -61,3 +62,9 @@ GetWorkout Premium പ്രതിമാസ (Monthly), വാർഷിക (Yearl
 
 സ്വകാര്യതാ നയം: https://getworkout-prod.web.app/privacy
 ഉപയോഗ നിബന്ധനകൾ: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy
