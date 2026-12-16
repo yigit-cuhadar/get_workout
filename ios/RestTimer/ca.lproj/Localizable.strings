@@ -1,0 +1,7 @@
+/* Catalan titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Redueix el descans";
+"Extend rest" = "Allarga el descans";
+"Skip rest" = "Omet el descans";
+"Pause timed set" = "Pausa la sèrie";
+"Resume timed set" = "Reprèn la sèrie";
+"Stop timed set" = "Atura la sèrie";

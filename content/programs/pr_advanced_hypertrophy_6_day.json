@@ -144,6 +144,42 @@
     "hu": {
       "name": "Haladó hipertrófia, heti 6 nap",
       "summary": "Antagonista split hetente kétszer: mell a háttal, láb, aztán váll a karral. A második mellnap tárogatásokra épül, így a nyomó izmok soha nem kapnak nehéz terhelést két egymást követő napon."
+    },
+    "zh-Hans": {
+      "name": "进阶增肌 每周 6 天",
+      "summary": "拮抗肌分化，每周循环两次：胸配背、腿，然后肩配手臂。第二次胸日以飞鸟类动作为主，负责推的肌群不会连续两天承受大重量。"
+    },
+    "ru": {
+      "name": "Гипертрофия для опытных, 6 дней",
+      "summary": "Сплит на мышцы-антагонисты дважды в неделю: грудь со спиной, ноги, затем плечи с руками. Второй день груди построен на разведениях, так что жимовые мышцы никогда не получают тяжёлую нагрузку два дня подряд."
+    },
+    "ca": {
+      "name": "Hipertròfia avançada, 6 dies",
+      "summary": "Un split d'antagonistes dues vegades per setmana: pit amb esquena, cames i després espatlles amb braços. El segon dia de pit se centra en obertures, perquè els músculs d'empenta no carreguin mai fort dos dies seguits."
+    },
+    "hr": {
+      "name": "Napredna hipertrofija 6 dana",
+      "summary": "Antagonistička podjela koja se vrti dvaput tjedno: prsa s leđima, noge, zatim ramena s rukama. Drugi dan prsa oslanja se na razvlačenja, pa mišići potiska nikad nisu jako opterećeni dva dana zaredom."
+    },
+    "sk": {
+      "name": "Pokročilá hypertrofia – 6 dní",
+      "summary": "Antagonistický split dvakrát týždenne: prsia s chrbtom, nohy, potom ramená s rukami. Druhý deň na prsia stojí na rozpažkách, takže tlakové svaly nikdy nedostanú ťažkú záťaž dva dni po sebe."
+    },
+    "el": {
+      "name": "Προχωρημένη υπερτροφία 6 ημερών",
+      "summary": "Split ανταγωνιστών μυών δύο φορές την εβδομάδα: στήθος με πλάτη, πόδια, μετά ώμοι με χέρια. Η δεύτερη μέρα στήθους βασίζεται σε ανοίγματα, ώστε οι μύες της ώθησης να μη φορτώνονται βαριά δύο μέρες στη σειρά."
+    },
+    "fi": {
+      "name": "Edistynyt hypertrofia, 6 päivää",
+      "summary": "Antagonistijako kahdesti viikossa: rinta ja selkä, jalat, sitten olkapäät ja kädet. Toisella rintapäivällä painotetaan aukaisuja, jotta punnerruslihaksia ei kuormiteta raskaasti kahtena peräkkäisenä päivänä."
+    },
+    "hi": {
+      "name": "एडवांस्ड हाइपरट्रॉफ़ी 6 दिन",
+      "summary": "हफ़्ते में दो बार दोहराई जाने वाली एंटागोनिस्ट स्प्लिट: चेस्ट के साथ बैक, पैर, फिर कंधे के साथ बाहें। दूसरे चेस्ट दिन में फ़्लाई ज़्यादा हैं, ताकि प्रेस वाली मसल पर लगातार दो दिन भारी वज़न न पड़े।"
+    },
+    "ms": {
+      "name": "Hipertrofi Lanjutan 6 Hari",
+      "summary": "Split antagonis yang dijalankan dua kali seminggu: dada dengan belakang, kaki, kemudian bahu dengan lengan. Hari dada kedua bergantung pada fly, jadi otot penolak tidak pernah dibebani berat dua hari berturut-turut."
     }
   },
   "days": [

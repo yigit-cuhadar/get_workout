@@ -1,0 +1,43 @@
+Google Play listing, Finnish (fi), translated from google_play_en.txt. Set it
+through the Play API with the Finnish (fi) screenshots. The listing addresses
+the reader as "sinä", as the app does. Terms: ohjelma (program), sarja (set),
+toisto (rep), lepo (rest), lämmittelysarja (warm-up set), palautuminen
+(recovery), treeni (workout); Premium, supersetit, circuitit and the split
+names stay English.
+
+TITLE
+GetWorkout: Kuntosaliohjelma
+
+SHORT DESCRIPTION
+Viikkoosi sopiva ohjelma, 419 liikettä 3D:nä ja edistyminen, jonka näet.
+
+FULL DESCRIPTION
+Saat viikkoosi sopivan ohjelman, opit jokaisen liikkeen 3D:nä ja seuraat jokaista sarjaa.
+
+SINUUN SOPIVA OHJELMA
+Vastaa kymmeneen lyhyeen kysymykseen tavoitteestasi, tasostasi, päivistäsi ja välineistäsi ja saat sopivan ohjelman valmiiksi viikollesi jaettuna, niin voit aloittaa heti. Tai valitse 29 valmiista ohjelmasta salille, kotiin, käsipainoille, kahvakuulille, kuminauhoille ja kehonpainolle, anna ohjelmageneraattorin rakentaa sellainen tai tee oma superseteillä ja circuiteilla.
+
+JOKAINEN LIIKE 3D:NÄ
+419 liikettä, jokainen animoituna sinua vastaavalla 3D-keholla, työskentelevät lihakset värillä merkittyinä. 795 yleistä virhettä näkyy mallissa ongelmakohta punaisella ympyröitynä, alkuasennon, vaiheiden ja vinkkien vieressä.
+
+TREENISEURANTA
+Jokainen sarja näyttää, mitä nostit viimeksi ja tämän päivän tavoitteen. Painon ja toistojen säätimet, rasitus yhdellä napautuksella, lämmittelysarjat, kummallekin puolelle lisättävät levyt, sekuntikello ajastetuille sarjoille ja lepoajastin ilmoituksissasi.
+
+EDISTYMINEN
+Arvioitu yhden toiston maksimi ja ennätykset jokaiselle liikkeelle, viikon sarjamäärä lihasta kohden 3D-kehossa, palautumiskartta, kehonpaino 7 päivän keskiarvolla kohti tavoitettasi, kehonrasva, mitat ja edistymiskuvat läpikuultavalla vertailukuvalla. Askeleet ja kardio tulevat Health Connectista.
+
+FREE
+Kirjaus, historia ja kalenteri, liikekirjasto 3D-animaatioilla ja virheillä, 6 valmista ohjelmaa ja enintään 3 tallennettua ohjelmaa, ennätykset, voiman ja kehon kaavioiden viimeiset 2 viikkoa, 3 eniten treenaamaasi lihasta, paino ja kehonrasva, mitat ja edistymiskuvat verrattuna edelliseen päivääsi, kardio ja askeleet.
+
+PREMIUM
+- Ohjelmageneraattori ja 23 valmista ohjelmaa lisää
+- Rajattomat ohjelmat
+- Koko edistymisesi: jokainen kaavioväli, jokainen lihas, 12 viikon volyymitrendi ja jokainen kehosarja
+- Kuvien ja mittojen vertailu mihin tahansa päivään
+- Levyjen erittely ja laskurit
+- Edistyneet lämmittelyt, älykäs progressio ja palautumiskartta
+
+GetWorkout Premium on automaattisesti uusiutuva tilaus, jossa on kuukausi- ja vuositilaus; vuositilaus alkaa 7 päivän ilmaisella kokeilulla. Maksu veloitetaan Google Play -tilillesi oston vahvistamisen yhteydessä tai kun kokeilu päättyy. Tilaus uusiutuu automaattisesti, ellei sitä peruta ennen nykyisen jakson päättymistä. Hallitse tai peru tilaus milloin tahansa Google Playn Tilaukset-kohdassa.
+
+Privacy Policy: https://getworkout-prod.web.app/privacy
+Terms of Use: https://getworkout-prod.web.app/terms

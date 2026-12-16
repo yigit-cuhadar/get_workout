@@ -127,6 +127,42 @@
     "hu": {
       "name": "Kézisúlyzós kezdés: Full Body, heti 3 nap",
       "summary": "Teljes testes terv kezdőknek, amihez csak egy pár kézisúlyzó és egy pad kell. Minden edzés lábat, nyomást és húzást dolgoztat egyszerű, jól ismételhető gyakorlatokkal."
+    },
+    "zh-Hans": {
+      "name": "哑铃入门：Full Body 每周 3 天",
+      "summary": "只需要一对哑铃和一张训练凳的新手全身计划。每次训练都用简单、容易重复的动作练腿、推和拉。"
+    },
+    "ru": {
+      "name": "Старт с гантелями: Full Body, 3 дня",
+      "summary": "План на всё тело для новичков, которому нужны только пара гантелей и скамья. Каждая тренировка нагружает ноги, жимовые и тяговые мышцы простыми и понятными упражнениями."
+    },
+    "ca": {
+      "name": "Inici amb manuelles: Full Body, 3 dies",
+      "summary": "Un pla de cos complet per a principiants que només necessita un parell de manuelles i un banc. Cada sessió treballa cames, empenta i tracció amb exercicis senzills i fàcils de repetir."
+    },
+    "hr": {
+      "name": "Početak s bučicama: Full Body 3 dana",
+      "summary": "Plan za cijelo tijelo za početnike kojem treba samo par bučica i klupa. Svaki trening radi noge, potisak i povlačenje jednostavnim vježbama koje se lako ponavljaju."
+    },
+    "sk": {
+      "name": "Štart s jednoručkami: Full Body – 3 dni",
+      "summary": "Plán na celé telo pre začiatočníkov, na ktorý stačí pár jednoručiek a lavica. Každý tréning precvičí nohy, tlak a ťah jednoduchými, opakovateľnými cvikmi."
+    },
+    "el": {
+      "name": "Αρχή με αλτήρες: Full Body 3 ημερών",
+      "summary": "Πρόγραμμα ολόκληρου του σώματος για αρχάριους που χρειάζεται μόνο ένα ζευγάρι αλτήρες και έναν πάγκο. Κάθε προπόνηση δουλεύει πόδια, ώθηση και τράβηγμα με απλές ασκήσεις που επαναλαμβάνονται."
+    },
+    "fi": {
+      "name": "Aloitus käsipainoilla: Full Body, 3 päivää",
+      "summary": "Aloittelijan koko kehon ohjelma, johon tarvitset vain käsipainoparin ja penkin. Jokaisessa treenissä on jalka-, työntö- ja vetoliikkeitä, jotka ovat yksinkertaisia ja helppoja toistaa."
+    },
+    "hi": {
+      "name": "डंबल स्टार्टर: Full Body 3 दिन",
+      "summary": "बिगिनर के लिए Full Body प्लान जिसमें सिर्फ़ एक जोड़ी डंबल और एक बेंच चाहिए। हर सेशन में सरल, दोहराने लायक एक्सरसाइज़ से पैर, पुश और पुल ट्रेन होते हैं।"
+    },
+    "ms": {
+      "name": "Pemula Dumbbell: Full Body 3 Hari",
+      "summary": "Pelan seluruh badan untuk pemula yang hanya memerlukan sepasang dumbbell dan bangku. Setiap sesi melatih kaki, push dan pull dengan senaman yang mudah dan boleh diulang."
     }
   },
   "days": [

@@ -772,6 +772,276 @@
           "Mellkas fel, csípő előre"
         ],
         "safety": "Tartsd egyenesen a hátad; csökkentsd a súlyt, amint görbülni kezd."
+      },
+      "zh-Hans": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift",
+          "杠铃硬拉",
+          "硬拉",
+          "传统硬拉"
+        ],
+        "setup": [
+          "站在杠铃前，杠铃位于脚掌中部上方，双脚约与髋同宽。",
+          "髋部后折向下，握住腿外侧稍外一点的杠铃。",
+          "屈膝，直到小腿碰到杠铃，再挺起胸、把背部压平。"
+        ],
+        "execution": [
+          "用力收紧，把地面向下蹬开，让杠铃始终贴着腿。",
+          "杠铃过膝之后，向前顶髋站直。",
+          "放下杠铃时，先把髋部向后推，再弯曲膝盖。"
+        ],
+        "mistakes": [
+          "下背弓起。",
+          "让杠铃离开腿向外飘。",
+          "在顶端用力后仰。"
+        ],
+        "safety": "保持背部平直；背部一开始弓起，就立刻减轻重量。",
+        "cues": [
+          "把地面蹬开",
+          "杠铃贴近身体",
+          "挺胸，髋部前顶"
+        ]
+      },
+      "ru": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift",
+          "Становая тяга",
+          "Классическая становая тяга",
+          "Становая"
+        ],
+        "setup": [
+          "Встань так, чтобы гриф был над серединой стоп, стопы примерно на ширине таза.",
+          "Наклонись и возьмись за гриф чуть шире ног.",
+          "Согни колени, пока голени не коснутся грифа, затем подними грудь и выровняй спину."
+        ],
+        "execution": [
+          "Сильно напрягись и дави в пол, держа гриф у ног.",
+          "Встань прямо, выводя таз вперёд, когда гриф пройдёт колени.",
+          "Опусти гриф, сначала отведя таз назад, затем согнув колени."
+        ],
+        "mistakes": [
+          "Округление поясницы.",
+          "Гриф уходит от ног.",
+          "Сильное отклонение назад вверху."
+        ],
+        "safety": "Держи спину ровной; уменьшай вес сразу, как только спина начинает округляться.",
+        "cues": [
+          "Отталкивай пол",
+          "Гриф рядом с телом",
+          "Грудь вверх, таз вперёд"
+        ]
+      },
+      "ca": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift",
+          "Pes mort amb barra",
+          "Pes mort convencional"
+        ],
+        "setup": [
+          "Posa't dempeus amb la barra sobre el mig dels peus, separats aproximadament a l'amplada dels malucs.",
+          "Inclina't i agafa la barra just per fora de les cames.",
+          "Doblega els genolls fins que les canyelles toquin la barra, després aixeca el pit i aplana l'esquena."
+        ],
+        "execution": [
+          "Contrau amb força i empeny el terra, mantenint la barra contra les cames.",
+          "Posa't dempeus empenyent els malucs endavant quan la barra passi dels genolls.",
+          "Baixa la barra empenyent primer els malucs enrere i després doblegant els genolls."
+        ],
+        "mistakes": [
+          "Arrodonir la zona lumbar.",
+          "Deixar que la barra s'allunyi de les cames.",
+          "Inclinar-se molt enrere a dalt."
+        ],
+        "safety": "Mantén l'esquena plana; redueix el pes tan bon punt l'esquena comenci a arrodonir-se.",
+        "cues": [
+          "Empeny el terra",
+          "Barra a prop",
+          "Pit amunt, malucs endavant"
+        ]
+      },
+      "hr": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift",
+          "Mrtvo dizanje",
+          "Klasično mrtvo dizanje"
+        ],
+        "setup": [
+          "Stani sa šipkom iznad sredine stopala, stopala otprilike u širini kukova.",
+          "Nagni se i primi šipku tik izvan nogu.",
+          "Savij koljena dok potkoljenice ne dodirnu šipku, zatim podigni prsa i ispravi leđa."
+        ],
+        "execution": [
+          "Snažno zategni trup i odgurni pod, držeći šipku uz noge.",
+          "Uspravi se potiskom kukova naprijed kad šipka prođe koljena.",
+          "Spusti šipku tako da prvo gurneš kukove unatrag, zatim saviješ koljena."
+        ],
+        "mistakes": [
+          "Zaobljavanje donjeg dijela leđa.",
+          "Puštanje šipke da se udalji od nogu.",
+          "Jako naginjanje unatrag na vrhu."
+        ],
+        "safety": "Drži leđa ravna; smanji težinu čim ti se leđa počnu zaobljavati.",
+        "cues": [
+          "Odgurni pod",
+          "Šipka ostaje blizu",
+          "Prsa gore, kukovi naprijed"
+        ]
+      },
+      "sk": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift",
+          "Mŕtvy ťah",
+          "Klasický mŕtvy ťah",
+          "Mŕtvy ťah s veľkou činkou"
+        ],
+        "setup": [
+          "Postav sa s tyčou nad stredom chodidiel, nohy zhruba na šírku bedier.",
+          "Predkloň sa v bedrách a chyť tyč tesne vedľa nôh.",
+          "Pokrč kolená, kým sa predkolenia nedotknú tyče, potom zdvihni hruď a vystri chrbát."
+        ],
+        "execution": [
+          "Silno spevni telo a odtláčaj podlahu, tyč drž pri nohách.",
+          "Keď tyč prejde cez kolená, vzpriam sa prudkým pohybom bokov dopredu.",
+          "Spúšťaj tyč tlačením bokov najprv dozadu a potom pokrčením kolien."
+        ],
+        "mistakes": [
+          "Zaoblený spodný chrbát.",
+          "Tyč sa vzďaľuje od nôh.",
+          "Silný záklon hore."
+        ],
+        "safety": "Drž chrbát rovný; hneď, ako sa začne zaoblovať, zníž váhu.",
+        "cues": [
+          "Odtláčaj podlahu",
+          "Tyč zostáva blízko",
+          "Hruď hore, boky dopredu"
+        ]
+      },
+      "el": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift",
+          "Άρση θανάτου"
+        ],
+        "setup": [
+          "Στάσου με την μπάρα πάνω από το μέσο των πελμάτων, με τα πόδια περίπου στο πλάτος των γοφών.",
+          "Σκύψε και πιάσε την μπάρα λίγο έξω από τα πόδια.",
+          "Λύγισε τα γόνατα μέχρι οι κνήμες να αγγίξουν την μπάρα, μετά σήκωσε το στήθος και ίσιωσε την πλάτη."
+        ],
+        "execution": [
+          "Σφίξε δυνατά και σπρώξε το δάπεδο μακριά, κρατώντας την μπάρα κολλημένη στα πόδια.",
+          "Ίσιωσε το σώμα σπρώχνοντας τους γοφούς μπροστά μόλις η μπάρα περάσει τα γόνατα.",
+          "Κατέβασε την μπάρα σπρώχνοντας πρώτα τους γοφούς πίσω και μετά λυγίζοντας τα γόνατα."
+        ],
+        "mistakes": [
+          "Στρογγυλεύεις τη μέση.",
+          "Αφήνεις την μπάρα να απομακρύνεται από τα πόδια.",
+          "Γέρνεις δυνατά πίσω στην κορυφή."
+        ],
+        "safety": "Κράτα την πλάτη ίσια. Μείωσε το βάρος μόλις αρχίσει να στρογγυλεύει η πλάτη.",
+        "cues": [
+          "Σπρώξε το δάπεδο μακριά",
+          "Η μπάρα μένει κοντά",
+          "Στήθος ψηλά, γοφοί μπροστά"
+        ]
+      },
+      "fi": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift",
+          "Maastaveto",
+          "Perinteinen maastaveto"
+        ],
+        "setup": [
+          "Seiso tanko jalkaterien keskikohdan yläpuolella jalat noin lantion levyisinä.",
+          "Taivu alas ja tartu tankoon jalkojen ulkopuolelta.",
+          "Taivuta polvia, kunnes sääret koskettavat tankoa, nosta rintaa ja suorista selkä."
+        ],
+        "execution": [
+          "Kiristä keskivartalo ja työnnä lattiaa pois pitäen tanko jalkoja vasten.",
+          "Seiso pystyyn työntämällä lantio eteen, kun tanko ohittaa polvet.",
+          "Laske tanko työntämällä ensin lantio taakse ja taivuttamalla sitten polvia."
+        ],
+        "mistakes": [
+          "Alaselän pyöristäminen.",
+          "Tangon ajautuminen pois jaloista.",
+          "Voimakas taakse nojaaminen ylhäällä."
+        ],
+        "safety": "Pidä selkä suorana; vähennä painoa heti, kun selkä alkaa pyöristyä.",
+        "cues": [
+          "Työnnä lattiaa pois",
+          "Tanko pysyy lähellä",
+          "Rinta ylös, lantio läpi"
+        ]
+      },
+      "hi": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift",
+          "डेडलिफ़्ट",
+          "कन्वेंशनल डेडलिफ़्ट"
+        ],
+        "setup": [
+          "बार को पैरों के बीच के ऊपर रखकर खड़े हों, पैर लगभग कूल्हों की चौड़ाई पर।",
+          "झुकें और बार को टांगों के ठीक बाहर से पकड़ें।",
+          "घुटने तब तक मोड़ें जब तक पिंडलियां बार को न छू लें, फिर छाती ऊपर करें और पीठ सपाट करें।"
+        ],
+        "execution": [
+          "शरीर कसें और बार को टांगों से सटाए रखते हुए फ़र्श को दूर धकेलें।",
+          "बार घुटनों से ऊपर निकलते ही कूल्हों को आगे धकेलकर सीधे खड़े हों।",
+          "पहले कूल्हों को पीछे धकेलकर, फिर घुटने मोड़कर बार को नीचे उतारें।"
+        ],
+        "mistakes": [
+          "पीठ के निचले हिस्से को गोल करना।",
+          "बार को टांगों से दूर जाने देना।",
+          "ऊपर ज़ोर से पीछे झुक जाना।"
+        ],
+        "safety": "पीठ सपाट रखें; पीठ गोल होने लगे तो तुरंत वज़न घटा दें।",
+        "cues": [
+          "फ़र्श को दूर धकेलें",
+          "बार पास रहे",
+          "छाती ऊपर, कूल्हे आगे"
+        ]
+      },
+      "ms": {
+        "name": "Barbell Deadlift",
+        "aliases": [
+          "Deadlift",
+          "Conventional Deadlift"
+        ],
+        "setup": [
+          "Berdiri dengan bar di atas bahagian tengah kaki, kaki kira-kira selebar pinggul.",
+          "Bongkok ke bawah dan pegang bar tepat di luar kaki.",
+          "Bengkokkan lutut sehingga tulang kering menyentuh bar, kemudian angkat dada dan ratakan belakang."
+        ],
+        "execution": [
+          "Kuatkan badan dan tolak lantai menjauh, sambil memastikan bar rapat dengan kaki.",
+          "Berdiri tegak dengan menolak pinggul ke hadapan sebaik sahaja bar melepasi lutut.",
+          "Turunkan bar dengan menolak pinggul ke belakang dahulu, kemudian membengkokkan lutut."
+        ],
+        "mistakes": [
+          "Membulatkan belakang bawah.",
+          "Membiarkan bar menjauhi kaki.",
+          "Bersandar kuat ke belakang di atas."
+        ],
+        "safety": "Pastikan belakang rata; kurangkan beban sebaik sahaja belakang anda mula membulat.",
+        "cues": [
+          "Tolak lantai menjauh",
+          "Bar kekal dekat",
+          "Dada ke atas, pinggul ke hadapan"
+        ]
       }
     }
   },
@@ -1456,6 +1726,245 @@
           "Rúd a lábhoz közel"
         ],
         "safety": "Tartsd egyenesen a hátad; csökkentsd a súlyt, amint görbülni kezd."
+      },
+      "zh-Hans": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL",
+          "罗马尼亚硬拉",
+          "RDL 硬拉",
+          "杠铃罗马尼亚硬拉"
+        ],
+        "setup": [
+          "站直，正握杠铃，把杠铃握在大腿前。",
+          "膝盖略微放松弯曲。"
+        ],
+        "execution": [
+          "把髋部向后推，让杠铃沿着大腿下滑，背部始终保持平直。",
+          "腘绳肌有强烈拉伸感时就停，通常在小腿中段附近。",
+          "向前顶髋，站直。"
+        ],
+        "mistakes": [
+          "膝盖弯得更多，变成了深蹲。",
+          "弓着背去够更低的位置。"
+        ],
+        "safety": "保持背部平直；背部一开始弓起，就立刻减轻重量。",
+        "cues": [
+          "髋部后移",
+          "杠铃贴近双腿"
+        ]
+      },
+      "ru": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL",
+          "Румынская тяга",
+          "Румынская тяга со штангой"
+        ],
+        "setup": [
+          "Встань ровно, держа гриф у бёдер хватом сверху.",
+          "Слегка расслабь колени."
+        ],
+        "execution": [
+          "Отведи таз назад и веди гриф вниз по бёдрам, спина остаётся ровной.",
+          "Остановись, когда почувствуешь сильное растяжение бицепса бедра, обычно на середине голени.",
+          "Выведи таз вперёд до прямой стойки."
+        ],
+        "mistakes": [
+          "Слишком сильное сгибание коленей, из-за чего тяга превращается в присед.",
+          "Округление спины, чтобы опуститься ниже."
+        ],
+        "safety": "Держи спину ровной; уменьшай вес сразу, как только спина начинает округляться.",
+        "cues": [
+          "Таз назад",
+          "Гриф близко к ногам"
+        ]
+      },
+      "ca": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL",
+          "Pes mort romanès",
+          "Pes mort romanès amb barra"
+        ],
+        "setup": [
+          "Posa't dempeus agafant la barra a l'altura de les cuixes amb una agafada per sobre.",
+          "Flexiona lleugerament els genolls."
+        ],
+        "execution": [
+          "Porta els malucs enrere i fes baixar la barra per les cuixes mentre l'esquena es manté plana.",
+          "Atura't quan notis un estirament fort als isquiotibials, normalment cap a la meitat de la canyella.",
+          "Empeny els malucs endavant per redreçar-te."
+        ],
+        "mistakes": [
+          "Doblegar més els genolls i convertir-ho en un squat.",
+          "Arrodonir l'esquena per baixar més."
+        ],
+        "safety": "Mantén l'esquena plana; redueix el pes tan bon punt l'esquena comenci a arrodonir-se.",
+        "cues": [
+          "Malucs enrere",
+          "Barra a prop de les cames"
+        ]
+      },
+      "hr": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL",
+          "Rumunjsko mrtvo dizanje",
+          "Rumunjsko mrtvo dizanje sa šipkom"
+        ],
+        "setup": [
+          "Stani uspravno držeći šipku uz bedra nathvatom.",
+          "Blago opusti koljena."
+        ],
+        "execution": [
+          "Gurni kukove unatrag i klizi šipkom niz bedra dok leđa ostaju ravna.",
+          "Zaustavi se kad osjetiš jako istezanje u stražnjoj loži, obično oko sredine potkoljenice.",
+          "Potisni kukove naprijed do uspravnog stava."
+        ],
+        "mistakes": [
+          "Veće savijanje koljena pa vježba postaje čučanj.",
+          "Zaobljavanje leđa da se ode niže."
+        ],
+        "safety": "Drži leđa ravna; smanji težinu čim ti se leđa počnu zaobljavati.",
+        "cues": [
+          "Kukovi unatrag",
+          "Šipka blizu nogu"
+        ]
+      },
+      "sk": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL",
+          "Rumunský mŕtvy ťah",
+          "Rumunák"
+        ],
+        "setup": [
+          "Postav sa vzpriamene s tyčou pri stehnách v nadhmate.",
+          "Kolená mierne uvoľni."
+        ],
+        "execution": [
+          "Tlač boky dozadu a posúvaj tyč po stehnách nadol s rovným chrbtom.",
+          "Zastav, keď pocítiš silné natiahnutie v zadných stehnách, zvyčajne okolo polovice predkolenia.",
+          "Prudko vystri boky dopredu do vzpriameného postoja."
+        ],
+        "mistakes": [
+          "Príliš pokrčené kolená, z cviku sa stane drep.",
+          "Zaoblený chrbát, aby tyč išla nižšie."
+        ],
+        "safety": "Drž chrbát rovný; hneď, ako sa začne zaoblovať, zníž váhu.",
+        "cues": [
+          "Boky dozadu",
+          "Tyč blízko nôh"
+        ]
+      },
+      "el": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL",
+          "Ρουμανική άρση θανάτου"
+        ],
+        "setup": [
+          "Στάσου ίσια κρατώντας την μπάρα στους μηρούς με πρηνή λαβή.",
+          "Λύγισε ελαφρά τα γόνατα."
+        ],
+        "execution": [
+          "Σπρώξε τους γοφούς πίσω και κατέβασε την μπάρα ξυστά στους μηρούς, με την πλάτη ίσια.",
+          "Σταμάτα όταν νιώσεις δυνατό τέντωμα στους οπίσθιους μηρούς, συνήθως γύρω από τη μέση της κνήμης.",
+          "Σπρώξε τους γοφούς μπροστά για να σηκωθείς."
+        ],
+        "mistakes": [
+          "Λυγίζεις περισσότερο τα γόνατα και το κάνεις squat.",
+          "Στρογγυλεύεις την πλάτη για να φτάσεις πιο χαμηλά."
+        ],
+        "safety": "Κράτα την πλάτη ίσια. Μείωσε το βάρος μόλις αρχίσει να στρογγυλεύει η πλάτη.",
+        "cues": [
+          "Γοφοί πίσω",
+          "Μπάρα κοντά στα πόδια"
+        ]
+      },
+      "fi": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL",
+          "Romanialainen maastaveto"
+        ],
+        "setup": [
+          "Seiso pystyssä tanko reisillä yliotteella.",
+          "Pehmennä polvia hieman."
+        ],
+        "execution": [
+          "Työnnä lantio taakse ja liu'uta tanko reisiä pitkin selän pysyessä suorana.",
+          "Pysähdy, kun tunnet voimakkaan venytyksen takareisissä, yleensä keskisäären kohdalla.",
+          "Työnnä lantio eteen seisomaan pystyyn."
+        ],
+        "mistakes": [
+          "Polvien taivuttaminen enemmän, jolloin siitä tulee kyykky.",
+          "Selän pyöristäminen alemmas ylettämiseksi."
+        ],
+        "safety": "Pidä selkä suorana; vähennä painoa heti, kun selkä alkaa pyöristyä.",
+        "cues": [
+          "Lantio taakse",
+          "Tanko lähellä jalkoja"
+        ]
+      },
+      "hi": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL",
+          "रोमानियन डेडलिफ़्ट"
+        ],
+        "setup": [
+          "सीधे खड़े होकर बार को जांघों पर ओवरहैंड पकड़ से थामें।",
+          "घुटने थोड़े ढीले रखें।"
+        ],
+        "execution": [
+          "पीठ सपाट रखते हुए कूल्हों को पीछे धकेलें और बार को जांघों पर नीचे सरकाएं।",
+          "हैमस्ट्रिंग्स में तेज़ खिंचाव महसूस होने पर रुक जाएं, आमतौर पर पिंडली के बीच के पास।",
+          "कूल्हों को आगे धकेलकर सीधे खड़े हों।"
+        ],
+        "mistakes": [
+          "घुटनों को ज़्यादा मोड़कर इसे स्क्वाट बना देना।",
+          "और नीचे जाने के लिए पीठ गोल करना।"
+        ],
+        "safety": "पीठ सपाट रखें; पीठ गोल होने लगे तो तुरंत वज़न घटा दें।",
+        "cues": [
+          "कूल्हे पीछे",
+          "बार टांगों के पास"
+        ]
+      },
+      "ms": {
+        "name": "Romanian Deadlift",
+        "aliases": [
+          "RDL",
+          "Barbell RDL"
+        ],
+        "setup": [
+          "Berdiri tegak sambil memegang bar pada paha dengan genggaman atas.",
+          "Bengkokkan lutut sedikit."
+        ],
+        "execution": [
+          "Tolak pinggul ke belakang dan gelongsorkan bar ke bawah paha sambil belakang kekal rata.",
+          "Berhenti apabila anda rasa regangan kuat pada hamstring, biasanya sekitar pertengahan tulang kering.",
+          "Tolak pinggul ke hadapan untuk berdiri tegak."
+        ],
+        "mistakes": [
+          "Membengkokkan lutut lebih banyak sehingga ia menjadi squat.",
+          "Membulatkan belakang untuk mencapai lebih rendah."
+        ],
+        "safety": "Pastikan belakang rata; kurangkan beban sebaik sahaja belakang anda mula membulat.",
+        "cues": [
+          "Pinggul ke belakang",
+          "Bar dekat dengan kaki"
+        ]
       }
     }
   },
@@ -2096,6 +2605,230 @@
           "Csípő lent",
           "Lassan vissza"
         ]
+      },
+      "zh-Hans": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "俯卧腿弯举",
+          "趴姿腿弯举",
+          "腿后侧弯举"
+        ],
+        "setup": [
+          "脸朝下趴在器械上，膝盖刚好越过垫子边缘。",
+          "把滚垫调到刚好在脚跟上方。"
+        ],
+        "execution": [
+          "把脚跟向臀部弯举。",
+          "慢慢放下，直到双腿几乎伸直。"
+        ],
+        "mistakes": [
+          "髋部离开垫子。",
+          "快速放下重量。"
+        ],
+        "cues": [
+          "髋部下压",
+          "放下时放慢"
+        ]
+      },
+      "ru": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "Сгибание ног лёжа",
+          "Сгибание ног в тренажёре лёжа"
+        ],
+        "setup": [
+          "Ляг лицом вниз на тренажёр, колени чуть за краем подушки.",
+          "Установи валик чуть выше пяток."
+        ],
+        "execution": [
+          "Подтяни пятки к ягодицам.",
+          "Медленно опускай, пока ноги почти не выпрямятся."
+        ],
+        "mistakes": [
+          "Таз отрывается от подушки.",
+          "Быстрый сброс веса."
+        ],
+        "cues": [
+          "Таз прижат",
+          "Медленное опускание"
+        ]
+      },
+      "ca": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "Curl de cames estirat",
+          "Curl femoral estirat"
+        ],
+        "setup": [
+          "Estira't de cara avall a la màquina amb els genolls just més enllà de la vora del coixí.",
+          "Posa el coixí just per sobre dels talons."
+        ],
+        "execution": [
+          "Porta els talons cap als glutis.",
+          "Baixa lentament fins que les cames quedin gairebé estirades."
+        ],
+        "mistakes": [
+          "Aixecar els malucs del coixí.",
+          "Deixar caure el pes de cop."
+        ],
+        "cues": [
+          "Malucs avall",
+          "Baixada lenta"
+        ]
+      },
+      "hr": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "Pregib nogu ležeći",
+          "Pregib za stražnju ložu"
+        ],
+        "setup": [
+          "Lezi licem prema dolje na spravu s koljenima tik izvan ruba podloška.",
+          "Postavi jastučić tik iznad peta."
+        ],
+        "execution": [
+          "Savij pete prema stražnjici.",
+          "Polako spusti dok noge nisu gotovo ispružene."
+        ],
+        "mistakes": [
+          "Odizanje kukova od podloška.",
+          "Brzo ispuštanje utega."
+        ],
+        "cues": [
+          "Kukovi dolje",
+          "Polagano spuštanje"
+        ]
+      },
+      "sk": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "Zakopávanie ležmo",
+          "Zakopávanie na stroji ležmo"
+        ],
+        "setup": [
+          "Ľahni si na brucho na stroj s kolenami tesne za okrajom podložky.",
+          "Nastav valec tesne nad päty."
+        ],
+        "execution": [
+          "Priťahuj päty k zadku.",
+          "Spúšťaj pomaly, kým nie sú nohy takmer rovné."
+        ],
+        "mistakes": [
+          "Zdvíhanie bokov z podložky.",
+          "Rýchle pustenie závažia."
+        ],
+        "cues": [
+          "Boky dole",
+          "Pomalé spúšťanie"
+        ]
+      },
+      "el": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "Οπίσθιοι μηρών ξαπλωτοί"
+        ],
+        "setup": [
+          "Ξάπλωσε μπρούμυτα στο μηχάνημα με τα γόνατα λίγο πέρα από την άκρη του μαξιλαριού.",
+          "Ρύθμισε το μαξιλάρι λίγο πάνω από τις φτέρνες."
+        ],
+        "execution": [
+          "Λύγισε τα γόνατα και φέρε τις φτέρνες προς τους γλουτούς.",
+          "Κατέβασε αργά μέχρι τα πόδια να είναι σχεδόν ίσια."
+        ],
+        "mistakes": [
+          "Σηκώνεις τους γοφούς από το μαξιλάρι.",
+          "Ρίχνεις γρήγορα το βάρος."
+        ],
+        "cues": [
+          "Γοφοί κάτω",
+          "Αργή κάθοδος"
+        ]
+      },
+      "fi": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "Takareisikoukistus makuulla",
+          "Takareisilaite"
+        ],
+        "setup": [
+          "Asetu mahalleen laitteeseen polvet juuri tyynyn reunan ohi.",
+          "Aseta tyyny juuri kantapäiden yläpuolelle."
+        ],
+        "execution": [
+          "Koukista kantapäät kohti pakaroita.",
+          "Laske hitaasti, kunnes jalat ovat lähes suorat."
+        ],
+        "mistakes": [
+          "Lantion nostaminen irti tyynystä.",
+          "Painon pudottaminen nopeasti."
+        ],
+        "cues": [
+          "Lantio alas",
+          "Hidas lasku"
+        ]
+      },
+      "hi": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "लेग कर्ल",
+          "हैमस्ट्रिंग कर्ल"
+        ],
+        "setup": [
+          "मशीन पर पेट के बल लेटें, घुटने पैड के किनारे से ज़रा आगे।",
+          "पैड को एड़ियों के ठीक ऊपर सेट करें।"
+        ],
+        "execution": [
+          "एड़ियों को ग्लूट्स की ओर कर्ल करें।",
+          "पैर लगभग सीधे होने तक धीरे-धीरे नीचे लाएं।"
+        ],
+        "mistakes": [
+          "कूल्हों को पैड से उठाना।",
+          "वज़न को तेज़ी से गिरने देना।"
+        ],
+        "cues": [
+          "कूल्हे नीचे",
+          "नीचे धीरे"
+        ]
+      },
+      "ms": {
+        "name": "Lying Leg Curl",
+        "aliases": [
+          "Prone Leg Curl",
+          "Hamstring Curl",
+          "Curl kaki meniarap"
+        ],
+        "setup": [
+          "Baring meniarap pada mesin dengan lutut tepat melepasi tepi pad.",
+          "Tetapkan pad tepat di atas tumit."
+        ],
+        "execution": [
+          "Curl tumit ke arah glutes.",
+          "Turunkan perlahan-lahan sehingga kaki hampir lurus."
+        ],
+        "mistakes": [
+          "Mengangkat pinggul dari pad.",
+          "Menjatuhkan beban dengan laju."
+        ],
+        "cues": [
+          "Pinggul ke bawah",
+          "Turun perlahan"
+        ]
       }
     }
   },
@@ -2675,6 +3408,209 @@
         ],
         "cues": [
           "Szoríts, aztán lassan"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "坐姿腿弯举",
+          "坐姿腿后侧弯举"
+        ],
+        "setup": [
+          "坐好，让膝盖与器械的转轴对齐。",
+          "把大腿垫压下来，固定在腿上。"
+        ],
+        "execution": [
+          "把脚跟向座椅下方弯举。",
+          "慢慢回位。"
+        ],
+        "mistakes": [
+          "回位太快。",
+          "身体前倾。"
+        ],
+        "cues": [
+          "夹紧，再放慢"
+        ]
+      },
+      "ru": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "Сгибание ног сидя",
+          "Сгибание ног в тренажёре сидя"
+        ],
+        "setup": [
+          "Сядь так, чтобы колени были на одной линии с осью тренажёра.",
+          "Опусти валик на бёдра и плотно зафиксируй его."
+        ],
+        "execution": [
+          "Подтяни пятки под сиденье.",
+          "Медленно вернись."
+        ],
+        "mistakes": [
+          "Спешка на возврате.",
+          "Наклон вперёд."
+        ],
+        "cues": [
+          "Сожми, затем медленно"
+        ]
+      },
+      "ca": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "Curl de cames assegut",
+          "Curl femoral assegut"
+        ],
+        "setup": [
+          "Seu amb els genolls alineats amb el pivot de la màquina.",
+          "Fixa el coixí de les cuixes sobre les cames."
+        ],
+        "execution": [
+          "Porta els talons cap avall, sota el seient.",
+          "Torna lentament."
+        ],
+        "mistakes": [
+          "Fer la tornada de pressa.",
+          "Inclinar-se endavant."
+        ],
+        "cues": [
+          "Contrau i torna lent"
+        ]
+      },
+      "hr": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "Pregib nogu sjedeći"
+        ],
+        "setup": [
+          "Sjedni tako da su ti koljena u liniji s osi sprave.",
+          "Zaključaj jastučić za bedra preko nogu."
+        ],
+        "execution": [
+          "Savij pete ispod sjedala.",
+          "Polako se vrati."
+        ],
+        "mistakes": [
+          "Žurba pri povratku.",
+          "Naginjanje naprijed."
+        ],
+        "cues": [
+          "Stisni, pa polako"
+        ]
+      },
+      "sk": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "Zakopávanie v sede",
+          "Zakopávanie na stroji v sede"
+        ],
+        "setup": [
+          "Sadni si tak, aby boli kolená v osi otáčania stroja.",
+          "Zaisti stehenný valec cez nohy."
+        ],
+        "execution": [
+          "Priťahuj päty pod sedadlo.",
+          "Vracaj sa pomaly."
+        ],
+        "mistakes": [
+          "Ponáhľaný návrat.",
+          "Predklon."
+        ],
+        "cues": [
+          "Stlač, potom pomaly"
+        ]
+      },
+      "el": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "Οπίσθιοι μηρών καθιστοί"
+        ],
+        "setup": [
+          "Κάθισε με τα γόνατα στην ευθεία του άξονα του μηχανήματος.",
+          "Κλείδωσε το μαξιλάρι των μηρών πάνω από τα πόδια."
+        ],
+        "execution": [
+          "Λύγισε τα γόνατα και φέρε τις φτέρνες κάτω από το κάθισμα.",
+          "Επίστρεψε αργά."
+        ],
+        "mistakes": [
+          "Βιάζεις την επιστροφή.",
+          "Γέρνεις μπροστά."
+        ],
+        "cues": [
+          "Σφίξε και μετά αργά"
+        ]
+      },
+      "fi": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "Takareisikoukistus istuen",
+          "Istuva takareisilaite"
+        ],
+        "setup": [
+          "Istu polvet laitteen nivelen kohdalla.",
+          "Lukitse reisityyny jalkojen päälle."
+        ],
+        "execution": [
+          "Koukista kantapäät istuimen alle.",
+          "Palaa hitaasti."
+        ],
+        "mistakes": [
+          "Paluun kiirehtiminen.",
+          "Eteen nojaaminen."
+        ],
+        "cues": [
+          "Purista, sitten hitaasti"
+        ]
+      },
+      "hi": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "सीटेड लेग कर्ल"
+        ],
+        "setup": [
+          "घुटनों को मशीन के पिवट की सीध में रखकर बैठें।",
+          "जांघ का पैड पैरों के ऊपर नीचे लॉक करें।"
+        ],
+        "execution": [
+          "एड़ियों को सीट के नीचे कर्ल करें।",
+          "धीरे-धीरे लौटें।"
+        ],
+        "mistakes": [
+          "वापसी में जल्दबाज़ी करना।",
+          "आगे झुकना।"
+        ],
+        "cues": [
+          "भींचें, फिर धीरे"
+        ]
+      },
+      "ms": {
+        "name": "Seated Leg Curl",
+        "aliases": [
+          "Seated Hamstring Curl",
+          "Curl kaki duduk"
+        ],
+        "setup": [
+          "Duduk dengan lutut sejajar dengan pangsi mesin.",
+          "Kunci pad paha ke bawah di atas kaki."
+        ],
+        "execution": [
+          "Curl tumit ke bawah tempat duduk.",
+          "Kembali perlahan-lahan."
+        ],
+        "mistakes": [
+          "Tergesa-gesa semasa kembali.",
+          "Bersandar ke hadapan."
+        ],
+        "cues": [
+          "Ketatkan, kemudian perlahan"
         ]
       }
     }
@@ -3261,6 +4197,205 @@
         ],
         "cues": [
           "Csípő hátra, hát egyenes"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL",
+          "哑铃罗马尼亚硬拉",
+          "哑铃 RDL"
+        ],
+        "setup": [
+          "站直，双手各握一只哑铃，放在大腿前。",
+          "膝盖略微放松弯曲。"
+        ],
+        "execution": [
+          "把髋部向后推，让哑铃沿着双腿放下，背部保持平直。",
+          "向前顶髋，站起来。"
+        ],
+        "mistakes": [
+          "背部弓起。",
+          "往下蹲，而不是折髋。"
+        ],
+        "cues": [
+          "髋部后移，背部平直"
+        ]
+      },
+      "ru": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL",
+          "Румынская тяга с гантелями"
+        ],
+        "setup": [
+          "Встань ровно, в каждой руке по гантели перед бёдрами.",
+          "Слегка расслабь колени."
+        ],
+        "execution": [
+          "Отведи таз назад и опускай гантели вдоль ног с ровной спиной.",
+          "Выведи таз вперёд, чтобы встать."
+        ],
+        "mistakes": [
+          "Округление спины.",
+          "Присед вместо наклона в тазу."
+        ],
+        "cues": [
+          "Таз назад, спина ровно"
+        ]
+      },
+      "ca": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL",
+          "Pes mort romanès amb manuelles"
+        ],
+        "setup": [
+          "Posa't dempeus agafant una manuella a cada mà davant de les cuixes.",
+          "Flexiona lleugerament els genolls."
+        ],
+        "execution": [
+          "Porta els malucs enrere i fes baixar les manuelles al llarg de les cames amb l'esquena plana.",
+          "Empeny els malucs endavant per redreçar-te."
+        ],
+        "mistakes": [
+          "Arrodonir l'esquena.",
+          "Baixar fent un squat en lloc d'inclinar-se pels malucs."
+        ],
+        "cues": [
+          "Malucs enrere, esquena plana"
+        ]
+      },
+      "hr": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL",
+          "Rumunjsko mrtvo dizanje s bučicama"
+        ],
+        "setup": [
+          "Stani uspravno držeći po bučicu u svakoj ruci ispred bedara.",
+          "Blago opusti koljena."
+        ],
+        "execution": [
+          "Gurni kukove unatrag i spusti bučice niz noge ravnih leđa.",
+          "Potisni kukove naprijed da se uspraviš."
+        ],
+        "mistakes": [
+          "Zaobljavanje leđa.",
+          "Spuštanje u čučanj umjesto pregiba u kukovima."
+        ],
+        "cues": [
+          "Kukovi unatrag, leđa ravna"
+        ]
+      },
+      "sk": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL",
+          "Rumunský mŕtvy ťah s jednoručkami",
+          "RDL s jednoručkami"
+        ],
+        "setup": [
+          "Postav sa vzpriamene s jednoručkou v každej ruke pred stehnami.",
+          "Kolená mierne uvoľni."
+        ],
+        "execution": [
+          "Tlač boky dozadu a spúšťaj jednoručky popri nohách s rovným chrbtom.",
+          "Prudko vystri boky dopredu a postav sa."
+        ],
+        "mistakes": [
+          "Zaoblený chrbát.",
+          "Drep namiesto predklonu."
+        ],
+        "cues": [
+          "Boky dozadu, chrbát rovno"
+        ]
+      },
+      "el": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL",
+          "Ρουμανική άρση θανάτου με αλτήρες"
+        ],
+        "setup": [
+          "Στάσου ίσια κρατώντας έναν αλτήρα σε κάθε χέρι μπροστά από τους μηρούς.",
+          "Λύγισε ελαφρά τα γόνατα."
+        ],
+        "execution": [
+          "Σπρώξε τους γοφούς πίσω και κατέβασε τους αλτήρες κατά μήκος των ποδιών με ίσια πλάτη.",
+          "Σπρώξε τους γοφούς μπροστά για να σηκωθείς."
+        ],
+        "mistakes": [
+          "Στρογγυλεύεις την πλάτη.",
+          "Κάνεις squat αντί να σκύβεις από τους γοφούς."
+        ],
+        "cues": [
+          "Γοφοί πίσω, πλάτη ίσια"
+        ]
+      },
+      "fi": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL",
+          "Romanialainen maastaveto käsipainoilla"
+        ],
+        "setup": [
+          "Seiso pystyssä käsipaino kummassakin kädessä reisien edessä.",
+          "Pehmennä polvia hieman."
+        ],
+        "execution": [
+          "Työnnä lantio taakse ja laske käsipainot jalkoja pitkin selkä suorana.",
+          "Työnnä lantio eteen noustaksesi."
+        ],
+        "mistakes": [
+          "Selän pyöristäminen.",
+          "Alas kyykistäminen lantiosta taipumisen sijaan."
+        ],
+        "cues": [
+          "Lantio taakse, selkä suorana"
+        ]
+      },
+      "hi": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL",
+          "डंबल RDL"
+        ],
+        "setup": [
+          "हर हाथ में डंबल लेकर जांघों के आगे सीधे खड़े हों।",
+          "घुटने थोड़े ढीले रखें।"
+        ],
+        "execution": [
+          "कूल्हों को पीछे धकेलें और सपाट पीठ के साथ डंबल को टांगों के साथ नीचे लाएं।",
+          "कूल्हों को आगे धकेलकर खड़े हों।"
+        ],
+        "mistakes": [
+          "पीठ गोल करना।",
+          "झुकने की जगह नीचे बैठ जाना।"
+        ],
+        "cues": [
+          "कूल्हे पीछे, पीठ सपाट"
+        ]
+      },
+      "ms": {
+        "name": "Dumbbell Romanian Deadlift",
+        "aliases": [
+          "DB RDL"
+        ],
+        "setup": [
+          "Berdiri tegak sambil memegang dumbbell di setiap tangan di hadapan paha.",
+          "Bengkokkan lutut sedikit."
+        ],
+        "execution": [
+          "Tolak pinggul ke belakang dan turunkan dumbbell di sepanjang kaki dengan belakang rata.",
+          "Tolak pinggul ke hadapan untuk berdiri."
+        ],
+        "mistakes": [
+          "Membulatkan belakang.",
+          "Mencangkung ke bawah dan bukannya membongkok dari pinggul."
+        ],
+        "cues": [
+          "Pinggul ke belakang, belakang rata"
         ]
       }
     }
@@ -3897,6 +5032,224 @@
           "Told el a talajt"
         ],
         "safety": "Tartsd egyenesen a hátad; csökkentsd a súlyt, amint görbülni kezd."
+      },
+      "zh-Hans": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift",
+          "六角杠硬拉",
+          "菱形杠硬拉"
+        ],
+        "setup": [
+          "站在六角杠中央，双脚与髋同宽。",
+          "折髋并屈膝，握住把手。",
+          "把背部压平，挺起胸。"
+        ],
+        "execution": [
+          "蹬着地面站直。",
+          "放下杠铃时，髋部向后推，同时屈膝。"
+        ],
+        "mistakes": [
+          "背部弓起。",
+          "髋部先冲了上去。"
+        ],
+        "safety": "保持背部平直；背部一开始弓起，就立刻减轻重量。",
+        "cues": [
+          "把地面蹬开"
+        ]
+      },
+      "ru": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift",
+          "Становая тяга с трап-грифом",
+          "Тяга с трап-грифом"
+        ],
+        "setup": [
+          "Встань в центр трап-грифа, стопы на ширине таза.",
+          "Наклонись и согни колени, чтобы взяться за рукояти.",
+          "Выровняй спину и подними грудь."
+        ],
+        "execution": [
+          "Дави в пол и выпрямись.",
+          "Опусти гриф, отведя таз назад и согнув колени."
+        ],
+        "mistakes": [
+          "Округление спины.",
+          "Таз взлетает вверх первым."
+        ],
+        "safety": "Держи спину ровной; уменьшай вес сразу, как только спина начинает округляться.",
+        "cues": [
+          "Отталкивай пол"
+        ]
+      },
+      "ca": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift",
+          "Pes mort amb barra hexagonal"
+        ],
+        "setup": [
+          "Posa't dempeus al centre de la barra hexagonal amb els peus separats a l'amplada dels malucs.",
+          "Inclina't i doblega els genolls per agafar les nanses.",
+          "Aplana l'esquena i aixeca el pit."
+        ],
+        "execution": [
+          "Empeny el terra per redreçar-te.",
+          "Baixa la barra portant els malucs enrere i doblegant els genolls."
+        ],
+        "mistakes": [
+          "Arrodonir l'esquena.",
+          "Deixar que els malucs pugin primer."
+        ],
+        "safety": "Mantén l'esquena plana; redueix el pes tan bon punt l'esquena comenci a arrodonir-se.",
+        "cues": [
+          "Empeny el terra"
+        ]
+      },
+      "hr": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift",
+          "Mrtvo dizanje s trap barom"
+        ],
+        "setup": [
+          "Stani u sredinu trap bara sa stopalima u širini kukova.",
+          "Nagni se i savij koljena da primiš ručke.",
+          "Ispravi leđa i podigni prsa."
+        ],
+        "execution": [
+          "Odgurni se kroz pod do uspravnog stava.",
+          "Spusti šipku guranjem kukova unatrag i savijanjem koljena."
+        ],
+        "mistakes": [
+          "Zaobljavanje leđa.",
+          "Prvo podizanje kukova."
+        ],
+        "safety": "Drži leđa ravna; smanji težinu čim ti se leđa počnu zaobljavati.",
+        "cues": [
+          "Odgurni pod"
+        ]
+      },
+      "sk": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift",
+          "Mŕtvy ťah s trap tyčou",
+          "Mŕtvy ťah s hex tyčou"
+        ],
+        "setup": [
+          "Postav sa do stredu trap tyče s nohami na šírku bedier.",
+          "Predkloň sa, pokrč kolená a chyť rukoväte.",
+          "Vystri chrbát a zdvihni hruď."
+        ],
+        "execution": [
+          "Tlač cez podlahu a vzpriam sa.",
+          "Spúšťaj tyč tlačením bokov dozadu a pokrčením kolien."
+        ],
+        "mistakes": [
+          "Zaoblený chrbát.",
+          "Boky vystrelia hore ako prvé."
+        ],
+        "safety": "Drž chrbát rovný; hneď, ako sa začne zaoblovať, zníž váhu.",
+        "cues": [
+          "Odtláčaj podlahu"
+        ]
+      },
+      "el": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift",
+          "Άρση θανάτου με trap bar"
+        ],
+        "setup": [
+          "Στάσου στο κέντρο της trap bar με τα πόδια στο πλάτος των γοφών.",
+          "Λύγισε γοφούς και γόνατα για να πιάσεις τις λαβές.",
+          "Ίσιωσε την πλάτη και σήκωσε το στήθος."
+        ],
+        "execution": [
+          "Σπρώξε το δάπεδο για να σηκωθείς.",
+          "Κατέβασε την μπάρα σπρώχνοντας τους γοφούς πίσω και λυγίζοντας τα γόνατα."
+        ],
+        "mistakes": [
+          "Στρογγυλεύεις την πλάτη.",
+          "Οι γοφοί σηκώνονται πρώτοι."
+        ],
+        "safety": "Κράτα την πλάτη ίσια. Μείωσε το βάρος μόλις αρχίσει να στρογγυλεύει η πλάτη.",
+        "cues": [
+          "Σπρώξε το δάπεδο μακριά"
+        ]
+      },
+      "fi": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift",
+          "Maastaveto trap barilla"
+        ],
+        "setup": [
+          "Seiso trap barin keskellä jalat lantion levyisinä.",
+          "Taivu lantiosta ja polvista tarttuaksesi kahvoihin.",
+          "Suorista selkä ja nosta rintaa."
+        ],
+        "execution": [
+          "Työnnä lattiaa pois ja seiso pystyyn.",
+          "Laske tanko työntämällä lantio taakse ja taivuttamalla polvia."
+        ],
+        "mistakes": [
+          "Selän pyöristäminen.",
+          "Lantion nouseminen ensin."
+        ],
+        "safety": "Pidä selkä suorana; vähennä painoa heti, kun selkä alkaa pyöristyä.",
+        "cues": [
+          "Työnnä lattiaa pois"
+        ]
+      },
+      "hi": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift",
+          "हेक्स बार डेडलिफ़्ट"
+        ],
+        "setup": [
+          "पैर कूल्हों की चौड़ाई पर रखकर ट्रैप बार के बीच में खड़े हों।",
+          "झुकें और घुटने मोड़कर हैंडल पकड़ें।",
+          "पीठ सपाट करें और छाती ऊपर उठाएं।"
+        ],
+        "execution": [
+          "फ़र्श को धकेलते हुए सीधे खड़े हों।",
+          "कूल्हों को पीछे धकेलकर और घुटने मोड़कर बार को नीचे उतारें।"
+        ],
+        "mistakes": [
+          "पीठ गोल करना।",
+          "कूल्हों का पहले ऊपर उठ जाना।"
+        ],
+        "safety": "पीठ सपाट रखें; पीठ गोल होने लगे तो तुरंत वज़न घटा दें।",
+        "cues": [
+          "फ़र्श को दूर धकेलें"
+        ]
+      },
+      "ms": {
+        "name": "Trap Bar Deadlift",
+        "aliases": [
+          "Hex Bar Deadlift"
+        ],
+        "setup": [
+          "Berdiri di tengah trap bar dengan kaki selebar pinggul.",
+          "Bongkok dan bengkokkan lutut untuk memegang pemegang.",
+          "Ratakan belakang dan angkat dada."
+        ],
+        "execution": [
+          "Tolak melalui lantai untuk berdiri tegak.",
+          "Turunkan bar dengan menolak pinggul ke belakang dan membengkokkan lutut."
+        ],
+        "mistakes": [
+          "Membulatkan belakang.",
+          "Membiarkan pinggul terangkat dahulu."
+        ],
+        "safety": "Pastikan belakang rata; kurangkan beban sebaik sahaja belakang anda mula membulat.",
+        "cues": [
+          "Tolak lantai menjauh"
+        ]
       }
     }
   },
@@ -4527,6 +5880,223 @@
           "Told szét a talajt"
         ],
         "safety": "Tartsd egyenesen a hátad; csökkentsd a súlyt, amint görbülni kezd."
+      },
+      "zh-Hans": {
+        "name": "Sumo Deadlift",
+        "aliases": [
+          "相扑硬拉",
+          "宽站硬拉"
+        ],
+        "setup": [
+          "双脚分得很开，脚尖外转，小腿靠近杠铃。",
+          "手臂垂直向下，在腿的内侧握住杠铃。",
+          "把膝盖向外顶开，挺起胸。"
+        ],
+        "execution": [
+          "把地面向两侧撑开并站起，让杠铃始终贴近身体。",
+          "夹紧臀部，完成锁定。",
+          "有控制地放下。"
+        ],
+        "mistakes": [
+          "膝盖内扣。",
+          "杠铃还没动，髋部就先升起来了。"
+        ],
+        "safety": "保持背部平直；背部一开始弓起，就立刻减轻重量。",
+        "cues": [
+          "把地面撑开"
+        ]
+      },
+      "ru": {
+        "name": "Sumo Deadlift",
+        "aliases": [
+          "Становая тяга сумо",
+          "Тяга сумо"
+        ],
+        "setup": [
+          "Встань, ноги широко, носки развёрнуты наружу, голени близко к грифу.",
+          "Возьмись за гриф внутри ног, руки прямо вниз.",
+          "Выведи колени наружу и подними грудь."
+        ],
+        "execution": [
+          "Раздвигай пол и вставай, держа гриф близко.",
+          "Выпрямись, сжимая ягодицы.",
+          "Контролируемо опусти."
+        ],
+        "mistakes": [
+          "Колени заваливаются внутрь.",
+          "Таз поднимается раньше, чем гриф."
+        ],
+        "safety": "Держи спину ровной; уменьшай вес сразу, как только спина начинает округляться.",
+        "cues": [
+          "Раздвигай пол"
+        ]
+      },
+      "ca": {
+        "name": "Sumo Deadlift",
+        "aliases": [
+          "Pes mort sumo amb barra"
+        ],
+        "setup": [
+          "Posa't dempeus amb els peus ben oberts i les puntes cap enfora, amb les canyelles a prop de la barra.",
+          "Agafa la barra per dins de les cames amb els braços estirats cap avall.",
+          "Empeny els genolls cap enfora i aixeca el pit."
+        ],
+        "execution": [
+          "Separa el terra amb els peus i posa't dempeus, mantenint la barra a prop.",
+          "Acaba contraient els glutis.",
+          "Baixa amb control."
+        ],
+        "mistakes": [
+          "Deixar que els genolls entrin cap endins.",
+          "Que els malucs pugin abans que es mogui la barra."
+        ],
+        "safety": "Mantén l'esquena plana; redueix el pes tan bon punt l'esquena comenci a arrodonir-se.",
+        "cues": [
+          "Obre el terra"
+        ]
+      },
+      "hr": {
+        "name": "Sumo Deadlift",
+        "aliases": [
+          "Sumo mrtvo dizanje"
+        ],
+        "setup": [
+          "Stani sa stopalima široko i prstima prema van, potkoljenice blizu šipke.",
+          "Primi šipku unutar nogu s rukama ravno dolje.",
+          "Gurni koljena prema van i podigni prsa."
+        ],
+        "execution": [
+          "Razmakni pod nogama i ustani držeći šipku blizu.",
+          "Zaključaj stezanjem stražnjice.",
+          "Kontrolirano spusti."
+        ],
+        "mistakes": [
+          "Uvlačenje koljena.",
+          "Dizanje kukova prije nego se šipka pomakne."
+        ],
+        "safety": "Drži leđa ravna; smanji težinu čim ti se leđa počnu zaobljavati.",
+        "cues": [
+          "Razmakni pod"
+        ]
+      },
+      "sk": {
+        "name": "Sumo Deadlift",
+        "aliases": [
+          "Mŕtvy ťah sumo",
+          "Sumo mŕtvy ťah"
+        ],
+        "setup": [
+          "Postav sa s nohami široko a špičkami von, predkolenia blízko tyče.",
+          "Chyť tyč medzi nohami s rukami rovno dole.",
+          "Tlač kolená von a zdvihni hruď."
+        ],
+        "execution": [
+          "Roztláčaj podlahu od seba a vzpriam sa, tyč drž blízko.",
+          "Dokonči zatnutím zadku.",
+          "Spúšťaj pod kontrolou."
+        ],
+        "mistakes": [
+          "Kolená sa zvierajú dovnútra.",
+          "Boky stúpajú skôr, než sa tyč pohne."
+        ],
+        "safety": "Drž chrbát rovný; hneď, ako sa začne zaoblovať, zníž váhu.",
+        "cues": [
+          "Roztiahni podlahu"
+        ]
+      },
+      "el": {
+        "name": "Sumo Deadlift",
+        "aliases": [
+          "Άρση θανάτου σούμο"
+        ],
+        "setup": [
+          "Στάσου με τα πόδια πλατιά και τις μύτες προς τα έξω, με τις κνήμες κοντά στην μπάρα.",
+          "Πιάσε την μπάρα μέσα από τα πόδια με τα χέρια ίσια προς τα κάτω.",
+          "Σπρώξε τα γόνατα προς τα έξω και σήκωσε το στήθος."
+        ],
+        "execution": [
+          "Άνοιξε το δάπεδο με τα πόδια και σηκώσου, κρατώντας την μπάρα κοντά.",
+          "Κλείδωσε στην κορυφή σφίγγοντας τους γλουτούς.",
+          "Κατέβασε ελεγχόμενα."
+        ],
+        "mistakes": [
+          "Τα γόνατα μπαίνουν προς τα μέσα.",
+          "Οι γοφοί ανεβαίνουν πριν κινηθεί η μπάρα."
+        ],
+        "safety": "Κράτα την πλάτη ίσια. Μείωσε το βάρος μόλις αρχίσει να στρογγυλεύει η πλάτη.",
+        "cues": [
+          "Άνοιξε το δάπεδο"
+        ]
+      },
+      "fi": {
+        "name": "Sumo Deadlift",
+        "aliases": [
+          "Sumomaastaveto"
+        ],
+        "setup": [
+          "Seiso jalat leveällä ja varpaat ulospäin, sääret lähellä tankoa.",
+          "Tartu tankoon jalkojen sisäpuolelta käsien ollessa suorina alas.",
+          "Työnnä polvet ulos ja nosta rintaa."
+        ],
+        "execution": [
+          "Työnnä lattiaa erilleen ja seiso pystyyn tanko lähellä.",
+          "Lukitse yläasento puristamalla pakaroita.",
+          "Laske hallitusti."
+        ],
+        "mistakes": [
+          "Polvien painuminen sisäänpäin.",
+          "Lantion nouseminen ennen kuin tanko liikkuu."
+        ],
+        "safety": "Pidä selkä suorana; vähennä painoa heti, kun selkä alkaa pyöristyä.",
+        "cues": [
+          "Työnnä lattiaa erilleen"
+        ]
+      },
+      "hi": {
+        "name": "Sumo Deadlift",
+        "aliases": [
+          "सूमो डेडलिफ़्ट"
+        ],
+        "setup": [
+          "पैर चौड़े और पंजे बाहर की ओर रखकर खड़े हों, पिंडलियां बार के पास।",
+          "बार को टांगों के भीतर से, बाहें सीधी नीचे रखकर पकड़ें।",
+          "घुटनों को बाहर धकेलें और छाती ऊपर उठाएं।"
+        ],
+        "execution": [
+          "बार को पास रखते हुए फ़र्श को दोनों ओर धकेलें और खड़े हों।",
+          "ग्लूट्स भींचकर लॉकआउट करें।",
+          "नियंत्रण के साथ नीचे उतारें।"
+        ],
+        "mistakes": [
+          "घुटनों का अंदर धंसना।",
+          "बार हिलने से पहले कूल्हों का ऊपर उठ जाना।"
+        ],
+        "safety": "पीठ सपाट रखें; पीठ गोल होने लगे तो तुरंत वज़न घटा दें।",
+        "cues": [
+          "फ़र्श को फैलाएं"
+        ]
+      },
+      "ms": {
+        "name": "Sumo Deadlift",
+        "aliases": [],
+        "setup": [
+          "Berdiri dengan kaki lebar dan jari kaki dipusingkan ke luar, tulang kering dekat dengan bar.",
+          "Pegang bar di dalam kaki dengan lengan lurus ke bawah.",
+          "Tolak lutut ke luar dan angkat dada."
+        ],
+        "execution": [
+          "Tolak lantai ke sisi dan berdiri, sambil memastikan bar dekat.",
+          "Luruskan sepenuhnya dengan mengetatkan glutes.",
+          "Turunkan dengan kawalan."
+        ],
+        "mistakes": [
+          "Lutut runtuh ke dalam.",
+          "Pinggul naik sebelum bar bergerak."
+        ],
+        "safety": "Pastikan belakang rata; kurangkan beban sebaik sahaja belakang anda mula membulat.",
+        "cues": [
+          "Tolak lantai ke sisi"
+        ]
       }
     }
   },
@@ -5133,6 +6703,214 @@
           "Csípő hátra, hát egyenes"
         ],
         "safety": "Kezdd könnyű súllyal; ez hosszú erőkaron terheli a deréktájat."
+      },
+      "zh-Hans": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning",
+          "早安式",
+          "杠铃早安式"
+        ],
+        "setup": [
+          "像深蹲那样把杠铃扛在上背部。",
+          "双脚与髋同宽站立，膝盖略微放松弯曲。"
+        ],
+        "execution": [
+          "把髋部向后推，背部保持平直，让躯干向接近水平的位置下放。",
+          "向前顶髋，站起来。"
+        ],
+        "mistakes": [
+          "背部弓起。",
+          "动作模式还不稳就用很重的重量。"
+        ],
+        "safety": "从轻重量开始；这个动作会让下背在很长的力臂上受力。",
+        "cues": [
+          "髋部后移，背部平直"
+        ]
+      },
+      "ru": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning",
+          "Гуд монинг",
+          "Наклоны со штангой на плечах"
+        ],
+        "setup": [
+          "Положи гриф на верх спины, как для приседа.",
+          "Встань, ноги на ширине таза, колени слегка расслаблены."
+        ],
+        "execution": [
+          "Отведи таз назад и наклони корпус почти до параллели с ровной спиной.",
+          "Выведи таз вперёд и встань."
+        ],
+        "mistakes": [
+          "Округление спины.",
+          "Большой вес до того, как движение отработано."
+        ],
+        "safety": "Начинай с лёгкого веса: на длинном рычаге нагрузка на поясницу высокая.",
+        "cues": [
+          "Таз назад, спина ровно"
+        ]
+      },
+      "ca": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning",
+          "Bon dia amb barra",
+          "Good morning amb barra"
+        ],
+        "setup": [
+          "Posa una barra sobre l'esquena alta, com per fer un squat.",
+          "Posa't dempeus amb els peus separats a l'amplada dels malucs i els genolls lleugerament flexionats."
+        ],
+        "execution": [
+          "Porta els malucs enrere i baixa el tronc cap al paral·lel amb l'esquena plana.",
+          "Empeny els malucs endavant per redreçar-te."
+        ],
+        "mistakes": [
+          "Arrodonir l'esquena.",
+          "Fer servir molt pes abans que el patró estigui consolidat."
+        ],
+        "safety": "Comença amb poc pes; aquest exercici carrega la zona lumbar amb una palanca llarga.",
+        "cues": [
+          "Malucs enrere, esquena plana"
+        ]
+      },
+      "hr": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning",
+          "Good morning sa šipkom"
+        ],
+        "setup": [
+          "Osloni šipku na gornji dio leđa kao za čučanj.",
+          "Stani sa stopalima u širini kukova i blago savijenih koljena."
+        ],
+        "execution": [
+          "Gurni kukove unatrag i spusti trup prema paralelnom ravnih leđa.",
+          "Potisni kukove naprijed da se uspraviš."
+        ],
+        "mistakes": [
+          "Zaobljavanje leđa.",
+          "Korištenje velike težine prije nego je pokret savladan."
+        ],
+        "safety": "Počni lagano; ova vježba opterećuje donji dio leđa na dugoj poluzi.",
+        "cues": [
+          "Kukovi unatrag, leđa ravna"
+        ]
+      },
+      "sk": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning",
+          "Dobré ráno",
+          "Predklony s tyčou na chrbte"
+        ],
+        "setup": [
+          "Polož tyč na horný chrbát ako pri drepe.",
+          "Postav sa s nohami na šírku bedier a mierne pokrčenými kolenami."
+        ],
+        "execution": [
+          "Tlač boky dozadu a spúšťaj trup k rovnobežnej polohe s rovným chrbtom.",
+          "Prudko vystri boky dopredu a postav sa."
+        ],
+        "mistakes": [
+          "Zaoblený chrbát.",
+          "Veľká váha skôr, než je pohyb zvládnutý."
+        ],
+        "safety": "Začni s ľahkou váhou; pri dlhej páke tento cvik zaťažuje spodný chrbát.",
+        "cues": [
+          "Boky dozadu, chrbát rovno"
+        ]
+      },
+      "el": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning"
+        ],
+        "setup": [
+          "Ακούμπησε μια μπάρα στην πάνω πλάτη όπως για squat.",
+          "Στάσου με τα πόδια στο πλάτος των γοφών και τα γόνατα ελαφρά λυγισμένα."
+        ],
+        "execution": [
+          "Σπρώξε τους γοφούς πίσω και κατέβασε τον κορμό προς την οριζόντια θέση με ίσια πλάτη.",
+          "Σπρώξε τους γοφούς μπροστά για να σηκωθείς."
+        ],
+        "mistakes": [
+          "Στρογγυλεύεις την πλάτη.",
+          "Βάζεις πολύ βάρος πριν μάθεις καλά την κίνηση."
+        ],
+        "safety": "Ξεκίνα ελαφρά. Φορτώνει τη μέση με μακρύ μοχλό.",
+        "cues": [
+          "Γοφοί πίσω, πλάτη ίσια"
+        ]
+      },
+      "fi": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning"
+        ],
+        "setup": [
+          "Aseta tanko yläselän päälle kuten kyykyssä.",
+          "Seiso jalat lantion levyisinä ja polvet pehmeinä."
+        ],
+        "execution": [
+          "Työnnä lantio taakse ja laske ylävartalo kohti vaakatasoa selkä suorana.",
+          "Työnnä lantio eteen noustaksesi."
+        ],
+        "mistakes": [
+          "Selän pyöristäminen.",
+          "Raskaan painon käyttö ennen kuin liikemalli on varma."
+        ],
+        "safety": "Aloita kevyellä; liike kuormittaa alaselkää pitkällä vivulla.",
+        "cues": [
+          "Lantio taakse, selkä suorana"
+        ]
+      },
+      "hi": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning",
+          "गुड मॉर्निंग"
+        ],
+        "setup": [
+          "स्क्वाट की तरह बारबेल को ऊपरी पीठ पर टिकाएं।",
+          "पैर कूल्हों की चौड़ाई पर और घुटने ढीले रखकर खड़े हों।"
+        ],
+        "execution": [
+          "कूल्हों को पीछे धकेलें और सपाट पीठ के साथ धड़ को समानांतर की ओर झुकाएं।",
+          "कूल्हों को आगे धकेलकर खड़े हों।"
+        ],
+        "mistakes": [
+          "पीठ गोल करना।",
+          "मूवमेंट पक्का होने से पहले भारी वज़न लेना।"
+        ],
+        "safety": "हल्के से शुरू करें; इसमें पीठ के निचले हिस्से पर लंबे लीवर से ज़ोर पड़ता है।",
+        "cues": [
+          "कूल्हे पीछे, पीठ सपाट"
+        ]
+      },
+      "ms": {
+        "name": "Good Morning",
+        "aliases": [
+          "Barbell Good Morning"
+        ],
+        "setup": [
+          "Letakkan barbell pada belakang atas seperti untuk squat.",
+          "Berdiri dengan kaki selebar pinggul dan lutut sedikit bengkok."
+        ],
+        "execution": [
+          "Tolak pinggul ke belakang dan turunkan batang tubuh ke arah selari dengan belakang rata.",
+          "Tolak pinggul ke hadapan untuk berdiri."
+        ],
+        "mistakes": [
+          "Membulatkan belakang.",
+          "Menggunakan beban berat sebelum corak gerakan kukuh."
+        ],
+        "safety": "Mulakan ringan; ini membebankan belakang bawah pada tuil yang panjang.",
+        "cues": [
+          "Pinggul ke belakang, belakang rata"
+        ]
       }
     }
   },
@@ -5774,6 +7552,228 @@
           "Csípő előre"
         ],
         "safety": "Tartsd egyenesen a hátad; csökkentsd a súlyt, amint görbülni kezd."
+      },
+      "zh-Hans": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift",
+          "架上拉",
+          "架上硬拉",
+          "部分硬拉"
+        ],
+        "setup": [
+          "把杠铃放在深蹲架的安全销或垫块上，高度刚好在膝盖下方。",
+          "像硬拉那样握杠，并把背部压平。"
+        ],
+        "execution": [
+          "向前顶髋，站起来。",
+          "有控制地把杠铃放回安全销上。"
+        ],
+        "mistakes": [
+          "在顶端身体后仰。",
+          "背部弓起。"
+        ],
+        "safety": "保持背部平直；背部一开始弓起，就立刻减轻重量。",
+        "cues": [
+          "髋部前顶"
+        ]
+      },
+      "ru": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift",
+          "Тяга с плинтов",
+          "Тяга с упоров"
+        ],
+        "setup": [
+          "Положи гриф на упоры стойки или блоки чуть ниже колен.",
+          "Возьмись как в становой тяге и выровняй спину."
+        ],
+        "execution": [
+          "Встань, выводя таз вперёд.",
+          "Контролируемо верни гриф на упоры."
+        ],
+        "mistakes": [
+          "Отклонение назад вверху.",
+          "Округление спины."
+        ],
+        "safety": "Держи спину ровной; уменьшай вес сразу, как только спина начинает округляться.",
+        "cues": [
+          "Таз вперёд"
+        ]
+      },
+      "ca": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift",
+          "Pes mort en rack",
+          "Pes mort parcial"
+        ],
+        "setup": [
+          "Posa la barra als passadors del rack o sobre blocs, just per sota dels genolls.",
+          "Agafa-la com en un pes mort i aplana l'esquena."
+        ],
+        "execution": [
+          "Posa't dempeus empenyent els malucs endavant.",
+          "Torna a baixar fins als passadors amb control."
+        ],
+        "mistakes": [
+          "Inclinar-se enrere a dalt.",
+          "Arrodonir l'esquena."
+        ],
+        "safety": "Mantén l'esquena plana; redueix el pes tan bon punt l'esquena comenci a arrodonir-se.",
+        "cues": [
+          "Malucs endavant"
+        ]
+      },
+      "hr": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift",
+          "Mrtvo dizanje iz stalka",
+          "Djelomično mrtvo dizanje"
+        ],
+        "setup": [
+          "Postavi šipku na držače stalka ili blokove tik ispod koljena.",
+          "Primi je kao za mrtvo dizanje i ispravi leđa."
+        ],
+        "execution": [
+          "Uspravi se potiskom kukova naprijed.",
+          "Kontrolirano se vrati na držače."
+        ],
+        "mistakes": [
+          "Naginjanje unatrag na vrhu.",
+          "Zaobljavanje leđa."
+        ],
+        "safety": "Drži leđa ravna; smanji težinu čim ti se leđa počnu zaobljavati.",
+        "cues": [
+          "Kukovi naprijed"
+        ]
+      },
+      "sk": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift",
+          "Mŕtvy ťah zo stojana",
+          "Mŕtvy ťah z blokov"
+        ],
+        "setup": [
+          "Polož tyč na kolíky stojana alebo bloky tesne pod kolená.",
+          "Chyť ju ako pri mŕtvom ťahu a vystri chrbát."
+        ],
+        "execution": [
+          "Vzpriam sa prudkým pohybom bokov dopredu.",
+          "Pod kontrolou ju spusti späť na kolíky."
+        ],
+        "mistakes": [
+          "Záklon hore.",
+          "Zaoblený chrbát."
+        ],
+        "safety": "Drž chrbát rovný; hneď, ako sa začne zaoblovať, zníž váhu.",
+        "cues": [
+          "Boky dopredu"
+        ]
+      },
+      "el": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift",
+          "Μερική άρση θανάτου"
+        ],
+        "setup": [
+          "Βάλε την μπάρα σε στηρίγματα ή τάκους λίγο κάτω από τα γόνατα.",
+          "Πιάσ' τη όπως στο deadlift και ίσιωσε την πλάτη."
+        ],
+        "execution": [
+          "Σηκώσου σπρώχνοντας τους γοφούς μπροστά.",
+          "Κατέβασέ την πίσω στα στηρίγματα με έλεγχο."
+        ],
+        "mistakes": [
+          "Γέρνεις πίσω στην κορυφή.",
+          "Στρογγυλεύεις την πλάτη."
+        ],
+        "safety": "Κράτα την πλάτη ίσια. Μείωσε το βάρος μόλις αρχίσει να στρογγυλεύει η πλάτη.",
+        "cues": [
+          "Γοφοί μπροστά"
+        ]
+      },
+      "fi": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift",
+          "Maastaveto telineestä",
+          "Korotettu maastaveto"
+        ],
+        "setup": [
+          "Aseta tanko telineen tapeille tai korokkeille juuri polvien alapuolelle.",
+          "Tartu siihen kuten maastavedossa ja suorista selkä."
+        ],
+        "execution": [
+          "Nouse pystyyn työntämällä lantio eteen.",
+          "Laske takaisin tapeille hallitusti."
+        ],
+        "mistakes": [
+          "Taakse nojaaminen ylhäällä.",
+          "Selän pyöristäminen."
+        ],
+        "safety": "Pidä selkä suorana; vähennä painoa heti, kun selkä alkaa pyöristyä.",
+        "cues": [
+          "Lantio läpi"
+        ]
+      },
+      "hi": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift",
+          "ब्लॉक पुल"
+        ],
+        "setup": [
+          "बार को रैक पिन या ब्लॉक पर घुटनों के ठीक नीचे रखें।",
+          "डेडलिफ़्ट की तरह पकड़ें और पीठ सपाट करें।"
+        ],
+        "execution": [
+          "कूल्हों को आगे धकेलकर खड़े हों।",
+          "नियंत्रण के साथ वापस पिन तक नीचे लाएं।"
+        ],
+        "mistakes": [
+          "ऊपर पीछे झुकना।",
+          "पीठ गोल करना।"
+        ],
+        "safety": "पीठ सपाट रखें; पीठ गोल होने लगे तो तुरंत वज़न घटा दें।",
+        "cues": [
+          "कूल्हे आगे"
+        ]
+      },
+      "ms": {
+        "name": "Rack Pull",
+        "aliases": [
+          "Block Pull",
+          "Partial Deadlift"
+        ],
+        "setup": [
+          "Letakkan bar pada pin rak atau blok tepat di bawah lutut.",
+          "Pegang seperti untuk deadlift dan ratakan belakang."
+        ],
+        "execution": [
+          "Berdiri dengan menolak pinggul ke hadapan.",
+          "Turunkan kembali ke pin dengan kawalan."
+        ],
+        "mistakes": [
+          "Bersandar ke belakang di atas.",
+          "Membulatkan belakang."
+        ],
+        "safety": "Pastikan belakang rata; kurangkan beban sebaik sahaja belakang anda mula membulat.",
+        "cues": [
+          "Pinggul ke hadapan"
+        ]
       }
     }
   },
@@ -6433,6 +8433,234 @@
           "Egyenes vonal, lassú esés"
         ],
         "safety": "Kezdd néhány lassú leengedéssel; eleinte erős izomlázat okoz."
+      },
+      "zh-Hans": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering",
+          "北欧腿弯举",
+          "北欧挺身",
+          "北欧式腘绳肌离心"
+        ],
+        "setup": [
+          "跪在 GHD 或北欧凳的垫子上，把脚跟固定在脚垫下。",
+          "没有专用凳的话，就跪在垫子上，让同伴按住你的脚踝，或把脚跟勾在固定的物体下。",
+          "从膝盖到头保持一条直线。"
+        ],
+        "execution": [
+          "身体向前放下，越慢越好。",
+          "用双手撑住自己，再推回起始位置。"
+        ],
+        "mistakes": [
+          "在髋部弯折。",
+          "动作前半段就快速掉下去。"
+        ],
+        "safety": "先从几次缓慢的下放开始；这个动作一开始会让人非常酸痛。",
+        "cues": [
+          "成一条直线，缓慢下落"
+        ]
+      },
+      "ru": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering",
+          "Нордические сгибания",
+          "Скандинавские сгибания"
+        ],
+        "setup": [
+          "Встань на колени на подушку GHD или скамьи для нордиков, пятки зафиксированы под валиками.",
+          "Если скамьи нет, встань на колени на коврик, пусть партнёр держит лодыжки, или зацепи пятки под неподвижным предметом.",
+          "Держи прямую линию от колен до головы."
+        ],
+        "execution": [
+          "Опускай тело вперёд как можно медленнее.",
+          "Поймай себя руками и оттолкнись обратно в начало."
+        ],
+        "mistakes": [
+          "Сгибание в тазу.",
+          "Быстрое падение в первой части движения."
+        ],
+        "safety": "Начинай с нескольких медленных опусканий: упражнение поначалу вызывает сильную крепатуру.",
+        "cues": [
+          "Прямая линия, медленное падение"
+        ]
+      },
+      "ca": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering",
+          "Curl nòrdic",
+          "Baixada nòrdica d'isquiotibials"
+        ],
+        "setup": [
+          "Posa't de genolls sobre el coixí d'una GHD o d'un banc nòrdic amb els talons fixats sota els coixinets.",
+          "Si no tens banc, posa't de genolls en una estoreta i demana a algú que et subjecti els turmells, o enganxa els talons sota un objecte fix.",
+          "Mantén una línia recta dels genolls al cap."
+        ],
+        "execution": [
+          "Baixa el cos cap endavant tan lentament com puguis.",
+          "Atura't amb les mans i empeny per tornar a l'inici."
+        ],
+        "mistakes": [
+          "Doblegar-se pels malucs.",
+          "Caure de pressa a la primera part del moviment."
+        ],
+        "safety": "Comença amb poques baixades lentes; aquest exercici provoca moltes agulletes al principi.",
+        "cues": [
+          "Línia recta, caiguda lenta"
+        ]
+      },
+      "hr": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering",
+          "Nordijski pregib",
+          "Nordijsko spuštanje"
+        ],
+        "setup": [
+          "Klekni na podložak GHD ili nordijske klupe s petama učvršćenim ispod jastučića.",
+          "Ako nemaš klupu, klekni na prostirku i zamoli partnera da ti drži gležnjeve ili zakači pete ispod nepomičnog predmeta.",
+          "Drži ravnu liniju od koljena do glave."
+        ],
+        "execution": [
+          "Spusti tijelo naprijed što sporije možeš.",
+          "Uhvati se rukama i odgurni natrag na početak."
+        ],
+        "mistakes": [
+          "Savijanje u kukovima.",
+          "Brzo padanje u prvom dijelu pokreta."
+        ],
+        "safety": "Počni s nekoliko sporih spuštanja; ova vježba na početku izaziva jaku upalu mišića.",
+        "cues": [
+          "Ravna linija, spor pad"
+        ]
+      },
+      "sk": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering",
+          "Nordické zakopávanie",
+          "Nordické padanie"
+        ],
+        "setup": [
+          "Kľakni si na podložku GHD alebo nordickej lavice s pätami zachytenými pod valcami.",
+          "Ak lavicu nemáš, kľakni si na podložku a požiadaj partnera, aby ti držal členky, alebo zachyť päty pod pevný predmet.",
+          "Drž priamku od kolien po hlavu."
+        ],
+        "execution": [
+          "Spúšťaj telo dopredu čo najpomalšie.",
+          "Zachyť sa rukami a odtlač sa späť do začiatku."
+        ],
+        "mistakes": [
+          "Ohýbanie v bedrách.",
+          "Rýchly pád v prvej časti pohybu."
+        ],
+        "safety": "Začni niekoľkými pomalými spúšťaniami; tento cvik zo začiatku spôsobuje silnú svalovicu.",
+        "cues": [
+          "Priama línia, pomalý pád"
+        ]
+      },
+      "el": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering"
+        ],
+        "setup": [
+          "Γονάτισε στο μαξιλάρι ενός GHD ή πάγκου Nordic με τις φτέρνες κλειδωμένες κάτω από τα μαξιλάρια.",
+          "Αν δεν έχεις πάγκο, γονάτισε σε στρώμα και ζήτα από κάποιον να κρατά τους αστραγάλους σου ή πέρασε τις φτέρνες κάτω από κάτι σταθερό.",
+          "Κράτα ευθεία γραμμή από τα γόνατα ως το κεφάλι."
+        ],
+        "execution": [
+          "Κατέβασε το σώμα προς τα εμπρός όσο πιο αργά μπορείς.",
+          "Πιάσε την πτώση με τα χέρια και σπρώξου πίσω στην αρχή."
+        ],
+        "mistakes": [
+          "Λυγίζεις από τους γοφούς.",
+          "Πέφτεις γρήγορα στο πρώτο μέρος της κίνησης."
+        ],
+        "safety": "Ξεκίνα με λίγες αργές καθόδους. Αυτή η άσκηση προκαλεί έντονο πόνο μετά, στην αρχή.",
+        "cues": [
+          "Ευθεία γραμμή, αργή πτώση"
+        ]
+      },
+      "fi": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering"
+        ],
+        "setup": [
+          "Polvistu GHD- tai Nordic-penkin tyynylle kantapäät jalkatyynyjen alle lukittuina.",
+          "Jos penkkiä ei ole, polvistu matolle ja pyydä kaveria pitämään nilkoista tai kiinnitä kantapäät kiinteän esineen alle.",
+          "Pidä suora linja polvista päähän."
+        ],
+        "execution": [
+          "Laske kehoa eteen niin hitaasti kuin pystyt.",
+          "Ota itsesi kiinni käsillä ja työnnä takaisin alkuun."
+        ],
+        "mistakes": [
+          "Lantiosta taittuminen.",
+          "Nopea pudotus liikkeen alkuvaiheessa."
+        ],
+        "safety": "Aloita muutamalla hitaalla laskulla; liike aiheuttaa aluksi kovan lihaskivun.",
+        "cues": [
+          "Suora linja, hidas lasku"
+        ]
+      },
+      "hi": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering",
+          "नॉर्डिक कर्ल"
+        ],
+        "setup": [
+          "GHD या नॉर्डिक बेंच के पैड पर घुटनों के बल बैठें, एड़ियां फ़ुट पैड के नीचे लॉक।",
+          "बेंच न हो तो मैट पर घुटनों के बल बैठें और साथी से टखने पकड़वाएं या एड़ियां किसी स्थिर चीज़ के नीचे फंसाएं।",
+          "घुटनों से सिर तक सीधी रेखा बनाए रखें।"
+        ],
+        "execution": [
+          "शरीर को जितना धीमे हो सके आगे नीचे गिरने दें।",
+          "हाथों से खुद को रोकें और वापस शुरुआत तक धकेलें।"
+        ],
+        "mistakes": [
+          "कूल्हों से मुड़ना।",
+          "शुरुआती हिस्से में तेज़ी से गिरना।"
+        ],
+        "safety": "कुछ धीमे नीचे आने से शुरू करें; शुरू में इस एक्सरसाइज़ से भारी बदन दर्द होता है।",
+        "cues": [
+          "सीधी रेखा, धीरे गिरें"
+        ]
+      },
+      "ms": {
+        "name": "Nordic Hamstring Curl",
+        "aliases": [
+          "Nordic Curl",
+          "Nordic Hamstring Lowering"
+        ],
+        "setup": [
+          "Melutut pada pad GHD atau bangku Nordic dengan tumit dikunci di bawah pad kaki.",
+          "Jika tiada bangku, melutut di atas tilam dan minta rakan memegang buku lali anda atau kaitkan tumit di bawah objek tetap.",
+          "Pastikan garis lurus dari lutut ke kepala."
+        ],
+        "execution": [
+          "Turunkan badan ke hadapan sepelahan mungkin.",
+          "Tahan diri dengan tangan dan tolak kembali ke permulaan."
+        ],
+        "mistakes": [
+          "Membongkok pada pinggul.",
+          "Jatuh laju pada bahagian awal gerakan."
+        ],
+        "safety": "Mulakan dengan beberapa penurunan perlahan; senaman ini menyebabkan sakit otot yang teruk pada mulanya.",
+        "cues": [
+          "Garis lurus, jatuh perlahan"
+        ]
       }
     }
   },
@@ -7040,6 +9268,217 @@
         "cues": [
           "Csípő egyenesen"
         ]
+      },
+      "zh-Hans": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge",
+          "徒手单腿罗马尼亚硬拉",
+          "单腿 RDL",
+          "单腿硬拉"
+        ],
+        "setup": [
+          "单腿站立，膝盖略微放松弯曲。",
+          "双臂向前伸出以保持平衡。"
+        ],
+        "execution": [
+          "向前折髋，同时让悬空的腿向身后伸展。",
+          "身体接近水平时停住，再回到站直。"
+        ],
+        "mistakes": [
+          "把髋部向天花板方向打开。",
+          "背部弓起。"
+        ],
+        "cues": [
+          "髋部摆正"
+        ]
+      },
+      "ru": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge",
+          "Румынская тяга на одной ноге",
+          "Ласточка"
+        ],
+        "setup": [
+          "Встань на одну ногу, колено слегка расслаблено.",
+          "Вытяни руки вперёд для равновесия."
+        ],
+        "execution": [
+          "Наклонись вперёд, пока свободная нога уходит назад.",
+          "Остановись, когда тело почти параллельно полу, затем вернись в стойку."
+        ],
+        "mistakes": [
+          "Разворот таза к потолку.",
+          "Округление спины."
+        ],
+        "cues": [
+          "Таз ровно"
+        ]
+      },
+      "ca": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge",
+          "Pes mort romanès a una cama"
+        ],
+        "setup": [
+          "Posa't sobre una cama amb el genoll lleugerament flexionat.",
+          "Estira els braços endavant per mantenir l'equilibri."
+        ],
+        "execution": [
+          "Inclina't endavant mentre la cama lliure s'estira enrere.",
+          "Atura't quan el cos quedi gairebé paral·lel i torna a redreçar-te."
+        ],
+        "mistakes": [
+          "Obrir els malucs cap al sostre.",
+          "Arrodonir l'esquena."
+        ],
+        "cues": [
+          "Malucs alineats"
+        ]
+      },
+      "hr": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge",
+          "Rumunjsko mrtvo dizanje na jednoj nozi",
+          "Pregib u kuku na jednoj nozi"
+        ],
+        "setup": [
+          "Stani na jednu nogu, koljeno blago savijeno.",
+          "Ispruži ruke naprijed radi ravnoteže."
+        ],
+        "execution": [
+          "Nagni se naprijed dok se slobodna noga ispruža iza tebe.",
+          "Zaustavi se kad je tijelo blizu paralelnog, zatim se vrati u stav."
+        ],
+        "mistakes": [
+          "Otvaranje kukova prema stropu.",
+          "Zaobljavanje leđa."
+        ],
+        "cues": [
+          "Kukovi ne rotiraju"
+        ]
+      },
+      "sk": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge",
+          "Jednonohý rumunský mŕtvy ťah",
+          "Váha na jednej nohe"
+        ],
+        "setup": [
+          "Postav sa na jednu nohu s uvoľneným kolenom.",
+          "Natiahni ruky dopredu pre rovnováhu."
+        ],
+        "execution": [
+          "Predkloň sa dopredu, zatiaľ čo voľná noha sa vystiera dozadu.",
+          "Zastav, keď je telo takmer rovnobežné s podlahou, a vráť sa do stoja."
+        ],
+        "mistakes": [
+          "Otváranie bokov ku stropu.",
+          "Zaoblený chrbát."
+        ],
+        "cues": [
+          "Boky rovno"
+        ]
+      },
+      "el": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge",
+          "Ρουμανική άρση θανάτου με ένα πόδι"
+        ],
+        "setup": [
+          "Στάσου στο ένα πόδι με ελαφρά λυγισμένο γόνατο.",
+          "Άπλωσε τα χέρια μπροστά για ισορροπία."
+        ],
+        "execution": [
+          "Σκύψε μπροστά από τους γοφούς ενώ το ελεύθερο πόδι τεντώνεται πίσω σου.",
+          "Σταμάτα όταν το σώμα είναι σχεδόν οριζόντιο και γύρνα στην όρθια θέση."
+        ],
+        "mistakes": [
+          "Ανοίγεις τους γοφούς προς το ταβάνι.",
+          "Στρογγυλεύεις την πλάτη."
+        ],
+        "cues": [
+          "Λεκάνη ίσια"
+        ]
+      },
+      "fi": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge",
+          "Yhden jalan maastaveto"
+        ],
+        "setup": [
+          "Seiso yhdellä jalalla polvi pehmeänä.",
+          "Ojenna kädet eteen tasapainon vuoksi."
+        ],
+        "execution": [
+          "Taivu eteen vapaan jalan ojentuessa taakse.",
+          "Pysähdy, kun keho on lähes vaakatasossa, ja palaa seisomaan."
+        ],
+        "mistakes": [
+          "Lantion avautuminen kohti kattoa.",
+          "Selän pyöristäminen."
+        ],
+        "cues": [
+          "Lantio suorassa"
+        ]
+      },
+      "hi": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge",
+          "सिंगल लेग हिप हिंज"
+        ],
+        "setup": [
+          "घुटना ढीला रखकर एक पैर पर खड़े हों।",
+          "संतुलन के लिए बाहें आगे फैलाएं।"
+        ],
+        "execution": [
+          "आगे झुकें जबकि खाली पैर पीछे फैले।",
+          "शरीर के लगभग समानांतर होने पर रुकें, फिर खड़े हो जाएं।"
+        ],
+        "mistakes": [
+          "कूल्हों को छत की ओर खोल देना।",
+          "पीठ गोल करना।"
+        ],
+        "cues": [
+          "कूल्हे सीधे"
+        ]
+      },
+      "ms": {
+        "name": "Bodyweight Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Single-Leg RDL",
+          "Single-Leg Hip Hinge"
+        ],
+        "setup": [
+          "Berdiri pada satu kaki dengan lutut sedikit bengkok.",
+          "Hulurkan lengan ke hadapan untuk imbangan."
+        ],
+        "execution": [
+          "Bongkok ke hadapan sambil kaki bebas terjulur ke belakang.",
+          "Berhenti apabila badan hampir selari, kemudian kembali berdiri."
+        ],
+        "mistakes": [
+          "Membuka pinggul ke arah siling.",
+          "Membulatkan belakang."
+        ],
+        "cues": [
+          "Pinggul sejajar"
+        ]
       }
     }
   },
@@ -7624,6 +10063,203 @@
         "cues": [
           "Csípő egyenesen, nyúlj hosszan"
         ]
+      },
+      "zh-Hans": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL",
+          "哑铃单腿罗马尼亚硬拉",
+          "哑铃单腿 RDL"
+        ],
+        "setup": [
+          "在支撑腿的对侧手上握一只哑铃。",
+          "单腿站立，膝盖略微放松弯曲。"
+        ],
+        "execution": [
+          "向前折髋，让哑铃沿着支撑腿放下。",
+          "回到站直。"
+        ],
+        "mistakes": [
+          "把髋部转开。",
+          "背部弓起。"
+        ],
+        "cues": [
+          "髋部摆正，向远处伸"
+        ]
+      },
+      "ru": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL",
+          "Румынская тяга с гантелью на одной ноге"
+        ],
+        "setup": [
+          "Возьми гантель в руку, противоположную опорной ноге.",
+          "Встань на одну ногу, колено слегка расслаблено."
+        ],
+        "execution": [
+          "Наклонись вперёд, опуская гантель вдоль опорной ноги.",
+          "Вернись в стойку."
+        ],
+        "mistakes": [
+          "Разворот таза.",
+          "Округление спины."
+        ],
+        "cues": [
+          "Таз ровно, тянись далеко"
+        ]
+      },
+      "ca": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL",
+          "Pes mort romanès a una cama amb manuella"
+        ],
+        "setup": [
+          "Agafa una manuella amb la mà oposada a la cama de suport.",
+          "Posa't sobre una cama amb el genoll lleugerament flexionat."
+        ],
+        "execution": [
+          "Inclina't endavant, fent baixar la manuella al llarg de la cama de suport.",
+          "Torna a redreçar-te."
+        ],
+        "mistakes": [
+          "Obrir els malucs girant-los.",
+          "Arrodonir l'esquena."
+        ],
+        "cues": [
+          "Malucs alineats, braç llarg"
+        ]
+      },
+      "hr": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL",
+          "Rumunjsko mrtvo dizanje s bučicom na jednoj nozi"
+        ],
+        "setup": [
+          "Drži bučicu u ruci suprotnoj od noge na kojoj stojiš.",
+          "Stani na jednu nogu, koljeno blago savijeno."
+        ],
+        "execution": [
+          "Nagni se naprijed spuštajući bučicu uz nogu na kojoj stojiš.",
+          "Vrati se u uspravan stav."
+        ],
+        "mistakes": [
+          "Otvaranje kukova rotacijom.",
+          "Zaobljavanje leđa."
+        ],
+        "cues": [
+          "Kukovi ne rotiraju, posegni daleko"
+        ]
+      },
+      "sk": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL",
+          "Jednonohý rumunský mŕtvy ťah s jednoručkou",
+          "Jednonohé RDL s jednoručkou"
+        ],
+        "setup": [
+          "Drž jednoručku v ruke opačnej ako stojná noha.",
+          "Postav sa na jednu nohu s uvoľneným kolenom."
+        ],
+        "execution": [
+          "Predkloň sa a spúšťaj jednoručku popri stojnej nohe.",
+          "Vráť sa do stoja."
+        ],
+        "mistakes": [
+          "Otváranie bokov do strany.",
+          "Zaoblený chrbát."
+        ],
+        "cues": [
+          "Boky rovno, natiahni sa"
+        ]
+      },
+      "el": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL"
+        ],
+        "setup": [
+          "Κράτα έναν αλτήρα στο χέρι απέναντι από το πόδι που στηρίζει.",
+          "Στάσου στο ένα πόδι με ελαφρά λυγισμένο γόνατο."
+        ],
+        "execution": [
+          "Σκύψε μπροστά από τους γοφούς, κατεβάζοντας τον αλτήρα κατά μήκος του ποδιού που στηρίζει.",
+          "Γύρνα στην όρθια θέση."
+        ],
+        "mistakes": [
+          "Ανοίγεις τους γοφούς περιστρέφοντάς τους.",
+          "Στρογγυλεύεις την πλάτη."
+        ],
+        "cues": [
+          "Λεκάνη ίσια, άπλωσε μακριά"
+        ]
+      },
+      "fi": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL",
+          "Yhden jalan maastaveto käsipainolla"
+        ],
+        "setup": [
+          "Pidä käsipainoa seisomajalan vastakkaisessa kädessä.",
+          "Seiso yhdellä jalalla polvi pehmeänä."
+        ],
+        "execution": [
+          "Taivu eteen laskien käsipainoa seisomajalkaa pitkin.",
+          "Palaa seisomaan."
+        ],
+        "mistakes": [
+          "Lantion kiertyminen auki.",
+          "Selän pyöristäminen."
+        ],
+        "cues": [
+          "Lantio suorassa, ulotu pitkälle"
+        ]
+      },
+      "hi": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL"
+        ],
+        "setup": [
+          "खड़े पैर के उलटे हाथ में डंबल थामें।",
+          "घुटना ढीला रखकर एक पैर पर खड़े हों।"
+        ],
+        "execution": [
+          "आगे झुकें और डंबल को खड़े पैर के साथ नीचे लाएं।",
+          "खड़े हो जाएं।"
+        ],
+        "mistakes": [
+          "कूल्हों को घुमाकर खोल देना।",
+          "पीठ गोल करना।"
+        ],
+        "cues": [
+          "कूल्हे सीधे, लंबा पहुंचें"
+        ]
+      },
+      "ms": {
+        "name": "Dumbbell Single-Leg Romanian Deadlift",
+        "aliases": [
+          "Dumbbell Single-Leg RDL"
+        ],
+        "setup": [
+          "Pegang dumbbell di tangan yang bertentangan dengan kaki yang berdiri.",
+          "Berdiri pada satu kaki dengan lutut sedikit bengkok."
+        ],
+        "execution": [
+          "Bongkok ke hadapan, menurunkan dumbbell di sepanjang kaki yang berdiri.",
+          "Kembali berdiri."
+        ],
+        "mistakes": [
+          "Memutar pinggul terbuka.",
+          "Membulatkan belakang."
+        ],
+        "cues": [
+          "Pinggul sejajar, hulur panjang"
+        ]
       }
     }
   },
@@ -8199,6 +10835,207 @@
         "cues": [
           "Csípő fent marad"
         ]
+      },
+      "zh-Hans": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl",
+          "瑜伽球腿弯举",
+          "瑜伽球腿后勾"
+        ],
+        "setup": [
+          "仰卧，把脚跟放在瑜伽球上。",
+          "把髋部抬起，成臀桥姿势。"
+        ],
+        "execution": [
+          "弯曲膝盖，把球向自己勾过来，同时髋部保持抬起。",
+          "再慢慢把球滚出去。"
+        ],
+        "mistakes": [
+          "让髋部掉下去。",
+          "速度太快。"
+        ],
+        "cues": [
+          "髋部始终抬高"
+        ]
+      },
+      "ru": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl",
+          "Сгибание ног на фитболе",
+          "Подкатывание фитбола"
+        ],
+        "setup": [
+          "Ляг на спину, пятки на фитболе.",
+          "Подними таз в мост."
+        ],
+        "execution": [
+          "Подтяни мяч к себе, сгибая колени и держа таз вверху.",
+          "Медленно откати его обратно."
+        ],
+        "mistakes": [
+          "Падение таза.",
+          "Спешка."
+        ],
+        "cues": [
+          "Таз остаётся высоко"
+        ]
+      },
+      "ca": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl",
+          "Curl de cames amb fitball",
+          "Curl femoral amb pilota"
+        ],
+        "setup": [
+          "Estira't d'esquena amb els talons sobre una fitball.",
+          "Aixeca els malucs en un pont."
+        ],
+        "execution": [
+          "Porta la pilota cap a tu doblegant els genolls, mantenint els malucs alts.",
+          "Torna-la enrere lentament."
+        ],
+        "mistakes": [
+          "Deixar caure els malucs.",
+          "Anar de pressa."
+        ],
+        "cues": [
+          "Malucs sempre alts"
+        ]
+      },
+      "hr": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl",
+          "Pregib nogu na lopti"
+        ],
+        "setup": [
+          "Lezi na leđa s petama na lopti.",
+          "Podigni kukove u most."
+        ],
+        "execution": [
+          "Privuci loptu prema sebi savijanjem koljena držeći kukove gore.",
+          "Polako je otkotrljaj natrag."
+        ],
+        "mistakes": [
+          "Spuštanje kukova.",
+          "Žurba."
+        ],
+        "cues": [
+          "Kukovi ostaju visoko"
+        ]
+      },
+      "sk": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl",
+          "Zakopávanie na gymbale",
+          "Priťahovanie lopty pätami"
+        ],
+        "setup": [
+          "Ľahni si na chrbát s pätami na gymnastickej lopte.",
+          "Zdvihni boky do mostíka."
+        ],
+        "execution": [
+          "Priťahuj loptu k sebe ohýbaním kolien a boky drž hore.",
+          "Pomaly ju vykotúľaj späť."
+        ],
+        "mistakes": [
+          "Klesanie bokov.",
+          "Ponáhľanie sa."
+        ],
+        "cues": [
+          "Boky ostávajú hore"
+        ]
+      },
+      "el": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl",
+          "Οπίσθιοι μηρών στην μπάλα"
+        ],
+        "setup": [
+          "Ξάπλωσε ανάσκελα με τις φτέρνες πάνω σε μπάλα ισορροπίας.",
+          "Σήκωσε τους γοφούς σε γέφυρα."
+        ],
+        "execution": [
+          "Τράβηξε την μπάλα προς εσένα λυγίζοντας τα γόνατα, κρατώντας τους γοφούς ψηλά.",
+          "Κύλησέ την πίσω αργά."
+        ],
+        "mistakes": [
+          "Αφήνεις τους γοφούς να πέφτουν.",
+          "Βιάζεσαι."
+        ],
+        "cues": [
+          "Οι γοφοί μένουν ψηλά"
+        ]
+      },
+      "fi": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl",
+          "Takareisikoukistus jumppapallolla"
+        ],
+        "setup": [
+          "Asetu selälleen kantapäät jumppapallon päällä.",
+          "Nosta lantio siltaan."
+        ],
+        "execution": [
+          "Vedä pallo itseäsi kohti taivuttamalla polvia lantion pysyessä ylhäällä.",
+          "Vieritä se hitaasti takaisin."
+        ],
+        "mistakes": [
+          "Lantion putoaminen.",
+          "Kiirehtiminen."
+        ],
+        "cues": [
+          "Lantio pysyy ylhäällä"
+        ]
+      },
+      "hi": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl",
+          "बॉल हैमस्ट्रिंग कर्ल"
+        ],
+        "setup": [
+          "पीठ के बल लेटें और एड़ियां स्टेबिलिटी बॉल पर रखें।",
+          "कूल्हों को ब्रिज में उठाएं।"
+        ],
+        "execution": [
+          "कूल्हे ऊंचे रखते हुए घुटने मोड़कर बॉल को अपनी ओर खींचें।",
+          "उसे धीरे-धीरे वापस बाहर लुढ़काएं।"
+        ],
+        "mistakes": [
+          "कूल्हों को गिरने देना।",
+          "जल्दबाज़ी करना।"
+        ],
+        "cues": [
+          "कूल्हे ऊंचे रहें"
+        ]
+      },
+      "ms": {
+        "name": "Stability Ball Leg Curl",
+        "aliases": [
+          "Swiss Ball Hamstring Curl"
+        ],
+        "setup": [
+          "Baring telentang dengan tumit pada bola stabiliti.",
+          "Angkat pinggul ke posisi bridge."
+        ],
+        "execution": [
+          "Gulung bola ke arah anda dengan membengkokkan lutut, sambil pinggul kekal di atas.",
+          "Golekkannya kembali keluar perlahan-lahan."
+        ],
+        "mistakes": [
+          "Membiarkan pinggul jatuh.",
+          "Tergesa-gesa."
+        ],
+        "cues": [
+          "Pinggul kekal tinggi"
+        ]
       }
     }
   },
@@ -8754,6 +11591,195 @@
         ],
         "cues": [
           "Csípő hátra, mellkas fel"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [
+          "壶铃硬拉"
+        ],
+        "setup": [
+          "站着，壶铃放在两脚之间。",
+          "折髋并屈膝，背部平直地握住把手。"
+        ],
+        "execution": [
+          "把地面蹬开，站起来。",
+          "再折髋向后，把它放下。"
+        ],
+        "mistakes": [
+          "背部弓起。",
+          "没有折髋，直接往下蹲。"
+        ],
+        "cues": [
+          "髋部后移，挺胸"
+        ]
+      },
+      "ru": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [
+          "Становая тяга с гирей",
+          "Тяга гири"
+        ],
+        "setup": [
+          "Встань, гиря между стопами.",
+          "Наклонись и согни колени, чтобы взяться за ручку с ровной спиной."
+        ],
+        "execution": [
+          "Встань, отталкивая пол.",
+          "Опусти её, снова наклонившись в тазу."
+        ],
+        "mistakes": [
+          "Округление спины.",
+          "Присед строго вниз без наклона в тазу."
+        ],
+        "cues": [
+          "Таз назад, грудь вверх"
+        ]
+      },
+      "ca": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [
+          "Pes mort amb kettlebell"
+        ],
+        "setup": [
+          "Posa't dempeus amb una kettlebell entre els peus.",
+          "Inclina't i doblega els genolls per agafar la nansa amb l'esquena plana."
+        ],
+        "execution": [
+          "Posa't dempeus empenyent el terra.",
+          "Baixa-la inclinant-te de nou pels malucs."
+        ],
+        "mistakes": [
+          "Arrodonir l'esquena.",
+          "Baixar recte fent un squat, sense inclinar-se pels malucs."
+        ],
+        "cues": [
+          "Malucs enrere, pit amunt"
+        ]
+      },
+      "hr": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [
+          "Mrtvo dizanje s kettlebellom"
+        ],
+        "setup": [
+          "Stani s kettlebellom među stopalima.",
+          "Nagni se i savij koljena da primiš ručku ravnih leđa."
+        ],
+        "execution": [
+          "Uspravi se odgurivanjem poda.",
+          "Spusti ga ponovnim naginjanjem u kukovima."
+        ],
+        "mistakes": [
+          "Zaobljavanje leđa.",
+          "Čučanj ravno dolje bez pregiba u kukovima."
+        ],
+        "cues": [
+          "Kukovi unatrag, prsa gore"
+        ]
+      },
+      "sk": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [
+          "Mŕtvy ťah s kettlebellom",
+          "Kettlebell mŕtvy ťah"
+        ],
+        "setup": [
+          "Postav sa s kettlebellom medzi chodidlami.",
+          "Predkloň sa, pokrč kolená a chyť rukoväť s rovným chrbtom."
+        ],
+        "execution": [
+          "Vzpriam sa odtláčaním podlahy.",
+          "Spúšťaj ho predklonom späť dole."
+        ],
+        "mistakes": [
+          "Zaoblený chrbát.",
+          "Drep rovno dole bez predklonu."
+        ],
+        "cues": [
+          "Boky dozadu, hruď hore"
+        ]
+      },
+      "el": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [
+          "Άρση θανάτου με kettlebell"
+        ],
+        "setup": [
+          "Στάσου με ένα kettlebell ανάμεσα στα πόδια.",
+          "Λύγισε γοφούς και γόνατα για να πιάσεις τη λαβή με ίσια πλάτη."
+        ],
+        "execution": [
+          "Σηκώσου σπρώχνοντας το δάπεδο μακριά.",
+          "Κατέβασέ το σκύβοντας ξανά από τους γοφούς."
+        ],
+        "mistakes": [
+          "Στρογγυλεύεις την πλάτη.",
+          "Κατεβαίνεις ίσια σε squat χωρίς να σκύψεις από τους γοφούς."
+        ],
+        "cues": [
+          "Γοφοί πίσω, στήθος ψηλά"
+        ]
+      },
+      "fi": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [
+          "Maastaveto kahvakuulalla"
+        ],
+        "setup": [
+          "Seiso kahvakuula jalkojesi välissä.",
+          "Taivu lantiosta ja polvista ja tartu kahvaan selkä suorana."
+        ],
+        "execution": [
+          "Nouse pystyyn työntämällä lattiaa pois.",
+          "Laske se taipumalla takaisin alas lantiosta."
+        ],
+        "mistakes": [
+          "Selän pyöristäminen.",
+          "Suoraan alas kyykistäminen ilman lantiotaivetta."
+        ],
+        "cues": [
+          "Lantio taakse, rinta ylös"
+        ]
+      },
+      "hi": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [
+          "केटलबेल डेडलिफ़्ट"
+        ],
+        "setup": [
+          "पैरों के बीच केटलबेल रखकर खड़े हों।",
+          "झुकें और घुटने मोड़कर सपाट पीठ के साथ हैंडल पकड़ें।"
+        ],
+        "execution": [
+          "फ़र्श को दूर धकेलते हुए खड़े हों।",
+          "वापस झुकते हुए उसे नीचे रखें।"
+        ],
+        "mistakes": [
+          "पीठ गोल करना।",
+          "बिना झुके सीधे नीचे बैठ जाना।"
+        ],
+        "cues": [
+          "कूल्हे पीछे, छाती ऊपर"
+        ]
+      },
+      "ms": {
+        "name": "Kettlebell Deadlift",
+        "aliases": [],
+        "setup": [
+          "Berdiri dengan kettlebell di antara kaki.",
+          "Bongkok dan bengkokkan lutut untuk memegang pemegang dengan belakang rata."
+        ],
+        "execution": [
+          "Berdiri dengan menolak lantai menjauh.",
+          "Turunkan dengan membongkok kembali ke bawah."
+        ],
+        "mistakes": [
+          "Membulatkan belakang.",
+          "Mencangkung terus ke bawah tanpa membongkok dari pinggul."
+        ],
+        "cues": [
+          "Pinggul ke belakang, dada ke atas"
         ]
       }
     }
@@ -9376,6 +12402,224 @@
           "Térd a párnába"
         ],
         "safety": "Kezdd néhány ismétléssel; eleinte erős izomlázat okoz."
+      },
+      "zh-Hans": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise",
+          "臀腿抬升",
+          "GHD 腿弯举"
+        ],
+        "setup": [
+          "调整 GHD，让膝盖刚好在垫子后方，双脚固定好。",
+          "从膝盖往上，躯干直立起步。"
+        ],
+        "execution": [
+          "把躯干向前放下，直到身体接近水平。",
+          "用腘绳肌弯举，把自己拉回来。"
+        ],
+        "mistakes": [
+          "在髋部弯折。",
+          "靠甩起来。"
+        ],
+        "safety": "先从几次开始；这个动作一开始会让人非常酸痛。",
+        "cues": [
+          "膝盖顶向垫子"
+        ]
+      },
+      "ru": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise",
+          "Сгибание на GHD",
+          "Глют-хем рейз"
+        ],
+        "setup": [
+          "Настрой GHD так, чтобы колени были чуть позади подушки, а стопы зафиксированы.",
+          "Начни с вертикального корпуса от колен."
+        ],
+        "execution": [
+          "Опусти корпус вперёд, пока тело не станет почти горизонтальным.",
+          "Подтянись обратно, сгибая ноги бицепсом бедра."
+        ],
+        "mistakes": [
+          "Сгибание в тазу.",
+          "Раскачивание при подъёме."
+        ],
+        "safety": "Начинай с нескольких повторений: упражнение поначалу вызывает сильную крепатуру.",
+        "cues": [
+          "Колени давят в подушку"
+        ]
+      },
+      "ca": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise",
+          "Elevació de glutis i isquiotibials",
+          "Elevació a la GHD"
+        ],
+        "setup": [
+          "Ajusta la GHD perquè els genolls quedin just darrere del coixí i els peus fixats.",
+          "Comença amb el tronc dret des dels genolls."
+        ],
+        "execution": [
+          "Baixa el tronc endavant fins que el cos quedi gairebé horitzontal.",
+          "Torna a pujar doblegant els genolls amb els isquiotibials."
+        ],
+        "mistakes": [
+          "Doblegar-se pels malucs.",
+          "Pujar amb impuls."
+        ],
+        "safety": "Comença amb poques repeticions; aquest exercici provoca moltes agulletes al principi.",
+        "cues": [
+          "Genolls contra el coixí"
+        ]
+      },
+      "hr": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise",
+          "Podizanje na GHD spravi"
+        ],
+        "setup": [
+          "Namjesti GHD tako da su ti koljena tik iza podloška, a stopala učvršćena.",
+          "Započni s trupom uspravnim od koljena."
+        ],
+        "execution": [
+          "Spusti trup naprijed dok tijelo nije gotovo vodoravno.",
+          "Povuci se natrag gore savijanjem stražnjom ložom."
+        ],
+        "mistakes": [
+          "Savijanje u kukovima.",
+          "Zamahivanje prema gore."
+        ],
+        "safety": "Počni s nekoliko ponavljanja; ova vježba na početku izaziva jaku upalu mišića.",
+        "cues": [
+          "Koljena guraju u podložak"
+        ]
+      },
+      "sk": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise",
+          "Zakopávanie na GHD",
+          "GHD zakopávanie"
+        ],
+        "setup": [
+          "Nastav GHD tak, aby boli kolená tesne za podložkou a chodidlá zaistené.",
+          "Začni s trupom vzpriameným od kolien."
+        ],
+        "execution": [
+          "Spúšťaj trup dopredu, kým nie je telo takmer vodorovne.",
+          "Vytiahni sa späť silou zadných stehien."
+        ],
+        "mistakes": [
+          "Ohýbanie v bedrách.",
+          "Vyhodenie hore švihom."
+        ],
+        "safety": "Začni niekoľkými opakovaniami; tento cvik zo začiatku spôsobuje silnú svalovicu.",
+        "cues": [
+          "Kolená tlačia do podložky"
+        ]
+      },
+      "el": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise"
+        ],
+        "setup": [
+          "Ρύθμισε το GHD ώστε τα γόνατα να είναι λίγο πίσω από το μαξιλάρι και τα πόδια κλειδωμένα.",
+          "Ξεκίνα με το σώμα όρθιο από τα γόνατα και πάνω."
+        ],
+        "execution": [
+          "Κατέβασε τον κορμό προς τα εμπρός μέχρι το σώμα να είναι σχεδόν οριζόντιο.",
+          "Ανέβα πάλι πάνω τραβώντας με τους οπίσθιους μηρών."
+        ],
+        "mistakes": [
+          "Λυγίζεις από τους γοφούς.",
+          "Ανεβαίνεις με φόρα."
+        ],
+        "safety": "Ξεκίνα με λίγες επαναλήψεις. Αυτή η άσκηση προκαλεί έντονο πόνο μετά στην αρχή.",
+        "cues": [
+          "Τα γόνατα πιέζουν το μαξιλάρι"
+        ]
+      },
+      "fi": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise",
+          "Takareisinousu GHD-laitteessa"
+        ],
+        "setup": [
+          "Säädä GHD niin, että polvet ovat juuri tyynyn takana ja jalat lukittuina.",
+          "Aloita ylävartalo polvista pystyssä."
+        ],
+        "execution": [
+          "Laske ylävartalo eteen, kunnes keho on lähes vaakasuorassa.",
+          "Vedä itsesi takaisin ylös koukistamalla takareisillä."
+        ],
+        "mistakes": [
+          "Lantiosta taittuminen.",
+          "Ylös heilahtaminen."
+        ],
+        "safety": "Aloita muutamalla toistolla; liike aiheuttaa aluksi kovan lihaskivun.",
+        "cues": [
+          "Polvet painavat tyynyyn"
+        ]
+      },
+      "hi": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise",
+          "ग्लूट-हैम रेज़"
+        ],
+        "setup": [
+          "GHD को ऐसे सेट करें कि घुटने पैड के ठीक पीछे हों और पैर लॉक हों।",
+          "घुटनों से धड़ सीधा रखकर शुरू करें।"
+        ],
+        "execution": [
+          "धड़ को तब तक आगे नीचे लाएं जब तक शरीर फ़र्श के लगभग समानांतर न हो जाए।",
+          "हैमस्ट्रिंग्स से कर्ल करते हुए खुद को वापस ऊपर खींचें।"
+        ],
+        "mistakes": [
+          "कूल्हों से मुड़ना।",
+          "झूलकर ऊपर आना।"
+        ],
+        "safety": "कुछ रेप से शुरू करें; शुरू में इस एक्सरसाइज़ से भारी बदन दर्द होता है।",
+        "cues": [
+          "घुटने पैड में दबाएं"
+        ]
+      },
+      "ms": {
+        "name": "Glute-Ham Raise",
+        "aliases": [
+          "GHR",
+          "Glute-Ham Developer Raise"
+        ],
+        "setup": [
+          "Tetapkan GHD supaya lutut berada tepat di belakang pad dan kaki terkunci.",
+          "Mulakan dengan batang tubuh tegak dari lutut."
+        ],
+        "execution": [
+          "Turunkan batang tubuh ke hadapan sehingga badan hampir mendatar.",
+          "Tarik diri kembali ke atas dengan mengecutkan hamstring."
+        ],
+        "mistakes": [
+          "Membongkok pada pinggul.",
+          "Mengayun ke atas."
+        ],
+        "safety": "Mulakan dengan beberapa rep; senaman ini menyebabkan sakit otot yang teruk pada mulanya.",
+        "cues": [
+          "Lutut menolak ke dalam pad"
+        ]
       }
     }
   },
@@ -9972,6 +13216,214 @@
         "cues": [
           "Apró lépés, csípő fent"
         ]
+      },
+      "zh-Hans": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout",
+          "臀桥走步",
+          "腿后侧走步"
+        ],
+        "setup": [
+          "仰卧，把髋部抬起成臀桥。",
+          "双臂放在身体两侧。"
+        ],
+        "execution": [
+          "髋部保持抬起，脚跟向外走几个小步。",
+          "再走回来。"
+        ],
+        "mistakes": [
+          "让髋部掉下去。",
+          "迈大步。"
+        ],
+        "cues": [
+          "小步，髋部抬高"
+        ]
+      },
+      "ru": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout",
+          "Шаги пятками в мосту",
+          "Мост с выходом пятками"
+        ],
+        "setup": [
+          "Ляг на спину и подними таз в ягодичный мост.",
+          "Руки держи вдоль тела."
+        ],
+        "execution": [
+          "Отведи пятки несколькими маленькими шагами, не опуская таз.",
+          "Верни их обратно."
+        ],
+        "mistakes": [
+          "Падение таза.",
+          "Большие шаги."
+        ],
+        "cues": [
+          "Маленькие шаги, таз высоко"
+        ]
+      },
+      "ca": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout",
+          "Caminada de pont"
+        ],
+        "setup": [
+          "Estira't d'esquena i aixeca els malucs en un pont de glutis.",
+          "Mantén els braços als costats."
+        ],
+        "execution": [
+          "Camina amb els talons enfora uns quants passos petits mantenint els malucs alts.",
+          "Torna'ls cap endins caminant."
+        ],
+        "mistakes": [
+          "Deixar caure els malucs.",
+          "Fer passos grans."
+        ],
+        "cues": [
+          "Passos petits, malucs alts"
+        ]
+      },
+      "hr": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout",
+          "Hodanje petama u mostu"
+        ],
+        "setup": [
+          "Lezi na leđa i podigni kukove u most za stražnjicu.",
+          "Drži ruke uz tijelo."
+        ],
+        "execution": [
+          "Pomakni pete naprijed u nekoliko malih koraka držeći kukove gore.",
+          "Vrati se hodajući natrag."
+        ],
+        "mistakes": [
+          "Spuštanje kukova.",
+          "Veliki koraci."
+        ],
+        "cues": [
+          "Mali koraci, kukovi visoko"
+        ]
+      },
+      "sk": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout",
+          "Vychádzanie z mostíka",
+          "Kroky pätami v mostíku"
+        ],
+        "setup": [
+          "Ľahni si na chrbát a zdvihni boky do mostíka na zadok.",
+          "Ruky drž pri bokoch."
+        ],
+        "execution": [
+          "Posuň päty niekoľkými malými krokmi von a boky drž hore.",
+          "Prejdi nimi späť."
+        ],
+        "mistakes": [
+          "Klesanie bokov.",
+          "Veľké kroky."
+        ],
+        "cues": [
+          "Malé kroky, boky hore"
+        ]
+      },
+      "el": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout"
+        ],
+        "setup": [
+          "Ξάπλωσε ανάσκελα και σήκωσε τους γοφούς σε γέφυρα γλουτών.",
+          "Κράτα τα χέρια στα πλάγια."
+        ],
+        "execution": [
+          "Πήγαινε τις φτέρνες προς τα έξω με μερικά μικρά βήματα, κρατώντας τους γοφούς ψηλά.",
+          "Φέρ' τες πάλι πίσω με μικρά βήματα."
+        ],
+        "mistakes": [
+          "Αφήνεις τους γοφούς να πέφτουν.",
+          "Κάνεις μεγάλα βήματα."
+        ],
+        "cues": [
+          "Μικρά βήματα, γοφοί ψηλά"
+        ]
+      },
+      "fi": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout",
+          "Siltakävely"
+        ],
+        "setup": [
+          "Asetu selälleen ja nosta lantio pakarasiltaan.",
+          "Pidä kädet sivuilla."
+        ],
+        "execution": [
+          "Kävele kantapäät muutaman pienen askeleen ulospäin lantion pysyessä ylhäällä.",
+          "Kävele ne takaisin sisään."
+        ],
+        "mistakes": [
+          "Lantion putoaminen.",
+          "Suurten askelten ottaminen."
+        ],
+        "cues": [
+          "Pienet askeleet, lantio ylhäällä"
+        ]
+      },
+      "hi": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout",
+          "ब्रिज वॉकआउट"
+        ],
+        "setup": [
+          "पीठ के बल लेटें और कूल्हों को ग्लूट ब्रिज में उठाएं।",
+          "बाहें बगल में रखें।"
+        ],
+        "execution": [
+          "कूल्हे ऊंचे रखते हुए एड़ियों को कुछ छोटे कदमों में बाहर चलाएं।",
+          "उन्हें वापस अंदर चलाएं।"
+        ],
+        "mistakes": [
+          "कूल्हों को गिरने देना।",
+          "बड़े कदम रखना।"
+        ],
+        "cues": [
+          "छोटे कदम, कूल्हे ऊंचे"
+        ]
+      },
+      "ms": {
+        "name": "Hamstring Walkout",
+        "aliases": [
+          "Bridge Walkout",
+          "Glute Bridge Walkout"
+        ],
+        "setup": [
+          "Baring telentang dan angkat pinggul ke dalam glute bridge.",
+          "Letakkan lengan di sisi badan."
+        ],
+        "execution": [
+          "Jalankan tumit keluar beberapa langkah kecil sambil pinggul kekal di atas.",
+          "Jalankan kembali ke dalam."
+        ],
+        "mistakes": [
+          "Membiarkan pinggul jatuh.",
+          "Mengambil langkah besar."
+        ],
+        "cues": [
+          "Langkah kecil, pinggul tinggi"
+        ]
       }
     }
   },
@@ -10523,6 +13975,189 @@
         "cues": [
           "Csípő hátra"
         ]
+      },
+      "zh-Hans": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [
+          "徒手早安式"
+        ],
+        "setup": [
+          "双脚与髋同宽站立。",
+          "把双手放在脑后，或交叉抱在胸前。"
+        ],
+        "execution": [
+          "把髋部向后推，背部平直地让躯干前倾。",
+          "向前顶髋，站起来。"
+        ],
+        "mistakes": [
+          "背部弓起。",
+          "膝盖弯得太多。"
+        ],
+        "cues": [
+          "髋部后移"
+        ]
+      },
+      "ru": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [
+          "Гуд монинг без веса",
+          "Наклоны вперёд с собственным весом"
+        ],
+        "setup": [
+          "Встань, ноги на ширине таза.",
+          "Положи руки за голову или скрести на груди."
+        ],
+        "execution": [
+          "Отведи таз назад и наклони корпус вперёд с ровной спиной.",
+          "Выведи таз вперёд и встань."
+        ],
+        "mistakes": [
+          "Округление спины.",
+          "Слишком сильное сгибание коленей."
+        ],
+        "cues": [
+          "Таз назад"
+        ]
+      },
+      "ca": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [
+          "Bon dia amb pes corporal"
+        ],
+        "setup": [
+          "Posa't dempeus amb els peus separats a l'amplada dels malucs.",
+          "Posa les mans darrere del cap o creuades sobre el pit."
+        ],
+        "execution": [
+          "Porta els malucs enrere i inclina el tronc endavant amb l'esquena plana.",
+          "Empeny els malucs endavant per redreçar-te."
+        ],
+        "mistakes": [
+          "Arrodonir l'esquena.",
+          "Doblegar massa els genolls."
+        ],
+        "cues": [
+          "Malucs enrere"
+        ]
+      },
+      "hr": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [
+          "Good morning bez opterećenja"
+        ],
+        "setup": [
+          "Stani sa stopalima u širini kukova.",
+          "Stavi ruke iza glave ili preko prsa."
+        ],
+        "execution": [
+          "Gurni kukove unatrag i nagni trup naprijed ravnih leđa.",
+          "Potisni kukove naprijed da se uspraviš."
+        ],
+        "mistakes": [
+          "Zaobljavanje leđa.",
+          "Prejako savijanje koljena."
+        ],
+        "cues": [
+          "Kukovi unatrag"
+        ]
+      },
+      "sk": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [
+          "Dobré ráno bez záťaže",
+          "Predklony s vlastnou váhou"
+        ],
+        "setup": [
+          "Postav sa s nohami na šírku bedier.",
+          "Polož ruky za hlavu alebo na hruď."
+        ],
+        "execution": [
+          "Tlač boky dozadu a nakláňaj trup dopredu s rovným chrbtom.",
+          "Prudko vystri boky dopredu a postav sa."
+        ],
+        "mistakes": [
+          "Zaoblený chrbát.",
+          "Príliš pokrčené kolená."
+        ],
+        "cues": [
+          "Boky dozadu"
+        ]
+      },
+      "el": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [],
+        "setup": [
+          "Στάσου με τα πόδια στο πλάτος των γοφών.",
+          "Βάλε τα χέρια πίσω από το κεφάλι ή σταυρωτά στο στήθος."
+        ],
+        "execution": [
+          "Σπρώξε τους γοφούς πίσω και γείρε τον κορμό μπροστά με ίσια πλάτη.",
+          "Σπρώξε τους γοφούς μπροστά για να σηκωθείς."
+        ],
+        "mistakes": [
+          "Στρογγυλεύεις την πλάτη.",
+          "Λυγίζεις πολύ τα γόνατα."
+        ],
+        "cues": [
+          "Γοφοί πίσω"
+        ]
+      },
+      "fi": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [],
+        "setup": [
+          "Seiso jalat lantion levyisinä.",
+          "Aseta kädet pään taakse tai rinnan yli."
+        ],
+        "execution": [
+          "Työnnä lantio taakse ja kallista ylävartaloa eteen selkä suorana.",
+          "Työnnä lantio eteen noustaksesi."
+        ],
+        "mistakes": [
+          "Selän pyöristäminen.",
+          "Polvien liiallinen taivuttaminen."
+        ],
+        "cues": [
+          "Lantio taakse"
+        ]
+      },
+      "hi": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [],
+        "setup": [
+          "पैर कूल्हों की चौड़ाई पर रखकर खड़े हों।",
+          "हाथ सिर के पीछे या छाती पर क्रॉस रखें।"
+        ],
+        "execution": [
+          "कूल्हों को पीछे धकेलें और सपाट पीठ के साथ धड़ को आगे झुकाएं।",
+          "कूल्हों को आगे धकेलकर खड़े हों।"
+        ],
+        "mistakes": [
+          "पीठ गोल करना।",
+          "घुटनों को ज़्यादा मोड़ना।"
+        ],
+        "cues": [
+          "कूल्हे पीछे"
+        ]
+      },
+      "ms": {
+        "name": "Bodyweight Good Morning",
+        "aliases": [],
+        "setup": [
+          "Berdiri dengan kaki selebar pinggul.",
+          "Letakkan tangan di belakang kepala atau silang di dada."
+        ],
+        "execution": [
+          "Tolak pinggul ke belakang dan condongkan batang tubuh ke hadapan dengan belakang rata.",
+          "Tolak pinggul ke hadapan untuk berdiri."
+        ],
+        "mistakes": [
+          "Membulatkan belakang.",
+          "Membengkokkan lutut terlalu banyak."
+        ],
+        "cues": [
+          "Pinggul ke belakang"
+        ]
       }
     }
   },
@@ -11073,6 +14708,189 @@
         "cues": [
           "Csípő előre"
         ]
+      },
+      "zh-Hans": {
+        "name": "Band Good Morning",
+        "aliases": [
+          "弹力带早安式"
+        ],
+        "setup": [
+          "踩在弹力带上，把另一端绕过上背部，放在颈部下方。",
+          "站直，膝盖略微放松弯曲。"
+        ],
+        "execution": [
+          "对抗弹力带，背部平直地向前折髋。",
+          "向前顶髋，站起来。"
+        ],
+        "mistakes": [
+          "背部弓起。",
+          "往下蹲。"
+        ],
+        "cues": [
+          "髋部前顶"
+        ]
+      },
+      "ru": {
+        "name": "Band Good Morning",
+        "aliases": [
+          "Гуд монинг с резинкой",
+          "Наклоны с резинкой"
+        ],
+        "setup": [
+          "Встань на резинку, а второй конец перекинь через верх спины ниже шеи.",
+          "Встань ровно, колени расслаблены."
+        ],
+        "execution": [
+          "Наклонись вперёд с ровной спиной против резинки.",
+          "Выведи таз вперёд и встань."
+        ],
+        "mistakes": [
+          "Округление спины.",
+          "Присед."
+        ],
+        "cues": [
+          "Таз вперёд"
+        ]
+      },
+      "ca": {
+        "name": "Band Good Morning",
+        "aliases": [
+          "Bon dia amb banda"
+        ],
+        "setup": [
+          "Posa't dempeus sobre una banda i passa l'altre extrem per l'esquena alta, per sota del coll.",
+          "Posa't dempeus amb els genolls lleugerament flexionats."
+        ],
+        "execution": [
+          "Inclina't endavant amb l'esquena plana contra la banda.",
+          "Empeny els malucs endavant per redreçar-te."
+        ],
+        "mistakes": [
+          "Arrodonir l'esquena.",
+          "Fer un squat."
+        ],
+        "cues": [
+          "Malucs endavant"
+        ]
+      },
+      "hr": {
+        "name": "Band Good Morning",
+        "aliases": [
+          "Good morning s trakom"
+        ],
+        "setup": [
+          "Stani na traku i prebaci drugi kraj preko gornjeg dijela leđa, ispod vrata.",
+          "Stani uspravno, koljena blago savijena."
+        ],
+        "execution": [
+          "Nagni se naprijed ravnih leđa protiv trake.",
+          "Potisni kukove naprijed da se uspraviš."
+        ],
+        "mistakes": [
+          "Zaobljavanje leđa.",
+          "Čučanj."
+        ],
+        "cues": [
+          "Kukovi naprijed"
+        ]
+      },
+      "sk": {
+        "name": "Band Good Morning",
+        "aliases": [
+          "Dobré ráno s gumou",
+          "Predklony s odporovou gumou"
+        ],
+        "setup": [
+          "Postav sa na gumu a druhý koniec prehoď cez horný chrbát pod krkom.",
+          "Postav sa vzpriamene s uvoľnenými kolenami."
+        ],
+        "execution": [
+          "Predkloň sa dopredu s rovným chrbtom proti gume.",
+          "Prudko vystri boky dopredu a postav sa."
+        ],
+        "mistakes": [
+          "Zaoblený chrbát.",
+          "Drep namiesto predklonu."
+        ],
+        "cues": [
+          "Boky dopredu"
+        ]
+      },
+      "el": {
+        "name": "Band Good Morning",
+        "aliases": [],
+        "setup": [
+          "Πάτα πάνω σε ένα λάστιχο και πέρασε την άλλη άκρη στην πάνω πλάτη, κάτω από τον αυχένα.",
+          "Στάσου ίσια με τα γόνατα ελαφρά λυγισμένα."
+        ],
+        "execution": [
+          "Σκύψε μπροστά από τους γοφούς με ίσια πλάτη ενάντια στο λάστιχο.",
+          "Σπρώξε τους γοφούς μπροστά για να σηκωθείς."
+        ],
+        "mistakes": [
+          "Στρογγυλεύεις την πλάτη.",
+          "Κάνεις squat."
+        ],
+        "cues": [
+          "Γοφοί μπροστά"
+        ]
+      },
+      "fi": {
+        "name": "Band Good Morning",
+        "aliases": [],
+        "setup": [
+          "Seiso kuminauhan päällä ja vie toinen pää yläselän yli niskan alapuolelle.",
+          "Seiso pystyssä polvet pehmeinä."
+        ],
+        "execution": [
+          "Taivu eteen selkä suorana kuminauhaa vasten.",
+          "Työnnä lantio eteen noustaksesi."
+        ],
+        "mistakes": [
+          "Selän pyöristäminen.",
+          "Alas kyykistäminen."
+        ],
+        "cues": [
+          "Lantio läpi"
+        ]
+      },
+      "hi": {
+        "name": "Band Good Morning",
+        "aliases": [],
+        "setup": [
+          "बैंड पर खड़े हों और दूसरा सिरा गर्दन के नीचे ऊपरी पीठ के आर-पार रखें।",
+          "घुटने ढीले रखकर सीधे खड़े हों।"
+        ],
+        "execution": [
+          "बैंड के खिलाफ़ सपाट पीठ के साथ आगे झुकें।",
+          "कूल्हों को आगे धकेलकर खड़े हों।"
+        ],
+        "mistakes": [
+          "पीठ गोल करना।",
+          "नीचे बैठ जाना।"
+        ],
+        "cues": [
+          "कूल्हे आगे"
+        ]
+      },
+      "ms": {
+        "name": "Band Good Morning",
+        "aliases": [],
+        "setup": [
+          "Berdiri di atas band dan lilitkan hujung yang lain merentasi belakang atas, di bawah leher.",
+          "Berdiri tegak dengan lutut sedikit bengkok."
+        ],
+        "execution": [
+          "Bongkok ke hadapan dengan belakang rata melawan band.",
+          "Tolak pinggul ke hadapan untuk berdiri."
+        ],
+        "mistakes": [
+          "Membulatkan belakang.",
+          "Mencangkung ke bawah."
+        ],
+        "cues": [
+          "Pinggul ke hadapan"
+        ]
       }
     }
   },
@@ -11620,6 +15438,193 @@
         ],
         "cues": [
           "Csípő lent"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Band Leg Curl",
+        "aliases": [
+          "弹力带腿弯举",
+          "弹力带腿后勾"
+        ],
+        "setup": [
+          "把弹力带固定在低处、在你的脚前方，套在一只脚踝上。",
+          "脸朝下趴下，离固定点要远到能有张力。"
+        ],
+        "execution": [
+          "把脚跟向臀部弯举。",
+          "慢慢放下。"
+        ],
+        "mistakes": [
+          "抬起髋部。",
+          "让弹力带猛地弹回。"
+        ],
+        "cues": [
+          "髋部下压"
+        ]
+      },
+      "ru": {
+        "name": "Band Leg Curl",
+        "aliases": [
+          "Сгибание ног с резинкой",
+          "Сгибание ноги с резинкой лёжа"
+        ],
+        "setup": [
+          "Закрепи резинку низко за стопами и накинь на одну лодыжку.",
+          "Ляг лицом вниз на таком расстоянии, чтобы резинка была натянута."
+        ],
+        "execution": [
+          "Подтяни пятку к ягодице.",
+          "Медленно опусти."
+        ],
+        "mistakes": [
+          "Подъём таза.",
+          "Резинка резко возвращает ногу."
+        ],
+        "cues": [
+          "Таз прижат"
+        ]
+      },
+      "ca": {
+        "name": "Band Leg Curl",
+        "aliases": [
+          "Curl de cames amb banda",
+          "Curl femoral amb banda"
+        ],
+        "setup": [
+          "Ancora una banda baixa, més enllà dels peus, i posa-la al voltant d'un turmell.",
+          "Estira't de cara avall prou lluny perquè hi hagi tensió."
+        ],
+        "execution": [
+          "Porta el taló cap al gluti.",
+          "Baixa lentament."
+        ],
+        "mistakes": [
+          "Aixecar els malucs.",
+          "Deixar que la banda torni de cop."
+        ],
+        "cues": [
+          "Malucs avall"
+        ]
+      },
+      "hr": {
+        "name": "Band Leg Curl",
+        "aliases": [
+          "Pregib nogu s trakom"
+        ],
+        "setup": [
+          "Pričvrsti traku nisko, iza stopala, i navuci je oko jednog gležnja.",
+          "Lezi licem prema dolje dovoljno daleko da traka bude napeta."
+        ],
+        "execution": [
+          "Savij petu prema stražnjici.",
+          "Polako spusti."
+        ],
+        "mistakes": [
+          "Podizanje kukova.",
+          "Puštanje trake da se naglo vrati."
+        ],
+        "cues": [
+          "Kukovi dolje"
+        ]
+      },
+      "sk": {
+        "name": "Band Leg Curl",
+        "aliases": [
+          "Zakopávanie s gumou",
+          "Zakopávanie ležmo s gumou"
+        ],
+        "setup": [
+          "Upevni gumu nízko za chodidlami a obtoč ju okolo jedného členka.",
+          "Ľahni si na brucho dosť ďaleko, aby bola guma napnutá."
+        ],
+        "execution": [
+          "Priťahuj pätu k zadku.",
+          "Spúšťaj pomaly."
+        ],
+        "mistakes": [
+          "Zdvíhanie bokov.",
+          "Prudký návrat gumy."
+        ],
+        "cues": [
+          "Boky dole"
+        ]
+      },
+      "el": {
+        "name": "Band Leg Curl",
+        "aliases": [],
+        "setup": [
+          "Στερέωσε ένα λάστιχο χαμηλά, πέρα από τα πέλματα, και πέρασέ το γύρω από τον έναν αστράγαλο.",
+          "Ξάπλωσε μπρούμυτα αρκετά μακριά ώστε να υπάρχει τάση."
+        ],
+        "execution": [
+          "Λύγισε το γόνατο και φέρε τη φτέρνα προς τον γλουτό.",
+          "Κατέβασε αργά."
+        ],
+        "mistakes": [
+          "Σηκώνεις τους γοφούς.",
+          "Αφήνεις το λάστιχο να γυρίζει απότομα."
+        ],
+        "cues": [
+          "Γοφοί κάτω"
+        ]
+      },
+      "fi": {
+        "name": "Band Leg Curl",
+        "aliases": [
+          "Takareisikoukistus kuminauhalla"
+        ],
+        "setup": [
+          "Kiinnitä kuminauha matalalle jalkojesi taakse ja pujota se yhden nilkan ympärille.",
+          "Asetu mahalleen riittävän kauas, jotta nauha on kireällä."
+        ],
+        "execution": [
+          "Koukista kantapää kohti pakaraa.",
+          "Laske hitaasti."
+        ],
+        "mistakes": [
+          "Lantion nostaminen.",
+          "Kuminauhan antaminen napsahtaa takaisin."
+        ],
+        "cues": [
+          "Lantio alas"
+        ]
+      },
+      "hi": {
+        "name": "Band Leg Curl",
+        "aliases": [],
+        "setup": [
+          "बैंड को पैरों से आगे नीचे टिकाएं और एक टखने पर लपेटें।",
+          "इतनी दूरी पर पेट के बल लेटें कि तनाव बने।"
+        ],
+        "execution": [
+          "एड़ी को ग्लूट की ओर कर्ल करें।",
+          "धीरे-धीरे नीचे लाएं।"
+        ],
+        "mistakes": [
+          "कूल्हे उठाना।",
+          "बैंड को झटके से वापस आने देना।"
+        ],
+        "cues": [
+          "कूल्हे नीचे"
+        ]
+      },
+      "ms": {
+        "name": "Band Leg Curl",
+        "aliases": [],
+        "setup": [
+          "Tambatkan band rendah, melepasi kaki anda, dan lilitkan pada satu buku lali.",
+          "Baring meniarap pada jarak yang cukup untuk mendapat ketegangan."
+        ],
+        "execution": [
+          "Curl tumit ke arah glute.",
+          "Turunkan perlahan-lahan."
+        ],
+        "mistakes": [
+          "Mengangkat pinggul.",
+          "Membiarkan band terhentak kembali."
+        ],
+        "cues": [
+          "Pinggul ke bawah"
         ]
       }
     }
@@ -12194,6 +16199,205 @@
         "cues": [
           "Szorítsd össze a lábfejed"
         ]
+      },
+      "zh-Hans": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl",
+          "哑铃腿弯举",
+          "俯卧哑铃腿弯举"
+        ],
+        "setup": [
+          "脸朝下趴在凳子上，膝盖在凳子末端。",
+          "让同伴把一只哑铃放在你的双脚之间，或自己小心地放好。"
+        ],
+        "execution": [
+          "夹住哑铃，把脚跟向臀部弯举。",
+          "慢慢放下。"
+        ],
+        "mistakes": [
+          "让哑铃滑掉。",
+          "抬起髋部。"
+        ],
+        "cues": [
+          "双脚夹紧"
+        ]
+      },
+      "ru": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl",
+          "Сгибание ног с гантелью лёжа"
+        ],
+        "setup": [
+          "Ляг лицом вниз на скамью, колени на краю.",
+          "Пусть партнёр зажмёт гантель между стоп, или аккуратно положи её сам."
+        ],
+        "execution": [
+          "Подтяни пятки к ягодицам, сжимая гантель.",
+          "Медленно опусти."
+        ],
+        "mistakes": [
+          "Гантель выскальзывает.",
+          "Подъём таза."
+        ],
+        "cues": [
+          "Сожми стопы вместе"
+        ]
+      },
+      "ca": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl",
+          "Curl de cames amb manuella",
+          "Curl femoral amb manuella"
+        ],
+        "setup": [
+          "Estira't de cara avall en un banc amb els genolls a la punta.",
+          "Demana a algú que posi una manuella entre els peus, o posa-la amb compte."
+        ],
+        "execution": [
+          "Porta els talons cap als glutis prement la manuella.",
+          "Baixa lentament."
+        ],
+        "mistakes": [
+          "Deixar que la manuella rellisqui.",
+          "Aixecar els malucs."
+        ],
+        "cues": [
+          "Prem els peus l'un contra l'altre"
+        ]
+      },
+      "hr": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl",
+          "Pregib nogu s bučicom"
+        ],
+        "setup": [
+          "Lezi licem prema dolje na klupu s koljenima na rubu.",
+          "Zamoli partnera da ti stavi bučicu među stopala ili je pažljivo namjesti."
+        ],
+        "execution": [
+          "Savij pete prema stražnjici stišćući bučicu.",
+          "Polako spusti."
+        ],
+        "mistakes": [
+          "Puštanje bučice da isklizne.",
+          "Podizanje kukova."
+        ],
+        "cues": [
+          "Stisni stopala zajedno"
+        ]
+      },
+      "sk": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl",
+          "Zakopávanie s jednoručkou",
+          "Zakopávanie ležmo s jednoručkou"
+        ],
+        "setup": [
+          "Ľahni si na brucho na lavicu s kolenami na jej konci.",
+          "Požiadaj partnera, aby ti jednoručku vložil medzi chodidlá, alebo ju tam opatrne polož."
+        ],
+        "execution": [
+          "Priťahuj päty k zadku a stláčaj jednoručku.",
+          "Spúšťaj pomaly."
+        ],
+        "mistakes": [
+          "Vyšmyknutie jednoručky.",
+          "Zdvíhanie bokov."
+        ],
+        "cues": [
+          "Stláčaj chodidlá k sebe"
+        ]
+      },
+      "el": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl",
+          "Οπίσθιοι μηρών με αλτήρα"
+        ],
+        "setup": [
+          "Ξάπλωσε μπρούμυτα σε πάγκο με τα γόνατα στην άκρη.",
+          "Ζήτα από κάποιον να βάλει έναν αλτήρα ανάμεσα στα πέλματά σου ή τοποθέτησέ τον προσεκτικά εκεί."
+        ],
+        "execution": [
+          "Λύγισε τα γόνατα και φέρε τις φτέρνες προς τους γλουτούς, σφίγγοντας τον αλτήρα.",
+          "Κατέβασε αργά."
+        ],
+        "mistakes": [
+          "Αφήνεις τον αλτήρα να γλιστρήσει.",
+          "Σηκώνεις τους γοφούς."
+        ],
+        "cues": [
+          "Σφίξε τα πέλματα μεταξύ τους"
+        ]
+      },
+      "fi": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl",
+          "Takareisikoukistus käsipainolla"
+        ],
+        "setup": [
+          "Asetu mahalleen penkille polvet penkin päässä.",
+          "Pyydä kaveria asettamaan käsipaino jalkaterien väliin tai aseta se sinne varovasti."
+        ],
+        "execution": [
+          "Koukista kantapäät kohti pakaroita puristaen käsipainoa.",
+          "Laske hitaasti."
+        ],
+        "mistakes": [
+          "Käsipainon luiskahtaminen.",
+          "Lantion nostaminen."
+        ],
+        "cues": [
+          "Purista jalat yhteen"
+        ]
+      },
+      "hi": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl"
+        ],
+        "setup": [
+          "बेंच पर पेट के बल लेटें, घुटने उसके सिरे पर।",
+          "किसी साथी से पैरों के बीच डंबल रखवाएं, या उसे सावधानी से खुद रखें।"
+        ],
+        "execution": [
+          "डंबल को भींचते हुए एड़ियों को ग्लूट्स की ओर कर्ल करें।",
+          "धीरे-धीरे नीचे लाएं।"
+        ],
+        "mistakes": [
+          "डंबल को फिसलने देना।",
+          "कूल्हे उठाना।"
+        ],
+        "cues": [
+          "पैरों को साथ भींचें"
+        ]
+      },
+      "ms": {
+        "name": "Dumbbell Leg Curl",
+        "aliases": [
+          "Prone Dumbbell Leg Curl"
+        ],
+        "setup": [
+          "Baring meniarap pada bangku dengan lutut di hujung.",
+          "Minta rakan meletakkan dumbbell di antara kaki anda, atau letakkannya di situ dengan berhati-hati."
+        ],
+        "execution": [
+          "Curl tumit ke arah glutes sambil memicit dumbbell.",
+          "Turunkan perlahan-lahan."
+        ],
+        "mistakes": [
+          "Membiarkan dumbbell tergelincir.",
+          "Mengangkat pinggul."
+        ],
+        "cues": [
+          "Picit kaki bersama"
+        ]
       }
     }
   },
@@ -12766,6 +16970,205 @@
         ],
         "cues": [
           "Csípő fent"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl",
+          "TRX 腿弯举",
+          "悬挂腿后勾"
+        ],
+        "setup": [
+          "仰卧，把脚跟放进脚套里。",
+          "把髋部抬起，成臀桥姿势。"
+        ],
+        "execution": [
+          "把脚跟向臀部拉。",
+          "慢慢伸出去。"
+        ],
+        "mistakes": [
+          "髋部下掉。",
+          "摆动。"
+        ],
+        "cues": [
+          "髋部抬起"
+        ]
+      },
+      "ru": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl",
+          "Сгибание ног в петлях TRX"
+        ],
+        "setup": [
+          "Ляг на спину, пятки в петлях.",
+          "Подними таз в мост."
+        ],
+        "execution": [
+          "Подтяни пятки к ягодицам.",
+          "Медленно выпрями."
+        ],
+        "mistakes": [
+          "Падение таза.",
+          "Раскачивание."
+        ],
+        "cues": [
+          "Таз вверх"
+        ]
+      },
+      "ca": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl",
+          "Curl de cames amb TRX",
+          "Curl femoral en suspensió"
+        ],
+        "setup": [
+          "Estira't d'esquena amb els talons als suports.",
+          "Aixeca els malucs en un pont."
+        ],
+        "execution": [
+          "Porta els talons cap als glutis.",
+          "Estén lentament."
+        ],
+        "mistakes": [
+          "Deixar caure els malucs.",
+          "Balancejar-se."
+        ],
+        "cues": [
+          "Malucs amunt"
+        ]
+      },
+      "hr": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl",
+          "Pregib nogu na TRX-u"
+        ],
+        "setup": [
+          "Lezi na leđa s petama u petljama.",
+          "Podigni kukove u most."
+        ],
+        "execution": [
+          "Povuci pete prema stražnjici.",
+          "Polako ispruži."
+        ],
+        "mistakes": [
+          "Spuštanje kukova.",
+          "Zamahivanje."
+        ],
+        "cues": [
+          "Kukovi gore"
+        ]
+      },
+      "sk": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl",
+          "Zakopávanie v TRX",
+          "TRX zakopávanie"
+        ],
+        "setup": [
+          "Ľahni si na chrbát s pätami v závesných slučkách.",
+          "Zdvihni boky do mostíka."
+        ],
+        "execution": [
+          "Priťahuj päty k zadku.",
+          "Pomaly vystri nohy."
+        ],
+        "mistakes": [
+          "Klesanie bokov.",
+          "Hojdanie."
+        ],
+        "cues": [
+          "Boky hore"
+        ]
+      },
+      "el": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl"
+        ],
+        "setup": [
+          "Ξάπλωσε ανάσκελα με τις φτέρνες στις θήκες ποδιών.",
+          "Σήκωσε τους γοφούς σε γέφυρα."
+        ],
+        "execution": [
+          "Τράβηξε τις φτέρνες προς τους γλουτούς.",
+          "Τέντωσε αργά."
+        ],
+        "mistakes": [
+          "Οι γοφοί πέφτουν.",
+          "Κουνιέσαι."
+        ],
+        "cues": [
+          "Γοφοί ψηλά"
+        ]
+      },
+      "fi": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl",
+          "Takareisikoukistus TRX-remmeillä"
+        ],
+        "setup": [
+          "Asetu selälleen kantapäät jalkalenkeissä.",
+          "Nosta lantio siltaan."
+        ],
+        "execution": [
+          "Vedä kantapäät kohti pakaroita.",
+          "Ojenna hitaasti."
+        ],
+        "mistakes": [
+          "Lantion putoaminen.",
+          "Keinuminen."
+        ],
+        "cues": [
+          "Lantio ylös"
+        ]
+      },
+      "hi": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl",
+          "TRX हैमस्ट्रिंग कर्ल"
+        ],
+        "setup": [
+          "पीठ के बल लेटें और एड़ियां फ़ुट क्रैडल में रखें।",
+          "कूल्हों को ब्रिज में उठाएं।"
+        ],
+        "execution": [
+          "एड़ियों को ग्लूट्स की ओर खींचें।",
+          "धीरे-धीरे फैलाएं।"
+        ],
+        "mistakes": [
+          "कूल्हों का गिरना।",
+          "झूलना।"
+        ],
+        "cues": [
+          "कूल्हे ऊपर"
+        ]
+      },
+      "ms": {
+        "name": "Suspension Trainer Leg Curl",
+        "aliases": [
+          "TRX Hamstring Curl"
+        ],
+        "setup": [
+          "Baring telentang dengan tumit dalam buaian kaki.",
+          "Angkat pinggul ke posisi bridge."
+        ],
+        "execution": [
+          "Tarik tumit ke arah glutes.",
+          "Julurkan perlahan-lahan."
+        ],
+        "mistakes": [
+          "Pinggul jatuh.",
+          "Mengayun."
+        ],
+        "cues": [
+          "Pinggul ke atas"
         ]
       }
     }
@@ -13377,6 +17780,216 @@
           "Láb hosszú, hát egyenes"
         ],
         "safety": "Kezdd könnyű súllyal; ez hosszú erőkaron terheli a deréktájat."
+      },
+      "zh-Hans": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift",
+          "直腿硬拉",
+          "僵直腿硬拉"
+        ],
+        "setup": [
+          "把杠铃放在地上，双脚与髋同宽站立。",
+          "折髋握住杠铃，双腿几乎伸直，背部平直。"
+        ],
+        "execution": [
+          "向前顶髋，把杠铃拉起。",
+          "折髋放下，直到杠铃碰到地面，或你的腘绳肌不让你再往下。"
+        ],
+        "mistakes": [
+          "弓着背去够地面。",
+          "弯曲膝盖。"
+        ],
+        "safety": "从轻重量开始；这个动作会让下背在很长的力臂上受力。",
+        "cues": [
+          "双腿伸直，背部平直"
+        ]
+      },
+      "ru": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift",
+          "Становая на прямых ногах",
+          "Мёртвая тяга"
+        ],
+        "setup": [
+          "Поставь гриф на пол и встань, ноги на ширине таза.",
+          "Наклонись и возьмись за него с почти прямыми ногами и ровной спиной."
+        ],
+        "execution": [
+          "Подними гриф, выводя таз вперёд.",
+          "Опускай его наклоном, пока он не коснётся пола или пока не остановит бицепс бедра."
+        ],
+        "mistakes": [
+          "Округление спины, чтобы дотянуться до пола.",
+          "Сгибание коленей."
+        ],
+        "safety": "Начинай с лёгкого веса: на длинном рычаге нагрузка на поясницу высокая.",
+        "cues": [
+          "Ноги почти прямые, спина ровно"
+        ]
+      },
+      "ca": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift",
+          "Pes mort amb cames rígides",
+          "Pes mort amb cames estirades"
+        ],
+        "setup": [
+          "Posa la barra a terra i posa't dempeus amb els peus separats a l'amplada dels malucs.",
+          "Inclina't per agafar-la amb les cames gairebé estirades i l'esquena plana."
+        ],
+        "execution": [
+          "Aixeca la barra empenyent els malucs endavant.",
+          "Baixa-la inclinant-te fins que toqui el terra o que els isquiotibials no et deixin baixar més."
+        ],
+        "mistakes": [
+          "Arrodonir l'esquena per arribar a terra.",
+          "Doblegar els genolls."
+        ],
+        "safety": "Comença amb poc pes; aquest exercici carrega la zona lumbar amb una palanca llarga.",
+        "cues": [
+          "Cames llargues, esquena plana"
+        ]
+      },
+      "hr": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift",
+          "Mrtvo dizanje na ravnim nogama"
+        ],
+        "setup": [
+          "Postavi šipku na pod i stani sa stopalima u širini kukova.",
+          "Nagni se i primi je s gotovo ispruženim nogama i ravnim leđima."
+        ],
+        "execution": [
+          "Podigni šipku potiskom kukova naprijed.",
+          "Spusti je naginjanjem dok ne dodirne pod ili te ne zaustave stražnje lože."
+        ],
+        "mistakes": [
+          "Zaobljavanje leđa da se dosegne pod.",
+          "Savijanje koljena."
+        ],
+        "safety": "Počni lagano; ova vježba opterećuje donji dio leđa na dugoj poluzi.",
+        "cues": [
+          "Noge duge, leđa ravna"
+        ]
+      },
+      "sk": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift",
+          "Mŕtvy ťah s vystretými nohami",
+          "Mŕtvy ťah na rovných nohách"
+        ],
+        "setup": [
+          "Polož tyč na zem a postav sa s nohami na šírku bedier.",
+          "Predkloň sa a chyť ju s takmer rovnými nohami a rovným chrbtom."
+        ],
+        "execution": [
+          "Zdvihni tyč prudkým pohybom bokov dopredu.",
+          "Spúšťaj ju predklonom, kým sa nedotkne zeme alebo ťa nezastavia zadné stehná."
+        ],
+        "mistakes": [
+          "Zaoblený chrbát, aby tyč došla na zem.",
+          "Ohýbanie kolien."
+        ],
+        "safety": "Začni s ľahkou váhou; pri dlhej páke tento cvik zaťažuje spodný chrbát.",
+        "cues": [
+          "Nohy dlhé, chrbát rovno"
+        ]
+      },
+      "el": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift",
+          "Άρση θανάτου με τεντωμένα πόδια"
+        ],
+        "setup": [
+          "Βάλε την μπάρα στο δάπεδο και στάσου με τα πόδια στο πλάτος των γοφών.",
+          "Σκύψε από τους γοφούς για να την πιάσεις με σχεδόν ίσια πόδια και ίσια πλάτη."
+        ],
+        "execution": [
+          "Σήκωσε την μπάρα σπρώχνοντας τους γοφούς μπροστά.",
+          "Κατέβασέ τη σκύβοντας από τους γοφούς μέχρι να αγγίξει το δάπεδο ή μέχρι να σε σταματήσουν οι οπίσθιοι μηρών."
+        ],
+        "mistakes": [
+          "Στρογγυλεύεις την πλάτη για να φτάσεις το δάπεδο.",
+          "Λυγίζεις τα γόνατα."
+        ],
+        "safety": "Ξεκίνα ελαφρά. Φορτώνει τη μέση με μακρύ μοχλό.",
+        "cues": [
+          "Πόδια τεντωμένα, πλάτη ίσια"
+        ]
+      },
+      "fi": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift",
+          "Suorin jaloin maastaveto"
+        ],
+        "setup": [
+          "Aseta tanko lattialle ja seiso jalat lantion levyisinä.",
+          "Taivu lantiosta ja tartu siihen jalat lähes suorina ja selkä suorana."
+        ],
+        "execution": [
+          "Nosta tanko työntämällä lantio eteen.",
+          "Laske se taipumalla lantiosta, kunnes se koskettaa lattiaa tai takareisi pysäyttää."
+        ],
+        "mistakes": [
+          "Selän pyöristäminen lattialle ylettämiseksi.",
+          "Polvien taivuttaminen."
+        ],
+        "safety": "Aloita kevyellä; liike kuormittaa alaselkää pitkällä vivulla.",
+        "cues": [
+          "Jalat pitkinä, selkä suorana"
+        ]
+      },
+      "hi": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift",
+          "स्ट्रेट लेग डेडलिफ़्ट"
+        ],
+        "setup": [
+          "बार को फ़र्श पर रखें और पैर कूल्हों की चौड़ाई पर रखकर खड़े हों।",
+          "लगभग सीधे पैरों और सपाट पीठ के साथ झुककर उसे पकड़ें।"
+        ],
+        "execution": [
+          "कूल्हों को आगे धकेलकर बार को उठाएं।",
+          "झुकते हुए उसे तब तक नीचे लाएं जब तक वह फ़र्श को न छू ले या हैमस्ट्रिंग्स आपको रोक दें।"
+        ],
+        "mistakes": [
+          "फ़र्श तक पहुंचने के लिए पीठ गोल करना।",
+          "घुटने मोड़ना।"
+        ],
+        "safety": "हल्के से शुरू करें; इसमें पीठ के निचले हिस्से पर लंबे लीवर से ज़ोर पड़ता है।",
+        "cues": [
+          "पैर लंबे, पीठ सपाट"
+        ]
+      },
+      "ms": {
+        "name": "Stiff-Leg Deadlift",
+        "aliases": [
+          "Straight-Leg Deadlift"
+        ],
+        "setup": [
+          "Letakkan bar di lantai dan berdiri dengan kaki selebar pinggul.",
+          "Bongkok untuk memegangnya dengan kaki hampir lurus dan belakang rata."
+        ],
+        "execution": [
+          "Angkat bar dengan menolak pinggul ke hadapan.",
+          "Turunkan dengan membongkok sehingga ia menyentuh lantai atau hamstring anda menghalang."
+        ],
+        "mistakes": [
+          "Membulatkan belakang untuk mencapai lantai.",
+          "Membengkokkan lutut."
+        ],
+        "safety": "Mulakan ringan; ini membebankan belakang bawah pada tuil yang panjang.",
+        "cues": [
+          "Kaki panjang, belakang rata"
+        ]
       }
     }
   },
@@ -13985,6 +18598,215 @@
         "cues": [
           "Az elülső láb dolgozik"
         ]
+      },
+      "zh-Hans": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL",
+          "支架式罗马尼亚硬拉",
+          "B 式站姿 RDL",
+          "错步 RDL"
+        ],
+        "setup": [
+          "双手各握一只哑铃。",
+          "一只脚稍微放在身后，只用脚尖点地保持平衡。"
+        ],
+        "execution": [
+          "在前侧腿上折髋，放下哑铃。",
+          "把前侧的髋部向前顶，站起来。"
+        ],
+        "mistakes": [
+          "用后脚蹬地借力。",
+          "背部弓起。"
+        ],
+        "cues": [
+          "前侧腿发力"
+        ]
+      },
+      "ru": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL",
+          "Румынская тяга в B-стойке",
+          "Румынская тяга с опорой на носок"
+        ],
+        "setup": [
+          "Возьми по гантели в каждую руку.",
+          "Поставь одну стопу чуть позади, касаясь пола только носком для равновесия."
+        ],
+        "execution": [
+          "Наклонись на передней ноге, опуская гантели.",
+          "Выведи таз передней ноги вперёд и встань."
+        ],
+        "mistakes": [
+          "Отталкивание задней стопой.",
+          "Округление спины."
+        ],
+        "cues": [
+          "Работает передняя нога"
+        ]
+      },
+      "ca": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL",
+          "Pes mort romanès amb peu endarrerit"
+        ],
+        "setup": [
+          "Agafa una manuella a cada mà.",
+          "Posa un peu una mica enrere, tocant el terra només amb les puntes per mantenir l'equilibri."
+        ],
+        "execution": [
+          "Inclina't sobre la cama davantera, fent baixar les manuelles.",
+          "Empeny el maluc davanter endavant per redreçar-te."
+        ],
+        "mistakes": [
+          "Empènyer amb el peu de darrere.",
+          "Arrodonir l'esquena."
+        ],
+        "cues": [
+          "Treballa la cama davantera"
+        ]
+      },
+      "hr": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL",
+          "Rumunjsko mrtvo dizanje s potpornom nogom"
+        ],
+        "setup": [
+          "Drži bučicu u svakoj ruci.",
+          "Postavi jedno stopalo malo iza sebe tako da samo prsti dodiruju pod radi ravnoteže."
+        ],
+        "execution": [
+          "Nagni se na prednjoj nozi spuštajući bučice.",
+          "Potisni prednji kuk naprijed da se uspraviš."
+        ],
+        "mistakes": [
+          "Odguravanje stražnjim stopalom.",
+          "Zaobljavanje leđa."
+        ],
+        "cues": [
+          "Radi prednja noga"
+        ]
+      },
+      "sk": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL",
+          "Rumunský mŕtvy ťah v posunutom postoji",
+          "RDL so zadnou nohou na špičke"
+        ],
+        "setup": [
+          "Drž jednoručku v každej ruke.",
+          "Polož jednu nohu mierne dozadu tak, aby sa pre rovnováhu dotýkala len špička."
+        ],
+        "execution": [
+          "Predkloň sa na prednej nohe a spúšťaj jednoručky.",
+          "Prudko vystri predné bedro dopredu a postav sa."
+        ],
+        "mistakes": [
+          "Odtláčanie sa zadnou nohou.",
+          "Zaoblený chrbát."
+        ],
+        "cues": [
+          "Pracuje predná noha"
+        ]
+      },
+      "el": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL"
+        ],
+        "setup": [
+          "Κράτα έναν αλτήρα σε κάθε χέρι.",
+          "Βάλε το ένα πόδι λίγο πίσω σου, αγγίζοντας μόνο με τη μύτη για ισορροπία."
+        ],
+        "execution": [
+          "Σκύψε από τους γοφούς πάνω στο μπροστινό πόδι, κατεβάζοντας τους αλτήρες.",
+          "Σπρώξε τον μπροστινό γοφό μπροστά για να σηκωθείς."
+        ],
+        "mistakes": [
+          "Σπρώχνεις από το πίσω πόδι.",
+          "Στρογγυλεύεις την πλάτη."
+        ],
+        "cues": [
+          "Δουλεύει το μπροστινό πόδι"
+        ]
+      },
+      "fi": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL",
+          "Romanialainen maastaveto tukijalalla"
+        ],
+        "setup": [
+          "Pidä käsipainoa kummassakin kädessä.",
+          "Aseta toinen jalka hieman taakse vain varpaat maassa tasapainon vuoksi."
+        ],
+        "execution": [
+          "Taivu lantiosta etujalalla laskien käsipainoja.",
+          "Työnnä etulonkka eteen noustaksesi."
+        ],
+        "mistakes": [
+          "Työntäminen takajalalla.",
+          "Selän pyöristäminen."
+        ],
+        "cues": [
+          "Etujalka tekee työn"
+        ]
+      },
+      "hi": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL",
+          "B-स्टांस RDL"
+        ],
+        "setup": [
+          "हर हाथ में एक डंबल थामें।",
+          "एक पैर को थोड़ा पीछे रखें, संतुलन के लिए सिर्फ़ पंजे ज़मीन को छुएं।"
+        ],
+        "execution": [
+          "आगे वाले पैर पर झुकते हुए डंबल को नीचे लाएं।",
+          "आगे वाले कूल्हे को आगे धकेलकर खड़े हों।"
+        ],
+        "mistakes": [
+          "पीछे वाले पैर से धकेलना।",
+          "पीठ गोल करना।"
+        ],
+        "cues": [
+          "आगे वाला पैर काम करे"
+        ]
+      },
+      "ms": {
+        "name": "Kickstand Romanian Deadlift",
+        "aliases": [
+          "B-Stance RDL",
+          "Staggered-Stance RDL"
+        ],
+        "setup": [
+          "Pegang dumbbell di setiap tangan.",
+          "Letakkan satu kaki sedikit di belakang dengan hanya jari kaki menyentuh untuk imbangan."
+        ],
+        "execution": [
+          "Bongkok pada kaki hadapan, menurunkan dumbbell.",
+          "Tolak pinggul hadapan ke hadapan untuk berdiri."
+        ],
+        "mistakes": [
+          "Menolak dari kaki belakang.",
+          "Membulatkan belakang."
+        ],
+        "cues": [
+          "Kaki hadapan yang bekerja"
+        ]
       }
     }
   },
@@ -14539,6 +19361,192 @@
         ],
         "cues": [
           "Csípő hátra"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [
+          "地雷管罗马尼亚硬拉",
+          "地雷管 RDL"
+        ],
+        "setup": [
+          "面向地雷管杠铃的末端站立。",
+          "双手握住末端，放在大腿前。"
+        ],
+        "execution": [
+          "向后折髋，让杠铃沿着双腿下移。",
+          "站直。"
+        ],
+        "mistakes": [
+          "背部弓起。",
+          "往下蹲。"
+        ],
+        "cues": [
+          "髋部后移"
+        ]
+      },
+      "ru": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [
+          "Румынская тяга с ландмайном",
+          "Румынская тяга с Т-грифом"
+        ],
+        "setup": [
+          "Встань лицом к концу штанги в ландмайне.",
+          "Держи конец двумя руками у бёдер."
+        ],
+        "execution": [
+          "Отведи таз назад, давая грифу скользить вниз вдоль ног.",
+          "Выпрямись."
+        ],
+        "mistakes": [
+          "Округление спины.",
+          "Присед."
+        ],
+        "cues": [
+          "Таз назад"
+        ]
+      },
+      "ca": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [
+          "Pes mort romanès amb landmine"
+        ],
+        "setup": [
+          "Posa't dempeus de cara a l'extrem d'una barra landmine.",
+          "Agafa l'extrem amb les dues mans a l'altura de les cuixes."
+        ],
+        "execution": [
+          "Inclina't enrere, deixant que la barra baixi per les cames.",
+          "Posa't dempeus."
+        ],
+        "mistakes": [
+          "Arrodonir l'esquena.",
+          "Fer un squat."
+        ],
+        "cues": [
+          "Malucs enrere"
+        ]
+      },
+      "hr": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [
+          "Rumunjsko mrtvo dizanje s landmineom"
+        ],
+        "setup": [
+          "Stani licem prema kraju landmine šipke.",
+          "Drži kraj objema rukama uz bedra."
+        ],
+        "execution": [
+          "Gurni kukove unatrag puštajući šipku da klizi niz noge.",
+          "Uspravi se."
+        ],
+        "mistakes": [
+          "Zaobljavanje leđa.",
+          "Čučanj."
+        ],
+        "cues": [
+          "Kukovi unatrag"
+        ]
+      },
+      "sk": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [
+          "Rumunský mŕtvy ťah s landmine",
+          "Landmine RDL"
+        ],
+        "setup": [
+          "Postav sa čelom ku koncu landmine tyče.",
+          "Drž koniec oboma rukami pri stehnách."
+        ],
+        "execution": [
+          "Tlač boky dozadu a nechaj tyč kĺzať po nohách nadol.",
+          "Postav sa vzpriamene."
+        ],
+        "mistakes": [
+          "Zaoblený chrbát.",
+          "Drep."
+        ],
+        "cues": [
+          "Boky dozadu"
+        ]
+      },
+      "el": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [],
+        "setup": [
+          "Στάσου με το πρόσωπο προς το άκρο μιας μπάρας landmine.",
+          "Κράτα το άκρο με τα δύο χέρια στους μηρούς."
+        ],
+        "execution": [
+          "Σπρώξε τους γοφούς πίσω, αφήνοντας την μπάρα να κατέβει κατά μήκος των ποδιών.",
+          "Ίσιωσε το σώμα."
+        ],
+        "mistakes": [
+          "Στρογγυλεύεις την πλάτη.",
+          "Κάνεις squat."
+        ],
+        "cues": [
+          "Γοφοί πίσω"
+        ]
+      },
+      "fi": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [
+          "Romanialainen maastaveto landmine-tangolla"
+        ],
+        "setup": [
+          "Seiso kasvot landmine-tangon päätä kohti.",
+          "Pidä päästä kiinni kahdella kädellä reisillä."
+        ],
+        "execution": [
+          "Taivu taakse antaen tangon liikkua jalkoja pitkin alas.",
+          "Seiso pystyyn."
+        ],
+        "mistakes": [
+          "Selän pyöristäminen.",
+          "Kyykistäminen."
+        ],
+        "cues": [
+          "Lantio taakse"
+        ]
+      },
+      "hi": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [],
+        "setup": [
+          "लैंडमाइन बार के सिरे की ओर मुंह करके खड़े हों।",
+          "सिरे को दोनों हाथों से जांघों पर थामें।"
+        ],
+        "execution": [
+          "पीछे झुकते हुए बार को टांगों के साथ नीचे जाने दें।",
+          "सीधे खड़े हों।"
+        ],
+        "mistakes": [
+          "पीठ गोल करना।",
+          "स्क्वाट करना।"
+        ],
+        "cues": [
+          "कूल्हे पीछे"
+        ]
+      },
+      "ms": {
+        "name": "Landmine Romanian Deadlift",
+        "aliases": [],
+        "setup": [
+          "Berdiri menghadap hujung bar landmine.",
+          "Pegang hujungnya dengan kedua-dua tangan pada paha."
+        ],
+        "execution": [
+          "Tolak pinggul ke belakang, biarkan bar bergerak ke bawah di sepanjang kaki.",
+          "Berdiri tegak."
+        ],
+        "mistakes": [
+          "Membulatkan belakang.",
+          "Mencangkung."
+        ],
+        "cues": [
+          "Pinggul ke belakang"
         ]
       }
     }

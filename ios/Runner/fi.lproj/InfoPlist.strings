@@ -1,0 +1,4 @@
+/* Finnish texts of Info.plist. */
+"NSCameraUsageDescription" = "GetWorkout käyttää kameraa edistymiskuviasi varten. Ne pysyvät yksityisinä sovelluksessa, eikä niitä tallenneta kuvakirjastoosi.";
+"NSHealthShareUsageDescription" = "GetWorkout lukee askeleesi, treenisi ja sykkeesi Terveys-sovelluksesta näyttääkseen aktiivisuutesi. Se ei koskaan kirjoita Terveys-sovellukseen.";
+"NSHealthUpdateUsageDescription" = "GetWorkout vain lukee Terveys-sovelluksesta näyttääkseen aktiivisuutesi. Se ei tallenna eikä muuta mitään Terveys-tietojasi.";

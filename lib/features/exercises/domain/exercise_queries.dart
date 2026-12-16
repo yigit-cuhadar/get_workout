@@ -234,11 +234,13 @@ List<Exercise> withCustomExercises(
         <Exercise>[...custom, ...catalogue]..sort(compareByPopularity),
       );
 
-/// [text] lowercased, without diacritics, spaces or punctuation.
+/// [text] lowercased, without diacritics, spaces or punctuation (Catalan's
+/// l·l is ll).
 String _foldForSearch(String text) =>
     _foldCase(text).replaceAll(_notLetterOrDigit, '');
 
-final _notLetterOrDigit = RegExp(r'[^\p{L}\p{N}]', unicode: true);
+/// The marks [_foldCase] leaves are Devanagari's, part of its letters.
+final _notLetterOrDigit = RegExp(r'[^\p{L}\p{M}\p{N}]', unicode: true);
 
 /// [text] lowercased and without diacritics, precomposed or combining.
 String _foldCase(String text) {
@@ -246,10 +248,15 @@ String _foldCase(String text) {
   for (final char in text.toLowerCase().split('')) {
     buffer.write(_plainLetters[char] ?? char);
   }
-  return buffer.toString().replaceAll(_combiningMark, '');
+  return buffer.toString().replaceAll(_diacritic, '');
 }
 
-final _combiningMark = RegExp(r'\p{M}', unicode: true);
+/// Every combining mark but Devanagari's vowel signs and virama, which are
+/// its spelling; its nukta, often left out, goes.
+final _diacritic = RegExp(
+  r'(?![\u0900-\u093B\u093D-\u097F])\p{M}',
+  unicode: true,
+);
 
 final _plainLetters = {
   for (final MapEntry(key: plain, value: accented) in const {
@@ -276,6 +283,29 @@ final _plainLetters = {
     'ae': 'æ',
     'oe': 'œ',
     'th': 'þ',
+    'α': 'ά',
+    'ε': 'έ',
+    'η': 'ή',
+    'ι': 'ίϊΐ',
+    'ο': 'ό',
+    'υ': 'ύϋΰ',
+    'ω': 'ώ',
+    'σ': 'ς',
+    'е': 'ё',
+    'и': 'й',
+    'і': 'ї',
+    // Devanagari's letters with a nukta, without it.
+    '\u0915': '\u0958',
+    '\u0916': '\u0959',
+    '\u0917': '\u095A',
+    '\u091C': '\u095B',
+    '\u0921': '\u095C',
+    '\u0922': '\u095D',
+    '\u092B': '\u095E',
+    '\u092F': '\u095F',
+    '\u0928': '\u0929',
+    '\u0930': '\u0931',
+    '\u0933': '\u0934',
   }.entries)
     for (final char in accented.split('')) char: plain,
 };

@@ -136,6 +136,42 @@
     "hu": {
       "name": "Karfókusz, heti 4 nap",
       "summary": "Két felsőtest- és egy alsótestnap, plusz egy külön karnap bicepszhajlításokból és tricepsznyújtásokból álló supersetekkel. Egy célzott blokk erejéig a bicepsz és a tricepsz jóval az átlag feletti volument kap, a test többi része normál terhelést."
+    },
+    "zh-Hans": {
+      "name": "手臂强化 每周 4 天",
+      "summary": "两天上半身、一天下半身，再加一天由弯举和臂屈伸 Superset 组成的手臂日。肱二头肌和肱三头肌的训练量明显高于标准水平，适合一段专攻期，其余部位则保持标准训练量。"
+    },
+    "ru": {
+      "name": "Акцент на руки, 4 дня",
+      "summary": "Два дня на верх тела и один на низ, плюс отдельный день рук с суперсетами сгибаний и разгибаний. Бицепс и трицепс получают заметно больший объём, чем обычно, а остальное тело работает в стандартном режиме."
+    },
+    "ca": {
+      "name": "Èmfasi en braços, 4 dies",
+      "summary": "Dos dies de tren superior i un de tren inferior, més un dia de braços amb supersets de curl i extensió. Bíceps i tríceps reben molt més volum del normal durant un bloc concret, mentre la resta del cos porta una càrrega estàndard."
+    },
+    "hr": {
+      "name": "Fokus na ruke 4 dana",
+      "summary": "Dva dana za gornji i jedan za donji dio tijela te poseban dan za ruke sa supersetovima pregiba i opružanja. Biceps i triceps dobivaju znatno više od uobičajenog volumena u usmjerenom bloku, a ostatak tijela standardno opterećenje."
+    },
+    "sk": {
+      "name": "Dôraz na ruky – 4 dni",
+      "summary": "Dva dni na hornú a jeden na dolnú polovicu tela, k tomu samostatný deň rúk so supersetmi zdvihov na biceps a extenzií na triceps. Biceps a triceps dostanú v tomto cielenom bloku výrazne viac objemu, zvyšok tela štandardnú záťaž."
+    },
+    "el": {
+      "name": "Έμφαση στα χέρια 4 ημερών",
+      "summary": "Δύο μέρες για πάνω μέρος, μία για κάτω μέρος και μια μέρα μόνο για χέρια με superset κάμψεων δικεφάλων και εκτάσεων τρικεφάλων. Οι δικέφαλοι και οι τρικέφαλοι παίρνουν πολύ περισσότερο όγκο από το συνηθισμένο για έναν κύκλο εστίασης, ενώ το υπόλοιπο σώμα έχει κανονικό φόρτο."
+    },
+    "fi": {
+      "name": "Käsivarsifokus, 4 päivää",
+      "summary": "Kaksi ylävartalopäivää ja yksi alavartalopäivä sekä oma käsipäivä hauiskääntöjen ja ojentajaliikkeiden superseteillä. Hauikset ja ojentajat saavat selvästi tavallista enemmän volyymia keskitetyn jakson ajan, muu keho tavallisen työmäärän."
+    },
+    "hi": {
+      "name": "आर्म फ़ोकस 4 दिन",
+      "summary": "ऊपरी शरीर के दो दिन और निचले शरीर का एक दिन, साथ में कर्ल और एक्सटेंशन Superset वाला बाहों का अलग दिन। बाइसेप्स और ट्राइसेप्स को फ़ोकस वाले ब्लॉक के लिए सामान्य से काफ़ी ज़्यादा वॉल्यूम मिलता है, बाकी शरीर पर सामान्य काम रहता है।"
+    },
+    "ms": {
+      "name": "Fokus Lengan 4 Hari",
+      "summary": "Dua hari badan atas dan satu hari badan bawah, serta satu hari khusus lengan dengan superset curl dan extension. Bisep dan trisep mendapat volum jauh melebihi piawai untuk satu blok yang fokus, manakala bahagian badan yang lain mendapat beban kerja piawai."
     }
   },
   "days": [

@@ -1,0 +1,7 @@
+/* Croatian titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Skrati pauzu";
+"Extend rest" = "Produži pauzu";
+"Skip rest" = "Preskoči pauzu";
+"Pause timed set" = "Pauziraj seriju na vrijeme";
+"Resume timed set" = "Nastavi seriju na vrijeme";
+"Stop timed set" = "Zaustavi seriju na vrijeme";

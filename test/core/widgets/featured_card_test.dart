@@ -620,7 +620,7 @@ void main() {
       return result;
     }
 
-    final letters = RegExp(r'^\p{L}+$', unicode: true);
+    final letters = RegExp(r'^[\p{L}\p{M}]+$', unicode: true);
 
     for (final locale in AppLocalizations.supportedLocales) {
       testWidgets('in ${locale.languageCode}', (tester) async {
@@ -641,7 +641,10 @@ void main() {
               expect(all[i - 1].$5, 2, reason: value);
             }
           } else {
-            expect(text, isNot(contains(RegExp(r'\p{L}', unicode: true))));
+            expect(
+              text,
+              isNot(contains(RegExp(r'[\p{L}\p{M}]', unicode: true))),
+            );
             expect((size, weight), (26, FontWeight.w600), reason: text);
           }
         }

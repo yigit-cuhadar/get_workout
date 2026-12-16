@@ -1,0 +1,43 @@
+Google Play listing, Slovak (sk), for the version after 1.0.0, the first
+version with Slovak. Set it through the Play API with Slovak screenshots.
+The listing addresses the reader as "ty" and avoids gendered past tenses.
+"Program" means a training program throughout; a set is "séria", a rep
+"opakovanie", rest "oddych", a warm-up set "zahrievacia séria" and recovery
+"regenerácia".
+
+TITLE
+GetWorkout: Fitness a cvičenie
+
+SHORT DESCRIPTION
+Program na mieru tvojmu týždňu, 419 cvikov v 3D a pokrok, ktorý uvidíš.
+
+FULL DESCRIPTION
+Získaj program, ktorý sa hodí k tvojmu týždňu, nauč sa každý cvik v 3D a zapisuj každú sériu.
+
+PLÁN NA MIERU
+Odpovedz na desať krátkych otázok o svojom cieli, úrovni, dňoch a vybavení a dostaneš program, ktorý sa ti hodí, rozložený na celý týždeň, takže začať môžeš ešte dnes. Alebo si vyber z 29 hotových programov do posilňovne, domov, na jednoručky, kettlebelly, gumy a vlastnú váhu, nechaj si ho zostaviť generátorom programov alebo si vytvor vlastný so supersetmi a circuitmi.
+
+KAŽDÝ CVIK V 3D
+419 cvikov, každý animovaný na 3D tele, ktoré sa ti podobá, so svalmi, ktoré zapája, vyznačenými farbou. 795 častých chýb sa prehráva na modeli s problémovou oblasťou zakrúžkovanou červenou, vedľa prípravy, krokov a pokynov.
+
+ZÁPISNÍK TRÉNINGU
+Každá séria ukazuje minulý výkon a dnešný cieľ. Tlačidlá pre váhu a opakovania, námaha jedným ťuknutím, zahrievacie série, kotúče na nasadenie na každú stranu, stopky na časované série a časovač oddychu v upozorneniach.
+
+POKROK
+Odhadované maximum na jedno opakovanie a osobné rekordy pre každý cvik, týždenné série na sval na 3D tele, mapa regenerácie, telesná váha so 7-dňovým priemerom smerom k tvojmu cieľu, telesný tuk, miery a fotky pokroku s priesvitným prekrytím. Kroky a kardio sa načítajú z Health Connect.
+
+ZADARMO
+Zapisovanie, história a kalendár, knižnica cvikov s 3D animáciami a chybami, 6 hotových programov a až 3 uložené programy, rekordy, posledné 2 týždne grafov sily a tela, tvoje 3 najviac trénované svaly, váha a telesný tuk, miery a fotky pokroku porovnané s predchádzajúcim dňom, kardio a kroky.
+
+PREMIUM
+- Generátor programov a 23 ďalších hotových programov
+- Neobmedzený počet programov
+- Celý tvoj pokrok: každé obdobie grafov, každý sval, 12-týždňový trend objemu a každý telesný údaj
+- Porovnanie fotiek a mier s ľubovoľným dňom
+- Rozpis kotúčov a kalkulačky
+- Pokročilé zahrievacie série, inteligentná progresia a mapa regenerácie
+
+GetWorkout Premium je automaticky sa obnovujúce predplatné s mesačným a ročným plánom; ročný plán začína 7-dňovou bezplatnou skúšobnou verziou. Platba sa účtuje na tvoj účet Google Play pri potvrdení nákupu alebo po skončení skúšobnej verzie. Predplatné sa obnovuje automaticky, pokiaľ ho nezrušíš pred koncom aktuálneho obdobia. Spravovať alebo zrušiť ho môžeš kedykoľvek v časti Predplatné v Google Play.
+
+Zásady ochrany osobných údajov: https://getworkout-prod.web.app/privacy
+Podmienky používania: https://getworkout-prod.web.app/terms

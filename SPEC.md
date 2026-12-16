@@ -48,13 +48,14 @@ App-wide decisions only.
   Progress lay their cards in two columns (forge `CardColumns`); every other
   page is a centred 600pt column (`PageBody`), clear of the side safe area
   (the owner's pick).
-- **Language**: 24 languages (list, address forms and kept English terms:
+- **Language**: 33 languages (list, address forms and kept English terms:
   `spec/languages.md`); everything beyond en and tr is machine-translated.
-  Left out on purpose: zh-Hans for mainland China (ICP filing, Google services
-  blocked) and ru (App Store payments closed in Russia). The app follows the
-  phone's language; Profile › Appearance › Language overrides it.
-- **Countries**: sold where an app language is the main language, both stores
-  (`spec/languages.md` › Countries); the EU ones need Apple's trader status.
+  Chinese is Simplified (`zh-Hans`) or Traditional (`zh-Hant`) by the
+  phone's script, else its region (TW, HK, MO Traditional). The app follows
+  the phone's language; Profile › Appearance › Language overrides it.
+- **Countries**: sold where an app language is the main language, both stores,
+  but not mainland China or Russia (`spec/languages.md` › Countries); the EU
+  ones need Apple's trader status.
 - **Accounts**: starts as an anonymous Firebase user. Linking email, Google or
   Apple keeps the uid and data. Signing in to an *existing* account from a
   guest session discards guest data after a warning; no merge. Google sign-in

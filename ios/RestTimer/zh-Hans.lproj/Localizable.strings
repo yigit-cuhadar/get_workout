@@ -1,0 +1,7 @@
+/* Simplified Chinese titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "缩短休息";
+"Extend rest" = "延长休息";
+"Skip rest" = "跳过休息";
+"Pause timed set" = "暂停计时组";
+"Resume timed set" = "继续计时组";
+"Stop timed set" = "停止计时组";

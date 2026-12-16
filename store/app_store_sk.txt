@@ -1,0 +1,59 @@
+App Store listing, Slovak (sk), for the version after 1.0.0, the first version
+with Slovak. Enter it with that version and Slovak screenshots. The listing
+addresses the reader as "ty", as the app does, and avoids gendered past
+tenses. "Program" means a training program throughout; a set is "séria",
+a rep "opakovanie", rest "oddych", a warm-up set "zahrievacia séria" and
+recovery "regenerácia". Apple Health is "Zdravie" in Slovak and the Apple
+Account "Apple účet". The keywords repeat no word of the name or subtitle: the
+App Store already matches those.
+
+NAME
+GetWorkout: Fitness a cvičenie
+
+SUBTITLE
+Tréningový plán a 3D cviky
+
+KEYWORDS
+posilňovňa,fitko,tréning,denník,činky,sila,svaly,kulturistika,jednoručky,split,kalistenika,chudnutie
+
+PROMOTIONAL TEXT
+Odpovedz na desať otázok a dostaneš program, ktorý sa hodí k tvojmu týždňu. Každý cvik v 3D, časté chyby zakrúžkované na modeli a sila, ktorá viditeľne rastie.
+
+SUBSCRIPTION DESCRIPTION
+Programy, celý pokrok, kotúče a kalkulačky
+
+WHAT'S NEW
+- Nový začiatok: odpovedz na desať otázok a dostaneš program, ktorý sa hodí k tvojmu cieľu, tvojim dňom a tvojmu vybaveniu, rozložený na celý týždeň.
+- Regenerácia: pozri sa, ktoré svaly sú pripravené, regenerujú sa alebo sú unavené, na prednej aj zadnej strane 3D tela.
+- Prehľadnejšie obrazovky a veľa opráv v celej aplikácii.
+
+DESCRIPTION
+Získaj program, ktorý sa hodí k tvojmu týždňu, nauč sa každý cvik v 3D a zapisuj každú sériu.
+
+PLÁN NA MIERU
+Odpovedz na desať krátkych otázok o svojom cieli, úrovni, dňoch a vybavení a dostaneš program, ktorý sa ti hodí, rozložený na celý týždeň, takže začať môžeš ešte dnes. Alebo si vyber z 29 hotových programov do posilňovne, domov, na jednoručky, kettlebelly, gumy a vlastnú váhu, nechaj si ho zostaviť generátorom programov alebo si vytvor vlastný so supersetmi a circuitmi.
+
+KAŽDÝ CVIK V 3D
+419 cvikov, každý animovaný na 3D tele, ktoré sa ti podobá, so svalmi, ktoré zapája, vyznačenými farbou. 795 častých chýb sa prehráva na modeli s problémovou oblasťou zakrúžkovanou červenou, vedľa prípravy, krokov a pokynov.
+
+ZÁPISNÍK TRÉNINGU
+Každá séria ukazuje minulý výkon a dnešný cieľ. Tlačidlá pre váhu a opakovania, námaha jedným ťuknutím, zahrievacie série, kotúče na nasadenie na každú stranu, stopky na časované série a časovač oddychu na zamknutej obrazovke s −15 s, +15 s a Preskočiť.
+
+POKROK
+Odhadované maximum na jedno opakovanie a osobné rekordy pre každý cvik, týždenné série na sval oproti tvojmu cieľu, mapa regenerácie, telesná váha so 7-dňovým priemerom smerom k tvojmu cieľu, telesný tuk, miery a fotky pokroku s priesvitným prekrytím. Kroky a kardio sa načítajú z aplikácie Zdravie.
+
+ZADARMO
+Zapisovanie, história a kalendár, knižnica cvikov s 3D animáciami a chybami, 6 hotových programov a až 3 uložené programy, rekordy, posledné 2 týždne grafov sily a tela, tvoje 3 najviac trénované svaly, váha a telesný tuk, miery a fotky pokroku porovnané s predchádzajúcim dňom, kardio, kroky a časovač tréningu a oddychu na zamknutej obrazovke.
+
+PREMIUM
+- Generátor programov a 23 ďalších hotových programov
+- Neobmedzený počet programov
+- Celý tvoj pokrok: každé obdobie grafov, každý sval, 12-týždňový trend objemu a každý telesný údaj
+- Porovnanie fotiek a mier s ľubovoľným dňom
+- Rozpis kotúčov a kalkulačky
+- Pokročilé zahrievacie série, inteligentná progresia a mapa regenerácie
+
+GetWorkout Premium je automaticky sa obnovujúce predplatné s mesačným a ročným plánom; ročný plán začína 7-dňovou bezplatnou skúšobnou verziou. Platba sa účtuje na tvoj Apple účet pri potvrdení nákupu alebo po skončení skúšobnej verzie. Predplatné sa obnovuje automaticky, pokiaľ ho nezrušíš aspoň 24 hodín pred koncom aktuálneho obdobia, a obnovenie sa účtuje na tvoj účet v priebehu 24 hodín pred koncom obdobia. Aby ti nebola účtovaná platba, zruš skúšobnú verziu aspoň 24 hodín pred jej koncom. Predplatné môžeš kedykoľvek spravovať alebo zrušiť v Apple účet › Predplatné. Nevyužitá časť bezplatnej skúšobnej verzie prepadne, keď si predplatné aktivuješ.
+
+Zásady ochrany osobných údajov: https://getworkout-prod.web.app/privacy
+Podmienky používania: https://getworkout-prod.web.app/terms

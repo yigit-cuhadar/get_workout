@@ -136,6 +136,42 @@
     "hu": {
       "name": "Upper/Lower erőedzés, heti 4 nap",
       "summary": "Egy nehéz felsőtest- és egy nehéz alsótestnapon fekvenyomás, vállból nyomás, guggolás és felhúzás jön 3-6 ismétléses sorozatokban, hosszú pihenőkkel. Utána mindkettőnek van egy volumennapja rokon gyakorlatokkal, 5-10 ismétléses sorozatokban."
+    },
+    "zh-Hans": {
+      "name": "Upper/Lower 力量 每周 4 天",
+      "summary": "上半身和下半身各有一个大重量日，用 3–6 次、长休息的组练卧推、站姿推举、深蹲和硬拉。接着各有一个训练量日，用相关动作做 5–10 次的组。"
+    },
+    "ru": {
+      "name": "Upper/Lower на силу, 4 дня",
+      "summary": "В тяжёлый день на верх и на низ тела жим лёжа, жим стоя, присед и становая тяга выполняются в подходах по 3-6 повторений с долгим отдыхом. Дальше для каждого идёт объёмный день с родственными упражнениями в подходах по 5-10 повторений."
+    },
+    "ca": {
+      "name": "Upper/Lower de força, 4 dies",
+      "summary": "Un dia pesat per al tren superior i un altre per a l'inferior amb press de banca, press militar, squat i pes mort en sèries de 3-6 amb descansos llargs. Després, un dia de volum per a cadascun amb exercicis relacionats en sèries de 5-10."
+    },
+    "hr": {
+      "name": "Upper/Lower snaga 4 dana",
+      "summary": "Težak dan za gornji i donji dio tijela stavlja potisak s klupe, potisak iznad glave, čučanj i mrtvo dizanje u serije od 3 do 6 uz duge pauze. Zatim slijedi volumenski dan za svaki s povezanim vježbama u serijama od 5 do 10."
+    },
+    "sk": {
+      "name": "Upper/Lower na silu – 4 dni",
+      "summary": "Ťažký deň na hornú a dolnú polovicu tela zaraďuje bench press, tlak nad hlavu, drep a mŕtvy ťah do sérií po 3 – 6 opakovaní s dlhým oddychom. Potom nasleduje objemový deň pre každú polovicu s príbuznými cvikmi v sériách po 5 – 10 opakovaní."
+    },
+    "el": {
+      "name": "Upper/Lower δύναμης 4 ημερών",
+      "summary": "Μια βαριά μέρα για πάνω και μία για κάτω μέρος βάζει πρες πάγκου, πρες ώμων, squat και deadlift σε σετ των 3-6 με μεγάλα διαλείμματα. Ακολουθεί μια μέρα όγκου για το καθένα με συγγενείς ασκήσεις σε σετ των 5-10."
+    },
+    "fi": {
+      "name": "Upper/Lower-voima, 4 päivää",
+      "summary": "Ylä- ja alavartalon raskaina päivinä tehdään penkkipunnerrus, pystypunnerrus, kyykky ja maastaveto 3–6 toiston sarjoina pitkin lepoajoin. Kummallekin seuraa volyymipäivä, jossa tehdään samankaltaisia liikkeitä 5–10 toiston sarjoina."
+    },
+    "hi": {
+      "name": "Upper/Lower स्ट्रेंथ 4 दिन",
+      "summary": "ऊपरी और निचले शरीर का एक-एक भारी दिन बेंच प्रेस, ओवरहेड प्रेस, स्क्वाट और डेडलिफ़्ट को लंबे आराम के साथ 3-6 रेप के सेट में रखता है। फिर हर एक का वॉल्यूम दिन आता है, जिसमें संबंधित लिफ़्ट 5-10 रेप के सेट में होती हैं।"
+    },
+    "ms": {
+      "name": "Kekuatan Upper/Lower 4 Hari",
+      "summary": "Satu hari berat untuk badan atas dan bawah meletakkan bench press, overhead press, squat dan deadlift dalam set 3-6 dengan rehat panjang. Satu hari volum untuk setiap satu menyusul dengan angkatan berkaitan dalam set 5-10."
     }
   },
   "days": [

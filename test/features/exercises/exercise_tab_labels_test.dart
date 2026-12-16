@@ -7,8 +7,8 @@ import 'package:material_ui/material_ui.dart';
 /// Languages whose letters the app's font draws; the others fall back to
 /// the system's fonts, which a test does not have.
 const _geist = {
-  'cs', 'da', 'de', 'en', 'es', 'fr', 'hu', 'id', 'it', 'nb', 'nl', 'pl', //
-  'pt', 'ro', 'sv', 'tr',
+  'ca', 'cs', 'da', 'de', 'en', 'es', 'fi', 'fr', 'hr', 'hu', 'id', 'it', //
+  'ms', 'nb', 'nl', 'pl', 'pt', 'ro', 'ru', 'sk', 'sv', 'tr',
 };
 
 void main() {

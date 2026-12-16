@@ -135,6 +135,42 @@
     "hu": {
       "name": "Upper/Lower, heti 4 nap",
       "summary": "Heti két felsőtest- és két alsótest-edzés, nehéz összetett gyakorlatokat gépes és csigás munkával párosítva. Kiegyensúlyozott következő lépés, ha a teljes testes edzés már rutinná vált."
+    },
+    "zh-Hans": {
+      "name": "Upper/Lower 每周 4 天",
+      "summary": "每周两次上半身、两次下半身，把大重量多关节动作与器械和绳索训练结合起来。当全身训练已经驾轻就熟，这是均衡的下一步。"
+    },
+    "ru": {
+      "name": "Upper/Lower, 4 дня",
+      "summary": "Две тренировки на верх и две на низ тела в неделю, где тяжёлые базовые упражнения сочетаются с работой в тренажёрах и на блоках. Сбалансированный следующий шаг, когда тренировки на всё тело уже стали привычными."
+    },
+    "ca": {
+      "name": "Upper/Lower, 4 dies",
+      "summary": "Dues sessions de tren superior i dues de tren inferior per setmana, que combinen aixecaments multiarticulars pesats amb feina a màquines i politges. Un pas següent equilibrat quan l'entrenament de cos complet ja se't fa rutina."
+    },
+    "hr": {
+      "name": "Upper/Lower 4 dana",
+      "summary": "Dva treninga za gornji i dva za donji dio tijela tjedno, koji spajaju teške složene vježbe s radom na spravama i kabelima. Uravnotežen sljedeći korak kad trening cijelog tijela postane rutina."
+    },
+    "sk": {
+      "name": "Upper/Lower – 4 dni",
+      "summary": "Dva tréningy hornej a dva dolnej polovice tela týždenne, ktoré spájajú ťažké zložené cviky s prácou na strojoch a kladkách. Vyvážený ďalší krok, keď sa tréning na celé telo stane rutinou."
+    },
+    "el": {
+      "name": "Upper/Lower 4 ημερών",
+      "summary": "Δύο προπονήσεις για πάνω και δύο για κάτω μέρος την εβδομάδα, που συνδυάζουν βαριές πολυαρθρικές ασκήσεις με μηχανήματα και τροχαλίες. Ένα ισορροπημένο επόμενο βήμα όταν η προπόνηση ολόκληρου του σώματος γίνει ρουτίνα."
+    },
+    "fi": {
+      "name": "Upper/Lower, 4 päivää",
+      "summary": "Kaksi ylävartalo- ja kaksi alavartalotreeniä viikossa, joissa raskaat moninivelliikkeet yhdistyvät laite- ja taljaliikkeisiin. Tasapainoinen seuraava askel, kun koko kehon treeni tuntuu rutiinilta."
+    },
+    "hi": {
+      "name": "Upper/Lower 4 दिन",
+      "summary": "हफ़्ते में ऊपरी शरीर के दो और निचले शरीर के दो सेशन, भारी कंपाउंड लिफ़्ट के साथ मशीन और केबल का काम जोड़कर। Full Body ट्रेनिंग आम लगने लगे तो संतुलित अगला कदम।"
+    },
+    "ms": {
+      "name": "Upper/Lower 4 Hari",
+      "summary": "Dua sesi badan atas dan dua sesi badan bawah seminggu, memasangkan angkatan kompaun yang berat dengan senaman mesin dan kabel. Langkah seterusnya yang seimbang apabila latihan seluruh badan sudah menjadi rutin."
     }
   },
   "days": [

@@ -299,6 +299,8 @@ class _AppState extends State<App> {
                         ...GlobalMaterialLocalizations.delegates,
                       ],
                       supportedLocales: appLocales,
+                      localeListResolutionCallback: (languages, _) =>
+                          resolvePhoneLocale(languages),
                       theme: AppPreset.shipped.lightTheme(),
                       darkTheme: AppPreset.shipped.darkTheme(),
                       themeMode: switch (appearance.$1) {

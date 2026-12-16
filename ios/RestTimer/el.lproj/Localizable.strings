@@ -1,0 +1,7 @@
+/* Greek titles of the rest buttons' intents; the visible labels come from Dart. */
+"Shorten rest" = "Μείωση διαλείμματος";
+"Extend rest" = "Αύξηση διαλείμματος";
+"Skip rest" = "Παράλειψη";
+"Pause timed set" = "Παύση";
+"Resume timed set" = "Συνέχεια";
+"Stop timed set" = "Διακοπή";

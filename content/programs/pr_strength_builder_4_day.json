@@ -137,6 +137,42 @@
     "hu": {
       "name": "Erőépítő, heti 4 nap",
       "summary": "Heti négy edzés, mindegyiket a guggolás, a fekvenyomás, a felhúzás vagy a vállból nyomás egyike vezeti, nehéz, 3-5 ismétléses sorozatokkal. Célzott kiegészítő gyakorlatok segítik a nap fő gyakorlatát."
+    },
+    "zh-Hans": {
+      "name": "力量养成 每周 4 天",
+      "summary": "每周四次训练，每次分别以深蹲、卧推、硬拉或站姿推举为主，做 3–5 次的大重量组。有针对性的辅助训练用来支持当天的主项。"
+    },
+    "ru": {
+      "name": "Набор силы, 4 дня",
+      "summary": "Четыре тренировки в неделю, каждая начинается с приседа, жима лёжа, становой тяги или жима стоя в тяжёлых подходах по 3-5 повторений. Целевые вспомогательные упражнения усиливают главное упражнение дня."
+    },
+    "ca": {
+      "name": "Construeix força, 4 dies",
+      "summary": "Quatre sessions per setmana, cadascuna encapçalada pel squat, el press de banca, el pes mort o el press militar en sèries pesades de 3-5. La feina d'assistència específica dona suport a l'aixecament principal del dia."
+    },
+    "hr": {
+      "name": "Izgradnja snage 4 dana",
+      "summary": "Četiri treninga tjedno, svaki predvođen jednim od čučnja, potiska s klupe, mrtvog dizanja i potiska iznad glave u teškim serijama od 3 do 5. Ciljane pomoćne vježbe podupiru glavno dizanje dana."
+    },
+    "sk": {
+      "name": "Budovanie sily – 4 dni",
+      "summary": "Štyri tréningy týždenne, každý vedený jedným z cvikov drep, bench press, mŕtvy ťah a tlak nad hlavu v ťažkých sériách po 3 – 5 opakovaní. Cielené doplnkové cviky podporujú hlavný cvik dňa."
+    },
+    "el": {
+      "name": "Ανάπτυξη δύναμης 4 ημερών",
+      "summary": "Τέσσερις προπονήσεις την εβδομάδα, καθεμία με βάση ένα από τα squat, πρες πάγκου, deadlift και πρες ώμων σε βαριά σετ των 3-5 επαναλήψεων. Στοχευμένες βοηθητικές ασκήσεις στηρίζουν την κύρια άσκηση της ημέρας."
+    },
+    "fi": {
+      "name": "Voimanrakentaja, 4 päivää",
+      "summary": "Neljä treeniä viikossa, ja jokaisen pääliike on kyykky, penkkipunnerrus, maastaveto tai pystypunnerrus raskailla 3–5 toiston sarjoilla. Kohdennetut apuliikkeet tukevat päivän pääliikettä."
+    },
+    "hi": {
+      "name": "स्ट्रेंथ बिल्डर 4 दिन",
+      "summary": "हफ़्ते में चार सेशन, हर एक की अगुवाई स्क्वाट, बेंच प्रेस, डेडलिफ़्ट और ओवरहेड प्रेस में से एक करता है, 3-5 रेप के भारी सेट में। चुनी हुई सहायक एक्सरसाइज़ उस दिन की मुख्य लिफ़्ट को सहारा देती हैं।"
+    },
+    "ms": {
+      "name": "Pembina Kekuatan 4 Hari",
+      "summary": "Empat sesi seminggu, masing-masing diketuai oleh satu daripada squat, bench press, deadlift dan overhead press dalam set berat 3-5. Senaman sokongan yang disasarkan menyokong angkatan utama hari itu."
     }
   },
   "days": [

@@ -131,6 +131,42 @@
     "hu": {
       "name": "Push Pull Legs, heti 3 nap",
       "summary": "Hetente egy push-, egy pull- és egy lábedzés, mindegyik egy nehéz összetett gyakorlat köré építve, magasabb ismétlésszámú kiegészítőkkel zárva. Elfér egy zsúfolt héten is, és mégis keményen dolgoztat minden izmot."
+    },
+    "zh-Hans": {
+      "name": "Push Pull Legs 每周 3 天",
+      "summary": "每周推、拉、腿各练一次，每次以一个大重量多关节动作为核心，最后用次数较高的辅助动作收尾。适合忙碌的一周，同时仍能扎实训练每个肌群。"
+    },
+    "ru": {
+      "name": "Push Pull Legs, 3 дня",
+      "summary": "Одна тренировка жимов, одна тяг и одна ног в неделю, каждая построена вокруг тяжёлого базового упражнения и завершена вспомогательными на большее число повторений. Подходит для насыщенной недели и при этом хорошо нагружает каждую мышцу."
+    },
+    "ca": {
+      "name": "Push Pull Legs, 3 dies",
+      "summary": "Una sessió d'empenta, una de tracció i una de cames per setmana, cadascuna basada en un exercici multiarticular pesat i acabada amb accessoris de més repeticions. Ideal per a una setmana ocupada sense deixar d'entrenar fort cada múscul."
+    },
+    "hr": {
+      "name": "Push Pull Legs 3 dana",
+      "summary": "Jedan push, jedan pull i jedan trening nogu tjedno, svaki građen oko teške složene vježbe i završen pomoćnim vježbama s više ponavljanja. Odgovara zauzetom tjednu, a svaki mišić i dalje jako radi."
+    },
+    "sk": {
+      "name": "Push Pull Legs – 3 dni",
+      "summary": "Jeden tréning push, jeden pull a jeden na nohy týždenne, každý postavený na jednom ťažkom zloženom cviku a zakončený doplnkovými cvikmi s vyšším počtom opakovaní. Hodí sa na rušný týždeň a pritom stále poriadne trénuje každý sval."
+    },
+    "el": {
+      "name": "Push Pull Legs 3 ημερών",
+      "summary": "Μία προπόνηση push, μία pull και μία για πόδια την εβδομάδα, καθεμία χτισμένη γύρω από μια βαριά πολυαρθρική άσκηση και με βοηθητικές ασκήσεις περισσότερων επαναλήψεων στο τέλος. Ταιριάζει σε φορτωμένη εβδομάδα και πάλι γυμνάζει κάθε μυ σκληρά."
+    },
+    "fi": {
+      "name": "Push Pull Legs, 3 päivää",
+      "summary": "Yksi työntö-, yksi veto- ja yksi jalkatreeni viikossa, kukin raskaan moninivelliikkeen ympärille rakennettu ja korkeamman toistomäärän apuliikkeillä viimeistelty. Sopii kiireiseen viikkoon ja treenaa silti jokaista lihasta kovaa."
+    },
+    "hi": {
+      "name": "Push Pull Legs 3 दिन",
+      "summary": "हफ़्ते में एक Push, एक Pull और एक Legs सेशन, हर एक भारी कंपाउंड लिफ़्ट पर बना और ज़्यादा रेप वाली सहायक एक्सरसाइज़ पर खत्म। व्यस्त हफ़्ते के लिए ठीक, फिर भी हर मसल पर पूरा ज़ोर।"
+    },
+    "ms": {
+      "name": "Push Pull Legs 3 Hari",
+      "summary": "Satu sesi push, satu pull dan satu kaki seminggu, masing-masing dibina sekitar satu angkatan kompaun yang berat dan ditutup dengan aksesori rep lebih tinggi. Sesuai untuk minggu yang sibuk sambil tetap melatih setiap otot dengan kuat."
     }
   },
   "days": [

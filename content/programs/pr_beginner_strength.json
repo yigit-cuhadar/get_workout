@@ -130,6 +130,42 @@
     "hu": {
       "name": "Kezdő erőedzés, heti 3 nap",
       "summary": "Tanuld meg és fejleszd a nagy rudas alapgyakorlatokat heti három teljes testes edzésen, alacsony ismétlésszámú sorozatokkal. Minden edzésen kicsit nő a súly a guggolásban, a nyomásban vagy a húzásban, a többi pedig egyszerű marad."
+    },
+    "zh-Hans": {
+      "name": "新手力量 每周 3 天",
+      "summary": "通过每周三次低次数的全身训练，学会杠铃大项并逐步进步。每次训练都在深蹲、推或拉的动作上加一点重量，其余部分保持简单。"
+    },
+    "ru": {
+      "name": "Сила для новичков, 3 дня",
+      "summary": "Освой базовые упражнения со штангой и прогрессируй в них: три тренировки на всё тело с подходами на небольшое число повторений. Каждый раз чуть больше веса в приседе, жиме или тяге, а всё остальное остаётся простым."
+    },
+    "ca": {
+      "name": "Força per a principiants, 3 dies",
+      "summary": "Aprèn i progressa en els grans aixecaments amb barra amb tres sessions de cos complet de sèries de poques repeticions. A cada sessió afegeixes una mica de pes al squat, al press o a la tracció, i la resta es manté senzill."
+    },
+    "hr": {
+      "name": "Snaga za početnike 3 dana",
+      "summary": "Nauči velika dizanja sa šipkom i napreduj kroz tri treninga za cijelo tijelo s malim brojem ponavljanja. Svaki trening dodaje malo težine na čučanj, potisak ili povlačenje, a ostalo ostaje jednostavno."
+    },
+    "sk": {
+      "name": "Sila pre začiatočníkov – 3 dni",
+      "summary": "Nauč sa hlavné cviky s veľkou činkou a zlepšuj sa v nich na troch tréningoch na celé telo so sériami s nízkym počtom opakovaní. Každý tréning pridá trochu váhy na drep, tlak alebo ťah, zvyšok ostáva jednoduchý."
+    },
+    "el": {
+      "name": "Δύναμη για αρχάριους 3 ημερών",
+      "summary": "Μάθε και βελτίωσε τις μεγάλες ασκήσεις με μπάρα με τρεις προπονήσεις ολόκληρου του σώματος με σετ λίγων επαναλήψεων. Σε κάθε προπόνηση προσθέτεις λίγο βάρος στο squat, στο πρες ή στο τράβηγμα, ενώ όλα τα άλλα μένουν απλά."
+    },
+    "fi": {
+      "name": "Aloittelijan voima, 3 päivää",
+      "summary": "Opettele isot tankoliikkeet ja kehity niissä kolmella koko kehon treenillä ja pienillä toistomäärillä. Jokaisessa treenissä kyykkyyn, punnerrukseen tai vetoon lisätään hieman painoa, ja muu pysyy yksinkertaisena."
+    },
+    "hi": {
+      "name": "बिगिनर स्ट्रेंथ 3 दिन",
+      "summary": "कम रेप के सेट वाले तीन Full Body सेशन में बड़ी बारबेल लिफ़्ट सीखें और आगे बढ़ाएं। हर सेशन में स्क्वाट, प्रेस या पुल में थोड़ा वज़न जुड़ता है, बाकी सब सरल रहता है।"
+    },
+    "ms": {
+      "name": "Kekuatan Pemula 3 Hari",
+      "summary": "Pelajari dan tingkatkan angkatan barbell utama dengan tiga sesi seluruh badan yang mengandungi set rep rendah. Setiap sesi menambah sedikit beban pada squat, press atau pull, manakala selebihnya kekal mudah."
     }
   },
   "days": [

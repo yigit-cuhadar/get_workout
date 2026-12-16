@@ -1,0 +1,42 @@
+Google Play listing, Simplified Chinese (zh-CN), for the first version with
+Simplified Chinese. Set it through the Play API with Simplified Chinese
+screenshots. Written for mainland China; also read in Singapore and Malaysia.
+"计划" means a training program throughout, "动作" an exercise. Health Connect
+keeps its English name in Simplified Chinese.
+
+TITLE
+GetWorkout - 健身计划与训练记录
+
+SHORT DESCRIPTION
+适合你这一周的训练计划、419 个 3D 动作演示，进步看得见。
+
+FULL DESCRIPTION
+得到适合你这一周的训练计划，用 3D 学会每个动作，记录每一组。
+
+适合你的计划
+回答十个关于目标、水平、训练天数和器材的简短问题，就能得到适合你的训练计划，排进你的一周，今天就能开始。你也可以从 29 份现成计划中挑选，涵盖健身房、居家、哑铃、壶铃、弹力带和自重训练；或让计划生成器帮你打造一份；还能用 Superset 和 Circuit 自己编排计划。
+
+每个动作都有 3D 演示
+419 个动作，每个都在贴近你身形的 3D 人体上以动画演示，并用颜色标出训练到的肌群。795 个常见错误会在模型上播放，问题部位用红圈标出，旁边还有准备姿势、动作步骤和要点。
+
+训练记录
+每一组都会显示你上次举起的重量和今天的目标。用加减按钮调整重量和次数，一键记录强度，还有热身组、每侧该挂的杠铃片、计时组用的秒表，以及通知栏里的休息计时。
+
+进度
+每个动作的预估 1RM 和个人纪录、3D 人体上各肌群每周组数、恢复地图、朝目标前进的体重与 7 日平均值、体脂率、身体围度，以及能叠上前一次照片半透明影像的进度照片。步数和有氧记录会从 Health Connect 导入。
+
+免费
+训练记录、历史和日历、附 3D 动画和常见错误的动作库、6 份现成计划及最多 3 份已保存计划、个人纪录、力量和身体图表的最近 2 周、你练得最多的 3 个肌群、体重和体脂率、与前一次对比的身体围度和进度照片、有氧和步数。
+
+PREMIUM
+- 计划生成器，以及另外 23 份现成计划
+- 无限计划
+- 完整进度：所有图表区间、所有肌群、12 周训练量趋势和所有身体数据
+- 照片和身体围度可与任意一天对比
+- 杠铃片配置和计算器
+- 进阶热身、智能渐进加重和恢复地图
+
+GetWorkout Premium 为自动续订的订阅服务，提供月度订阅和年度订阅方案；年度订阅方案以 7 天免费试用开始。费用会在你确认购买时或试用期结束时，从你的 Google Play 账户扣除。除非在当前周期结束前取消，否则订阅会自动续订。你可以随时在 Google Play 的“订阅”中管理或取消。
+
+隐私政策：https://getworkout-prod.web.app/privacy
+使用条款：https://getworkout-prod.web.app/terms

@@ -139,6 +139,42 @@
     "hu": {
       "name": "Szálkásító circuitek, heti 4 nap",
       "summary": "Négy edzőtermi edzés supersetekkel és circuitekkel, rövid pihenőkkel, váltakozó alsótest-, felsőtest- és teljes testes napokkal. Magasan tartja a pulzusodat, miközben továbbra is erőre és izomra edzel."
+    },
+    "zh-Hans": {
+      "name": "精瘦 Circuit 每周 4 天",
+      "summary": "每周四次健身房训练，以短休息的 Superset 和 Circuit 为主，下半身、上半身和全身日轮流进行。让心率保持在较高水平，同时持续为力量和肌肉而练。"
+    },
+    "ru": {
+      "name": "Круговые на рельеф, 4 дня",
+      "summary": "Четыре тренировки в зале с суперсетами и кругами и короткими перерывами, по очереди дни на низ, верх и всё тело. Держит пульс высоким, пока ты продолжаешь тренировать силу и мышцы."
+    },
+    "ca": {
+      "name": "Circuits per definir, 4 dies",
+      "summary": "Quatre sessions de gimnàs amb supersets i circuits i descansos curts, alternant dies de tren inferior, tren superior i cos complet. Pensat per mantenir les pulsacions altes mentre continues entrenant força i múscul."
+    },
+    "hr": {
+      "name": "Kružni trening za definiciju 4 dana",
+      "summary": "Četiri treninga u teretani sa supersetovima i kružnim treninzima s kratkim pauzama, naizmjenično dani za donji dio, gornji dio i cijelo tijelo. Građeno da ti održava puls visoko dok i dalje treniraš snagu i mišiće."
+    },
+    "sk": {
+      "name": "Circuity na chudnutie – 4 dni",
+      "summary": "Štyri tréningy v posilňovni so supersetmi a circuitmi s krátkym oddychom, ktoré striedajú dni na dolnú polovicu, hornú polovicu a celé telo. Navrhnuté tak, aby tep zostal vysoko a sila a svaly sa ďalej budovali."
+    },
+    "el": {
+      "name": "Circuit για γράμμωση 4 ημερών",
+      "summary": "Τέσσερις προπονήσεις στο γυμναστήριο με superset και circuit με σύντομα διαλείμματα, που εναλλάσσουν μέρες για κάτω μέρος, πάνω μέρος και ολόκληρο το σώμα. Φτιαγμένο για να κρατά ψηλά τους παλμούς ενώ συνεχίζεις να προπονείσαι για δύναμη και μυς."
+    },
+    "fi": {
+      "name": "Kiinteytys-circuitit, 4 päivää",
+      "summary": "Neljä salitreeniä superseteillä ja circuiteilla lyhyin lepoajoin, vuorotellen alavartalo-, ylävartalo- ja koko kehon päiviä. Pitää sykkeen ylhäällä, kun treenaat samalla voimaa ja lihasta."
+    },
+    "hi": {
+      "name": "लीन-डाउन Circuit 4 दिन",
+      "summary": "छोटे आराम के साथ Superset और Circuit के चार जिम सेशन, जो निचले शरीर, ऊपरी शरीर और Full Body के दिनों में बारी-बारी चलते हैं। दिल की धड़कन ऊंची रखने के लिए बने हैं, और साथ में स्ट्रेंथ और मसल की ट्रेनिंग भी चलती रहती है।"
+    },
+    "ms": {
+      "name": "Circuit Badan Langsing 4 Hari",
+      "summary": "Empat sesi gim dengan superset dan circuit dengan rehat pendek, bersilih ganti antara hari badan bawah, badan atas dan seluruh badan. Dibina untuk mengekalkan kadar denyutan jantung tinggi sambil anda terus berlatih untuk kekuatan dan otot."
     }
   },
   "days": [

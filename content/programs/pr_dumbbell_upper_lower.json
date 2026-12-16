@@ -131,6 +131,42 @@
     "hu": {
       "name": "Kézisúlyzós Upper/Lower, heti 4 nap",
       "summary": "Heti két felsőtest- és két alsótest-edzés kézisúlyzókkal és paddal, így minden izom kétszer kap terhelést. Teljes otthoni terv, ami előbb az ismétlésszámot, aztán a súlyt növeli."
+    },
+    "zh-Hans": {
+      "name": "哑铃 Upper/Lower 每周 4 天",
+      "summary": "每周两次上半身、两次下半身，使用哑铃和训练凳，每个肌群练两次。完整的居家计划，先增加次数，再增加重量。"
+    },
+    "ru": {
+      "name": "Upper/Lower с гантелями, 4 дня",
+      "summary": "Две тренировки на верх и две на низ тела в неделю с гантелями и скамьёй, так что каждая мышца работает дважды. Полноценный домашний план, где сначала растут повторения, а потом вес."
+    },
+    "ca": {
+      "name": "Upper/Lower amb manuelles, 4 dies",
+      "summary": "Dues sessions de tren superior i dues de tren inferior per setmana amb manuelles i un banc, per treballar cada múscul dues vegades. Un pla complet per a casa que progressa primer en repeticions i després en pes."
+    },
+    "hr": {
+      "name": "Upper/Lower s bučicama 4 dana",
+      "summary": "Dva treninga za gornji i dva za donji dio tijela tjedno s bučicama i klupom, pa se svaki mišić trenira dvaput. Potpun kućni plan koji napreduje prvo kroz ponavljanja, zatim kroz težinu."
+    },
+    "sk": {
+      "name": "Upper/Lower s jednoručkami – 4 dni",
+      "summary": "Dva tréningy hornej a dva dolnej polovice tela týždenne s jednoručkami a lavicou, takže každý sval trénuješ dvakrát. Kompletný domáci plán, ktorý napreduje najprv opakovaniami, potom váhou."
+    },
+    "el": {
+      "name": "Upper/Lower με αλτήρες 4 ημερών",
+      "summary": "Δύο προπονήσεις για πάνω και δύο για κάτω μέρος την εβδομάδα με αλτήρες και πάγκο, ώστε κάθε μυς να δουλεύει δύο φορές. Ένα πλήρες πρόγραμμα για το σπίτι που προχωρά πρώτα με επαναλήψεις και μετά με βάρος."
+    },
+    "fi": {
+      "name": "Upper/Lower käsipainoilla, 4 päivää",
+      "summary": "Kaksi ylävartalo- ja kaksi alavartalotreeniä viikossa käsipainoilla ja penkillä, joten jokainen lihas tulee treenatuksi kahdesti. Kattava kotiohjelma, joka etenee ensin toistoilla ja sitten painolla."
+    },
+    "hi": {
+      "name": "डंबल Upper/Lower 4 दिन",
+      "summary": "हफ़्ते में डंबल और बेंच से ऊपरी शरीर के दो और निचले शरीर के दो सेशन, ताकि हर मसल दो बार ट्रेन हो। पूरा होम प्लान जो पहले रेप बढ़ाता है, फिर वज़न।"
+    },
+    "ms": {
+      "name": "Dumbbell Upper/Lower 4 Hari",
+      "summary": "Dua sesi badan atas dan dua sesi badan bawah seminggu dengan dumbbell dan bangku, jadi setiap otot dilatih dua kali. Pelan lengkap untuk di rumah, yang meningkat melalui rep dahulu, kemudian beban."
     }
   },
   "days": [

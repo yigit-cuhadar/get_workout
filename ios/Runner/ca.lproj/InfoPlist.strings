@@ -1,0 +1,4 @@
+/* Catalan texts of Info.plist. */
+"NSCameraUsageDescription" = "GetWorkout fa servir la càmera per a les teves fotos de progrés. Es mantenen privades a l'app i no es desen mai a la teva fototeca.";
+"NSHealthShareUsageDescription" = "GetWorkout llegeix els teus passos, entrenaments i freqüència cardíaca de l'app Salut per mostrar la teva activitat. No hi escriu mai.";
+"NSHealthUpdateUsageDescription" = "GetWorkout només llegeix dades de l'app Salut per mostrar la teva activitat. No desa ni canvia cap de les teves dades de Salut.";

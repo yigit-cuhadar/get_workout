@@ -1,0 +1,4 @@
+/* Malay texts of Info.plist. */
+"NSCameraUsageDescription" = "GetWorkout menggunakan kamera untuk foto kemajuan anda. Foto kekal peribadi dalam apl dan tidak sekali-kali disimpan ke pustaka foto anda.";
+"NSHealthShareUsageDescription" = "GetWorkout membaca langkah, latihan dan kadar denyutan jantung anda daripada Kesihatan untuk memaparkan aktiviti anda. Ia tidak sekali-kali menulis ke Kesihatan.";
+"NSHealthUpdateUsageDescription" = "GetWorkout hanya membaca daripada Kesihatan untuk memaparkan aktiviti anda. Ia tidak menyimpan atau mengubah mana-mana data Kesihatan anda.";

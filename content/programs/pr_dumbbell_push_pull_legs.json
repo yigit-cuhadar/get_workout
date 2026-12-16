@@ -126,6 +126,42 @@
     "hu": {
       "name": "Kézisúlyzós Push Pull Legs, heti 3 nap",
       "summary": "Egy push-, egy pull- és egy lábnap, csak kézisúlyzókkal és egy paddal. Minden izom heti egy célzott edzést kap, előbb összetett, utána izoláló gyakorlatokkal."
+    },
+    "zh-Hans": {
+      "name": "哑铃 Push Pull Legs 每周 3 天",
+      "summary": "只用哑铃和训练凳完成推日、拉日和腿日。每个肌群每周有一次专门的训练，先做多关节动作，再做单关节动作。"
+    },
+    "ru": {
+      "name": "Push Pull Legs с гантелями, 3 дня",
+      "summary": "День жимов, день тяг и день ног только с гантелями и скамьёй. Каждая мышца получает одну целевую тренировку в неделю: сначала базовые упражнения, потом изолирующие."
+    },
+    "ca": {
+      "name": "Push Pull Legs amb manuelles, 3 dies",
+      "summary": "Un dia d'empenta, un de tracció i un de cames fent servir només manuelles i un banc. Cada múscul té una sessió específica per setmana, amb exercicis multiarticulars primer i feina d'aïllament després."
+    },
+    "hr": {
+      "name": "Push Pull Legs s bučicama 3 dana",
+      "summary": "Dan potiska, dan povlačenja i dan nogu samo s bučicama i klupom. Svaki mišić dobiva jedan usmjereni trening tjedno, prvo složene vježbe, zatim izolacijski rad."
+    },
+    "sk": {
+      "name": "Push Pull Legs s jednoručkami – 3 dni",
+      "summary": "Deň push, deň pull a deň nôh len s jednoručkami a lavicou. Každý sval dostane týždenne jeden cielený tréning, najprv zložené cviky a potom izolované."
+    },
+    "el": {
+      "name": "Push Pull Legs με αλτήρες 3 ημερών",
+      "summary": "Μια μέρα push, μια pull και μια για πόδια μόνο με αλτήρες και πάγκο. Κάθε μυς παίρνει μία εστιασμένη προπόνηση την εβδομάδα, με πολυαρθρικές ασκήσεις πρώτα και απομόνωση μετά."
+    },
+    "fi": {
+      "name": "Push Pull Legs käsipainoilla, 3 päivää",
+      "summary": "Työntö-, veto- ja jalkapäivä pelkillä käsipainoilla ja penkillä. Jokainen lihas saa yhden keskitetyn treenin viikossa, moninivelliikkeet ensin ja isolaatioliikkeet sen jälkeen."
+    },
+    "hi": {
+      "name": "डंबल Push Pull Legs 3 दिन",
+      "summary": "सिर्फ़ डंबल और एक बेंच से एक पुश, एक पुल और एक लेग का दिन। हर मसल को हफ़्ते में एक फ़ोकस्ड सेशन मिलता है, पहले कंपाउंड लिफ़्ट और बाद में आइसोलेशन काम।"
+    },
+    "ms": {
+      "name": "Dumbbell Push Pull Legs 3 Hari",
+      "summary": "Satu hari push, satu hari pull dan satu hari kaki dengan hanya dumbbell dan bangku. Setiap otot mendapat satu sesi fokus seminggu, dengan angkatan kompaun dahulu dan senaman isolasi selepas itu."
     }
   },
   "days": [

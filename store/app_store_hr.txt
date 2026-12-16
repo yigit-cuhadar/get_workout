@@ -1,0 +1,57 @@
+App Store listing, Croatian (hr), for the first version with Croatian. Enter it
+with that version and Croatian screenshots. "Program" means a training
+program throughout, "plan" the generated one; the reader is addressed as "ti"
+and gendered past tenses are avoided. Apple Health is "Zdravlje" in Croatian,
+the Apple Account "Apple račun". The keywords repeat no word of the name or
+subtitle: the App Store already matches those.
+
+NAME
+GetWorkout: Trening i teretana
+
+SUBTITLE
+Plan treninga i vježbe u 3D
+
+KEYWORDS
+dnevnik,snaga,mišići,bodybuilding,tracker,fitness,utezi,kondicija,trener,program,vježbanje,rutina
+
+PROMOTIONAL TEXT
+Odgovori na deset pitanja i dobit ćeš program koji odgovara tvom tjednu. Svaka vježba u 3D, česte pogreške zaokružene na modelu i snaga čiji rast možeš pratiti.
+
+SUBSCRIPTION DESCRIPTION
+Programi, puni napredak, kolutovi i kalkulatori
+
+WHAT'S NEW
+- Novi početak: odgovori na deset pitanja i dobit ćeš program prilagođen tvom cilju, danima i opremi, raspoređen po tvom tjednu.
+- Oporavak: vidi koji su mišići spremni, u oporavku ili umorni, na prednjoj i stražnjoj strani 3D tijela.
+- Čišći zasloni i mnogo ispravaka u cijeloj aplikaciji.
+
+DESCRIPTION
+Dobij program koji odgovara tvom tjednu, nauči svaku vježbu u 3D i prati svaku seriju.
+
+PLAN KOJI TI ODGOVARA
+Odgovori na deset kratkih pitanja o cilju, razini, danima i opremi i dobit ćeš program koji ti odgovara, raspoređen po tvom tjednu, da počneš već danas. Ili odaberi jedan od 29 gotovih programa za teretanu, dom, bučice, kettlebellove, trake i vlastitu težinu, pusti generator programa da ti ga izradi ili složi vlastiti sa supersetovima i kružnim treninzima.
+
+SVAKA VJEŽBA U 3D
+419 vježbi, svaka animirana na 3D tijelu koje odgovara tebi, s mišićima koje radi označenima bojom. 795 čestih pogrešaka prikazuje se na modelu s crveno zaokruženim problematičnim dijelom, uz pripremu, korake i savjete.
+
+DNEVNIK TRENINGA
+Svaka serija prikazuje tvoj rezultat iz prošlog treninga i današnji cilj. Brojači za težinu i ponavljanja, napor jednim dodirom, serije zagrijavanja, kolutovi za utovar po strani, štoperica za serije na vrijeme i mjerač pauze na zaključanom zaslonu s −15 s, +15 s i Preskoči.
+
+NAPREDAK
+Procijenjeni 1RM i osobni rekordi za svako dizanje, tjedne serije po mišiću prema tvom cilju, karta oporavka, tjelesna težina sa 7-dnevnim prosjekom prema tvom cilju, postotak masti, mjere i fotografije napretka s prozirnim slojem prethodne. Koraci i kardio dolaze iz aplikacije Zdravlje.
+
+BESPLATNO
+Bilježenje, povijest i kalendar, knjižnica vježbi s 3D animacijama i pogreškama, 6 gotovih programa i do 3 spremljena programa, rekordi, grafikoni snage i tijela za posljednja 2 tjedna, tvoja 3 najviše trenirana mišića, težina i postotak masti, mjere i fotografije napretka uspoređene s prethodnim danom, kardio, koraci, te mjerač treninga i pauze na zaključanom zaslonu.
+
+PREMIUM
+- Generator programa i još 23 gotova programa
+- Neograničen broj programa
+- Cijeli tvoj napredak: svaki raspon grafikona, svaki mišić, trend volumena kroz 12 tjedana i svaka serija podataka o tijelu
+- Usporedba fotografija i mjera s bilo kojim danom
+- Raspodjela kolutova i kalkulatori
+- Napredna zagrijavanja, pametna progresija i karta oporavka
+
+GetWorkout Premium je pretplata koja se automatski obnavlja, s mjesečnim i godišnjim planom; godišnji plan počinje besplatnim probnim razdobljem od 7 dana. Iznos se naplaćuje s tvog Apple računa kad potvrdiš kupnju ili kad završi probno razdoblje. Pretplata se automatski obnavlja ako je ne otkažeš najmanje 24 sata prije kraja trenutačnog razdoblja, a obnova se naplaćuje unutar 24 sata prije kraja razdoblja. Da ti se ništa ne naplati, otkaži probno razdoblje najmanje 24 sata prije njegova kraja. Pretplatom možeš upravljati ili je otkazati bilo kada u postavkama Apple računa › Pretplate. Neiskorišteni dio besplatnog probnog razdoblja prestaje kad se pretplatiš.
+
+Pravilnik o privatnosti: https://getworkout-prod.web.app/privacy
+Uvjeti korištenja: https://getworkout-prod.web.app/terms

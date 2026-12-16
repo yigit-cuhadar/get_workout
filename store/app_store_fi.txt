@@ -1,0 +1,59 @@
+App Store listing, Finnish (fi), translated from app_store_en.txt. Enter it
+with the version after 1.0.0 and the Finnish (fi) screenshots. The listing
+addresses the reader as "sinä", as the app does. Terms: ohjelma (program),
+sarja (set), toisto (rep), lepo (rest), lämmittelysarja (warm-up set),
+palautuminen (recovery), treeni (workout); Premium, supersetit, circuitit and
+the split names stay English. Apple Health is the Terveys app in Finnish, the
+Apple Account "Apple-tili", the Lock Screen "lukitusnäyttö". The keywords
+repeat no word of the name or subtitle.
+
+NAME
+GetWorkout: Kuntosaliohjelma
+
+SUBTITLE
+Treenipäiväkirja & 3D-liikkeet
+
+KEYWORDS
+punttis,sali,treeni,treeniohjelma,voimaharjoittelu,kehonrakennus,lihaskasvu,seuranta,valmentaja,jako
+
+PROMOTIONAL TEXT
+Vastaa kymmeneen kysymykseen ja saat viikkoosi sopivan ohjelman. Jokainen liike 3D:nä, yleiset virheet merkittyinä mallissa ja voimasi kasvu näkyvissä.
+
+SUBSCRIPTION DESCRIPTION
+Ohjelmat, koko edistyminen, levyt ja laskurit
+
+WHAT'S NEW
+- Uusi alku: vastaa kymmeneen kysymykseen ja saat tavoitteeseesi, päiviisi ja välineisiisi sopivan ohjelman, jaettuna viikollesi.
+- Palautuminen: näe, mitkä lihakset ovat valmiita, palautumassa tai väsyneitä 3D-kehossa edestä ja takaa.
+- Selkeämmät näkymät ja monia korjauksia kaikkialla sovelluksessa.
+
+DESCRIPTION
+Saat viikkoosi sopivan ohjelman, opit jokaisen liikkeen 3D:nä ja seuraat jokaista sarjaa.
+
+SINUUN SOPIVA OHJELMA
+Vastaa kymmeneen lyhyeen kysymykseen tavoitteestasi, tasostasi, päivistäsi ja välineistäsi ja saat sopivan ohjelman valmiiksi viikollesi jaettuna, niin voit aloittaa heti. Tai valitse 29 valmiista ohjelmasta salille, kotiin, käsipainoille, kahvakuulille, kuminauhoille ja kehonpainolle, anna ohjelmageneraattorin rakentaa sellainen tai tee oma superseteillä ja circuiteilla.
+
+JOKAINEN LIIKE 3D:NÄ
+419 liikettä, jokainen animoituna sinua vastaavalla 3D-keholla, työskentelevät lihakset värillä merkittyinä. 795 yleistä virhettä näkyy mallissa ongelmakohta punaisella ympyröitynä, alkuasennon, vaiheiden ja vinkkien vieressä.
+
+TREENILOKI
+Jokainen sarja näyttää, mitä nostit viimeksi ja tämän päivän tavoitteen. Painon ja toistojen säätimet, rasitus yhdellä napautuksella, lämmittelysarjat, kummallekin puolelle lisättävät levyt, sekuntikello ajastetuille sarjoille ja lepoajastin lukitusnäytölläsi −15 s, +15 s ja Ohita -painikkeilla.
+
+EDISTYMINEN
+Arvioitu yhden toiston maksimi ja ennätykset jokaisesta liikkeestä, viikon sarjamäärä lihasta kohden tavoitteeseesi verrattuna, palautumiskartta, kehonpaino 7 päivän keskiarvolla kohti tavoitettasi, kehonrasva, mitat ja edistymiskuvat läpikuultavalla vertailukuvalla. Askeleet ja kardio tulevat Terveys-sovelluksesta.
+
+FREE
+Kirjaus, historia ja kalenteri, liikekirjasto 3D-animaatioilla ja virheillä, 6 valmista ohjelmaa ja enintään 3 tallennettua ohjelmaa, ennätykset, voiman ja kehon kaavioiden viimeiset 2 viikkoa, 3 eniten treenaamaasi lihasta, paino ja kehonrasva, mitat ja edistymiskuvat verrattuna edelliseen päivääsi, kardio, askeleet sekä treeni- ja lepoajastin lukitusnäytölläsi.
+
+PREMIUM
+- Ohjelmageneraattori ja 23 valmista ohjelmaa lisää
+- Rajattomat ohjelmat
+- Koko edistymisesi: jokainen kaavioväli, jokainen lihas, 12 viikon volyymitrendi ja jokainen kehosarja
+- Kuvien ja mittojen vertailu mihin tahansa päivään
+- Levyjen erittely ja laskurit
+- Edistyneet lämmittelyt, älykäs progressio ja palautumiskartta
+
+GetWorkout Premium on automaattisesti uusiutuva tilaus, jossa on kuukausi- ja vuositilaus; vuositilaus alkaa 7 päivän ilmaisella kokeilulla. Maksu veloitetaan Apple-tilistäsi, kun vahvistat oston tai kun kokeilu päättyy. Tilaus uusiutuu automaattisesti, ellei sitä peruta vähintään 24 tuntia ennen nykyisen jakson päättymistä, ja uusiminen veloitetaan tililtäsi 24 tunnin sisällä ennen jakson päättymistä. Jos et halua veloitusta, peru kokeilu vähintään 24 tuntia ennen sen päättymistä. Hallitse tai peru tilauksesi milloin tahansa kohdassa Apple-tili › Tilaukset. Kokeilun käyttämätön osa raukeaa, kun tilaat.
+
+Privacy Policy: https://getworkout-prod.web.app/privacy
+Terms of Use: https://getworkout-prod.web.app/terms
