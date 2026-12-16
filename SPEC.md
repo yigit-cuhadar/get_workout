@@ -236,8 +236,8 @@ Everything still open, each item once; an item goes when done.
   dataset's default table expiration to 425 days, as on prod.
 - **Events on Android** (`spec/analytics.md`): seen only on the iOS simulator.
 
-- **App Store Connect, complete** (the owner's order, one task together with
-  the store screenshots): through the API and, for what it cannot do, the
+- **App Store Connect, complete** (the owner's order, under way; the store
+  screenshots are a task of their own): through the API and, for what it cannot do, the
   website in Chrome, go through every menu of the app and enter every option
   that can be set, with an entry of its own in every store language wherever a
   field is per language. Costly, public or irreversible choices are asked
