@@ -23,6 +23,7 @@ Programmer, all fremgang, skiver og kalkulatorer
 WHAT'S NEW
 - En ny start: svar på ti spørsmål og få programmet som passer målet ditt, dagene dine og utstyret ditt, lagt ut over uken.
 - Restitusjon: se hvilke muskler som er klare, restituerer eller er slitne, forfra og bakfra på en 3D-kropp.
+- 33 språk: GetWorkout finnes nå på 33 språk, arabisk og hebraisk fra høyre mot venstre.
 - Ryddigere skjermer og mange rettelser i hele appen.
 
 DESCRIPTION
@@ -55,3 +56,9 @@ GetWorkout Premium er et abonnement som fornyes automatisk, med en månedlig og 
 
 Personvernerklæring: https://getworkout-prod.web.app/privacy
 Bruksvilkår: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

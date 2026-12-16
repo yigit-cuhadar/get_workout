@@ -22,6 +22,7 @@ Programma's, alle voortgang, schijven en calculators
 WHAT'S NEW
 - Een nieuwe start: beantwoord tien vragen en krijg het programma dat past bij je doel, je dagen en je materiaal, verdeeld over je week.
 - Herstel: zie op de voor- en achterkant van een 3D-lichaam welke spieren klaar zijn, herstellen of vermoeid zijn.
+- 33 talen: GetWorkout is er nu in 33 talen, Arabisch en Hebreeuws van rechts naar links.
 - Overzichtelijkere schermen en veel verbeteringen in de hele app.
 
 DESCRIPTION
@@ -54,3 +55,9 @@ GetWorkout Premium is een automatisch verlengend abonnement met een maand- en ee
 
 Privacybeleid: https://getworkout-prod.web.app/privacy
 Gebruiksvoorwaarden: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

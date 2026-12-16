@@ -29,6 +29,7 @@ SUBSCRIPTION DESCRIPTION
 WHAT'S NEW
 - కొత్త ప్రారంభం: పది ప్రశ్నలకు సమాధానం ఇవ్వండి, మీ లక్ష్యం, మీ రోజులు, మీ పరికరాలకు సరిపోయే ప్రోగ్రామ్‌ను మీ వారమంతా విభజించి పొందండి.
 - రికవరీ: 3D శరీరం ముందు, వెనుక భాగాలపై ఏ కండరాలు సిద్ధంగా ఉన్నాయో, కోలుకుంటున్నాయో, అలసిపోయాయో చూడండి.
+- 33 భాషలు: GetWorkout ఇప్పుడు 33 భాషల్లో, అరబిక్, హీబ్రూ కుడి నుంచి ఎడమకు.
 - మరింత స్పష్టమైన స్క్రీన్‌లు, యాప్ అంతటా ఎన్నో సవరణలు.
 
 DESCRIPTION
@@ -63,3 +64,9 @@ GetWorkout Premium అనేది ఆటోమేటిక్‌గా రె�
 
 గోప్యతా విధానం: https://getworkout-prod.web.app/privacy
 ఉపయోగ నిబంధనలు: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

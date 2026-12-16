@@ -22,6 +22,7 @@ Program, alla framsteg, viktskivor och kalkylatorer
 WHAT'S NEW
 - En ny start: svara på tio frågor och få programmet som passar ditt mål, dina dagar och din utrustning, utlagt över din vecka.
 - Återhämtning: se vilka muskler som är redo, återhämtar sig eller är trötta, fram- och baksida på en 3D-kropp.
+- 33 språk: GetWorkout finns nu på 33 språk, arabiska och hebreiska från höger till vänster.
 - Renare skärmar och många rättningar i hela appen.
 
 DESCRIPTION
@@ -54,3 +55,9 @@ GetWorkout Premium är en prenumeration som förnyas automatiskt, med en månads
 
 Integritetspolicy: https://getworkout-prod.web.app/privacy
 Användarvillkor: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

@@ -28,6 +28,7 @@ SUBSCRIPTION DESCRIPTION
 WHAT'S NEW
 - نئی شروعات: دس سوالوں کے جواب دیں اور اپنے ہدف، اپنے دنوں اور اپنے سامان کے مطابق پروگرام پائیں، آپ کے ہفتے پر ترتیب دیا ہوا۔
 - ریکوری: 3D جسم کے آگے اور پیچھے دیکھیں کہ کون سے مسلز تیار ہیں، ریکور ہو رہے ہیں یا تھکے ہوئے ہیں۔
+- 33 زبانیں: GetWorkout اب 33 زبانوں میں ہے، عربی اور عبرانی دائیں سے بائیں۔
 - صاف ستھری اسکرینیں اور پوری ایپ میں بہت سی درستیاں۔
 
 DESCRIPTION
@@ -62,3 +63,9 @@ GetWorkout Premium خودبخود رینیو ہونے والی سبسکرپشن 
 
 پرائیویسی پالیسی: https://getworkout-prod.web.app/privacy
 استعمال کی شرائط: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

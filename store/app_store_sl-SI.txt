@@ -27,6 +27,7 @@ Programi, ves napredek, ploščice in kalkulatorji
 WHAT'S NEW
 - Nov začetek: odgovori na deset vprašanj in dobi program, ki ustreza tvojemu cilju, dnevom in opremi, razporejen po tvojem tednu.
 - Regeneracija: poglej, katere mišice so pripravljene, se obnavljajo ali so utrujene, na sprednji in zadnji strani 3D telesa.
+- 33 jezikov: GetWorkout je zdaj na voljo v 33 jezikih, arabščina in hebrejščina od desne proti levi.
 - Bolj pregledni zasloni in veliko popravkov v vsej aplikaciji.
 
 DESCRIPTION
@@ -61,3 +62,9 @@ GetWorkout Premium je samodejno podaljšljiva naročnina z mesečnim in letnim p
 
 Politika zasebnosti: https://getworkout-prod.web.app/privacy
 Pogoji uporabe: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

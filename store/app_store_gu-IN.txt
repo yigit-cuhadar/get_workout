@@ -29,6 +29,7 @@ SUBSCRIPTION DESCRIPTION
 WHAT'S NEW
 - નવી શરૂઆત: દસ સવાલોના જવાબ આપો અને તમારા લક્ષ્ય, તમારા દિવસો અને તમારાં સાધનોને અનુકૂળ પ્રોગ્રામ મેળવો, તમારા અઠવાડિયામાં ગોઠવાયેલો.
 - રિકવરી: 3D શરીરના આગળ અને પાછળના ભાગ પર જુઓ કે કયા સ્નાયુઓ તૈયાર છે, રિકવર થઈ રહ્યા છે કે થાકેલા છે.
+- 33 ભાષાઓ: GetWorkout હવે 33 ભાષાઓમાં છે, અરબી અને હિબ્રૂ જમણેથી ડાબે.
 - વધુ સ્વચ્છ સ્ક્રીન અને આખી એપમાં ઘણા સુધારા.
 
 DESCRIPTION
@@ -63,3 +64,9 @@ GetWorkout Premium આપમેળે રિન્યૂ થતું સબ્�
 
 ગોપનીયતા નીતિ: https://getworkout-prod.web.app/privacy
 ઉપયોગની શરતો: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

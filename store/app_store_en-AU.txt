@@ -25,6 +25,7 @@ Programs, full progress, plates and calculators
 WHAT'S NEW
 - A new start: answer ten questions and get the program that fits your goal, your days and your equipment, laid out over your week.
 - Recovery: see which muscles are ready, recovering or tired, on the front and back of a 3D body.
+- 33 languages: GetWorkout now speaks 33 languages, Arabic and Hebrew from right to left.
 - Cleaner screens and heaps of fixes across the app.
 
 DESCRIPTION
@@ -57,3 +58,9 @@ GetWorkout Premium is an auto-renewing subscription with a Monthly and a Yearly 
 
 Privacy Policy: https://getworkout-prod.web.app/privacy
 Terms of Use: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy
