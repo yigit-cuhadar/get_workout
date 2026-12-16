@@ -61,6 +61,7 @@ App-wide decisions only.
   owner's call, 2026-12-17).
 - **Subscription levels**: yearly level 1, monthly level 2, so monthly to
   yearly is an upgrade that starts at once (as in GoodNight).
+- **In-app events**: none; the owner wants none, so none is proposed.
 - **Offer codes**: none for now (the owner); when a channel needs them,
   one-time codes for a free month of the yearly plan, new and lapsed
   subscribers.
@@ -251,10 +252,7 @@ Everything still open, each item once; an item goes when done.
   three custom product pages (`store/custom_product_pages.json`, drafts with
   their texts in 50 locales, en-US keywords) need their screenshots, then a
   submission; once 1.1.0 is live, keywords in the other locales (Apple takes
-  them only from a live version's). The January in-app event
-  (`store/in_app_event_2027-01.json`, a draft in 50 locales) needs an event
-  card image and a details image or video, none made yet. TestFlight's
-  What to Test goes with each build. Not made: an app preview video, a
+  them only from a live version's). TestFlight's What to Test goes with each build. Not made: an app preview video, a
   privacy choices page.
 
 ### Waits on the owner
@@ -345,8 +343,7 @@ Everything still open, each item once; an item goes when done.
   on GoodNight the website's confirm switched China on although its box was
   empty.
   Then: the win-back offers promoted on the product page
-  (`promotionIntent` `USE_AUTO_GENERATED_ASSETS`, the owner's call), and the
-  January in-app event's territories widened to every open country.
+  (`promotionIntent` `USE_AUTO_GENERATED_ASSETS`, the owner's call).
 - **Plate pinch carry's new walk**: approved and on dev; import it to prod
   once 1.1.0's new build (Forge v0.122.0) is released.
 - **Apple's verification of the trader status** (EU DSA), sent by the owner
