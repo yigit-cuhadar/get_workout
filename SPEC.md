@@ -306,8 +306,8 @@ Everything still open, each item once; an item goes when done.
   everyone at once and add the countries of Decisions › Countries outside the
   EU to the app (the EU waits on the trader status); Google Play gets the same
   countries at its production release.
-- **Plate pinch carry's new walk** on prod: approved and on dev; import it
-  to prod once a build with Forge v0.122.0 is released (1.1.0 has v0.120.0).
+- **Plate pinch carry's new walk**: approved and on dev; import it to prod
+  once 1.1.0's new build (Forge v0.122.0) is released.
 - **Apple's verification of the trader status** (EU DSA), sent by the owner
   2026-12-01, before the EU countries of Decisions › Countries: App Store
   Connect › Business › Complete Compliance Requirements, as a trader with the

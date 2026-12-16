@@ -43,7 +43,8 @@ Python and the tools that check and render recipes.
   far end (the middle of its loop), drawn on both bodies by
   `RENDER_THUMBNAILS=1 flutter test tool/thumbnails/render_thumbnails_test.dart`
   into `assets/exercise_thumbnails/<id>.<male|female>.png`, which are
-  committed. A recipe approved or changed, a kit or a body changed: run it
+  committed. Where the middle is a poor still, the test's own maps
+  set the still's time, its poses or the kits left out. A recipe approved or changed, a kit or a body changed: run it
   again, commit the files, and they reach users with the next app release;
   until then that exercise shows the dumbbell. A test fails when an approved
   live exercise has no files.
