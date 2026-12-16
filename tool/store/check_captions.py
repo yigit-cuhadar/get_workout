@@ -1,0 +1,61 @@
+"""Check every language's store captions against the screenshots' layout.
+
+python3 tool/store/check_captions.py [lang...]
+Sets each caption as compose.py does (same fonts, width and wrapping) in
+headless Chrome and fails when a language lacks a caption of a screen in
+compose.py's SCREENS, or a headline or a subline takes more than two lines.
+Prints each failure; exits 1 if there is one.
+"""
+import html, json, os, re, shutil, subprocess, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import compose  # noqa: E402
+
+LINES = 2
+
+
+def page(lang, caption):
+    blocks = ''.join(
+        f'<div class="ss" style="position:relative;transform:none;height:auto;margin-bottom:8px" data-key="{key}">'
+        f'<div class="cap" style="position:relative;top:0;left:0;right:0;margin:0 28px"{" dir=rtl" if lang in compose.RTL else ""}>'
+        f'<h3>{html.escape(caption[key][0])}</h3><div class="sub">{html.escape(caption[key][1])}</div></div></div>'
+        for key in compose.SCREENS)
+    script = '''<script>document.fonts.ready.then(()=>{const r=[];
+document.querySelectorAll('[data-key]').forEach(b=>{const lines=e=>Math.round(e.getBoundingClientRect().height/parseFloat(getComputedStyle(e).lineHeight));
+r.push(b.dataset.key+' '+lines(b.querySelector('h3'))+' '+lines(b.querySelector('.sub')))});
+document.getElementById('r').textContent='RESULT['+r.join(';')+']'})</script>'''
+    return (f'<!DOCTYPE html><html lang="{compose.HTML_LANG.get(lang, lang)}"><meta charset="utf-8">'
+            f'<style>{compose.css(lang)}</style><body>{blocks}<pre id="r"></pre>{script}</body></html>')
+
+
+def main(langs):
+    captions = json.load(open(f'{compose.S}/captions.json'))
+    work = f'{compose.APP}/build/store/work/check'
+    os.makedirs(work, exist_ok=True)
+    failures = []
+    for lang in langs or list(captions):
+        caption = captions[lang]
+        missing = [k for k in list(compose.SCREENS) + ['premium'] if k not in caption]
+        if missing:
+            failures.append(f'{lang}: no caption for {", ".join(missing)}')
+            continue
+        path = f'{work}/{lang}.html'
+        open(path, 'w').write(page(lang, caption))
+        dom = subprocess.run([compose.CHROME, '--headless=new', '--disable-gpu', '--allow-file-access-from-files',
+                              f'--user-data-dir={work}/chrome-{lang}', '--virtual-time-budget=5000', '--dump-dom',
+                              f'file://{path}'], capture_output=True, text=True, check=True).stdout
+        shutil.rmtree(f'{work}/chrome-{lang}', ignore_errors=True)
+        found = re.search(r'RESULT\[(.*?)\]', dom)
+        if not found:
+            failures.append(f'{lang}: the page did not measure')
+            continue
+        for row in found.group(1).split(';'):
+            key, head, sub = row.split()
+            if int(head) > LINES or int(sub) > LINES:
+                failures.append(f'{lang} {key}: headline {head} lines, subline {sub} lines: {caption[key][0]}')
+    print('\n'.join(failures) or f'All captions fit in {LINES} lines.')
+    return 1 if failures else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

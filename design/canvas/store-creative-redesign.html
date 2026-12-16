@@ -75,6 +75,7 @@ body.one section{display:none}body.one section.on{display:block;border-top:0;mar
 <li>İkon, ad ve düğmenin görselin neresine geldiğini ve cihazlara göre kesimi Apple yazmıyor; "yerinde" çizimler yaklaşıktır (iPhone'da güvenli alanın çevresi, iPad ve Mac'te bütünü). Yüklemeden önce App Store Connect'in Preview aracında bakılmalı.</li>
 </ul>
 <p><b>Bugün zayıf olan:</b> boş, koyu bir alanın ortasında iki küçük figür (güvenli alanın yarısını dolduruyorlar), kenarlarda soluk kopyaları; küçük boyda hiçbir şey öne çıkmıyor. Yeni figürler uygulamanın kendi modeliyle çizildi (<code>flutter test</code> ile, simülatörsüz).</p>
+<p><b>Seçilen:</b> H-B ve S-B, bir sıra egzersiz. Üretimde (<code>tool/store/creative.py</code>) sıra aralıklı: üç figür güvenli alanın içinde bütün, iki dış figür ondan uzakta, dar kesim figürlerin arasından geçiyor.</p>
 <p><b>Önerim:</b> ikisinde de A, aynı tek imge. Üretim için yeni çekim gerekmiyor: <code>tool/store/creative.py</code> zaten bu figürü (<code>tool/store/figures/bench_elbows_full.png</code>) kullanıyor; büyütmek, ikinci figürü ve kopyaları kaldırmak yeter. B ve C için figürler <code>tool/store/figures</code> ile yeniden çizilir.</p>
 <label><input type="checkbox" id="showsafe" checked> Güvenli alanı göster</label>
 </header>

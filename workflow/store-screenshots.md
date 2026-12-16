@@ -1,67 +1,57 @@
 # Store screenshots
 
 The eight 1320x2868 App Store and Google Play screenshots per language, as
-`design/canvas/store-screenshots-next.html` direction A draws them. Order:
-benchm, strength, sets, logger, plan, today, body, lock.
+`design/canvas/store-screenshots-redesign.html` draws them (row 0 and the
+picks 5C, 6B, 7B, 8B). Order: benchm, strength, sets, library, plan, today,
+body, lock. The fourth is open: `library` (4A) is built; `programs` (4B)
+and `summary` (4C) are defined in `compose.py` and swap in by its `ORDER`.
 
 | Path | Holds |
 |---|---|
-| `store/screenshots/captures/<lang>/` | Simulator captures, 1206x2622 (iPhone 17): `exercise_bench`, `strength`, `volume`, `logger`, `plan`, `today`, `body`, `lock` |
+| `store/screenshots/captures/<lang>/` | Simulator captures, 1206x2622 (iPhone 17): `exercise_bench`, `strength`, `volume`, `exercises_chest`, `plan`, `today`, `progress`, `lock`, and `programs` for 4B |
 | `store/screenshots/<lang>/` | The finished screenshots, `NN_<screen>.png` |
+| `tool/store/capture.sh` | The unattended captures: language, launch in capture mode, seed, every shot |
+| `lib/app/store_capture/` | The app's capture mode, debug builds only, started by `SIMCTL_CHILD_GW_STORE_CAPTURE` |
 | `tool/store/compose.py` | Captures + captions → finished screenshots (headless Chrome) |
-| `tool/store/captions.json` | Caption, subline and pill per language and screen |
-| `tool/store/crops.json` | Per-language crop boxes that override the defaults (optional; the plan card is found by itself) |
-| `tool/store/feature.py` | The 1024x500 Play feature graphic, `store/screenshots/<lang>/feature_graphic.png`, from the Play short description and the two figures |
-| `tool/store/figures/` | The first screenshot's figure (`render_mistake_test.dart`) and the third's body (`render_volume_test.dart`), never captures |
-| `tool/store/set_lang.sh` | Simulator language, reboot, clean status bar, fresh install |
-| `tool/store/prep_user.sh` | Demo data for a guest on getworkout-dev, minus the onboarding's weigh-in |
+| `tool/store/captions.json` | Caption, subline and pill per app language and screen |
+| `tool/store/check_captions.py` | Fails when a caption is missing or a headline or subline takes three lines |
+| `tool/store/crops.json` | Per-language card boxes that override the ones `compose.py` finds |
+| `tool/store/feature.py` | The 1024x500 Play feature graphic, `store/screenshots/<lang>/feature_graphic.png` |
+| `tool/store/creative.py` | `store/creative/`: product page header, search image and promotion images, one text-free set for all languages |
+| `tool/store/figures/` | Figures drawn off screen from the app's model, never captures: `render_mistake_test.dart`, `render_volume_test.dart`, `render_figures_test.dart` |
+| `tool/store/set_lang.sh`, `prep_user.sh` | Simulator language; demo data for a guest on getworkout-dev |
+
+## Captions
+
+New or changed text goes into every language of `captions.json`, in the
+address and terms of `spec/languages.md` and the app's ARB files; then
+`python3 tool/store/check_captions.py` must pass. ar and he are set right
+to left; the scripts Geist lacks use macOS's fonts (`compose.py`
+`SCRIPT_FONT`), Chinese in its region's glyphs.
 
 ## Per language
 
-The debug build (`flutter build ios --simulator --debug`) is used: its fake
-store grants Premium from the paywall's trial button. Its DEBUG banner sits
-in the status bar, which `compose.py` drops. Typing is not used; every step
-is a tap. Points below are in the simulator tool's tap space for the
-iPhone 17, 721x1568 (a screenshot's own pixels); check them on a
-screenshot, since longer languages wrap.
+The debug build (`flutter build ios --simulator --debug`) serves every
+language: its fake store grants Premium, and only a debug build has the
+capture mode. Once per simulator: set a dark navy Color wallpaper for the
+lock screen (Settings › Wallpaper; the set's 8B look) and allow the
+terminal under Accessibility, so `capture.sh` can lock through the
+Simulator menu. The first lock after an install asks to allow the app's
+Live Activities: tap Allow once.
 
-1. `SIM=<udid> tool/store/set_lang.sh <lang> <locale>` (es es_ES, fr fr_FR,
-   pt pt_BR, it it_IT, ja ja_JP, ko ko_KR), then
-   `xcrun simctl launch booted com.getworkout.app`; a debug start takes
-   about 35 s, the first after a reboot up to a minute.
-2. Onboarding: Start; goal muscle gain (2nd option); obstacle "didn't know
-   what to do" (1st); level intermediate; 4 days; full gym; male; defaults
-   for the rest. Continue is at (360,1430).
-3. The plan page: capture `plan`.
-4. Start the plan (360,1341), Next ×3 (360,1435), reminders "Not now" and
-   Health "Skip" (360,1439).
-5. Paywall: tap the trial button (360,1295; ko 360,1320) for Premium.
-6. The newest guest's uid (Identity Toolkit `accounts:query`, sorted by
-   `CREATED_AT` descending, with `tools/google_token.sh`), then
-   `tool/store/prep_user.sh <uid>`; terminate, relaunch, wait 35 s.
-7. Captures (`xcrun simctl io booted screenshot`), dismissing each tip:
-   - `today`: the Today tab.
-   - `exercise_bench`: Exercises tab, tap search (359,244) for the list,
-     Barbell Bench Press (295,568) twice: the first tap closes the
-     keyboard. If the list stops reacting, relaunch.
-   - `strength`: Progress, scroll, Strength header, Barbell Bench Press
-     (last done Dec 7), the 6-month range (278,362).
-   - `volume`: Weekly volume card. `body`: Body card.
-   - `logger`: Today, "Start Upper 1 early" (360,648); allow the rest
-     notice and the iOS prompt, tap start again, dismiss the tip, log
-     the two warm-ups (360,1426).
-   - `lock`: log one more set, LOCK; the lock screen asks once to allow
-     Live Activities (517,1258); capture once the rest timer is under
-     1:00 (above it shows "M:--"), about 95 s later. Do it while the
-     machine is idle and without rebooting the simulator in between: under
-     heavy load SpringBoard froze, and after a reboot no Live Activity
-     appeared and the lock clock showed the real time. A fresh install
-     brings the activity back; the clock can then be pasted from another
-     language's `lock` capture (same wallpaper, y 370–690).
-8. `python3 tool/store/compose.py <lang>` and check all eight on a contact
-   sheet: crops, wrapped captions, no tip or dialog in view. It blanks the
-   app's own model behind the `benchm` figure.
-9. `python3 tool/store/feature.py <lang>` for the Play feature graphic.
+1. `SIM=<udid> tool/store/capture.sh --install <lang>...` (or `all`): a
+   reboot when the language changes, the capture mode, the seed when the
+   app asks for it (`prep_user.sh`), then each shot. About 5–6 minutes a
+   language, mostly the debug start and the lock's wait for the rest
+   timer to pass under 1:00. `--shots a,b` takes some shots only.
+2. `python3 tool/store/compose.py <lang>` and check all eight on a contact
+   sheet: a card that is not on its source, a tip or a dialog in view. A
+   wrong card box goes into `crops.json`.
+3. `python3 tool/store/feature.py <lang>` for the Play feature graphic.
+
+Untried on the simulator yet: the capture mode as a whole, its lock step
+(cmd-L, cmd-shift-H) and Today scrolled so Recovery shows whole. Until a
+language has new captures its old set stays as it is.
 
 ## iPhone Duo
 
@@ -76,10 +66,9 @@ captions. `design/canvas/store-screenshots-duo.html` shows them.
 | `store/screenshots/<lang>/duo/` | The finished screenshots, `NN_<screen>.png` |
 | `tool/store/compose_duo.py` | Captures + captions → finished screenshots; fills the status column at the right edge with the page's ground and draws its own status pill |
 
-1. On the iPhone Duo simulator, onboarding and `prep_user.sh` as steps
-   1–6 above (in the closed posture; tap points differ from the iPhone
-   17's, so check them on a screenshot), then open it (`set_posture
-   open`). A first open can stay black: close and open again.
+1. On the iPhone Duo simulator, in the closed posture, a seeded Premium
+   guest: `SIM=<udid> tool/store/capture.sh --install --shots plan <lang>`
+   (untried on the Duo), then open it (`set_posture open`). A first open can stay black: close and open again.
 2. `xcrun simctl io <udid> screenshot` takes the outer screen. Take the
    inner one by its display: `xcrun simctl io <udid> enumerate` lists the
    port whose default size is 2007x2853; pass its UUID as `--display`.
