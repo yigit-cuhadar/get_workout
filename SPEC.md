@@ -236,8 +236,15 @@ Everything still open, each item once; an item goes when done.
   dataset's default table expiration to 425 days, as on prod.
 - **Events on Android** (`spec/analytics.md`): seen only on the iOS simulator.
 
-- **App Store reach, not started** (App Store Connect read menu by menu on
-  2026-12-16; everything else is filled): custom product pages per intent
+- **App Store Connect, complete** (the owner's order, one task together with
+  the store screenshots): through the API and, for what it cannot do, the
+  website in Chrome, go through every menu of the app and enter every option
+  that can be set, with an entry of its own in every store language wherever a
+  field is per language. Costly, public or irreversible choices are asked
+  first, one question at a time. 1.1.0's own fields are
+  locked while it is in review.
+- **What App Store Connect lacked on 2026-12-16**, for the item above: the
+  marketing and privacy choices URLs; custom product pages per intent
   (strength program, 3D exercise guide, gym log) tied to keywords; an in-app
   event for January; an app preview video; offer codes; the win-back offers
   promoted on the product page (`promotionIntent`); the subscriptions' names,
