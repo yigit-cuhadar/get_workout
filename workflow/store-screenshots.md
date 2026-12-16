@@ -36,26 +36,69 @@ capture mode. Once per simulator: set a dark navy Color wallpaper for the
 lock screen (Settings › Wallpaper; the set's 8B look).
 
 1. `SIM=<udid> tool/store/capture.sh --install <lang>...` (or `all`): a
-   reboot when the language changes, the capture mode, the seed when the
-   app asks for it (`prep_user.sh`), then each shot; the lock screens
-   follow as a group of their own, every language again. At each lock the
-   script waits: press LOCK with the simulator tool, then `touch
-   build/store/locked`; it captures once the program's real rest is under
-   1:00. Tap Allow on the first lock's Live Activities question, once.
-   About 5–6 minutes a language, the lock's wait for the rest included.
-   `--shots a,b` takes some shots only. The calendar's month fills up as
-   the month goes on: early in a month it holds mostly planned days. Its
-   Apple Health ride is the capture mode's own (`lib/app/store_capture/capture_health.dart`),
-   two days ago. The capture mode hides the DEBUG banner; `capture.sh` and
-   `compose.py` refuse a capture that shows its red ribbon.
-2. `python3 tool/store/compose.py <lang>` and check all eight on a contact
+   reboot when the language changes, then a launch in capture mode (the
+   shots asked for go into the app's `Documents/store_capture/run`, which
+   the app takes before `runApp`), the seed when the app asks for it
+   (`prep_user.sh`), then each shot; the lock screens follow as a group of
+   their own, every language again. At each lock the script waits: press
+   LOCK with the simulator tool, then `touch build/store/locked`; it
+   captures once the program's real rest is under 1:00. Tap Allow on the
+   first lock's Live Activities question, once. About 5–6 minutes a
+   language, the lock's wait for the rest included. `--shots a,b` takes
+   some shots only.
+2. The bug hunt: look at every raw capture of the language, not only the
+   composed eight: text clipped, overlapping or left in English, wrong
+   plurals, dates, numbers or units, a layout not mirrored in ar and he,
+   data missing from a card, and any unexpected line in the app's log. A
+   bug is fixed in a PR of its own, then the shot is taken again; every
+   bug found goes into the run's report.
+3. `python3 tool/store/compose.py <lang>` and check all eight on a contact
    sheet: a card that is not on its source, a tip or a dialog in view. A
-   wrong card box goes into `crops.json`.
-3. `python3 tool/store/feature.py <lang>` for the Play feature graphic.
+   wrong card box goes into `crops.json` (`calendar.0` and `calendar.1`
+   for the calendar's two cards).
+4. `python3 tool/store/feature.py <lang>` for the Play feature graphic.
 
-Untried on the simulator yet: the capture mode as a whole, its lock step,
-Today scrolled so Recovery shows whole and the calendar's two cards. Until a language has new
-captures its old set stays as it is.
+## First run
+
+Written without a simulator; none of it has run on one yet: `capture.sh`,
+the run file, the seed request, the lock step, Today scrolled so Recovery
+shows whole, the calendar's two cards (`calendar_boxes` in `compose.py`
+was tuned on a drawing of the page, not on a capture), the Apple Health
+ride and the DEBUG banner override. Every capture in git is older and
+shows the ribbon, so `compose.py` refuses them all until they are taken
+again; until then a language's old set stays as it is.
+
+In this order, each step looked at before the next:
+
+1. `flutter build ios --simulator --debug`, the wallpaper, then
+   `capture.sh --install --shots plan,today en`. If the script says the
+   app did not enter capture mode, the installed build is not this
+   branch's debug build. A debug build started by `simctl launch`, without
+   `flutter run`, is itself untried: a white screen that stays is that.
+2. The other shots of en, then `--shots lock en`.
+3. `compose.py en`: the calendar's cards on their sources, its list cut
+   at a divider, no legend under the month.
+4. de (long words), ar (right to left), ja (a third script), then `all`.
+
+Known traps:
+
+- The calendar's month shows workouts only on days already past: in the
+  first days of a month it holds mostly planned rings. Capture after the
+  middle of a month.
+- This week's list puts today and the days still to come first, so the
+  Apple Health ride (two days ago, `lib/app/store_capture/capture_health.dart`)
+  is in the enlarged rows on some weekdays only; it is always a cardio
+  mark on the month.
+- The ribbon check counts the ribbon's red in the top right 220x220 of a
+  capture; a red status bar icon there would trip it.
+- The seed (`tool/src/demo_seed.dart`) builds its week from today's
+  weekday and leaves two days ago free of cardio for the ride; the volume
+  shot's body (`tool/store/render_volume_test.dart`) holds the sets of one past week,
+  so redraw it if the seed's program changes.
+- `check_captions.py` takes about 70 s for all languages; run it after any
+  caption change.
+- `design/canvas/store-screenshots-redesign.html` draws the calendar with
+  a missed day: the real data has none.
 
 ## iPhone Duo
 
