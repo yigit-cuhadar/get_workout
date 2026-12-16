@@ -131,6 +131,38 @@
     "hu": {
       "name": "Haladó calisthenics, heti 4 nap",
       "summary": "Kemény saját testsúlyos erőedzés húzódzkodó rúdon és tolódzkodó korláton, a kézenállásos fekvőtámasztól és az íjász húzódzkodástól a muscle-upig és a pisztolyguggolásig, gyűrűs alternatívákkal, ha van gyűrűd. Az oldalsó váll kevés közvetlen munkát kap, mert saját testsúllyal kevés módon lehet terhelni."
+    },
+    "zh-Hans": {
+      "name": "高阶徒手训练 每周 4 天",
+      "summary": "在单杠和双杠上进行高难度的自重力量训练，从倒立俯卧撑、弓箭手引体向上到双力臂和单腿深蹲；有吊环的话也可以替换使用。三角肌中束的直接训练较少，因为自重训练很难给它加负荷。"
+    },
+    "ru": {
+      "name": "Калистеника для опытных, 4 дня",
+      "summary": "Тяжёлая силовая работа с собственным весом на турнике и брусьях: от отжиманий в стойке на руках и подтягиваний лучника до выходов силой и пистолетов, с кольцами как альтернативой, если они есть. Средние дельты получают мало прямой работы, потому что с собственным весом их трудно нагрузить."
+    },
+    "ca": {
+      "name": "Calistènia avançada, 4 dies",
+      "summary": "Força exigent amb pes corporal en una barra de dominades i unes paral·leles, des de flexions en vertical i dominades d'arquer fins a muscle-ups i squats pistol, amb anelles com a alternativa si en tens. Els deltoides laterals reben poca feina directa, perquè amb pes corporal hi ha poques maneres de carregar-los."
+    },
+    "hr": {
+      "name": "Napredna kalistenika 4 dana",
+      "summary": "Teška snaga s vlastitom težinom na šipki za zgibove i bradljama, od sklekova u stoju na rukama i archer zgibova do muscle-upova i pištolj čučnjeva, uz krugove kao alternativu ako ih imaš. Bočna ramena dobivaju malo izravnog rada jer trening s vlastitom težinom ima malo načina da ih optereti."
+    },
+    "sk": {
+      "name": "Pokročilá kalistenika – 4 dni",
+      "summary": "Náročná sila s vlastnou váhou na hrazde a bradlách, od klikov v stojke a lukostreleckých zhybov po muscle-upy a pištoľové drepy, s kruhmi ako alternatívou, ak ich máš. Bočné ramená dostanú málo priamej práce, pretože s vlastnou váhou sa dajú zaťažiť len málo spôsobmi."
+    },
+    "fi": {
+      "name": "Edistynyt kalisteniikka, 4 päivää",
+      "summary": "Vaativaa voimaharjoittelua kehonpainolla leuanvetotangolla ja dippitangoilla käsilläseisontapunnerruksista ja jousiampujaleuanvedoista muscle-upeihin ja pistoolikyykkyihin; renkaat käyvät vaihtoehdoiksi, jos sinulla on ne. Sivuolkapäät saavat vähän suoraa työtä, koska kehonpainolla niitä on vaikea kuormittaa."
+    },
+    "hi": {
+      "name": "एडवांस्ड कैलिस्थेनिक्स 4 दिन",
+      "summary": "पुल-अप बार और डिप बार पर कठिन बॉडीवेट स्ट्रेंथ, हैंडस्टैंड पुश-अप और आर्चर पुल-अप से लेकर मसल-अप और पिस्टल स्क्वाट तक, रिंग्स हों तो उनके विकल्प के साथ। साइड डेल्ट्स को सीधा काम कम मिलता है, क्योंकि बॉडीवेट ट्रेनिंग में उन पर वज़न डालने के तरीके कम हैं।"
+    },
+    "ms": {
+      "name": "Calisthenics Lanjutan 4 Hari",
+      "summary": "Kekuatan berat badan yang mencabar pada palang pull-up dan palang dip, daripada handstand push-up dan archer pull-up hingga muscle-up dan pistol squat, dengan ring sebagai alternatif jika anda ada. Bahu tepi mendapat latihan langsung yang sedikit, kerana latihan berat badan mempunyai sedikit cara untuk membebankannya."
     }
   },
   "days": [

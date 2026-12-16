@@ -1,7 +1,7 @@
 /* Finnish titles of the rest buttons' intents; the visible labels come from Dart. */
-"Shorten rest" = "Shorten rest";
-"Extend rest" = "Extend rest";
-"Skip rest" = "Skip rest";
-"Pause timed set" = "Pause timed set";
-"Resume timed set" = "Resume timed set";
-"Stop timed set" = "Stop timed set";
+"Shorten rest" = "Lyhennä lepoa";
+"Extend rest" = "Pidennä lepoa";
+"Skip rest" = "Ohita lepo";
+"Pause timed set" = "Keskeytä ajastettu sarja";
+"Resume timed set" = "Jatka ajastettua sarjaa";
+"Stop timed set" = "Lopeta ajastettu sarja";

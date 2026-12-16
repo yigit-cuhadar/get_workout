@@ -1,0 +1,42 @@
+Google Play listing, Catalan (ca), for the version after 1.0.0. Set it through
+the Play API with that version and the screenshots in Catalan. Addresses the
+reader as "tu" in central standard Catalan. "Programa" means a training
+program throughout, as in the app; "sèrie" is a set, "rep" a repetition;
+"rutines" is the word Catalan speakers search for.
+
+TITLE
+GetWorkout: Gimnàs i Fitness
+
+SHORT DESCRIPTION
+Un programa a la teva mida, 419 exercicis en 3D i un progrés que es veu.
+
+FULL DESCRIPTION
+Rep el programa que encaixa amb la teva setmana, aprèn cada exercici en 3D i registra cada sèrie.
+
+UN PLA A LA TEVA MIDA
+Respon deu preguntes curtes sobre el teu objectiu, el teu nivell, els teus dies i el teu equip, i rep el programa que t'encaixa, repartit al llarg de la setmana, per començar avui. O tria entre 29 programes ja fets, amb rutines per a gimnàs, casa, manuelles, kettlebells, bandes elàstiques i pes corporal, deixa que el generador de programes en creï un o munta el teu amb supersets i circuits.
+
+CADA EXERCICI EN 3D
+419 exercicis, cadascun animat en un cos 3D que s'assembla a tu, amb els músculs que treballa en color. 795 errors habituals es reprodueixen al model amb la zona del problema envoltada en vermell, al costat de la preparació, els passos i els consells clau.
+
+SEGUIMENT D'ENTRENAMENTS
+A cada sèrie veus el que vas aixecar l'última vegada i l'objectiu d'avui. Botons de més i menys per al pes i les reps, l'esforç amb un toc, sèries d'escalfament, els discos que cal carregar a cada costat, un cronòmetre per a les sèries per temps i un temporitzador de descans a les teves notificacions.
+
+PROGRÉS
+1RM estimat i rècords personals de cada exercici, sèries setmanals per múscul en un cos 3D, un mapa de recuperació, pes corporal amb la mitjana de 7 dies camí de la teva meta, greix corporal, mesures i fotos de progrés amb l'anterior superposada en transparència. Els passos i el cardio arriben des de Health Connect.
+
+GRATUÏT
+Registre, historial i calendari, la biblioteca d'exercicis amb animacions 3D i errors habituals, 6 programes ja fets i fins a 3 programes desats, rècords, les últimes 2 setmanes dels gràfics de força i cos, els teus 3 músculs més entrenats, pes i greix corporal, mesures i fotos de progrés comparades amb el dia anterior, cardio i passos.
+
+PREMIUM
+- Generador de programes i 23 programes ja fets més
+- Programes il·limitats
+- Tot el teu progrés: tots els períodes dels gràfics, cada múscul, la tendència de volum de 12 setmanes i totes les dades corporals
+- Compara fotos i mesures amb qualsevol dia
+- Desglossament de discos i calculadores
+- Escalfaments avançats, progressió intel·ligent i el mapa de recuperació
+
+GetWorkout Premium és una subscripció de renovació automàtica amb un pla mensual i un pla anual; el pla anual comença amb una prova gratuïta de 7 dies. El pagament es carrega al teu compte de Google Play en confirmar la compra o en acabar la prova. Es renova automàticament tret que es cancel·li abans del final del període actual. Pots gestionar o cancel·lar quan vulguis a Subscripcions de Google Play.
+
+Política de privadesa: https://getworkout-prod.web.app/privacy
+Condicions d'ús: https://getworkout-prod.web.app/terms

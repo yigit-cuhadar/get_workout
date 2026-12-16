@@ -139,6 +139,38 @@
     "hu": {
       "name": "Ötnapos hipertrófia split",
       "summary": "Egy felsőtest- és egy alsótestnap, utána push, pull és láb, így minden izom nagyjából hetente kétszer kap terhelést. Közepes súlyok 6-15 ismétléses tartományban, egyenletes heti emeléssel."
+    },
+    "zh-Hans": {
+      "name": "五天增肌分化",
+      "summary": "先练一天上半身、一天下半身，接着是推、拉、腿，让每个肌群每周大约练两次。以中等重量做 6–15 次，每周稳定增加。"
+    },
+    "ru": {
+      "name": "Сплит на гипертрофию, 5 дней",
+      "summary": "День на верх и день на низ, затем жимы, тяги и ноги, так что каждая мышца работает примерно дважды в неделю. Умеренные веса в диапазоне 6-15 повторений со стабильным недельным ростом."
+    },
+    "ca": {
+      "name": "Split d'hipertròfia de cinc dies",
+      "summary": "Un dia de tren superior i un d'inferior seguits de push, pull i legs, per treballar cada múscul unes dues vegades per setmana. Pesos moderats en el rang de 6-15 repeticions amb un augment setmanal constant."
+    },
+    "hr": {
+      "name": "Hipertrofija s podjelom na 5 dana",
+      "summary": "Dan za gornji i dan za donji dio tijela, zatim push, pull i legs, pa se svaki mišić trenira otprilike dvaput tjedno. Umjerene težine u rasponu od 6 do 15 ponavljanja uz stalno tjedno povećanje."
+    },
+    "sk": {
+      "name": "Päťdňový split na hypertrofiu",
+      "summary": "Deň na hornú a deň na dolnú polovicu tela, po nich push, pull a legs, takže každý sval trénuješ približne dvakrát týždenne. Stredne ťažké váhy v rozsahu 6 – 15 opakovaní s rovnomerným týždenným navyšovaním."
+    },
+    "fi": {
+      "name": "Viiden päivän hypertrofiajako",
+      "summary": "Ylävartalo- ja alavartalopäivä, sen jälkeen työntö-, veto- ja jalkapäivä, joten jokainen lihas tulee treenatuksi noin kahdesti viikossa. Kohtalaiset painot 6–15 toiston alueella ja tasainen viikoittainen lisäys."
+    },
+    "hi": {
+      "name": "5 दिन हाइपरट्रॉफ़ी स्प्लिट",
+      "summary": "एक Upper और एक Lower दिन, उसके बाद Push, Pull और Legs, ताकि हर मसल हफ़्ते में लगभग दो बार ट्रेन हो। 6-15 रेप की रेंज में मध्यम वज़न और हर हफ़्ते स्थिर बढ़ोतरी।"
+    },
+    "ms": {
+      "name": "Split Hipertrofi Lima Hari",
+      "summary": "Satu hari atas dan bawah diikuti dengan push, pull dan kaki, jadi setiap otot dilatih kira-kira dua kali seminggu. Beban sederhana dalam julat 6-15 rep dengan peningkatan mingguan yang stabil."
     }
   },
   "days": [

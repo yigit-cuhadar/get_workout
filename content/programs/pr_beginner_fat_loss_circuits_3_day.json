@@ -127,6 +127,38 @@
     "hu": {
       "name": "Kezdő zsírégető circuitek, heti 3 nap",
       "summary": "Heti három rövid, teljes testes circuit kézisúlyzóval, paddal és saját testsúllyal, mindegyik könnyű kardiós gyakorlatokkal zárul. Kíméletes kezdés, ami mozgásban tart, és jól kiegészíti a tudatos étkezést."
+    },
+    "zh-Hans": {
+      "name": "新手减脂 Circuit 每周 3 天",
+      "summary": "每周三次简短的全身 Circuit，使用哑铃、训练凳和自身体重，每次最后加上轻松的有氧动作。温和的起步，让你持续动起来，搭配合理饮食效果更好。"
+    },
+    "ru": {
+      "name": "Круговые на похудение для новичков, 3 дня",
+      "summary": "Три коротких круговых тренировки на всё тело в неделю с гантелями, скамьёй и собственным весом, каждая завершается лёгким кардио. Мягкий старт, который держит в движении и хорошо сочетается с разумным питанием."
+    },
+    "ca": {
+      "name": "Circuits per perdre greix, principiants, 3 dies",
+      "summary": "Tres circuits curts de cos complet per setmana amb manuelles, un banc i el teu propi pes corporal, cadascun acabat amb cardio suau. Un inici tranquil que et manté en moviment i combina bé amb una alimentació sensata."
+    },
+    "hr": {
+      "name": "Kružni trening za početnike 3 dana",
+      "summary": "Tri kratka kružna treninga za cijelo tijelo tjedno s bučicama, klupom i vlastitom težinom, svaki završen lakim kardio pokretima. Blag početak koji te drži u pokretu i dobro ide uz razumnu prehranu."
+    },
+    "sk": {
+      "name": "Circuity na chudnutie pre začiatočníkov – 3 dni",
+      "summary": "Tri krátke circuity na celé telo týždenne s jednoručkami, lavicou a vlastnou váhou, každý zakončený ľahkými kardio cvikmi. Šetrný začiatok, ktorý ťa udrží v pohybe a dobre sa dá skombinovať s rozumným stravovaním."
+    },
+    "fi": {
+      "name": "Aloittelijan rasvanpoltto-circuitit, 3 päivää",
+      "summary": "Kolme lyhyttä koko kehon circuitia viikossa käsipainoilla, penkillä ja omalla kehonpainolla, ja jokainen päättyy kevyisiin kardioliikkeisiin. Lempeä aloitus, joka pitää sinut liikkeessä ja sopii hyvin yhteen järkevän syömisen kanssa."
+    },
+    "hi": {
+      "name": "बिगिनर फ़ैट-लॉस Circuit 3 दिन",
+      "summary": "हफ़्ते में तीन छोटे Full Body Circuit, डंबल, बेंच और अपने बॉडीवेट के साथ, हर एक के अंत में आसान कार्डियो मूव्स। आसान शुरुआत जो आपको एक्टिव रखती है और संतुलित खान-पान के साथ अच्छा मेल खाती है।"
+    },
+    "ms": {
+      "name": "Circuit Bakar Lemak Pemula 3 Hari",
+      "summary": "Tiga circuit seluruh badan yang pendek setiap minggu dengan dumbbell, bangku dan berat badan anda sendiri, masing-masing ditutup dengan gerakan kardio ringan. Permulaan yang lembut supaya anda terus bergerak, dan sesuai digandingkan dengan pemakanan yang sihat."
     }
   },
   "days": [

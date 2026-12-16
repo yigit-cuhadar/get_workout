@@ -143,6 +143,38 @@
     "hu": {
       "name": "Push Pull Legs, heti 6 nap",
       "summary": "Push, pull és láb hetente kétszer: egy nehezebb első kör alacsony ismétlésszámú összetett gyakorlatokkal, és egy második kör több volumennel és izoláló munkával. Tapasztalt edzőknek, akik jól regenerálódnak heti hat edzésből."
+    },
+    "zh-Hans": {
+      "name": "Push Pull Legs 每周 6 天",
+      "summary": "推、拉、腿每周各练两次：第一轮以低次数的多关节动作为主、重量较大，第二轮训练量更大，并加入更多单关节动作。适合能从每周六次训练中良好恢复的资深训练者。"
+    },
+    "ru": {
+      "name": "Push Pull Legs, 6 дней",
+      "summary": "Жимы, тяги и ноги дважды в неделю: более тяжёлый первый круг с базовыми упражнениями на малое число повторений и второй круг с большим объёмом и изолирующими упражнениями. Для опытных атлетов, которые хорошо восстанавливаются после шести тренировок."
+    },
+    "ca": {
+      "name": "Push Pull Legs, 6 dies",
+      "summary": "Push, pull i legs dues vegades per setmana: una primera ronda més pesada amb exercicis multiarticulars de poques repeticions i una segona amb més volum i feina d'aïllament. Pensat per a persones amb experiència que es recuperen bé de sis sessions."
+    },
+    "hr": {
+      "name": "Push Pull Legs 6 dana",
+      "summary": "Push, pull i legs dvaput tjedno: teži prvi krug građen na složenim vježbama s malo ponavljanja i drugi krug s više volumena i izolacijskog rada. Napisan za iskusne vježbače koji se dobro oporavljaju od šest treninga."
+    },
+    "sk": {
+      "name": "Push Pull Legs – 6 dní",
+      "summary": "Push, pull a legs dvakrát týždenne: ťažšie prvé kolo postavené na zložených cvikoch s nízkym počtom opakovaní a druhé kolo s väčším objemom a izolovanými cvikmi. Určené pre skúsených cvičencov, ktorí sa dobre regenerujú zo šiestich tréningov."
+    },
+    "fi": {
+      "name": "Push Pull Legs, 6 päivää",
+      "summary": "Työntö-, veto- ja jalkapäivä kahdesti viikossa: raskaampi ensimmäinen kierros pienin toistomäärin moninivelliikkeillä ja toinen kierros, jossa on enemmän volyymia ja isolaatioliikkeitä. Kokeneille nostajille, jotka palautuvat hyvin kuudesta treenistä."
+    },
+    "hi": {
+      "name": "Push Pull Legs 6 दिन",
+      "summary": "हफ़्ते में दो बार Push, Pull और Legs: पहला राउंड कम रेप के कंपाउंड पर बना भारी, और दूसरा राउंड ज़्यादा वॉल्यूम और आइसोलेशन काम के साथ। उन अनुभवी लिफ़्टर के लिए जिनकी रिकवरी हफ़्ते के छह सेशन के साथ भी अच्छी रहती है।"
+    },
+    "ms": {
+      "name": "Push Pull Legs 6 Hari",
+      "summary": "Push, pull dan kaki dua kali seminggu: pusingan pertama yang lebih berat berdasarkan kompaun rep rendah dan pusingan kedua dengan lebih banyak volum dan senaman isolasi. Ditulis untuk pengangkat berpengalaman yang pulih dengan baik daripada enam sesi."
     }
   },
   "days": [

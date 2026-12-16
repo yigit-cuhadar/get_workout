@@ -128,6 +128,38 @@
     "hu": {
       "name": "30 perces Full Body, heti 3 nap",
       "summary": "Három teljes testes edzés, mindegyik nagyjából fél óra alatt megvan. Mindegyikben két superset párosít egy alsótest- és egy felsőtest-gyakorlatot, a végén pedig egy rövid circuit jön vállra, karra vagy törzsre."
+    },
+    "zh-Hans": {
+      "name": "30 分钟 Full Body 每周 3 天",
+      "summary": "三次全身训练，每次大约半小时就能完成。每次都用两组 Superset，各搭配一个下半身动作和一个上半身动作，最后以针对肩部、手臂或核心的短 Circuit 收尾。"
+    },
+    "ru": {
+      "name": "Full Body за 30 минут, 3 дня",
+      "summary": "Три тренировки на всё тело примерно по полчаса. В каждой упражнение на низ и упражнение на верх тела объединены в два суперсета, а в конце короткий круг на плечи, руки или кор."
+    },
+    "ca": {
+      "name": "Full Body de 30 minuts, 3 dies",
+      "summary": "Tres sessions de cos complet que caben en mitja hora. Cada una combina un exercici de tren inferior i un de tren superior en dues supersets i acaba amb un circuit curt per a espatlles, braços o core."
+    },
+    "hr": {
+      "name": "30-minutni Full Body 3 dana",
+      "summary": "Tri treninga za cijelo tijelo koji stanu u pola sata. Svaki spaja vježbu za donji i vježbu za gornji dio tijela u dva superseta, a završava kratkim kružnim treningom za ramena, ruke ili trup."
+    },
+    "sk": {
+      "name": "Full Body na 30 minút – 3 dni",
+      "summary": "Tri tréningy na celé telo, ktoré zvládneš zhruba za pol hodiny. Každý spája cvik na spodnú a hornú polovicu tela do dvoch supersetov a zakončuje ho krátky circuit na ramená, ruky alebo stred tela."
+    },
+    "fi": {
+      "name": "30 minuutin Full Body, 3 päivää",
+      "summary": "Kolme koko kehon treeniä, jotka mahtuvat noin puoleen tuntiin. Jokaisessa yhdistetään alavartalo- ja ylävartaloliike kahdessa superset-parissa, ja lopuksi tehdään lyhyt circuit olkapäille, käsille tai keskivartalolle."
+    },
+    "hi": {
+      "name": "30 मिनट Full Body 3 दिन",
+      "summary": "तीन Full Body सेशन, हर एक लगभग आधे घंटे में पूरा। हर सेशन में दो Superset में निचले और ऊपरी शरीर की एक-एक एक्सरसाइज़ जोड़ी जाती है, फिर कंधों, बाहों या कोर के लिए एक छोटा Circuit आता है।"
+    },
+    "ms": {
+      "name": "Full Body 30 Minit 3 Hari",
+      "summary": "Tiga sesi seluruh badan yang siap dalam kira-kira setengah jam. Setiap sesi memasangkan satu senaman badan bawah dan satu senaman badan atas dalam dua superset, kemudian ditutup dengan circuit pendek untuk bahu, lengan atau core."
     }
   },
   "days": [

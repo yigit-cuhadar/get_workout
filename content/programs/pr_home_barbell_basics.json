@@ -128,6 +128,38 @@
     "hu": {
       "name": "Otthoni rudas alapok, heti 3 nap",
       "summary": "Guggolás, nyomás, csípőhajlítás és húzás heti három teljes testes edzésen, amelyek kis lépésekben növelik a súlyt. Kell hozzá rúd és tárcsák guggolóállvánnyal, egy pad, egy pár kézisúlyzó és egy húzódzkodó rúd."
+    },
+    "zh-Hans": {
+      "name": "居家杠铃基础 每周 3 天",
+      "summary": "每周三次全身训练，涵盖深蹲、推、髋铰链和拉，以小幅度逐步加重。你需要杠铃、杠铃片和深蹲架、一张训练凳、一对哑铃和一根单杠。"
+    },
+    "ru": {
+      "name": "Основы со штангой дома, 3 дня",
+      "summary": "Присед, жим, наклон и тяга в трёх тренировках на всё тело в неделю с постепенным добавлением веса. Нужны штанга с блинами и стойки для приседа, скамья, пара гантелей и турник."
+    },
+    "ca": {
+      "name": "Bàsics amb barra a casa, 3 dies",
+      "summary": "Squat, press, hinge i tracció en tres sessions de cos complet per setmana, pujant el pes de mica en mica. Necessites una barra amb discos i un rack per al squat, un banc, un parell de manuelles i una barra de dominades."
+    },
+    "hr": {
+      "name": "Osnove sa šipkom kod kuće 3 dana",
+      "summary": "Čučanj, potisak, pregib u kuku i povlačenje u tri treninga za cijelo tijelo tjedno koji dodaju težinu u malim koracima. Trebaju ti šipka i kolutovi sa stalkom za čučanj, klupa, par bučica i šipka za zgibove."
+    },
+    "sk": {
+      "name": "Základy s veľkou činkou doma – 3 dni",
+      "summary": "Drep, tlak, predklon a ťah na troch tréningoch na celé telo týždenne, ktoré pridávajú váhu po malých krokoch. Potrebuješ veľkú činku s kotúčmi, stojan na drep, lavicu, pár jednoručiek a hrazdu."
+    },
+    "fi": {
+      "name": "Tankotreenin perusteet kotona, 3 päivää",
+      "summary": "Kyykky, punnerrus, maastaveto ja veto kolmessa koko kehon treenissä viikossa, ja paino kasvaa pienin askelin. Tarvitset tangon ja levyt, kyykkytelineen, penkin, käsipainoparin ja leuanvetotangon."
+    },
+    "hi": {
+      "name": "होम बारबेल बेसिक्स 3 दिन",
+      "summary": "हफ़्ते के तीन Full Body सेशन में स्क्वाट, प्रेस, हिंज और पुल, जिनमें वज़न छोटे कदमों में बढ़ता है। आपको बारबेल और प्लेट के साथ स्क्वाट रैक, बेंच, एक जोड़ी डंबल और पुल-अप बार चाहिए।"
+    },
+    "ms": {
+      "name": "Asas Barbell di Rumah 3 Hari",
+      "summary": "Squat, press, hinge dan pull dalam tiga sesi seluruh badan seminggu yang menambah beban dalam langkah kecil. Anda memerlukan barbell dan plat dengan rak squat, bangku, sepasang dumbbell dan palang pull-up."
     }
   },
   "days": [

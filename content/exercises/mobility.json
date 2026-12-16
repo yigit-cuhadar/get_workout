@@ -604,6 +604,197 @@
         "cues": [
           "Billents és szoríts"
         ]
+      },
+      "zh-Hans": {
+        "name": "Kneeling Hip Flexor Stretch",
+        "aliases": [
+          "Half-Kneeling Hip Flexor Stretch",
+          "Lunge Stretch",
+          "跪姿髋屈肌拉伸",
+          "弓步拉伸",
+          "髂腰肌拉伸"
+        ],
+        "setup": [
+          "单膝跪地，另一只脚平放在身前。",
+          "收起骨盆，夹紧后侧的臀部。"
+        ],
+        "execution": [
+          "把髋部略微向前移，直到后侧髋部前面有拉伸感。",
+          "保持并呼吸，然后换边。"
+        ],
+        "mistakes": [
+          "下背反弓，而不是收起骨盆。",
+          "向前弓得太远。"
+        ],
+        "cues": [
+          "收骨盆，夹臀"
+        ]
+      },
+      "ru": {
+        "name": "Kneeling Hip Flexor Stretch",
+        "aliases": [
+          "Half-Kneeling Hip Flexor Stretch",
+          "Lunge Stretch",
+          "Растяжка сгибателей бедра",
+          "Растяжка в выпаде на колене"
+        ],
+        "setup": [
+          "Встань на одно колено, вторая стопа стоит на полу впереди.",
+          "Подкрути таз и сожми ягодицу задней ноги."
+        ],
+        "execution": [
+          "Слегка сдвинь таз вперёд, пока не почувствуешь растяжение в передней части заднего бедра.",
+          "Удерживай и дыши, затем смени сторону."
+        ],
+        "mistakes": [
+          "Прогиб поясницы вместо подкручивания таза.",
+          "Слишком далёкий выпад вперёд."
+        ],
+        "cues": [
+          "Подкрути и сожми"
+        ]
+      },
+      "ca": {
+        "name": "Kneeling Hip Flexor Stretch",
+        "aliases": [
+          "Half-Kneeling Hip Flexor Stretch",
+          "Lunge Stretch",
+          "Estirament de flexors del maluc de genolls",
+          "Estirament de gambada"
+        ],
+        "setup": [
+          "Recolza un genoll a terra amb l'altre peu pla davant.",
+          "Bascula la pelvis cap enrere i contrau el gluti de darrere."
+        ],
+        "execution": [
+          "Porta els malucs una mica endavant fins que notis un estirament a la part davantera del maluc de darrere.",
+          "Aguanta i respira, i després canvia de costat."
+        ],
+        "mistakes": [
+          "Arquejar la zona lumbar en lloc de bascular la pelvis cap enrere.",
+          "Avançar molt endavant."
+        ],
+        "cues": [
+          "Bascula i contrau"
+        ]
+      },
+      "hr": {
+        "name": "Kneeling Hip Flexor Stretch",
+        "aliases": [
+          "Half-Kneeling Hip Flexor Stretch",
+          "Lunge Stretch",
+          "Istezanje pregibača kuka"
+        ],
+        "setup": [
+          "Klekni na jedno koljeno s drugim stopalom ravno ispred.",
+          "Podvuci zdjelicu i stisni stražnjicu stražnje noge."
+        ],
+        "execution": [
+          "Blago pomakni kukove naprijed dok ne osjetiš istezanje u prednjem dijelu stražnjeg kuka.",
+          "Drži i diši, zatim zamijeni stranu."
+        ],
+        "mistakes": [
+          "Izvijanje donjeg dijela leđa umjesto podvlačenja zdjelice.",
+          "Iskorak predaleko naprijed."
+        ],
+        "cues": [
+          "Podvuci i stisni"
+        ]
+      },
+      "sk": {
+        "name": "Kneeling Hip Flexor Stretch",
+        "aliases": [
+          "Half-Kneeling Hip Flexor Stretch",
+          "Lunge Stretch",
+          "Natiahnutie ohýbačov bedra v kľaku",
+          "Natiahnutie bedrovo-stehnového svalu"
+        ],
+        "setup": [
+          "Kľakni si na jedno koleno s druhým chodidlom naplocho vpredu.",
+          "Podsuň panvu a zatni sedací sval zadnej nohy."
+        ],
+        "execution": [
+          "Mierne posuň boky dopredu, kým nepocítiš natiahnutie v prednej časti zadného bedra.",
+          "Vydrž a dýchaj, potom vymeň strany."
+        ],
+        "mistakes": [
+          "Prehnutie spodného chrbta namiesto podsunutia panvy.",
+          "Výpad príliš ďaleko dopredu."
+        ],
+        "cues": [
+          "Podsuň a zatni"
+        ]
+      },
+      "fi": {
+        "name": "Kneeling Hip Flexor Stretch",
+        "aliases": [
+          "Half-Kneeling Hip Flexor Stretch",
+          "Lunge Stretch",
+          "Lonkankoukistajan venytys polvillaan",
+          "Askelvenytys"
+        ],
+        "setup": [
+          "Polvistu yhdelle polvelle toinen jalkaterä tasaisesti edessä.",
+          "Käännä lantio alle ja purista takana olevaa pakaraa."
+        ],
+        "execution": [
+          "Siirrä lantiota hieman eteen, kunnes tunnet venytyksen takajalan lonkan etuosassa.",
+          "Pysy asennossa ja hengitä, sitten vaihda puolta."
+        ],
+        "mistakes": [
+          "Alaselän notkistaminen lantion alle kääntämisen sijaan.",
+          "Pitkälle eteen astuminen."
+        ],
+        "cues": [
+          "Lantio alle ja purista"
+        ]
+      },
+      "hi": {
+        "name": "Kneeling Hip Flexor Stretch",
+        "aliases": [
+          "Half-Kneeling Hip Flexor Stretch",
+          "Lunge Stretch",
+          "हिप फ़्लेक्सर स्ट्रेच",
+          "लंज स्ट्रेच"
+        ],
+        "setup": [
+          "एक घुटने पर बैठें और दूसरा पैर सामने सपाट रखें।",
+          "पेल्विस को अंदर खींचें और पीछे वाला ग्लूट भींचें।"
+        ],
+        "execution": [
+          "कूल्हों को थोड़ा आगे खिसकाएं जब तक पीछे वाले कूल्हे के अगले हिस्से में खिंचाव न लगे।",
+          "थामें और सांस लें, फिर तरफ़ बदलें।"
+        ],
+        "mistakes": [
+          "पेल्विस अंदर खींचने की जगह पीठ के निचले हिस्से को मोड़ना।",
+          "बहुत आगे लंज कर जाना।"
+        ],
+        "cues": [
+          "अंदर खींचें और भींचें"
+        ]
+      },
+      "ms": {
+        "name": "Kneeling Hip Flexor Stretch",
+        "aliases": [
+          "Half-Kneeling Hip Flexor Stretch",
+          "Lunge Stretch",
+          "Regangan fleksor pinggul"
+        ],
+        "setup": [
+          "Melutut pada satu lutut dengan kaki yang lain rata di hadapan.",
+          "Gulungkan pelvis ke dalam dan ketatkan glute belakang."
+        ],
+        "execution": [
+          "Anjakkan pinggul sedikit ke hadapan sehingga anda rasa regangan di bahagian depan pinggul belakang.",
+          "Tahan dan bernafas, kemudian tukar sisi."
+        ],
+        "mistakes": [
+          "Melengkungkan belakang bawah dan bukannya menggulung pelvis.",
+          "Melangkah jauh ke hadapan."
+        ],
+        "cues": [
+          "Gulung dan ketatkan"
+        ]
       }
     }
   },
@@ -1210,6 +1401,195 @@
           "Csípő egyenesen"
         ],
         "safety": "Engedj vissza, ha fájdalmat érzel az elülső térdedben."
+      },
+      "zh-Hans": {
+        "name": "Pigeon Stretch",
+        "aliases": [
+          "Pigeon Pose",
+          "鸽子式",
+          "鸽式拉伸"
+        ],
+        "setup": [
+          "从四点跪姿开始，把一侧膝盖向前，放在同侧手腕后方。",
+          "另一条腿向后伸直。"
+        ],
+        "execution": [
+          "让髋部向地面下沉，舒服的话就趴在前面的腿上。",
+          "保持，然后换边。"
+        ],
+        "mistakes": [
+          "硬把前侧膝盖压到疼痛。",
+          "身体歪向一侧髋部。"
+        ],
+        "safety": "如果前侧膝盖感到疼痛，就放松一些。",
+        "cues": [
+          "髋部摆正"
+        ]
+      },
+      "ru": {
+        "name": "Pigeon Stretch",
+        "aliases": [
+          "Pigeon Pose",
+          "Поза голубя",
+          "Голубь"
+        ],
+        "setup": [
+          "Из положения на четвереньках подведи одно колено вперёд и поставь его за запястье с той же стороны.",
+          "Вытяни вторую ногу прямо назад."
+        ],
+        "execution": [
+          "Опусти таз к полу и, если удобно, наклонись вперёд над передней ногой.",
+          "Удерживай, затем смени сторону."
+        ],
+        "mistakes": [
+          "Давление на переднее колено через боль.",
+          "Перенос веса на одно бедро."
+        ],
+        "safety": "Ослабь растяжку, если почувствуешь боль в переднем колене.",
+        "cues": [
+          "Таз ровно"
+        ]
+      },
+      "ca": {
+        "name": "Pigeon Stretch",
+        "aliases": [
+          "Pigeon Pose",
+          "Estirament del colom",
+          "Postura del colom"
+        ],
+        "setup": [
+          "Des de quatre grapes, porta un genoll endavant i posa'l darrere del canell del mateix costat.",
+          "Estira l'altra cama cap enrere."
+        ],
+        "execution": [
+          "Baixa els malucs cap a terra i inclina't sobre la cama davantera si és còmode.",
+          "Aguanta i canvia de costat."
+        ],
+        "mistakes": [
+          "Forçar el genoll davanter fins al dolor.",
+          "Recolzar-se sobre un maluc."
+        ],
+        "safety": "Afluixa si notes dolor al genoll davanter.",
+        "cues": [
+          "Malucs alineats"
+        ]
+      },
+      "hr": {
+        "name": "Pigeon Stretch",
+        "aliases": [
+          "Pigeon Pose",
+          "Položaj goluba",
+          "Istezanje goluba"
+        ],
+        "setup": [
+          "Iz položaja na sve četiri dovedi jedno koljeno naprijed i postavi ga iza zapešća iste strane.",
+          "Ispruži drugu nogu ravno unatrag."
+        ],
+        "execution": [
+          "Spusti kukove prema podu i sagni se preko prednje noge ako ti je ugodno.",
+          "Drži, zatim zamijeni stranu."
+        ],
+        "mistakes": [
+          "Forsiranje prednjeg koljena do boli.",
+          "Naslanjanje na jedan kuk."
+        ],
+        "safety": "Odustani ako osjetiš bol u prednjem koljenu.",
+        "cues": [
+          "Kukovi naprijed"
+        ]
+      },
+      "sk": {
+        "name": "Pigeon Stretch",
+        "aliases": [
+          "Pigeon Pose",
+          "Holub",
+          "Poloha holuba"
+        ],
+        "setup": [
+          "Zo štvornožky posuň jedno koleno dopredu a polož ho za zápästie na tej istej strane.",
+          "Druhú nohu natiahni rovno dozadu."
+        ],
+        "execution": [
+          "Spusti boky k zemi a ak je to príjemné, predkloň sa nad prednou nohou.",
+          "Vydrž a potom vymeň strany."
+        ],
+        "mistakes": [
+          "Nútenie predného kolena do bolesti.",
+          "Opieranie sa o jedno bedro."
+        ],
+        "safety": "Pri bolesti v prednom kolene povoľ.",
+        "cues": [
+          "Boky rovno"
+        ]
+      },
+      "fi": {
+        "name": "Pigeon Stretch",
+        "aliases": [
+          "Pigeon Pose",
+          "Kyyhkynen"
+        ],
+        "setup": [
+          "Konttausasennosta tuo yksi polvi eteen ja aseta se samanpuoleisen ranteen taakse.",
+          "Ojenna toinen jalka suorana taakse."
+        ],
+        "execution": [
+          "Laske lantio kohti lattiaa ja taivu etujalan yli, jos se tuntuu hyvältä.",
+          "Pysy asennossa ja vaihda sitten puolta."
+        ],
+        "mistakes": [
+          "Etupolven pakottaminen kipuun asti.",
+          "Toiselle lonkalle nojaaminen."
+        ],
+        "safety": "Löysää, jos etupolvessa tuntuu kipua.",
+        "cues": [
+          "Lantio suorassa"
+        ]
+      },
+      "hi": {
+        "name": "Pigeon Stretch",
+        "aliases": [
+          "Pigeon Pose",
+          "कबूतर आसन",
+          "पिजन पोज़"
+        ],
+        "setup": [
+          "चारों हाथ-पैर से शुरू करके एक घुटने को आगे लाएं और उसी तरफ़ की कलाई के पीछे रखें।",
+          "दूसरे पैर को सीधा पीछे फैलाएं।"
+        ],
+        "execution": [
+          "कूल्हों को फ़र्श की ओर नीचे लाएं और आराम हो तो आगे वाले पैर के ऊपर झुकें।",
+          "थामें, फिर तरफ़ बदलें।"
+        ],
+        "mistakes": [
+          "आगे वाले घुटने को दर्द तक खींचना।",
+          "एक कूल्हे पर झुक जाना।"
+        ],
+        "safety": "आगे वाले घुटने में दर्द हो तो पीछे हट जाएं।",
+        "cues": [
+          "कूल्हे सीधे"
+        ]
+      },
+      "ms": {
+        "name": "Pigeon Stretch",
+        "aliases": [
+          "Pigeon Pose"
+        ],
+        "setup": [
+          "Dari kedudukan merangkak, bawa satu lutut ke hadapan dan letakkan di belakang pergelangan tangan di sisi yang sama.",
+          "Julurkan kaki yang lain lurus ke belakang."
+        ],
+        "execution": [
+          "Turunkan pinggul ke arah lantai dan lipat ke atas kaki hadapan jika selesa.",
+          "Tahan, kemudian tukar sisi."
+        ],
+        "mistakes": [
+          "Memaksa lutut hadapan sehingga sakit.",
+          "Bersandar pada satu pinggul."
+        ],
+        "safety": "Kurangkan regangan jika anda rasa sakit pada lutut hadapan.",
+        "cues": [
+          "Pinggul sejajar"
+        ]
       }
     }
   },
@@ -1817,6 +2197,195 @@
         "cues": [
           "Csigolyáról csigolyára"
         ]
+      },
+      "zh-Hans": {
+        "name": "Cat-Cow",
+        "aliases": [
+          "Cat-Camel",
+          "猫牛式",
+          "猫驼式"
+        ],
+        "setup": [
+          "四点跪姿，双手在肩部正下方，膝盖在髋部正下方。",
+          "从平直的背部开始。"
+        ],
+        "execution": [
+          "把背部向天花板拱起，并收下巴。",
+          "然后让腹部下沉，把胸口和尾骨抬起。",
+          "在这两个姿势之间缓慢移动。"
+        ],
+        "mistakes": [
+          "速度太快。",
+          "只动了脖子。"
+        ],
+        "cues": [
+          "一节一节脊椎地移动"
+        ]
+      },
+      "ru": {
+        "name": "Cat-Cow",
+        "aliases": [
+          "Cat-Camel",
+          "Кошка-корова",
+          "Кошка-верблюд"
+        ],
+        "setup": [
+          "Встань на четвереньки, ладони под плечами, колени под бёдрами.",
+          "Начни с ровной спиной."
+        ],
+        "execution": [
+          "Округли спину вверх к потолку и прижми подбородок.",
+          "Затем дай животу опуститься, подними грудь и копчик.",
+          "Двигайся между положениями медленно."
+        ],
+        "mistakes": [
+          "Спешка.",
+          "Движение только шеей."
+        ],
+        "cues": [
+          "Двигай по одному позвонку"
+        ]
+      },
+      "ca": {
+        "name": "Cat-Cow",
+        "aliases": [
+          "Cat-Camel",
+          "Gat i vaca",
+          "Gat-camell"
+        ],
+        "setup": [
+          "Posa't a quatre grapes amb les mans sota les espatlles i els genolls sota els malucs.",
+          "Comença amb l'esquena plana."
+        ],
+        "execution": [
+          "Arrodoneix l'esquena cap al sostre i recull la barbeta.",
+          "Després deixa caure la panxa i aixeca el pit i el coccix.",
+          "Passa lentament d'una posició a l'altra."
+        ],
+        "mistakes": [
+          "Anar de pressa.",
+          "Moure només el coll."
+        ],
+        "cues": [
+          "Mou una vèrtebra cada vegada"
+        ]
+      },
+      "hr": {
+        "name": "Cat-Cow",
+        "aliases": [
+          "Cat-Camel",
+          "Mačka i krava"
+        ],
+        "setup": [
+          "Klekni na sve četiri s dlanovima ispod ramena i koljenima ispod kukova.",
+          "Započni s ravnim leđima."
+        ],
+        "execution": [
+          "Zaobli leđa prema stropu i uvuci bradu.",
+          "Zatim pusti trbuh da padne i podigni prsa i trtičnu kost.",
+          "Kreći se polako između ta dva položaja."
+        ],
+        "mistakes": [
+          "Žurba.",
+          "Micanje samo vrata."
+        ],
+        "cues": [
+          "Kralježak po kralježak"
+        ]
+      },
+      "sk": {
+        "name": "Cat-Cow",
+        "aliases": [
+          "Cat-Camel",
+          "Mačka a krava",
+          "Mačací chrbát"
+        ],
+        "setup": [
+          "Kľakni si na všetky štyri s rukami pod ramenami a kolenami pod bokmi.",
+          "Začni s rovným chrbtom."
+        ],
+        "execution": [
+          "Zaokrúhli chrbát nahor ku stropu a skloň bradu.",
+          "Potom nechaj brucho klesnúť a zdvihni hruď a kostrč.",
+          "Medzi polohami prechádzaj pomaly."
+        ],
+        "mistakes": [
+          "Ponáhľanie sa.",
+          "Pohyb len krkom."
+        ],
+        "cues": [
+          "Hýb sa stavec po stavci"
+        ]
+      },
+      "fi": {
+        "name": "Cat-Cow",
+        "aliases": [
+          "Cat-Camel",
+          "Kissa-lehmä"
+        ],
+        "setup": [
+          "Asetu konttausasentoon kädet hartioiden alla ja polvet lantion alla.",
+          "Aloita selkä suorana."
+        ],
+        "execution": [
+          "Pyöristä selkä kohti kattoa ja vedä leuka sisään.",
+          "Anna sitten vatsan painua alas ja nosta rintaa ja häntäluuta.",
+          "Liiku hitaasti näiden välillä."
+        ],
+        "mistakes": [
+          "Kiirehtiminen.",
+          "Pelkän niskan liikuttaminen."
+        ],
+        "cues": [
+          "Liiku nikama kerrallaan"
+        ]
+      },
+      "hi": {
+        "name": "Cat-Cow",
+        "aliases": [
+          "Cat-Camel",
+          "कैट-काउ",
+          "मार्जरी आसन"
+        ],
+        "setup": [
+          "हाथ कंधों के नीचे और घुटने कूल्हों के नीचे रखकर चारों हाथ-पैर पर आएं।",
+          "सपाट पीठ से शुरू करें।"
+        ],
+        "execution": [
+          "पीठ को छत की ओर गोल करें और ठोड़ी अंदर खींचें।",
+          "फिर पेट को नीचे जाने दें और छाती व टेलबोन को ऊपर उठाएं।",
+          "दोनों के बीच धीरे-धीरे चलें।"
+        ],
+        "mistakes": [
+          "जल्दबाज़ी करना।",
+          "सिर्फ़ गर्दन हिलाना।"
+        ],
+        "cues": [
+          "रीढ़ को एक-एक हिस्सा करके हिलाएं"
+        ]
+      },
+      "ms": {
+        "name": "Cat-Cow",
+        "aliases": [
+          "Cat-Camel",
+          "Kucing-lembu"
+        ],
+        "setup": [
+          "Mulakan dalam posisi merangkak, tangan di bawah bahu dan lutut di bawah pinggul.",
+          "Mulakan dengan belakang rata."
+        ],
+        "execution": [
+          "Bulatkan belakang ke arah siling dan rapatkan dagu.",
+          "Kemudian biarkan perut jatuh dan angkat dada dan tulang ekor.",
+          "Bergerak perlahan-lahan antara keduanya."
+        ],
+        "mistakes": [
+          "Tergesa-gesa.",
+          "Hanya menggerakkan leher."
+        ],
+        "cues": [
+          "Gerak satu ruas tulang demi satu"
+        ]
       }
     }
   },
@@ -2369,6 +2938,173 @@
         ],
         "cues": [
           "Csípőből, ne görnyedj"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Standing Hamstring Stretch",
+        "aliases": [
+          "站姿腿后侧拉伸",
+          "站姿大腿后侧拉伸"
+        ],
+        "setup": [
+          "把一只脚跟放在矮台阶上，腿保持伸直。",
+          "站直，双手放在髋部。"
+        ],
+        "execution": [
+          "从髋部向前折，直到大腿后侧有拉伸感。",
+          "保持，然后换边。"
+        ],
+        "mistakes": [
+          "弓着背去够得更远。",
+          "把膝盖用力锁死。"
+        ],
+        "cues": [
+          "折髋，不要塌背"
+        ]
+      },
+      "ru": {
+        "name": "Standing Hamstring Stretch",
+        "aliases": [
+          "Растяжка задней поверхности бедра стоя",
+          "Растяжка бицепса бедра"
+        ],
+        "setup": [
+          "Поставь одну пятку на низкую ступеньку, нога прямая.",
+          "Встань ровно, руки на бёдрах."
+        ],
+        "execution": [
+          "Наклонись вперёд от таза, пока не почувствуешь растяжение за бедром.",
+          "Удерживай, затем смени сторону."
+        ],
+        "mistakes": [
+          "Округление спины, чтобы дотянуться дальше.",
+          "Жёсткое запирание колена."
+        ],
+        "cues": [
+          "Наклон от таза, не сутулься"
+        ]
+      },
+      "ca": {
+        "name": "Standing Hamstring Stretch",
+        "aliases": [
+          "Estirament d'isquiotibials dempeus"
+        ],
+        "setup": [
+          "Posa un taló sobre un esglaó baix amb la cama estirada.",
+          "Posa't dempeus amb les mans als malucs."
+        ],
+        "execution": [
+          "Inclina't endavant pels malucs fins que notis un estirament darrere de la cuixa.",
+          "Aguanta i canvia de costat."
+        ],
+        "mistakes": [
+          "Arrodonir l'esquena per arribar més lluny.",
+          "Bloquejar el genoll amb força."
+        ],
+        "cues": [
+          "Inclina't, no t'enfonsis"
+        ]
+      },
+      "hr": {
+        "name": "Standing Hamstring Stretch",
+        "aliases": [
+          "Istezanje stražnje lože stojeći"
+        ],
+        "setup": [
+          "Postavi jednu petu na nisku stepenicu s ispruženom nogom.",
+          "Stani uspravno s rukama na kukovima."
+        ],
+        "execution": [
+          "Nagni se naprijed iz kukova dok ne osjetiš istezanje iza bedra.",
+          "Drži, zatim zamijeni stranu."
+        ],
+        "mistakes": [
+          "Zaobljavanje leđa da se dosegne dalje.",
+          "Jako zaključavanje koljena."
+        ],
+        "cues": [
+          "Nagni se, ne zgrbi se"
+        ]
+      },
+      "sk": {
+        "name": "Standing Hamstring Stretch",
+        "aliases": [
+          "Natiahnutie zadných stehien v stoji",
+          "Natiahnutie zadnej strany stehien"
+        ],
+        "setup": [
+          "Polož jednu pätu na nízky schod s vystretou nohou.",
+          "Postav sa vzpriamene s rukami na bokoch."
+        ],
+        "execution": [
+          "Predkloň sa v bedrách, kým nepocítiš natiahnutie za stehnom.",
+          "Vydrž a potom vymeň strany."
+        ],
+        "mistakes": [
+          "Zaoblený chrbát kvôli väčšiemu dosahu.",
+          "Koleno zamknuté nadoraz."
+        ],
+        "cues": [
+          "Predkloň sa, nezhrb sa"
+        ]
+      },
+      "fi": {
+        "name": "Standing Hamstring Stretch",
+        "aliases": [
+          "Takareisien venytys seisten"
+        ],
+        "setup": [
+          "Aseta toinen kantapää matalalle askelmalle jalka suorana.",
+          "Seiso pystyssä kädet lantiolla."
+        ],
+        "execution": [
+          "Taivu lantiosta eteen, kunnes tunnet venytyksen reiden takana.",
+          "Pysy asennossa ja vaihda sitten puolta."
+        ],
+        "mistakes": [
+          "Selän pyöristäminen pidemmälle ylettämiseksi.",
+          "Polven lukitseminen voimalla."
+        ],
+        "cues": [
+          "Taivu lantiosta, älä lysähdä"
+        ]
+      },
+      "hi": {
+        "name": "Standing Hamstring Stretch",
+        "aliases": [],
+        "setup": [
+          "एक एड़ी को नीची सीढ़ी पर रखें, पैर सीधा।",
+          "हाथ कूल्हों पर रखकर सीधे खड़े हों।"
+        ],
+        "execution": [
+          "कूल्हों से तब तक आगे झुकें जब तक जांघ के पीछे खिंचाव न लगे।",
+          "थामें, फिर तरफ़ बदलें।"
+        ],
+        "mistakes": [
+          "और आगे पहुंचने के लिए पीठ गोल करना।",
+          "घुटने को ज़ोर से लॉक करना।"
+        ],
+        "cues": [
+          "झुकें, ढहें नहीं"
+        ]
+      },
+      "ms": {
+        "name": "Standing Hamstring Stretch",
+        "aliases": [],
+        "setup": [
+          "Letakkan satu tumit pada tangga rendah dengan kaki lurus.",
+          "Berdiri tegak dengan tangan pada pinggul."
+        ],
+        "execution": [
+          "Bongkok ke hadapan dari pinggul sehingga anda rasa regangan di belakang paha.",
+          "Tahan, kemudian tukar sisi."
+        ],
+        "mistakes": [
+          "Membulatkan belakang untuk mencapai lebih jauh.",
+          "Mengunci lutut dengan kuat."
+        ],
+        "cues": [
+          "Bongkok, jangan melorot"
         ]
       }
     }
@@ -2950,6 +3686,187 @@
         "cues": [
           "Lélegezz a hátadba"
         ]
+      },
+      "zh-Hans": {
+        "name": "Child's Pose",
+        "aliases": [
+          "Child Pose",
+          "婴儿式",
+          "孩童式"
+        ],
+        "setup": [
+          "跪下，大脚趾并拢，膝盖分开。",
+          "向后坐向脚跟。"
+        ],
+        "execution": [
+          "双手向前走出去，让胸口向地面放松下沉。",
+          "缓慢地把呼吸送向背部。"
+        ],
+        "mistakes": [
+          "硬把髋部往下压。",
+          "憋气。"
+        ],
+        "cues": [
+          "把呼吸送向背部"
+        ]
+      },
+      "ru": {
+        "name": "Child's Pose",
+        "aliases": [
+          "Child Pose",
+          "Поза ребёнка",
+          "Баласана"
+        ],
+        "setup": [
+          "Встань на колени, большие пальцы стоп вместе, колени врозь.",
+          "Сядь назад к пяткам."
+        ],
+        "execution": [
+          "Отведи руки вперёд и опусти грудь к полу.",
+          "Медленно дыши в спину."
+        ],
+        "mistakes": [
+          "Попытка с силой прижать таз вниз.",
+          "Задержка дыхания."
+        ],
+        "cues": [
+          "Дыши в спину"
+        ]
+      },
+      "ca": {
+        "name": "Child's Pose",
+        "aliases": [
+          "Child Pose",
+          "Postura de l'infant",
+          "Postura del nen"
+        ],
+        "setup": [
+          "Posa't de genolls amb els dits grossos dels peus junts i els genolls separats.",
+          "Seu enrere cap als talons."
+        ],
+        "execution": [
+          "Avança les mans i deixa caure el pit cap a terra.",
+          "Respira lentament cap a l'esquena."
+        ],
+        "mistakes": [
+          "Forçar els malucs cap avall.",
+          "Aguantar la respiració."
+        ],
+        "cues": [
+          "Respira cap a l'esquena"
+        ]
+      },
+      "hr": {
+        "name": "Child's Pose",
+        "aliases": [
+          "Child Pose",
+          "Dječji položaj",
+          "Položaj djeteta"
+        ],
+        "setup": [
+          "Klekni sa spojenim palčevima stopala i razmaknutim koljenima.",
+          "Sjedni unatrag prema petama."
+        ],
+        "execution": [
+          "Pomakni ruke naprijed i spusti prsa prema podu.",
+          "Polako diši u leđa."
+        ],
+        "mistakes": [
+          "Forsiranje kukova prema dolje.",
+          "Zadržavanje daha."
+        ],
+        "cues": [
+          "Diši u leđa"
+        ]
+      },
+      "sk": {
+        "name": "Child's Pose",
+        "aliases": [
+          "Child Pose",
+          "Poloha dieťaťa",
+          "Balásana"
+        ],
+        "setup": [
+          "Kľakni si s veľkými prstami na nohách k sebe a kolenami od seba.",
+          "Sadni si dozadu k pätám."
+        ],
+        "execution": [
+          "Prejdi rukami dopredu a nechaj hruď klesnúť k zemi.",
+          "Pomaly dýchaj do chrbta."
+        ],
+        "mistakes": [
+          "Nútenie bokov dole.",
+          "Zadržiavanie dychu."
+        ],
+        "cues": [
+          "Dýchaj do chrbta"
+        ]
+      },
+      "fi": {
+        "name": "Child's Pose",
+        "aliases": [
+          "Child Pose",
+          "Lapsen asento"
+        ],
+        "setup": [
+          "Polvistu isovarpaat yhdessä ja polvet erillään.",
+          "Istu taakse kohti kantapäitä."
+        ],
+        "execution": [
+          "Kävele kädet eteen ja lepuuta rintaa kohti lattiaa.",
+          "Hengitä hitaasti selkääsi."
+        ],
+        "mistakes": [
+          "Lantion pakottaminen alas.",
+          "Hengityksen pidättäminen."
+        ],
+        "cues": [
+          "Hengitä selkään"
+        ]
+      },
+      "hi": {
+        "name": "Child's Pose",
+        "aliases": [
+          "Child Pose",
+          "बालासन",
+          "चाइल्ड पोज़"
+        ],
+        "setup": [
+          "घुटनों के बल बैठें, बड़े अंगूठे साथ और घुटने अलग।",
+          "एड़ियों की ओर पीछे बैठें।"
+        ],
+        "execution": [
+          "हाथों को आगे चलाएं और छाती को फ़र्श की ओर टिकाएं।",
+          "पीठ में धीरे-धीरे सांस लें।"
+        ],
+        "mistakes": [
+          "कूल्हों को ज़बरदस्ती नीचे दबाना।",
+          "सांस रोकना।"
+        ],
+        "cues": [
+          "पीठ में सांस लें"
+        ]
+      },
+      "ms": {
+        "name": "Child's Pose",
+        "aliases": [
+          "Child Pose"
+        ],
+        "setup": [
+          "Melutut dengan ibu jari kaki bersama dan lutut berjauhan.",
+          "Duduk ke belakang ke arah tumit."
+        ],
+        "execution": [
+          "Jalankan tangan ke hadapan dan sandarkan dada ke arah lantai.",
+          "Bernafas perlahan-lahan ke arah belakang."
+        ],
+        "mistakes": [
+          "Memaksa pinggul ke bawah.",
+          "Menahan nafas."
+        ],
+        "cues": [
+          "Bernafas ke arah belakang"
+        ]
       }
     }
   },
@@ -3518,6 +4435,179 @@
         ],
         "cues": [
           "Hosszú kitörés, nagy nyújtás"
+        ]
+      },
+      "zh-Hans": {
+        "name": "World's Greatest Stretch",
+        "aliases": [
+          "世界最伟大拉伸",
+          "最强拉伸"
+        ],
+        "setup": [
+          "迈出一大步成长弓步，后侧膝盖伸直。",
+          "双手都放在前脚内侧的地面上。"
+        ],
+        "execution": [
+          "让内侧的肘部向前脚脚弓下沉。",
+          "转动身体，把那只手臂伸向天花板。",
+          "手放回，伸直前腿拉伸腘绳肌，然后换边。"
+        ],
+        "mistakes": [
+          "各个姿势匆匆带过。",
+          "让后侧膝盖弯曲。"
+        ],
+        "cues": [
+          "弓步要长，伸展要大"
+        ]
+      },
+      "ru": {
+        "name": "World's Greatest Stretch",
+        "aliases": [
+          "Лучшая растяжка в мире",
+          "Выпад с разворотом"
+        ],
+        "setup": [
+          "Сделай шаг в длинный выпад, заднее колено прямое.",
+          "Поставь обе ладони на пол внутри передней стопы."
+        ],
+        "execution": [
+          "Опусти внутренний локоть к своду передней стопы.",
+          "Развернись и вытяни эту руку к потолку.",
+          "Верни ладонь, выпрями переднюю ногу для растяжения бицепса бедра, затем смени сторону."
+        ],
+        "mistakes": [
+          "Спешка при смене положений.",
+          "Заднее колено сгибается."
+        ],
+        "cues": [
+          "Длинный выпад, большой разворот"
+        ]
+      },
+      "ca": {
+        "name": "World's Greatest Stretch",
+        "aliases": [
+          "El millor estirament del món"
+        ],
+        "setup": [
+          "Fes una gambada llarga amb el genoll de darrere estirat.",
+          "Posa les dues mans a terra, a dins del peu davanter."
+        ],
+        "execution": [
+          "Baixa el colze interior cap a la part interna del peu davanter.",
+          "Gira i estira aquest braç cap al sostre.",
+          "Torna la mà, estira la cama davantera per estirar l'isquiotibial i canvia de costat."
+        ],
+        "mistakes": [
+          "Passar de pressa per les posicions.",
+          "Deixar que el genoll de darrere es doblegui."
+        ],
+        "cues": [
+          "Gambada llarga, braç ben amunt"
+        ]
+      },
+      "hr": {
+        "name": "World's Greatest Stretch",
+        "aliases": [
+          "Najbolje istezanje na svijetu"
+        ],
+        "setup": [
+          "Iskorači u dugi iskorak s ispruženim stražnjim koljenom.",
+          "Postavi oba dlana na pod unutar prednjeg stopala."
+        ],
+        "execution": [
+          "Spusti unutarnji lakat prema svodu prednjeg stopala.",
+          "Zarotiraj se i ispruži tu ruku prema stropu.",
+          "Vrati šaku, ispruži prednju nogu da istegneš stražnju ložu, zatim zamijeni stranu."
+        ],
+        "mistakes": [
+          "Žurba kroz položaje.",
+          "Savijanje stražnjeg koljena."
+        ],
+        "cues": [
+          "Dugi iskorak, veliki zamah"
+        ]
+      },
+      "sk": {
+        "name": "World's Greatest Stretch",
+        "aliases": [
+          "Najlepší strečing na svete",
+          "Výpad s rotáciou"
+        ],
+        "setup": [
+          "Vykroč do dlhého výpadu so zadným kolenom vystretým.",
+          "Polož obe ruky na zem vedľa prednej nohy."
+        ],
+        "execution": [
+          "Spusti vnútorný lakeť k priehlavku prednej nohy.",
+          "Otoč sa a natiahni túto ruku ku stropu.",
+          "Vráť ruku, vystri prednú nohu na natiahnutie zadného stehna a vymeň strany."
+        ],
+        "mistakes": [
+          "Príliš rýchle prechody medzi polohami.",
+          "Pokrčenie zadného kolena."
+        ],
+        "cues": [
+          "Dlhý výpad, veľký dosah"
+        ]
+      },
+      "fi": {
+        "name": "World's Greatest Stretch",
+        "aliases": [],
+        "setup": [
+          "Astu pitkään askelkyykkyyn takapolvi suorana.",
+          "Aseta molemmat kädet lattialle etujalan sisäpuolelle."
+        ],
+        "execution": [
+          "Laske sisäpuolinen kyynärpää kohti etujalan jalkaholvia.",
+          "Kierrä ja ojenna se käsi kohti kattoa.",
+          "Palauta käsi, suorista etujalka venyttääksesi takareisi ja vaihda sitten puolta."
+        ],
+        "mistakes": [
+          "Asentojen läpi kiirehtiminen.",
+          "Takapolven antaminen taipua."
+        ],
+        "cues": [
+          "Pitkä askel, iso ojennus"
+        ]
+      },
+      "hi": {
+        "name": "World's Greatest Stretch",
+        "aliases": [],
+        "setup": [
+          "पीछे का घुटना सीधा रखकर लंबे लंज में कदम रखें।",
+          "दोनों हाथ आगे वाले पैर के अंदर की ओर फ़र्श पर रखें।"
+        ],
+        "execution": [
+          "अंदर वाली कोहनी को आगे वाले पैर के अंदरूनी किनारे की ओर नीचे लाएं।",
+          "घूमें और उस बांह को छत की ओर फैलाएं।",
+          "हाथ वापस रखें, हैमस्ट्रिंग को खींचने के लिए आगे का पैर सीधा करें, फिर तरफ़ बदलें।"
+        ],
+        "mistakes": [
+          "स्थितियों से जल्दबाज़ी में गुज़रना।",
+          "पीछे के घुटने को मुड़ने देना।"
+        ],
+        "cues": [
+          "लंबा लंज, बड़ा फैलाव"
+        ]
+      },
+      "ms": {
+        "name": "World's Greatest Stretch",
+        "aliases": [],
+        "setup": [
+          "Langkah ke dalam lunge yang panjang dengan lutut belakang lurus.",
+          "Letakkan kedua-dua tangan di lantai di dalam kaki hadapan."
+        ],
+        "execution": [
+          "Jatuhkan siku dalam ke arah lengkung kaki hadapan.",
+          "Putar dan hulurkan lengan itu ke siling.",
+          "Kembalikan tangan, luruskan kaki hadapan untuk meregang hamstring, kemudian tukar sisi."
+        ],
+        "mistakes": [
+          "Tergesa-gesa melalui kedudukan.",
+          "Membiarkan lutut belakang bengkok."
+        ],
+        "cues": [
+          "Lunge panjang, hulur besar"
         ]
       }
     }
@@ -4104,6 +5194,189 @@
         "cues": [
           "Ülj magasan, csípőből dőlj"
         ]
+      },
+      "zh-Hans": {
+        "name": "Butterfly Stretch",
+        "aliases": [
+          "Seated Groin Stretch",
+          "蝴蝶式拉伸",
+          "坐姿腹股沟拉伸",
+          "蝴蝶坐"
+        ],
+        "setup": [
+          "坐下，两脚脚掌相对贴紧，膝盖向外打开。",
+          "用双手握住双脚。"
+        ],
+        "execution": [
+          "坐直，从髋部轻轻前倾。",
+          "保持并呼吸。"
+        ],
+        "mistakes": [
+          "背部弓起。",
+          "用力把膝盖往下压。"
+        ],
+        "cues": [
+          "坐直，从髋部前倾"
+        ]
+      },
+      "ru": {
+        "name": "Butterfly Stretch",
+        "aliases": [
+          "Seated Groin Stretch",
+          "Бабочка",
+          "Растяжка бабочка"
+        ],
+        "setup": [
+          "Сядь, подошвы стоп вместе, колени разведены.",
+          "Держи стопы руками."
+        ],
+        "execution": [
+          "Сиди прямо и мягко наклоняйся вперёд от таза.",
+          "Удерживай и дыши."
+        ],
+        "mistakes": [
+          "Округление спины.",
+          "Сильное давление на колени."
+        ],
+        "cues": [
+          "Сиди прямо, наклон от таза"
+        ]
+      },
+      "ca": {
+        "name": "Butterfly Stretch",
+        "aliases": [
+          "Seated Groin Stretch",
+          "Estirament de papallona",
+          "Papallona asseguda"
+        ],
+        "setup": [
+          "Seu amb les plantes dels peus juntes i els genolls cap enfora.",
+          "Agafa els peus amb les mans."
+        ],
+        "execution": [
+          "Seu amb l'esquena recta i inclina't suaument endavant des dels malucs.",
+          "Aguanta i respira."
+        ],
+        "mistakes": [
+          "Arrodonir l'esquena.",
+          "Empènyer els genolls cap avall amb força."
+        ],
+        "cues": [
+          "Esquena recta, inclina't pels malucs"
+        ]
+      },
+      "hr": {
+        "name": "Butterfly Stretch",
+        "aliases": [
+          "Seated Groin Stretch",
+          "Leptir istezanje",
+          "Istezanje prepona sjedeći"
+        ],
+        "setup": [
+          "Sjedni sa spojenim tabanima i koljenima koja padaju prema van.",
+          "Drži stopala rukama."
+        ],
+        "execution": [
+          "Sjedni uspravno i nježno se nagni naprijed iz kukova.",
+          "Drži i diši."
+        ],
+        "mistakes": [
+          "Zaobljavanje leđa.",
+          "Snažno guranje koljena prema dolje."
+        ],
+        "cues": [
+          "Uspravno, naginji se iz kukova"
+        ]
+      },
+      "sk": {
+        "name": "Butterfly Stretch",
+        "aliases": [
+          "Seated Groin Stretch",
+          "Motýlik",
+          "Natiahnutie slabín v sede"
+        ],
+        "setup": [
+          "Sadni si s podrážkami chodidiel k sebe a kolenami padajúcimi von.",
+          "Chyť chodidlá rukami."
+        ],
+        "execution": [
+          "Sadni si vzpriamene a jemne sa predkloň v bedrách.",
+          "Vydrž a dýchaj."
+        ],
+        "mistakes": [
+          "Zaoblený chrbát.",
+          "Silné tlačenie kolien dole."
+        ],
+        "cues": [
+          "Vzpriamene, predklon v bedrách"
+        ]
+      },
+      "fi": {
+        "name": "Butterfly Stretch",
+        "aliases": [
+          "Seated Groin Stretch",
+          "Perhosvenytys"
+        ],
+        "setup": [
+          "Istu jalkapohjat yhdessä ja polvet sivuille pudoten.",
+          "Pidä jalkateristä kiinni käsillä."
+        ],
+        "execution": [
+          "Istu pitkänä ja kallistu varovasti eteen lantiosta.",
+          "Pysy asennossa ja hengitä."
+        ],
+        "mistakes": [
+          "Selän pyöristäminen.",
+          "Polvien painaminen voimalla alas."
+        ],
+        "cues": [
+          "Istu pitkänä, kallistu lantiosta"
+        ]
+      },
+      "hi": {
+        "name": "Butterfly Stretch",
+        "aliases": [
+          "Seated Groin Stretch",
+          "तितली आसन",
+          "बटरफ़्लाई स्ट्रेच"
+        ],
+        "setup": [
+          "तलवे आपस में जोड़कर बैठें, घुटने बाहर की ओर।",
+          "पैरों को हाथों से पकड़ें।"
+        ],
+        "execution": [
+          "सीधे बैठें और कूल्हों से धीरे से आगे झुकें।",
+          "थामें और सांस लें।"
+        ],
+        "mistakes": [
+          "पीठ गोल करना।",
+          "घुटनों को ज़ोर से नीचे दबाना।"
+        ],
+        "cues": [
+          "सीधे बैठें, कूल्हों से झुकें"
+        ]
+      },
+      "ms": {
+        "name": "Butterfly Stretch",
+        "aliases": [
+          "Seated Groin Stretch",
+          "Regangan kupu-kupu"
+        ],
+        "setup": [
+          "Duduk dengan tapak kaki bersama dan lutut jatuh ke luar.",
+          "Pegang kaki dengan tangan."
+        ],
+        "execution": [
+          "Duduk tegak dan condong perlahan-lahan ke hadapan dari pinggul.",
+          "Tahan dan bernafas."
+        ],
+        "mistakes": [
+          "Membulatkan belakang.",
+          "Menolak lutut ke bawah dengan kuat."
+        ],
+        "cues": [
+          "Duduk tegak, condong dari pinggul"
+        ]
       }
     }
   },
@@ -4681,6 +5954,185 @@
         "cues": [
           "Finoman fordulj el"
         ]
+      },
+      "zh-Hans": {
+        "name": "Doorway Chest Stretch",
+        "aliases": [
+          "Doorway Pec Stretch",
+          "门框胸肌拉伸",
+          "门框拉伸"
+        ],
+        "setup": [
+          "站在门框里，把前臂放在门框上，肘部与肩同高。",
+          "同侧的脚向门内迈一步。"
+        ],
+        "execution": [
+          "胸口轻轻向另一侧转开，直到胸部有拉伸感。",
+          "保持，然后换边。"
+        ],
+        "mistakes": [
+          "顶着肩前侧的疼痛继续用力。",
+          "耸肩。"
+        ],
+        "cues": [
+          "轻轻转开"
+        ]
+      },
+      "ru": {
+        "name": "Doorway Chest Stretch",
+        "aliases": [
+          "Doorway Pec Stretch",
+          "Растяжка грудных в дверном проёме",
+          "Растяжка груди у косяка"
+        ],
+        "setup": [
+          "Встань в дверном проёме и положи предплечье на косяк, локоть на уровне плеча.",
+          "Сделай шаг вперёд ногой с той же стороны."
+        ],
+        "execution": [
+          "Мягко поверни грудь в сторону от косяка, пока не почувствуешь растяжение груди.",
+          "Удерживай, затем смени сторону."
+        ],
+        "mistakes": [
+          "Давление через боль в передней части плеча.",
+          "Подъём плеч к ушам."
+        ],
+        "cues": [
+          "Мягкий разворот"
+        ]
+      },
+      "ca": {
+        "name": "Doorway Chest Stretch",
+        "aliases": [
+          "Doorway Pec Stretch",
+          "Estirament del pit a la porta",
+          "Estirament de pectoral a la porta"
+        ],
+        "setup": [
+          "Posa't sota el marc d'una porta i recolza l'avantbraç al marc amb el colze a l'altura de l'espatlla.",
+          "Fes un pas endavant amb el peu del mateix costat."
+        ],
+        "execution": [
+          "Gira el pit suaument cap a l'altre costat fins que notis un estirament al pit.",
+          "Aguanta i canvia de costat."
+        ],
+        "mistakes": [
+          "Forçar fins al dolor a la part davantera de l'espatlla.",
+          "Encongir les espatlles."
+        ],
+        "cues": [
+          "Gir suau cap a fora"
+        ]
+      },
+      "hr": {
+        "name": "Doorway Chest Stretch",
+        "aliases": [
+          "Doorway Pec Stretch",
+          "Istezanje prsa na dovratku"
+        ],
+        "setup": [
+          "Stani na vrata i osloni podlakticu na okvir s laktom u visini ramena.",
+          "Iskorači istoimenim stopalom kroz vrata."
+        ],
+        "execution": [
+          "Nježno okreni prsa od okvira dok ne osjetiš istezanje u prsima.",
+          "Drži, zatim zamijeni stranu."
+        ],
+        "mistakes": [
+          "Tjeranje u bol na prednjoj strani ramena.",
+          "Podizanje ramena."
+        ],
+        "cues": [
+          "Nježno okreni od okvira"
+        ]
+      },
+      "sk": {
+        "name": "Doorway Chest Stretch",
+        "aliases": [
+          "Doorway Pec Stretch",
+          "Natiahnutie prsných svalov vo dverách",
+          "Natiahnutie hrude o zárubňu"
+        ],
+        "setup": [
+          "Postav sa do dverí a opri predlaktie o rám s lakťom vo výške ramena.",
+          "Vykroč dopredu nohou na tej istej strane."
+        ],
+        "execution": [
+          "Jemne otáčaj hruď preč, kým nepocítiš natiahnutie v hrudi.",
+          "Vydrž a potom vymeň strany."
+        ],
+        "mistakes": [
+          "Tlačenie do bolesti na prednej strane ramena.",
+          "Krčenie ramien."
+        ],
+        "cues": [
+          "Jemne sa otoč preč"
+        ]
+      },
+      "fi": {
+        "name": "Doorway Chest Stretch",
+        "aliases": [
+          "Doorway Pec Stretch",
+          "Rinnan venytys ovenkarmissa"
+        ],
+        "setup": [
+          "Seiso ovenkarmissa ja aseta kyynärvarsi karmia vasten kyynärpää olkapään korkeudella.",
+          "Astu läpi samanpuoleisella jalalla."
+        ],
+        "execution": [
+          "Käännä rintaa varovasti poispäin, kunnes tunnet venytyksen rinnassa.",
+          "Pysy asennossa ja vaihda sitten puolta."
+        ],
+        "mistakes": [
+          "Painaminen kipuun olkapään etuosassa.",
+          "Hartioiden kohauttaminen."
+        ],
+        "cues": [
+          "Hellä käännös poispäin"
+        ]
+      },
+      "hi": {
+        "name": "Doorway Chest Stretch",
+        "aliases": [
+          "Doorway Pec Stretch"
+        ],
+        "setup": [
+          "दरवाज़े में खड़े हों और फ़ोरआर्म को चौखट पर रखें, कोहनी कंधे की ऊंचाई पर।",
+          "उसी तरफ़ का पैर आगे बढ़ाएं।"
+        ],
+        "execution": [
+          "छाती को धीरे से दूर घुमाएं जब तक छाती में खिंचाव न लगे।",
+          "थामें, फिर तरफ़ बदलें।"
+        ],
+        "mistakes": [
+          "कंधे के अगले हिस्से में दर्द होने तक दबाव देना।",
+          "कंधे उचकाना।"
+        ],
+        "cues": [
+          "धीरे से दूर घुमाएं"
+        ]
+      },
+      "ms": {
+        "name": "Doorway Chest Stretch",
+        "aliases": [
+          "Doorway Pec Stretch",
+          "Regangan dada di pintu"
+        ],
+        "setup": [
+          "Berdiri di ambang pintu dan letakkan lengan bawah pada bingkai dengan siku pada paras bahu.",
+          "Langkah melaluinya dengan kaki di sisi yang sama."
+        ],
+        "execution": [
+          "Putar dada perlahan-lahan menjauh sehingga anda rasa regangan pada dada.",
+          "Tahan, kemudian tukar sisi."
+        ],
+        "mistakes": [
+          "Menolak sehingga sakit di bahagian depan bahu.",
+          "Mengangkat bahu."
+        ],
+        "cues": [
+          "Putar dengan lembut"
+        ]
       }
     }
   },
@@ -5227,6 +6679,174 @@
         ],
         "cues": [
           "Egyenes törzs, farizom be"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Couch Stretch",
+        "aliases": [
+          "沙发拉伸",
+          "靠墙股四头肌拉伸"
+        ],
+        "setup": [
+          "背对墙或沙发跪下，把一侧小腿向上靠在上面。",
+          "另一只脚向前迈，成半跪姿。"
+        ],
+        "execution": [
+          "把躯干立直，夹紧后侧的臀部。",
+          "保持，然后换边。"
+        ],
+        "mistakes": [
+          "下背反弓。",
+          "硬撑进一个连呼吸都不顺的姿势。"
+        ],
+        "cues": [
+          "躯干挺直，臀部发力"
+        ]
+      },
+      "ru": {
+        "name": "Couch Stretch",
+        "aliases": [
+          "Растяжка у дивана",
+          "Растяжка квадрицепса у стены"
+        ],
+        "setup": [
+          "Встань на колени спиной к стене или дивану и прижми голень одной ноги к ним.",
+          "Вторую стопу выведи вперёд в положение на одном колене."
+        ],
+        "execution": [
+          "Выпрями корпус и сожми ягодицу задней ноги.",
+          "Удерживай, затем смени сторону."
+        ],
+        "mistakes": [
+          "Прогиб поясницы.",
+          "Слишком глубокое положение, в котором трудно дышать."
+        ],
+        "cues": [
+          "Корпус прямо, ягодица включена"
+        ]
+      },
+      "ca": {
+        "name": "Couch Stretch",
+        "aliases": [
+          "Estirament contra el sofà",
+          "Estirament de quàdriceps contra la paret"
+        ],
+        "setup": [
+          "Posa't de genolls d'esquena a una paret o a un sofà i fes pujar una canyella contra ella.",
+          "Porta l'altre peu endavant en una posició de mig genoll."
+        ],
+        "execution": [
+          "Posa el tronc dret i contrau el gluti de darrere.",
+          "Aguanta i canvia de costat."
+        ],
+        "mistakes": [
+          "Arquejar la zona lumbar.",
+          "Forçar una posició en què no pots respirar."
+        ],
+        "cues": [
+          "Tronc dret, gluti contret"
+        ]
+      },
+      "hr": {
+        "name": "Couch Stretch",
+        "aliases": [
+          "Istezanje uz kauč"
+        ],
+        "setup": [
+          "Klekni leđima prema zidu ili kauču i prisloni jednu potkoljenicu uz njega.",
+          "Postavi drugo stopalo naprijed u polu-klečeći položaj."
+        ],
+        "execution": [
+          "Uspravi trup i stisni stražnjicu stražnje noge.",
+          "Drži, zatim zamijeni stranu."
+        ],
+        "mistakes": [
+          "Izvijanje donjeg dijela leđa.",
+          "Forsiranje u položaj u kojem ne možeš disati."
+        ],
+        "cues": [
+          "Uspravan trup, stisnuta stražnjica"
+        ]
+      },
+      "sk": {
+        "name": "Couch Stretch",
+        "aliases": [
+          "Natiahnutie pri gauči",
+          "Natiahnutie kvadricepsu pri stene"
+        ],
+        "setup": [
+          "Kľakni si chrbtom k stene alebo gauču a posuň jedno predkolenie po nej nahor.",
+          "Druhú nohu priveď dopredu do polokľaku."
+        ],
+        "execution": [
+          "Vzpriam trup a zatni sedací sval zadnej nohy.",
+          "Vydrž a potom vymeň strany."
+        ],
+        "mistakes": [
+          "Prehnutie spodného chrbta.",
+          "Nútenie do polohy, v ktorej sa nedá dýchať."
+        ],
+        "cues": [
+          "Vzpriamený trup, zadok zatnutý"
+        ]
+      },
+      "fi": {
+        "name": "Couch Stretch",
+        "aliases": [
+          "Sohvavenytys"
+        ],
+        "setup": [
+          "Polvistu selkä seinää tai sohvaa kohti ja liu'uta toinen sääri sitä vasten ylös.",
+          "Tuo toinen jalkaterä eteen niin, että toinen polvi jää lattialle."
+        ],
+        "execution": [
+          "Nosta ylävartalo pystyyn ja purista takana olevaa pakaraa.",
+          "Pysy asennossa ja vaihda sitten puolta."
+        ],
+        "mistakes": [
+          "Alaselän notkistaminen.",
+          "Pakottaminen asentoon, jossa et pysty hengittämään."
+        ],
+        "cues": [
+          "Pitkä vartalo, pakara kireänä"
+        ]
+      },
+      "hi": {
+        "name": "Couch Stretch",
+        "aliases": [],
+        "setup": [
+          "दीवार या सोफ़े की ओर पीठ करके घुटनों के बल बैठें और एक पिंडली को उससे सटाकर ऊपर सरकाएं।",
+          "दूसरा पैर आगे लाकर आधे घुटने की स्थिति में आएं।"
+        ],
+        "execution": [
+          "धड़ को सीधा उठाएं और पीछे वाला ग्लूट भींचें।",
+          "थामें, फिर तरफ़ बदलें।"
+        ],
+        "mistakes": [
+          "पीठ के निचले हिस्से को मोड़ना।",
+          "ऐसी स्थिति में खुद को धकेलना जिसमें सांस न ली जा सके।"
+        ],
+        "cues": [
+          "सीधा धड़, ग्लूट कसा"
+        ]
+      },
+      "ms": {
+        "name": "Couch Stretch",
+        "aliases": [],
+        "setup": [
+          "Melutut dengan belakang menghadap dinding atau sofa dan gelongsorkan satu tulang kering ke atasnya.",
+          "Bawa kaki yang lain ke hadapan dalam kedudukan separuh melutut."
+        ],
+        "execution": [
+          "Angkat batang tubuh tegak dan ketatkan glute belakang.",
+          "Tahan, kemudian tukar sisi."
+        ],
+        "mistakes": [
+          "Melengkungkan belakang bawah.",
+          "Memaksa diri ke kedudukan yang menyukarkan anda bernafas."
+        ],
+        "cues": [
+          "Batang tubuh tegak, glute aktif"
         ]
       }
     }
@@ -5803,6 +7423,187 @@
         ],
         "cues": [
           "Sarok lent"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Wall Calf Stretch",
+        "aliases": [
+          "Standing Calf Stretch",
+          "扶墙小腿拉伸",
+          "站姿小腿拉伸"
+        ],
+        "setup": [
+          "双手扶墙，一只脚向后迈。",
+          "后侧腿保持伸直，脚跟踩实。"
+        ],
+        "execution": [
+          "让髋部向墙靠近，直到小腿有拉伸感。",
+          "保持，然后换边。"
+        ],
+        "mistakes": [
+          "后脚脚跟抬起。",
+          "后脚向外转。"
+        ],
+        "cues": [
+          "脚跟踩实"
+        ]
+      },
+      "ru": {
+        "name": "Wall Calf Stretch",
+        "aliases": [
+          "Standing Calf Stretch",
+          "Растяжка икр у стены",
+          "Растяжка икроножных"
+        ],
+        "setup": [
+          "Упрись ладонями в стену и отведи одну стопу назад.",
+          "Держи заднюю ногу прямой, пятка прижата."
+        ],
+        "execution": [
+          "Подавай таз к стене, пока не почувствуешь растяжение икры.",
+          "Удерживай, затем смени сторону."
+        ],
+        "mistakes": [
+          "Отрыв задней пятки.",
+          "Разворот задней стопы наружу."
+        ],
+        "cues": [
+          "Пятка прижата"
+        ]
+      },
+      "ca": {
+        "name": "Wall Calf Stretch",
+        "aliases": [
+          "Standing Calf Stretch",
+          "Estirament de bessons a la paret",
+          "Estirament de bessons dempeus"
+        ],
+        "setup": [
+          "Posa les mans a una paret i fes un pas enrere amb un peu.",
+          "Mantén la cama de darrere estirada i el taló avall."
+        ],
+        "execution": [
+          "Porta els malucs cap a la paret fins que notis un estirament al bessó.",
+          "Aguanta i canvia de costat."
+        ],
+        "mistakes": [
+          "Aixecar el taló de darrere.",
+          "Girar el peu de darrere cap enfora."
+        ],
+        "cues": [
+          "Taló avall"
+        ]
+      },
+      "hr": {
+        "name": "Wall Calf Stretch",
+        "aliases": [
+          "Standing Calf Stretch",
+          "Istezanje listova uz zid"
+        ],
+        "setup": [
+          "Postavi dlanove na zid i odmakni jedno stopalo unatrag.",
+          "Drži stražnju nogu ispruženom i petu dolje."
+        ],
+        "execution": [
+          "Nagni kukove prema zidu dok ne osjetiš istezanje u listu.",
+          "Drži, zatim zamijeni stranu."
+        ],
+        "mistakes": [
+          "Podizanje stražnje pete.",
+          "Okretanje stražnjeg stopala prema van."
+        ],
+        "cues": [
+          "Peta dolje"
+        ]
+      },
+      "sk": {
+        "name": "Wall Calf Stretch",
+        "aliases": [
+          "Standing Calf Stretch",
+          "Natiahnutie lýtok o stenu",
+          "Natiahnutie lýtka v stoji"
+        ],
+        "setup": [
+          "Polož ruky na stenu a vykroč jednou nohou dozadu.",
+          "Zadnú nohu drž rovnú a pätu dole."
+        ],
+        "execution": [
+          "Nakláňaj boky k stene, kým nepocítiš natiahnutie v lýtku.",
+          "Vydrž a potom vymeň strany."
+        ],
+        "mistakes": [
+          "Zdvíhanie zadnej päty.",
+          "Otáčanie zadného chodidla von."
+        ],
+        "cues": [
+          "Päta dole"
+        ]
+      },
+      "fi": {
+        "name": "Wall Calf Stretch",
+        "aliases": [
+          "Standing Calf Stretch",
+          "Pohjevenytys seinää vasten",
+          "Pohkeiden venytys seisten"
+        ],
+        "setup": [
+          "Aseta kädet seinää vasten ja astu toinen jalka taakse.",
+          "Pidä takajalka suorana ja kantapää alhaalla."
+        ],
+        "execution": [
+          "Kallista lantiota kohti seinää, kunnes tunnet venytyksen pohkeessa.",
+          "Pysy asennossa ja vaihda sitten puolta."
+        ],
+        "mistakes": [
+          "Takakantapään nostaminen.",
+          "Takajalkaterän kääntäminen ulospäin."
+        ],
+        "cues": [
+          "Kantapää alas"
+        ]
+      },
+      "hi": {
+        "name": "Wall Calf Stretch",
+        "aliases": [
+          "Standing Calf Stretch",
+          "काफ़ स्ट्रेच"
+        ],
+        "setup": [
+          "हाथ दीवार पर रखें और एक पैर पीछे ले जाएं।",
+          "पीछे का पैर सीधा और एड़ी नीचे रखें।"
+        ],
+        "execution": [
+          "कूल्हों को दीवार की ओर झुकाएं जब तक पिंडली में खिंचाव न लगे।",
+          "थामें, फिर तरफ़ बदलें।"
+        ],
+        "mistakes": [
+          "पीछे की एड़ी उठाना।",
+          "पीछे के पंजे को बाहर घुमाना।"
+        ],
+        "cues": [
+          "एड़ी नीचे"
+        ]
+      },
+      "ms": {
+        "name": "Wall Calf Stretch",
+        "aliases": [
+          "Standing Calf Stretch",
+          "Regangan betis di dinding"
+        ],
+        "setup": [
+          "Letakkan tangan pada dinding dan langkah satu kaki ke belakang.",
+          "Pastikan kaki belakang lurus dan tumit ke bawah."
+        ],
+        "execution": [
+          "Condongkan pinggul ke arah dinding sehingga anda rasa regangan pada betis.",
+          "Tahan, kemudian tukar sisi."
+        ],
+        "mistakes": [
+          "Mengangkat tumit belakang.",
+          "Memusingkan kaki belakang ke luar."
+        ],
+        "cues": [
+          "Tumit ke bawah"
         ]
       }
     }
@@ -6384,6 +8185,185 @@
         "cues": [
           "Ülj magasan, forgass lassan"
         ]
+      },
+      "zh-Hans": {
+        "name": "90/90 Hip Switch",
+        "aliases": [
+          "90-90 Hip Stretch",
+          "90/90 髋部转换",
+          "90-90 髋部拉伸",
+          "髋部 90/90"
+        ],
+        "setup": [
+          "坐下，双膝都弯成 90 度，一条腿在身前，另一条腿在身侧。",
+          "坐直，需要的话双手撑在身后。"
+        ],
+        "execution": [
+          "双脚不离地，把双膝一起转向另一侧。",
+          "每个姿势都先坐直，再转回来。"
+        ],
+        "mistakes": [
+          "背部弓起。",
+          "快速甩动膝盖。"
+        ],
+        "cues": [
+          "坐直，缓慢转动"
+        ]
+      },
+      "ru": {
+        "name": "90/90 Hip Switch",
+        "aliases": [
+          "90-90 Hip Stretch",
+          "Переключение 90/90",
+          "Растяжка 90/90"
+        ],
+        "setup": [
+          "Сядь, оба колена согнуты на 90 градусов, одна нога впереди, другая сбоку.",
+          "Сиди прямо, при необходимости обопрись руками сзади."
+        ],
+        "execution": [
+          "Поверни оба колена на другую сторону, не отрывая стоп.",
+          "В каждом положении сиди прямо, прежде чем вернуться."
+        ],
+        "mistakes": [
+          "Округление спины.",
+          "Быстрое раскачивание коленями."
+        ],
+        "cues": [
+          "Сиди прямо, поворот медленно"
+        ]
+      },
+      "ca": {
+        "name": "90/90 Hip Switch",
+        "aliases": [
+          "90-90 Hip Stretch",
+          "Canvi de maluc 90/90",
+          "Rotació de maluc 90/90"
+        ],
+        "setup": [
+          "Seu amb els dos genolls doblegats a 90 graus, una cama davant teu i una cap al costat.",
+          "Seu amb l'esquena recta, amb les mans darrere teu si cal."
+        ],
+        "execution": [
+          "Gira els dos genolls cap a l'altre costat sense aixecar els peus.",
+          "Seu amb l'esquena recta en cada posició abans de tornar."
+        ],
+        "mistakes": [
+          "Arrodonir l'esquena.",
+          "Balancejar els genolls de pressa."
+        ],
+        "cues": [
+          "Esquena recta, gira lent"
+        ]
+      },
+      "hr": {
+        "name": "90/90 Hip Switch",
+        "aliases": [
+          "90-90 Hip Stretch",
+          "Izmjena kukova 90/90"
+        ],
+        "setup": [
+          "Sjedni s oba koljena savijena na 90 stupnjeva, jednom nogom ispred sebe i drugom sa strane.",
+          "Sjedni uspravno, po potrebi s rukama iza sebe."
+        ],
+        "execution": [
+          "Zarotiraj oba koljena na drugu stranu bez podizanja stopala.",
+          "Sjedni uspravno u svakom položaju prije povratka."
+        ],
+        "mistakes": [
+          "Zaobljavanje leđa.",
+          "Brzo zamahivanje koljenima."
+        ],
+        "cues": [
+          "Uspravno, polako rotiraj"
+        ]
+      },
+      "sk": {
+        "name": "90/90 Hip Switch",
+        "aliases": [
+          "90-90 Hip Stretch",
+          "Rotácia bedier 90/90",
+          "Sed 90/90"
+        ],
+        "setup": [
+          "Sadni si s oboma kolenami pokrčenými do 90 stupňov, jedna noha vpredu a druhá do strany.",
+          "Sadni si vzpriamene, v prípade potreby s rukami za sebou."
+        ],
+        "execution": [
+          "Otoč obe kolená na druhú stranu bez zdvíhania chodidiel.",
+          "V každej polohe zostaň vzpriamene, kým sa nevrátiš späť."
+        ],
+        "mistakes": [
+          "Zaoblený chrbát.",
+          "Rýchle hojdanie kolien."
+        ],
+        "cues": [
+          "Vzpriamene, otáčaj pomaly"
+        ]
+      },
+      "fi": {
+        "name": "90/90 Hip Switch",
+        "aliases": [
+          "90-90 Hip Stretch"
+        ],
+        "setup": [
+          "Istu molemmat polvet 90 asteen kulmassa, toinen jalka edessäsi ja toinen sivulla.",
+          "Istu pitkänä kädet tarvittaessa takanasi."
+        ],
+        "execution": [
+          "Kierrä molemmat polvet toiselle puolelle nostamatta jalkoja.",
+          "Istu pitkänä kummassakin asennossa ennen takaisin vaihtamista."
+        ],
+        "mistakes": [
+          "Selän pyöristäminen.",
+          "Polvien nopea heiluttaminen."
+        ],
+        "cues": [
+          "Istu pitkänä, kierrä hitaasti"
+        ]
+      },
+      "hi": {
+        "name": "90/90 Hip Switch",
+        "aliases": [
+          "90-90 Hip Stretch",
+          "90/90 हिप स्ट्रेच"
+        ],
+        "setup": [
+          "दोनों घुटने 90 डिग्री पर मोड़कर बैठें, एक पैर सामने और एक बगल में।",
+          "ज़रूरत हो तो हाथ पीछे टिकाकर सीधे बैठें।"
+        ],
+        "execution": [
+          "पैर उठाए बिना दोनों घुटनों को दूसरी तरफ़ घुमाएं।",
+          "वापस बदलने से पहले हर स्थिति में सीधे बैठें।"
+        ],
+        "mistakes": [
+          "पीठ गोल करना।",
+          "घुटनों को तेज़ी से झुलाना।"
+        ],
+        "cues": [
+          "सीधे बैठें, धीरे घुमाएं"
+        ]
+      },
+      "ms": {
+        "name": "90/90 Hip Switch",
+        "aliases": [
+          "90-90 Hip Stretch"
+        ],
+        "setup": [
+          "Duduk dengan kedua-dua lutut bengkok pada 90 darjah, satu kaki di hadapan anda dan satu lagi di sisi.",
+          "Duduk tegak dengan tangan di belakang jika perlu."
+        ],
+        "execution": [
+          "Putar kedua-dua lutut ke sisi yang lain tanpa mengangkat kaki.",
+          "Duduk tegak pada setiap kedudukan sebelum bertukar kembali."
+        ],
+        "mistakes": [
+          "Membulatkan belakang.",
+          "Mengayun lutut dengan laju."
+        ],
+        "cues": [
+          "Duduk tegak, putar perlahan"
+        ]
       }
     }
   },
@@ -6963,6 +8943,186 @@
         "cues": [
           "Térd lent, mellkas fordul"
         ]
+      },
+      "zh-Hans": {
+        "name": "Thoracic Open Book",
+        "aliases": [
+          "Open Book Stretch",
+          "胸椎开书",
+          "开书式拉伸",
+          "侧卧胸椎旋转"
+        ],
+        "setup": [
+          "侧卧，膝盖弯成 90 度，双臂向身前伸直。",
+          "双膝并拢，贴在地面上。"
+        ],
+        "execution": [
+          "把上侧的手臂向外横过身体打开，让胸口转向天花板。",
+          "慢慢回位并重复，然后换边。"
+        ],
+        "mistakes": [
+          "让膝盖抬起来。",
+          "硬把手臂压向地面。"
+        ],
+        "cues": [
+          "膝盖压住，胸口转开"
+        ]
+      },
+      "ru": {
+        "name": "Thoracic Open Book",
+        "aliases": [
+          "Open Book Stretch",
+          "Открытая книга",
+          "Разворот грудного отдела лёжа"
+        ],
+        "setup": [
+          "Ляг на бок, колени согнуты на 90 градусов, руки прямо перед собой.",
+          "Держи колени вместе на полу."
+        ],
+        "execution": [
+          "Раскрой верхнюю руку поперёк тела, поворачивая грудь к потолку.",
+          "Медленно вернись и повтори, затем смени сторону."
+        ],
+        "mistakes": [
+          "Колени отрываются.",
+          "Попытка с силой прижать руку к полу."
+        ],
+        "cues": [
+          "Колени внизу, грудь поворачивается"
+        ]
+      },
+      "ca": {
+        "name": "Thoracic Open Book",
+        "aliases": [
+          "Open Book Stretch",
+          "Llibre obert toràcic",
+          "Obertura de llibre"
+        ],
+        "setup": [
+          "Estira't de costat amb els genolls doblegats a 90 graus i els braços estirats davant.",
+          "Mantén els genolls junts a terra."
+        ],
+        "execution": [
+          "Obre el braç de dalt cap a l'altre costat, girant el pit cap al sostre.",
+          "Torna lentament i repeteix, i després canvia de costat."
+        ],
+        "mistakes": [
+          "Deixar que els genolls s'aixequin.",
+          "Forçar el braç fins a terra."
+        ],
+        "cues": [
+          "Genolls avall, el pit gira"
+        ]
+      },
+      "hr": {
+        "name": "Thoracic Open Book",
+        "aliases": [
+          "Open Book Stretch",
+          "Otvorena knjiga"
+        ],
+        "setup": [
+          "Lezi na bok s koljenima savijenim na 90 stupnjeva i rukama ispruženim ispred sebe.",
+          "Drži koljena zajedno na podu."
+        ],
+        "execution": [
+          "Otvori gornju ruku preko tijela, okrećući prsa prema stropu.",
+          "Polako se vrati i ponovi, zatim zamijeni stranu."
+        ],
+        "mistakes": [
+          "Podizanje koljena.",
+          "Forsiranje ruke do poda."
+        ],
+        "cues": [
+          "Koljena dolje, prsa se okreću"
+        ]
+      },
+      "sk": {
+        "name": "Thoracic Open Book",
+        "aliases": [
+          "Open Book Stretch",
+          "Otváranie knihy",
+          "Rotácia hrudnej chrbtice ležmo"
+        ],
+        "setup": [
+          "Ľahni si na bok s kolenami pokrčenými do 90 stupňov a rukami rovno pred sebou.",
+          "Kolená drž spolu na zemi."
+        ],
+        "execution": [
+          "Otvor hornú ruku cez telo a otáčaj hruď ku stropu.",
+          "Vráť sa pomaly a zopakuj, potom vymeň strany."
+        ],
+        "mistakes": [
+          "Zdvíhanie kolien.",
+          "Nútenie ruky k zemi."
+        ],
+        "cues": [
+          "Kolená dole, hruď sa otáča"
+        ]
+      },
+      "fi": {
+        "name": "Thoracic Open Book",
+        "aliases": [
+          "Open Book Stretch",
+          "Rintarangan avaus"
+        ],
+        "setup": [
+          "Asetu kyljelleen polvet 90 asteen kulmassa ja kädet suorina edessä.",
+          "Pidä polvet yhdessä lattialla."
+        ],
+        "execution": [
+          "Avaa ylempi käsi kehosi poikki kiertäen rintaa kohti kattoa.",
+          "Palaa hitaasti ja toista, vaihda sitten puolta."
+        ],
+        "mistakes": [
+          "Polvien nouseminen.",
+          "Käden pakottaminen lattiaan."
+        ],
+        "cues": [
+          "Polvet alhaalla, rinta kääntyy"
+        ]
+      },
+      "hi": {
+        "name": "Thoracic Open Book",
+        "aliases": [
+          "Open Book Stretch",
+          "ओपन बुक स्ट्रेच"
+        ],
+        "setup": [
+          "घुटने 90 डिग्री पर मोड़कर और बाहें सामने सीधी रखकर करवट के बल लेटें।",
+          "घुटनों को साथ और फ़र्श पर रखें।"
+        ],
+        "execution": [
+          "ऊपर वाली बांह को शरीर के आर-पार खोलें और छाती को छत की ओर घुमाएं।",
+          "धीरे-धीरे लौटें और दोहराएं, फिर तरफ़ बदलें।"
+        ],
+        "mistakes": [
+          "घुटनों को उठने देना।",
+          "बांह को ज़बरदस्ती फ़र्श तक ले जाना।"
+        ],
+        "cues": [
+          "घुटने नीचे, छाती घूमे"
+        ]
+      },
+      "ms": {
+        "name": "Thoracic Open Book",
+        "aliases": [
+          "Open Book Stretch"
+        ],
+        "setup": [
+          "Baring mengiring dengan lutut bengkok pada 90 darjah dan lengan lurus di hadapan.",
+          "Pastikan lutut rapat bersama di lantai."
+        ],
+        "execution": [
+          "Buka lengan atas merentasi badan, memusingkan dada ke arah siling.",
+          "Kembali perlahan-lahan dan ulang, kemudian tukar sisi."
+        ],
+        "mistakes": [
+          "Membiarkan lutut terangkat.",
+          "Memaksa lengan ke lantai."
+        ],
+        "cues": [
+          "Lutut ke bawah, dada berputar"
+        ]
       }
     }
   },
@@ -7537,6 +9697,185 @@
         "cues": [
           "Finom húzás"
         ]
+      },
+      "zh-Hans": {
+        "name": "Wrist Flexor Stretch",
+        "aliases": [
+          "Forearm Flexor Stretch",
+          "手腕屈肌拉伸",
+          "前臂内侧拉伸"
+        ],
+        "setup": [
+          "一条手臂向前伸直，手掌朝上。",
+          "用另一只手轻轻把手指向下、向后拉。"
+        ],
+        "execution": [
+          "保持，直到前臂内侧有拉伸感。",
+          "换另一条手臂。"
+        ],
+        "mistakes": [
+          "弯曲肘部。",
+          "拉得太用力。"
+        ],
+        "cues": [
+          "轻轻地拉"
+        ]
+      },
+      "ru": {
+        "name": "Wrist Flexor Stretch",
+        "aliases": [
+          "Forearm Flexor Stretch",
+          "Растяжка сгибателей запястья",
+          "Растяжка предплечья ладонью вверх"
+        ],
+        "setup": [
+          "Вытяни одну руку прямо перед собой ладонью вверх.",
+          "Другой рукой мягко тяни пальцы вниз и на себя."
+        ],
+        "execution": [
+          "Удерживай, пока не почувствуешь растяжение с внутренней стороны предплечья.",
+          "Смени руку."
+        ],
+        "mistakes": [
+          "Сгибание локтя.",
+          "Слишком сильная тяга."
+        ],
+        "cues": [
+          "Мягкая тяга"
+        ]
+      },
+      "ca": {
+        "name": "Wrist Flexor Stretch",
+        "aliases": [
+          "Forearm Flexor Stretch",
+          "Estirament de flexors del canell",
+          "Estirament de flexors de l'avantbraç"
+        ],
+        "setup": [
+          "Estira un braç davant teu amb el palmell cap amunt.",
+          "Amb l'altra mà, tira suaument els dits cap avall i enrere."
+        ],
+        "execution": [
+          "Aguanta fins que notis un estirament a la part interior de l'avantbraç.",
+          "Canvia de braç."
+        ],
+        "mistakes": [
+          "Doblegar el colze.",
+          "Estirar massa fort."
+        ],
+        "cues": [
+          "Estirada suau"
+        ]
+      },
+      "hr": {
+        "name": "Wrist Flexor Stretch",
+        "aliases": [
+          "Forearm Flexor Stretch",
+          "Istezanje pregibača zapešća"
+        ],
+        "setup": [
+          "Drži jednu ruku ispruženu ispred sebe s dlanom prema gore.",
+          "Drugom rukom nježno povuci prste dolje i unatrag."
+        ],
+        "execution": [
+          "Drži dok ne osjetiš istezanje s unutarnje strane podlaktice.",
+          "Zamijeni ruke."
+        ],
+        "mistakes": [
+          "Savijanje lakta.",
+          "Prejako povlačenje."
+        ],
+        "cues": [
+          "Nježno povlačenje"
+        ]
+      },
+      "sk": {
+        "name": "Wrist Flexor Stretch",
+        "aliases": [
+          "Forearm Flexor Stretch",
+          "Natiahnutie ohýbačov zápästia",
+          "Natiahnutie vnútornej strany predlaktia"
+        ],
+        "setup": [
+          "Drž jednu ruku rovno pred sebou dlaňou hore.",
+          "Druhou rukou jemne ťahaj prsty nadol a dozadu."
+        ],
+        "execution": [
+          "Vydrž, kým nepocítiš natiahnutie vo vnútornej časti predlaktia.",
+          "Vymeň ruky."
+        ],
+        "mistakes": [
+          "Ohnutý lakeť.",
+          "Príliš silné ťahanie."
+        ],
+        "cues": [
+          "Jemné ťahanie"
+        ]
+      },
+      "fi": {
+        "name": "Wrist Flexor Stretch",
+        "aliases": [
+          "Forearm Flexor Stretch",
+          "Ranteen koukistajien venytys",
+          "Kyynärvarren koukistajien venytys"
+        ],
+        "setup": [
+          "Pidä toista kättä suorana edessä kämmen ylöspäin.",
+          "Vedä toisella kädellä sormia varovasti alas ja taakse."
+        ],
+        "execution": [
+          "Pysy asennossa, kunnes tunnet venytyksen kyynärvarren sisäpuolella.",
+          "Vaihda kättä."
+        ],
+        "mistakes": [
+          "Kyynärpään taivuttaminen.",
+          "Liian kova veto."
+        ],
+        "cues": [
+          "Hellä veto"
+        ]
+      },
+      "hi": {
+        "name": "Wrist Flexor Stretch",
+        "aliases": [
+          "Forearm Flexor Stretch"
+        ],
+        "setup": [
+          "एक बांह को हथेली ऊपर करके सामने सीधी रखें।",
+          "दूसरे हाथ से उंगलियों को धीरे से नीचे और पीछे खींचें।"
+        ],
+        "execution": [
+          "फ़ोरआर्म के अंदरूनी हिस्से में खिंचाव लगने तक थामें।",
+          "बांह बदलें।"
+        ],
+        "mistakes": [
+          "कोहनी मोड़ना।",
+          "बहुत ज़ोर से खींचना।"
+        ],
+        "cues": [
+          "हल्का खिंचाव"
+        ]
+      },
+      "ms": {
+        "name": "Wrist Flexor Stretch",
+        "aliases": [
+          "Forearm Flexor Stretch"
+        ],
+        "setup": [
+          "Pegang satu lengan lurus di hadapan dengan tapak tangan menghadap ke atas.",
+          "Gunakan tangan yang lain untuk menarik jari ke bawah dan ke belakang dengan lembut."
+        ],
+        "execution": [
+          "Tahan sehingga anda rasa regangan pada bahagian dalam lengan bawah.",
+          "Tukar lengan."
+        ],
+        "mistakes": [
+          "Membengkokkan siku.",
+          "Menarik terlalu kuat."
+        ],
+        "cues": [
+          "Tarik dengan lembut"
+        ]
       }
     }
   },
@@ -8108,6 +10447,185 @@
         "cues": [
           "Finom nyomás"
         ]
+      },
+      "zh-Hans": {
+        "name": "Wrist Extensor Stretch",
+        "aliases": [
+          "Forearm Extensor Stretch",
+          "手腕伸肌拉伸",
+          "前臂外侧拉伸"
+        ],
+        "setup": [
+          "一条手臂向前伸直，手掌朝下。",
+          "用另一只手轻轻把手背向下压。"
+        ],
+        "execution": [
+          "保持，直到前臂上侧有拉伸感。",
+          "换另一条手臂。"
+        ],
+        "mistakes": [
+          "弯曲肘部。",
+          "压得太用力。"
+        ],
+        "cues": [
+          "轻轻地压"
+        ]
+      },
+      "ru": {
+        "name": "Wrist Extensor Stretch",
+        "aliases": [
+          "Forearm Extensor Stretch",
+          "Растяжка разгибателей запястья",
+          "Растяжка предплечья ладонью вниз"
+        ],
+        "setup": [
+          "Вытяни одну руку прямо перед собой ладонью вниз.",
+          "Другой рукой мягко прижми тыльную сторону кисти вниз."
+        ],
+        "execution": [
+          "Удерживай, пока не почувствуешь растяжение сверху предплечья.",
+          "Смени руку."
+        ],
+        "mistakes": [
+          "Сгибание локтя.",
+          "Слишком сильное давление."
+        ],
+        "cues": [
+          "Мягкое давление"
+        ]
+      },
+      "ca": {
+        "name": "Wrist Extensor Stretch",
+        "aliases": [
+          "Forearm Extensor Stretch",
+          "Estirament d'extensors del canell",
+          "Estirament d'extensors de l'avantbraç"
+        ],
+        "setup": [
+          "Estira un braç davant teu amb el palmell cap avall.",
+          "Amb l'altra mà, pressiona suaument el dors de la mà cap avall."
+        ],
+        "execution": [
+          "Aguanta fins que notis un estirament a la part superior de l'avantbraç.",
+          "Canvia de braç."
+        ],
+        "mistakes": [
+          "Doblegar el colze.",
+          "Pressionar massa fort."
+        ],
+        "cues": [
+          "Pressió suau"
+        ]
+      },
+      "hr": {
+        "name": "Wrist Extensor Stretch",
+        "aliases": [
+          "Forearm Extensor Stretch",
+          "Istezanje opružača zapešća"
+        ],
+        "setup": [
+          "Drži jednu ruku ispruženu ispred sebe s dlanom prema dolje.",
+          "Drugom rukom nježno pritisni nadlanicu prema dolje."
+        ],
+        "execution": [
+          "Drži dok ne osjetiš istezanje na gornjoj strani podlaktice.",
+          "Zamijeni ruke."
+        ],
+        "mistakes": [
+          "Savijanje lakta.",
+          "Prejako pritiskanje."
+        ],
+        "cues": [
+          "Nježan pritisak"
+        ]
+      },
+      "sk": {
+        "name": "Wrist Extensor Stretch",
+        "aliases": [
+          "Forearm Extensor Stretch",
+          "Natiahnutie extenzorov zápästia",
+          "Natiahnutie vonkajšej strany predlaktia"
+        ],
+        "setup": [
+          "Drž jednu ruku rovno pred sebou dlaňou dole.",
+          "Druhou rukou jemne tlač chrbát dlane nadol."
+        ],
+        "execution": [
+          "Vydrž, kým nepocítiš natiahnutie na hornej strane predlaktia.",
+          "Vymeň ruky."
+        ],
+        "mistakes": [
+          "Ohnutý lakeť.",
+          "Príliš silný tlak."
+        ],
+        "cues": [
+          "Jemný tlak"
+        ]
+      },
+      "fi": {
+        "name": "Wrist Extensor Stretch",
+        "aliases": [
+          "Forearm Extensor Stretch",
+          "Ranteen ojentajien venytys",
+          "Kyynärvarren ojentajien venytys"
+        ],
+        "setup": [
+          "Pidä toista kättä suorana edessä kämmen alaspäin.",
+          "Paina toisella kädellä käden selkää varovasti alas."
+        ],
+        "execution": [
+          "Pysy asennossa, kunnes tunnet venytyksen kyynärvarren päällä.",
+          "Vaihda kättä."
+        ],
+        "mistakes": [
+          "Kyynärpään taivuttaminen.",
+          "Liian kova painaminen."
+        ],
+        "cues": [
+          "Hellä paine"
+        ]
+      },
+      "hi": {
+        "name": "Wrist Extensor Stretch",
+        "aliases": [
+          "Forearm Extensor Stretch"
+        ],
+        "setup": [
+          "एक बांह को हथेली नीचे करके सामने सीधी रखें।",
+          "दूसरे हाथ से हाथ के पिछले हिस्से को धीरे से नीचे दबाएं।"
+        ],
+        "execution": [
+          "फ़ोरआर्म के ऊपरी हिस्से में खिंचाव लगने तक थामें।",
+          "बांह बदलें।"
+        ],
+        "mistakes": [
+          "कोहनी मोड़ना।",
+          "बहुत ज़ोर से दबाना।"
+        ],
+        "cues": [
+          "हल्का दबाव"
+        ]
+      },
+      "ms": {
+        "name": "Wrist Extensor Stretch",
+        "aliases": [
+          "Forearm Extensor Stretch"
+        ],
+        "setup": [
+          "Pegang satu lengan lurus di hadapan dengan tapak tangan menghadap ke bawah.",
+          "Gunakan tangan yang lain untuk menekan belakang tangan ke bawah dengan lembut."
+        ],
+        "execution": [
+          "Tahan sehingga anda rasa regangan pada bahagian atas lengan bawah.",
+          "Tukar lengan."
+        ],
+        "mistakes": [
+          "Membengkokkan siku.",
+          "Menekan terlalu kuat."
+        ],
+        "cues": [
+          "Tekan dengan lembut"
+        ]
       }
     }
   },
@@ -8664,6 +11182,178 @@
         ],
         "cues": [
           "Kicsiből nagyba"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Arm Circles",
+        "aliases": [
+          "手臂绕圈",
+          "绕臂"
+        ],
+        "setup": [
+          "站直，双臂向两侧平举，与肩同高。",
+          "让肩膀远离耳朵。"
+        ],
+        "execution": [
+          "先向前画小圈，再逐渐把圈画大。",
+          "做到一半时换方向。"
+        ],
+        "mistakes": [
+          "耸肩。",
+          "胡乱甩动。"
+        ],
+        "cues": [
+          "由小到大"
+        ]
+      },
+      "ru": {
+        "name": "Arm Circles",
+        "aliases": [
+          "Круговые движения руками",
+          "Вращение руками"
+        ],
+        "setup": [
+          "Встань ровно, руки в стороны на уровне плеч.",
+          "Держи плечи подальше от ушей."
+        ],
+        "execution": [
+          "Делай маленькие круги вперёд, постепенно увеличивая их.",
+          "На середине смени направление."
+        ],
+        "mistakes": [
+          "Подъём плеч к ушам.",
+          "Резкие размашистые движения."
+        ],
+        "cues": [
+          "От малого к большому"
+        ]
+      },
+      "ca": {
+        "name": "Arm Circles",
+        "aliases": [
+          "Cercles amb els braços",
+          "Rotacions de braços"
+        ],
+        "setup": [
+          "Posa't dempeus amb els braços oberts als costats a l'altura de les espatlles.",
+          "Mantén les espatlles lluny de les orelles."
+        ],
+        "execution": [
+          "Fes cercles petits cap endavant, fent-los cada cop més grans.",
+          "Canvia de direcció a la meitat."
+        ],
+        "mistakes": [
+          "Encongir les espatlles.",
+          "Balancejar els braços sense control."
+        ],
+        "cues": [
+          "De petit a gran"
+        ]
+      },
+      "hr": {
+        "name": "Arm Circles",
+        "aliases": [
+          "Kruženje rukama"
+        ],
+        "setup": [
+          "Stani uspravno s rukama raširenim u stranu u visini ramena.",
+          "Drži ramena podalje od ušiju."
+        ],
+        "execution": [
+          "Napravi male krugove naprijed i postupno ih povećavaj.",
+          "Na pola promijeni smjer."
+        ],
+        "mistakes": [
+          "Podizanje ramena.",
+          "Divlje zamahivanje."
+        ],
+        "cues": [
+          "Od malog do velikog"
+        ]
+      },
+      "sk": {
+        "name": "Arm Circles",
+        "aliases": [
+          "Krúženie pažami",
+          "Krúženie rukami"
+        ],
+        "setup": [
+          "Postav sa vzpriamene s rukami do strán vo výške ramien.",
+          "Ramená drž ďaleko od uší."
+        ],
+        "execution": [
+          "Rob malé kruhy dopredu a postupne ich zväčšuj.",
+          "V polovici zmeň smer."
+        ],
+        "mistakes": [
+          "Krčenie ramien.",
+          "Divoké mávanie."
+        ],
+        "cues": [
+          "Z malých na veľké"
+        ]
+      },
+      "fi": {
+        "name": "Arm Circles",
+        "aliases": [
+          "Käsipyörittely"
+        ],
+        "setup": [
+          "Seiso pystyssä kädet sivuilla olkapäiden korkeudella.",
+          "Pidä hartiat poissa korvista."
+        ],
+        "execution": [
+          "Tee pieniä ympyröitä eteenpäin ja suurenna niitä vähitellen.",
+          "Vaihda suuntaa puolivälissä."
+        ],
+        "mistakes": [
+          "Hartioiden kohauttaminen.",
+          "Villi heiluttaminen."
+        ],
+        "cues": [
+          "Pienestä isoon"
+        ]
+      },
+      "hi": {
+        "name": "Arm Circles",
+        "aliases": [
+          "आर्म सर्कल"
+        ],
+        "setup": [
+          "बाहें कंधों की ऊंचाई पर बगल में फैलाकर सीधे खड़े हों।",
+          "कंधों को कानों से दूर रखें।"
+        ],
+        "execution": [
+          "आगे की ओर छोटे गोले बनाएं और धीरे-धीरे उन्हें बड़ा करें।",
+          "बीच में दिशा बदलें।"
+        ],
+        "mistakes": [
+          "कंधे उचकाना।",
+          "बेकाबू घुमाना।"
+        ],
+        "cues": [
+          "छोटे से बड़े"
+        ]
+      },
+      "ms": {
+        "name": "Arm Circles",
+        "aliases": [
+          "Pusingan lengan"
+        ],
+        "setup": [
+          "Berdiri tegak dengan lengan di sisi pada paras bahu.",
+          "Pastikan bahu jauh dari telinga."
+        ],
+        "execution": [
+          "Buat bulatan kecil ke hadapan, secara beransur-ansur menjadikannya lebih besar.",
+          "Terbalikkan arah di pertengahan."
+        ],
+        "mistakes": [
+          "Mengangkat bahu.",
+          "Mengayun dengan liar."
+        ],
+        "cues": [
+          "Dari kecil ke besar"
         ]
       }
     }
@@ -9269,6 +11959,193 @@
         "cues": [
           "Széles fogás, nyújtott kar"
         ]
+      },
+      "zh-Hans": {
+        "name": "Band Shoulder Pass-Through",
+        "aliases": [
+          "Shoulder Dislocate",
+          "Band Pass-Through",
+          "弹力带过肩",
+          "肩关节绕环",
+          "弹力带肩绕环"
+        ],
+        "setup": [
+          "双手握住一根轻的弹力带，握距要宽，放在大腿前。",
+          "站直，肋骨下收。"
+        ],
+        "execution": [
+          "双臂保持伸直，沿弧线举过头顶，绕到身后。",
+          "再带回身前。"
+        ],
+        "mistakes": [
+          "握得太窄。",
+          "下背反弓。"
+        ],
+        "cues": [
+          "握距要宽，手臂伸直"
+        ]
+      },
+      "ru": {
+        "name": "Band Shoulder Pass-Through",
+        "aliases": [
+          "Shoulder Dislocate",
+          "Band Pass-Through",
+          "Вывороты с резинкой",
+          "Вывороты плеч"
+        ],
+        "setup": [
+          "Держи лёгкую резинку широким хватом перед бёдрами.",
+          "Встань ровно, рёбра опущены."
+        ],
+        "execution": [
+          "Подними прямые руки над головой и за спину дугой.",
+          "Верни их обратно вперёд."
+        ],
+        "mistakes": [
+          "Слишком узкий хват.",
+          "Прогиб в пояснице."
+        ],
+        "cues": [
+          "Широкий хват, руки прямые"
+        ]
+      },
+      "ca": {
+        "name": "Band Shoulder Pass-Through",
+        "aliases": [
+          "Shoulder Dislocate",
+          "Band Pass-Through",
+          "Passada d'espatlles amb banda",
+          "Dislocacions d'espatlla amb banda"
+        ],
+        "setup": [
+          "Agafa una banda lleugera amb les mans molt separades, davant de les cuixes.",
+          "Posa't dempeus amb les costelles avall."
+        ],
+        "execution": [
+          "Porta els braços estirats per sobre del cap i cap enrere en un arc.",
+          "Torna'ls al davant."
+        ],
+        "mistakes": [
+          "Agafar la banda amb les mans massa juntes.",
+          "Arquejar la zona lumbar."
+        ],
+        "cues": [
+          "Agafada ampla, braços estirats"
+        ]
+      },
+      "hr": {
+        "name": "Band Shoulder Pass-Through",
+        "aliases": [
+          "Shoulder Dislocate",
+          "Band Pass-Through",
+          "Provlačenje trake preko glave"
+        ],
+        "setup": [
+          "Drži laganu traku široko ispred bedara.",
+          "Stani uspravno sa spuštenim rebrima."
+        ],
+        "execution": [
+          "Podigni ispružene ruke iznad glave i iza sebe u luku.",
+          "Vrati ih naprijed."
+        ],
+        "mistakes": [
+          "Preuski hvat.",
+          "Izvijanje donjeg dijela leđa."
+        ],
+        "cues": [
+          "Širok hvat, ruke ravne"
+        ]
+      },
+      "sk": {
+        "name": "Band Shoulder Pass-Through",
+        "aliases": [
+          "Shoulder Dislocate",
+          "Band Pass-Through",
+          "Prehadzovanie gumy za chrbát",
+          "Dislokácia s gumou"
+        ],
+        "setup": [
+          "Drž ľahkú gumu široko pred stehnami.",
+          "Postav sa vzpriamene s rebrami dole."
+        ],
+        "execution": [
+          "Zdvihni vystreté ruky nad hlavu a v oblúku za seba.",
+          "Priveď ich späť dopredu."
+        ],
+        "mistakes": [
+          "Príliš úzky úchop.",
+          "Prehnutie spodného chrbta."
+        ],
+        "cues": [
+          "Široký úchop, rovné ruky"
+        ]
+      },
+      "fi": {
+        "name": "Band Shoulder Pass-Through",
+        "aliases": [
+          "Shoulder Dislocate",
+          "Band Pass-Through"
+        ],
+        "setup": [
+          "Pidä kevyttä kuminauhaa leveällä otteella reisien edessä.",
+          "Seiso pystyssä kylkiluut alhaalla."
+        ],
+        "execution": [
+          "Nosta suorat kädet pään yli ja taakse kaarella.",
+          "Tuo ne takaisin eteen."
+        ],
+        "mistakes": [
+          "Liian kapea ote.",
+          "Alaselän notkistaminen."
+        ],
+        "cues": [
+          "Leveä ote, suorat kädet"
+        ]
+      },
+      "hi": {
+        "name": "Band Shoulder Pass-Through",
+        "aliases": [
+          "Shoulder Dislocate",
+          "Band Pass-Through",
+          "शोल्डर डिस्लोकेट"
+        ],
+        "setup": [
+          "हल्के बैंड को जांघों के सामने चौड़ी पकड़ से थामें।",
+          "पसलियां नीचे रखकर सीधे खड़े हों।"
+        ],
+        "execution": [
+          "सीधी बाहों को आर्क में सिर के ऊपर से पीछे ले जाएं।",
+          "उन्हें वापस आगे लाएं।"
+        ],
+        "mistakes": [
+          "पकड़ बहुत संकरी रखना।",
+          "पीठ के निचले हिस्से को मोड़ना।"
+        ],
+        "cues": [
+          "चौड़ी पकड़, सीधी बाहें"
+        ]
+      },
+      "ms": {
+        "name": "Band Shoulder Pass-Through",
+        "aliases": [
+          "Shoulder Dislocate",
+          "Band Pass-Through"
+        ],
+        "setup": [
+          "Pegang band yang ringan dengan lebar di hadapan paha.",
+          "Berdiri tegak dengan rusuk ke bawah."
+        ],
+        "execution": [
+          "Angkat lengan yang lurus ke atas kepala dan ke belakang anda dalam lengkok.",
+          "Bawa kembali ke hadapan."
+        ],
+        "mistakes": [
+          "Memegang terlalu sempit.",
+          "Melengkungkan belakang bawah."
+        ],
+        "cues": [
+          "Genggaman lebar, lengan lurus"
+        ]
       }
     }
   },
@@ -9821,6 +12698,174 @@
         ],
         "cues": [
           "Lassan hátra"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Frog Stretch",
+        "aliases": [
+          "青蛙式拉伸",
+          "青蛙趴"
+        ],
+        "setup": [
+          "四点跪姿，把膝盖向两侧滑开，分得很宽。",
+          "脚踝与膝盖保持在一条线上。"
+        ],
+        "execution": [
+          "髋部慢慢向后坐，直到大腿内侧有拉伸感。",
+          "保持并呼吸。"
+        ],
+        "mistakes": [
+          "硬把膝盖分得太开。",
+          "背部反弓。"
+        ],
+        "cues": [
+          "缓慢向后坐"
+        ]
+      },
+      "ru": {
+        "name": "Frog Stretch",
+        "aliases": [
+          "Лягушка",
+          "Растяжка лягушка"
+        ],
+        "setup": [
+          "Встань на четвереньки и разведи колени широко.",
+          "Держи лодыжки на одной линии с коленями."
+        ],
+        "execution": [
+          "Медленно качнись тазом назад, пока не почувствуешь растяжение внутренней части бёдер.",
+          "Удерживай и дыши."
+        ],
+        "mistakes": [
+          "Слишком широкое разведение коленей через силу.",
+          "Прогиб спины."
+        ],
+        "cues": [
+          "Медленно назад"
+        ]
+      },
+      "ca": {
+        "name": "Frog Stretch",
+        "aliases": [
+          "Estirament de granota",
+          "Postura de granota"
+        ],
+        "setup": [
+          "Posa't a quatre grapes i separa molt els genolls.",
+          "Mantén els turmells alineats amb els genolls."
+        ],
+        "execution": [
+          "Balanceja els malucs enrere lentament fins que notis un estirament a la part interior de les cuixes.",
+          "Aguanta i respira."
+        ],
+        "mistakes": [
+          "Obrir els genolls més del compte.",
+          "Arquejar l'esquena."
+        ],
+        "cues": [
+          "Balanceig lent cap enrere"
+        ]
+      },
+      "hr": {
+        "name": "Frog Stretch",
+        "aliases": [
+          "Istezanje žabe"
+        ],
+        "setup": [
+          "Klekni na sve četiri i razmakni koljena široko.",
+          "Drži gležnjeve u liniji s koljenima."
+        ],
+        "execution": [
+          "Polako njihaj kukove unatrag dok ne osjetiš istezanje u unutarnjem dijelu bedara.",
+          "Drži i diši."
+        ],
+        "mistakes": [
+          "Forsiranje preširoko razmaknutih koljena.",
+          "Izvijanje leđa."
+        ],
+        "cues": [
+          "Polako natrag"
+        ]
+      },
+      "sk": {
+        "name": "Frog Stretch",
+        "aliases": [
+          "Žaba",
+          "Žabie natiahnutie slabín"
+        ],
+        "setup": [
+          "Kľakni si na všetky štyri a posuň kolená široko od seba.",
+          "Členky drž v línii s kolenami."
+        ],
+        "execution": [
+          "Pomaly posúvaj boky dozadu, kým nepocítiš natiahnutie vo vnútorných stehnách.",
+          "Vydrž a dýchaj."
+        ],
+        "mistakes": [
+          "Nútenie kolien príliš široko.",
+          "Prehnutie chrbta."
+        ],
+        "cues": [
+          "Pomaly dozadu"
+        ]
+      },
+      "fi": {
+        "name": "Frog Stretch",
+        "aliases": [
+          "Sammakkovenytys"
+        ],
+        "setup": [
+          "Asetu konttausasentoon ja liu'uta polvet leveälle erilleen.",
+          "Pidä nilkat polvien linjassa."
+        ],
+        "execution": [
+          "Keinuta lantiota hitaasti taakse, kunnes tunnet venytyksen sisäreisissä.",
+          "Pysy asennossa ja hengitä."
+        ],
+        "mistakes": [
+          "Polvien pakottaminen liian leveälle.",
+          "Selän notkistaminen."
+        ],
+        "cues": [
+          "Hidas keinahdus taakse"
+        ]
+      },
+      "hi": {
+        "name": "Frog Stretch",
+        "aliases": [],
+        "setup": [
+          "चारों हाथ-पैर पर आएं और घुटनों को चौड़ा सरकाएं।",
+          "टखनों को घुटनों की सीध में रखें।"
+        ],
+        "execution": [
+          "कूल्हों को धीरे-धीरे पीछे झुलाएं जब तक अंदरूनी जांघों में खिंचाव न लगे।",
+          "थामें और सांस लें।"
+        ],
+        "mistakes": [
+          "घुटनों को ज़रूरत से ज़्यादा चौड़ा करना।",
+          "पीठ को मोड़ना।"
+        ],
+        "cues": [
+          "धीरे पीछे झुलाएं"
+        ]
+      },
+      "ms": {
+        "name": "Frog Stretch",
+        "aliases": [],
+        "setup": [
+          "Mulakan dalam posisi merangkak dan gelongsorkan lutut berjauhan.",
+          "Pastikan buku lali sejajar dengan lutut."
+        ],
+        "execution": [
+          "Goyangkan pinggul ke belakang perlahan-lahan sehingga anda rasa regangan pada paha dalam.",
+          "Tahan dan bernafas."
+        ],
+        "mistakes": [
+          "Memaksa lutut terlalu lebar.",
+          "Melengkungkan belakang."
+        ],
+        "cues": [
+          "Goyang ke belakang perlahan"
         ]
       }
     }
@@ -10375,6 +13420,174 @@
         "cues": [
           "Váll lent"
         ]
+      },
+      "zh-Hans": {
+        "name": "Cross-Body Shoulder Stretch",
+        "aliases": [
+          "交叉肩部拉伸",
+          "横拉手臂拉伸"
+        ],
+        "setup": [
+          "把一条伸直的手臂横过胸前。",
+          "用另一只手扶在肘部上方。"
+        ],
+        "execution": [
+          "轻轻把这条手臂向胸口拉近。",
+          "保持，然后换边。"
+        ],
+        "mistakes": [
+          "耸肩。",
+          "扭转躯干。"
+        ],
+        "cues": [
+          "肩膀下沉"
+        ]
+      },
+      "ru": {
+        "name": "Cross-Body Shoulder Stretch",
+        "aliases": [
+          "Растяжка плеча рукой через грудь",
+          "Растяжка задней дельты"
+        ],
+        "setup": [
+          "Перенеси одну прямую руку через грудь.",
+          "Придерживай её выше локтя другой рукой."
+        ],
+        "execution": [
+          "Мягко подтяни руку ближе к груди.",
+          "Удерживай, затем смени сторону."
+        ],
+        "mistakes": [
+          "Подъём плеч к ушам.",
+          "Скручивание корпуса."
+        ],
+        "cues": [
+          "Плечо вниз"
+        ]
+      },
+      "ca": {
+        "name": "Cross-Body Shoulder Stretch",
+        "aliases": [
+          "Estirament d'espatlla creuat",
+          "Estirament d'espatlla pel pit"
+        ],
+        "setup": [
+          "Porta un braç estirat per davant del pit.",
+          "Aguanta'l per sobre del colze amb l'altra mà."
+        ],
+        "execution": [
+          "Tira suaument el braç cap al pit.",
+          "Aguanta i canvia."
+        ],
+        "mistakes": [
+          "Encongir les espatlles.",
+          "Girar el tronc."
+        ],
+        "cues": [
+          "Espatlla avall"
+        ]
+      },
+      "hr": {
+        "name": "Cross-Body Shoulder Stretch",
+        "aliases": [
+          "Istezanje ramena preko prsa"
+        ],
+        "setup": [
+          "Povuci jednu ispruženu ruku preko prsa.",
+          "Drži je iznad lakta drugom rukom."
+        ],
+        "execution": [
+          "Nježno povuci ruku bliže prsima.",
+          "Drži, zatim zamijeni."
+        ],
+        "mistakes": [
+          "Podizanje ramena.",
+          "Uvijanje trupa."
+        ],
+        "cues": [
+          "Rame dolje"
+        ]
+      },
+      "sk": {
+        "name": "Cross-Body Shoulder Stretch",
+        "aliases": [
+          "Natiahnutie ramena cez hruď",
+          "Pritiahnutie paže cez telo"
+        ],
+        "setup": [
+          "Priveď jednu vystretú ruku cez hruď.",
+          "Drž ju nad lakťom druhou rukou."
+        ],
+        "execution": [
+          "Jemne priťahuj ruku bližšie k hrudi.",
+          "Vydrž a potom vymeň."
+        ],
+        "mistakes": [
+          "Krčenie ramien.",
+          "Skrúcanie trupu."
+        ],
+        "cues": [
+          "Rameno dole"
+        ]
+      },
+      "fi": {
+        "name": "Cross-Body Shoulder Stretch",
+        "aliases": [
+          "Olkapään venytys rinnan poikki"
+        ],
+        "setup": [
+          "Tuo yksi suora käsi rinnan poikki.",
+          "Pidä siitä kiinni kyynärpään yläpuolelta toisella kädellä."
+        ],
+        "execution": [
+          "Vedä käsivartta varovasti lähemmäs rintaa.",
+          "Pysy asennossa ja vaihda sitten."
+        ],
+        "mistakes": [
+          "Hartioiden kohauttaminen.",
+          "Ylävartalon kiertäminen."
+        ],
+        "cues": [
+          "Olkapää alas"
+        ]
+      },
+      "hi": {
+        "name": "Cross-Body Shoulder Stretch",
+        "aliases": [],
+        "setup": [
+          "एक सीधी बांह को छाती के आर-पार लाएं।",
+          "उसे दूसरे हाथ से कोहनी के ऊपर थामें।"
+        ],
+        "execution": [
+          "बांह को धीरे से छाती के और पास खींचें।",
+          "थामें, फिर बदलें।"
+        ],
+        "mistakes": [
+          "कंधे उचकाना।",
+          "धड़ को घुमाना।"
+        ],
+        "cues": [
+          "कंधा नीचे"
+        ]
+      },
+      "ms": {
+        "name": "Cross-Body Shoulder Stretch",
+        "aliases": [],
+        "setup": [
+          "Bawa satu lengan yang lurus merentasi dada.",
+          "Pegang di atas siku dengan tangan yang lain."
+        ],
+        "execution": [
+          "Tarik lengan lebih dekat ke dada dengan lembut.",
+          "Tahan, kemudian tukar."
+        ],
+        "mistakes": [
+          "Mengangkat bahu.",
+          "Memusingkan batang tubuh."
+        ],
+        "cues": [
+          "Bahu ke bawah"
+        ]
       }
     }
   },
@@ -10925,6 +14138,174 @@
         ],
         "cues": [
           "Finoman húzd"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Overhead Triceps Stretch",
+        "aliases": [
+          "过头肱三头肌拉伸",
+          "肱三头肌拉伸"
+        ],
+        "setup": [
+          "一条手臂举过头顶，弯曲肘部，让手落到脑后。",
+          "用另一只手扶住肘部。"
+        ],
+        "execution": [
+          "轻轻把肘部向脑后拉。",
+          "保持，然后换边。"
+        ],
+        "mistakes": [
+          "背部反弓。",
+          "用力拉肘部。"
+        ],
+        "cues": [
+          "轻轻地拉"
+        ]
+      },
+      "ru": {
+        "name": "Overhead Triceps Stretch",
+        "aliases": [
+          "Растяжка трицепса",
+          "Растяжка трицепса за головой"
+        ],
+        "setup": [
+          "Подними одну руку над головой и согни локоть так, чтобы кисть опустилась за голову.",
+          "Придерживай локоть другой рукой."
+        ],
+        "execution": [
+          "Мягко тяни локоть к затылку.",
+          "Удерживай, затем смени сторону."
+        ],
+        "mistakes": [
+          "Прогиб спины.",
+          "Сильная тяга за локоть."
+        ],
+        "cues": [
+          "Мягкая тяга"
+        ]
+      },
+      "ca": {
+        "name": "Overhead Triceps Stretch",
+        "aliases": [
+          "Estirament de tríceps per sobre del cap",
+          "Estirament de tríceps"
+        ],
+        "setup": [
+          "Aixeca un braç per sobre del cap i doblega el colze perquè la mà caigui darrere del cap.",
+          "Agafa el colze amb l'altra mà."
+        ],
+        "execution": [
+          "Tira suaument el colze cap a la part de darrere del cap.",
+          "Aguanta i canvia."
+        ],
+        "mistakes": [
+          "Arquejar l'esquena.",
+          "Estirar el colze amb força."
+        ],
+        "cues": [
+          "Estirada suau"
+        ]
+      },
+      "hr": {
+        "name": "Overhead Triceps Stretch",
+        "aliases": [
+          "Istezanje tricepsa iznad glave"
+        ],
+        "setup": [
+          "Podigni jednu ruku iznad glave i savij lakat tako da ti šaka padne iza glave.",
+          "Drži lakat drugom rukom."
+        ],
+        "execution": [
+          "Nježno povuci lakat prema stražnjem dijelu glave.",
+          "Drži, zatim zamijeni."
+        ],
+        "mistakes": [
+          "Izvijanje leđa.",
+          "Snažno povlačenje lakta."
+        ],
+        "cues": [
+          "Nježno povlačenje"
+        ]
+      },
+      "sk": {
+        "name": "Overhead Triceps Stretch",
+        "aliases": [
+          "Natiahnutie tricepsu nad hlavou",
+          "Natiahnutie tricepsu za hlavou"
+        ],
+        "setup": [
+          "Zdvihni jednu ruku nad hlavu a pokrč lakeť tak, aby ruka klesla za hlavu.",
+          "Drž lakeť druhou rukou."
+        ],
+        "execution": [
+          "Jemne priťahuj lakeť k zadnej strane hlavy.",
+          "Vydrž a potom vymeň."
+        ],
+        "mistakes": [
+          "Prehnutie chrbta.",
+          "Silné ťahanie za lakeť."
+        ],
+        "cues": [
+          "Jemné ťahanie"
+        ]
+      },
+      "fi": {
+        "name": "Overhead Triceps Stretch",
+        "aliases": [
+          "Ojentajan venytys pään takaa"
+        ],
+        "setup": [
+          "Nosta yksi käsi pään yläpuolelle ja taivuta kyynärpäätä niin, että käsi putoaa pään taakse.",
+          "Pidä kyynärpäästä kiinni toisella kädellä."
+        ],
+        "execution": [
+          "Vedä kyynärpäätä varovasti kohti niskaa.",
+          "Pysy asennossa ja vaihda sitten."
+        ],
+        "mistakes": [
+          "Selän notkistaminen.",
+          "Kyynärpään kova vetäminen."
+        ],
+        "cues": [
+          "Hellä veto"
+        ]
+      },
+      "hi": {
+        "name": "Overhead Triceps Stretch",
+        "aliases": [],
+        "setup": [
+          "एक बांह सिर के ऊपर उठाएं और कोहनी मोड़ें ताकि हाथ सिर के पीछे गिरे।",
+          "दूसरे हाथ से कोहनी को थामें।"
+        ],
+        "execution": [
+          "कोहनी को धीरे से सिर के पिछले हिस्से की ओर खींचें।",
+          "थामें, फिर बदलें।"
+        ],
+        "mistakes": [
+          "पीठ को मोड़ना।",
+          "कोहनी को ज़ोर से खींचना।"
+        ],
+        "cues": [
+          "हल्का खिंचाव"
+        ]
+      },
+      "ms": {
+        "name": "Overhead Triceps Stretch",
+        "aliases": [],
+        "setup": [
+          "Angkat satu lengan ke atas kepala dan bengkokkan siku supaya tangan jatuh di belakang kepala.",
+          "Pegang siku dengan tangan yang lain."
+        ],
+        "execution": [
+          "Tarik siku ke arah belakang kepala dengan lembut.",
+          "Tahan, kemudian tukar."
+        ],
+        "mistakes": [
+          "Melengkungkan belakang.",
+          "Menarik siku dengan kuat."
+        ],
+        "cues": [
+          "Tarik dengan lembut"
         ]
       }
     }
@@ -11501,6 +14882,179 @@
           "Lassú gördülés"
         ],
         "safety": "Kezdd súly nélkül vagy nagyon könnyűvel; hagyd ki, ha fáj a hátad vagy porckorongsérülésed van, és soha ne vidd bukásig."
+      },
+      "zh-Hans": {
+        "name": "Jefferson Curl",
+        "aliases": [
+          "杰斐逊卷体",
+          "杰斐逊弯腰"
+        ],
+        "setup": [
+          "站在箱子上，拿一只非常轻的哑铃。",
+          "双腿保持伸直。"
+        ],
+        "execution": [
+          "收下巴，一节一节脊椎地缓慢向下卷，让重量越过脚尖放低。",
+          "再缓慢地卷回来。"
+        ],
+        "mistakes": [
+          "用很重的重量。",
+          "速度太快。"
+        ],
+        "safety": "从不负重或很轻的重量开始，有背痛或椎间盘损伤的话就不要做，也绝不要做到力竭。",
+        "cues": [
+          "缓慢向下卷"
+        ]
+      },
+      "ru": {
+        "name": "Jefferson Curl",
+        "aliases": [
+          "Джефферсон керл",
+          "Скручивание Джефферсона"
+        ],
+        "setup": [
+          "Встань на бокс с очень лёгкой гантелью.",
+          "Держи ноги прямыми."
+        ],
+        "execution": [
+          "Прижми подбородок и медленно скатывайся вниз по одному позвонку, дав весу опуститься ниже носков.",
+          "Медленно скатывайся обратно вверх."
+        ],
+        "mistakes": [
+          "Тяжёлый вес.",
+          "Спешка."
+        ],
+        "safety": "Начинай без веса или с очень лёгким, пропусти упражнение при боли в спине или травме диска и никогда не выполняй до отказа.",
+        "cues": [
+          "Медленно по позвонкам"
+        ]
+      },
+      "ca": {
+        "name": "Jefferson Curl",
+        "aliases": [
+          "Curl de Jefferson"
+        ],
+        "setup": [
+          "Posa't dempeus sobre una caixa agafant una manuella molt lleugera.",
+          "Mantén les cames estirades."
+        ],
+        "execution": [
+          "Recull la barbeta i baixa lentament, vèrtebra a vèrtebra, deixant que el pes passi per sota dels dits dels peus.",
+          "Torna a pujar lentament."
+        ],
+        "mistakes": [
+          "Fer servir molta càrrega.",
+          "Anar de pressa."
+        ],
+        "safety": "Comença sense pes o amb un de molt lleuger, no el facis si tens mal d'esquena o una lesió de disc, i no el portis mai a la fallada.",
+        "cues": [
+          "Enrotlla't lent"
+        ]
+      },
+      "hr": {
+        "name": "Jefferson Curl",
+        "aliases": [
+          "Jefferson pregib"
+        ],
+        "setup": [
+          "Stani na kutiju držeći vrlo laganu bučicu.",
+          "Drži noge ispružene."
+        ],
+        "execution": [
+          "Uvuci bradu i polako se savijaj prema dolje, kralježak po kralježak, puštajući da se težina spusti pokraj prstiju.",
+          "Polako se odmotaj natrag gore."
+        ],
+        "mistakes": [
+          "Korištenje teškog opterećenja.",
+          "Žurba."
+        ],
+        "safety": "Počni bez težine ili s vrlo laganom, preskoči vježbu ako imaš bolove u leđima ili ozljedu diska i nikad je ne radi do otkaza mišića.",
+        "cues": [
+          "Polagano kotrljanje"
+        ]
+      },
+      "sk": {
+        "name": "Jefferson Curl",
+        "aliases": [
+          "Jeffersonov predklon",
+          "Postupné zvíjanie chrbtice so záťažou"
+        ],
+        "setup": [
+          "Postav sa na debnu s veľmi ľahkou jednoručkou.",
+          "Nohy drž rovné."
+        ],
+        "execution": [
+          "Skloň bradu a pomaly sa roluj dole stavec po stavci, kým váha klesá popri špičkách.",
+          "Pomaly sa zroluj späť hore."
+        ],
+        "mistakes": [
+          "Ťažká záťaž.",
+          "Ponáhľanie sa."
+        ],
+        "safety": "Začni bez záťaže alebo s veľmi ľahkou, pri bolesti chrbta alebo poranení platničky ho vynechaj a nikdy nejdi do zlyhania.",
+        "cues": [
+          "Pomaly, stavec po stavci"
+        ]
+      },
+      "fi": {
+        "name": "Jefferson Curl",
+        "aliases": [],
+        "setup": [
+          "Seiso laatikolla ja pidä hyvin kevyttä käsipainoa.",
+          "Pidä jalat suorina."
+        ],
+        "execution": [
+          "Vedä leuka sisään ja rullaa hitaasti alas nikama kerrallaan antaen painon laskeutua varpaiden ohi.",
+          "Rullaa hitaasti takaisin ylös."
+        ],
+        "mistakes": [
+          "Raskaan kuorman käyttö.",
+          "Kiirehtiminen."
+        ],
+        "safety": "Aloita ilman painoa tai hyvin kevyellä, jätä väliin, jos sinulla on selkäkipua tai välilevyvamma, äläkä koskaan tee sitä uupumukseen asti.",
+        "cues": [
+          "Hidas rullaus"
+        ]
+      },
+      "hi": {
+        "name": "Jefferson Curl",
+        "aliases": [],
+        "setup": [
+          "बहुत हल्का डंबल लेकर बॉक्स पर खड़े हों।",
+          "पैर सीधे रखें।"
+        ],
+        "execution": [
+          "ठोड़ी अंदर करें और रीढ़ को एक-एक हिस्सा करके मोड़ते हुए धीरे-धीरे नीचे जाएं, वज़न को पंजों से नीचे जाने दें।",
+          "धीरे-धीरे वापस ऊपर लुढ़कें।"
+        ],
+        "mistakes": [
+          "भारी वज़न लेना।",
+          "जल्दबाज़ी करना।"
+        ],
+        "safety": "बिना वज़न या बहुत हल्के वज़न से शुरू करें; पीठ दर्द या डिस्क की चोट हो तो इसे छोड़ दें, और इसे कभी फ़ेल होने तक न करें।",
+        "cues": [
+          "धीमा रोल"
+        ]
+      },
+      "ms": {
+        "name": "Jefferson Curl",
+        "aliases": [],
+        "setup": [
+          "Berdiri di atas kotak sambil memegang dumbbell yang sangat ringan.",
+          "Pastikan kaki lurus."
+        ],
+        "execution": [
+          "Rapatkan dagu dan gulung ke bawah perlahan-lahan satu ruas tulang demi satu, biarkan beban turun melepasi jari kaki.",
+          "Gulung kembali ke atas perlahan-lahan."
+        ],
+        "mistakes": [
+          "Menggunakan beban berat.",
+          "Tergesa-gesa."
+        ],
+        "safety": "Mulakan tanpa beban atau dengan beban yang sangat ringan, langkau jika anda sakit belakang atau cedera cakera, dan jangan sekali-kali lakukan sehingga gagal.",
+        "cues": [
+          "Gulung perlahan"
+        ]
       }
     }
   },
@@ -12085,6 +15639,188 @@
         "cues": [
           "Sarok lent, mellkas fel"
         ]
+      },
+      "zh-Hans": {
+        "name": "Deep Squat Hold",
+        "aliases": [
+          "Squat Hold",
+          "深蹲保持",
+          "深蹲静态保持",
+          "亚洲蹲"
+        ],
+        "setup": [
+          "双脚与肩同宽站立，脚尖略微外转。",
+          "需要的话扶着支撑物。"
+        ],
+        "execution": [
+          "下沉到你能蹲到的最深位置，脚跟踩实。",
+          "用肘部把膝盖向外顶，并保持住。"
+        ],
+        "mistakes": [
+          "脚跟抬起。",
+          "背部塌掉。"
+        ],
+        "cues": [
+          "脚跟踩实，挺胸"
+        ]
+      },
+      "ru": {
+        "name": "Deep Squat Hold",
+        "aliases": [
+          "Squat Hold",
+          "Удержание глубокого приседа",
+          "Глубокий присед"
+        ],
+        "setup": [
+          "Встань, ноги на ширине плеч, носки слегка наружу.",
+          "При необходимости держись за опору."
+        ],
+        "execution": [
+          "Опустись в самый глубокий присед, пятки прижаты.",
+          "Отводи колени локтями наружу и удерживай."
+        ],
+        "mistakes": [
+          "Отрыв пяток.",
+          "Спина округляется."
+        ],
+        "cues": [
+          "Пятки вниз, грудь вверх"
+        ]
+      },
+      "ca": {
+        "name": "Deep Squat Hold",
+        "aliases": [
+          "Squat Hold",
+          "Squat profund mantingut",
+          "Posició de squat profund"
+        ],
+        "setup": [
+          "Posa't dempeus amb els peus a l'amplada de les espatlles i les puntes una mica cap enfora.",
+          "Agafa't a un suport si cal."
+        ],
+        "execution": [
+          "Baixa al squat més profund que puguis amb els talons a terra.",
+          "Empeny els genolls cap enfora amb els colzes i aguanta."
+        ],
+        "mistakes": [
+          "Aixecar els talons.",
+          "Enfonsar l'esquena."
+        ],
+        "cues": [
+          "Talons avall, pit amunt"
+        ]
+      },
+      "hr": {
+        "name": "Deep Squat Hold",
+        "aliases": [
+          "Squat Hold",
+          "Dubok čučanj zadržavanje",
+          "Zadržavanje čučnja"
+        ],
+        "setup": [
+          "Stani sa stopalima u širini ramena i prstima blago prema van.",
+          "Po potrebi drži se za oslonac."
+        ],
+        "execution": [
+          "Spusti se u najdublji čučanj koji možeš s petama dolje.",
+          "Gurni koljena van laktovima i zadrži."
+        ],
+        "mistakes": [
+          "Podizanje peta.",
+          "Urušavanje leđa."
+        ],
+        "cues": [
+          "Pete dolje, prsa gore"
+        ]
+      },
+      "sk": {
+        "name": "Deep Squat Hold",
+        "aliases": [
+          "Squat Hold",
+          "Výdrž v hlbokom drepe",
+          "Hlboký drep"
+        ],
+        "setup": [
+          "Postav sa s nohami na šírku ramien a špičkami mierne von.",
+          "V prípade potreby sa drž opory."
+        ],
+        "execution": [
+          "Spusti sa do najhlbšieho drepu, aký zvládneš, s pätami dole.",
+          "Lakťami tlač kolená von a vydrž."
+        ],
+        "mistakes": [
+          "Zdvíhanie pät.",
+          "Zrútenie chrbta."
+        ],
+        "cues": [
+          "Päty dole, hruď hore"
+        ]
+      },
+      "fi": {
+        "name": "Deep Squat Hold",
+        "aliases": [
+          "Squat Hold",
+          "Syvä kyykky paikallaan"
+        ],
+        "setup": [
+          "Seiso jalat hartioiden levyisinä ja varpaat hieman ulospäin.",
+          "Pidä tarvittaessa kiinni tuesta."
+        ],
+        "execution": [
+          "Vajoa syvimpään kyykkyyn, johon pystyt, kantapäät alhaalla.",
+          "Työnnä polvia ulos kyynärpäillä ja pysy asennossa."
+        ],
+        "mistakes": [
+          "Kantapäiden nouseminen.",
+          "Selän romahtaminen."
+        ],
+        "cues": [
+          "Kantapäät alas, rinta ylös"
+        ]
+      },
+      "hi": {
+        "name": "Deep Squat Hold",
+        "aliases": [
+          "Squat Hold",
+          "स्क्वाट होल्ड",
+          "मालासन"
+        ],
+        "setup": [
+          "पैर कंधों की चौड़ाई पर और पंजे थोड़े बाहर रखकर खड़े हों।",
+          "ज़रूरत हो तो किसी सहारे को पकड़ें।"
+        ],
+        "execution": [
+          "एड़ियां नीचे रखते हुए जितने गहरे स्क्वाट में जा सकें, जाएं।",
+          "कोहनियों से घुटनों को बाहर धकेलें और थामें।"
+        ],
+        "mistakes": [
+          "एड़ियां उठाना।",
+          "पीठ का ढह जाना।"
+        ],
+        "cues": [
+          "एड़ियां नीचे, छाती ऊपर"
+        ]
+      },
+      "ms": {
+        "name": "Deep Squat Hold",
+        "aliases": [
+          "Squat Hold"
+        ],
+        "setup": [
+          "Berdiri dengan kaki selebar bahu dan jari kaki sedikit ke luar.",
+          "Pegang sokongan jika perlu."
+        ],
+        "execution": [
+          "Turun ke dalam squat paling dalam yang anda boleh dengan tumit ke bawah.",
+          "Tolak lutut ke luar dengan siku dan tahan."
+        ],
+        "mistakes": [
+          "Tumit terangkat.",
+          "Belakang runtuh."
+        ],
+        "cues": [
+          "Tumit ke bawah, dada ke atas"
+        ]
       }
     }
   },
@@ -12660,6 +16396,186 @@
         ],
         "cues": [
           "Sarok lent"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Knee-to-Wall Ankle Mobilization",
+        "aliases": [
+          "Ankle Dorsiflexion Drill",
+          "膝碰墙踝关节活动",
+          "踝背屈练习"
+        ],
+        "setup": [
+          "面向墙壁成半跪姿，前脚离墙几厘米。",
+          "脚跟踩实。"
+        ],
+        "execution": [
+          "让前侧膝盖越过脚尖，顶向墙壁。",
+          "回位并重复。"
+        ],
+        "mistakes": [
+          "脚跟抬起。",
+          "膝盖内扣。"
+        ],
+        "cues": [
+          "脚跟踩实"
+        ]
+      },
+      "ru": {
+        "name": "Knee-to-Wall Ankle Mobilization",
+        "aliases": [
+          "Ankle Dorsiflexion Drill",
+          "Мобилизация голеностопа",
+          "Колено к стене"
+        ],
+        "setup": [
+          "Встань на одно колено лицом к стене, передняя стопа в нескольких сантиметрах от неё.",
+          "Держи пятку прижатой."
+        ],
+        "execution": [
+          "Веди переднее колено к стене над носком.",
+          "Вернись и повтори."
+        ],
+        "mistakes": [
+          "Отрыв пятки.",
+          "Колено заваливается внутрь."
+        ],
+        "cues": [
+          "Пятка прижата"
+        ]
+      },
+      "ca": {
+        "name": "Knee-to-Wall Ankle Mobilization",
+        "aliases": [
+          "Ankle Dorsiflexion Drill",
+          "Mobilització de turmell amb genoll a la paret",
+          "Dorsiflexió de turmell"
+        ],
+        "setup": [
+          "Posa't de mig genoll de cara a una paret amb el peu davanter a uns quants centímetres.",
+          "Mantén el taló avall."
+        ],
+        "execution": [
+          "Porta el genoll davanter cap a la paret per sobre dels dits dels peus.",
+          "Torna i repeteix."
+        ],
+        "mistakes": [
+          "Aixecar el taló.",
+          "Deixar que el genoll entri cap endins."
+        ],
+        "cues": [
+          "Taló avall"
+        ]
+      },
+      "hr": {
+        "name": "Knee-to-Wall Ankle Mobilization",
+        "aliases": [
+          "Ankle Dorsiflexion Drill",
+          "Mobilizacija gležnja uz zid",
+          "Koljeno do zida"
+        ],
+        "setup": [
+          "Klekni u polu-klečeći položaj licem prema zidu s prednjim stopalom nekoliko centimetara od njega.",
+          "Drži petu dolje."
+        ],
+        "execution": [
+          "Gurni prednje koljeno prema zidu preko prstiju.",
+          "Vrati se i ponovi."
+        ],
+        "mistakes": [
+          "Podizanje pete.",
+          "Uvlačenje koljena prema unutra."
+        ],
+        "cues": [
+          "Peta dolje"
+        ]
+      },
+      "sk": {
+        "name": "Knee-to-Wall Ankle Mobilization",
+        "aliases": [
+          "Ankle Dorsiflexion Drill",
+          "Mobilizácia členka pri stene",
+          "Koleno k stene"
+        ],
+        "setup": [
+          "Kľakni si do polokľaku čelom k stene s prednou nohou niekoľko centimetrov od nej.",
+          "Pätu drž dole."
+        ],
+        "execution": [
+          "Posúvaj predné koleno k stene nad prsty.",
+          "Vráť sa a zopakuj."
+        ],
+        "mistakes": [
+          "Zdvíhanie päty.",
+          "Koleno padá dovnútra."
+        ],
+        "cues": [
+          "Päta dole"
+        ]
+      },
+      "fi": {
+        "name": "Knee-to-Wall Ankle Mobilization",
+        "aliases": [
+          "Ankle Dorsiflexion Drill",
+          "Nilkan liikkuvuusharjoitus seinää vasten"
+        ],
+        "setup": [
+          "Asetu seinää kohti toinen polvi lattialla, etujalkaterä muutaman sentin päässä seinästä.",
+          "Pidä kantapää alhaalla."
+        ],
+        "execution": [
+          "Työnnä etupolvi kohti seinää varpaiden yli.",
+          "Palaa ja toista."
+        ],
+        "mistakes": [
+          "Kantapään nostaminen.",
+          "Polven painuminen sisäänpäin."
+        ],
+        "cues": [
+          "Kantapää alas"
+        ]
+      },
+      "hi": {
+        "name": "Knee-to-Wall Ankle Mobilization",
+        "aliases": [
+          "Ankle Dorsiflexion Drill",
+          "एंकल मोबिलिटी"
+        ],
+        "setup": [
+          "दीवार की ओर मुंह करके आधे घुटने की स्थिति में बैठें, आगे का पैर दीवार से कुछ सेंटीमीटर दूर।",
+          "एड़ी नीचे रखें।"
+        ],
+        "execution": [
+          "आगे वाले घुटने को पंजे के ऊपर से दीवार की ओर धकेलें।",
+          "लौटें और दोहराएं।"
+        ],
+        "mistakes": [
+          "एड़ी उठाना।",
+          "घुटने को अंदर धंसने देना।"
+        ],
+        "cues": [
+          "एड़ी नीचे"
+        ]
+      },
+      "ms": {
+        "name": "Knee-to-Wall Ankle Mobilization",
+        "aliases": [
+          "Ankle Dorsiflexion Drill"
+        ],
+        "setup": [
+          "Ambil kedudukan separuh melutut menghadap dinding dengan kaki hadapan beberapa sentimeter dari dinding.",
+          "Pastikan tumit ke bawah."
+        ],
+        "execution": [
+          "Tolak lutut hadapan ke arah dinding melepasi jari kaki.",
+          "Kembali dan ulang."
+        ],
+        "mistakes": [
+          "Mengangkat tumit.",
+          "Membiarkan lutut runtuh ke dalam."
+        ],
+        "cues": [
+          "Tumit ke bawah"
         ]
       }
     }
@@ -13239,6 +17155,187 @@
         "cues": [
           "Nyújtózz a gerinceden át"
         ]
+      },
+      "zh-Hans": {
+        "name": "Cobra Stretch",
+        "aliases": [
+          "Cobra Pose",
+          "眼镜蛇式",
+          "眼镜蛇拉伸"
+        ],
+        "setup": [
+          "脸朝下趴下，双手放在肩部正下方。",
+          "髋部保持贴地。"
+        ],
+        "execution": [
+          "轻轻把胸口撑起，髋部始终不离地。",
+          "保持并呼吸。"
+        ],
+        "mistakes": [
+          "耸肩。",
+          "硬撑到下背疼痛。"
+        ],
+        "cues": [
+          "整条脊柱向远处延伸"
+        ]
+      },
+      "ru": {
+        "name": "Cobra Stretch",
+        "aliases": [
+          "Cobra Pose",
+          "Кобра",
+          "Поза кобры"
+        ],
+        "setup": [
+          "Ляг лицом вниз, ладони под плечами.",
+          "Держи таз на полу."
+        ],
+        "execution": [
+          "Мягко подними грудь, таз остаётся внизу.",
+          "Удерживай и дыши."
+        ],
+        "mistakes": [
+          "Подъём плеч к ушам.",
+          "Прогиб через боль в пояснице."
+        ],
+        "cues": [
+          "Тянись вдоль позвоночника"
+        ]
+      },
+      "ca": {
+        "name": "Cobra Stretch",
+        "aliases": [
+          "Cobra Pose",
+          "Estirament de la cobra",
+          "Postura de la cobra"
+        ],
+        "setup": [
+          "Estira't de cara avall amb les mans sota les espatlles.",
+          "Mantén els malucs a terra."
+        ],
+        "execution": [
+          "Puja el pit suaument mentre els malucs es queden avall.",
+          "Aguanta i respira."
+        ],
+        "mistakes": [
+          "Encongir les espatlles.",
+          "Forçar fins que faci mal la zona lumbar."
+        ],
+        "cues": [
+          "Allarga la columna"
+        ]
+      },
+      "hr": {
+        "name": "Cobra Stretch",
+        "aliases": [
+          "Cobra Pose",
+          "Kobra",
+          "Položaj kobre"
+        ],
+        "setup": [
+          "Lezi licem prema dolje s dlanovima ispod ramena.",
+          "Drži kukove na podu."
+        ],
+        "execution": [
+          "Nježno podigni prsa dok kukovi ostaju dolje.",
+          "Drži i diši."
+        ],
+        "mistakes": [
+          "Podizanje ramena.",
+          "Forsiranje u bol u donjem dijelu leđa."
+        ],
+        "cues": [
+          "Dugo kroz kralježnicu"
+        ]
+      },
+      "sk": {
+        "name": "Cobra Stretch",
+        "aliases": [
+          "Cobra Pose",
+          "Kobra",
+          "Poloha kobry"
+        ],
+        "setup": [
+          "Ľahni si na brucho s rukami pod ramenami.",
+          "Boky nechaj na zemi."
+        ],
+        "execution": [
+          "Jemne zdvíhaj hruď a boky drž dole.",
+          "Vydrž a dýchaj."
+        ],
+        "mistakes": [
+          "Krčenie ramien.",
+          "Nútenie do bolesti v spodnom chrbte."
+        ],
+        "cues": [
+          "Natiahni chrbticu"
+        ]
+      },
+      "fi": {
+        "name": "Cobra Stretch",
+        "aliases": [
+          "Cobra Pose",
+          "Kobra"
+        ],
+        "setup": [
+          "Asetu mahalleen kädet hartioiden alla.",
+          "Pidä lantio lattiassa."
+        ],
+        "execution": [
+          "Paina rintaa varovasti ylös lantion pysyessä alhaalla.",
+          "Pysy asennossa ja hengitä."
+        ],
+        "mistakes": [
+          "Hartioiden kohauttaminen.",
+          "Pakottaminen alaselkäkipuun asti."
+        ],
+        "cues": [
+          "Pidennä selkärankaa"
+        ]
+      },
+      "hi": {
+        "name": "Cobra Stretch",
+        "aliases": [
+          "Cobra Pose",
+          "भुजंगासन",
+          "कोबरा पोज़"
+        ],
+        "setup": [
+          "हाथ कंधों के नीचे रखकर पेट के बल लेटें।",
+          "कूल्हे फ़र्श पर रखें।"
+        ],
+        "execution": [
+          "कूल्हों को नीचे रखते हुए छाती को धीरे से ऊपर दबाएं।",
+          "थामें और सांस लें।"
+        ],
+        "mistakes": [
+          "कंधे उचकाना।",
+          "पीठ के निचले हिस्से के दर्द में खुद को धकेलना।"
+        ],
+        "cues": [
+          "रीढ़ में लंबाई"
+        ]
+      },
+      "ms": {
+        "name": "Cobra Stretch",
+        "aliases": [
+          "Cobra Pose"
+        ],
+        "setup": [
+          "Baring meniarap dengan tangan di bawah bahu.",
+          "Pastikan pinggul kekal di lantai."
+        ],
+        "execution": [
+          "Tolak dada ke atas dengan lembut sementara pinggul kekal di lantai.",
+          "Tahan dan bernafas."
+        ],
+        "mistakes": [
+          "Mengangkat bahu.",
+          "Memaksa sehingga sakit belakang bawah."
+        ],
+        "cues": [
+          "Panjangkan tulang belakang"
+        ]
       }
     }
   },
@@ -13790,6 +17887,171 @@
         ],
         "cues": [
           "Nyújtott láb"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Supine Hamstring Band Stretch",
+        "aliases": [
+          "仰卧弹力带腿后侧拉伸",
+          "躺姿腿后侧拉伸"
+        ],
+        "setup": [
+          "仰卧，把弹力带套在一只脚上。",
+          "另一条腿平放在地上。"
+        ],
+        "execution": [
+          "把套着弹力带的腿向上抬直，直到有拉伸感。",
+          "保持，然后换边。"
+        ],
+        "mistakes": [
+          "弯曲膝盖。",
+          "抬起髋部。"
+        ],
+        "cues": [
+          "腿伸直"
+        ]
+      },
+      "ru": {
+        "name": "Supine Hamstring Band Stretch",
+        "aliases": [
+          "Растяжка задней поверхности бедра с резинкой лёжа",
+          "Растяжка ноги с резинкой"
+        ],
+        "setup": [
+          "Ляг на спину, резинка на одной стопе.",
+          "Вторая нога лежит на полу."
+        ],
+        "execution": [
+          "Подними ногу с резинкой прямой, пока не почувствуешь растяжение.",
+          "Удерживай, затем смени ногу."
+        ],
+        "mistakes": [
+          "Сгибание колена.",
+          "Подъём таза."
+        ],
+        "cues": [
+          "Нога прямая"
+        ]
+      },
+      "ca": {
+        "name": "Supine Hamstring Band Stretch",
+        "aliases": [
+          "Estirament d'isquiotibials amb banda"
+        ],
+        "setup": [
+          "Estira't d'esquena amb una banda al voltant d'un peu.",
+          "Mantén l'altra cama plana a terra."
+        ],
+        "execution": [
+          "Aixeca la cama amb la banda, estirada, fins que notis un estirament.",
+          "Aguanta i canvia."
+        ],
+        "mistakes": [
+          "Doblegar el genoll.",
+          "Aixecar els malucs."
+        ],
+        "cues": [
+          "Cama estirada"
+        ]
+      },
+      "hr": {
+        "name": "Supine Hamstring Band Stretch",
+        "aliases": [
+          "Istezanje stražnje lože s trakom"
+        ],
+        "setup": [
+          "Lezi na leđa s trakom oko jednog stopala.",
+          "Drugu nogu drži ravno na podu."
+        ],
+        "execution": [
+          "Podigni nogu s trakom ravno dok ne osjetiš istezanje.",
+          "Drži, zatim zamijeni."
+        ],
+        "mistakes": [
+          "Savijanje koljena.",
+          "Podizanje kukova."
+        ],
+        "cues": [
+          "Ravna noga"
+        ]
+      },
+      "sk": {
+        "name": "Supine Hamstring Band Stretch",
+        "aliases": [
+          "Natiahnutie zadných stehien ležmo s gumou",
+          "Natiahnutie zadnej strany stehna ležmo"
+        ],
+        "setup": [
+          "Ľahni si na chrbát s gumou okolo jedného chodidla.",
+          "Druhú nohu drž naplocho."
+        ],
+        "execution": [
+          "Zdvíhaj nohu s gumou rovno, kým nepocítiš natiahnutie.",
+          "Vydrž a potom vymeň."
+        ],
+        "mistakes": [
+          "Ohnuté koleno.",
+          "Zdvíhanie bokov."
+        ],
+        "cues": [
+          "Rovná noha"
+        ]
+      },
+      "fi": {
+        "name": "Supine Hamstring Band Stretch",
+        "aliases": [],
+        "setup": [
+          "Asetu selälleen kuminauha yhden jalkaterän ympärillä.",
+          "Pidä toinen jalka lattialla."
+        ],
+        "execution": [
+          "Nosta kuminauhalla kiinnitetty jalka suorana, kunnes tunnet venytyksen.",
+          "Pysy asennossa ja vaihda sitten."
+        ],
+        "mistakes": [
+          "Polven taivuttaminen.",
+          "Lantion nostaminen."
+        ],
+        "cues": [
+          "Suora jalka"
+        ]
+      },
+      "hi": {
+        "name": "Supine Hamstring Band Stretch",
+        "aliases": [],
+        "setup": [
+          "पीठ के बल लेटें और एक पैर पर बैंड लपेटें।",
+          "दूसरा पैर फ़र्श पर सपाट रखें।"
+        ],
+        "execution": [
+          "बैंड वाले पैर को तब तक सीधा उठाएं जब तक खिंचाव न लगे।",
+          "थामें, फिर बदलें।"
+        ],
+        "mistakes": [
+          "घुटना मोड़ना।",
+          "कूल्हे उठाना।"
+        ],
+        "cues": [
+          "सीधा पैर"
+        ]
+      },
+      "ms": {
+        "name": "Supine Hamstring Band Stretch",
+        "aliases": [],
+        "setup": [
+          "Baring telentang dengan band pada satu kaki.",
+          "Biarkan kaki yang lain rata."
+        ],
+        "execution": [
+          "Angkat kaki yang berband lurus sehingga anda rasa regangan.",
+          "Tahan, kemudian tukar."
+        ],
+        "mistakes": [
+          "Membengkokkan lutut.",
+          "Mengangkat pinggul."
+        ],
+        "cues": [
+          "Kaki lurus"
         ]
       }
     }
@@ -14370,6 +18632,185 @@
         "cues": [
           "Váll lent"
         ]
+      },
+      "zh-Hans": {
+        "name": "Lying Spinal Twist",
+        "aliases": [
+          "Supine Twist",
+          "仰卧脊柱扭转",
+          "躺姿扭转"
+        ],
+        "setup": [
+          "仰卧，把一侧膝盖拉向胸口。",
+          "双臂向两侧展开伸直。"
+        ],
+        "execution": [
+          "让弯曲的膝盖倒向身体另一侧。",
+          "保持，然后换边。"
+        ],
+        "mistakes": [
+          "肩膀离地。",
+          "硬把膝盖压下去。"
+        ],
+        "cues": [
+          "肩膀贴地"
+        ]
+      },
+      "ru": {
+        "name": "Lying Spinal Twist",
+        "aliases": [
+          "Supine Twist",
+          "Скручивание лёжа",
+          "Скрутка позвоночника лёжа"
+        ],
+        "setup": [
+          "Ляг на спину и подтяни одно колено к груди.",
+          "Разведи руки широко в стороны."
+        ],
+        "execution": [
+          "Дай согнутому колену опуститься поперёк тела.",
+          "Удерживай, затем смени сторону."
+        ],
+        "mistakes": [
+          "Подъём плеча.",
+          "Попытка с силой прижать колено к полу."
+        ],
+        "cues": [
+          "Плечи прижаты"
+        ]
+      },
+      "ca": {
+        "name": "Lying Spinal Twist",
+        "aliases": [
+          "Supine Twist",
+          "Torsió de columna a terra",
+          "Torsió d'esquena"
+        ],
+        "setup": [
+          "Estira't d'esquena i porta un genoll cap al pit.",
+          "Obre els braços ben amples."
+        ],
+        "execution": [
+          "Deixa caure el genoll doblegat cap a l'altre costat del cos.",
+          "Aguanta i canvia."
+        ],
+        "mistakes": [
+          "Aixecar l'espatlla.",
+          "Forçar el genoll cap avall."
+        ],
+        "cues": [
+          "Espatlles avall"
+        ]
+      },
+      "hr": {
+        "name": "Lying Spinal Twist",
+        "aliases": [
+          "Supine Twist",
+          "Uvijanje kralježnice ležeći"
+        ],
+        "setup": [
+          "Lezi na leđa i povuci jedno koljeno prema prsima.",
+          "Raširi ruke u stranu."
+        ],
+        "execution": [
+          "Pusti savijeno koljeno da padne preko tijela.",
+          "Drži, zatim zamijeni."
+        ],
+        "mistakes": [
+          "Podizanje ramena.",
+          "Forsiranje koljena prema dolje."
+        ],
+        "cues": [
+          "Ramena dolje"
+        ]
+      },
+      "sk": {
+        "name": "Lying Spinal Twist",
+        "aliases": [
+          "Supine Twist",
+          "Rotácia chrbtice ležmo",
+          "Pretočenie ležmo"
+        ],
+        "setup": [
+          "Ľahni si na chrbát a pritiahni jedno koleno k hrudi.",
+          "Ruky roztiahni doširoka."
+        ],
+        "execution": [
+          "Nechaj pokrčené koleno padnúť cez telo.",
+          "Vydrž a potom vymeň."
+        ],
+        "mistakes": [
+          "Zdvíhanie ramena.",
+          "Nútenie kolena dole."
+        ],
+        "cues": [
+          "Ramená dole"
+        ]
+      },
+      "fi": {
+        "name": "Lying Spinal Twist",
+        "aliases": [
+          "Supine Twist",
+          "Selkärangan kierto makuulla"
+        ],
+        "setup": [
+          "Asetu selälleen ja vedä yksi polvi kohti rintaa.",
+          "Ojenna kädet leveälle sivuille."
+        ],
+        "execution": [
+          "Anna koukistetun polven pudota kehosi poikki.",
+          "Pysy asennossa ja vaihda sitten."
+        ],
+        "mistakes": [
+          "Olkapään nostaminen.",
+          "Polven pakottaminen alas."
+        ],
+        "cues": [
+          "Hartiat alas"
+        ]
+      },
+      "hi": {
+        "name": "Lying Spinal Twist",
+        "aliases": [
+          "Supine Twist",
+          "सुपाइन ट्विस्ट"
+        ],
+        "setup": [
+          "पीठ के बल लेटें और एक घुटने को छाती की ओर खींचें।",
+          "बाहें चौड़ी फैलाएं।"
+        ],
+        "execution": [
+          "मुड़े घुटने को शरीर के आर-पार गिरने दें।",
+          "थामें, फिर बदलें।"
+        ],
+        "mistakes": [
+          "कंधे को उठाना।",
+          "घुटने को ज़बरदस्ती नीचे दबाना।"
+        ],
+        "cues": [
+          "कंधे नीचे"
+        ]
+      },
+      "ms": {
+        "name": "Lying Spinal Twist",
+        "aliases": [
+          "Supine Twist"
+        ],
+        "setup": [
+          "Baring telentang dan tarik satu lutut ke arah dada.",
+          "Hulurkan lengan dengan lebar."
+        ],
+        "execution": [
+          "Biarkan lutut yang bengkok jatuh merentasi badan.",
+          "Tahan, kemudian tukar."
+        ],
+        "mistakes": [
+          "Mengangkat bahu.",
+          "Memaksa lutut ke bawah."
+        ],
+        "cues": [
+          "Bahu ke bawah"
+        ]
       }
     }
   },
@@ -14949,6 +19390,188 @@
         ],
         "cues": [
           "Láb amennyire lehet nyújtva"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Inchworm",
+        "aliases": [
+          "Hand Walkout",
+          "尺蠖爬行",
+          "毛毛虫爬",
+          "手走俯撑"
+        ],
+        "setup": [
+          "双脚与髋同宽，站直。",
+          "向地面伸手，膝盖只在必要时弯曲。"
+        ],
+        "execution": [
+          "双手向前走，直到成高位平板支撑。",
+          "再走回来，站起。"
+        ],
+        "mistakes": [
+          "在平板支撑时塌腰。",
+          "速度太快。"
+        ],
+        "cues": [
+          "双腿尽量伸直"
+        ]
+      },
+      "ru": {
+        "name": "Inchworm",
+        "aliases": [
+          "Hand Walkout",
+          "Гусеница",
+          "Выход в планку руками"
+        ],
+        "setup": [
+          "Встань ровно, стопы на ширине таза.",
+          "Дотянись до пола, сгибая колени лишь настолько, насколько нужно."
+        ],
+        "execution": [
+          "Пройди руками вперёд до высокой планки.",
+          "Пройди ими обратно и встань."
+        ],
+        "mistakes": [
+          "Провисание таза в планке.",
+          "Спешка."
+        ],
+        "cues": [
+          "Ноги как можно прямее"
+        ]
+      },
+      "ca": {
+        "name": "Inchworm",
+        "aliases": [
+          "Hand Walkout",
+          "Cuc",
+          "Caminada de mans"
+        ],
+        "setup": [
+          "Posa't dempeus amb els peus separats a l'amplada dels malucs.",
+          "Abaixa't fins a terra doblegant els genolls només el necessari."
+        ],
+        "execution": [
+          "Avança les mans fins a una planxa alta.",
+          "Torna-les enrere caminant i posa't dempeus."
+        ],
+        "mistakes": [
+          "Deixar caure els malucs a la planxa.",
+          "Anar de pressa."
+        ],
+        "cues": [
+          "Cames tan estirades com puguis"
+        ]
+      },
+      "hr": {
+        "name": "Inchworm",
+        "aliases": [
+          "Hand Walkout",
+          "Gusjenica",
+          "Hod rukama u plank"
+        ],
+        "setup": [
+          "Stani uspravno sa stopalima u širini kukova.",
+          "Spusti se do poda savijajući koljena samo koliko je potrebno."
+        ],
+        "execution": [
+          "Hodaj rukama naprijed u visoki plank.",
+          "Hodaj rukama natrag i ustani."
+        ],
+        "mistakes": [
+          "Propadanje kukova u planku.",
+          "Žurba."
+        ],
+        "cues": [
+          "Noge ravne koliko možeš"
+        ]
+      },
+      "sk": {
+        "name": "Inchworm",
+        "aliases": [
+          "Hand Walkout",
+          "Húsenica",
+          "Píďalka"
+        ],
+        "setup": [
+          "Postav sa vzpriamene s nohami na šírku bedier.",
+          "Dosiahni na zem a kolená pokrč len natoľko, koľko treba."
+        ],
+        "execution": [
+          "Prejdi rukami dopredu do vysokej planky.",
+          "Prejdi nimi späť a postav sa."
+        ],
+        "mistakes": [
+          "Prepadnuté boky v planke.",
+          "Ponáhľanie sa."
+        ],
+        "cues": [
+          "Nohy čo najrovnejšie"
+        ]
+      },
+      "fi": {
+        "name": "Inchworm",
+        "aliases": [
+          "Hand Walkout",
+          "Mittarimato",
+          "Käsillä kävely"
+        ],
+        "setup": [
+          "Seiso pystyssä jalat lantion levyisinä.",
+          "Ulotu lattiaan taivuttaen polvia vain tarpeen verran."
+        ],
+        "execution": [
+          "Kävele kädet eteen korkeaan lankkuun.",
+          "Kävele ne takaisin ja nouse seisomaan."
+        ],
+        "mistakes": [
+          "Lantion painuminen lankussa.",
+          "Kiirehtiminen."
+        ],
+        "cues": [
+          "Jalat niin suorina kuin pystyt"
+        ]
+      },
+      "hi": {
+        "name": "Inchworm",
+        "aliases": [
+          "Hand Walkout",
+          "हैंड वॉकआउट"
+        ],
+        "setup": [
+          "पैर कूल्हों की चौड़ाई पर रखकर सीधे खड़े हों।",
+          "घुटनों को सिर्फ़ ज़रूरत भर मोड़कर फ़र्श तक पहुंचें।"
+        ],
+        "execution": [
+          "हाथों को आगे चलाकर ऊंचे प्लैंक में पहुंचें।",
+          "उन्हें वापस चलाएं और खड़े हो जाएं।"
+        ],
+        "mistakes": [
+          "प्लैंक में कूल्हों का लटक जाना।",
+          "जल्दबाज़ी करना।"
+        ],
+        "cues": [
+          "पैर जितने सीधे हो सकें"
+        ]
+      },
+      "ms": {
+        "name": "Inchworm",
+        "aliases": [
+          "Hand Walkout"
+        ],
+        "setup": [
+          "Berdiri tegak dengan kaki selebar pinggul.",
+          "Hulur ke lantai sambil membengkokkan lutut hanya setakat perlu."
+        ],
+        "execution": [
+          "Jalankan tangan ke hadapan sehingga plank tinggi.",
+          "Jalankan kembali dan berdiri."
+        ],
+        "mistakes": [
+          "Pinggul melorot dalam plank.",
+          "Tergesa-gesa."
+        ],
+        "cues": [
+          "Kaki selurus mungkin"
         ]
       }
     }

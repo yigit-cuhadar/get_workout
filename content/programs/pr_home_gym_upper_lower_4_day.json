@@ -133,6 +133,38 @@
     "hu": {
       "name": "Otthoni edzőterem Upper/Lower, heti 4 nap",
       "summary": "Heti két felsőtest- és két alsótest-edzés otthoni edzőterembe rúddal, állvánnyal, kézisúlyzókkal, paddal és húzódzkodó rúddal. A négy napból hármat nehéz rudas gyakorlat nyit, a többit kézisúlyzós munka egészíti ki."
+    },
+    "zh-Hans": {
+      "name": "家庭健身房 Upper/Lower 每周 4 天",
+      "summary": "每周两次上半身、两次下半身，适合有杠铃、深蹲架、哑铃、训练凳和单杠的家庭健身房。四天中有三天以大重量杠铃动作开场，其余由哑铃动作补足。"
+    },
+    "ru": {
+      "name": "Upper/Lower для домашнего зала, 4 дня",
+      "summary": "Две тренировки на верх и две на низ тела в неделю для домашнего зала со штангой, стойками, гантелями, скамьёй и турником. Три из четырёх дней начинаются с тяжёлых упражнений со штангой, остальное дополняют гантели."
+    },
+    "ca": {
+      "name": "Upper/Lower per a gimnàs a casa, 4 dies",
+      "summary": "Dues sessions de tren superior i dues de tren inferior per setmana per a un gimnàs a casa amb barra, rack, manuelles, banc i barra de dominades. Els aixecaments pesats amb barra obren tres dels quatre dies i la feina amb manuelles completa la resta."
+    },
+    "hr": {
+      "name": "Kućna teretana Upper/Lower 4 dana",
+      "summary": "Dva treninga za gornji i dva za donji dio tijela tjedno za kućnu teretanu sa šipkom, stalkom, bučicama, klupom i šipkom za zgibove. Teška dizanja sa šipkom vode tri od četiri dana, a rad s bučicama popunjava ostatak."
+    },
+    "sk": {
+      "name": "Domáca posilňovňa Upper/Lower – 4 dni",
+      "summary": "Dva tréningy hornej a dva dolnej polovice tela týždenne pre domácu posilňovňu s veľkou činkou, stojanom, jednoručkami, lavicou a hrazdou. Ťažké cviky s veľkou činkou vedú tri zo štyroch dní a zvyšok dopĺňajú jednoručky."
+    },
+    "fi": {
+      "name": "Kotisalin Upper/Lower, 4 päivää",
+      "summary": "Kaksi ylävartalo- ja kaksi alavartalotreeniä viikossa kotisalille, jossa on tanko, teline, käsipainot, penkki ja leuanvetotanko. Raskaat tankoliikkeet aloittavat kolme päivää neljästä, ja käsipainoliikkeet täydentävät loput."
+    },
+    "hi": {
+      "name": "होम जिम Upper/Lower 4 दिन",
+      "summary": "बारबेल, रैक, डंबल, बेंच और पुल-अप बार वाले होम जिम के लिए हफ़्ते में ऊपरी शरीर के दो और निचले शरीर के दो सेशन। चार में से तीन दिन भारी बारबेल लिफ़्ट से शुरू होते हैं और बाकी डंबल काम से भरे जाते हैं।"
+    },
+    "ms": {
+      "name": "Gim Rumah Upper/Lower 4 Hari",
+      "summary": "Dua sesi badan atas dan dua sesi badan bawah seminggu untuk gim rumah dengan barbell, rak, dumbbell, bangku dan palang pull-up. Angkatan barbell yang berat mengetuai tiga daripada empat hari dan senaman dumbbell mengisi selebihnya."
     }
   },
   "days": [

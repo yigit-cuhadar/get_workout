@@ -126,6 +126,38 @@
     "hu": {
       "name": "Gumiszalaggal bárhol, heti 3 nap",
       "summary": "Teljes testes terv egy gumiszalag-készlethez és egy ajtórögzítőhöz, ideális utazáshoz vagy kis szobába. Heti három edzés, gumiszalagos gyakorlatok egyszerű saját testsúlyos mozdulatokkal vegyítve."
+    },
+    "zh-Hans": {
+      "name": "弹力带随处练 每周 3 天",
+      "summary": "只需一套弹力带和门扣的全身计划，出差旅行或小房间都能练。每周三次，把弹力带训练和简单的自重动作结合起来。"
+    },
+    "ru": {
+      "name": "С резинками где угодно, 3 дня",
+      "summary": "План на всё тело с набором резинок и креплением для двери, идеален для поездок или небольшой комнаты. Три тренировки в неделю сочетают упражнения с резинками и простые упражнения с собственным весом."
+    },
+    "ca": {
+      "name": "Bandes arreu, 3 dies",
+      "summary": "Un pla de cos complet amb un joc de bandes elàstiques i un ancoratge per a la porta, ideal per a viatges o un espai petit. Tres sessions per setmana que combinen feina amb bandes i exercicis senzills amb pes corporal."
+    },
+    "hr": {
+      "name": "Trake bilo gdje 3 dana",
+      "summary": "Plan za cijelo tijelo uz komplet elastičnih traka i držač za vrata, idealan za putovanja ili malu sobu. Tri treninga tjedno spajaju rad s trakama i jednostavne vježbe s vlastitom težinom."
+    },
+    "sk": {
+      "name": "Gumy kdekoľvek – 3 dni",
+      "summary": "Plán na celé telo pre sadu odporových gúm a kotvu do dverí, ideálny na cesty alebo do malej miestnosti. Tri tréningy týždenne kombinujú cviky s gumou a jednoduché cviky s vlastnou váhou."
+    },
+    "fi": {
+      "name": "Kuminauhat missä vain, 3 päivää",
+      "summary": "Koko kehon ohjelma kuminauhoilla ja ovikiinnikkeellä, sopii matkalle tai pieneen huoneeseen. Kolme treeniä viikossa yhdistää kuminauhaliikkeitä ja yksinkertaisia kehonpainoliikkeitä."
+    },
+    "hi": {
+      "name": "कहीं भी बैंड 3 दिन",
+      "summary": "रेज़िस्टेंस बैंड और एक डोर एंकर वाला Full Body प्लान, सफ़र या छोटे कमरे के लिए बढ़िया। हफ़्ते में तीन सेशन, जिनमें बैंड का काम सरल बॉडीवेट मूव्स के साथ मिलाया गया है।"
+    },
+    "ms": {
+      "name": "Band di Mana-mana 3 Hari",
+      "summary": "Pelan seluruh badan untuk satu set resistance band dan penambat pintu, sesuai untuk bermusafir atau bilik kecil. Tiga sesi seminggu menggabungkan senaman band dengan gerakan berat badan yang mudah."
     }
   },
   "days": [

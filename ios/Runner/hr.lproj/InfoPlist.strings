@@ -1,4 +1,4 @@
 /* Croatian texts of Info.plist. */
-"NSCameraUsageDescription" = "GetWorkout uses the camera for your progress photos. They stay private in the app and are never saved to your photo library.";
-"NSHealthShareUsageDescription" = "GetWorkout reads your steps, workouts and heart rate from Apple Health to show your activity. It never writes to Apple Health.";
-"NSHealthUpdateUsageDescription" = "GetWorkout only reads from Apple Health to show your activity. It does not save or change any of your Apple Health data.";
+"NSCameraUsageDescription" = "GetWorkout koristi kameru za tvoje fotografije napretka. Ostaju privatne u aplikaciji i nikad se ne spremaju u tvoju biblioteku fotografija.";
+"NSHealthShareUsageDescription" = "GetWorkout čita tvoje korake, treninge i puls iz aplikacije Zdravlje kako bi prikazao tvoju aktivnost. Nikad ništa ne upisuje u Zdravlje.";
+"NSHealthUpdateUsageDescription" = "GetWorkout samo čita iz aplikacije Zdravlje kako bi prikazao tvoju aktivnost. Ne sprema niti mijenja nijedan tvoj podatak u Zdravlju.";

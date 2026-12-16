@@ -126,6 +126,38 @@
     "hu": {
       "name": "Saját testsúlyos alapok, heti 3 nap",
       "summary": "Tanuld meg a guggolást, a kitörést, a fekvőtámaszt és a húzó mozgásokat saját testsúllyal és egy húzódzkodó rúddal. Heti három rövid edzés, amit otthon vagy egy parkban is megcsinálhatsz."
+    },
+    "zh-Hans": {
+      "name": "自重基础 每周 3 天",
+      "summary": "只用自身体重和一根单杠，学会深蹲、弓步、俯卧撑和拉的动作。每周三次简短训练，在家里或公园都能练。"
+    },
+    "ru": {
+      "name": "Основы с собственным весом, 3 дня",
+      "summary": "Освой приседания, выпады, отжимания и тяги с собственным весом и турником. Три короткие тренировки в неделю, которые можно делать дома или в парке."
+    },
+    "ca": {
+      "name": "Bàsics amb pes corporal, 3 dies",
+      "summary": "Aprèn squats, gambades, flexions i tracció amb el teu pes corporal i una barra de dominades. Tres sessions curtes per setmana que pots fer a casa o en un parc."
+    },
+    "hr": {
+      "name": "Osnove s vlastitom težinom 3 dana",
+      "summary": "Nauči čučnjeve, iskorake, sklekove i povlačenje s vlastitom težinom i šipkom za zgibove. Tri kratka treninga tjedno koje možeš raditi kod kuće ili u parku."
+    },
+    "sk": {
+      "name": "Základy s vlastnou váhou – 3 dni",
+      "summary": "Nauč sa drepy, výpady, kliky a priťahovanie s vlastnou váhou a hrazdou. Tri krátke tréningy týždenne, ktoré zvládneš doma alebo v parku."
+    },
+    "fi": {
+      "name": "Kehonpainon perusteet, 3 päivää",
+      "summary": "Opettele kyykyt, askelkyykyt, punnerrukset ja vetoliikkeet omalla kehonpainolla ja leuanvetotangolla. Kolme lyhyttä treeniä viikossa, jotka voit tehdä kotona tai puistossa."
+    },
+    "hi": {
+      "name": "बॉडीवेट बेसिक्स 3 दिन",
+      "summary": "अपने बॉडीवेट और एक पुल-अप बार से स्क्वाट, लंज, पुश-अप और पुलिंग सीखें। हफ़्ते में तीन छोटे सेशन जो घर या पार्क में किए जा सकते हैं।"
+    },
+    "ms": {
+      "name": "Asas Berat Badan 3 Hari",
+      "summary": "Pelajari squat, lunge, push-up dan gerakan menarik dengan berat badan anda sendiri dan palang pull-up. Tiga sesi pendek seminggu yang boleh anda lakukan di rumah atau di taman."
     }
   },
   "days": [

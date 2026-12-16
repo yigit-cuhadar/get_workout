@@ -134,6 +134,38 @@
     "hu": {
       "name": "Farizomfókusz, heti 4 nap",
       "summary": "Két alsótestnap hip thrustok, csípőhajlításos gyakorlatok és egylábas munka köré építve, plusz két könnyebb felsőtestnap. A farizom volumene szándékosan jóval egy átlagos program felett van, a felsőtest pedig annyit kap, hogy tovább fejlődjön."
+    },
+    "zh-Hans": {
+      "name": "臀部强化 每周 4 天",
+      "summary": "两天下半身，以臀推、髋铰链和单腿动作为主，另加两天较轻松的上半身。臀部训练量刻意设得比标准计划高很多，上半身的量也足以持续进步。"
+    },
+    "ru": {
+      "name": "Акцент на ягодицы, 4 дня",
+      "summary": "Два дня на низ тела с ягодичными мостами, наклонами и упражнениями на одну ногу, плюс два более лёгких дня на верх. Объём на ягодицы намеренно выше, чем в стандартной программе, а верх тела получает достаточно, чтобы прогрессировать."
+    },
+    "ca": {
+      "name": "Èmfasi en glutis, 4 dies",
+      "summary": "Dos dies de tren inferior basats en hip thrusts, hinges i feina a una cama, més dos dies més lleugers de tren superior. El volum de glutis és a propòsit molt per sobre d'un programa estàndard, i el tren superior en rep prou per continuar progressant."
+    },
+    "hr": {
+      "name": "Fokus na stražnjicu 4 dana",
+      "summary": "Dva dana za donji dio tijela građena oko hip thrustova, pregiba u kuku i rada na jednoj nozi te dva lakša dana za gornji dio tijela. Volumen za stražnjicu namjerno je postavljen znatno iznad standardnog programa, a gornji dio tijela dobiva dovoljno za daljnji napredak."
+    },
+    "sk": {
+      "name": "Dôraz na zadok – 4 dni",
+      "summary": "Dva dni na dolnú polovicu tela postavené na hip thrustoch, predklonoch a práci na jednej nohe a dva ľahšie dni na hornú polovicu. Objem na zadok je zámerne nastavený výrazne nad štandardný program, horná polovica tela dostane dosť na to, aby ďalej napredovala."
+    },
+    "fi": {
+      "name": "Pakarafokus, 4 päivää",
+      "summary": "Kaksi alavartalopäivää, joiden ytimenä ovat lantionnostot, maastavetoliikkeet ja yhden jalan liikkeet, sekä kaksi kevyempää ylävartalopäivää. Pakaroiden volyymi on tarkoituksella reilusti tavallista ohjelmaa suurempi, ja ylävartalo saa tarpeeksi työtä kehittyäkseen."
+    },
+    "hi": {
+      "name": "ग्लूट फ़ोकस 4 दिन",
+      "summary": "हिप थ्रस्ट, हिंज और सिंगल-लेग काम पर बने निचले शरीर के दो दिन, और दो हल्के ऊपरी शरीर के दिन। ग्लूट का वॉल्यूम जानबूझकर सामान्य प्रोग्राम से काफ़ी ऊपर रखा गया है, जबकि ऊपरी शरीर को आगे बढ़ते रहने भर का काम मिलता है।"
+    },
+    "ms": {
+      "name": "Fokus Glute 4 Hari",
+      "summary": "Dua hari badan bawah yang dibina sekitar hip thrust, hinge dan latihan satu kaki, serta dua hari badan atas yang lebih ringan. Volum glute sengaja ditetapkan jauh melebihi program piawai, manakala badan atas mendapat cukup untuk terus maju."
     }
   },
   "days": [

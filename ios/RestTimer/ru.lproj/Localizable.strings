@@ -1,7 +1,7 @@
 /* Russian titles of the rest buttons' intents; the visible labels come from Dart. */
-"Shorten rest" = "Shorten rest";
-"Extend rest" = "Extend rest";
-"Skip rest" = "Skip rest";
-"Pause timed set" = "Pause timed set";
-"Resume timed set" = "Resume timed set";
-"Stop timed set" = "Stop timed set";
+"Shorten rest" = "Сократить отдых";
+"Extend rest" = "Продлить отдых";
+"Skip rest" = "Пропустить отдых";
+"Pause timed set" = "Пауза подхода";
+"Resume timed set" = "Продолжить подход";
+"Stop timed set" = "Остановить подход";

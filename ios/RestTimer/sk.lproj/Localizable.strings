@@ -1,7 +1,7 @@
 /* Slovak titles of the rest buttons' intents; the visible labels come from Dart. */
-"Shorten rest" = "Shorten rest";
-"Extend rest" = "Extend rest";
-"Skip rest" = "Skip rest";
-"Pause timed set" = "Pause timed set";
-"Resume timed set" = "Resume timed set";
-"Stop timed set" = "Stop timed set";
+"Shorten rest" = "Skrátiť oddych";
+"Extend rest" = "Predĺžiť oddych";
+"Skip rest" = "Preskočiť oddych";
+"Pause timed set" = "Pozastaviť časovanú sériu";
+"Resume timed set" = "Pokračovať v časovanej sérii";
+"Stop timed set" = "Zastaviť časovanú sériu";

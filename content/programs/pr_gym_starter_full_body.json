@@ -130,6 +130,38 @@
     "hu": {
       "name": "Edzőtermi kezdés: Full Body, heti 3 nap",
       "summary": "Heti három teljes testes edzés gépeken, csigán és kézisúlyzóval, minden fő mozgásmintát lefedve. Kiegyensúlyozott első program, hogy kiismerd a termet, és kialakuljon a szokás."
+    },
+    "zh-Hans": {
+      "name": "健身房入门：Full Body 每周 3 天",
+      "summary": "每周三次全身训练，使用器械、绳索和哑铃，涵盖所有主要的动作模式。稳扎稳打的第一份计划，帮你熟悉健身房并养成习惯。"
+    },
+    "ru": {
+      "name": "Старт в зале: Full Body, 3 дня",
+      "summary": "Три тренировки на всё тело в неделю в тренажёрах, на блоках и с гантелями, со всеми основными типами движений. Надёжная первая программа, чтобы освоиться в зале и выработать привычку."
+    },
+    "ca": {
+      "name": "Inici al gimnàs: Full Body, 3 dies",
+      "summary": "Tres sessions de cos complet per setmana amb màquines, politges i manuelles que cobreixen tots els patrons de moviment principals. Un primer programa estable per conèixer el gimnàs i crear l'hàbit."
+    },
+    "hr": {
+      "name": "Početak u teretani: Full Body 3 dana",
+      "summary": "Tri treninga za cijelo tijelo tjedno na spravama, kabelima i bučicama, koji pokrivaju svaki glavni obrazac pokreta. Stabilan prvi program za upoznavanje teretane i stvaranje navike."
+    },
+    "sk": {
+      "name": "Štart v posilňovni: Full Body – 3 dni",
+      "summary": "Tri tréningy na celé telo týždenne na strojoch, kladkách a s jednoručkami, ktoré pokrývajú každý hlavný pohybový vzor. Pokojný prvý program na zoznámenie s posilňovňou a vybudovanie návyku."
+    },
+    "fi": {
+      "name": "Aloitus salilla: Full Body, 3 päivää",
+      "summary": "Kolme koko kehon treeniä viikossa laitteilla, taljoilla ja käsipainoilla, ja ne kattavat kaikki pääliikemallit. Rauhallinen ensimmäinen ohjelma, jolla sali tulee tutuksi ja treenaamisesta tulee tapa."
+    },
+    "hi": {
+      "name": "जिम स्टार्टर: Full Body 3 दिन",
+      "summary": "हफ़्ते में मशीन, केबल और डंबल पर तीन Full Body सेशन, जो हर मुख्य मूवमेंट पैटर्न को कवर करते हैं। जिम से वाकिफ़ होने और आदत बनाने के लिए एक भरोसेमंद पहला प्रोग्राम।"
+    },
+    "ms": {
+      "name": "Pemula Gim: Full Body 3 Hari",
+      "summary": "Tiga sesi seluruh badan seminggu dengan mesin, kabel dan dumbbell, meliputi setiap corak gerakan utama. Program pertama yang mantap untuk mengenali ruang gim dan membina tabiat."
     }
   },
   "days": [

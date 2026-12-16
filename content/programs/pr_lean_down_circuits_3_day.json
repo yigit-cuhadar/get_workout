@@ -127,6 +127,38 @@
     "hu": {
       "name": "Szálkásító circuitek, heti 3 nap",
       "summary": "Kézisúlyzós és saját testsúlyos circuitek rövid pihenőkkel a körök között, hetente háromszor. Pörgős, izzasztó módja az egész test edzésének, ami jól kiegészíti a tudatos étkezést."
+    },
+    "zh-Hans": {
+      "name": "精瘦 Circuit 每周 3 天",
+      "summary": "每周三次哑铃和自重 Circuit，每轮之间休息时间很短。节奏紧凑、让你大量出汗的全身训练，搭配合理饮食效果更好。"
+    },
+    "ru": {
+      "name": "Круговые на рельеф, 3 дня",
+      "summary": "Круговые тренировки с гантелями и собственным весом с короткими перерывами между кругами, трижды в неделю. Насыщенный, энергичный способ тренировать всё тело, который хорошо сочетается с разумным питанием."
+    },
+    "ca": {
+      "name": "Circuits per definir, 3 dies",
+      "summary": "Circuits amb manuelles i pes corporal amb descansos curts entre rondes, tres vegades per setmana. Una manera intensa d'entrenar tot el cos, per suar de valent, que combina bé amb una alimentació sensata."
+    },
+    "hr": {
+      "name": "Kružni trening za definiciju 3 dana",
+      "summary": "Kružni treninzi s bučicama i vlastitom težinom, s kratkim pauzama između krugova, triput tjedno. Užurban, znojan način treninga cijelog tijela koji dobro ide uz razumnu prehranu."
+    },
+    "sk": {
+      "name": "Circuity na chudnutie – 3 dni",
+      "summary": "Circuity s jednoručkami a vlastnou váhou s krátkym oddychom medzi kolami, trikrát týždenne. Náročný, spotený spôsob tréningu celého tela, ktorý sa dá dobre skombinovať s rozumným stravovaním."
+    },
+    "fi": {
+      "name": "Kiinteytys-circuitit, 3 päivää",
+      "summary": "Käsipaino- ja kehonpaino-circuitit lyhyillä lepoajoilla kierrosten välillä kolmesti viikossa. Tiivis ja hikinen tapa treenata koko kehoa, ja se sopii hyvin yhteen järkevän syömisen kanssa."
+    },
+    "hi": {
+      "name": "लीन-डाउन Circuit 3 दिन",
+      "summary": "हफ़्ते में तीन बार डंबल और बॉडीवेट Circuit, राउंड के बीच छोटे आराम के साथ। पूरे शरीर को ट्रेन करने का व्यस्त, पसीने वाला तरीका जो संतुलित खान-पान के साथ अच्छा मेल खाता है।"
+    },
+    "ms": {
+      "name": "Circuit Badan Langsing 3 Hari",
+      "summary": "Circuit dumbbell dan berat badan dengan rehat pendek antara pusingan, tiga kali seminggu. Cara berlatih yang padat dan berpeluh untuk seluruh badan yang sesuai digandingkan dengan pemakanan yang sihat."
     }
   },
   "days": [

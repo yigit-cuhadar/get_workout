@@ -127,6 +127,38 @@
     "hu": {
       "name": "Saját testsúlyos progressziók, heti 3 nap",
       "summary": "A lépcsőfok az alapok és a haladó calisthenics között: teljes húzódzkodás, tolódzkodás, egylábas guggolás és nehezebb fekvőtámasz-változatok húzódzkodó rúdon és tolódzkodó korláton. Az oldalsó váll és a bicepsz kevesebb közvetlen munkát kap, mert saját testsúllyal kevés módon lehet őket terhelni."
+    },
+    "zh-Hans": {
+      "name": "自重进阶 每周 3 天",
+      "summary": "介于基础和高阶自重训练之间的阶段：在单杠和双杠上练标准引体向上、双杠臂屈伸、单腿深蹲和难度更高的俯卧撑变式。三角肌中束和肱二头肌的直接训练较少，因为自重训练很难给它们加负荷。"
+    },
+    "ru": {
+      "name": "Прогрессии с собственным весом, 3 дня",
+      "summary": "Шаг между основами и продвинутой калистеникой: полные подтягивания, отжимания на брусьях, приседания на одной ноге и более сложные варианты отжиманий на турнике и брусьях. Средние дельты и бицепс получают меньше прямой работы, потому что с собственным весом их трудно нагрузить."
+    },
+    "ca": {
+      "name": "Progressions amb pes corporal, 3 dies",
+      "summary": "El pas entre els bàsics i la calistènia avançada: dominades completes, fons, squats a una cama i variants de flexions més dures en una barra de dominades i unes paral·leles. Els deltoides laterals i els bíceps reben menys feina directa, perquè amb pes corporal hi ha poques maneres de carregar-los."
+    },
+    "hr": {
+      "name": "Napredovanje s vlastitom težinom 3 dana",
+      "summary": "Korak između osnova i napredne kalistenike: pravi zgibovi, propadanja, čučnjevi na jednoj nozi i teže varijante sklekova na šipki za zgibove i bradljama. Bočna ramena i biceps dobivaju manje izravnog rada jer trening s vlastitom težinom ima malo načina da ih optereti."
+    },
+    "sk": {
+      "name": "Progresie s vlastnou váhou – 3 dni",
+      "summary": "Krok medzi základmi a pokročilou kalistenikou: plné zhyby, dipy, drepy na jednej nohe a ťažšie varianty klikov na hrazde a bradlách. Bočné ramená a biceps dostanú menej priamej práce, pretože s vlastnou váhou sa dajú zaťažiť len málo spôsobmi."
+    },
+    "fi": {
+      "name": "Kehonpainotreeni, jatkotaso, 3 päivää",
+      "summary": "Askel perusteiden ja edistyneen kalisteniikan välillä: täydet leuanvedot, dipit, yhden jalan kyykyt ja vaikeammat punnerrusmuunnelmat leuanvetotangolla ja dippitangoilla. Sivuolkapäät ja hauikset saavat vähemmän suoraa työtä, koska kehonpainolla niitä on vaikea kuormittaa."
+    },
+    "hi": {
+      "name": "बॉडीवेट प्रोग्रेशन 3 दिन",
+      "summary": "बेसिक्स और एडवांस्ड कैलिस्थेनिक्स के बीच का कदम: पुल-अप बार और डिप बार पर पूरे पुल-अप, डिप, सिंगल-लेग स्क्वाट और कठिन पुश-अप वेरिएशन। साइड डेल्ट्स और बाइसेप्स को सीधा काम कम मिलता है, क्योंकि बॉडीवेट ट्रेनिंग में उन पर वज़न डालने के तरीके कम हैं।"
+    },
+    "ms": {
+      "name": "Progresi Berat Badan 3 Hari",
+      "summary": "Langkah antara asas dan calisthenics lanjutan: pull-up penuh, dip, squat satu kaki dan variasi push-up yang lebih sukar pada palang pull-up dan palang dip. Bahu tepi dan bisep mendapat latihan langsung yang lebih sedikit, kerana latihan berat badan mempunyai sedikit cara untuk membebankannya."
     }
   },
   "days": [

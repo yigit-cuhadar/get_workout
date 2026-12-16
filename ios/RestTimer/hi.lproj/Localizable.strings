@@ -1,7 +1,7 @@
 /* Hindi titles of the rest buttons' intents; the visible labels come from Dart. */
-"Shorten rest" = "Shorten rest";
-"Extend rest" = "Extend rest";
-"Skip rest" = "Skip rest";
-"Pause timed set" = "Pause timed set";
-"Resume timed set" = "Resume timed set";
-"Stop timed set" = "Stop timed set";
+"Shorten rest" = "आराम घटाएं";
+"Extend rest" = "आराम बढ़ाएं";
+"Skip rest" = "आराम छोड़ें";
+"Pause timed set" = "टाइम्ड सेट रोकें";
+"Resume timed set" = "टाइम्ड सेट जारी रखें";
+"Stop timed set" = "टाइम्ड सेट बंद करें";

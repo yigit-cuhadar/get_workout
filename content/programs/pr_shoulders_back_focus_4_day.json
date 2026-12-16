@@ -137,6 +137,38 @@
     "hu": {
       "name": "Váll- és hátfókusz, heti 4 nap",
       "summary": "Két felsőtestnap evezésekkel, lehúzásokkal, nyomásokkal és emelésekkel az elején, és két alsótestnap, hogy a láb is tovább fejlődjön. A hát és a váll volumene szándékosan egy átlagos program felett van."
+    },
+    "zh-Hans": {
+      "name": "肩背强化 每周 4 天",
+      "summary": "两天上半身，以划船、下拉、推举和平举为主，另有两天下半身让腿部持续进步。背部和肩部的训练量刻意设得比标准计划高。"
+    },
+    "ru": {
+      "name": "Акцент на плечи и спину, 4 дня",
+      "summary": "Два дня на верх, которые начинаются с тяг в наклоне и верхнего блока, жимов и махов, и два дня на низ, чтобы ноги тоже прогрессировали. Объём на спину и плечи намеренно выше, чем в стандартной программе."
+    },
+    "ca": {
+      "name": "Èmfasi en espatlles i esquena, 4 dies",
+      "summary": "Dos dies de tren superior que comencen amb rems, traccions al pit, presses i elevacions, i dos dies de tren inferior perquè les cames continuïn avançant. El volum d'esquena i espatlles és a propòsit per sobre d'un programa estàndard."
+    },
+    "hr": {
+      "name": "Fokus na ramena i leđa 4 dana",
+      "summary": "Dva gornja dana koja započinju veslanjima, povlačenjima, potiscima i podizanjima te dva donja dana da noge ostanu u napretku. Volumen za leđa i ramena namjerno je iznad standardnog programa."
+    },
+    "sk": {
+      "name": "Dôraz na ramená a chrbát – 4 dni",
+      "summary": "Dva dni na hornú polovicu tela, ktoré otvára veslovanie, sťahovanie kladky, tlaky a upažovanie, a dva dni na dolnú polovicu, aby nohy ďalej napredovali. Objem na chrbát a ramená je zámerne nad štandardným programom."
+    },
+    "fi": {
+      "name": "Olkapää- ja selkäfokus, 4 päivää",
+      "summary": "Kaksi ylävartalopäivää, joissa pääosassa ovat soudut, ylätaljavedot, punnerrukset ja nostot, sekä kaksi alavartalopäivää, jotta jalatkin kehittyvät. Selän ja olkapäiden volyymi on tarkoituksella tavallista ohjelmaa suurempi."
+    },
+    "hi": {
+      "name": "शोल्डर्स और बैक फ़ोकस 4 दिन",
+      "summary": "ऊपरी शरीर के दो दिन जो रो, पुलडाउन, प्रेस और रेज़ से शुरू होते हैं, और निचले शरीर के दो दिन, ताकि पैरों की प्रोग्रेस भी चलती रहे। बैक और कंधों का वॉल्यूम जानबूझकर सामान्य प्रोग्राम से ऊपर है।"
+    },
+    "ms": {
+      "name": "Fokus Bahu dan Belakang 4 Hari",
+      "summary": "Dua hari atas yang bermula dengan row, pulldown, press dan raise, serta dua hari bawah untuk memastikan kaki terus maju. Volum belakang dan bahu sengaja melebihi program piawai."
     }
   },
   "days": [

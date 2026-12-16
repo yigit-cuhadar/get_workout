@@ -1,0 +1,42 @@
+Google Play listing, Croatian (hr), for the first version with Croatian. Set
+it through the Play API with Croatian screenshots. "Program" means a training
+program throughout, "plan" the generated one; the reader is addressed as "ti"
+and gendered past tenses are avoided. Health Connect keeps its English name in
+Croatian.
+
+TITLE
+GetWorkout: Trening i teretana
+
+SHORT DESCRIPTION
+Program koji odgovara tvom tjednu, 419 vježbi u 3D i napredak koji vidiš.
+
+FULL DESCRIPTION
+Dobij program koji odgovara tvom tjednu, nauči svaku vježbu u 3D i prati svaku seriju.
+
+PLAN KOJI TI ODGOVARA
+Odgovori na deset kratkih pitanja o cilju, razini, danima i opremi i dobit ćeš program koji ti odgovara, raspoređen po tvom tjednu, da počneš već danas. Ili odaberi jedan od 29 gotovih programa za teretanu, dom, bučice, kettlebellove, trake i vlastitu težinu, pusti generator programa da ti ga izradi ili složi vlastiti sa supersetovima i kružnim treninzima.
+
+SVAKA VJEŽBA U 3D
+419 vježbi, svaka animirana na 3D tijelu koje odgovara tebi, s mišićima koje radi označenima bojom. 795 čestih pogrešaka prikazuje se na modelu s crveno zaokruženim problematičnim dijelom, uz pripremu, korake i savjete.
+
+PRAĆENJE TRENINGA
+Svaka serija prikazuje tvoj rezultat iz prošlog treninga i današnji cilj. Brojači za težinu i ponavljanja, napor jednim dodirom, serije zagrijavanja, kolutovi za utovar po strani, štoperica za serije na vrijeme i mjerač pauze u obavijestima.
+
+NAPREDAK
+Procijenjeni 1RM i osobni rekordi za svako dizanje, tjedne serije po mišiću na 3D tijelu, karta oporavka, tjelesna težina sa 7-dnevnim prosjekom prema tvom cilju, postotak masti, mjere i fotografije napretka s prozirnim slojem prethodne. Koraci i kardio dolaze iz Health Connecta.
+
+BESPLATNO
+Bilježenje, povijest i kalendar, knjižnica vježbi s 3D animacijama i pogreškama, 6 gotovih programa i do 3 spremljena programa, rekordi, grafikoni snage i tijela za posljednja 2 tjedna, tvoja 3 najviše trenirana mišića, težina i postotak masti, mjere i fotografije napretka uspoređene s prethodnim danom, kardio, koraci.
+
+PREMIUM
+- Generator programa i još 23 gotova programa
+- Neograničen broj programa
+- Cijeli tvoj napredak: svaki raspon grafikona, svaki mišić, trend volumena kroz 12 tjedana i svaka serija podataka o tijelu
+- Usporedba fotografija i mjera s bilo kojim danom
+- Raspodjela kolutova i kalkulatori
+- Napredna zagrijavanja, pametna progresija i karta oporavka
+
+GetWorkout Premium je pretplata koja se automatski obnavlja, s mjesečnim i godišnjim planom; godišnji plan počinje besplatnim probnim razdobljem od 7 dana. Iznos se naplaćuje s tvog Google Play računa pri potvrdi kupnje ili kad završi probno razdoblje. Pretplata se automatski obnavlja ako je ne otkažeš prije kraja trenutačnog razdoblja. Njome možeš upravljati ili je otkazati bilo kada u Pretplatama u Google Playu.
+
+Pravilnik o privatnosti: https://getworkout-prod.web.app/privacy
+Uvjeti korištenja: https://getworkout-prod.web.app/terms

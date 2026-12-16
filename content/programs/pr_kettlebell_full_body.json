@@ -127,6 +127,38 @@
     "hu": {
       "name": "Kettlebell Full Body, heti 3 nap",
       "summary": "Swingek, guggolások, nyomások és evezések egy vagy két kettlebell-lel hetente háromszor, és minden mozdulat kézisúlyzóval is megy. A csípő és a törzs kapja a legtöbb munkát, az oldalsó váll és a bicepsz kevesebbet, mint egy edzőtermi programban, mert nincs benne oldalemelés és bicepszhajlítás."
+    },
+    "zh-Hans": {
+      "name": "壶铃 Full Body 每周 3 天",
+      "summary": "每周三次，用一到两个壶铃做摆荡、深蹲、推举和划船，每个动作也都能用哑铃代替。髋部和核心练得最多；因为没有侧平举和弯举，三角肌中束和肱二头肌的训练量比健身房计划少。"
+    },
+    "ru": {
+      "name": "Full Body с гирей, 3 дня",
+      "summary": "Махи, приседания, жимы и тяги с одной или двумя гирями трижды в неделю, и каждое движение можно выполнить с гантелью. Больше всего работают бёдра и кор, а средние дельты и бицепс получают меньше, чем в программе для зала, потому что нет махов в стороны и сгибаний."
+    },
+    "ca": {
+      "name": "Full Body amb kettlebell, 3 dies",
+      "summary": "Swings, squats, presses i rems amb una o dues kettlebells tres vegades per setmana, i cada moviment també funciona amb una manuella. Malucs i core són els que més treballen, mentre que els deltoides laterals i els bíceps en reben menys que en un programa de gimnàs, perquè no hi ha elevacions ni curls."
+    },
+    "hr": {
+      "name": "Kettlebell Full Body 3 dana",
+      "summary": "Zamasi, čučnjevi, potisci i veslanja s jednim ili dva kettlebella triput tjedno, a svaki pokret radi se i s bučicom. Kukovi i trup dobivaju najviše rada, a bočna ramena i biceps manje nego u programu za teretanu jer nema podizanja ni pregiba."
+    },
+    "sk": {
+      "name": "Kettlebell Full Body – 3 dni",
+      "summary": "Švihy, drepy, tlaky a priťahovanie s jedným alebo dvoma kettlebellmi trikrát týždenne a každý pohyb ide aj s jednoručkou. Najviac pracujú bedrá a stred tela, bočné ramená a biceps dostanú menej než v programe do posilňovne, pretože v programe nie je upažovanie ani bicepsové zdvihy."
+    },
+    "fi": {
+      "name": "Full Body kahvakuulalla, 3 päivää",
+      "summary": "Heilautuksia, kyykkyjä, punnerruksia ja soutuja yhdellä tai kahdella kahvakuulalla kolmesti viikossa, ja jokainen liike onnistuu myös käsipainolla. Lantio ja keskivartalo saavat eniten työtä, sivuolkapäät ja hauikset vähemmän kuin saliohjelmassa, koska sivunostoja ja hauiskääntöjä ei ole."
+    },
+    "hi": {
+      "name": "केटलबेल Full Body 3 दिन",
+      "summary": "हफ़्ते में तीन बार एक या दो केटलबेल से स्विंग, स्क्वाट, प्रेस और रो, और हर मूवमेंट डंबल से भी हो सकता है। कूल्हों और कोर पर सबसे ज़्यादा काम होता है, जबकि साइड डेल्ट्स और बाइसेप्स पर जिम प्रोग्राम से कम, क्योंकि इसमें रेज़ और कर्ल नहीं हैं।"
+    },
+    "ms": {
+      "name": "Kettlebell Full Body 3 Hari",
+      "summary": "Swing, squat, press dan row dengan satu atau dua kettlebell tiga kali seminggu, dan setiap gerakan juga boleh dilakukan dengan dumbbell. Pinggul dan core mendapat latihan paling banyak, manakala bahu tepi dan bisep mendapat lebih sedikit berbanding program gim, kerana tiada raise atau curl."
     }
   },
   "days": [

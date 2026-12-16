@@ -133,6 +133,38 @@
     "hu": {
       "name": "Kezdő Upper/Lower, heti 4 nap",
       "summary": "Heti két felsőtest- és két alsótest-edzés gépeken, csigán és kézisúlyzóval, így minden izom kétszer kap terhelést egyszerű gyakorlatokkal. Azoknak a kezdőknek, akik heti négy napot tudnak edzeni, és többet szeretnének egy teljes testes tervnél."
+    },
+    "zh-Hans": {
+      "name": "新手 Upper/Lower 每周 4 天",
+      "summary": "每周两次上半身、两次下半身，使用器械、绳索和哑铃，每个肌群都用简单的动作练两次。适合每周能练四天、想要比全身计划更进一步的新手。"
+    },
+    "ru": {
+      "name": "Upper/Lower для новичков, 4 дня",
+      "summary": "Две тренировки на верх и две на низ тела в неделю в тренажёрах, на блоках и с гантелями, так что каждая мышца работает дважды в простых упражнениях. Для новичков, которые могут тренироваться четыре дня и хотят больше, чем план на всё тело."
+    },
+    "ca": {
+      "name": "Upper/Lower per a principiants, 4 dies",
+      "summary": "Dues sessions de tren superior i dues de tren inferior per setmana amb màquines, politges i manuelles, per treballar cada múscul dues vegades amb exercicis senzills. Per a principiants que poden entrenar quatre dies i volen alguna cosa més que un pla de cos complet."
+    },
+    "hr": {
+      "name": "Upper/Lower za početnike 4 dana",
+      "summary": "Dva treninga za gornji i dva za donji dio tijela tjedno na spravama, kabelima i bučicama, pa se svaki mišić trenira dvaput jednostavnim vježbama. Za početnike koji mogu trenirati četiri dana i žele više od plana za cijelo tijelo."
+    },
+    "sk": {
+      "name": "Upper/Lower pre začiatočníkov – 4 dni",
+      "summary": "Dva tréningy hornej a dva dolnej polovice tela týždenne na strojoch, kladkách a s jednoručkami, takže každý sval trénuješ dvakrát jednoduchými cvikmi. Pre začiatočníkov, ktorí môžu trénovať štyri dni a chcú viac než plán na celé telo."
+    },
+    "fi": {
+      "name": "Aloittelijan Upper/Lower, 4 päivää",
+      "summary": "Kaksi ylävartalo- ja kaksi alavartalotreeniä viikossa laitteilla, taljoilla ja käsipainoilla, joten jokainen lihas tulee treenatuksi kahdesti yksinkertaisilla liikkeillä. Aloittelijoille, jotka voivat treenata neljänä päivänä ja haluavat enemmän kuin koko kehon ohjelman."
+    },
+    "hi": {
+      "name": "बिगिनर Upper/Lower 4 दिन",
+      "summary": "हफ़्ते में मशीन, केबल और डंबल पर ऊपरी शरीर के दो और निचले शरीर के दो सेशन, ताकि हर मसल सरल लिफ़्ट से दो बार ट्रेन हो। हफ़्ते में चार दिन ट्रेनिंग कर पाने वाले उन बिगिनर के लिए जिन्हें Full Body प्लान से ज़्यादा चाहिए।"
+    },
+    "ms": {
+      "name": "Upper/Lower Pemula 4 Hari",
+      "summary": "Dua sesi badan atas dan dua sesi badan bawah seminggu dengan mesin, kabel dan dumbbell, jadi setiap otot dilatih dua kali dengan angkatan yang mudah. Untuk pemula yang boleh berlatih empat hari dan mahu lebih daripada pelan full body."
     }
   },
   "days": [

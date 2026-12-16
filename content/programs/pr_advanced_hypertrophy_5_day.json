@@ -140,6 +140,38 @@
     "hu": {
       "name": "Haladó hipertrófia, heti 5 nap",
       "summary": "Mell és hát kétszer, láb kétszer egy combfeszítő- és egy combhajlító-farizom nappal, plusz egy külön váll- és karedzés. Magas heti volumen supersetekkel, tapasztalt edzőknek."
+    },
+    "zh-Hans": {
+      "name": "进阶增肌 每周 5 天",
+      "summary": "胸和背各练两次，腿也练两次：一天主攻股四头肌，一天主攻腘绳肌和臀部，另外还有一次专练肩部和手臂。搭配 Superset 的高训练量计划，适合有经验的训练者。"
+    },
+    "ru": {
+      "name": "Гипертрофия для опытных, 5 дней",
+      "summary": "Грудь и спина дважды, ноги дважды (день на квадрицепсы и день на бицепс бедра и ягодицы), плюс отдельная тренировка плеч и рук. Большой недельный объём с суперсетами для опытных атлетов."
+    },
+    "ca": {
+      "name": "Hipertròfia avançada, 5 dies",
+      "summary": "Pit i esquena dues vegades, cames dues vegades amb un dia de quàdriceps i un d'isquiotibials i glutis, i una sessió dedicada a espatlles i braços. Molt volum setmanal amb supersets per a persones amb experiència."
+    },
+    "hr": {
+      "name": "Napredna hipertrofija 5 dana",
+      "summary": "Prsa i leđa dvaput, noge dvaput s danom za kvadricepse i danom za stražnju ložu i stražnjicu, uz poseban trening ramena i ruku. Visok tjedni volumen sa supersetovima za iskusne vježbače."
+    },
+    "sk": {
+      "name": "Pokročilá hypertrofia – 5 dní",
+      "summary": "Prsia a chrbát dvakrát, nohy dvakrát (deň na kvadricepsy a deň na zadné stehná a zadok) a k tomu samostatný tréning ramien a rúk. Vysoký týždenný objem so supersetmi pre skúsených cvičencov."
+    },
+    "fi": {
+      "name": "Edistynyt hypertrofia, 5 päivää",
+      "summary": "Rinta ja selkä kahdesti, jalat kahdesti (etureisipäivä sekä takareisi- ja pakarapäivä) ja lisäksi oma olkapää- ja käsitreeni. Suuri viikkovolyymi ja supersetit kokeneille nostajille."
+    },
+    "hi": {
+      "name": "एडवांस्ड हाइपरट्रॉफ़ी 5 दिन",
+      "summary": "चेस्ट और बैक हफ़्ते में दो बार, पैर भी दो बार (एक क्वाड्स का दिन और एक हैमस्ट्रिंग्स व ग्लूट्स का), और कंधों व बाहों का अलग सेशन। अनुभवी लिफ़्टर के लिए Superset के साथ हफ़्ते का ऊंचा वॉल्यूम।"
+    },
+    "ms": {
+      "name": "Hipertrofi Lanjutan 5 Hari",
+      "summary": "Dada dan belakang dua kali, kaki dua kali dengan satu hari quad dan satu hari hamstring dan glute, serta satu sesi khusus bahu dan lengan. Volum mingguan tinggi dengan superset untuk pengangkat berpengalaman."
     }
   },
   "days": [

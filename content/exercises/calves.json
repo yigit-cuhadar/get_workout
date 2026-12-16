@@ -612,6 +612,198 @@
         "cues": [
           "Nyújts, tarts, szoríts"
         ]
+      },
+      "zh-Hans": {
+        "name": "Standing Calf Raise",
+        "aliases": [
+          "Machine Calf Raise",
+          "Standing Calf Raise Machine",
+          "站姿提踵",
+          "提踵机",
+          "站姿小腿上提"
+        ],
+        "setup": [
+          "前脚掌踩在踏板边缘，肩部顶住垫子。",
+          "伸直双腿，膝盖不要锁死。"
+        ],
+        "execution": [
+          "尽量放低脚跟，充分拉伸。",
+          "尽量踮高脚尖，并停顿。"
+        ],
+        "mistakes": [
+          "在底部靠弹动借力。",
+          "弯曲膝盖来顶起重量。"
+        ],
+        "cues": [
+          "拉伸，停顿，收紧"
+        ]
+      },
+      "ru": {
+        "name": "Standing Calf Raise",
+        "aliases": [
+          "Machine Calf Raise",
+          "Standing Calf Raise Machine",
+          "Подъёмы на носки стоя",
+          "Икры в тренажёре стоя"
+        ],
+        "setup": [
+          "Встань передней частью стопы на край платформы, валики на плечах.",
+          "Выпрями ноги, колени слегка расслаблены."
+        ],
+        "execution": [
+          "Опусти пятки как можно ниже для полного растяжения.",
+          "Поднимись на носки как можно выше и сделай паузу."
+        ],
+        "mistakes": [
+          "Отскок в нижней точке.",
+          "Сгибание коленей, чтобы вытолкнуть вес."
+        ],
+        "cues": [
+          "Растяжение, пауза, сжатие"
+        ]
+      },
+      "ca": {
+        "name": "Standing Calf Raise",
+        "aliases": [
+          "Machine Calf Raise",
+          "Standing Calf Raise Machine",
+          "Elevació de bessons dempeus",
+          "Bessons a la màquina dempeus"
+        ],
+        "setup": [
+          "Posa't dempeus amb la part davantera dels peus a la vora de la plataforma i els coixinets sobre les espatlles.",
+          "Estira les cames amb els genolls lleugerament flexionats."
+        ],
+        "execution": [
+          "Baixa els talons tant com puguis per aconseguir un estirament complet.",
+          "Puja de puntetes tan amunt com puguis i fes una pausa."
+        ],
+        "mistakes": [
+          "Rebotar a baix.",
+          "Doblegar els genolls per empènyer el pes."
+        ],
+        "cues": [
+          "Estira, pausa, contrau"
+        ]
+      },
+      "hr": {
+        "name": "Standing Calf Raise",
+        "aliases": [
+          "Machine Calf Raise",
+          "Standing Calf Raise Machine",
+          "Podizanje na prste stojeći",
+          "Listovi na spravi stojeći"
+        ],
+        "setup": [
+          "Stani s jagodicama stopala na rubu platforme i jastučićima na ramenima.",
+          "Ispravi noge s blago savijenim koljenima."
+        ],
+        "execution": [
+          "Spusti pete što je dublje možeš za puno istezanje.",
+          "Podigni se na prste što je više moguće i zastani."
+        ],
+        "mistakes": [
+          "Odskakivanje pri dnu.",
+          "Savijanje koljena da se potisne težina."
+        ],
+        "cues": [
+          "Istegni, zastani, stisni"
+        ]
+      },
+      "sk": {
+        "name": "Standing Calf Raise",
+        "aliases": [
+          "Machine Calf Raise",
+          "Standing Calf Raise Machine",
+          "Výpony v stoji",
+          "Výpony na stroji v stoji"
+        ],
+        "setup": [
+          "Postav sa s prednou časťou chodidiel na okraji plošiny a podložkami na ramenách.",
+          "Vystri nohy s uvoľnenými kolenami."
+        ],
+        "execution": [
+          "Spusti päty čo najnižšie pre plné natiahnutie.",
+          "Vystúp na špičky čo najvyššie a vydrž."
+        ],
+        "mistakes": [
+          "Odrážanie dole.",
+          "Ohýbanie kolien pri tlačení váhy."
+        ],
+        "cues": [
+          "Natiahni, vydrž, zatni"
+        ]
+      },
+      "fi": {
+        "name": "Standing Calf Raise",
+        "aliases": [
+          "Machine Calf Raise",
+          "Standing Calf Raise Machine",
+          "Pohjenousu seisten",
+          "Pohjenousulaite"
+        ],
+        "setup": [
+          "Seiso jalkaterien etuosat alustan reunalla ja tyynyt hartioilla.",
+          "Suorista jalat polvet pehmeinä."
+        ],
+        "execution": [
+          "Laske kantapäät niin alas kuin pystyt täyttä venytystä varten.",
+          "Nouse varpaille niin korkealle kuin mahdollista ja pysähdy."
+        ],
+        "mistakes": [
+          "Pomppiminen alhaalla.",
+          "Polvien taivuttaminen painon työntämiseksi."
+        ],
+        "cues": [
+          "Venytä, pysähdy, purista"
+        ]
+      },
+      "hi": {
+        "name": "Standing Calf Raise",
+        "aliases": [
+          "Machine Calf Raise",
+          "Standing Calf Raise Machine",
+          "स्टैंडिंग काफ़ रेज़",
+          "काफ़ रेज़ मशीन"
+        ],
+        "setup": [
+          "पैरों के आगे के हिस्से प्लेटफ़ॉर्म के किनारे पर और पैड कंधों पर रखकर खड़े हों।",
+          "घुटने हल्के ढीले रखकर पैर सीधे करें।"
+        ],
+        "execution": [
+          "पूरा खिंचाव पाने के लिए एड़ियों को जितना हो सके नीचे लाएं।",
+          "पंजों पर जितना हो सके ऊपर उठें और रुकें।"
+        ],
+        "mistakes": [
+          "नीचे उछालना।",
+          "वज़न को धकेलने के लिए घुटने मोड़ना।"
+        ],
+        "cues": [
+          "खिंचाव, रुकें, भींचें"
+        ]
+      },
+      "ms": {
+        "name": "Standing Calf Raise",
+        "aliases": [
+          "Machine Calf Raise",
+          "Standing Calf Raise Machine",
+          "Angkat betis berdiri"
+        ],
+        "setup": [
+          "Berdiri dengan bahagian depan tapak kaki di tepi platform dan pad pada bahu.",
+          "Luruskan kaki dengan lutut sedikit bengkok."
+        ],
+        "execution": [
+          "Turunkan tumit sejauh mungkin untuk regangan penuh.",
+          "Naik ke hujung jari kaki setinggi mungkin dan berhenti sebentar."
+        ],
+        "mistakes": [
+          "Melantun di bawah.",
+          "Membengkokkan lutut untuk menolak beban."
+        ],
+        "cues": [
+          "Regang, berhenti, ketatkan"
+        ]
       }
     }
   },
@@ -1193,6 +1385,187 @@
         ],
         "cues": [
           "Teljes nyújtás minden ismétlésnél"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Seated Calf Raise",
+        "aliases": [
+          "Seated Calf Machine",
+          "坐姿提踵",
+          "坐姿小腿机"
+        ],
+        "setup": [
+          "坐进器械，前脚掌踩在踏板上。",
+          "把垫子牢牢固定在大腿下部。"
+        ],
+        "execution": [
+          "放低脚跟，进入深度拉伸。",
+          "用力踮起脚尖，并停顿。"
+        ],
+        "mistakes": [
+          "幅度短，靠弹动。",
+          "用手去帮忙抬。"
+        ],
+        "cues": [
+          "每次都充分拉伸"
+        ]
+      },
+      "ru": {
+        "name": "Seated Calf Raise",
+        "aliases": [
+          "Seated Calf Machine",
+          "Подъёмы на носки сидя",
+          "Икры в тренажёре сидя"
+        ],
+        "setup": [
+          "Сядь в тренажёр, передняя часть стопы на платформе.",
+          "Плотно зафиксируй валик на нижней части бёдер."
+        ],
+        "execution": [
+          "Опусти пятки в глубокое растяжение.",
+          "Поднимись на носки и сделай паузу."
+        ],
+        "mistakes": [
+          "Короткие подпрыгивающие повторения.",
+          "Помощь руками."
+        ],
+        "cues": [
+          "Полное растяжение каждый раз"
+        ]
+      },
+      "ca": {
+        "name": "Seated Calf Raise",
+        "aliases": [
+          "Seated Calf Machine",
+          "Elevació de bessons assegut"
+        ],
+        "setup": [
+          "Seu a la màquina amb la part davantera dels peus a la plataforma.",
+          "Fixa el coixinet ben ajustat sobre la part baixa de les cuixes."
+        ],
+        "execution": [
+          "Baixa els talons fins a un estirament profund.",
+          "Puja de puntetes i fes una pausa."
+        ],
+        "mistakes": [
+          "Fer repeticions curtes i rebotades.",
+          "Aixecar el pes amb les mans."
+        ],
+        "cues": [
+          "Estirament complet a cada rep"
+        ]
+      },
+      "hr": {
+        "name": "Seated Calf Raise",
+        "aliases": [
+          "Seated Calf Machine",
+          "Podizanje na prste sjedeći",
+          "Listovi na spravi sjedeći"
+        ],
+        "setup": [
+          "Sjedni u spravu s jagodicama stopala na platformi.",
+          "Čvrsto namjesti jastučić preko donjeg dijela bedara."
+        ],
+        "execution": [
+          "Spusti pete u duboko istezanje.",
+          "Potisni se na prste i zastani."
+        ],
+        "mistakes": [
+          "Kratka, odskakujuća ponavljanja.",
+          "Podizanje rukama."
+        ],
+        "cues": [
+          "Puno istezanje u svakom ponavljanju"
+        ]
+      },
+      "sk": {
+        "name": "Seated Calf Raise",
+        "aliases": [
+          "Seated Calf Machine",
+          "Výpony v sede",
+          "Výpony v sede na stroji"
+        ],
+        "setup": [
+          "Sadni si do stroja s prednou časťou chodidiel na plošine.",
+          "Podložku nastav tesne na spodnú časť stehien."
+        ],
+        "execution": [
+          "Spusti päty do hlbokého natiahnutia.",
+          "Vytlač sa na špičky a vydrž."
+        ],
+        "mistakes": [
+          "Krátke, odrážané opakovania.",
+          "Zdvíhanie rukami."
+        ],
+        "cues": [
+          "Plné natiahnutie každé opakovanie"
+        ]
+      },
+      "fi": {
+        "name": "Seated Calf Raise",
+        "aliases": [
+          "Seated Calf Machine",
+          "Pohjenousu istuen",
+          "Istuva pohjelaite"
+        ],
+        "setup": [
+          "Istu laitteeseen jalkaterien etuosat alustalla.",
+          "Kiinnitä tyyny tiukasti alareisien päälle."
+        ],
+        "execution": [
+          "Laske kantapäät syvään venytykseen.",
+          "Työnnä varpaille ja pysähdy."
+        ],
+        "mistakes": [
+          "Lyhyet, pomppivat toistot.",
+          "Nostaminen käsillä."
+        ],
+        "cues": [
+          "Täysi venytys joka toistolla"
+        ]
+      },
+      "hi": {
+        "name": "Seated Calf Raise",
+        "aliases": [
+          "Seated Calf Machine",
+          "सीटेड काफ़ रेज़"
+        ],
+        "setup": [
+          "मशीन में बैठें, पैरों के आगे के हिस्से प्लेटफ़ॉर्म पर।",
+          "पैड को निचली जांघों पर कसकर लगाएं।"
+        ],
+        "execution": [
+          "एड़ियों को गहरे खिंचाव तक नीचे लाएं।",
+          "पंजों पर ऊपर दबाएं और रुकें।"
+        ],
+        "mistakes": [
+          "छोटे, उछलते रेप करना।",
+          "हाथों से उठाना।"
+        ],
+        "cues": [
+          "हर रेप में पूरा खिंचाव"
+        ]
+      },
+      "ms": {
+        "name": "Seated Calf Raise",
+        "aliases": [
+          "Seated Calf Machine",
+          "Angkat betis duduk"
+        ],
+        "setup": [
+          "Duduk dalam mesin dengan bahagian depan tapak kaki di atas platform.",
+          "Kuncikan pad dengan ketat di atas bahagian bawah paha."
+        ],
+        "execution": [
+          "Turunkan tumit ke dalam regangan yang dalam.",
+          "Tolak ke atas ke hujung jari kaki dan berhenti sebentar."
+        ],
+        "mistakes": [
+          "Rep pendek dan melantun.",
+          "Mengangkat dengan tangan."
+        ],
+        "cues": [
+          "Regangan penuh setiap rep"
         ]
       }
     }
@@ -1806,6 +2179,198 @@
         "cues": [
           "Magasan, a nagylábujjon"
         ]
+      },
+      "zh-Hans": {
+        "name": "Bodyweight Calf Raise",
+        "aliases": [
+          "Calf Raise",
+          "Heel Raise",
+          "提踵",
+          "徒手提踵",
+          "踮脚尖"
+        ],
+        "setup": [
+          "站在台阶边缘，脚跟悬空，或直接站在平地上。",
+          "扶住墙或栏杆保持平衡。"
+        ],
+        "execution": [
+          "尽量放低脚跟。",
+          "尽量踮高脚尖，并停顿。"
+        ],
+        "mistakes": [
+          "速度太快。",
+          "脚向外侧滚。"
+        ],
+        "cues": [
+          "用大脚趾发力踮高"
+        ]
+      },
+      "ru": {
+        "name": "Bodyweight Calf Raise",
+        "aliases": [
+          "Calf Raise",
+          "Heel Raise",
+          "Подъёмы на носки",
+          "Подъёмы на носки с собственным весом"
+        ],
+        "setup": [
+          "Встань на край ступеньки, пятки свисают, или на ровный пол.",
+          "Держись за стену или перила для равновесия."
+        ],
+        "execution": [
+          "Опусти пятки как можно ниже.",
+          "Поднимись на носки как можно выше и сделай паузу."
+        ],
+        "mistakes": [
+          "Спешка.",
+          "Заваливание на внешнюю сторону стопы."
+        ],
+        "cues": [
+          "Высоко на большом пальце"
+        ]
+      },
+      "ca": {
+        "name": "Bodyweight Calf Raise",
+        "aliases": [
+          "Calf Raise",
+          "Heel Raise",
+          "Elevació de bessons amb el propi pes",
+          "Elevació de talons"
+        ],
+        "setup": [
+          "Posa't dempeus a la vora d'un esglaó amb els talons penjant, o a terra plana.",
+          "Agafa't a una paret o una barana per mantenir l'equilibri."
+        ],
+        "execution": [
+          "Baixa els talons tant com puguis.",
+          "Puja de puntetes tan amunt com puguis i fes una pausa."
+        ],
+        "mistakes": [
+          "Anar de pressa.",
+          "Girar el peu cap a la vora externa."
+        ],
+        "cues": [
+          "Puja sobre el dit gros"
+        ]
+      },
+      "hr": {
+        "name": "Bodyweight Calf Raise",
+        "aliases": [
+          "Calf Raise",
+          "Heel Raise",
+          "Podizanje na prste",
+          "Listovi s vlastitom težinom"
+        ],
+        "setup": [
+          "Stani na rub stepenice tako da ti pete vise ili na ravno tlo.",
+          "Drži se za zid ili ogradu radi ravnoteže."
+        ],
+        "execution": [
+          "Spusti pete što je dublje možeš.",
+          "Podigni se na prste što je više možeš i zastani."
+        ],
+        "mistakes": [
+          "Žurba.",
+          "Prevrtanje na vanjski rub stopala."
+        ],
+        "cues": [
+          "Visoko na palcu"
+        ]
+      },
+      "sk": {
+        "name": "Bodyweight Calf Raise",
+        "aliases": [
+          "Calf Raise",
+          "Heel Raise",
+          "Výpony na lýtka",
+          "Výpony s vlastnou váhou"
+        ],
+        "setup": [
+          "Postav sa na okraj stupienka s pätami voľne vo vzduchu alebo na rovnú zem.",
+          "Pre rovnováhu sa pridŕžaj steny alebo zábradlia."
+        ],
+        "execution": [
+          "Spusti päty čo najnižšie.",
+          "Vystúp na špičky čo najvyššie a vydrž."
+        ],
+        "mistakes": [
+          "Ponáhľanie sa.",
+          "Prevaľovanie na vonkajšiu stranu chodidla."
+        ],
+        "cues": [
+          "Vysoko na palci"
+        ]
+      },
+      "fi": {
+        "name": "Bodyweight Calf Raise",
+        "aliases": [
+          "Calf Raise",
+          "Heel Raise",
+          "Pohjenousu kehonpainolla",
+          "Varvasnousu"
+        ],
+        "setup": [
+          "Seiso askelman reunalla kantapäät ulkona tai tasaisella lattialla.",
+          "Pidä kiinni seinästä tai kaiteesta tasapainon vuoksi."
+        ],
+        "execution": [
+          "Laske kantapäät niin alas kuin pystyt.",
+          "Nouse varpaille niin korkealle kuin pystyt ja pysähdy."
+        ],
+        "mistakes": [
+          "Kiirehtiminen.",
+          "Jalkaterän ulkoreunalle kallistuminen."
+        ],
+        "cues": [
+          "Korkealle isovarpaalle"
+        ]
+      },
+      "hi": {
+        "name": "Bodyweight Calf Raise",
+        "aliases": [
+          "Calf Raise",
+          "Heel Raise",
+          "काफ़ रेज़",
+          "हील रेज़"
+        ],
+        "setup": [
+          "स्टेप के किनारे पर एड़ियां बाहर लटकाकर खड़े हों, या समतल ज़मीन पर।",
+          "संतुलन के लिए दीवार या रेलिंग पकड़ें।"
+        ],
+        "execution": [
+          "एड़ियों को जितना हो सके नीचे लाएं।",
+          "पंजों पर जितना हो सके ऊपर उठें और रुकें।"
+        ],
+        "mistakes": [
+          "जल्दबाज़ी करना।",
+          "पैर के बाहरी हिस्से पर लुढ़क जाना।"
+        ],
+        "cues": [
+          "बड़े अंगूठे पर ऊंचे"
+        ]
+      },
+      "ms": {
+        "name": "Bodyweight Calf Raise",
+        "aliases": [
+          "Calf Raise",
+          "Heel Raise",
+          "Angkat tumit"
+        ],
+        "setup": [
+          "Berdiri di tepi tangga dengan tumit tergantung keluar, atau di atas tanah rata.",
+          "Pegang dinding atau palang untuk imbangan."
+        ],
+        "execution": [
+          "Turunkan tumit sejauh mungkin.",
+          "Naik ke hujung jari kaki setinggi mungkin dan berhenti sebentar."
+        ],
+        "mistakes": [
+          "Tergesa-gesa.",
+          "Terguling ke bahagian luar kaki."
+        ],
+        "cues": [
+          "Tinggi pada ibu jari kaki"
+        ]
       }
     }
   },
@@ -2356,6 +2921,176 @@
         ],
         "cues": [
           "Lassan le, magasra fel"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Single-Leg Calf Raise",
+        "aliases": [
+          "单脚提踵",
+          "单腿提踵"
+        ],
+        "setup": [
+          "单脚站在台阶边缘。",
+          "扶住支撑物保持平衡。"
+        ],
+        "execution": [
+          "慢慢放低脚跟。",
+          "尽量踮高。"
+        ],
+        "mistakes": [
+          "弯曲膝盖借力弹动。",
+          "只做半程。"
+        ],
+        "cues": [
+          "放慢，踮高"
+        ]
+      },
+      "ru": {
+        "name": "Single-Leg Calf Raise",
+        "aliases": [
+          "Подъёмы на носок на одной ноге",
+          "Икры на одной ноге"
+        ],
+        "setup": [
+          "Встань на одну ногу на край ступеньки.",
+          "Держись за опору для равновесия."
+        ],
+        "execution": [
+          "Медленно опусти пятку.",
+          "Поднимись как можно выше."
+        ],
+        "mistakes": [
+          "Сгибание колена для отскока.",
+          "Неполные повторения."
+        ],
+        "cues": [
+          "Медленно вниз, высоко вверх"
+        ]
+      },
+      "ca": {
+        "name": "Single-Leg Calf Raise",
+        "aliases": [
+          "Elevació de bessons a una cama",
+          "Bessons a una cama"
+        ],
+        "setup": [
+          "Posa't dempeus sobre un peu a la vora d'un esglaó.",
+          "Agafa't a un suport per mantenir l'equilibri."
+        ],
+        "execution": [
+          "Baixa el taló lentament.",
+          "Puja tan amunt com puguis."
+        ],
+        "mistakes": [
+          "Doblegar el genoll per rebotar.",
+          "Fer mitges repeticions."
+        ],
+        "cues": [
+          "Baixa lent, puja alt"
+        ]
+      },
+      "hr": {
+        "name": "Single-Leg Calf Raise",
+        "aliases": [
+          "Podizanje na prste na jednoj nozi"
+        ],
+        "setup": [
+          "Stani na jednu nogu na rub stepenice.",
+          "Drži se za oslonac radi ravnoteže."
+        ],
+        "execution": [
+          "Polako spusti petu.",
+          "Podigni se što je više možeš."
+        ],
+        "mistakes": [
+          "Savijanje koljena radi odskoka.",
+          "Pola ponavljanja."
+        ],
+        "cues": [
+          "Polako dolje, visoko gore"
+        ]
+      },
+      "sk": {
+        "name": "Single-Leg Calf Raise",
+        "aliases": [
+          "Výpony na jednej nohe",
+          "Jednonohé výpony"
+        ],
+        "setup": [
+          "Postav sa na jednu nohu na okraj stupienka.",
+          "Pre rovnováhu sa pridŕžaj opory."
+        ],
+        "execution": [
+          "Spúšťaj pätu pomaly.",
+          "Vystúp čo najvyššie."
+        ],
+        "mistakes": [
+          "Ohýbanie kolena na odraz.",
+          "Polovičné opakovania."
+        ],
+        "cues": [
+          "Pomaly, vysoko hore"
+        ]
+      },
+      "fi": {
+        "name": "Single-Leg Calf Raise",
+        "aliases": [
+          "Pohjenousu yhdellä jalalla"
+        ],
+        "setup": [
+          "Seiso yhdellä jalalla askelman reunalla.",
+          "Pidä kiinni tuesta tasapainon vuoksi."
+        ],
+        "execution": [
+          "Laske kantapää hitaasti.",
+          "Nouse niin korkealle kuin pystyt."
+        ],
+        "mistakes": [
+          "Polven taivutus pomppimiseksi.",
+          "Vajaat toistot."
+        ],
+        "cues": [
+          "Hitaasti alas, korkealle ylös"
+        ]
+      },
+      "hi": {
+        "name": "Single-Leg Calf Raise",
+        "aliases": [
+          "सिंगल लेग काफ़ रेज़"
+        ],
+        "setup": [
+          "स्टेप के किनारे पर एक पैर पर खड़े हों।",
+          "संतुलन के लिए किसी सहारे को पकड़ें।"
+        ],
+        "execution": [
+          "एड़ी को धीरे-धीरे नीचे लाएं।",
+          "जितना हो सके ऊपर उठें।"
+        ],
+        "mistakes": [
+          "उछलने के लिए घुटना मोड़ना।",
+          "आधे रेप करना।"
+        ],
+        "cues": [
+          "धीमे नीचे, ऊंचे ऊपर"
+        ]
+      },
+      "ms": {
+        "name": "Single-Leg Calf Raise",
+        "aliases": [],
+        "setup": [
+          "Berdiri di atas satu kaki di tepi tangga.",
+          "Pegang sokongan untuk imbangan."
+        ],
+        "execution": [
+          "Turunkan tumit perlahan-lahan.",
+          "Naik setinggi mungkin."
+        ],
+        "mistakes": [
+          "Membengkokkan lutut untuk melantun.",
+          "Rep separuh."
+        ],
+        "cues": [
+          "Perlahan turun, tinggi naik"
         ]
       }
     }
@@ -2958,6 +3693,193 @@
         "cues": [
           "Lábujj tol, térd marad"
         ]
+      },
+      "zh-Hans": {
+        "name": "Leg Press Calf Raise",
+        "aliases": [
+          "Calf Press",
+          "腿举机提踵",
+          "腿举小腿推举"
+        ],
+        "setup": [
+          "坐进腿举机，前脚掌踩在踏板的下缘。",
+          "伸直双腿，但不要锁死。"
+        ],
+        "execution": [
+          "让踏板把脚尖向后推，拉伸小腿。",
+          "用脚尖把踏板推开。"
+        ],
+        "mistakes": [
+          "脚滑脱。",
+          "弯曲膝盖。"
+        ],
+        "safety": "脚的位置要踩稳，避免踏板从脚尖上滑脱。",
+        "cues": [
+          "脚尖发力，膝盖固定"
+        ]
+      },
+      "ru": {
+        "name": "Leg Press Calf Raise",
+        "aliases": [
+          "Calf Press",
+          "Икры в жиме ногами",
+          "Жим носками в тренажёре"
+        ],
+        "setup": [
+          "Сядь в тренажёр для жима ногами, передняя часть стопы на нижнем краю платформы.",
+          "Выпрями ноги, не фиксируя колени."
+        ],
+        "execution": [
+          "Дай платформе отодвинуть носки назад для растяжения.",
+          "Выжми её носками."
+        ],
+        "mistakes": [
+          "Стопы соскальзывают.",
+          "Сгибание коленей."
+        ],
+        "safety": "Держи стопы надёжно, чтобы платформа не соскользнула с носков.",
+        "cues": [
+          "Жми носками, колени на месте"
+        ]
+      },
+      "ca": {
+        "name": "Leg Press Calf Raise",
+        "aliases": [
+          "Calf Press",
+          "Bessons a la premsa",
+          "Elevació de bessons a la premsa de cames"
+        ],
+        "setup": [
+          "Seu a la premsa de cames amb la part davantera dels peus a la vora inferior de la plataforma.",
+          "Estira les cames sense bloquejar-les."
+        ],
+        "execution": [
+          "Deixa que la plataforma empenyi les puntes cap enrere per estirar.",
+          "Empeny-la amb les puntes."
+        ],
+        "mistakes": [
+          "Deixar que els peus rellisquin.",
+          "Doblegar els genolls."
+        ],
+        "safety": "Mantén una posició ferma dels peus perquè la plataforma no et rellisqui de les puntes.",
+        "cues": [
+          "Empeny amb les puntes, genolls quiets"
+        ]
+      },
+      "hr": {
+        "name": "Leg Press Calf Raise",
+        "aliases": [
+          "Calf Press",
+          "Listovi na leg pressu"
+        ],
+        "setup": [
+          "Sjedni u leg press s jagodicama stopala na donjem rubu platforme.",
+          "Ispravi noge bez zaključavanja koljena."
+        ],
+        "execution": [
+          "Pusti da platforma gurne prste unatrag za istezanje.",
+          "Odgurni je prstima."
+        ],
+        "mistakes": [
+          "Klizanje stopala.",
+          "Savijanje koljena."
+        ],
+        "safety": "Drži čvrst položaj stopala da platforma ne može skliznuti s prstiju.",
+        "cues": [
+          "Guraju prsti, koljena mirna"
+        ]
+      },
+      "sk": {
+        "name": "Leg Press Calf Raise",
+        "aliases": [
+          "Calf Press",
+          "Výpony na leg presse",
+          "Lýtka na legpresse"
+        ],
+        "setup": [
+          "Sadni si do leg pressu s prednou časťou chodidiel na dolnom okraji plošiny.",
+          "Vystri nohy bez zamknutia kolien."
+        ],
+        "execution": [
+          "Nechaj plošinu zatlačiť špičky dozadu pre natiahnutie.",
+          "Odtlač ju špičkami."
+        ],
+        "mistakes": [
+          "Chodidlá sa šmýkajú.",
+          "Ohýbanie kolien."
+        ],
+        "safety": "Drž pevnú polohu chodidiel, aby plošina nemohla skĺznuť zo špičiek.",
+        "cues": [
+          "Tlačia špičky, kolená na mieste"
+        ]
+      },
+      "fi": {
+        "name": "Leg Press Calf Raise",
+        "aliases": [
+          "Calf Press",
+          "Pohjenousu jalkaprässissä"
+        ],
+        "setup": [
+          "Istu jalkaprässiin jalkaterien etuosat alustan alareunalla.",
+          "Suorista jalat lukitsematta polvia."
+        ],
+        "execution": [
+          "Anna alustan työntää varpaat taakse venytykseen.",
+          "Paina se pois varpaillasi."
+        ],
+        "mistakes": [
+          "Jalkojen lipsuminen.",
+          "Polvien taivuttaminen."
+        ],
+        "safety": "Pidä jalka tukevasti paikallaan, jotta alusta ei pääse liukumaan varpaiden yli.",
+        "cues": [
+          "Varpaat työntävät, polvet paikallaan"
+        ]
+      },
+      "hi": {
+        "name": "Leg Press Calf Raise",
+        "aliases": [
+          "Calf Press",
+          "काफ़ प्रेस"
+        ],
+        "setup": [
+          "लेग प्रेस में बैठें, पैरों के आगे के हिस्से प्लेटफ़ॉर्म के निचले किनारे पर।",
+          "पैर सीधे करें, पर घुटने लॉक न करें।"
+        ],
+        "execution": [
+          "खिंचाव के लिए प्लेटफ़ॉर्म को पंजों को पीछे धकेलने दें।",
+          "पंजों से उसे दूर दबाएं।"
+        ],
+        "mistakes": [
+          "पैरों का फिसल जाना।",
+          "घुटने मोड़ना।"
+        ],
+        "safety": "पैरों की स्थिति पक्की रखें ताकि प्लेटफ़ॉर्म पंजों से फिसल न सके।",
+        "cues": [
+          "पंजे दबाएं, घुटने स्थिर"
+        ]
+      },
+      "ms": {
+        "name": "Leg Press Calf Raise",
+        "aliases": [
+          "Calf Press"
+        ],
+        "setup": [
+          "Duduk dalam leg press dengan bahagian depan tapak kaki pada tepi bawah platform.",
+          "Luruskan kaki tanpa mengunci lutut."
+        ],
+        "execution": [
+          "Biarkan platform menolak jari kaki ke belakang untuk regangan.",
+          "Tolaknya menjauh dengan jari kaki."
+        ],
+        "mistakes": [
+          "Membiarkan kaki tergelincir.",
+          "Membengkokkan lutut."
+        ],
+        "safety": "Kekalkan kedudukan kaki yang kukuh supaya platform tidak boleh tergelincir dari jari kaki anda.",
+        "cues": [
+          "Jari kaki menolak, lutut tetap"
+        ]
       }
     }
   },
@@ -3504,6 +4426,169 @@
         ],
         "cues": [
           "Teljes mozgástartomány"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Dumbbell Single-Leg Calf Raise",
+        "aliases": [
+          "哑铃单脚提踵",
+          "负重单脚提踵"
+        ],
+        "setup": [
+          "一只手握住哑铃，用同侧的脚站在台阶上。",
+          "另一只手扶住支撑物。"
+        ],
+        "execution": [
+          "放低脚跟。",
+          "高高踮起并停顿。"
+        ],
+        "mistakes": [
+          "靠弹动借力。",
+          "过度依赖支撑物。"
+        ],
+        "cues": [
+          "全程活动"
+        ]
+      },
+      "ru": {
+        "name": "Dumbbell Single-Leg Calf Raise",
+        "aliases": [
+          "Подъёмы на носок с гантелью на одной ноге",
+          "Икры с гантелью"
+        ],
+        "setup": [
+          "Возьми гантель в одну руку и встань на ступеньку на ногу с той же стороны.",
+          "Второй рукой держись за опору."
+        ],
+        "execution": [
+          "Опусти пятку.",
+          "Поднимись высоко и сделай паузу."
+        ],
+        "mistakes": [
+          "Отскок.",
+          "Слишком сильный упор рукой в опору."
+        ],
+        "cues": [
+          "Полная амплитуда"
+        ]
+      },
+      "ca": {
+        "name": "Dumbbell Single-Leg Calf Raise",
+        "aliases": [],
+        "setup": [
+          "Agafa una manuella amb una mà i posa't sobre el peu del mateix costat en un esglaó.",
+          "Agafa't a un suport amb l'altra mà."
+        ],
+        "execution": [
+          "Baixa el taló.",
+          "Puja alt i fes una pausa."
+        ],
+        "mistakes": [
+          "Rebotar.",
+          "Recolzar-se massa al suport."
+        ],
+        "cues": [
+          "Recorregut complet"
+        ]
+      },
+      "hr": {
+        "name": "Dumbbell Single-Leg Calf Raise",
+        "aliases": [],
+        "setup": [
+          "Drži bučicu u jednoj ruci i stani na stopalo iste strane na stepenicu.",
+          "Drugom rukom drži oslonac."
+        ],
+        "execution": [
+          "Spusti petu.",
+          "Podigni se visoko i zastani."
+        ],
+        "mistakes": [
+          "Odskakivanje.",
+          "Pretjerano oslanjanje na oslonac."
+        ],
+        "cues": [
+          "Pun raspon pokreta"
+        ]
+      },
+      "sk": {
+        "name": "Dumbbell Single-Leg Calf Raise",
+        "aliases": [
+          "Výpony na jednej nohe s jednoručkou",
+          "Jednonohé výpony s jednoručkou"
+        ],
+        "setup": [
+          "Drž jednoručku v jednej ruke a postav sa na nohu na rovnakej strane na stupienok.",
+          "Druhou rukou sa pridŕžaj opory."
+        ],
+        "execution": [
+          "Spusti pätu.",
+          "Vystúp vysoko a vydrž."
+        ],
+        "mistakes": [
+          "Odrážanie.",
+          "Príliš veľké opieranie sa o oporu."
+        ],
+        "cues": [
+          "Plný rozsah"
+        ]
+      },
+      "fi": {
+        "name": "Dumbbell Single-Leg Calf Raise",
+        "aliases": [
+          "Pohjenousu yhdellä jalalla käsipainolla"
+        ],
+        "setup": [
+          "Pidä käsipainoa yhdessä kädessä ja seiso samanpuoleisella jalalla askelmalla.",
+          "Pidä toisella kädellä kiinni tuesta."
+        ],
+        "execution": [
+          "Laske kantapää.",
+          "Nouse korkealle ja pysähdy."
+        ],
+        "mistakes": [
+          "Pomppiminen.",
+          "Liiallinen nojaaminen tukeen."
+        ],
+        "cues": [
+          "Täysi liikelaajuus"
+        ]
+      },
+      "hi": {
+        "name": "Dumbbell Single-Leg Calf Raise",
+        "aliases": [],
+        "setup": [
+          "एक हाथ में डंबल लें और उसी तरफ़ के पैर पर स्टेप पर खड़े हों।",
+          "दूसरे हाथ से किसी सहारे को पकड़ें।"
+        ],
+        "execution": [
+          "एड़ी को नीचे लाएं।",
+          "ऊंचे उठें और रुकें।"
+        ],
+        "mistakes": [
+          "उछालना।",
+          "सहारे पर बहुत ज़्यादा टिक जाना।"
+        ],
+        "cues": [
+          "पूरी रेंज"
+        ]
+      },
+      "ms": {
+        "name": "Dumbbell Single-Leg Calf Raise",
+        "aliases": [],
+        "setup": [
+          "Pegang dumbbell di satu tangan dan berdiri pada kaki di sisi yang sama di atas tangga.",
+          "Pegang sokongan dengan tangan yang lain."
+        ],
+        "execution": [
+          "Turunkan tumit.",
+          "Naik tinggi dan berhenti sebentar."
+        ],
+        "mistakes": [
+          "Melantun.",
+          "Terlalu banyak bersandar pada sokongan."
+        ],
+        "cues": [
+          "Julat penuh"
         ]
       }
     }
@@ -4057,6 +5142,172 @@
         ],
         "cues": [
           "Fent tarts ki"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Smith Machine Calf Raise",
+        "aliases": [
+          "史密斯提踵",
+          "史密斯机站姿提踵"
+        ],
+        "setup": [
+          "在史密斯杠下放一片杠铃片或台阶，站在上面，脚跟悬空。",
+          "把杠放在上背部。"
+        ],
+        "execution": [
+          "放低脚跟。",
+          "踮起脚尖并停顿。"
+        ],
+        "mistakes": [
+          "幅度太短。",
+          "弯曲膝盖。"
+        ],
+        "cues": [
+          "顶端停顿"
+        ]
+      },
+      "ru": {
+        "name": "Smith Machine Calf Raise",
+        "aliases": [
+          "Подъёмы на носки в Смите",
+          "Икры в машине Смита"
+        ],
+        "setup": [
+          "Положи блин или поставь степ под гриф Смита и встань на него, пятки свисают.",
+          "Положи гриф на верх спины."
+        ],
+        "execution": [
+          "Опусти пятки.",
+          "Поднимись на носки и сделай паузу."
+        ],
+        "mistakes": [
+          "Короткая амплитуда.",
+          "Сгибание коленей."
+        ],
+        "cues": [
+          "Пауза вверху"
+        ]
+      },
+      "ca": {
+        "name": "Smith Machine Calf Raise",
+        "aliases": [
+          "Bessons a la Smith",
+          "Elevació de bessons a la màquina Smith"
+        ],
+        "setup": [
+          "Posa un disc o un esglaó sota la barra de la Smith i puja-hi amb els talons fora.",
+          "Recolza la barra a l'esquena alta."
+        ],
+        "execution": [
+          "Baixa els talons.",
+          "Puja de puntetes i fes una pausa."
+        ],
+        "mistakes": [
+          "Recorregut curt.",
+          "Doblegar els genolls."
+        ],
+        "cues": [
+          "Pausa a dalt"
+        ]
+      },
+      "hr": {
+        "name": "Smith Machine Calf Raise",
+        "aliases": [],
+        "setup": [
+          "Stavi kolut ili stepenicu ispod Smith šipke i stani na nju tako da ti pete vise.",
+          "Osloni šipku na gornji dio leđa."
+        ],
+        "execution": [
+          "Spusti pete.",
+          "Podigni se na prste i zastani."
+        ],
+        "mistakes": [
+          "Kratak raspon pokreta.",
+          "Savijanje koljena."
+        ],
+        "cues": [
+          "Zastani na vrhu"
+        ]
+      },
+      "sk": {
+        "name": "Smith Machine Calf Raise",
+        "aliases": [
+          "Výpony v multipresse",
+          "Výpony na Smithovom stroji"
+        ],
+        "setup": [
+          "Polož kotúč alebo stupienok pod tyč multipresu a postav sa naň s pätami vo vzduchu.",
+          "Opri tyč o horný chrbát."
+        ],
+        "execution": [
+          "Spusti päty.",
+          "Vystúp na špičky a vydrž."
+        ],
+        "mistakes": [
+          "Krátky rozsah.",
+          "Ohýbanie kolien."
+        ],
+        "cues": [
+          "Hore vydrž"
+        ]
+      },
+      "fi": {
+        "name": "Smith Machine Calf Raise",
+        "aliases": [
+          "Pohjenousu Smith-laitteessa"
+        ],
+        "setup": [
+          "Aseta levy tai askelma Smith-tangon alle ja seiso sen päällä kantapäät ulkona.",
+          "Tue tanko yläselän päälle."
+        ],
+        "execution": [
+          "Laske kantapäät.",
+          "Nouse varpaille ja pysähdy."
+        ],
+        "mistakes": [
+          "Lyhyt liikelaajuus.",
+          "Polvien taivuttaminen."
+        ],
+        "cues": [
+          "Pysähdy ylhäällä"
+        ]
+      },
+      "hi": {
+        "name": "Smith Machine Calf Raise",
+        "aliases": [],
+        "setup": [
+          "स्मिथ बार के नीचे प्लेट या स्टेप रखें और एड़ियां बाहर लटकाकर उस पर खड़े हों।",
+          "बार को ऊपरी पीठ पर टिकाएं।"
+        ],
+        "execution": [
+          "एड़ियों को नीचे लाएं।",
+          "पंजों पर ऊपर उठें और रुकें।"
+        ],
+        "mistakes": [
+          "गति की सीमा छोटी रखना।",
+          "घुटने मोड़ना।"
+        ],
+        "cues": [
+          "ऊपर रुकें"
+        ]
+      },
+      "ms": {
+        "name": "Smith Machine Calf Raise",
+        "aliases": [],
+        "setup": [
+          "Letakkan plat atau tangga kecil di bawah bar Smith dan berdiri di atasnya dengan tumit terjulur keluar.",
+          "Sandarkan bar pada belakang atas."
+        ],
+        "execution": [
+          "Turunkan tumit.",
+          "Naik ke hujung jari kaki dan berhenti sebentar."
+        ],
+        "mistakes": [
+          "Julat pendek.",
+          "Membengkokkan lutut."
+        ],
+        "cues": [
+          "Berhenti di atas"
         ]
       }
     }
@@ -4635,6 +5886,185 @@
         "cues": [
           "Lábujj a sípcsont felé"
         ]
+      },
+      "zh-Hans": {
+        "name": "Tibialis Raise",
+        "aliases": [
+          "Tib Raise",
+          "胫前肌上抬",
+          "勾脚尖"
+        ],
+        "setup": [
+          "背靠墙，双脚在身体前方约 30 厘米处。",
+          "双腿保持伸直。"
+        ],
+        "execution": [
+          "尽量把脚尖向小腿方向勾起。",
+          "慢慢放下。"
+        ],
+        "mistakes": [
+          "弯曲膝盖。",
+          "速度太快。"
+        ],
+        "cues": [
+          "脚尖勾向小腿"
+        ]
+      },
+      "ru": {
+        "name": "Tibialis Raise",
+        "aliases": [
+          "Tib Raise",
+          "Подъёмы носков у стены",
+          "Подъём носков на себя"
+        ],
+        "setup": [
+          "Обопрись спиной о стену, ступни примерно в 30 см впереди.",
+          "Держи ноги прямыми."
+        ],
+        "execution": [
+          "Подними носки к голеням как можно выше.",
+          "Медленно опусти."
+        ],
+        "mistakes": [
+          "Сгибание коленей.",
+          "Спешка."
+        ],
+        "cues": [
+          "Носки к голеням"
+        ]
+      },
+      "ca": {
+        "name": "Tibialis Raise",
+        "aliases": [
+          "Tib Raise",
+          "Elevació de tibial",
+          "Elevació de puntes"
+        ],
+        "setup": [
+          "Recolza l'esquena a una paret amb els peus uns 30 cm endavant.",
+          "Mantén les cames estirades."
+        ],
+        "execution": [
+          "Puja les puntes dels peus cap a les canyelles tan amunt com puguis.",
+          "Baixa lentament."
+        ],
+        "mistakes": [
+          "Doblegar els genolls.",
+          "Anar de pressa."
+        ],
+        "cues": [
+          "Puntes cap a les canyelles"
+        ]
+      },
+      "hr": {
+        "name": "Tibialis Raise",
+        "aliases": [
+          "Tib Raise",
+          "Podizanje prstiju stopala",
+          "Vježba za potkoljenicu"
+        ],
+        "setup": [
+          "Osloni leđa o zid sa stopalima oko 30 cm ispred sebe.",
+          "Drži noge ravne."
+        ],
+        "execution": [
+          "Podigni prste prema potkoljenicama što je više možeš.",
+          "Polako spusti."
+        ],
+        "mistakes": [
+          "Savijanje koljena.",
+          "Žurba."
+        ],
+        "cues": [
+          "Prsti prema potkoljenicama"
+        ]
+      },
+      "sk": {
+        "name": "Tibialis Raise",
+        "aliases": [
+          "Tib Raise",
+          "Dvíhanie špičiek pri stene",
+          "Posilňovanie predkolenia"
+        ],
+        "setup": [
+          "Opri chrbát o stenu a nohy maj zhruba 30 cm pred sebou.",
+          "Nohy drž rovné."
+        ],
+        "execution": [
+          "Zdvihni špičky k predkoleniam čo najvyššie.",
+          "Spúšťaj pomaly."
+        ],
+        "mistakes": [
+          "Ohýbanie kolien.",
+          "Ponáhľanie sa."
+        ],
+        "cues": [
+          "Špičky k predkoleniam"
+        ]
+      },
+      "fi": {
+        "name": "Tibialis Raise",
+        "aliases": [
+          "Tib Raise"
+        ],
+        "setup": [
+          "Nojaa selkä seinää vasten jalat noin 30 cm edessä.",
+          "Pidä jalat suorina."
+        ],
+        "execution": [
+          "Nosta varpaita kohti säärtä niin korkealle kuin pystyt.",
+          "Laske hitaasti."
+        ],
+        "mistakes": [
+          "Polvien taivuttaminen.",
+          "Kiirehtiminen."
+        ],
+        "cues": [
+          "Varpaat kohti säärtä"
+        ]
+      },
+      "hi": {
+        "name": "Tibialis Raise",
+        "aliases": [
+          "Tib Raise",
+          "टिबियालिस रेज़"
+        ],
+        "setup": [
+          "पीठ दीवार से टिकाएं और पैर लगभग 30 cm आगे रखें।",
+          "पैर सीधे रखें।"
+        ],
+        "execution": [
+          "पंजों को पिंडलियों की ओर जितना हो सके ऊपर उठाएं।",
+          "धीरे-धीरे नीचे लाएं।"
+        ],
+        "mistakes": [
+          "घुटने मोड़ना।",
+          "जल्दबाज़ी करना।"
+        ],
+        "cues": [
+          "पंजे पिंडलियों की ओर"
+        ]
+      },
+      "ms": {
+        "name": "Tibialis Raise",
+        "aliases": [
+          "Tib Raise"
+        ],
+        "setup": [
+          "Sandarkan belakang pada dinding dengan kaki kira-kira 30 cm di hadapan.",
+          "Pastikan kaki lurus."
+        ],
+        "execution": [
+          "Angkat jari kaki ke arah tulang kering setinggi mungkin.",
+          "Turunkan perlahan-lahan."
+        ],
+        "mistakes": [
+          "Membengkokkan lutut.",
+          "Tergesa-gesa."
+        ],
+        "cues": [
+          "Jari kaki ke tulang kering"
+        ]
       }
     }
   },
@@ -5181,6 +6611,173 @@
         ],
         "cues": [
           "Nagy nyújtás"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Seated Dumbbell Calf Raise",
+        "aliases": [
+          "坐姿哑铃提踵"
+        ],
+        "setup": [
+          "坐在凳子上，前脚掌踩在杠铃片或台阶上。",
+          "把哑铃放在大腿下部。"
+        ],
+        "execution": [
+          "放低脚跟。",
+          "踮起脚尖。"
+        ],
+        "mistakes": [
+          "幅度太短。",
+          "用手去帮忙抬。"
+        ],
+        "cues": [
+          "充分拉伸"
+        ]
+      },
+      "ru": {
+        "name": "Seated Dumbbell Calf Raise",
+        "aliases": [
+          "Подъёмы на носки сидя с гантелями",
+          "Икры сидя с гантелями"
+        ],
+        "setup": [
+          "Сядь на скамью, передняя часть стопы на блине или степе.",
+          "Положи гантели на нижнюю часть бёдер."
+        ],
+        "execution": [
+          "Опусти пятки.",
+          "Поднимись на носки."
+        ],
+        "mistakes": [
+          "Короткая амплитуда.",
+          "Помощь руками."
+        ],
+        "cues": [
+          "Большое растяжение"
+        ]
+      },
+      "ca": {
+        "name": "Seated Dumbbell Calf Raise",
+        "aliases": [
+          "Bessons assegut amb manuelles",
+          "Elevació de bessons assegut amb manuelles"
+        ],
+        "setup": [
+          "Seu en un banc amb la part davantera dels peus sobre un disc o un esglaó.",
+          "Recolza les manuelles a la part baixa de les cuixes."
+        ],
+        "execution": [
+          "Baixa els talons.",
+          "Puja de puntetes."
+        ],
+        "mistakes": [
+          "Recorregut curt.",
+          "Aixecar el pes amb les mans."
+        ],
+        "cues": [
+          "Gran estirament"
+        ]
+      },
+      "hr": {
+        "name": "Seated Dumbbell Calf Raise",
+        "aliases": [
+          "Listovi s bučicama sjedeći"
+        ],
+        "setup": [
+          "Sjedni na klupu s jagodicama stopala na kolutu ili stepenici.",
+          "Osloni bučice na donji dio bedara."
+        ],
+        "execution": [
+          "Spusti pete.",
+          "Podigni se na prste."
+        ],
+        "mistakes": [
+          "Kratak raspon pokreta.",
+          "Podizanje rukama."
+        ],
+        "cues": [
+          "Veliko istezanje"
+        ]
+      },
+      "sk": {
+        "name": "Seated Dumbbell Calf Raise",
+        "aliases": [
+          "Výpony v sede s jednoručkami",
+          "Lýtka v sede s jednoručkami"
+        ],
+        "setup": [
+          "Sadni si na lavicu s prednou časťou chodidiel na kotúči alebo stupienku.",
+          "Polož jednoručky na dolné stehná."
+        ],
+        "execution": [
+          "Spusti päty.",
+          "Vystúp na špičky."
+        ],
+        "mistakes": [
+          "Krátky rozsah.",
+          "Zdvíhanie rukami."
+        ],
+        "cues": [
+          "Veľké natiahnutie"
+        ]
+      },
+      "fi": {
+        "name": "Seated Dumbbell Calf Raise",
+        "aliases": [
+          "Pohjenousu istuen käsipainoilla"
+        ],
+        "setup": [
+          "Istu penkille jalkaterien etuosat levyn tai askelman päällä.",
+          "Aseta käsipainot alareisien päälle."
+        ],
+        "execution": [
+          "Laske kantapäät.",
+          "Nouse varpaille."
+        ],
+        "mistakes": [
+          "Lyhyt liikelaajuus.",
+          "Nostaminen käsillä."
+        ],
+        "cues": [
+          "Iso venytys"
+        ]
+      },
+      "hi": {
+        "name": "Seated Dumbbell Calf Raise",
+        "aliases": [],
+        "setup": [
+          "बेंच पर बैठें, पैरों के आगे के हिस्से प्लेट या स्टेप पर।",
+          "डंबल को निचली जांघों पर टिकाएं।"
+        ],
+        "execution": [
+          "एड़ियों को नीचे लाएं।",
+          "पंजों पर ऊपर उठें।"
+        ],
+        "mistakes": [
+          "गति की सीमा छोटी रखना।",
+          "हाथों से उठाना।"
+        ],
+        "cues": [
+          "पूरा खिंचाव"
+        ]
+      },
+      "ms": {
+        "name": "Seated Dumbbell Calf Raise",
+        "aliases": [],
+        "setup": [
+          "Duduk di atas bangku dengan bahagian depan tapak kaki pada plat atau tangga kecil.",
+          "Letakkan dumbbell pada bahagian bawah paha."
+        ],
+        "execution": [
+          "Turunkan tumit.",
+          "Naik ke hujung jari kaki."
+        ],
+        "mistakes": [
+          "Julat pendek.",
+          "Mengangkat dengan tangan."
+        ],
+        "cues": [
+          "Regangan besar"
         ]
       }
     }
@@ -5812,6 +7409,203 @@
         "cues": [
           "Gyors, rugalmas talajfogás"
         ]
+      },
+      "zh-Hans": {
+        "name": "Pogo Hop",
+        "aliases": [
+          "Pogo Jump",
+          "Ankle Hop",
+          "弹跳",
+          "脚踝弹跳"
+        ],
+        "setup": [
+          "双脚与髋同宽，站直。",
+          "膝盖几乎保持伸直。"
+        ],
+        "execution": [
+          "脚踝绷紧，用前脚掌快速弹跳。",
+          "每次触地的时间尽量短。"
+        ],
+        "mistakes": [
+          "膝盖弯曲过多。",
+          "用脚跟落地。"
+        ],
+        "safety": "逐步增加训练量，以保护跟腱。",
+        "cues": [
+          "触地快，富有弹性"
+        ]
+      },
+      "ru": {
+        "name": "Pogo Hop",
+        "aliases": [
+          "Pogo Jump",
+          "Ankle Hop",
+          "Пого-прыжки",
+          "Прыжки на носках"
+        ],
+        "setup": [
+          "Встань ровно, ноги на ширине таза.",
+          "Держи колени почти прямыми."
+        ],
+        "execution": [
+          "Быстро отскакивай от передней части стопы с жёсткими голеностопами.",
+          "Делай каждый контакт с полом как можно короче."
+        ],
+        "mistakes": [
+          "Сильное сгибание коленей.",
+          "Приземление на пятки."
+        ],
+        "safety": "Наращивай объём постепенно, чтобы защитить ахилловы сухожилия.",
+        "cues": [
+          "Быстрые упругие касания"
+        ]
+      },
+      "ca": {
+        "name": "Pogo Hop",
+        "aliases": [
+          "Pogo Jump",
+          "Ankle Hop",
+          "Salts de pogo",
+          "Salts de turmell"
+        ],
+        "setup": [
+          "Posa't dempeus amb els peus separats a l'amplada dels malucs.",
+          "Mantén els genolls gairebé estirats."
+        ],
+        "execution": [
+          "Rebota ràpidament sobre la part davantera dels peus amb els turmells rígids.",
+          "Fes que cada contacte amb el terra sigui tan curt com sigui possible."
+        ],
+        "mistakes": [
+          "Doblegar molt els genolls.",
+          "Aterrar sobre els talons."
+        ],
+        "safety": "Augmenta el volum gradualment per protegir els tendons d'Aquil·les.",
+        "cues": [
+          "Contactes ràpids i elàstics"
+        ]
+      },
+      "hr": {
+        "name": "Pogo Hop",
+        "aliases": [
+          "Pogo Jump",
+          "Ankle Hop",
+          "Pogo skokovi",
+          "Skokovi iz gležnjeva"
+        ],
+        "setup": [
+          "Stani uspravno, stopala u širini kukova.",
+          "Drži koljena gotovo ispružena."
+        ],
+        "execution": [
+          "Brzo odskakuj s jagodica stopala krutih gležnjeva.",
+          "Svaki dodir s tlom neka bude što kraći."
+        ],
+        "mistakes": [
+          "Jako savijanje koljena.",
+          "Doskok na pete."
+        ],
+        "safety": "Volumen povećavaj postupno da zaštitiš Ahilove tetive.",
+        "cues": [
+          "Brzi, elastični kontakti"
+        ]
+      },
+      "sk": {
+        "name": "Pogo Hop",
+        "aliases": [
+          "Pogo Jump",
+          "Ankle Hop",
+          "Pogo skoky",
+          "Poskoky z členkov"
+        ],
+        "setup": [
+          "Postav sa vzpriamene s nohami na šírku bedier.",
+          "Kolená drž takmer natiahnuté."
+        ],
+        "execution": [
+          "Rýchlo sa odrážaj z prednej časti chodidiel s tuhými členkami.",
+          "Každý kontakt so zemou nech je čo najkratší."
+        ],
+        "mistakes": [
+          "Veľké ohýbanie kolien.",
+          "Dopad na päty."
+        ],
+        "safety": "Objem zvyšuj postupne na ochranu Achillových šliach.",
+        "cues": [
+          "Rýchle, pružné kontakty"
+        ]
+      },
+      "fi": {
+        "name": "Pogo Hop",
+        "aliases": [
+          "Pogo Jump",
+          "Ankle Hop",
+          "Nilkkahyppy"
+        ],
+        "setup": [
+          "Seiso pystyssä jalat lantion levyisinä.",
+          "Pidä polvet lähes suorina."
+        ],
+        "execution": [
+          "Kimpoa nopeasti jalkaterien etuosista jäykin nilkoin.",
+          "Pidä jokainen maakosketus mahdollisimman lyhyenä."
+        ],
+        "mistakes": [
+          "Polvien voimakas taivuttaminen.",
+          "Laskeutuminen kantapäille."
+        ],
+        "safety": "Lisää määrää vähitellen suojataksesi akillesjänteet.",
+        "cues": [
+          "Nopeat, joustavat kosketukset"
+        ]
+      },
+      "hi": {
+        "name": "Pogo Hop",
+        "aliases": [
+          "Pogo Jump",
+          "Ankle Hop",
+          "पोगो जंप"
+        ],
+        "setup": [
+          "पैर कूल्हों की चौड़ाई पर रखकर सीधे खड़े हों।",
+          "घुटने लगभग सीधे रखें।"
+        ],
+        "execution": [
+          "कड़े टखनों के साथ पैरों के आगे के हिस्से से तेज़ी से उछलें।",
+          "ज़मीन से हर संपर्क जितना हो सके छोटा रखें।"
+        ],
+        "mistakes": [
+          "घुटनों को बहुत मोड़ना।",
+          "एड़ियों पर उतरना।"
+        ],
+        "safety": "अकिलीज़ टेंडन को बचाने के लिए वॉल्यूम धीरे-धीरे बढ़ाएं।",
+        "cues": [
+          "तेज़, स्प्रिंग जैसे संपर्क"
+        ]
+      },
+      "ms": {
+        "name": "Pogo Hop",
+        "aliases": [
+          "Pogo Jump",
+          "Ankle Hop",
+          "Lompat pogo"
+        ],
+        "setup": [
+          "Berdiri tegak dengan kaki selebar pinggul.",
+          "Pastikan lutut hampir lurus."
+        ],
+        "execution": [
+          "Melantun dengan cepat pada bahagian depan tapak kaki dengan buku lali yang tegang.",
+          "Pastikan setiap sentuhan dengan tanah sesingkat mungkin."
+        ],
+        "mistakes": [
+          "Membengkokkan lutut dengan banyak.",
+          "Mendarat pada tumit."
+        ],
+        "safety": "Tingkatkan volum secara beransur-ansur untuk melindungi tendon Achilles anda.",
+        "cues": [
+          "Sentuhan pantas dan melenting"
+        ]
       }
     }
   },
@@ -6385,6 +8179,182 @@
         ],
         "cues": [
           "Nyújts és vissza"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Band Calf Press",
+        "aliases": [
+          "Band Plantar Flexion",
+          "弹力带小腿推",
+          "弹力带踩踏"
+        ],
+        "setup": [
+          "坐在地上，双腿伸直。",
+          "把弹力带套在前脚掌上，手握两端。"
+        ],
+        "execution": [
+          "对抗弹力带，把脚尖向远处绷直。",
+          "慢慢回位。"
+        ],
+        "mistakes": [
+          "弯曲膝盖。",
+          "让弹力带猛地弹回去。"
+        ],
+        "cues": [
+          "绷直，再回位"
+        ]
+      },
+      "ru": {
+        "name": "Band Calf Press",
+        "aliases": [
+          "Band Plantar Flexion",
+          "Жим носками с резинкой",
+          "Икры с эспандером"
+        ],
+        "setup": [
+          "Сядь на пол с прямыми ногами.",
+          "Накинь резинку на переднюю часть стоп и возьмись за концы."
+        ],
+        "execution": [
+          "Вытяни носки от себя против резинки.",
+          "Медленно верни."
+        ],
+        "mistakes": [
+          "Сгибание коленей.",
+          "Резинка резко возвращает стопы."
+        ],
+        "cues": [
+          "Носки от себя и назад"
+        ]
+      },
+      "ca": {
+        "name": "Band Calf Press",
+        "aliases": [
+          "Band Plantar Flexion",
+          "Flexió plantar amb banda",
+          "Bessons amb goma elàstica"
+        ],
+        "setup": [
+          "Seu a terra amb les cames estirades.",
+          "Passa una banda per la part davantera dels peus i agafa'n els extrems."
+        ],
+        "execution": [
+          "Estira les puntes cap endavant contra la banda.",
+          "Torna lentament."
+        ],
+        "mistakes": [
+          "Doblegar els genolls.",
+          "Deixar que la banda torni de cop."
+        ],
+        "cues": [
+          "Estira i torna"
+        ]
+      },
+      "hr": {
+        "name": "Band Calf Press",
+        "aliases": [
+          "Band Plantar Flexion"
+        ],
+        "setup": [
+          "Sjedni na pod ispruženih nogu.",
+          "Prebaci traku oko jagodica stopala i drži krajeve."
+        ],
+        "execution": [
+          "Ispruži prste od sebe protiv trake.",
+          "Polako se vrati."
+        ],
+        "mistakes": [
+          "Savijanje koljena.",
+          "Puštanje trake da se naglo vrati."
+        ],
+        "cues": [
+          "Ispruži i vrati"
+        ]
+      },
+      "sk": {
+        "name": "Band Calf Press",
+        "aliases": [
+          "Band Plantar Flexion",
+          "Výpony s gumou",
+          "Vystieranie chodidiel s gumou"
+        ],
+        "setup": [
+          "Sadni si na zem s rovnými nohami.",
+          "Prehoď gumu cez prednú časť chodidiel a drž konce."
+        ],
+        "execution": [
+          "Vytiahni špičky dopredu proti odporu gumy.",
+          "Vráť sa pomaly."
+        ],
+        "mistakes": [
+          "Ohýbanie kolien.",
+          "Guma sa prudko vráti."
+        ],
+        "cues": [
+          "Natiahni a vráť"
+        ]
+      },
+      "fi": {
+        "name": "Band Calf Press",
+        "aliases": [
+          "Band Plantar Flexion"
+        ],
+        "setup": [
+          "Istu lattialle jalat suorina.",
+          "Pujota kuminauha jalkaterien etuosien ympäri ja pidä päistä kiinni."
+        ],
+        "execution": [
+          "Työnnä varpaat poispäin kuminauhaa vastaan.",
+          "Palauta hitaasti."
+        ],
+        "mistakes": [
+          "Polvien taivuttaminen.",
+          "Kuminauhan antaminen napsahtaa takaisin."
+        ],
+        "cues": [
+          "Työnnä ja palauta"
+        ]
+      },
+      "hi": {
+        "name": "Band Calf Press",
+        "aliases": [
+          "Band Plantar Flexion"
+        ],
+        "setup": [
+          "पैर सीधे करके फ़र्श पर बैठें।",
+          "बैंड को पैरों के आगे के हिस्सों पर लपेटें और सिरे थामें।"
+        ],
+        "execution": [
+          "बैंड के खिलाफ़ पंजों को दूर की ओर तानें।",
+          "धीरे-धीरे लौटें।"
+        ],
+        "mistakes": [
+          "घुटने मोड़ना।",
+          "बैंड को झटके से वापस आने देना।"
+        ],
+        "cues": [
+          "तानें और लौटें"
+        ]
+      },
+      "ms": {
+        "name": "Band Calf Press",
+        "aliases": [
+          "Band Plantar Flexion"
+        ],
+        "setup": [
+          "Duduk di lantai dengan kaki lurus.",
+          "Lilitkan band pada bahagian depan tapak kaki dan pegang hujungnya."
+        ],
+        "execution": [
+          "Tuding jari kaki menjauh melawan band.",
+          "Kembali perlahan-lahan."
+        ],
+        "mistakes": [
+          "Membengkokkan lutut.",
+          "Membiarkan band terhentak kembali."
+        ],
+        "cues": [
+          "Tuding dan kembali"
         ]
       }
     }
@@ -6968,6 +8938,189 @@
         ],
         "cues": [
           "Alacsony ugrás, csukló forgat"
+        ]
+      },
+      "zh-Hans": {
+        "name": "Jump Rope",
+        "aliases": [
+          "Skipping Rope",
+          "跳绳"
+        ],
+        "setup": [
+          "握住绳柄，与髋同高。",
+          "把绳子放在脚跟后方。"
+        ],
+        "execution": [
+          "用手腕摇绳，用前脚掌跳过绳子。",
+          "保持跳得低而平稳。"
+        ],
+        "mistakes": [
+          "跳得太高。",
+          "用整条手臂摇绳。"
+        ],
+        "cues": [
+          "低跳，手腕摇绳"
+        ]
+      },
+      "ru": {
+        "name": "Jump Rope",
+        "aliases": [
+          "Skipping Rope",
+          "Скакалка",
+          "Прыжки через скакалку"
+        ],
+        "setup": [
+          "Держи рукояти скакалки на уровне таза.",
+          "Положи скакалку за пятки."
+        ],
+        "execution": [
+          "Вращай скакалку кистями и перепрыгивай её на передней части стопы.",
+          "Делай прыжки низкими и ровными."
+        ],
+        "mistakes": [
+          "Слишком высокие прыжки.",
+          "Вращение скакалки всей рукой."
+        ],
+        "cues": [
+          "Низкие прыжки, работают кисти"
+        ]
+      },
+      "ca": {
+        "name": "Jump Rope",
+        "aliases": [
+          "Skipping Rope",
+          "Saltar a corda",
+          "Corda de saltar"
+        ],
+        "setup": [
+          "Agafa els mànecs de la corda a l'altura dels malucs.",
+          "Posa la corda darrere dels talons."
+        ],
+        "execution": [
+          "Fes girar la corda amb els canells i salta-la sobre la part davantera dels peus.",
+          "Fes salts baixos i constants."
+        ],
+        "mistakes": [
+          "Saltar massa alt.",
+          "Fer girar la corda amb tot el braç."
+        ],
+        "cues": [
+          "Salts baixos, gira amb els canells"
+        ]
+      },
+      "hr": {
+        "name": "Jump Rope",
+        "aliases": [
+          "Skipping Rope",
+          "Preskakanje vijače",
+          "Vijača"
+        ],
+        "setup": [
+          "Drži ručke vijače u visini kukova.",
+          "Postavi vijaču iza peta."
+        ],
+        "execution": [
+          "Vrti vijaču zapešćima i preskači je na jagodicama stopala.",
+          "Skokovi neka budu niski i ravnomjerni."
+        ],
+        "mistakes": [
+          "Preskakanje previsoko.",
+          "Vrtnja vijače cijelom rukom."
+        ],
+        "cues": [
+          "Niski skokovi, zapešća vrte"
+        ]
+      },
+      "sk": {
+        "name": "Jump Rope",
+        "aliases": [
+          "Skipping Rope",
+          "Švihadlo",
+          "Skákanie cez švihadlo"
+        ],
+        "setup": [
+          "Drž rukoväte švihadla vo výške bokov.",
+          "Polož lano za päty."
+        ],
+        "execution": [
+          "Otáčaj lanom zápästiami a skáč cez neho na prednej časti chodidiel.",
+          "Skoky drž nízke a rovnomerné."
+        ],
+        "mistakes": [
+          "Príliš vysoké skoky.",
+          "Otáčanie lana celou rukou."
+        ],
+        "cues": [
+          "Nízke skoky, otáčajú zápästia"
+        ]
+      },
+      "fi": {
+        "name": "Jump Rope",
+        "aliases": [
+          "Skipping Rope",
+          "Hyppynaru",
+          "Naruhyppely"
+        ],
+        "setup": [
+          "Pidä narun kahvoista kiinni lantion korkeudella.",
+          "Aseta naru kantapäiden taakse."
+        ],
+        "execution": [
+          "Pyöritä narua ranteilla ja hyppää sen yli jalkaterien etuosilla.",
+          "Pidä hypyt matalina ja tasaisina."
+        ],
+        "mistakes": [
+          "Liian korkea hyppääminen.",
+          "Narun pyörittäminen koko käsivarrella."
+        ],
+        "cues": [
+          "Matalat hypyt, ranteet pyörittävät"
+        ]
+      },
+      "hi": {
+        "name": "Jump Rope",
+        "aliases": [
+          "Skipping Rope",
+          "रस्सी कूदना",
+          "स्किपिंग"
+        ],
+        "setup": [
+          "रस्सी के हैंडल कूल्हों की ऊंचाई पर थामें।",
+          "रस्सी को एड़ियों के पीछे रखें।"
+        ],
+        "execution": [
+          "कलाइयों से रस्सी घुमाएं और पैरों के आगे के हिस्से पर उसके ऊपर से उछलें।",
+          "उछाल नीचे और लय में रखें।"
+        ],
+        "mistakes": [
+          "बहुत ऊंचा कूदना।",
+          "पूरी बांह से रस्सी घुमाना।"
+        ],
+        "cues": [
+          "नीचे उछाल, कलाइयां घुमाएं"
+        ]
+      },
+      "ms": {
+        "name": "Jump Rope",
+        "aliases": [
+          "Skipping Rope",
+          "Skipping",
+          "Lompat tali"
+        ],
+        "setup": [
+          "Pegang pemegang tali pada paras pinggul.",
+          "Letakkan tali di belakang tumit."
+        ],
+        "execution": [
+          "Putar tali dengan pergelangan tangan dan lompat melepasinya pada bahagian depan tapak kaki.",
+          "Pastikan lompatan rendah dan stabil."
+        ],
+        "mistakes": [
+          "Melompat terlalu tinggi.",
+          "Memutar tali dengan seluruh lengan."
+        ],
+        "cues": [
+          "Lompat rendah, putar pergelangan"
         ]
       }
     }

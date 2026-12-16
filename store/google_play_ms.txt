@@ -1,0 +1,42 @@
+Google Play listing, Malay (ms-MY), for the first version with Malay. Set it
+through the Play API with Malay screenshots. The copy addresses the reader as
+"anda". "Latihan" means a workout and "senaman" an exercise throughout;
+"program" stays "program" and "rehat" is rest. Health Connect keeps its
+English name, as in the app.
+
+TITLE
+GetWorkout: Pelan Gim & Fitnes
+
+SHORT DESCRIPTION
+Program ikut minggu anda, 419 senaman 3D dan kemajuan yang boleh dilihat.
+
+FULL DESCRIPTION
+Dapatkan program yang sesuai dengan minggu anda, pelajari setiap senaman dalam 3D dan jejaki setiap set.
+
+PELAN YANG SESUAI DENGAN ANDA
+Jawab sepuluh soalan ringkas tentang matlamat, tahap, hari dan peralatan anda, dan dapatkan program yang sesuai, disusun sepanjang minggu anda, untuk dimulakan hari ini. Atau pilih daripada 29 program sedia guna untuk gim, rumah, dumbbell, kettlebell, band dan berat badan, biarkan penjana program membina satu, atau cipta program anda sendiri dengan superset dan circuit.
+
+SETIAP SENAMAN DALAM 3D
+419 senaman, masing-masing dianimasikan pada badan 3D yang sepadan dengan anda, dengan otot yang dilatih ditandakan dengan warna. 795 kesilapan biasa dimainkan pada model dengan kawasan masalah dilingkari merah, di sebelah persediaan, langkah dan petunjuk.
+
+PENJEJAK LATIHAN
+Setiap set menunjukkan apa yang anda angkat kali lepas dan sasaran hari ini. Stepper untuk berat dan rep, usaha dalam satu ketikan, set pemanasan, plat untuk dimuatkan pada setiap sisi, jam randik untuk set bermasa, dan pemasa rehat dalam pemberitahuan anda.
+
+KEMAJUAN
+Anggaran satu rep maksimum dan rekod peribadi untuk setiap angkatan, set mingguan setiap otot pada badan 3D, peta pemulihan, berat badan dengan purata 7 hari ke arah matlamat anda, lemak badan, ukuran dan foto kemajuan dengan tindihan bayang. Langkah dan kardio masuk daripada Health Connect.
+
+PERCUMA
+Pencatatan, sejarah dan kalendar, pustaka senaman dengan animasi 3D dan kesilapan, 6 program sedia guna dan sehingga 3 program tersimpan, rekod, carta kekuatan dan badan 2 minggu terakhir, 3 otot yang paling anda latih, berat dan lemak badan, ukuran dan foto kemajuan dibandingkan dengan hari sebelumnya, kardio dan langkah.
+
+PREMIUM
+- Penjana program dan 23 lagi program sedia guna
+- Program tanpa had
+- Kemajuan penuh anda: setiap julat carta, setiap otot, trend volum 12 minggu dan setiap siri badan
+- Perbandingan foto dan ukuran dengan mana-mana hari
+- Pecahan plat dan kalkulator
+- Pemanasan lanjutan, progresi pintar dan peta pemulihan
+
+GetWorkout Premium ialah langganan yang diperbaharui secara automatik dengan pelan Bulanan dan Tahunan; pelan Tahunan bermula dengan percubaan percuma 7 hari. Bayaran dicaj ke akaun Google Play anda apabila anda mengesahkan pembelian, atau apabila percubaan tamat. Langganan diperbaharui secara automatik melainkan ia dibatalkan sebelum tempoh semasa tamat. Urus atau batalkan bila-bila masa dalam Langganan Google Play.
+
+Dasar Privasi: https://getworkout-prod.web.app/privacy
+Terma Penggunaan: https://getworkout-prod.web.app/terms

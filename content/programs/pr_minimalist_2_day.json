@@ -126,6 +126,38 @@
     "hu": {
       "name": "Minimalista Full Body, heti 2 nap",
       "summary": "Heti két teljes testes edzőtermi edzés, amely néhány összetett gyakorlattal minden nagy izmot lefed. Szűkös hetekre; a volumen annak az alsó határán van, ami még fejlődést hoz."
+    },
+    "zh-Hans": {
+      "name": "极简 Full Body 每周 2 天",
+      "summary": "每周两次健身房全身训练，用几个多关节动作练到每个主要肌群。适合时间紧张的时期，训练量保持在仍能持续进步的低线。"
+    },
+    "ru": {
+      "name": "Минималистичный Full Body, 2 дня",
+      "summary": "Две тренировки на всё тело в зале в неделю, охватывающие все основные мышцы несколькими базовыми упражнениями. Для недель, когда не хватает времени: объём на нижней границе того, что даёт прогресс."
+    },
+    "ca": {
+      "name": "Full Body minimalista, 2 dies",
+      "summary": "Dues sessions de cos complet al gimnàs per setmana que cobreixen tots els músculs principals amb uns pocs exercicis multiarticulars. Per a setmanes amb poc temps: el volum és al mínim que et deixa continuar progressant."
+    },
+    "hr": {
+      "name": "Minimalistički Full Body 2 dana",
+      "summary": "Dva treninga za cijelo tijelo u teretani tjedno koji pokrivaju svaki veliki mišić šačicom složenih vježbi. Za tjedne s malo vremena; volumen je na donjoj granici onoga što te drži u napretku."
+    },
+    "sk": {
+      "name": "Minimalistický Full Body – 2 dni",
+      "summary": "Dva tréningy na celé telo týždenne v posilňovni, ktoré pokryjú každý veľký sval hŕstkou zložených cvikov. Na týždne, keď je málo času; objem je na spodnej hranici toho, čo ešte drží pokrok."
+    },
+    "fi": {
+      "name": "Minimalistinen Full Body, 2 päivää",
+      "summary": "Kaksi koko kehon salitreeniä viikossa, jotka kattavat kaikki suuret lihakset muutamalla moninivelliikkeellä. Viikoille, joina aikaa on vähän; volyymi on alimmillaan sillä tasolla, joka vielä pitää kehityksen käynnissä."
+    },
+    "hi": {
+      "name": "मिनिमलिस्ट Full Body 2 दिन",
+      "summary": "हफ़्ते में दो Full Body जिम सेशन जो मुट्ठी भर कंपाउंड लिफ़्ट से हर बड़ी मसल को कवर करते हैं। कम समय वाले हफ़्तों के लिए; वॉल्यूम उस सबसे कम स्तर पर है जो आपको आगे बढ़ाता रहे।"
+    },
+    "ms": {
+      "name": "Full Body Minimalis 2 Hari",
+      "summary": "Dua sesi gim seluruh badan seminggu yang meliputi setiap otot utama dengan beberapa angkatan kompaun. Untuk minggu apabila masa terhad, volum berada pada tahap rendah yang masih membolehkan anda maju."
     }
   },
   "days": [
