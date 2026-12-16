@@ -5,6 +5,7 @@ import 'package:forge_ui/forge_ui.dart';
 
 import '../../../core/widgets/featured_card.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../analytics/domain/analytics.dart';
 import 'premium.dart';
 import 'subscription_summary.dart';
 import 'subscription_text.dart';
@@ -64,7 +65,7 @@ class _FreeCard extends StatelessWidget {
         l10n.paywallBenefitUnlimited,
       ],
       actionLabel: l10n.premiumGet,
-      onAction: context.openPaywall,
+      onAction: () => context.openPaywall(opener: PaywallOpener.premiumCard),
     );
   }
 }

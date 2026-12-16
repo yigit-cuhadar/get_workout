@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_account/forge_account.dart';
+import 'package:forge_analytics/forge_analytics.dart';
 import 'package:forge_app_gate/forge_app_gate.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
@@ -64,9 +65,7 @@ class _AppState extends State<App> {
   late final StreamSubscription<void> _lockScreenTaps;
   late final StreamSubscription<bool> _selfEnded;
   late final Analytics _analytics;
-
-  /// The page in front when a screen view was last logged.
-  LocalKey? _screenShown;
+  late final ScreenViews _screenViews;
 
   /// A tapped notification or lock-screen activity, until the app is past
   /// its start: where it leads with the open pages ([openLocations]; null:
@@ -79,13 +78,15 @@ class _AppState extends State<App> {
     // Created now so the store follows the user from the first auth event.
     final purchaser = sl<PurchaserSession>();
     _analytics = sl<Analytics>();
-    // Created now so the user properties follow from the first auth event.
+    // Created now so the account and the user properties follow from the
+    // first auth event.
+    sl<AccountAnalytics>();
     sl<AnalyticsSession>();
     // Created now so the device is recorded from the first auth event.
     sl<DeviceSession>();
     // Created now so a trial reminder goes once Premium is not a trial.
     sl<TrialReminderSession>();
-    _router.routerDelegate.addListener(_logScreen);
+    _screenViews = ScreenViews(_router, _analytics.screen);
     final rest = sl<RestTimerCubit>();
     BodyModule.startPhotoBackup(sl);
     // Created now so reminders follow the user from the first auth event.
@@ -156,15 +157,6 @@ class _AppState extends State<App> {
     );
   }
 
-  /// A `screen_view` whenever another page comes in front, a tab switch
-  /// included.
-  void _logScreen() {
-    final screen = screenInFront(_router.routerDelegate.currentConfiguration);
-    if (screen == null || screen.page == _screenShown) return;
-    _screenShown = screen.page;
-    unawaited(_analytics.screen(screen.name));
-  }
-
   /// An announcement opens the link of its [payload], if any.
   void _openNotification(NotificationTarget target, String? payload) {
     final link = NotificationPayloads.linkOf(payload);
@@ -225,9 +217,8 @@ class _AppState extends State<App> {
     unawaited(_selfEnded.cancel());
     unawaited(_appGate.cancel());
     unawaited(_hardPaywall.cancel());
-    _router.routerDelegate
-      ..removeListener(_openTapped)
-      ..removeListener(_logScreen);
+    _router.routerDelegate.removeListener(_openTapped);
+    _screenViews.dispose();
     _lifecycle.dispose();
     _router.dispose();
     super.dispose();

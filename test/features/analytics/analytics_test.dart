@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_purchases/forge_purchases.dart';
 import 'package:get_workout/features/profile/domain/obstacle.dart';
 import 'package:get_workout/features/analytics/domain/analytics.dart';
@@ -59,29 +58,55 @@ void main() {
     ]);
   });
 
-  test('onboarding completes with the saved program or without one', () async {
-    await analytics.onboardingComplete(programId: 'cat_1');
-    await analytics.onboardingComplete();
-    expect(telemetry.logged, [
-      [
-        'onboarding_complete',
-        {'program_id': 'cat_1'},
-      ],
-      ['onboarding_complete', <String, Object>{}],
-    ]);
-  });
+  test(
+    'onboarding completes with its way out, and the saved program',
+    () async {
+      await analytics.onboardingComplete(
+        OnboardingExit.started,
+        programId: 'cat_1',
+      );
+      await analytics.onboardingComplete(OnboardingExit.noSuggestion);
+      expect(telemetry.logged, [
+        [
+          'onboarding_complete',
+          {'exit': 'started', 'program_id': 'cat_1'},
+        ],
+        [
+          'onboarding_complete',
+          {'exit': 'no_suggestion'},
+        ],
+      ]);
+      expect(
+        [for (final exit in OnboardingExit.values) exit.code],
+        [
+          'started',
+          'saved',
+          'existing_copy',
+          'others',
+          'no_suggestion',
+          'declined',
+        ],
+      );
+    },
+  );
 
-  test('sign-ups and logins name the method', () async {
-    await analytics.signUp(SignInMethod.apple);
-    await analytics.login(SignInMethod.email);
+  test('a permission answer names the permission and its result', () async {
+    await analytics.permissionResult(
+      AppPermission.notifications,
+      PermissionResult.notNow,
+    );
+    await analytics.permissionResult(
+      AppPermission.health,
+      PermissionResult.unknown,
+    );
     expect(telemetry.logged, [
       [
-        'sign_up',
-        {'method': 'apple'},
+        'permission_result',
+        {'permission': 'notifications', 'result': 'not_now'},
       ],
       [
-        'login',
-        {'method': 'email'},
+        'permission_result',
+        {'permission': 'health', 'result': 'unknown'},
       ],
     ]);
   });
@@ -156,6 +181,7 @@ void main() {
       exercises: 5,
       sets: 18,
       records: 2,
+      selfEnded: false,
       workoutCount: 7,
     );
     await analytics.workoutComplete(
@@ -164,6 +190,7 @@ void main() {
       exercises: 1,
       sets: 1,
       records: 0,
+      selfEnded: true,
     );
     expect(telemetry.logged, [
       [
@@ -174,6 +201,7 @@ void main() {
           'exercises': 5,
           'sets': 18,
           'records': 2,
+          'self_ended': 'false',
           'workout_count': 7,
         },
       ],
@@ -185,6 +213,7 @@ void main() {
           'exercises': 1,
           'sets': 1,
           'records': 0,
+          'self_ended': 'true',
         },
       ],
     ]);
@@ -279,30 +308,59 @@ void main() {
     ]);
   });
 
-  test('paywall events keep the A/B names and name the moment', () async {
+  test('paywall events keep the A/B names and name the moment and what '
+      'opened it', () async {
     await analytics.paywallView(
       layout: PaywallLayout.cards,
       benefits: PaywallBenefits.rows,
       moment: null,
+      opener: PaywallOpener.lock(PremiumFeature.plates),
       offering: null,
     );
     await analytics.paywallView(
       layout: PaywallLayout.list,
       benefits: PaywallBenefits.table,
       moment: PaywallMoment.workoutDone,
+      opener: null,
       offering: 'default',
     );
     await analytics.paywallPurchase(
       plan: PlanPeriod.yearly,
+      trial: true,
       layout: PaywallLayout.single,
       benefits: PaywallBenefits.rows,
       moment: PaywallMoment.appOpen,
+      opener: null,
     );
-    await analytics.paywallClose(PaywallMoment.onboarding);
+    await analytics.paywallPurchaseFail(
+      reason: PurchaseMiss.cancelled,
+      plan: PlanPeriod.monthly,
+      layout: PaywallLayout.cards,
+      benefits: PaywallBenefits.rows,
+      moment: null,
+      opener: PaywallOpener.accountRow,
+    );
+    await analytics.paywallClose(
+      moment: null,
+      opener: PaywallOpener.premiumCard,
+    );
+    await analytics.paywallLoadFail(
+      moment: PaywallMoment.onboarding,
+      opener: null,
+    );
+    await analytics.paywallLoadFail(
+      moment: null,
+      opener: PaywallOpener.lock(PremiumFeature.compare),
+    );
     expect(telemetry.logged, [
       [
         'paywall_view',
-        {'layout': 'b', 'benefits': 'rows', 'moment': 'user'},
+        {
+          'layout': 'b',
+          'benefits': 'rows',
+          'moment': 'user',
+          'feature': 'plates',
+        },
       ],
       [
         'paywall_view',
@@ -317,16 +375,47 @@ void main() {
         'paywall_purchase',
         {
           'plan': 'yearly',
+          'trial': 'true',
           'layout': 'c',
           'benefits': 'rows',
           'moment': 'app_open',
         },
       ],
       [
+        'paywall_purchase_fail',
+        {
+          'reason': 'cancelled',
+          'plan': 'monthly',
+          'layout': 'b',
+          'benefits': 'rows',
+          'moment': 'user',
+          'feature': 'account_row',
+        },
+      ],
+      [
         'paywall_close',
+        {'moment': 'user', 'feature': 'premium_card'},
+      ],
+      [
+        'paywall_load_fail',
         {'moment': 'onboarding'},
       ],
+      [
+        'paywall_load_fail',
+        {'moment': 'user', 'feature': 'compare'},
+      ],
     ]);
+  });
+
+  test('an opener is read back only from a code the app knows', () {
+    expect(
+      PaywallOpener.parse('plates'),
+      PaywallOpener.lock(PremiumFeature.plates),
+    );
+    expect(PaywallOpener.parse('account_row'), PaywallOpener.accountRow);
+    expect(PaywallOpener.parse('premium_card'), PaywallOpener.premiumCard);
+    expect(PaywallOpener.parse('anything'), isNull);
+    expect(PaywallOpener.parse(null), isNull);
   });
 
   test('events without parameters', () async {
@@ -373,8 +462,8 @@ void main() {
     await analytics.daysPerWeek(4);
     await analytics.premium(PremiumTier.trial);
     await analytics.acquisition(searchAds: true);
-    await analytics.account(null);
     await analytics.hasProgram(false);
+    await analytics.appLanguage('zh-Hant');
     await analytics.screen('program_detail');
     expect(telemetry.properties, {
       'level': 'intermediate',
@@ -382,8 +471,8 @@ void main() {
       'days_per_week': '4',
       'premium': 'trial',
       'acquisition': 'apple_search_ads',
-      'account': 'guest',
       'has_program': 'false',
+      'app_language': 'zh-Hant',
     });
     expect(telemetry.screens, ['program_detail']);
   });

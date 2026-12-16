@@ -1695,10 +1695,28 @@ void main() {
           'exercises': 1,
           'sets': 1,
           'records': 0,
+          'self_ended': 'false',
           'workout_count': 5,
         },
       ]);
       expect(telemetry.names, isNot(contains('first_workout_complete')));
+      await cubit.close();
+    });
+
+    test('a count the server did not give is left out, the first workout '
+        'still told by the summary', () async {
+      when(() => repository.hasWorkouts(any()))
+          .thenAnswer((_) async => const Ok(false));
+      when(() => repository.countWorkouts(any(), before: any(named: 'before')))
+          .thenAnswer((_) async => const Err(NetworkFailure()));
+      final cubit = await signedIn(draft: draft);
+      await cubit.finish();
+      await pumpEventQueue();
+
+      expect(telemetry.names, ['workout_complete', 'first_workout_complete']);
+      expect(telemetry.events.first.$2, isNot(contains('workout_count')));
+      // The summary's paywall moment still counts it as the first.
+      expect(cubit.state.workoutCount, 1);
       await cubit.close();
     });
 
@@ -1752,9 +1770,60 @@ void main() {
       expect(back.id, 'w1');
       expect(back.finishedAt, isNull);
       expect(back.exercises.single.sets, [lift(100, 5)]);
-      expect(keptLocal(), LocalWorkouts(draft: back));
+      expect(keptLocal(), LocalWorkouts(draft: back, refused: const {'w1'}));
       cubit.restoredShown();
       expect(cubit.state.restored, isNull);
+      await cubit.close();
+    });
+
+    test('a refused workout finished again is logged once', () async {
+      final answers = [const Ok<bool>(false), const Ok<bool>(true)];
+      when(() => repository.isStored('u1', 'w1'))
+          .thenAnswer((_) async => answers.removeAt(0));
+      final cubit = await signedIn(draft: draft);
+      await cubit.finish();
+      cubit.summaryShown();
+      await pumpEventQueue();
+      expect(cubit.state.status, WorkoutStatus.active);
+
+      await cubit.finish();
+      await pumpEventQueue();
+      expect(cubit.state.status, WorkoutStatus.finished);
+      expect(
+        telemetry.names.where((name) => name == 'workout_complete'),
+        hasLength(1),
+      );
+      expect(keptLocal().refused, isEmpty);
+      await cubit.close();
+    });
+
+    test('a refused workout discarded is no longer kept as one', () async {
+      when(() => repository.isStored('u1', 'w1'))
+          .thenAnswer((_) async => const Ok(false));
+      final cubit = await signedIn(draft: draft);
+      await cubit.finish();
+      cubit.summaryShown();
+      await pumpEventQueue();
+      expect(keptLocal().refused, {'w1'});
+
+      await cubit.discard();
+      expect(keptLocal().refused, isEmpty);
+      await cubit.close();
+    });
+
+    test('a refused workout kept from before is not logged when finished '
+        'again', () async {
+      final refused = workout('w0', [
+        exercise('squat', [lift(100, 5)]),
+      ]);
+      final cubit = await signedIn(
+        local: LocalWorkouts(draft: refused, refused: const {'w0'}),
+      );
+      await cubit.finish();
+      await pumpEventQueue();
+
+      expect(cubit.state.status, WorkoutStatus.finished);
+      expect(telemetry.names, isNot(contains('workout_complete')));
       await cubit.close();
     });
 
@@ -2719,6 +2788,12 @@ void main() {
       expect(cubit.state.status, WorkoutStatus.finished);
       expect(cubit.state.selfEnded, isTrue);
       expect(cubit.state.workout!.finishedAt, lastSet);
+      expect(
+        telemetry.events
+            .firstWhere((event) => event.$1 == 'workout_complete')
+            .$2['self_ended'],
+        'true',
+      );
       // The notice that told the user stays.
       verifyNever(endNotice.cancel);
       cubit.summaryShown();

@@ -24,6 +24,7 @@ import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../auth_users.dart';
+import '../../fake_analytics.dart';
 import '../programs/fixtures.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -92,6 +93,7 @@ void main() {
   late bool allowed;
   late bool asked;
   late bool requestGrants;
+  late RecordingTelemetry telemetry;
 
   /// What each sync asked for, in order.
   late List<({ReminderKind kind, List<ReminderNotice> wanted})> syncs;
@@ -124,6 +126,7 @@ void main() {
     allowed = true;
     asked = true;
     requestGrants = true;
+    telemetry = RecordingTelemetry();
     syncs = [];
     knownEntries = {};
     entryChanges = {};
@@ -191,7 +194,10 @@ void main() {
       planMeasurement: const PlanMeasurementReminders(),
       sync: SyncReminders(device),
       getAccess: GetNotificationAccess(device),
-      requestAccess: RequestNotificationAccess(device),
+      requestAccess: AskNotificationAccess(
+        RequestNotificationAccess(device),
+        fakeAnalytics(telemetry),
+      ),
       getAsked: GetNotificationsAsked(device),
       openSettings: OpenNotificationSettings(device),
       refreshTimeZone: RefreshTimeZone(device),
@@ -645,6 +651,12 @@ void main() {
       );
       await pumpEventQueue();
       verify(() => announcements(_en)).called(1);
+      expect(telemetry.logged, [
+        [
+          'permission_result',
+          {'permission': 'notifications', 'result': 'allowed'},
+        ],
+      ]);
       await cubit.close();
     });
 
@@ -674,6 +686,29 @@ void main() {
         cubit.state,
         const NotificationAccessState(allowed: false, asked: true),
       );
+      expect(telemetry.logged, [
+        [
+          'permission_result',
+          {'permission': 'notifications', 'result': 'refused'},
+        ],
+      ]);
+      await cubit.close();
+    });
+
+    test('a request that fails is no refusal but an unknown answer', () async {
+      allowed = false;
+      final cubit = build();
+      await pumpEventQueue();
+      when(device.request)
+          .thenAnswer((_) async => const Err(UnknownFailure('platform')));
+
+      expect(await cubit.allow(), isFalse);
+      expect(telemetry.logged, [
+        [
+          'permission_result',
+          {'permission': 'notifications', 'result': 'unknown'},
+        ],
+      ]);
       await cubit.close();
     });
 
@@ -702,6 +737,7 @@ void main() {
 
       expect(await cubit.allow(), isTrue);
       verifyNever(device.request);
+      expect(telemetry.logged, isEmpty);
       await cubit.close();
     });
 

@@ -1,0 +1,38 @@
+{
+  "dimensions": [
+    {"name": "step", "scope": "EVENT", "display": "Onboarding step", "description": "onboarding_step: the step shown"},
+    {"name": "obstacle", "scope": "EVENT", "display": "Onboarding obstacle", "description": "onboarding_obstacle: the answer to what gets in the way"},
+    {"name": "exit", "scope": "EVENT", "display": "Onboarding exit", "description": "onboarding_complete: how the program suggestion was left"},
+    {"name": "moment", "scope": "EVENT", "display": "Paywall moment", "description": "Paywall events: the moment the app opened it, or user"},
+    {"name": "plan", "scope": "EVENT", "display": "Paywall plan", "description": "paywall_purchase and paywall_purchase_fail: the plan period"},
+    {"name": "layout", "scope": "EVENT", "display": "Paywall layout", "description": "Paywall events: the paywall_layout test arm"},
+    {"name": "benefits", "scope": "EVENT", "display": "Paywall benefits", "description": "Paywall events: the paywall_benefits test arm"},
+    {"name": "feature", "scope": "EVENT", "display": "Premium feature", "description": "premium_lock_tap and the paywall events: the lock or entrance the user tapped; none when the app opened it"},
+    {"name": "trial", "scope": "EVENT", "display": "Trial started", "description": "paywall_purchase: whether the plan bought starts a free trial"},
+    {"name": "reason", "scope": "EVENT", "display": "Purchase fail reason", "description": "paywall_purchase_fail: why the purchase ended without Premium; pending may still be bought"},
+    {"name": "source", "scope": "EVENT", "display": "Start source", "description": "program_start and workout events: how it was started"},
+    {"name": "method", "scope": "EVENT", "display": "Sign in method", "description": "sign_up and login: apple, google or email"},
+    {"name": "kind", "scope": "EVENT", "display": "Kind", "description": "personal_record, cardio_log and notification_tap: the record, cardio or notification kind"},
+    {"name": "calculator", "scope": "EVENT", "display": "Calculator", "description": "calculator_use: the calculator"},
+    {"name": "muscle", "scope": "EVENT", "display": "Muscle", "description": "muscle_select: the muscle"},
+    {"name": "from", "scope": "EVENT", "display": "Opened from", "description": "exercise_view: where the exercise page was opened"},
+    {"name": "program_id", "scope": "EVENT", "display": "Program ID", "description": "program_start and onboarding_complete: the ready-made program"},
+    {"name": "permission", "scope": "EVENT", "display": "Permission", "description": "permission_result: notifications or health"},
+    {"name": "result", "scope": "EVENT", "display": "Permission result", "description": "permission_result: allowed, refused, not_now or unknown"},
+    {"name": "self_ended", "scope": "EVENT", "display": "Self ended", "description": "workout_complete: whether the workout ended by itself, idle"},
+    {"name": "goal", "scope": "USER", "display": "Training goal"},
+    {"name": "level", "scope": "USER", "display": "Training level"},
+    {"name": "days_per_week", "scope": "USER", "display": "Days per week"},
+    {"name": "premium", "scope": "USER", "display": "Premium tier", "description": "free, trial or premium"},
+    {"name": "acquisition", "scope": "USER", "display": "Acquisition", "description": "apple_search_ads or organic"},
+    {"name": "account", "scope": "USER", "display": "Account type", "description": "guest, or how the account signs in"},
+    {"name": "has_program", "scope": "USER", "display": "Has program", "description": "Whether a program is active"},
+    {"name": "app_language", "scope": "USER", "display": "App language", "description": "The code of the language the app shows"}
+  ],
+  "metrics": [
+    {"name": "duration_min", "display": "Workout minutes", "unit": "MINUTES", "description": "workout_complete: its length in whole minutes"},
+    {"name": "sets", "display": "Workout sets", "description": "workout_complete: sets done"},
+    {"name": "exercises", "display": "Workout exercises", "description": "workout_complete: exercises done"},
+    {"name": "records", "display": "Workout records", "description": "workout_complete: personal records set"}
+  ]
+}

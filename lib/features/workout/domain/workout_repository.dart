@@ -152,6 +152,7 @@ class LocalWorkouts extends Equatable {
     this.progression = const ProgressionChoices(),
     this.finished = const [],
     this.staleStats = const {},
+    this.refused = const {},
   });
 
   final Workout? draft;
@@ -179,6 +180,10 @@ class LocalWorkouts extends Equatable {
   /// not at all, and are rebuilt from the workouts once online.
   final Set<String> staleStats;
 
+  /// Ids of finished workouts the server refused, brought back to be
+  /// finished again; their completion was logged when first finished.
+  final Set<String> refused;
+
   LocalWorkouts copyWith({
     Workout? Function()? draft,
     Rest? Function()? rest,
@@ -188,6 +193,7 @@ class LocalWorkouts extends Equatable {
     ProgressionChoices? progression,
     List<Workout>? finished,
     Set<String>? staleStats,
+    Set<String>? refused,
   }) => LocalWorkouts(
     draft: draft != null ? draft() : this.draft,
     rest: rest != null ? rest() : this.rest,
@@ -197,6 +203,7 @@ class LocalWorkouts extends Equatable {
     progression: progression ?? this.progression,
     finished: finished ?? this.finished,
     staleStats: staleStats ?? this.staleStats,
+    refused: refused ?? this.refused,
   );
 
   @override
@@ -209,6 +216,7 @@ class LocalWorkouts extends Equatable {
     progression,
     finished,
     staleStats,
+    refused,
   ];
 }
 

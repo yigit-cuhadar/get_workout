@@ -76,22 +76,26 @@ extension PremiumGate on BuildContext {
   /// The paywall for a free user's tap on the locked [feature].
   Future<bool> unlockPremium(PremiumFeature feature) {
     unawaited(read<Analytics>().premiumLockTap(feature));
-    return openPaywall();
+    return openPaywall(opener: PaywallOpener.lock(feature));
   }
 
   /// Opens the paywall unless one is already open, and tells whether the
-  /// user has Premium afterwards. The only way the app opens it; [moment]
-  /// when the app offers it by itself.
-  Future<bool> openPaywall({PaywallMoment? moment}) async {
+  /// user has Premium afterwards. The only way the app opens it: [opener]
+  /// when the user opened it, [moment] when the app offers it by itself.
+  Future<bool> openPaywall({
+    PaywallOpener? opener,
+    PaywallMoment? moment,
+  }) async {
     final router = GoRouter.of(this);
     if (_paywallOpen[router] ?? false) return false;
     _paywallOpen[router] = true;
     final bool? unlocked;
     try {
-      unlocked = await _pushPaywall(
-        router,
-        moment == null ? Routes.paywall : Routes.paywallAt(moment),
-      );
+      unlocked = await _pushPaywall(router, switch ((moment, opener)) {
+        (final moment?, _) => Routes.paywallAt(moment),
+        (null, final opener?) => Routes.paywallFor(opener),
+        (null, null) => Routes.paywall,
+      });
     } finally {
       _paywallOpen[router] = false;
     }
