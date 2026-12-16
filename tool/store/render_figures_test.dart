@@ -22,7 +22,7 @@ import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 /// to the recipe's own view, camera zoom).
 const _exercises = {
   'lineup_overhead_press': ('ex_overhead_press', 0.5, 0.0, 1.35),
-  'lineup_band_lateral_raise': ('ex_band_lateral_raise', 0.5, 0.0, 1.35),
+  'lineup_band_lateral_raise': ('ex_band_lateral_raise', 0.5, 0.0, 1.15),
   'lineup_back_squat': ('ex_barbell_back_squat', 0.5, 30.0, 1.35),
   'lineup_deadlift': ('ex_barbell_deadlift', 0.5, 30.0, 1.35),
 };
