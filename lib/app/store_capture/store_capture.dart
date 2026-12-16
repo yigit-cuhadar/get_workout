@@ -1,10 +1,5 @@
 import 'capture_handshake.dart';
 
-/// The environment variable that starts the store capture in a debug build,
-/// set by `tool/store/capture.sh` as `SIMCTL_CHILD_GW_STORE_CAPTURE`: `all`,
-/// or [Shot.file] names separated by commas.
-const storeCaptureVariable = 'GW_STORE_CAPTURE';
-
 /// The request that has the host seed the demo data for the uid written
 /// before it.
 const seedRequest = 'seed';

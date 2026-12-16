@@ -27,35 +27,40 @@ import 'capture_handshake.dart';
 import 'capture_health.dart';
 import 'store_capture.dart';
 
-/// Hides the debug banner when the app was launched for the store capture;
-/// called before `runApp`, in debug builds only.
-void hideBannerForStoreCapture() {
-  if (Platform.environment[storeCaptureVariable]?.isNotEmpty ?? false) {
-    WidgetsApp.debugAllowBannerOverride = false;
-  }
+/// The request of a launch by `tool/store/capture.sh`, once [takeStoreCapture]
+/// found one.
+String? _request;
+
+/// Takes the store capture's request for this launch, if the host left one,
+/// and hides the debug banner for it. Before `runApp`, in debug builds only:
+/// called under `kDebugMode`, so a release build holds none of it.
+Future<void> takeStoreCapture() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  _request = await (await _handshake()).takeRun();
+  if (_request != null) WidgetsApp.debugAllowBannerOverride = false;
 }
 
-/// Takes the store screenshots with `tool/store/capture.sh` when the app
-/// was launched with [storeCaptureVariable]. Debug builds only: called under
-/// `kDebugMode`, so a release build holds none of it.
+/// Takes the store screenshots with `tool/store/capture.sh` when
+/// [takeStoreCapture] found a request.
 Future<void> startStoreCapture(GoRouter router) async {
-  final request = Platform.environment[storeCaptureVariable];
-  if (request == null || request.isEmpty) return;
+  final request = _request;
+  if (request == null) return;
   // Before any calendar asks for it.
   final health = sl<HealthSteps>();
   await sl.unregister<HealthSteps>();
   sl.registerSingleton<HealthSteps>(CaptureHealth(health));
-  final documents = await getApplicationDocumentsDirectory();
   try {
-    await runCapture(
-      request,
-      AppCapture(router),
-      CaptureHandshake(Directory('${documents.path}/$captureFolder')),
-    );
+    await runCapture(request, AppCapture(router), await _handshake());
   } on Object catch (error, stack) {
     Log.e('capture', 'store capture stopped', error, stack);
   }
 }
+
+Future<CaptureHandshake> _handshake() async => CaptureHandshake(
+  Directory(
+    '${(await getApplicationDocumentsDirectory()).path}/$captureFolder',
+  ),
+);
 
 /// The app's side of the capture, on the demo account `tool/seed_demo.dart`
 /// writes: screens opened through the router, and what a user would tap

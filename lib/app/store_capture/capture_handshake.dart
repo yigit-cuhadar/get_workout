@@ -5,7 +5,10 @@ import 'dart:io';
 /// reaches through `xcrun simctl get_app_container`.
 const captureFolder = 'store_capture';
 
-/// The file handshake with `tool/store/capture.sh` in [dir]. The app writes
+/// The file handshake with `tool/store/capture.sh` in [dir]. Before the
+/// launch the host writes the request (`all`, or `Shot.file` names separated
+/// by commas) to `run`, which the app takes ([takeRun]); iOS hands an app
+/// none of the launch's environment variables. The app then writes
 /// a request's name to `ready`; the host acts on it (a screenshot, or the
 /// seed) and writes the same name to `shot`. Files are written whole and
 /// renamed into place, so neither side reads half of one.
@@ -24,6 +27,17 @@ class CaptureHandshake {
   final Duration timeout;
 
   File get _shot => File('${dir.path}/shot');
+
+  /// The request the host left for this launch, the file deleted so the
+  /// host sees the capture mode started and a later launch runs as usual;
+  /// null without one.
+  Future<String?> takeRun() async {
+    final run = File('${dir.path}/run');
+    if (!await run.exists()) return null;
+    final request = (await run.readAsString()).trim();
+    await run.delete();
+    return request.isEmpty ? null : request;
+  }
 
   /// For the host's seed.
   Future<void> writeUid(String uid) => _write('uid', uid);

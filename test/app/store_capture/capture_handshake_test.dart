@@ -35,6 +35,21 @@ void main() {
     return name;
   }
 
+  test("the host's run is taken once, the file deleted", () async {
+    dir.createSync(recursive: true);
+    file('run').writeAsStringSync('plan,today\n');
+    expect(await handshake.takeRun(), 'plan,today');
+    expect(file('run').existsSync(), isFalse);
+    expect(await handshake.takeRun(), isNull);
+  });
+
+  test('without a folder or with an empty run there is none', () async {
+    expect(await handshake.takeRun(), isNull);
+    dir.createSync(recursive: true);
+    file('run').writeAsStringSync('  ');
+    expect(await handshake.takeRun(), isNull);
+  });
+
   test('writes the uid, creating the folder', () async {
     await handshake.writeUid('u1');
     expect(file('uid').readAsStringSync(), 'u1');

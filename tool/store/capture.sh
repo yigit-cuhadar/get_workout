@@ -4,7 +4,8 @@
 # Unattended store captures on the iPhone 17 simulator with the debug build
 # (flutter build ios --simulator --debug; --install installs it, keeping the
 # app's data). Per language: the simulator's language (a reboot when it
-# changes), the app launched with GW_STORE_CAPTURE (lib/app/store_capture/),
+# changes), the app launched in capture mode (lib/app/store_capture/: the
+# shots asked for in the app's Documents/store_capture/run, which it takes),
 # the demo seed when the app asks (prep_user.sh, for the app's guest), then a
 # screenshot per shot into store/screenshots/captures/<lang>/<shot>.png.
 # --shots takes the names of SHOTS below; all of them by default.
@@ -31,6 +32,9 @@ REST_LEFT=55
 LOCKED=$ROOT/build/store/locked
 # Seconds to wait for the app's next request: a debug start, or a seed.
 WAIT=300
+# Seconds for the app to take its run file: only a debug build of the
+# capture mode does.
+START=20
 
 usage() { sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 
@@ -113,14 +117,23 @@ lock_shot() {
 
 # capture <lang> <shots>: one launch in capture mode taking <shots>.
 capture() {
-  local lang=$1 asked=$2 out=$ROOT/store/screenshots/captures/$1 data name last="" final=${2##*,}
+  local i lang=$1 asked=$2 out=$ROOT/store/screenshots/captures/$1 data name last="" final=${2##*,}
   mkdir -p "$out"
   set_language "$lang" || return 1
   data=$(xcrun simctl get_app_container "$SIM" "$APP_ID" data) || return 1
   dir=$data/Documents/store_capture
   rm -rf "$dir" && mkdir -p "$dir"
-  SIMCTL_CHILD_GW_STORE_CAPTURE=$asked xcrun simctl launch \
-    --terminate-running-process "$SIM" "$APP_ID" >/dev/null || return 1
+  printf '%s\n' "$asked" >"$dir/run.part" && mv "$dir/run.part" "$dir/run"
+  xcrun simctl launch --terminate-running-process "$SIM" "$APP_ID" >/dev/null || return 1
+  for ((i = 0; i < START * 4; i++)); do
+    [[ -e $dir/run ]] || break
+    sleep 0.25
+  done
+  if [[ -e $dir/run ]]; then
+    rm -f "$dir/run"
+    echo "$lang: the app did not enter capture mode in ${START}s; install a debug build of this branch (--install)" >&2
+    return 1
+  fi
   while :; do
     name=$(next_request) || { echo "$lang: no request from the app" >&2; return 1; }
     case $name in

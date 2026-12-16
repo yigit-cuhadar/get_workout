@@ -10,7 +10,7 @@ today, body, lock.
 | `store/screenshots/captures/<lang>/` | Simulator captures, 1206x2622 (iPhone 17): `exercise_bench`, `strength`, `volume`, `calendar`, `plan`, `today`, `progress`, `lock` |
 | `store/screenshots/<lang>/` | The finished screenshots, `NN_<screen>.png` |
 | `tool/store/capture.sh` | The unattended captures: language, launch in capture mode, seed, every shot |
-| `lib/app/store_capture/` | The app's capture mode, debug builds only, started by `SIMCTL_CHILD_GW_STORE_CAPTURE` |
+| `lib/app/store_capture/` | The app's capture mode, debug builds only, started by the `run` file `capture.sh` leaves in the app's Documents |
 | `tool/store/compose.py` | Captures + captions → finished screenshots (headless Chrome) |
 | `tool/store/captions.json` | Caption, subline and pill per app language and screen |
 | `tool/store/check_captions.py` | Fails when a caption is missing or a headline or subline takes three lines |
