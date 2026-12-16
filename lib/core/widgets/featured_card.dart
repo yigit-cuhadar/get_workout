@@ -713,7 +713,8 @@ class FeaturedCard extends StatelessWidget {
     );
   }
 
-  static final _letter = RegExp(r'\p{L}', unicode: true);
+  /// A letter, or a mark that belongs to one (Devanagari vowel signs).
+  static final _letter = RegExp(r'[\p{L}\p{M}]', unicode: true);
 
   /// A summary figure: its digits, signs and separators in [big]; its
   /// letters are units ("h", "min", "時間") and draw small, quieter, on the
