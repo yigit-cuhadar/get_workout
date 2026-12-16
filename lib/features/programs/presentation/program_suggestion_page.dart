@@ -248,8 +248,10 @@ class _PhasesState extends State<_Phases> {
   }
 
   /// The paywall for a locked program: subscribed, it saves once it
-  /// unlocks; closed, the suggestion is passed.
+  /// unlocks; closed, the suggestion is passed. With a page already above
+  /// this one (another paywall), none opens and the suggestion stays.
   Future<void> _unlock() async {
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return _flow.stay();
     final unlocked = await widget.premium!.show(context);
     if (!mounted) return;
     if (!unlocked) {

@@ -93,8 +93,10 @@ class AnalyticsSession {
   }
 
   /// The language the app shows, as `MaterialApp` is given it: automatic
-  /// resolved to the phone's.
+  /// resolved to the phone's; once the user's settings are loaded, not the
+  /// device defaults shown meanwhile.
   void _settingsChanged(SettingsState state) {
+    if (!state.loaded) return;
     final language = languageCodeIn(state.settings.language);
     if (language == _language) return;
     _language = language;

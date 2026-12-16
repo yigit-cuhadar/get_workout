@@ -168,6 +168,10 @@ Everything still open, each item once; an item goes when done.
 
 ### An agent can do now
 
+- **Privacy policy with the analytics build**: `legal/privacy.html` names the
+  analytics groups the next build sends (permission answers, how onboarding
+  was left, paywall failures). Deploy it with the build that carries them:
+  `firebase deploy --only hosting:legal --project getworkout-prod`.
 - **forge_ui's `ChangeTag`, `UnitFigure` and `StatTile`** replaced the app's
   copies (Forge v0.121.0) and are not yet seen on the simulator: the change
   tag's text is a little darker.

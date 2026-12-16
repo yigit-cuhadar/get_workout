@@ -637,10 +637,7 @@ GoRouter buildRouter(
           final moment = PaywallMoment.values.asNameMap()[query['moment']];
           final page = PaywallPage(
             moment: moment,
-            opener: switch (query['feature']) {
-              final code? => PaywallOpener(code),
-              null => null,
-            },
+            opener: PaywallOpener.parse(query['feature']),
           );
           // One the offering decides may be the hard paywall, so it is full
           // screen and no drag closes it; only its close button does, when

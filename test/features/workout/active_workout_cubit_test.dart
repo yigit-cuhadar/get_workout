@@ -1797,6 +1797,20 @@ void main() {
       await cubit.close();
     });
 
+    test('a refused workout discarded is no longer kept as one', () async {
+      when(() => repository.isStored('u1', 'w1'))
+          .thenAnswer((_) async => const Ok(false));
+      final cubit = await signedIn(draft: draft);
+      await cubit.finish();
+      cubit.summaryShown();
+      await pumpEventQueue();
+      expect(keptLocal().refused, {'w1'});
+
+      await cubit.discard();
+      expect(keptLocal().refused, isEmpty);
+      await cubit.close();
+    });
+
     test('a refused workout kept from before is not logged when finished '
         'again', () async {
       final refused = workout('w0', [

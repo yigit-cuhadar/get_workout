@@ -82,6 +82,14 @@ extension type const PaywallOpener(String code) {
 
   /// Profile's Premium card.
   static const premiumCard = PaywallOpener('premium_card');
+
+  /// The opener whose [code] is [code]; null for none or one the app does
+  /// not know, e.g. from a link.
+  static PaywallOpener? parse(String? code) => [
+    for (final feature in PremiumFeature.values) PaywallOpener.lock(feature),
+    accountRow,
+    premiumCard,
+  ].where((opener) => opener.code == code).firstOrNull;
 }
 
 /// The user property `premium`.
@@ -311,8 +319,13 @@ class Analytics implements AccountEvents {
   });
 
   /// The paywall's plans could not be loaded.
-  Future<void> paywallLoadFail(PaywallMoment? moment) =>
-      _log('paywall_load_fail', {'moment': _moment(moment)});
+  Future<void> paywallLoadFail({
+    required PaywallMoment? moment,
+    required PaywallOpener? opener,
+  }) => _log('paywall_load_fail', {
+    'moment': _moment(moment),
+    'feature': ?opener?.code,
+  });
 
   Future<void> paywallClose({
     required PaywallMoment? moment,

@@ -26,7 +26,7 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
     required GetPaywallLayout getLayout,
     required GetPaywallBenefits getBenefits,
     required this._analytics,
-    required bool Function() isPremium,
+    required this._isPremium,
     required this._scheduleTrialReminder,
     required this._trialReminderText,
     this.moment,
@@ -35,7 +35,7 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
   }) : layout = getLayout(),
        benefits = getBenefits(),
        super(
-         isEntitled: isPremium,
+         isEntitled: _isPremium,
          offeringDecides: moment?.offeringDecides ?? false,
        );
 
@@ -46,6 +46,7 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
   final PaywallLayout layout;
   final PaywallBenefits benefits;
   final Analytics _analytics;
+  final bool Function() _isPremium;
   final ScheduleTrialReminder _scheduleTrialReminder;
   final DateTime Function() _now;
 
@@ -69,12 +70,13 @@ class PremiumPaywallCubit extends TrackedPaywallCubit {
     );
   }
 
-  /// Once per paywall, retries included.
+  /// Once per paywall, retries included; none for a user with Premium,
+  /// whose paywall closes at once.
   @override
   void offeringFailed(Failure failure) {
-    if (_loadFailed) return;
+    if (_loadFailed || _isPremium()) return;
     _loadFailed = true;
-    unawaited(_analytics.paywallLoadFail(moment));
+    unawaited(_analytics.paywallLoadFail(moment: moment, opener: opener));
   }
 
   @override

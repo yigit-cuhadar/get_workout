@@ -62,7 +62,8 @@ void main() {
     when(() => programs.state).thenReturn(const ProgramListState());
     when(() => programs.stream).thenAnswer((_) => programLists.stream);
     final settingsCubit = MockSettingsCubit();
-    when(() => settingsCubit.state).thenReturn(const SettingsState(settings));
+    when(() => settingsCubit.state)
+        .thenReturn(const SettingsState(settings, loaded: true));
     when(() => settingsCubit.stream).thenAnswer((_) => settingsStates.stream);
     session = AnalyticsSession(
       profile: profile,
@@ -80,10 +81,12 @@ void main() {
   Future<void> settle() => Future<void>.delayed(Duration.zero);
 
   test('app_language is the code of the language the settings show, set '
-      'when it changes', () async {
+      'when it changes, never from the defaults shown while they '
+      'load', () async {
     expect(atStart, {'app_language': 'de'});
     settingsStates
       ..add(const SettingsState(settings, loaded: true))
+      ..add(SettingsState(settings.copyWith(language: AppLanguage.french)))
       ..add(
         SettingsState(
           settings.copyWith(language: AppLanguage.chineseTraditional),

@@ -344,7 +344,14 @@ void main() {
       moment: null,
       opener: PaywallOpener.premiumCard,
     );
-    await analytics.paywallLoadFail(PaywallMoment.onboarding);
+    await analytics.paywallLoadFail(
+      moment: PaywallMoment.onboarding,
+      opener: null,
+    );
+    await analytics.paywallLoadFail(
+      moment: null,
+      opener: PaywallOpener.lock(PremiumFeature.compare),
+    );
     expect(telemetry.logged, [
       [
         'paywall_view',
@@ -393,7 +400,22 @@ void main() {
         'paywall_load_fail',
         {'moment': 'onboarding'},
       ],
+      [
+        'paywall_load_fail',
+        {'moment': 'user', 'feature': 'compare'},
+      ],
     ]);
+  });
+
+  test('an opener is read back only from a code the app knows', () {
+    expect(
+      PaywallOpener.parse('plates'),
+      PaywallOpener.lock(PremiumFeature.plates),
+    );
+    expect(PaywallOpener.parse('account_row'), PaywallOpener.accountRow);
+    expect(PaywallOpener.parse('premium_card'), PaywallOpener.premiumCard);
+    expect(PaywallOpener.parse('anything'), isNull);
+    expect(PaywallOpener.parse(null), isNull);
   });
 
   test('events without parameters', () async {

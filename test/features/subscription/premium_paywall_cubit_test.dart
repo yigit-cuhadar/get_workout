@@ -95,6 +95,25 @@ void main() {
     await cubit.close();
   });
 
+  test('a failed load names what opened it; none for a user with '
+      'Premium', () async {
+    final opened = build(const [], opener: PaywallOpener.accountRow);
+    await opened.load();
+    verify(
+      () => telemetry.logEvent('paywall_load_fail', {
+        'moment': 'user',
+        'feature': 'account_row',
+      }),
+    ).called(1);
+    await opened.close();
+
+    premium = true;
+    final subscriber = build(const []);
+    await subscriber.load();
+    verifyNever(() => telemetry.logEvent('paywall_load_fail', any()));
+    await subscriber.close();
+  });
+
   test('reads the layout once, when created', () async {
     config.values[paywallLayoutKey] = 'b';
     final cubit = build(fakePlans);

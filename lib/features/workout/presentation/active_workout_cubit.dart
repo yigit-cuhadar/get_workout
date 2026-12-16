@@ -731,10 +731,6 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   Future<void> _discard() async {
     final uid = _uid;
     if (uid == null || state.status != WorkoutStatus.active) return;
-    if ((_local, state.workout) case (final local?, final workout?)
-        when local.refused.contains(workout.id)) {
-      _local = local.copyWith(refused: {...local.refused}..remove(workout.id));
-    }
     _emitWorkout(null, status: WorkoutStatus.none, rest: () => null);
     _lastSetAt = null;
     _keep();
@@ -1606,7 +1602,13 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     final local = _local;
     if (uid == null || local == null) return;
     final draft = state.inProgress ? state.workout : null;
+    final current = state.workout?.id;
     final kept = local.copyWith(
+      // Only the workout on screen can be one brought back.
+      refused: {
+        for (final id in local.refused)
+          if (id == current) id,
+      },
       draft: () => draft,
       rest: () => draft == null ? null : state.rest,
       stopwatch: () => draft == null ? null : state.stopwatch,

@@ -230,6 +230,7 @@ void main() {
 
   /// Receives the paywall's events.
   late MockTelemetry paywallTelemetry;
+  late FakeTrialReminder trialReminder;
   late EntitlementCubit entitlement;
   late MockProgramRepository programs;
 
@@ -570,6 +571,7 @@ void main() {
     paywallTelemetry = MockTelemetry();
     when(() => paywallTelemetry.logEvent(any(), any()))
         .thenAnswer((_) async {});
+    trialReminder = FakeTrialReminder();
     notifications = _NotificationsStandIn();
     when(() => notifications.state)
         .thenReturn(const NotificationAccessState(allowed: true));
@@ -587,7 +589,10 @@ void main() {
       PaywallOpener?
     >(
       (moment, opener) => PremiumPaywallCubit(
-        scheduleTrialReminder: noTrialReminder(),
+        scheduleTrialReminder: ScheduleTrialReminder(
+          trialReminder,
+          FixedNotificationAccess(granted: true),
+        ),
         trialReminderText: testTrialReminderText,
         analytics: Analytics(paywallTelemetry),
         getOffering: GetPaywallOffering(store),
@@ -2553,6 +2558,22 @@ void main() {
       ).called(1);
     });
 
+    testWidgets('a paywall link with a feature the app does not know names '
+        'none', (tester) async {
+      await openProfileAsFreeGuest(tester);
+      unawaited(router.push('${Routes.paywall}?feature=anything'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(PaywallPage), findsOneWidget);
+      verify(
+        () => paywallTelemetry.logEvent('paywall_view', {
+          'layout': 'b',
+          'benefits': 'rows',
+          'moment': 'user',
+        }),
+      ).called(1);
+    });
+
     testWidgets('layout C shows one plan and links to the other', (
       tester,
     ) async {
@@ -2646,6 +2667,28 @@ void main() {
 
       expect(find.byType(PaywallPage), findsNothing);
       expect(find.text('You have Premium.'), findsOneWidget);
+      // Counted as the purchase it is, its trial reminded.
+      verify(
+        () => paywallTelemetry.logEvent('paywall_purchase', {
+          'plan': 'yearly',
+          'trial': 'true',
+          'layout': 'b',
+          'benefits': 'rows',
+          'moment': 'user',
+          'feature': 'premium_card',
+        }),
+      ).called(1);
+      verify(
+        () => paywallTelemetry.logEvent('paywall_purchase_fail', {
+          'reason': 'pending',
+          'plan': 'yearly',
+          'layout': 'b',
+          'benefits': 'rows',
+          'moment': 'user',
+          'feature': 'premium_card',
+        }),
+      ).called(1);
+      expect(trialReminder.scheduled, hasLength(1));
     });
 
     testWidgets('the onboarding paywall is hard when the offering says so', (

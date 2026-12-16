@@ -194,12 +194,14 @@ void main() {
       planMeasurement: const PlanMeasurementReminders(),
       sync: SyncReminders(device),
       getAccess: GetNotificationAccess(device),
-      requestAccess: RequestNotificationAccess(device),
+      requestAccess: AskNotificationAccess(
+        RequestNotificationAccess(device),
+        fakeAnalytics(telemetry),
+      ),
       getAsked: GetNotificationsAsked(device),
       openSettings: OpenNotificationSettings(device),
       refreshTimeZone: RefreshTimeZone(device),
       followAnnouncements: announcements,
-      analytics: fakeAnalytics(telemetry),
       workoutText: (reminder, language) => (
         title: language == AppLanguage.turkish ? 'Antrenman' : 'Workout',
         body: reminder.day == null
@@ -688,6 +690,23 @@ void main() {
         [
           'permission_result',
           {'permission': 'notifications', 'result': 'refused'},
+        ],
+      ]);
+      await cubit.close();
+    });
+
+    test('a request that fails is no refusal but an unknown answer', () async {
+      allowed = false;
+      final cubit = build();
+      await pumpEventQueue();
+      when(device.request)
+          .thenAnswer((_) async => const Err(UnknownFailure('platform')));
+
+      expect(await cubit.allow(), isFalse);
+      expect(telemetry.logged, [
+        [
+          'permission_result',
+          {'permission': 'notifications', 'result': 'unknown'},
         ],
       ]);
       await cubit.close();
