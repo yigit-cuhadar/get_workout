@@ -6,17 +6,17 @@ has it.
 
 ## Now
 
-- **App Store**: 1.0.0 is out in US, GB, CA, AU and NZ. 1.1.0 (24 languages)
-  is in App Review, sent again after a rejection under 3.1.2(c) (the trial
-  outshone the billed amount; fixed). What main gained after that build rides
-  the next version.
+- **App Store**: 1.0.0 is out in US, GB, CA, AU and NZ. 1.1.0 was
+  taken back from review (the owner's call, 2026-12-16) and is editable: it
+  goes again with a new build from main (33 languages), the filled listings
+  and the new screenshots, all at once (Open › An agent can do now).
 - **Google Play**: in Google's review for the closed test; not tried on a real
   Android phone.
 - **Features**: groups 1-16 are built and on main; content, functions and the
   admin panel are live on dev and prod.
 - **Next**:
-  1. Release 1.1.0 by hand once approved, then create the next version and
-     upload its screenshots (Open › Waits outside).
+  1. Send 1.1.0 again (Open › An agent can do now), release it by hand once
+     approved and open the countries (Open › Waits outside).
   2. Once Google approves the closed test, its link goes to the 12 testers for
      14 days (Open › Waits on the owner).
 - **Waits on the owner**: the checks on a real phone (Open › Waits on the
@@ -53,9 +53,14 @@ App-wide decisions only.
   Chinese is Simplified (`zh-Hans`) or Traditional (`zh-Hant`) by the
   phone's script, else its region (TW, HK, MO Traditional). The app follows
   the phone's language; Profile › Appearance › Language overrides it.
-- **Countries**: sold where an app language is the main language, both stores,
-  but not mainland China or Russia (`spec/languages.md` › Countries); the EU
-  ones need Apple's trader status.
+- **Countries**: every App Store territory but mainland China, new ones
+  automatically, opened when 1.1.0 is released (the owner's call, for reach);
+  the EU ones need Apple's trader status. Google Play the same at its
+  production release (`spec/languages.md` › Countries).
+- **Store locales**: every locale Apple has, 50 in all. The 11 the app has no
+  language for (ten of South Asia, Slovenian) get store text only, say the app
+  is in English there and show the English screenshots. Screenshots are made
+  in every app language.
 - **Accounts**: starts as an anonymous Firebase user. Linking email, Google or
   Apple keeps the uid and data. Signing in to an *existing* account from a
   guest session discards guest data after a warning; no merge. Google sign-in
@@ -176,10 +181,29 @@ Everything still open, each item once; an item goes when done.
 - **forge_ui's `ChangeTag`, `UnitFigure` and `StatTile`** replaced the app's
   copies (Forge v0.121.0) and are not yet seen on the simulator: the change
   tag's text is a little darker.
-- **Italian's exercise-page screenshot** (`store/screenshots/it/`) shows the
-  tab "Come si esegue" clipped; the app says "Esecuzione" since 2026-12-15.
-  Retake it (`workflow/store-screenshots.md`) before the next version's store
-  content goes in.
+- **Sending 1.1.0 again** (the owner's call: new build and new screenshots in
+  one submission, nothing sent before both are there): check main on the iOS
+  simulator, deploy the privacy policy above, upload the build with
+  `tools/ios_upload.sh` and attach it in place of build 362, then submit the
+  version with the subscription group's and both subscriptions' new
+  localizations, as the review before. Manual release, no phased release. An
+  earlier build was rejected on 2026-12-15 under 3.1.2(c), the trial
+  outshining the billed amount; fixed on the paywall.
+- **1.1.0's store content**:
+  - Screenshots: the redesigned set of eight is drawn and picked on branch
+    `store-shots-redesign` (its `workflow/store-screenshots.md` has the steps,
+    its `design/decisions.md` the picks). Left: run the capture on the
+    simulator, never tried yet, in every app language, looking for app bugs in
+    every raw capture (the owner's wish); compose, look, merge, upload with
+    `tools/asc_screenshots.py`. Capture after the first week of a month, or
+    the calendar shot is mostly empty.
+  - Listings being entered with `tools/asc_listing.py`, read them back: ca, el, fi, hi, hr,
+    ms, ru, sk, zh-Hans and the 11 store-only locales (bn-BD, gu-IN, kn-IN,
+    ml-IN, mr-IN, or-IN, pa-IN, ta-IN, te-IN, ur-PK, sl-SI). The text is
+    machine-made, unread by a native.
+  - The new product page header and search image (a lineup of exercises, same
+    branch, `store/creative/`) as their own submission; today's approved ones
+    stay until then.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in `design/decisions.md`)
   are built on Forge v0.114.0 and checked on the iOS simulator; left: an
@@ -217,6 +241,21 @@ Everything still open, each item once; an item goes when done.
 - **BigQuery on dev**: once its first export lands, set the Analytics
   dataset's default table expiration to 425 days, as on prod.
 - **Events on Android** (`spec/analytics.md`): seen only on the iOS simulator.
+
+- **App Store Connect, complete** (the owner's order, under way; the store
+  screenshots are a task of their own): through the API and, for what it cannot do, the
+  website in Chrome, go through every menu of the app and enter every option
+  that can be set, with an entry of its own in every store language wherever a
+  field is per language. Costly, public or irreversible choices are asked
+  first, one question at a time.
+- **What App Store Connect lacked on 2026-12-16**, for the item above: the
+  marketing and privacy choices URLs; custom product pages per intent
+  (strength program, 3D exercise guide, gym log) tied to keywords; an in-app
+  event for January; an app preview video; offer codes; the win-back offers
+  promoted on the product page (`promotionIntent`); the subscriptions' names,
+  the same English one in every language; both subscriptions at group level 1,
+  so a switch is a crossgrade; Apple's new "Monthly with a 12-Month
+  Commitment". Ask the owner before any that costs or shows publicly.
 
 ### Waits on the owner
 
@@ -297,15 +336,14 @@ Everything still open, each item once; an item goes when done.
 ### Waits outside
 
 - **Featuring nomination** "GetWorkout 1.1: a fitting program, in 24
-  languages", sent to Apple: publishing three days after 1.1.0.
-- **App Review of 1.1.0** (sent 2026-12-12; manual release, no phased release;
-  rejected 2026-12-15 under 3.1.2(c), the trial outshining the billed amount,
-  and sent again with the paywall's prices fixed): with it, the second
-  versions of the subscription group and both subscriptions (their
-  descriptions in every language). Once approved, release it by hand for
-  everyone at once and add the countries of Decisions › Countries outside the
-  EU to the app (the EU waits on the trader status); Google Play gets the same
-  countries at its production release.
+  languages", sent to Apple with 7 January 2027 as its date. If 1.1.0 comes
+  out later, move the date through the API (the PATCH needs `"submitted":
+  true` beside it).
+- **App Review of 1.1.0**, once sent again. Once approved, release it by hand for
+  everyone at once, turn on every territory but mainland China and "available
+  in new territories" (Decisions › Countries), and read the availability back:
+  on GoodNight the website's confirm switched China on although its box was
+  empty.
 - **Plate pinch carry's new walk**: approved and on dev; import it to prod
   once 1.1.0's new build (Forge v0.122.0) is released.
 - **Apple's verification of the trader status** (EU DSA), sent by the owner
@@ -316,21 +354,15 @@ Everything still open, each item once; an item goes when done.
   uploads the identification documents of its last step, without which nothing
   is saved.
 - **iPhone Duo screenshots** (`store/screenshots/en/duo/`,
-  `workflow/store-screenshots.md` › iPhone Duo): App Store Connect takes them
-  only on an editable version, and 1.1.0 is in review. Once the next version
-  exists, upload them to its en-US `APP_IPHONE_DUO` set with
+  `workflow/store-screenshots.md` › iPhone Duo): with 1.1.0 editable again,
+  upload them to its en-US `APP_IPHONE_DUO` set with
   `tools/asc_screenshots.py`; other languages have none yet. They earn the
   "made for iPhone Duo" mark.
 - **Google's review of the Play closed test** (sent 2026-12-01): the alpha
   rollout of 326 and the first App content declarations, store listing and
   store settings. Record the result here and in Now.
-- **App Review of the cancel-sheet retention message** (sent 2026-12-14, its
-  own submission; `spec/subscription-and-paywall.md` › Manage subscription).
-- **Creative assets and promoted subscriptions**
-  (`spec/subscription-and-paywall.md` › App Store listing), behind the two
-  reviews above: Apple takes no third submission while two are in review. Once
-  one ends, submit the draft holding `header.png` and `search.png` (Asset
-  Library). Once 1.1.0's subscription changes are approved, an agent uploads
+- **Promoted subscriptions** (`spec/subscription-and-paywall.md` › App Store
+  listing): once 1.1.0's subscription changes are approved, an agent uploads
   `promo_yearly.png` and `promo_monthly.png` as the subscriptions' images
   (`subscriptionImages`; refused while a change is pending review) and submits
   them with the two promoted purchases.
