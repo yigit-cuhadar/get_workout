@@ -9,7 +9,12 @@ void main() {
   setUpAll(initializeDateFormatting);
 
   String range(String locale, CalendarDate first, CalendarDate last) =>
-      lookupAppLocalizations(Locale(locale)).dateRange(first, last);
+      lookupAppLocalizations(
+        Locale.fromSubtags(
+          languageCode: locale.split('_').first,
+          countryCode: locale.split('_').elementAtOrNull(1),
+        ),
+      ).dateRange(first, last);
 
   final sameMonth = (CalendarDate(2026, 12, 14), CalendarDate(2026, 12, 20));
 
@@ -19,8 +24,10 @@ void main() {
       'de': '14.–20. Dez.',
       'fi': '14.–20.12.',
       'hu': 'dec. 14–20.',
-      'ja': '12月14〜20日',
-      'ko': '12월 14–20일',
+      'ja': '12月14日〜20日',
+      'ko': '12월 14일–20일',
+      'zh': '12月14日–20日',
+      'zh_TW': '12月14日–20日',
       'ar': '14–20 ديسمبر',
       'pt': '14–20 de dez.',
       'he': '14–20 בדצמ׳',
