@@ -139,7 +139,10 @@ class CardioListCubit extends Cubit<CardioListState> {
   /// on their own.
   Future<void> _readHealth() async {
     final uid = _uid;
-    final (result, connected) = await (_getHealth(), _healthConnected()).wait;
+    final (result, connected) = await (
+      _getHealth(lastHealthCardioDays(_clock())),
+      _healthConnected(),
+    ).wait;
     if (isClosed || uid != _uid) return;
     _connected = connected.valueOrNull ?? _connected;
     switch (result) {

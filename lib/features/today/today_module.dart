@@ -24,6 +24,7 @@ class TodayModule implements FeatureModule {
           watchCardio: sl(),
           watchPrograms: sl(),
           watchActiveProgram: sl(),
+          getHealth: sl(),
         ),
       )
       ..registerFactoryParam<TodayVolumeCubit, int, void>(

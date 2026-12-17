@@ -77,7 +77,10 @@ void main() {
   String key(Invocation call) =>
       '${call.positionalArguments.first} ${call.namedArguments[#from]}';
 
-  setUpAll(() => registerFallbackValue(d(2026, 1, 1)));
+  setUpAll(() {
+    registerFallbackValue(d(2026, 1, 1));
+    registerFallbackValue((first: DateTime(2026), last: DateTime(2026)));
+  });
 
   setUp(() {
     users = AuthUsers();
@@ -147,7 +150,7 @@ void main() {
       watchPrograms: WatchPrograms(programs),
       watchActiveProgram: WatchActiveProgram(programs),
       watchRejectedEdits: WatchRejectedWorkoutEdits(workouts),
-      getHealth: getHealth ?? GetHealthCardio(health, clock: () => now),
+      getHealth: getHealth ?? GetHealthCardio(health),
       clock: () => now,
     );
   }
@@ -380,10 +383,20 @@ void main() {
     await cubit.close();
   });
 
+  test('reads the health store\'s last 366 days', () async {
+    final getHealth = MockGetHealthCardio();
+    when(() => getHealth(any())).thenAnswer((_) async => const Ok([]));
+    final cubit = build(getHealth: getHealth);
+    await signIn(alice);
+    verify(() => getHealth((first: DateTime(2025, 11, 11), last: now)))
+        .called(1);
+    await cubit.close();
+  });
+
   test('a health read landing after a failure leaves it failed', () async {
     final read = Completer<Result<List<CardioSession>>>();
     final getHealth = MockGetHealthCardio();
-    when(() => getHealth()).thenAnswer((_) => read.future);
+    when(() => getHealth(any())).thenAnswer((_) => read.future);
     final cubit = build(getHealth: getHealth);
     await signIn(alice);
     await deliver();

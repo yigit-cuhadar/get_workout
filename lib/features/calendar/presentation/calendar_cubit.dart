@@ -243,7 +243,7 @@ class CalendarCubit extends Cubit<CalendarState> {
   /// A failed read leaves the calendar without them.
   Future<void> _readHealth() async {
     final uid = _uid;
-    final result = await _getHealth();
+    final result = await _getHealth(lastHealthCardioDays(_clock()));
     if (isClosed || uid != _uid) return;
     switch (result) {
       case Err(:final failure):

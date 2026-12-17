@@ -8,6 +8,16 @@ import 'cardio_type.dart';
 /// for one call.
 const healthCardioDays = 366;
 
+/// The local days from [first] to [last], both included, whose health store
+/// workouts are read.
+typedef HealthCardioRange = ({DateTime first, DateTime last});
+
+/// The last [healthCardioDays] days up to [now].
+HealthCardioRange lastHealthCardioDays(DateTime now) => (
+  first: DateTime(now.year, now.month, now.day - healthCardioDays + 1),
+  last: now,
+);
+
 /// The cardio type of a health store workout; null for strength work,
 /// which is not cardio.
 CardioType? cardioTypeOf(HealthWorkoutType type) => switch (type) {
@@ -45,19 +55,16 @@ CardioSession? healthSession(HealthWorkout workout) {
   );
 }
 
-/// The cardio sessions the health store holds for the last
+/// The cardio sessions the health store holds for a range of at most
 /// [healthCardioDays] days, newest first; none without a store or with
 /// access refused (on iOS a refusal reads as none).
-class GetHealthCardio implements UseCase<List<CardioSession>, NoParams> {
-  GetHealthCardio(this._health, {DateTime Function()? clock})
-    : _clock = clock ?? DateTime.now;
+class GetHealthCardio
+    implements UseCase<List<CardioSession>, HealthCardioRange> {
+  const GetHealthCardio(this._health);
   final HealthSteps _health;
-  final DateTime Function() _clock;
 
   @override
-  Future<Result<List<CardioSession>>> call([
-    NoParams params = const NoParams(),
-  ]) async {
+  Future<Result<List<CardioSession>>> call(HealthCardioRange range) async {
     switch (await _health.availability()) {
       case Err(:final failure):
         return Err(failure);
@@ -73,9 +80,7 @@ class GetHealthCardio implements UseCase<List<CardioSession>, NoParams> {
         return const Ok([]);
       case Ok():
     }
-    final now = _clock();
-    final first = DateTime(now.year, now.month, now.day - healthCardioDays + 1);
-    final read = await _health.workouts(first, now);
+    final read = await _health.workouts(range.first, range.last);
     return read.map(
       (workouts) => [
         for (final workout in workouts.reversed) ?healthSession(workout),

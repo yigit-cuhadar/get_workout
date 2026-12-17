@@ -7,6 +7,7 @@ import '../../../app/router.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../calendar/presentation/calendar_marks.dart';
 import '../../programs/domain/calendar_date.dart';
+import '../../programs/presentation/program_text.dart';
 import 'today_week_cubit.dart';
 
 /// The Progress tab's "Calendar" card: the [TodayWeekCubit]'s week as day
@@ -33,7 +34,7 @@ class WeekCard extends StatelessWidget {
       ),
       TodayWeekStatus.ready => SectionCard(
         title: title,
-        detail: _rangeText(context, state.days),
+        detail: l10n.dateRange(state.days.first, state.days.last),
         onTap: open,
         child: WeekStrip.plain(
           days: [
@@ -45,19 +46,6 @@ class WeekCard extends StatelessWidget {
       ),
     };
   }
-}
-
-/// "Nov 9–15", or "Oct 30–Nov 5" across two months.
-String _rangeText(BuildContext context, List<CalendarDate> days) {
-  final l10n = AppLocalizations.of(context);
-  final dates = MaterialLocalizations.of(context);
-  final (first, last) = (days.first, days.last);
-  return l10n.progressWeekRange(
-    dates.formatShortMonthDay(first.toLocalDateTime()),
-    first.month == last.month
-        ? '${last.day}'
-        : dates.formatShortMonthDay(last.toLocalDateTime()),
-  );
 }
 
 WeekStripDay _weekDay(

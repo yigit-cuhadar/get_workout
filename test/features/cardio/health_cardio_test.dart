@@ -45,14 +45,40 @@ void main() {
       ],
       clock: () => now,
     );
-    final result = await GetHealthCardio(health, clock: () => now)();
+    final result = await GetHealthCardio(health)(lastHealthCardioDays(now));
     expect(result.valueOrNull!.map((s) => s.id), ['health-b', 'health-a']);
+  });
+
+  test('reads only the range asked for', () async {
+    final health = FakeHealthSteps(
+      workoutsPermissionStatus: HealthPermission.granted,
+      workoutList: [
+        run('a', DateTime(2026, 11, 7, 23)),
+        run('b', DateTime(2026, 11, 8, 7)),
+        run('c', DateTime(2026, 11, 14, 23)),
+        run('d', DateTime(2026, 11, 15)),
+      ],
+      clock: () => now,
+    );
+    final result = await GetHealthCardio(health)((
+      first: DateTime(2026, 11, 8),
+      last: DateTime(2026, 11, 14),
+    ));
+    expect(result.valueOrNull!.map((s) => s.id), ['health-c', 'health-b']);
+  });
+
+  test('the last 366 days run up to now', () {
+    expect(lastHealthCardioDays(now), (
+      first: DateTime(2025, 11, 13),
+      last: now,
+    ));
   });
 
   test('no store or no access reads as none', () async {
     final unsupported = FakeHealthSteps(status: HealthAvailability.unsupported);
-    expect((await GetHealthCardio(unsupported)()).valueOrNull, isEmpty);
+    final range = lastHealthCardioDays(now);
+    expect((await GetHealthCardio(unsupported)(range)).valueOrNull, isEmpty);
     final refused = FakeHealthSteps(workoutList: [run('a', now)]);
-    expect((await GetHealthCardio(refused)()).valueOrNull, isEmpty);
+    expect((await GetHealthCardio(refused)(range)).valueOrNull, isEmpty);
   });
 }
