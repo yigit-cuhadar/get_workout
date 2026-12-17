@@ -81,13 +81,14 @@ merged with main:
    `touch build/store/locked`. Four to six minutes a language, by the
    connection. `--shots a,b` takes some shots only.
 
-   After an install iOS asks about the app's Live Activities on the first
-   two lock screens (Allow, then Always Allow), and a capture taken with the
-   question in view is refused by `compose.py`. So before the languages:
+   After a first install (the app was not on the simulator) iOS asks about
+   the app's Live Activities on the first two lock screens (Allow, then
+   Always Allow), and a capture taken with the question in view is refused
+   by `compose.py`. So before the languages:
    `REST_LEFT=12 SIM=<udid> tool/store/capture.sh --shots lock en` twice,
    tapping the right-hand answer each time in the minute it leaves, then
-   once more without `REST_LEFT`. The answer survives the shutdowns and the
-   language changes.
+   once more without `REST_LEFT`. The answer survives the shutdowns, the
+   language changes and an `--install` over the app.
 3. The bug hunt, the owner's wish: look at every raw capture, not only the
    composed eight: text clipped, overlapping or left in English, wrong
    plurals, dates, numbers or units, a layout not mirrored in ar and he,
@@ -166,11 +167,14 @@ Separately:
 ## What has run
 
 On the iPhone 17 simulator (iOS 27.0, Xcode 27.1), 2026-12-17: the whole
-capture and `compose.py` for en, de, ar and ja. Not yet: `capture.sh all`,
-he, last month on the calendar (a day before the 15th), and `upload.sh`
-without `--dry-run` (it has run only with `--dry-run`, on stand-in files).
-The captures in git of the languages not taken again are older and show the
-ribbon, so `compose.py` refuses them.
+capture and `compose.py` for en, tr, es, de, fr, pt, it, ja, ko, zh-Hant,
+pl, nl, id, vi, th and sv, one language per `capture.sh` call, about four
+and a half minutes each with its compose. ar's set is older than the week
+ranges and the "102 kg" order of today's app: take it again with he. Not
+yet: da, nb, cs, ro, uk, hu, zh-Hans, ru, ca, hr, sk, el, fi, hi and ms,
+`capture.sh all` in one call, last month on the calendar (a day before the
+15th), and `upload.sh` without `--dry-run` (it has run only with
+`--dry-run`, on stand-in files).
 
 ## Traps
 
@@ -195,6 +199,22 @@ ribbon, so `compose.py` refuses them.
   not from iOS: compare them with the raw `lock.png` in a new language.
   Arabic's is drawn in the Gregorian calendar; the simulator's own shows
   the Hijri date.
+- The rest's Live Activity outlives the shutdown that unlocks. At the next
+  boot `liveactivitiesd` starts the app in the background for it ("Activity
+  started") beside its renderer; both starve while the simulator boots and
+  FrontBoard kills them after 30 s: "Runner quit unexpectedly" and
+  "WidgetRenderer_Activities quit unexpectedly" on the Mac. Ending the app
+  before the shutdown does not help, as the activity is what brings it
+  back, so `capture.sh` deletes the activity from the shut-down simulator's
+  `Library/sessionkitd/liveactivitiesd.sql`; the answer to the Live
+  Activities prompt is in a preferences file and stays.
+- A lock capture can come out without the Live Activity when its extension
+  starts too slowly on a busy machine; `compose.py` then stops with "no
+  Live Activity on the lock screen": take that language's lock again
+  (`--shots lock`).
+- iOS drops the comma `Intl` writes in the lock date and starts it with a
+  capital, but not in every language (vi keeps the comma, sv the small
+  letter): `compose.py`'s `DATE_COMMA` and `DATE_LOWER`, found by comparing.
 - Headless Chrome can end in an error after it wrote the picture (its
   teardown watchdog, while the simulator keeps the machine busy);
   `compose.py` goes by the file.

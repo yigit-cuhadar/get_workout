@@ -139,6 +139,11 @@ lock_shot() {
   ((left > REST_LEFT)) && sleep $((left - REST_LEFT))
   shoot "$out/lock.png" || return 1
   xcrun simctl shutdown "$SIM"
+  # The rest's Live Activity outlives the shutdown: at the next boot iOS
+  # would start the app and the activity's renderer for it, and kill both
+  # for starting too slowly beside the boot (two crash dialogs on the Mac).
+  sqlite3 "${data%%/Containers/*}/Library/sessionkitd/liveactivitiesd.sql" \
+    'DELETE FROM Activities' || echo "$lang: the Live Activity stays in the simulator" >&2
 }
 
 # capture <lang> <shots>: one launch in capture mode taking <shots>.

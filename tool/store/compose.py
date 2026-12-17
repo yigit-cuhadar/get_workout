@@ -57,6 +57,10 @@ HTML_LANG = {'pt': 'pt-BR', 'zh-Hant': 'zh-Hant-TW', 'zh-Hans': 'zh-Hans-CN'}
 # The lock screen's date and time are formatted in the capture's locale
 # (capture.sh's locale_of) where the language alone formats otherwise.
 DATE_LANG = {'ar': 'ar-SA-u-nu-latn-ca-gregory'}
+# iOS drops the date's comma ("Sat Jan 1") except in these ("Thứ 7, 1 thg 1"),
+# and starts it with a capital ("Sam. 1 janv.") except in these ("lör 1 jan.").
+DATE_COMMA = {'vi'}
+DATE_LOWER = {'sv'}
 # Fonts for the scripts Geist lacks; Geist keeps the Latin parts (3D, 1RM, digits).
 SCRIPT_FONT = {
     'ja': '"Hiragino Sans"', 'ko': '"Apple SD Gothic Neo"',
@@ -184,7 +188,14 @@ def calendar_boxes(im):
     # The list: the first tall white stretch below the filter and the
     # section label, dividers and all.
     on_card = lambda y: white(y) or line(y)
-    for top, bottom in bands(month[1] + 1, tab - 1, on_card):
+    cards = []
+    for band in bands(month[1] + 1, tab - 1, on_card):
+        # A divider between two pixel rows leaves a grey row on each side.
+        if cards and band[0] - cards[-1][1] <= 3:
+            cards[-1] = cards[-1][0], band[1]
+        else:
+            cards.append(band)
+    for top, bottom in cards:
         if bottom - top >= 75:
             break
     else:
@@ -261,6 +272,8 @@ def lock_screen(g, src, box, lang):
     be given: the date and the time of the status bar's override in the
     language's own format, and the capture's Live Activity in its place."""
     k, (cx, cy, cx2, cy2) = g['ks'], box
+    fit = '' if lang in DATE_COMMA else '.replace(/[,،]/g,"")'
+    fit += '' if lang in DATE_LOWER else '.replace(/^./,c=>c.toLocaleUpperCase(tag))'
     text = 'position:absolute;left:0;right:0;text-align:center;font-family:-apple-system,sans-serif'
     return (f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,#3A4860 0%,#1E2735 52%,#10151D 100%)"></div>'
             f'<div id="date" style="{text};top:{172 * k}px;font-weight:600;font-size:{36 * k}px;line-height:1;color:rgba(255,255,255,.86)"></div>'
@@ -268,7 +281,7 @@ def lock_screen(g, src, box, lang):
             f'color:rgba(255,255,255,.9);transform:scaleX(.9)"></div>'
             f'<script>const at=new Date(2000,0,1,9,41),tag="{DATE_LANG.get(lang, HTML_LANG.get(lang, lang))}";'
             f'date.textContent=new Intl.DateTimeFormat(tag,{{weekday:"short",month:"short",day:"numeric"}}).format(at)'
-            f'.replace(/[,،]/g,"");'  # as iOS writes it: "Sat Jan 1", "Sa. 1. Jan."
+            f'{fit};'
             f'time.textContent=new Intl.DateTimeFormat(tag,{{timeStyle:"short"}}).formatToParts(at)'
             f'.filter(p=>p.type!="dayPeriod").map(p=>p.value).join("").trim();</script>'
             f'<div style="position:absolute;left:{cx * k}px;top:{(cy + SB_720) * k}px;width:{(cx2 - cx) * k}px;height:{(cy2 - cy) * k}px;'
