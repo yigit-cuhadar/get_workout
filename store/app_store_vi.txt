@@ -23,6 +23,7 @@ Chương trình, toàn bộ tiến độ, bánh tạ và công cụ tính
 WHAT'S NEW
 - Khởi đầu mới: trả lời mười câu hỏi và nhận chương trình hợp với mục tiêu, số ngày tập và dụng cụ của bạn, xếp sẵn theo tuần.
 - Hồi phục: xem nhóm cơ nào đã sẵn sàng, đang hồi phục hay đang mỏi, ở mặt trước và mặt sau của cơ thể 3D.
+- 33 ngôn ngữ: GetWorkout nay có 33 ngôn ngữ, tiếng Ả Rập và tiếng Do Thái hiển thị từ phải sang trái.
 - Giao diện gọn gàng hơn và nhiều bản sửa lỗi trong toàn ứng dụng.
 
 DESCRIPTION
@@ -55,3 +56,9 @@ GetWorkout Premium là gói đăng ký tự động gia hạn với gói Hằng 
 
 Chính sách quyền riêng tư: https://getworkout-prod.web.app/privacy
 Điều khoản sử dụng: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

@@ -21,6 +21,7 @@ Programlar, tüm ilerleme, plakalar ve hesaplayıcılar
 WHAT'S NEW
 - Yeni bir başlangıç: on soruyu cevapla, hedefine, günlerine ve ekipmanına uyan antrenman programını haftana yerleşmiş olarak al.
 - Toparlanma: hangi kasların hazır, toparlanıyor ya da yorgun olduğunu 3D bir vücudun önünde ve arkasında gör.
+- 33 dil: GetWorkout artık 33 dilde, Arapça ve İbranice sağdan sola.
 - Daha sade ekranlar ve uygulamanın her yerinde pek çok düzeltme.
 
 DESCRIPTION
@@ -53,3 +54,9 @@ GetWorkout Premium, Aylık ve Yıllık planı olan, otomatik yenilenen bir abone
 
 Gizlilik Politikası: https://getworkout-prod.web.app/privacy
 Kullanım Şartları: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

@@ -22,6 +22,7 @@ Program, progres lengkap, piringan, dan kalkulator
 WHAT'S NEW
 - Awal yang baru: jawab sepuluh pertanyaan dan dapatkan program yang sesuai dengan tujuan, hari latihan, dan alatmu, tersusun di sepanjang minggumu.
 - Pemulihan: lihat otot mana yang siap, sedang pulih, atau lelah, di tubuh 3D bagian depan dan belakang.
+- 33 bahasa: GetWorkout kini hadir dalam 33 bahasa, bahasa Arab dan Ibrani dari kanan ke kiri.
 - Tampilan lebih rapi dan banyak perbaikan di seluruh aplikasi.
 
 DESCRIPTION
@@ -54,3 +55,9 @@ GetWorkout Premium adalah langganan yang diperpanjang otomatis dengan paket Bula
 
 Kebijakan Privasi: https://getworkout-prod.web.app/privacy
 Ketentuan Penggunaan: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

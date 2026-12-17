@@ -5,13 +5,13 @@ The keywords repeat no word of the name or subtitle: the App Store already
 matches those.
 
 NAME
-GetWorkout: 헬스 운동 기록
+GetWorkout: 헬스 운동 기록·근력 운동
 
 SUBTITLE
 헬스 루틴 플래너와 3D 운동 가이드
 
 KEYWORDS
-웨이트,근력,근육,트레이닝,프로그램,일지,분할,홈트,덤벨,바벨,스쿼트,데드리프트,벤치프레스,1RM,벌크업,보디빌딩,파워리프팅,헬린이,다이어트,PT,바디프로필,케틀벨
+웨이트,근육,트레이닝,프로그램,일지,분할,홈트,덤벨,바벨,스쿼트,데드리프트,벤치프레스,1RM,벌크업,보디빌딩,파워리프팅,헬린이,다이어트,PT,바디프로필,케틀벨,운동앱,헬스장
 
 PROMOTIONAL TEXT
 질문 10개에 답하고 내 일주일에 꼭 맞는 프로그램을 받으세요. 모든 운동을 3D로 보고, 흔한 실수는 모델 위에 빨간 원으로 확인하고, 늘어나는 근력을 직접 눈으로 보세요.
@@ -22,6 +22,7 @@ SUBSCRIPTION DESCRIPTION
 WHAT'S NEW
 - 새로운 시작: 질문 10개에 답하면 목표, 운동하는 요일, 사용할 장비에 맞는 프로그램을 일주일 일정에 맞춰 짜 드려요.
 - 회복: 3D 인체의 앞면과 뒷면에서 어떤 근육이 준비됐는지, 회복 중인지, 피로가 높은지 한눈에 확인하세요.
+- 33개 언어: 이제 GetWorkout을 33개 언어로 쓸 수 있어요. 아랍어와 히브리어는 오른쪽에서 왼쪽으로 표시돼요.
 - 더 깔끔해진 화면과 앱 전반의 다양한 문제 수정.
 
 DESCRIPTION
@@ -54,3 +55,9 @@ GetWorkout Premium은 월간 및 연간 플랜이 있는 자동 갱신 구독이
 
 개인정보 처리방침: https://getworkout-prod.web.app/privacy
 이용약관: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

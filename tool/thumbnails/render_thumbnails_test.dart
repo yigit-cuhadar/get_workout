@@ -32,6 +32,28 @@ const _parts = {
 };
 const _ground = {'floor', 'floor_mark', 'shadow'};
 
+// Kits left out of a still, and out of its framing: a wall the ball
+// rebounds off would shrink the body to a third of the square.
+const _leftOut = {
+  'ex_medicine_ball_chest_pass': {'wall'},
+  'ex_medicine_ball_rotational_throw': {'wall'},
+};
+
+// A clip of these poses, one second apart, instead of the recipe's keys,
+// for an exercise whose loop throws the ball far: its framing then holds
+// the body, and the still (the middle) is the ball still in the hands.
+const _keys = {
+  'ex_medicine_ball_chest_pass': ['set', 'b1', 'set'],
+};
+
+// Where in the loop (0 to 1) the still is taken, for an exercise whose
+// middle frame is a poor still (the ball in the air, a floor pick-up).
+const _stillAt = {
+  'ex_medicine_ball_chest_pass': 0.25,
+  'ex_medicine_ball_slam': 0.67,
+  'ex_wall_ball': 0.317,
+};
+
 Map<String, Object?> _json(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, Object?>;
 
@@ -76,7 +98,7 @@ void main() {
             final id = file.uri.pathSegments.last.replaceFirst('.json', '');
             final exercise = muscles[id]!;
             try {
-              final png = await _draw(body, rig, kits, recipe, exercise);
+              final png = await _draw(body, rig, kits, id, recipe, exercise);
               File('${out.path}/$id.$sex.png').writeAsBytesSync(png);
             } on Object catch (error) {
               failed.add('$id.$sex: $error');
@@ -99,10 +121,28 @@ Future<List<int>> _draw(
   Model3D body,
   MotionRig rig,
   Map<String, Object?> kits,
+  String id,
   Map<String, Object?> recipe,
   Map<String, Object?> exercise,
 ) async {
-  final motion = Motion(rig: rig, kits: kits, recipe: recipe);
+  final leftOut = _leftOut[id] ?? const <String>{};
+  final keys = _keys[id];
+  final motion = Motion(
+    rig: rig,
+    kits: kits,
+    recipe: {
+      ...recipe,
+      if (leftOut.isNotEmpty)
+        'gear': [
+          for (final gear in recipe['gear']! as List<Object?>)
+            if (!leftOut.contains((gear! as Map<String, Object?>)['kit'])) gear,
+        ],
+      if (keys != null)
+        'keys': [
+          for (var i = 0; i < keys.length; i++) [i.toDouble(), keys[i]],
+        ],
+    },
+  );
   final gear = motion.gear;
   // The floor, its marks and the shadow are left out (their triangles
   // dropped): the square's own colour is the floor.
@@ -142,8 +182,9 @@ Future<List<int>> _draw(
     },
     groundParts: _ground,
     motion: _Still(motion),
-    // The far end of the movement: the middle of the loop.
-    time: motion.duration ~/ 2,
+    // The far end of the movement, the middle of the loop, unless _stillAt
+    // says otherwise.
+    time: motion.duration * (_stillAt[id] ?? 0.5),
     // The viewer turns the model, so a camera at the recipe's yaw is the
     // model turned the other way.
     yaw: -yaw * math.pi / 180,

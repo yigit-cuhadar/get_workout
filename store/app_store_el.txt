@@ -22,6 +22,7 @@ SUBSCRIPTION DESCRIPTION
 WHAT'S NEW
 - Μια νέα αρχή: απάντησε σε δέκα ερωτήσεις και πάρε το πρόγραμμα που ταιριάζει στον στόχο, στις μέρες και στον εξοπλισμό σου, μοιρασμένο στην εβδομάδα σου.
 - Αποκατάσταση: δες ποιοι μύες είναι έτοιμοι, σε αποκατάσταση ή κουρασμένοι, μπροστά και πίσω σε ένα σώμα 3D.
+- 33 γλώσσες: Το GetWorkout μιλά πλέον 33 γλώσσες, με τα αραβικά και τα εβραϊκά από δεξιά προς τα αριστερά.
 - Πιο καθαρές οθόνες και πολλές διορθώσεις σε όλη την εφαρμογή.
 
 DESCRIPTION
@@ -54,3 +55,9 @@ PREMIUM
 
 Πολιτική απορρήτου: https://getworkout-prod.web.app/privacy
 Όροι χρήσης: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

@@ -1,0 +1,70 @@
+App Store listing, Slovenian (sl-SI), for the version after 1.0.0. Store-only
+locale: the app is not translated into Slovenian (it runs in English and 32
+other languages), the description says so in its second paragraph, and the
+screenshots are the English ones. The reader is addressed as "ti" and
+gendered past tenses are avoided. "Fitnes" is the everyday Slovenian word
+for the gym, "vadba" for a workout; Superset, Circuit, Skip, Free, Premium
+and Apple Health keep their English names, the Apple Account is "račun
+Apple" as Apple's Slovenian pages write it. The keywords add Slovenian
+words only, none in the name or subtitle in any form and none in the
+en-US/en-GB fields the Slovenian storefront also matches.
+
+NAME
+GetWorkout: Trening in fitnes
+
+SUBTITLE
+Načrtovalec vadbe in 3D vaje
+
+KEYWORDS
+telovadnica,moč,mišice,uteži,ročke,dnevnik,kondicija,rekord,napredek,telovadba,dvigovanje,kardio
+
+PROMOTIONAL TEXT
+Odgovori na deset vprašanj in dobi program, ki ustreza tvojemu tednu. Vsaka vaja v 3D, pogoste napake obkrožene na modelu in moč, ki jo vidiš rasti.
+
+SUBSCRIPTION DESCRIPTION
+Programi, ves napredek, ploščice in kalkulatorji
+
+WHAT'S NEW
+- Nov začetek: odgovori na deset vprašanj in dobi program, ki ustreza tvojemu cilju, dnevom in opremi, razporejen po tvojem tednu.
+- Regeneracija: poglej, katere mišice so pripravljene, se obnavljajo ali so utrujene, na sprednji in zadnji strani 3D telesa.
+- 33 jezikov: GetWorkout je zdaj na voljo v 33 jezikih, arabščina in hebrejščina od desne proti levi.
+- Bolj pregledni zasloni in veliko popravkov v vsej aplikaciji.
+
+DESCRIPTION
+Dobi program, ki ustreza tvojemu tednu, spoznaj vsako vajo v 3D in beleži vsako serijo.
+
+Aplikacija je v angleščini in še 32 drugih jezikih, med njimi v hrvaščini in nemščini, v slovenščini pa ni.
+
+NAČRT PO TVOJI MERI
+Odgovori na deset kratkih vprašanj o svojem cilju, ravni, dnevih in opremi in dobi program, ki ti ustreza, razporejen po tvojem tednu, da lahko začneš že danes. Lahko pa izbereš enega od 29 pripravljenih programov za fitnes, dom, ročke, kettlebelle, elastične trakove in lastno težo, pustiš, da ga sestavi generator programov, ali ustvariš svojega s superseti (Superset) in krožnimi treningi (Circuit).
+
+VSAKA VAJA V 3D
+419 vaj, vsaka animirana na 3D telesu, ki je podobno tvojemu, z obarvanimi mišicami, ki jih vaja obremeni. 795 pogostih napak se predvaja na modelu, s problematičnim delom obkroženim z rdečo, ob postavitvi, korakih in namigih.
+
+DNEVNIK VADBE
+Vsaka serija pokaže tvoj rezultat z zadnje vadbe in današnji cilj. Gumba za težo in ponovitve, napor z enim dotikom, ogrevalne serije, ploščice, ki jih naložiš na vsako stran, štoparica za serije na čas in časovnik počitka na zaklenjenem zaslonu z −15 s, +15 s in Skip.
+
+NAPREDEK
+Ocenjeni maksimum za eno ponovitev (1RM) in osebni rekordi za vsak dvig, tedenske serije na mišico glede na tvoj cilj, zemljevid regeneracije, telesna teža s 7-dnevnim povprečjem proti tvojemu cilju, odstotek maščobe, mere in fotografije napredka s prosojno prejšnjo fotografijo čez novo. Koraki in kardio pridejo iz Apple Health.
+
+FREE
+Beleženje, zgodovina in koledar, knjižnica vaj s 3D animacijami in napakami, 6 pripravljenih programov in do 3 shranjeni programi, rekordi, grafi moči in telesa za zadnja 2 tedna, tvoje 3 najbolj trenirane mišice, teža in odstotek maščobe, mere in fotografije napredka v primerjavi s prejšnjim dnem, kardio, koraki ter časovnik vadbe in počitka na zaklenjenem zaslonu.
+
+PREMIUM
+- Generator programov in še 23 pripravljenih programov
+- Neomejeno število programov
+- Ves tvoj napredek: vsa obdobja grafov, vse mišice, 12-tedenski trend volumna in vsi podatki o telesu
+- Primerjava fotografij in mer s katerim koli dnem
+- Razporeditev ploščic in kalkulatorji
+- Napredno ogrevanje, pametno napredovanje in zemljevid regeneracije
+
+GetWorkout Premium je samodejno podaljšljiva naročnina z mesečnim in letnim paketom; letni paket se začne s 7-dnevnim brezplačnim preizkusom. Plačilo se zaračuna tvojemu računu Apple, ko potrdiš nakup ali ko se preizkus konča. Naročnina se samodejno podaljša, razen če jo prekličeš najmanj 24 ur pred koncem trenutnega obdobja, podaljšanje pa se tvojemu računu zaračuna v 24 urah pred koncem obdobja. Da se ti nič ne zaračuna, prekliči preizkus najmanj 24 ur pred njegovim koncem. Naročnino lahko kadar koli upravljaš ali prekličeš v računu Apple › Naročnine. Neporabljeni del brezplačnega preizkusa ob naročilu zapade.
+
+Politika zasebnosti: https://getworkout-prod.web.app/privacy
+Pogoji uporabe: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy

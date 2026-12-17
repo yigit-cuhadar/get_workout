@@ -23,6 +23,7 @@ Programok, teljes fejlődés, tárcsák és kalkulátorok
 WHAT'S NEW
 - Új kezdés: válaszolj tíz kérdésre, és megkapod a célodhoz, a napjaidhoz és az eszközeidhez illő programot, a hetedre elosztva.
 - Regeneráció: lásd egy 3D test elején és hátán, mely izmaid készek, regenerálódnak vagy fáradtak.
+- 33 nyelv: a GetWorkout mostantól 33 nyelven érhető el, az arab és a héber jobbról balra.
 - Letisztultabb képernyők és sok javítás az egész appban.
 
 DESCRIPTION
@@ -55,3 +56,9 @@ A GetWorkout Premium automatikusan megújuló előfizetés havi és éves csomag
 
 Adatvédelmi irányelvek: https://getworkout-prod.web.app/privacy
 Felhasználási feltételek: https://getworkout-prod.web.app/terms
+
+SUPPORT URL
+https://getworkout-prod.web.app/support
+
+PRIVACY POLICY URL
+https://getworkout-prod.web.app/privacy
