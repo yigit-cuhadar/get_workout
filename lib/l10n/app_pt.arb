@@ -1936,7 +1936,7 @@
   "recoveryRecovering": "Recuperando",
   "recoveryTired": "Cansaço alto",
   "recoveryLineTired": "{muscle}: cansaço alto · recuperação em cerca de {hours} h",
-  "recoveryLineRecovering": "{muscle}: recuperando · recuperação em cerca de {hours} h",
+  "recoveryLineRecovering": "{muscle}: recuperando · ainda cerca de {hours} h",
   "recoveryReadyIn": "Disponível em cerca de {hours} h",
   "obstacleQuestion": "O que te impediu antes?",
   "obstacleDontKnow": "Eu não sabia o que fazer",

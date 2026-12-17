@@ -40,8 +40,9 @@ void main() {
     expect(cs.setsText(5), '5 sérií');
   });
 
-  test('Croatian takes the singular after a planned count ending in 1', () {
+  test('Croatian takes the genitive singular after a planned count ending in 1 to 4', () {
     expect(hr.progressVolumeOfPlanned('20', 21), '20 od 21 planirane serije');
+    expect(hr.progressVolumeOfPlanned('20', 22), '20 od 22 planirane serije');
     expect(hr.progressVolumeOfPlanned('20', 25), '20 od 25 planiranih serija');
   });
 

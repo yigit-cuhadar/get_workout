@@ -1936,7 +1936,7 @@
   "recoveryRecovering": "Restituerer",
   "recoveryTired": "Træt",
   "recoveryLineTired": "{muscle}: træthed · restitution om ca. {hours} t",
-  "recoveryLineRecovering": "{muscle}: restituerer · restitution om ca. {hours} t",
+  "recoveryLineRecovering": "{muscle}: restituerer · ca. {hours} t tilbage",
   "recoveryReadyIn": "Klar om ca. {hours} t",
   "obstacleQuestion": "Hvad stoppede dig før?",
   "obstacleDontKnow": "Jeg vidste ikke, hvad jeg skulle gøre",
