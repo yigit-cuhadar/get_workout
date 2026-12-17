@@ -415,7 +415,7 @@ class _EntryRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final date = entry.date.toLocalDateTime();
     final box = ListRowDateBox(
-      weekday: DateFormat.E(l10n.localeName).format(date),
+      weekday: l10n.dateBoxWeekday(date),
       day: '${date.day}',
       state: today ? DayState.today : DayState.none,
     );

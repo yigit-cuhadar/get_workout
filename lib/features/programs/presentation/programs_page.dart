@@ -513,7 +513,7 @@ List<Widget> weekDayRows(
   void resume() => context.push(Routes.workout);
   Widget row(PlannedDay day, {int? minutes}) => ListRow(
     leading: ListRowDateBox(
-      weekday: l10n.weekdayShort(day.date.weekday),
+      weekday: l10n.dateBoxWeekday(day.date.toLocalDateTime()),
       day: '${day.date.day}',
       state: switch (day.status) {
         PlannedStatus.done => DayState.done,

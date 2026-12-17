@@ -771,16 +771,21 @@ class _StageChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = ForgeStyle.of(context).colors;
+    final style = Theme.of(context).textTheme.labelMedium!
+        .copyWith(fontWeight: FontWeight.w600, color: colors.onFeatured);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: Gap.xs),
       decoration: BoxDecoration(
         color: colors.onFeatured.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(Gap.md),
       ),
+      // A label set in a fallback font alone (Hebrew without a space or
+      // digit) would otherwise get a shorter line than one mixing it with
+      // the theme font.
       child: Text(
         label,
-        style: Theme.of(context).textTheme.labelMedium!
-            .copyWith(fontWeight: FontWeight.w600, color: colors.onFeatured),
+        style: style,
+        strutStyle: StrutStyle.fromTextStyle(style, forceStrutHeight: true),
       ),
     );
   }
