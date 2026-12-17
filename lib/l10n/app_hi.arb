@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "सिर्फ़ प्रोटीन और फ़ैट ही इस कैलोरी टारगेट से ज़्यादा हो जाते हैं। इन्हें घटाएं या कैलोरी बढ़ाएं।",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "अभी कोई प्रोग्राम नहीं। तैयार प्रोग्राम से शुरू करें या अपना बनाएं।",
   "programsLoadFailed": "आपके प्रोग्राम लोड नहीं हो सके",

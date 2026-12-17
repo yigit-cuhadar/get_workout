@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Protein ve yağ tek başına bu kalori hedefini aşıyor. Bunları düşür ya da kaloriyi artır.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Henüz program yok. Hazır bir programla başla ya da kendininkini oluştur.",
   "programsLoadFailed": "Programların yüklenemedi",

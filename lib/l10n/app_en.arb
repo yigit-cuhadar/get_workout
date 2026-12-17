@@ -833,6 +833,8 @@
   "@exerciseSummary": {"placeholders": {"muscles": {"type": "String"}, "equipment": {"type": "String"}}},
   "listSeparator": ", ",
   "@listSeparator": {"description": "Between the items of a list written inline, e.g. muscle or equipment names."},
+  "partSeparator": " · ",
+  "@partSeparator": {"description": "Between the parts of a line of details, e.g. \"8 weeks · 45–60 min\"; not between the items of a list."},
   "stepBullet": "• {step}",
   "@stepBullet": {"placeholders": {"step": {"type": "String"}}},
 

@@ -578,7 +578,7 @@ class _ProgramRow extends StatelessWidget {
       detail: [
         l10n.programDayCount(program.days.length),
         if (weeks != null) l10n.programWeekCount(weeks),
-      ].join(' · '),
+      ].join(l10n.partSeparator),
       // A locked copy keeps full colour.
       trailing: locked
           ? ForgeTag(l10n.cataloguePremium, kind: ForgeTagKind.premium)

@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Eiwit en vet alleen gaan al boven dit caloriedoel. Verlaag ze of verhoog de calorieën.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Nog geen programma's. Begin met een kant-en-klaar programma of maak je eigen.",
   "programsLoadFailed": "Je programma's laden mislukt",

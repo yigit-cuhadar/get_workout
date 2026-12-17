@@ -200,10 +200,10 @@ class _ThisWeek extends StatelessWidget {
       form: FeaturedCardForm.band,
       eyebrow: l10n.cardioThisWeek,
       title: distance != null
-          ? '${l10n.distanceText(distance, unit)} · $minutes'
+          ? '${l10n.distanceText(distance, unit)}${l10n.partSeparator}$minutes'
           // A week without sessions still reads in both units.
           : count == 0
-          ? '${l10n.distanceText(0, unit)} · $minutes'
+          ? '${l10n.distanceText(0, unit)}${l10n.partSeparator}$minutes'
           : minutes,
       when: empty ? l10n.cardioNoSessionsYet : l10n.cardioSessions(count),
     );
@@ -262,9 +262,9 @@ class _Row extends StatelessWidget {
     return ListRow(
       title: distance == null
           ? type
-          : '$type · ${l10n.distanceText(distance, unit)}',
+          : '$type${l10n.partSeparator}${l10n.distanceText(distance, unit)}',
       detail:
-          '${l10n.planDate(CalendarDate.of(session.date))} · '
+          '${l10n.planDate(CalendarDate.of(session.date))}${l10n.partSeparator}'
           '${l10n.cardioMinutesOf(session.duration)}',
       trailing: session.fromHealth
           ? ForgeTag(

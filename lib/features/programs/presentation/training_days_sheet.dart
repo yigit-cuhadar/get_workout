@@ -124,7 +124,7 @@ class _TrainingDaysSheetState extends State<TrainingDaysSheet> {
             rest.take(rest.length - 1).join(l10n.listSeparator),
             rest.last,
           );
-    return '$count · ${l10n.programTrainingDaysRest(restList)}';
+    return '$count${l10n.partSeparator}${l10n.programTrainingDaysRest(restList)}';
   }
 
   /// The seven weekdays as one row of equal toggles, so the week reads as

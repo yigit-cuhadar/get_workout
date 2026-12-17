@@ -5,20 +5,12 @@ import '../domain/catalogue_program.dart';
 import '../domain/program_editing.dart';
 
 extension CatalogueTextLabels on AppLocalizations {
-  /// "Beginner · Build muscle · 3 days a week · 12 weeks".
-  String catalogueFacts(CatalogueProgram program) => [
-    levelName(program.level),
-    goalName(program.goal),
-    catalogueDaysPerWeek(program.daysPerWeek),
-    if (program.lengthWeeks case final weeks?) programWeekCount(weeks),
-  ].join(' · ');
-
   /// "3 days · Intermediate · 8 weeks".
   String catalogueRowFacts(CatalogueProgram program) => [
     programDayCount(program.daysPerWeek),
     levelName(program.level),
     if (program.lengthWeeks case final weeks?) programWeekCount(weeks),
-  ].join(' · ');
+  ].join(partSeparator);
 
   /// Level, goal, days a week, length, equipment and session time, each a
   /// tag of its card.

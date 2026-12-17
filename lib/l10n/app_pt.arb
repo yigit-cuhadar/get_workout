@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Só a proteína e a gordura já passam desta meta de calorias. Diminua-as ou aumente as calorias.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Nenhum programa ainda. Comece com um pronto ou monte o seu.",
   "programsLoadFailed": "Não foi possível carregar seus programas",

@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Proteine e grassi da soli superano questo obiettivo calorico. Abbassali o aumenta le calorie.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Ancora nessun programma. Inizia con uno già pronto o crea il tuo.",
   "programsLoadFailed": "Impossibile caricare i tuoi programmi",

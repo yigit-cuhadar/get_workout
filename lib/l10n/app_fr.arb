@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Les protéines et les lipides seuls dépassent cet objectif de calories. Baisse-les ou augmente les calories.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Pas encore de programme. Commence avec un programme tout prêt ou crée le tien.",
   "programsLoadFailed": "Impossible de charger tes programmes",

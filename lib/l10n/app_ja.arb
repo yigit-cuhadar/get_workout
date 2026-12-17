@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "タンパク質と脂質だけでこの目標カロリーを超えています。それらを減らすか、カロリーを上げてください。",
   "exerciseSummary": "{muscles}・{equipment}",
   "listSeparator": "、",
+  "partSeparator": "・",
   "stepBullet": "• {step}",
   "programsEmpty": "プログラムはまだありません。既成のプログラムから始めるか、自分で作成しましょう。",
   "programsLoadFailed": "プログラムを読み込めませんでした",

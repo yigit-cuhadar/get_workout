@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Bara protein och fett överskrider det här kalorimålet. Sänk dem eller höj kalorierna.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Inga program än. Börja med ett färdigt eller bygg ditt eget.",
   "programsLoadFailed": "Kunde inte ladda dina program",

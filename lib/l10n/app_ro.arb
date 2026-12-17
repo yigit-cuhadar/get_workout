@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Proteinele și grăsimile depășesc singure această țintă de calorii. Scade-le sau crește caloriile.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Încă niciun program. Începe cu unul gata făcut sau creează-ți propriul program.",
   "programsLoadFailed": "Nu s-au putut încărca programele",
