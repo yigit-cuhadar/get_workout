@@ -385,7 +385,7 @@
   "progressThisWeek": "tento týždeň",
   "progressWeekRange": "{start}–{end}",
   "progressVolumeThisWeek": "Tento týždeň",
-  "progressVolumeOfPlanned": "{done} z {planned} plánovaných sérií",
+  "progressVolumeOfPlanned": "{planned, plural, one{{done} z {planned} plánovanej série} other{{done} z {planned} plánovaných sérií}}",
   "progressVolumeUnder": "Pod {min} · {count}",
   "progressVolumeWithin": "{min}–{max} · {count}",
   "progressVolumeOver": "Nad {max} · {count}",
