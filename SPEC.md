@@ -206,11 +206,10 @@ Everything still open, each item once; an item goes when done.
     its `design/decisions.md` the picks). Left: run the capture on the
     simulator, never tried yet, in every app language, looking for app bugs in
     every raw capture (the owner's wish); compose, look, merge, upload with
-    `tools/asc_screenshots.py`. Capture after the first week of a month, or
-    the calendar shot is mostly empty.
+    `tools/asc_screenshots.py`. Any day of the month will do.
   - The new product page header and search image (a lineup of exercises, same
-    branch, `store/creative/`) as their own submission; today's approved ones
-    stay until then.
+    branch, `store/creative/`) are set on 1.1.0 and go to App Review with it;
+    today's approved ones stay until then.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in `design/decisions.md`)
   are built on Forge v0.114.0 and checked on the iOS simulator; left: an
@@ -262,7 +261,8 @@ Everything still open, each item once; an item goes when done.
   in `spec/subscription-and-paywall.md` › Hard paywall for paid traffic.
 - **Email change**: confirming one and landing on the new address, not checked
   on a device (`spec/account-and-privacy.md`).
-
+- **1.1.0 on the phone** (the internal TestFlight build): Sign in with Apple
+  and a purchase, which the simulator could not show.
 - **Slate+ on the phone** (2026-12-04): built, and seen on the simulator with
   demo data: Today, the workout header, Progress in light and dark, Strength,
   Body, the exercise page's Performance. Not looked at: the workout summary's
