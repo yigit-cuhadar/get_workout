@@ -611,6 +611,14 @@ void main() {
           '\u2066102.5 kg\u2069',
         );
         expect(rtl.weightText(600, WeightUnit.kg), '\u2066600 kg\u2069');
+        expect(
+          rtl.setWithUnitText(
+            const WorkoutSet(weightKg: 82.5, reps: 7),
+            LoggingType.weightReps,
+            WeightUnit.kg,
+          ),
+          '\u2066\u206682.5 kg\u2069 × 7\u2069',
+        );
       }
     });
 

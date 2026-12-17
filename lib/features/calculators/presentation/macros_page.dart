@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_ui/forge_ui.dart';
 
+import '../../../core/ltr_figure.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/calculation.dart';
 import '../domain/macros.dart';
@@ -25,7 +26,8 @@ class MacrosPage extends StatelessWidget {
           builder: (context, state) {
             final cubit = context.read<MacrosCubit>();
             final problem = format.generalError(state.result);
-            String grams(double value) => l10n.calcGrams(format.number(value));
+            String grams(double value) =>
+                l10n.ltrFigure(l10n.calcGrams(format.number(value)));
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: calculatorGap,

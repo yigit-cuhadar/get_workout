@@ -5,6 +5,7 @@ import 'package:forge_model_viewer/forge_model_viewer.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/ltr_figure.dart';
 import '../../../core/widgets/muscle_model.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../calculators/domain/target_weight.dart';
@@ -116,25 +117,28 @@ extension ProfileLabels on AppLocalizations {
   String heightText(double cm, LengthUnit unit) {
     final value = unit.fromCm(cm);
     return switch (unit) {
-      LengthUnit.cm => profileValueWithUnit(formatProfileNumber(value), unitCm),
+      LengthUnit.cm => _withUnit(formatProfileNumber(value), unitCm),
       LengthUnit.inch => () {
         final inches = (value * 10).round() / 10;
         final feet = inches ~/ 12;
-        return profileFeetInches(feet, formatProfileNumber(inches - feet * 12));
+        return ltrFigure(
+          profileFeetInches(feet, formatProfileNumber(inches - feet * 12)),
+        );
       }(),
     };
   }
 
-  String weightText(double kg, WeightUnit unit) => profileValueWithUnit(
-    formatProfileNumber(unit.fromKg(kg)),
-    weightUnitName(unit),
-  );
+  String weightText(double kg, WeightUnit unit) =>
+      _withUnit(formatProfileNumber(unit.fromKg(kg)), weightUnitName(unit));
 
   /// A weekly rate of change: 0.25 kg, not rounded to 0.3.
-  String weeklyRateText(double kg, WeightUnit unit) => profileValueWithUnit(
+  String weeklyRateText(double kg, WeightUnit unit) => _withUnit(
     NumberFormat('0.##').format(unit.fromKg(kg)),
     weightUnitName(unit),
   );
+
+  String _withUnit(String value, String unit) =>
+      ltrFigure(profileValueWithUnit(value, unit));
 
   /// The answer to [field] in [settings]' units, or null when unanswered.
   String? answerText(

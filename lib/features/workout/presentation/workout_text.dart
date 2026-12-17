@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 
 import '../../../core/grouping.dart';
+import '../../../core/ltr_figure.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../exercises/domain/vocabulary.dart';
@@ -19,11 +20,6 @@ import '../domain/workout_editing.dart' as editing;
 import 'widgets/set_bubble.dart';
 
 extension WorkoutText on AppLocalizations {
-  /// [figure] kept left to right in a right-to-left language, so a set such
-  /// as `62.5 kg × 8` does not come apart around its operator.
-  String ltrFigure(String figure) =>
-      Bidi.isRtlLanguage(localeName) ? '\u2066$figure\u2069' : figure;
-
   /// Set [set] of [exercise] as the set column labels it: a warm-up as
   /// such, else its number among the working sets, marked for a drop set.
   String setLabel(WorkoutExercise exercise, int set) {

@@ -1,8 +1,8 @@
 import 'package:intl/intl.dart';
 
+import '../../../core/ltr_figure.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../settings/domain/user_settings.dart';
-import '../../workout/presentation/workout_text.dart';
 import '../domain/calendar_date.dart';
 import '../domain/program.dart';
 import '../domain/program_validation.dart';
