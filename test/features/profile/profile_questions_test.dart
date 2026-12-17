@@ -1,8 +1,10 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';
 import 'package:get_workout/features/profile/presentation/profile_questions.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
+import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:get_workout/l10n/app_localizations_en.dart';
 
 void main() {
@@ -148,4 +150,20 @@ void main() {
       }
     });
   });
+
+  test(
+    'a value with a Latin unit keeps left to right in Arabic and Hebrew',
+    () {
+      for (final code in ['ar', 'he']) {
+        final rtl = lookupAppLocalizations(Locale(code));
+        expect(rtl.weightText(80, WeightUnit.kg), '\u206680 kg\u2069');
+        expect(rtl.weeklyRateText(0.25, WeightUnit.kg), '\u20660.25 kg\u2069');
+        expect(rtl.heightText(180, LengthUnit.cm), '\u2066180 cm\u2069');
+        expect(
+          rtl.heightText(182.88, LengthUnit.inch),
+          '\u20666 ft 0 in\u2069',
+        );
+      }
+    },
+  );
 }

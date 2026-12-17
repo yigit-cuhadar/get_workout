@@ -1,6 +1,7 @@
 import 'package:forge_ui/forge_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/ltr_figure.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../settings/domain/user_settings.dart';
 import '../domain/cardio_session.dart';
@@ -69,10 +70,10 @@ extension CardioText on AppLocalizations {
 
   String distanceText(double km, DistanceUnit unit) {
     final value = formatDecimal(unit.fromKm(km), 2);
-    return switch (unit) {
+    return ltrFigure(switch (unit) {
       DistanceUnit.km => cardioDistanceKm(value),
       DistanceUnit.mile => cardioDistanceMi(value),
-    };
+    });
   }
 
   /// Pace or speed as the session's type shows it; null when it has none.
@@ -92,12 +93,17 @@ extension CardioText on AppLocalizations {
         final text = formatDecimal(speed, 1);
         return switch (unit) {
           DistanceUnit.km => cardioSpeedKmh(text),
-          DistanceUnit.mile => cardioSpeedMph(text),
+          // km/h carries its own isolate in Arabic and Hebrew.
+          DistanceUnit.mile => ltrFigure(cardioSpeedMph(text)),
         };
       case CardioRate.none:
         return null;
     }
   }
+
+  String kcalText(int kcal) => ltrFigure(cardioKcal(kcal));
+
+  String bpmText(int bpm) => ltrFigure(cardioBpm(bpm));
 
   String cardioMinutesOf(Duration duration) =>
       cardioMinutes((duration.inSeconds / 60).round());

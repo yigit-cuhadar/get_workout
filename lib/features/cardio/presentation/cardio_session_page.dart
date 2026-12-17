@@ -101,15 +101,9 @@ class _Session extends StatelessWidget {
     final store = healthStoreName(context);
     final rows = [
       if (calories != null)
-        ListRow(
-          title: l10n.cardioCaloriesRow,
-          value: l10n.cardioKcal(calories),
-        ),
+        ListRow(title: l10n.cardioCaloriesRow, value: l10n.kcalText(calories)),
       if (heartRate != null)
-        ListRow(
-          title: l10n.cardioHeartRateRow,
-          value: l10n.cardioBpm(heartRate),
-        ),
+        ListRow(title: l10n.cardioHeartRateRow, value: l10n.bpmText(heartRate)),
       if (incline != null)
         ListRow(
           title: l10n.cardioInclineRow,

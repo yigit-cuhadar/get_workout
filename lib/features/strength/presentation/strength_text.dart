@@ -1,5 +1,6 @@
 import 'package:intl/intl.dart';
 
+import '../../../core/ltr_figure.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../programs/domain/program.dart';
@@ -79,7 +80,7 @@ extension StrengthText on AppLocalizations {
       return kg == null ? '—' : estimatedWeightText(kg, unit);
     }
     final text = liftText(set, type, unit, unitOnLoad: false);
-    return e1rm == null ? text : strengthSessionE1rm(text, e1rm);
+    return e1rm == null ? text : ltrFigure(strengthSessionE1rm(text, e1rm));
   }
 
   /// "Fri, Nov 13 · Push".

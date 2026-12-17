@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
+import '../../../core/ltr_figure.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../analytics/domain/analytics.dart';
 import '../../profile/presentation/profile_cubit.dart';
@@ -408,9 +409,11 @@ class _SeriesLook {
     final byDay = {
       for (final point in points)
         if (point.sides case [final left, final right])
-          point.date: l10n.bodyQuantity(
-            l10n.bodyPair(side(left), side(right)),
-            l10n.bodyLengthUnit(unit),
+          point.date: l10n.ltrFigure(
+            l10n.bodyQuantity(
+              l10n.bodyPair(side(left), side(right)),
+              l10n.bodyLengthUnit(unit),
+            ),
           ),
     };
     return (point) => byDay[point.day] ?? format(series, point.value);

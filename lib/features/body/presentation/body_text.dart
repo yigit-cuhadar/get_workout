@@ -1,5 +1,6 @@
 import 'package:intl/intl.dart';
 
+import '../../../core/ltr_figure.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../settings/domain/user_settings.dart';
 import '../domain/body_chart.dart';
@@ -22,10 +23,10 @@ extension BodyText on AppLocalizations {
   };
 
   String bodyWeight(double kg, WeightUnit unit) =>
-      bodyQuantity(_number(unit.fromKg(kg)), bodyWeightUnit(unit));
+      _quantity(_number(unit.fromKg(kg)), bodyWeightUnit(unit));
 
   String bodyLength(double cm, LengthUnit unit) =>
-      bodyQuantity(_number(unit.fromCm(cm)), bodyLengthUnit(unit));
+      _quantity(_number(unit.fromCm(cm)), bodyLengthUnit(unit));
 
   /// Signed; "0" for no change.
   String bodyWeightChange(double kg, WeightUnit unit) =>
@@ -80,6 +81,17 @@ extension BodyText on AppLocalizations {
       DateFormat.yMMMEd(localeName).format(date.toLocal());
 
   /// "Oct 18 → Nov 1, 2026": the year once, unless the days' years differ.
+  /// [from] → [to] with its unit once, as [withUnit] writes it. In a
+  /// right-to-left language the unit goes with [to] alone, so in Arabic,
+  /// where the line is a sentence, "82 kg" stays together.
+  String bodyFromToWithUnit(
+    String from,
+    String to,
+    String Function(String) withUnit,
+  ) => Bidi.isRtlLanguage(localeName)
+      ? bodyFromTo(from, ltrFigure(withUnit(to)))
+      : withUnit(bodyFromTo(from, to));
+
   String bodyDateSpan(DateTime from, DateTime to) => bodyFromTo(
     from.toLocal().year == to.toLocal().year
         ? DateFormat.MMMd(localeName).format(from.toLocal())
@@ -97,8 +109,11 @@ extension BodyText on AppLocalizations {
     return format(localeName).format(local);
   }
 
+  String _quantity(String value, String unit) =>
+      ltrFigure(bodyQuantity(value, unit));
+
   String _signed(double value, String unit) {
-    final text = bodyQuantity(_number(value.abs()), unit);
+    final text = _quantity(_number(value.abs()), unit);
     // Anything that rounds to zero shows no sign.
     if (_number(value.abs()) == _number(0)) return text;
     return value > 0 ? bodyIncrease(text) : bodyDecrease(text);
