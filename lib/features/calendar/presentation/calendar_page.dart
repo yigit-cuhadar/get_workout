@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
+import '../../../core/widgets/date_box.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../cardio/presentation/cardio_text.dart';
 import '../../programs/domain/calendar_date.dart';
@@ -414,9 +415,9 @@ class _EntryRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final date = entry.date.toLocalDateTime();
-    final box = ListRowDateBox(
-      weekday: DateFormat.E(l10n.localeName).format(date),
-      day: '${date.day}',
+    final box = DateBox(
+      l10n,
+      date,
       state: today ? DayState.today : DayState.none,
     );
     switch (entry) {
