@@ -178,7 +178,7 @@ void main() {
           PaywallLayout.list,
           monthly: monthly,
         );
-        expect(row.offer, 'Welcome back · 1 month free');
+        expect(row.offer, 'Welcome back');
         expect(row.price, r'1 month free, then $39.99 / year');
         expect(row.tag, 'Save 58%');
         final tile = l10n.paywallPlan(
@@ -228,7 +228,7 @@ void main() {
         expect(l10n.purchaseButton(discounted), 'Subscribe');
         expect(
           l10n.paywallPlan(discounted, PaywallLayout.list).offer,
-          r'Welcome back · $0.99 for 1 month',
+          'Welcome back',
         );
       });
     });

@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{شهريًا} two{كل شهرين} few{كل {count} أشهر} many{كل {count} شهرًا} other{كل {count} شهر}}",
   "everyYears": "{count, plural, =1{سنويًا} two{كل سنتين} few{كل {count} سنوات} other{كل {count} سنة}}",
   "paywallIntroTerms": "{offer}، ثم {price}. يتجدد تلقائيًا؛ ويمكنك الإلغاء في أي وقت من إعدادات المتجر.",
-  "paywallWinBackTag": "مرحبًا بعودتك · {offer}",
+  "paywallWelcomeBack": "مرحبًا بعودتك",
   "paywallStartWinBack": "{unit, select, day{بدء يوم مجاني} week{بدء أسبوع مجاني} month{بدء شهر مجاني} year{بدء سنة مجانية} other{بدء فترة مجانية}}",
   "paywallSubscribe": "اشتراك",
   "paywallBuy": "شراء",

@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{měsíčně} few{každé {count} měsíce} many{každých {count} měsíců} other{každých {count} měsíců}}",
   "everyYears": "{count, plural, =1{ročně} few{každé {count} roky} many{každých {count} let} other{každých {count} let}}",
   "paywallIntroTerms": "{offer}, pak {price}. Obnovuje se automaticky; zrušit můžeš kdykoli v nastavení obchodu.",
-  "paywallWinBackTag": "Vítej zpět · {offer}",
+  "paywallWelcomeBack": "Vítej zpět",
   "paywallStartWinBack": "Začít {unit, select, day{den} week{týden} month{měsíc} year{rok} other{období}} zdarma",
   "paywallSubscribe": "Předplatit",
   "paywallBuy": "Koupit",

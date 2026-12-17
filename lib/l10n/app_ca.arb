@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{al mes} other{cada {count} mesos}}",
   "everyYears": "{count, plural, =1{a l'any} other{cada {count} anys}}",
   "paywallIntroTerms": "{offer}, després {price}. Es renova automàticament; cancel·la quan vulguis als ajustos de la botiga.",
-  "paywallWinBackTag": "Bon retorn · {offer}",
+  "paywallWelcomeBack": "Bon retorn",
   "paywallStartWinBack": "Comença {unit, select, day{un dia} week{una setmana} month{un mes} year{un any} other{un període}} gratis",
   "paywallSubscribe": "Subscriu-t'hi",
   "paywallBuy": "Compra",

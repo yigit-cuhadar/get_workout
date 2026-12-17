@@ -33,6 +33,10 @@ class ExerciseMotionView extends StatefulWidget {
   final List<Muscle> main;
   final List<Muscle> secondary;
   final double height;
+
+  /// What the pause and half-speed buttons take from the stage's end.
+  static const double controlsWidth =
+      Gap.xs + 2 * ForgeIconButton.surfaceSize + Gap.xs;
   final bool interactive;
 
   @override
@@ -95,6 +99,11 @@ class _ExerciseMotionViewState extends State<ExerciseMotionView> {
       },
       groundParts: const {'floor', 'floor_mark', 'shadow'},
       markerColor: p.danger,
+      // Clear of the controls over the stage: the page's Movement/Muscles
+      // switch, a tap band from Gap.sm down, is the lowest.
+      padding: widget.interactive
+          ? const EdgeInsets.only(top: Gap.sm + ForgeTheme.tapMin)
+          : EdgeInsets.zero,
     );
     if (!widget.interactive) {
       return SizedBox(

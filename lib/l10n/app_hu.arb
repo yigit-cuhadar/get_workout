@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{havonta} other{{count} havonta}}",
   "everyYears": "{count, plural, =1{évente} other{{count} évente}}",
   "paywallIntroTerms": "{offer}, utána {price}. Automatikusan megújul; bármikor lemondhatod az áruház beállításaiban.",
-  "paywallWinBackTag": "Üdv újra · {offer}",
+  "paywallWelcomeBack": "Üdv újra",
   "paywallStartWinBack": "Ingyenes {unit, select, day{nap} week{hét} month{hónap} year{év} other{időszak}} indítása",
   "paywallSubscribe": "Előfizetés",
   "paywallBuy": "Vásárlás",

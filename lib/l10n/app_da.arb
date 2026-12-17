@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{pr. måned} other{hver {count}. måned}}",
   "everyYears": "{count, plural, =1{pr. år} other{hvert {count}. år}}",
   "paywallIntroTerms": "{offer}, derefter {price}. Fornyes automatisk; opsig når som helst i dine butiksindstillinger.",
-  "paywallWinBackTag": "Velkommen tilbage · {offer}",
+  "paywallWelcomeBack": "Velkommen tilbage",
   "paywallStartWinBack": "Start gratis {unit, select, day{dag} week{uge} month{måned} year{år} other{periode}}",
   "paywallSubscribe": "Abonner",
   "paywallBuy": "Køb",

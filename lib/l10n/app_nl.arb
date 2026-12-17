@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{per maand} other{elke {count} maanden}}",
   "everyYears": "{count, plural, =1{per jaar} other{elke {count} jaar}}",
   "paywallIntroTerms": "{offer}, daarna {price}. Wordt automatisch verlengd; zeg op wanneer je wilt in de instellingen van je store.",
-  "paywallWinBackTag": "Welkom terug · {offer}",
+  "paywallWelcomeBack": "Welkom terug",
   "paywallStartWinBack": "{unit, select, day{Start gratis dag} week{Start gratis week} month{Start gratis maand} year{Start gratis jaar} other{Start gratis periode}}",
   "paywallSubscribe": "Abonneren",
   "paywallBuy": "Kopen",

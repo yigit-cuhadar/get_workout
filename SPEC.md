@@ -185,13 +185,21 @@ Everything still open, each item once; an item goes when done.
 ### An agent can do now
 
 - **Sending 1.1.0 again** (the owner's call: new build and new screenshots in
-  one submission, nothing sent before both are there): build 378 (main with
-  33 languages, checked on the iOS simulator) is attached in place of 362
-  and the privacy policy it needs is live. Left: the screenshots below, then
-  submit the version with the subscription group's and both subscriptions'
-  new localizations, as the review before. Manual release, no phased release. An
+  one submission, nothing sent before both are there): the build attached to
+  1.1.0 and the privacy policy it needs are in place. Left: the screenshots
+  below, then one submission of the version 1.1.0, the version of the
+  subscription group "GetWorkout Premium", the versions of both
+  subscriptions ("Premium Monthly" and "Premium Yearly", their new
+  localizations) and both promoted purchases (the yearly and the monthly).
+  An agent prepares it (the forge's `workflow/release.md`) and asks the owner
+  once, right before pressing submit. Manual release, no phased release. An
   earlier build was rejected on 2026-12-15 under 3.1.2(c), the trial
   outshining the billed amount; fixed on the paywall.
+- **iPhone Duo screenshots** (`store/screenshots/en/duo/`,
+  `workflow/store-screenshots.md` › iPhone Duo): with 1.1.0 editable again,
+  upload them to its en-US `APP_IPHONE_DUO` set with
+  `tools/asc_screenshots.py`; other languages have none yet. They earn the
+  "made for iPhone Duo" mark.
 - **1.1.0's store content**:
   - Screenshots: the redesigned set of eight is drawn and picked on branch
     `store-shots-redesign` (its `workflow/store-screenshots.md` has the steps,
@@ -346,11 +354,6 @@ Everything still open, each item once; an item goes when done.
   An agent fills the form; the owner enters the email and SMS codes and
   uploads the identification documents of its last step, without which nothing
   is saved.
-- **iPhone Duo screenshots** (`store/screenshots/en/duo/`,
-  `workflow/store-screenshots.md` › iPhone Duo): with 1.1.0 editable again,
-  upload them to its en-US `APP_IPHONE_DUO` set with
-  `tools/asc_screenshots.py`; other languages have none yet. They earn the
-  "made for iPhone Duo" mark.
 - **Google's review of the Play closed test** (sent 2026-12-01): the alpha
   rollout of 326 and the first App content declarations, store listing and
   store settings. Record the result here and in Now.
