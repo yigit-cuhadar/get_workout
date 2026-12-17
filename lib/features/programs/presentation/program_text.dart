@@ -113,19 +113,6 @@ extension ProgramText on AppLocalizations {
       // 1 January 2024 was a Monday.
       DateFormat.E(localeName).format(DateTime(2024, 1, weekday));
 
-  /// The weekday of a date box (`ListRowDateBox`) on [date]: the short
-  /// name, or the narrow one in languages whose short names do not fit the
-  /// box with the room English leaves.
-  String dateBoxWeekday(DateTime date) => DateFormat(
-    _narrowDateBox.contains(localeName.split('_').first) ? 'EEEEE' : 'E',
-    localeName,
-  ).format(date);
-
-  /// Measured at the box's 10px semibold on iOS fonts: their widest short
-  /// name takes 24-35px of the box's 40, English's 21.5. Polish ("niedz.",
-  /// 28px) stays short: its narrow letters repeat.
-  static const _narrowDateBox = {'ar', 'he', 'th', 'vi'};
-
   /// Full weekday name of ISO weekday [weekday].
   String weekdayLong(int weekday) =>
       DateFormat.EEEE(localeName).format(DateTime(2024, 1, weekday));

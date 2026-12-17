@@ -7,6 +7,7 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
+import '../../../core/widgets/date_box.dart';
 import '../../../core/widgets/featured_card.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../generator/presentation/generator_entry.dart';
@@ -512,9 +513,9 @@ List<Widget> weekDayRows(
             .firstOrNull;
   void resume() => context.push(Routes.workout);
   Widget row(PlannedDay day, {int? minutes}) => ListRow(
-    leading: ListRowDateBox(
-      weekday: l10n.dateBoxWeekday(day.date.toLocalDateTime()),
-      day: '${day.date.day}',
+    leading: DateBox(
+      l10n,
+      day.date.toLocalDateTime(),
       state: switch (day.status) {
         PlannedStatus.done => DayState.done,
         PlannedStatus.missed => DayState.missed,
