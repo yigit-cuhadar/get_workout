@@ -184,19 +184,12 @@ Everything still open, each item once; an item goes when done.
 
 ### An agent can do now
 
-- **Privacy policy with the analytics build**: `legal/privacy.html` names the
-  analytics groups the next build sends (permission answers, how onboarding
-  was left, paywall failures). Deploy it with the build that carries them:
-  `firebase deploy --only hosting:legal --project getworkout-prod`.
-- **forge_ui's `ChangeTag`, `UnitFigure` and `StatTile`** replaced the app's
-  copies (Forge v0.121.0) and are not yet seen on the simulator: the change
-  tag's text is a little darker.
 - **Sending 1.1.0 again** (the owner's call: new build and new screenshots in
-  one submission, nothing sent before both are there): check main on the iOS
-  simulator, deploy the privacy policy above, upload the build with
-  `tools/ios_upload.sh` and attach it in place of build 362, then submit the
-  version with the subscription group's and both subscriptions' new
-  localizations, as the review before. Manual release, no phased release. An
+  one submission, nothing sent before both are there): build 378 (main with
+  33 languages, checked on the iOS simulator) is attached in place of 362
+  and the privacy policy it needs is live. Left: the screenshots below, then
+  submit the version with the subscription group's and both subscriptions'
+  new localizations, as the review before. Manual release, no phased release. An
   earlier build was rejected on 2026-12-15 under 3.1.2(c), the trial
   outshining the billed amount; fixed on the paywall.
 - **1.1.0's store content**:
