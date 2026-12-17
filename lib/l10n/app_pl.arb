@@ -358,7 +358,7 @@
   "volumeTotalTrendLabel": "Łączna liczba serii na tydzień, od najstarszego tygodnia: {values}",
   "volumeTrendPoint": "{sets} · {date}",
   "volumeSets": "{count, plural, =1{{sets} seria} few{{sets} serie} many{{sets} serii} other{{sets} serii}}",
-  "volumeSetsAssisting": "{sets} · {main} główne + {assisting} pomocnicze (½)",
+  "volumeSetsAssisting": "{sets} · {main, plural, one{{main} główna} few{{main} główne} other{{main} głównych}} + {assisting, plural, one{{assisting} pomocnicza} few{{assisting} pomocnicze} other{{assisting} pomocniczych}} (½)",
   "volumeKeyMain": "Główne",
   "volumeKeyAssisting": "Pomocnicze, liczone jako ½",
   "volumeBelow": "Poniżej {min} serii",

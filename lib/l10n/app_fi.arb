@@ -1936,7 +1936,7 @@
   "recoveryRecovering": "Palautumassa",
   "recoveryTired": "Väsynyt",
   "recoveryLineTired": "{muscle}: väsymys · valmiina noin {hours} h päästä",
-  "recoveryLineRecovering": "{muscle} palautumassa · valmiina noin {hours} h päästä",
+  "recoveryLineRecovering": "{muscle}: palautuminen · valmiina noin {hours} h päästä",
   "recoveryReadyIn": "Valmis noin {hours} h päästä",
   "obstacleQuestion": "Mikä esti sinua aiemmin?",
   "obstacleDontKnow": "En tiennyt, mitä tehdä",

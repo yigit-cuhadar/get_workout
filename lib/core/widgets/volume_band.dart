@@ -41,8 +41,8 @@ class VolumeBand extends StatelessWidget {
       valueLabel: sets.assisting > 0
           ? l10n.volumeSetsAssisting(
               l10n.setsText(total),
-              l10n.wholeNumber(sets.main.round()),
-              l10n.wholeNumber(sets.assisting.round()),
+              sets.main.round(),
+              sets.assisting.round(),
             )
           : l10n.setsText(total),
       value: total / scale,
