@@ -45,6 +45,12 @@ List<Shot> parseShots(String value) {
   ];
 }
 
+/// Whether the calendar shot shows last month instead of [today]'s: the
+/// demo account's workouts reach only up to today, so a month in its first
+/// half would look empty, while last month is whole (the seed covers eight
+/// weeks).
+bool calendarShowsLastMonth(DateTime today) => today.day < 15;
+
 /// What the app does for the capture.
 abstract interface class CaptureScreens {
   /// Waits for the signed-in user.

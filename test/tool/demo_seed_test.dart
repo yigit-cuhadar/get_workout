@@ -173,6 +173,36 @@ void main() {
         expect(monthCounts(day, (date) => entries[date] ?? []).missed, 0);
       }
     });
+
+    test('last month, which the capture shows in the first half of a month, '
+        'has every training day done and nothing missed', () {
+      for (var d = 0; d < 62; d++) {
+        final day = CalendarDate(2026, 11, 1).addDays(d);
+        if (day.day >= 15) continue;
+        final s = seedOn(day);
+        final month = addMonths(monthOf(day), -1);
+        final range = monthRange(month);
+        final entries = calendarEntries(
+          from: range.from,
+          to: range.to,
+          today: day,
+          workouts: s.workouts,
+          cardio: s.cardio,
+          active: s.active,
+          program: s.program,
+        );
+        final schedule = demoSchedule(day);
+        final last = addMonths(month, 1);
+        for (var date = month; date.isBefore(last); date = date.addDays(1)) {
+          if (schedule.containsKey(date.weekday)) {
+            expect(calendarMarks(entries[date] ?? const []), [
+              CalendarMark.workout,
+            ], reason: '$date on $day');
+          }
+        }
+        expect(monthCounts(month, (date) => entries[date] ?? []).missed, 0);
+      }
+    });
   });
 
   group('progression', () {

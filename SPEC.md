@@ -205,8 +205,8 @@ Everything still open, each item once; an item goes when done.
     its `design/decisions.md` the picks). Left: run the capture on the
     simulator, never tried yet, in every app language, looking for app bugs in
     every raw capture (the owner's wish); compose, look, merge, upload with
-    `tools/asc_screenshots.py`. Capture after the first week of a month, or
-    the calendar shot is mostly empty.
+    `tool/store/upload.sh`. Any date works: in the first half of a month the
+    calendar shot shows last month.
   - The new product page header and search image (a lineup of exercises, same
     branch, `store/creative/`) as their own submission; today's approved ones
     stay until then.

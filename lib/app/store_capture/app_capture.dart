@@ -10,6 +10,7 @@ import 'package:forge_purchases/forge_purchases.dart';
 import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../features/calendar/presentation/calendar_cubit.dart';
 import '../../features/profile/domain/obstacle.dart';
 import '../../features/profile/presentation/profile_cubit.dart';
 import '../../features/programs/presentation/program_list_cubit.dart';
@@ -131,6 +132,9 @@ class AppCapture implements CaptureScreens {
         _router.go(Routes.progress);
       case Shot.calendar:
         _router.go(Routes.calendar);
+        if (calendarShowsLastMonth(DateTime.now())) {
+          (await _provided<CalendarCubit>()).move(-1);
+        }
       case Shot.volume:
         _router.go(Routes.volume);
       case Shot.strength:

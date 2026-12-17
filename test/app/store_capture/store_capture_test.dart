@@ -45,6 +45,13 @@ void main() {
     });
   });
 
+  test('the calendar shows last month in the first half of a month', () {
+    expect(calendarShowsLastMonth(DateTime(2027, 1, 3)), isTrue);
+    expect(calendarShowsLastMonth(DateTime(2027, 1, 14)), isTrue);
+    expect(calendarShowsLastMonth(DateTime(2027, 1, 15)), isFalse);
+    expect(calendarShowsLastMonth(DateTime(2026, 12, 31)), isFalse);
+  });
+
   group('runCapture', () {
     late _MockScreens screens;
     late _MockHandshake host;
