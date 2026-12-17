@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{ต่อเดือน} other{ทุก {count} เดือน}}",
   "everyYears": "{count, plural, =1{ต่อปี} other{ทุก {count} ปี}}",
   "paywallIntroTerms": "{offer} จากนั้น {price} ต่ออายุอัตโนมัติ ยกเลิกได้ทุกเมื่อในการตั้งค่าสโตร์",
-  "paywallWinBackTag": "ยินดีต้อนรับกลับมา · {offer}",
+  "paywallWelcomeBack": "ยินดีต้อนรับกลับมา",
   "paywallStartWinBack": "เริ่มใช้ฟรี {unit, select, day{1 วัน} week{1 สัปดาห์} month{1 เดือน} year{1 ปี} other{ช่วงทดลอง}}",
   "paywallSubscribe": "สมัครสมาชิก",
   "paywallBuy": "ซื้อ",

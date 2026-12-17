@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{в месяц} one{каждый {count} месяц} few{каждые {count} месяца} many{каждые {count} месяцев} other{каждые {count} месяца}}",
   "everyYears": "{count, plural, =1{в год} one{каждый {count} год} few{каждые {count} года} many{каждые {count} лет} other{каждые {count} года}}",
   "paywallIntroTerms": "{offer}, затем {price}. Продлевается автоматически; отменить можно в любой момент в настройках магазина.",
-  "paywallWinBackTag": "С возвращением · {offer}",
+  "paywallWelcomeBack": "С возвращением",
   "paywallStartWinBack": "Начать {unit, select, day{бесплатный день} week{бесплатную неделю} month{бесплатный месяц} year{бесплатный год} other{бесплатный период}}",
   "paywallSubscribe": "Подписаться",
   "paywallBuy": "Купить",

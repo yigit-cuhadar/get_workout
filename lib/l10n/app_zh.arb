@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{每月} other{每 {count} 個月}}",
   "everyYears": "{count, plural, =1{每年} other{每 {count} 年}}",
   "paywallIntroTerms": "{offer}，之後 {price}。自動續訂，可隨時在商店設定中取消。",
-  "paywallWinBackTag": "歡迎回來 · {offer}",
+  "paywallWelcomeBack": "歡迎回來",
   "paywallStartWinBack": "開始免費{unit, select, day{一天} week{一週} month{一個月} year{一年} other{試用}}",
   "paywallSubscribe": "訂閱",
   "paywallBuy": "購買",

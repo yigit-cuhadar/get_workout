@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{हर महीने} one{हर {count} महीने} other{हर {count} महीने}}",
   "everyYears": "{count, plural, =1{हर साल} one{हर {count} साल} other{हर {count} साल}}",
   "paywallIntroTerms": "{offer}, फिर {price}। अपने-आप रिन्यू होता है; स्टोर सेटिंग्स में कभी भी रद्द करें।",
-  "paywallWinBackTag": "फिर से स्वागत है · {offer}",
+  "paywallWelcomeBack": "फिर से स्वागत है",
   "paywallStartWinBack": "मुफ़्त {unit, select, day{दिन} week{हफ़्ता} month{महीना} year{साल} other{अवधि}} शुरू करें",
   "paywallSubscribe": "सब्सक्राइब",
   "paywallBuy": "खरीदें",

@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{per bulan} other{setiap {count} bulan}}",
   "everyYears": "{count, plural, =1{per tahun} other{setiap {count} tahun}}",
   "paywallIntroTerms": "{offer}, lalu {price}. Diperpanjang otomatis; batalkan kapan saja di pengaturan store-mu.",
-  "paywallWinBackTag": "Selamat datang kembali · {offer}",
+  "paywallWelcomeBack": "Selamat datang lagi",
   "paywallStartWinBack": "Mulai {unit, select, day{1 hari gratis} week{1 minggu gratis} month{1 bulan gratis} year{1 tahun gratis} other{periode gratis}}",
   "paywallSubscribe": "Berlangganan",
   "paywallBuy": "Beli",

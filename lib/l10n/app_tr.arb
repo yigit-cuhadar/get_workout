@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{aylık} other{{count} ayda bir}}",
   "everyYears": "{count, plural, =1{yıllık} other{{count} yılda bir}}",
   "paywallIntroTerms": "{offer}, sonra {price}. Otomatik yenilenir; istediğin zaman mağaza ayarlarından iptal edebilirsin.",
-  "paywallWinBackTag": "Tekrar hoş geldin · {offer}",
+  "paywallWelcomeBack": "Tekrar hoş geldin",
   "paywallStartWinBack": "Ücretsiz {unit, select, day{gününü} week{haftanı} month{ayını} year{yılını} other{dönemini}} başlat",
   "paywallSubscribe": "Abone ol",
   "paywallBuy": "Satın al",

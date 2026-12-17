@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{kuukaudessa} other{{count} kuukauden välein}}",
   "everyYears": "{count, plural, =1{vuodessa} other{{count} vuoden välein}}",
   "paywallIntroTerms": "{offer}, sitten {price}. Uusiutuu automaattisesti; peru milloin tahansa sovelluskaupan asetuksista.",
-  "paywallWinBackTag": "Tervetuloa takaisin · {offer}",
+  "paywallWelcomeBack": "Tervetuloa takaisin",
   "paywallStartWinBack": "Aloita ilmainen {unit, select, day{päivä} week{viikko} month{kuukausi} year{vuosi} other{jakso}}",
   "paywallSubscribe": "Tilaa",
   "paywallBuy": "Osta",

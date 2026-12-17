@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{setiap bulan} other{setiap {count} bulan}}",
   "everyYears": "{count, plural, =1{setiap tahun} other{setiap {count} tahun}}",
   "paywallIntroTerms": "{offer}, kemudian {price}. Diperbaharui secara automatik; batalkan bila-bila masa dalam tetapan gedung anda.",
-  "paywallWinBackTag": "Selamat kembali · {offer}",
+  "paywallWelcomeBack": "Selamat kembali",
   "paywallStartWinBack": "Mulakan {unit, select, day{hari} week{minggu} month{bulan} year{tahun} other{tempoh}} percuma",
   "paywallSubscribe": "Langgan",
   "paywallBuy": "Beli",

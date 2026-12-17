@@ -34,7 +34,7 @@ extension SubscriptionText on AppLocalizations {
     final terms = purchaseTerms(plan);
     final trial = plan.trial;
     final winBack = plan.winBack == null ? null : _winBackOffer(plan.winBack!);
-    final offer = winBack == null ? null : paywallWinBackTag(winBack);
+    final offer = winBack == null ? null : paywallWelcomeBack;
     return switch (layout) {
       PaywallLayout.list => SubscriptionPlan(
         name: planName(plan),
