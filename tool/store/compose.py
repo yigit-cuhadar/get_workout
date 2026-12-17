@@ -57,10 +57,11 @@ HTML_LANG = {'pt': 'pt-BR', 'zh-Hant': 'zh-Hant-TW', 'zh-Hans': 'zh-Hans-CN'}
 # The lock screen's date and time are formatted in the capture's locale
 # (capture.sh's locale_of) where the language alone formats otherwise.
 DATE_LANG = {'ar': 'ar-SA-u-nu-latn-ca-gregory'}
-# iOS drops the date's comma ("Sat Jan 1") except in these ("Thứ 7, 1 thg 1"),
-# and starts it with a capital ("Sam. 1 janv.") except in these ("lör 1 jan.").
-DATE_COMMA = {'vi'}
-DATE_LOWER = {'sv'}
+# The lock screen's date is Intl's without its comma ("Sat Jan 1"), as iOS
+# writes it. In these iOS starts it with a capital ("Sam. 1 janv."), and in
+# DATE_TEXT it follows another pattern than Intl's.
+DATE_UPPER = {'es', 'fr', 'pt', 'it', 'pl', 'nl', 'uk', 'ru'}
+DATE_TEXT = {'vi': 'Thứ 7, 1 thg 1', 'ca': 'ds 1 gen.'}
 # Fonts for the scripts Geist lacks; Geist keeps the Latin parts (3D, 1RM, digits).
 SCRIPT_FONT = {
     'ja': '"Hiragino Sans"', 'ko': '"Apple SD Gothic Neo"',
@@ -272,16 +273,18 @@ def lock_screen(g, src, box, lang):
     be given: the date and the time of the status bar's override in the
     language's own format, and the capture's Live Activity in its place."""
     k, (cx, cy, cx2, cy2) = g['ks'], box
-    fit = '' if lang in DATE_COMMA else '.replace(/[,،]/g,"")'
-    fit += '' if lang in DATE_LOWER else '.replace(/^./,c=>c.toLocaleUpperCase(tag))'
+    date = 'new Intl.DateTimeFormat(tag,{weekday:"short",month:"short",day:"numeric"}).format(at).replace(/[,،]/g,"")'
+    if lang in DATE_UPPER:
+        date += '.replace(/^./,c=>c.toLocaleUpperCase(tag))'
+    if lang in DATE_TEXT:
+        date = json.dumps(DATE_TEXT[lang])
     text = 'position:absolute;left:0;right:0;text-align:center;font-family:-apple-system,sans-serif'
     return (f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,#3A4860 0%,#1E2735 52%,#10151D 100%)"></div>'
             f'<div id="date" style="{text};top:{172 * k}px;font-weight:600;font-size:{36 * k}px;line-height:1;color:rgba(255,255,255,.86)"></div>'
             f'<div id="time" style="{text};top:{194 * k}px;font-weight:500;font-size:{214 * k}px;line-height:1;letter-spacing:-.01em;'
             f'color:rgba(255,255,255,.9);transform:scaleX(.9)"></div>'
             f'<script>const at=new Date(2000,0,1,9,41),tag="{DATE_LANG.get(lang, HTML_LANG.get(lang, lang))}";'
-            f'date.textContent=new Intl.DateTimeFormat(tag,{{weekday:"short",month:"short",day:"numeric"}}).format(at)'
-            f'{fit};'
+            f'date.textContent={date};'
             f'time.textContent=new Intl.DateTimeFormat(tag,{{timeStyle:"short"}}).formatToParts(at)'
             f'.filter(p=>p.type!="dayPeriod").map(p=>p.value).join("").trim();</script>'
             f'<div style="position:absolute;left:{cx * k}px;top:{(cy + SB_720) * k}px;width:{(cx2 - cx) * k}px;height:{(cy2 - cy) * k}px;'

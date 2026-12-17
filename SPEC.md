@@ -204,10 +204,9 @@ Everything still open, each item once; an item goes when done.
   - Screenshots: the redesigned set of eight is drawn and picked on branch
     `store-shots-redesign` (its `workflow/store-screenshots.md` has the steps,
     its `design/decisions.md` the picks). The capture runs on the
-    simulator; sixteen languages are taken (the workflow's What has run
-    names them). Left: the other seventeen, looking for app bugs in
-    every raw capture (the owner's wish); compose, look, merge, upload with
-    `tool/store/upload.sh`. Any date works: in the first half of a month the
+    simulator and every language is taken and composed. Left: looking
+    for app bugs in every raw capture (the owner's wish), a look at each
+    composed set, merge, upload with `tool/store/upload.sh`. Any date works: in the first half of a month the
     calendar shot shows last month.
   - The new product page header and search image (a lineup of exercises, same
     branch, `store/creative/`) are set on 1.1.0 and go to App Review with it;

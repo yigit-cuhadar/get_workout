@@ -167,11 +167,8 @@ Separately:
 ## What has run
 
 On the iPhone 17 simulator (iOS 27.0, Xcode 27.1), 2026-12-17: the whole
-capture and `compose.py` for en, tr, es, de, fr, pt, it, ja, ko, zh-Hant,
-pl, nl, id, vi, th and sv, one language per `capture.sh` call, about four
-and a half minutes each with its compose. ar's set is older than the week
-ranges and the "102 kg" order of today's app: take it again with he. Not
-yet: da, nb, cs, ro, uk, hu, zh-Hans, ru, ca, hr, sk, el, fi, hi and ms,
+capture and `compose.py` for all thirty-three languages, one language per
+`capture.sh` call, four to six minutes each with its compose. Not yet:
 `capture.sh all` in one call, last month on the calendar (a day before the
 15th), and `upload.sh` without `--dry-run` (it has run only with
 `--dry-run`, on stand-in files).
@@ -212,9 +209,13 @@ yet: da, nb, cs, ro, uk, hu, zh-Hans, ru, ca, hr, sk, el, fi, hi and ms,
   starts too slowly on a busy machine; `compose.py` then stops with "no
   Live Activity on the lock screen": take that language's lock again
   (`--shots lock`).
-- iOS drops the comma `Intl` writes in the lock date and starts it with a
-  capital, but not in every language (vi keeps the comma, sv the small
-  letter): `compose.py`'s `DATE_COMMA` and `DATE_LOWER`, found by comparing.
+- iOS drops the comma `Intl` writes in the lock date, starts it with a
+  capital in some languages only and writes a few its own way ("ds 1 gen."
+  for `Intl`'s "ds., 1 de gen."): `compose.py`'s `DATE_UPPER` and
+  `DATE_TEXT`, found by comparing each language's capture with its drawing.
+- The lock screen can draw the rest as it was before the capture shortened
+  it ("2:22" on the card, once in thirty-three languages): look at each
+  lock's timer and take that one again (`--shots lock`).
 - Headless Chrome can end in an error after it wrote the picture (its
   teardown watchdog, while the simulator keeps the machine busy);
   `compose.py` goes by the file.
