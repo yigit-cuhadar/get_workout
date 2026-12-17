@@ -1,7 +1,7 @@
 import 'package:intl/intl.dart';
 
 import '../../../core/grouping.dart';
-
+import '../../../core/ltr_figure.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../programs/domain/program.dart';
@@ -19,11 +19,6 @@ import '../domain/workout_editing.dart' as editing;
 import 'widgets/set_bubble.dart';
 
 extension WorkoutText on AppLocalizations {
-  /// [figure] kept left to right in a right-to-left language, so a set such
-  /// as `62.5 kg × 8` does not come apart around its operator.
-  String ltrFigure(String figure) =>
-      Bidi.isRtlLanguage(localeName) ? '\u2066$figure\u2069' : figure;
-
   /// Set [set] of [exercise] as the set column labels it: a warm-up as
   /// such, else its number among the working sets, marked for a drop set.
   String setLabel(WorkoutExercise exercise, int set) {
@@ -193,7 +188,7 @@ extension WorkoutText on AppLocalizations {
               : programSeconds(set.durationS!)
         : '${set.reps ?? ''}';
     if (!type.logsWeight || kg == null || kg == 0) return work;
-    return '${weightField(kg, unit)} × $work';
+    return ltrFigure('${weightField(kg, unit)} × $work');
   }
 
   /// The program goal of [exercise], e.g. `3 × 8–12 · 60 kg`.
@@ -450,7 +445,9 @@ extension WorkoutText on AppLocalizations {
       EffortScale.rir =>
         step.rir >= WorkoutLimits.maxRir ? workoutRirFivePlus : '${step.rir}',
       EffortScale.rpe =>
-        step.rir >= 4 ? effortRpeSixOrLess : workoutRpe(10 - step.rir),
+        step.rir >= 4
+            ? effortRpeSixOrLess
+            : ltrFigure(workoutRpe(10 - step.rir)),
     };
   }
 
@@ -462,7 +459,7 @@ extension WorkoutText on AppLocalizations {
     if (step.failed) return effortFailed;
     return switch (scale) {
       EffortScale.byFeel || EffortScale.rpe => effortStepLabel(step, scale),
-      EffortScale.rir => workoutRir(step.rir),
+      EffortScale.rir => ltrFigure(workoutRir(step.rir)),
     };
   }
 

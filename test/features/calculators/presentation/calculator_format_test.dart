@@ -1,7 +1,9 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_workout/features/calculators/domain/calories.dart';
 import 'package:get_workout/features/calculators/presentation/calculator_format.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
+import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:get_workout/l10n/app_localizations_en.dart';
 
 void main() {
@@ -25,5 +27,18 @@ void main() {
 
     expect(lb.weeklyRate(change.lose), '1 lb');
     expect(lb.weeklyRate(change.gain), '0.5 lb');
+  });
+
+  test('a weight and kcal keep left to right in Arabic and Hebrew', () {
+    for (final code in ['ar', 'he']) {
+      final rtl = CalculatorFormat(
+        lookupAppLocalizations(Locale(code)),
+        weightUnit: WeightUnit.kg,
+        lengthUnit: LengthUnit.cm,
+      );
+      expect(rtl.weight(102.5), '\u2066102.5 kg\u2069');
+      expect(rtl.weeklyRate(0.25), '\u20660.25 kg\u2069');
+      expect(rtl.kcal(2000), startsWith('\u2066'));
+    }
   });
 }

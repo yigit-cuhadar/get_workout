@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:forge_ui/forge_ui.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/ltr_figure.dart';
 import '../../../core/widgets/plate_calculator.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../settings/domain/user_settings.dart';
@@ -44,8 +45,9 @@ class CalculatorFormat {
       ).format(value);
 
   /// Trailing zeros dropped, so 2.5 and 1.25 kg plates read naturally.
-  String weight(double kg, {int maxDecimals = 1}) =>
-      '${weightNumber(kg, maxDecimals: maxDecimals)} $weightUnitLabel';
+  String weight(double kg, {int maxDecimals = 1}) => l10n.ltrFigure(
+    '${weightNumber(kg, maxDecimals: maxDecimals)} $weightUnitLabel',
+  );
 
   /// The plates of [load] as the plate drawing takes them, heaviest first.
   List<PlateStack> plateStacks(PlateLoad load) => [
@@ -77,7 +79,7 @@ class CalculatorFormat {
     return text.replaceFirst(RegExp(r'\.?0+$'), '');
   }
 
-  String kcal(double value) => l10n.calcKcal(number(value));
+  String kcal(double value) => l10n.ltrFigure(l10n.calcKcal(number(value)));
 
   /// The message for an input, if the result is about that input.
   String? errorFor(CalculatorInput input, Calculation<Object?>? result) =>
