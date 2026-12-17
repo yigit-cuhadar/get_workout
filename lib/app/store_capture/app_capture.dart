@@ -20,6 +20,7 @@ import '../../features/strength/domain/strength.dart';
 import '../../features/strength/presentation/exercise_strength_cubit.dart';
 import '../../features/subscription/subscription_module.dart';
 import '../../features/today/presentation/today_page.dart';
+import '../../features/volume/presentation/volume_cubit.dart';
 import '../../features/workout/presentation/active_workout_cubit.dart';
 import '../../features/workout/presentation/rest_timer_cubit.dart';
 import '../../features/workout/presentation/start_workout.dart';
@@ -74,6 +75,9 @@ class AppCapture implements CaptureScreens {
   static const _benchPress = 'ex_barbell_bench_press';
   static const _timeout = Duration(minutes: 2);
 
+  /// The most rest left when the host is asked for the lock screen.
+  static const _restShown = Duration(seconds: 75);
+
   @override
   Future<String> signedInUid() async {
     final state = await _until(sl<AuthCubit>(), (s) => s is Authenticated);
@@ -88,11 +92,13 @@ class AppCapture implements CaptureScreens {
     final settings = sl<SettingsCubit>();
     final loaded = await _until(settings, (s) => s.loaded);
     await settings.update(
-      loaded.settings.copyWith(
-        seenTips: Tip.values.toSet(),
-        muscleHintPlays: muscleHintLimit,
-      ),
+      loaded.settings.copyWith(muscleHintPlays: muscleHintLimit),
     );
+    // A settings update never writes the seen tips.
+    for (final tip in Tip.values) {
+      await settings.tipSeen(tip);
+    }
+    await _until(settings, (s) => s.settings.seenTips.containsAll(Tip.values));
     final entitlement = sl<EntitlementCubit>();
     await _until(entitlement, (s) => s is! EntitlementUnknown);
     if (!entitlement.isActive) {
@@ -133,15 +139,28 @@ class AppCapture implements CaptureScreens {
       case Shot.calendar:
         _router.go(Routes.calendar);
         if (calendarShowsLastMonth(DateTime.now())) {
-          (await _provided<CalendarCubit>()).move(-1);
+          // Its user arriving shows today's month again.
+          final calendar = await _provided<CalendarCubit>();
+          await _until(calendar, (s) => s.status == CalendarStatus.ready);
+          calendar.move(-1);
         }
       case Shot.volume:
         _router.go(Routes.volume);
+        // Last week is whole on every weekday and with either first
+        // weekday, as the figure drawn over this page is.
+        final volume = await _provided<VolumeCubit>();
+        await _until(volume, (s) => s.status == VolumeStatus.ready);
+        volume.previousWeek();
+        await _until(
+          volume,
+          (s) => s.status == VolumeStatus.ready && !s.isThisWeek,
+        );
       case Shot.strength:
         _router.go(Routes.strengthExercise(_benchPress));
-        (await _provided<ExerciseStrengthCubit>()).selectRange(
-          StrengthRange.months6,
-        );
+        // Its user arriving chooses two weeks again.
+        final strength = await _provided<ExerciseStrengthCubit>();
+        await _until(strength, (s) => s.status == ExerciseStrengthStatus.ready);
+        strength.selectRange(StrengthRange.months6);
       case Shot.exerciseBench:
         _router.go(Routes.exercise(_benchPress));
       case Shot.lock:
@@ -175,8 +194,14 @@ class AppCapture implements CaptureScreens {
       await Future<void>.delayed(const Duration(seconds: 1));
       workout.toggleDone((exercise: working.exercise, set: set));
     }
-    final rested = await _until(workout, (s) => s.rest?.after == working);
-    return rested.rest!.endsAt;
+    var rest = (await _until(workout, (s) => s.rest?.after == working)).rest!;
+    // The host captures with under a minute left: nobody waits for the
+    // rest of it.
+    while (rest.endsAt.difference(DateTime.now()) > _restShown) {
+      workout.shortenRest();
+      rest = workout.state.rest!;
+    }
+    return rest.endsAt;
   }
 
   Future<S> _until<S>(BlocBase<S> cubit, bool Function(S) test) async =>

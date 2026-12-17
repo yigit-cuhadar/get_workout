@@ -22,7 +22,7 @@ the header and search image (H-B, S-B). The set, in order:
 | 5 | plan | `plan` | The plan's dark header enlarged |
 | 6 | today | `today` | Today's Recovery card (Premium) |
 | 7 | body | `progress` | The Progress tab's Body card |
-| 8 | lock | `lock` | The rest timer's Live Activity on the lock screen, dark navy wallpaper |
+| 8 | lock | `lock` | The rest timer's Live Activity on a lock screen `compose.py` draws: dark navy wallpaper, the date and 9:41 in the language's own format |
 
 Every store image is free of the DEBUG ribbon. Shot 1 keeps its mistake
 rings: the owner approved that picture, form check is its subject. Every
@@ -46,7 +46,7 @@ English set, es-MX the Spanish, fr-CA the French, pt-PT the Portuguese.
 | `store/screenshots/<lang>/` | The finished screenshots `NN_<screen>.png`, and `feature_graphic.png` for Play |
 | `lib/app/store_capture/` | The app's capture mode, debug builds only, started by the `run` file `capture.sh` leaves in the app's Documents |
 | `tool/store/capture.sh` | The unattended captures: language, launch in capture mode, seed, every shot |
-| `tool/store/simbutton.swift` | The simulator's lock and home buttons for `capture.sh` (Xcode's private SimulatorKit) |
+| `tool/store/simlock.m`, `simlock.plist` | Locks the simulator from inside for `capture.sh` (SpringBoard's private lock service, with the entitlement it asks for) |
 | `tool/store/prep_user.sh`, `tool/seed_demo.dart` | The demo account on getworkout-dev, seeded when the app asks |
 | `tool/store/compose.py` | Captures + captions → finished screenshots (headless Chrome); `--ribbon` checks captures |
 | `tool/store/captions.json` | Caption, subline and pill per app language and screen |
@@ -65,27 +65,37 @@ merged with main:
 
 1. `flutter build ios --simulator --debug`. The debug build serves every
    language: its fake store grants Premium, and only a debug build has the
-   capture mode. Once per simulator: Settings › Wallpaper, a dark navy
-   Color wallpaper.
+   capture mode.
 2. `SIM=<udid> tool/store/capture.sh --install <lang>...` (or `all`): a
    reboot when the language changes, a launch in capture mode (the shots
    asked for go into the app's `Documents/store_capture/run`, which the app
    takes before `runApp`; without it within 20 s the script stops), the seed
-   when the app asks for it (`prep_user.sh`), then each shot, each checked
-   for the DEBUG ribbon. The lock screens follow as a group of their own,
-   every language again: the script presses the simulator's lock button
-   with `tool/store/simbutton.swift` (built once into `build/store/`),
-   captures once the program's real rest is under 1:00 and presses home.
-   Where simbutton fails it says so and waits: lock by hand with Simulator
-   › Device › Lock, then `touch build/store/locked`. Tap Allow on the first
-   lock's Live Activities question, once, before the capture. About 5–6
-   minutes a language. `--shots a,b` takes some shots only.
+   when the app asks for it (`prep_user.sh`, tried three times), then each
+   shot, each checked for the DEBUG ribbon. The lock screens follow as a
+   group of their own, every language again: the app starts today's workout
+   and shortens the rest after its first working set to 75 s or less, the
+   script locks the simulator with `tool/store/simlock.m` (built once into
+   `build/store/`), captures with 55 s of rest left and shuts the simulator
+   down, the only way to unlock it; the next capture boots it. Where simlock
+   fails the script says so and waits: lock by hand (the side button), then
+   `touch build/store/locked`. Four to six minutes a language, by the
+   connection. `--shots a,b` takes some shots only.
+
+   After an install iOS asks about the app's Live Activities on the first
+   two lock screens (Allow, then Always Allow), and a capture taken with the
+   question in view is refused by `compose.py`. So before the languages:
+   `REST_LEFT=12 SIM=<udid> tool/store/capture.sh --shots lock en` twice,
+   tapping the right-hand answer each time in the minute it leaves, then
+   once more without `REST_LEFT`. The answer survives the shutdowns and the
+   language changes.
 3. The bug hunt, the owner's wish: look at every raw capture, not only the
    composed eight: text clipped, overlapping or left in English, wrong
    plurals, dates, numbers or units, a layout not mirrored in ar and he,
    data missing from a card, and any unexpected line in the app's log
-   (`xcrun simctl spawn <udid> log stream --predicate 'process == "Runner"'`
-   beside the run). Each bug found goes into the run's report. A bug is
+   (after the run, on the booted simulator: `xcrun simctl spawn <udid> log
+   show --start '<the run's start>' --predicate 'process == "Runner"'`; a
+   stream beside the run ends at each shutdown). Each bug found goes into
+   the run's report. A bug is
    fixed in a PR of its own from main; once it is merged, merge main into
    this branch, build again and retake the shots it touched. The fix also
    reaches the store build: a new build from main is uploaded with
@@ -109,7 +119,8 @@ of draft and let it merge.
 The seed (`tool/src/demo_seed.dart`) writes eight weeks up to today: a
 workout on every training day, cardio on two rest days a week, nothing
 missed, today planned; the capture mode adds one Apple Health ride two days
-ago (`lib/app/store_capture/capture_health.dart`). A month only fills up as
+ago, the week's rest day the seed leaves without cardio
+(`lib/app/store_capture/capture_health.dart`). A month only fills up as
 its days pass, so in the first half of a month the capture mode shows last
 month, whole (`calendarShowsLastMonth`): any date works, no waiting. Last
 month's list holds its weeks, without today's planned day.
@@ -152,27 +163,14 @@ Separately:
 - `promo_yearly.png` and `promo_monthly.png` are the subscriptions' images,
   already waiting for review.
 
-## Never run yet
+## What has run
 
-Written without a simulator: `capture.sh`, the run file, the seed request,
-the lock step and `simbutton.swift` (it compiles and finds SimulatorKit, but
-has pressed no button yet), Today scrolled so Recovery shows whole, the calendar's two
-cards (`calendar_boxes` in `compose.py` was tuned on a drawing of the page,
-not on a capture), last month on the calendar, the Apple Health ride, the
-DEBUG banner override. `upload.sh` has run only with `--dry-run`, on stand-in
-files. Every capture in git is older and
-shows the ribbon, so `compose.py` refuses them until they are taken again.
-
-The first run, each step looked at before the next:
-
-1. Build, then `capture.sh --install --shots plan,today en`. If the script
-   says the app did not enter capture mode, the installed build is not this
-   branch's debug build. A debug build started by `simctl launch`, without
-   `flutter run`, is itself untried: a white screen that stays is that.
-2. The other shots of en, then `--shots lock en`.
-3. `compose.py en`: the calendar's cards on their sources, its list cut at
-   a divider, no legend under the month.
-4. de (long words), ar (right to left), ja (a third script), then `all`.
+On the iPhone 17 simulator (iOS 27.0, Xcode 27.1), 2026-12-17: the whole
+capture and `compose.py` for en, de, ar and ja. Not yet: `capture.sh all`,
+he, last month on the calendar (a day before the 15th), and `upload.sh`
+without `--dry-run` (it has run only with `--dry-run`, on stand-in files).
+The captures in git of the languages not taken again are older and show the
+ribbon, so `compose.py` refuses them.
 
 ## Traps
 
@@ -181,10 +179,25 @@ The first run, each step looked at before the next:
   cardio mark on the month.
 - The ribbon check counts the ribbon's red in the top right 220x220 of a
   capture; a red status bar icon there would trip it.
-- The seed builds its week from today's weekday and leaves two days ago free
-  of cardio for the ride; shot 3's body (`tool/store/render_volume_test.dart`)
-  holds the sets of one past week, so redraw it if the seed's program
-  changes.
+- The seed builds its week from today's weekday: Upper 1 yesterday (Recovery
+  reads the last three days, so an older last workout leaves the card all
+  green), today's Lower 1 planned. Shot 3's body
+  (`tool/store/render_volume_test.dart`) holds the sets of one past week,
+  so redraw it if the seed's program changes; the capture mode shows last
+  week on that page, whole on every weekday.
+- The Recovery card's colours fade through the day: a capture in the
+  evening shows less red than one in the morning.
+- `simctl io screenshot` cannot replace a file git wrote (NSCocoaErrorDomain
+  513); `capture.sh` deletes the old capture first.
+- Xcode's HID client (idb's way to press buttons) reaches no button on
+  Xcode 27, and the simulator has no wallpaper setting; hence simlock and
+  the drawn lock screen. The drawn date and time come from Chrome's `Intl`,
+  not from iOS: compare them with the raw `lock.png` in a new language.
+  Arabic's is drawn in the Gregorian calendar; the simulator's own shows
+  the Hijri date.
+- Headless Chrome can end in an error after it wrote the picture (its
+  teardown watchdog, while the simulator keeps the machine busy);
+  `compose.py` goes by the file.
 - A device check of another app takes the simulator: wait for it, never run
   two.
 - `design/canvas/store-screenshots-redesign.html` draws the calendar with a

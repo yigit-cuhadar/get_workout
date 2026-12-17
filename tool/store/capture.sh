@@ -12,12 +12,14 @@
 #
 # One guest serves every language: the first run starts it, later ones
 # reseed it. The lock screens are a group of their own, after every other
-# shot of every language: at each the script presses the simulator's lock
-# button (tool/store/simbutton.swift, Xcode's private SimulatorKit), captures
-# once the rest timer is under a minute and presses home to unlock. Where
-# simbutton fails it waits instead: lock by hand (Simulator › Device › Lock),
-# then create build/store/locked. The first lock after an install asks to
-# allow the app's Live Activities: tap Allow once, before the capture.
+# shot of every language: at each the script locks the simulator
+# (tool/store/simlock.m, SpringBoard's private lock service), captures once
+# the rest timer is under a minute and shuts the simulator down, as only a
+# restart unlocks it; the next capture boots it. Where simlock fails it
+# waits instead: lock by hand (the side button), then create
+# build/store/locked. The first lock after an install asks to allow the
+# app's Live Activities: take one language's lock with REST_LEFT=15 and tap
+# Allow before its capture (workflow/store-screenshots.md).
 set -uo pipefail
 
 SIM=${SIM:?set SIM to the simulator UDID (LOCAL.md)}
@@ -26,18 +28,18 @@ ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 # Shot's order and file names in lib/app/store_capture/store_capture.dart.
 SHOTS="plan today progress calendar volume strength exercise_bench lock"
 ALL_LANGS="en tr es de fr pt it ja ko zh-Hant pl nl ar he id vi th sv da nb cs ro uk hu zh-Hans ru ca hr sk el fi hi ms"
-# The lock screen is captured with this much rest left: under a minute,
-# above it the countdown shows "M:--".
-REST_LEFT=55
+# The lock screen is captured with this many seconds of rest left. Less of
+# it leaves time to tap Allow on the first lock after an install.
+REST_LEFT=${REST_LEFT:-55}
 LOCKED=$ROOT/build/store/locked
-BUTTON=$ROOT/build/store/simbutton
+LOCK=$ROOT/build/store/simlock
 # Seconds to wait for the app's next request: a debug start, or a seed.
 WAIT=300
 # Seconds for the app to take its run file: only a debug build of the
 # capture mode does.
 START=20
 
-usage() { sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+usage() { sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 
 locale_of() {
   case $1 in
@@ -103,29 +105,40 @@ next_request() {
   return 1
 }
 
-# press lock|home: the simulator's button through simbutton, built once.
-press() {
-  if [[ ! -x $BUTTON ]]; then
-    mkdir -p "$(dirname "$BUTTON")"
-    xcrun swiftc -O "$ROOT/tool/store/simbutton.swift" -o "$BUTTON" >/dev/null 2>&1
+# The simulator locked by simlock, built once for an Apple silicon Mac.
+lock() {
+  if [[ ! -x $LOCK ]]; then
+    mkdir -p "$(dirname "$LOCK")"
+    xcrun -sdk iphonesimulator clang -arch arm64 -mios-simulator-version-min=18.0 \
+      -fobjc-arc "$ROOT/tool/store/simlock.m" -o "$LOCK" -framework Foundation \
+      -Wl,-sectcreate,__TEXT,__entitlements,"$ROOT/tool/store/simlock.plist" \
+      >/dev/null 2>&1 && codesign -f -s - "$LOCK" >/dev/null 2>&1
   fi
-  [[ -x $BUTTON ]] && "$BUTTON" "$SIM" "$1" >/dev/null 2>&1
+  [[ -x $LOCK ]] && xcrun simctl spawn "$SIM" "$LOCK" >/dev/null 2>&1
+}
+
+# shoot <file>: the simulator's screen into <file>. An older capture goes
+# first: simctl cannot replace a file git wrote (NSCocoaErrorDomain 513).
+shoot() {
+  local said
+  rm -f "$1"
+  said=$(xcrun simctl io "$SIM" screenshot "$1" 2>&1) || { echo "$said" >&2; return 1; }
 }
 
 # The lock screen, once it is locked and the rest is under a minute.
 lock_shot() {
   local out=$1 left
-  if ! press lock; then
+  if ! lock; then
     mkdir -p "$(dirname "$LOCKED")" && rm -f "$LOCKED"
-    echo "$lang: lock the simulator now (Simulator › Device › Lock), then: touch $LOCKED"
+    echo "$lang: lock the simulator now (its side button), then: touch $LOCKED"
     until [[ -e $LOCKED ]]; do sleep 1; done
     rm -f "$LOCKED"
   fi
   left=$(($(cat "$dir/rest_end") - $(date +%s)))
   ((left > 5)) || { echo "$lang: the rest ran out before the lock" >&2; return 1; }
   ((left > REST_LEFT)) && sleep $((left - REST_LEFT))
-  xcrun simctl io "$SIM" screenshot "$out/lock.png" >/dev/null 2>&1 || return 1
-  press home || echo "$lang: unlock the simulator by hand (Simulator › Device › Home)"
+  shoot "$out/lock.png" || return 1
+  xcrun simctl shutdown "$SIM"
 }
 
 # capture <lang> <shots>: one launch in capture mode taking <shots>.
@@ -151,10 +164,16 @@ capture() {
     name=$(next_request) || { echo "$lang: no request from the app" >&2; return 1; }
     case $name in
       error*) echo "$lang: the app stopped: ${name#error }" >&2; return 1 ;;
-      seed) "$ROOT/tool/store/prep_user.sh" "$(cat "$dir/uid")" || return 1 ;;
+      seed)
+        # A dropped connection stops the seed; it starts over from its deletes.
+        for ((i = 0; i < 3; i++)); do
+          "$ROOT/tool/store/prep_user.sh" "$(cat "$dir/uid")" && break
+        done
+        ((i < 3)) || return 1
+        ;;
       lock) lock_shot "$out" || return 1 ;;
       *)
-        xcrun simctl io "$SIM" screenshot "$out/$name.png" >/dev/null 2>&1 || return 1
+        shoot "$out/$name.png" || return 1
         python3 "$ROOT/tool/store/compose.py" --ribbon "$out/$name.png" ||
           { rm -f "$out/$name.png"; return 1; }
         ;;

@@ -52,6 +52,8 @@ void main() {
     catalogue: content.catalogue,
   );
   final seed = seedOn(today);
+  // The first Upper 1: it opens with the bench press.
+  final firstUpper = seed.workouts.firstWhere((w) => w.dayIndex == 0);
 
   List<(Workout, WorkoutExercise)> sessionsOf(DemoSeed seed, String id) => [
     for (final w in seed.workouts)
@@ -61,7 +63,7 @@ void main() {
 
   group('dates', () {
     test('about 30 sessions over eight weeks on the training days, '
-        'the last 3 days ago, on any weekday', () {
+        'the last yesterday, on any weekday', () {
       for (var d = 0; d < 7; d++) {
         final day = today.addDays(d);
         final s = seedOn(day);
@@ -69,7 +71,7 @@ void main() {
         final first = CalendarDate.of(s.workouts.first.startedAt);
         final last = CalendarDate.of(s.workouts.last.startedAt);
         expect(day.daysSince(first), inInclusiveRange(52, 56));
-        expect(day.daysSince(last), 3);
+        expect(day.daysSince(last), 1);
         for (final w in s.workouts) {
           final date = CalendarDate.of(w.startedAt);
           expect(demoSchedule(day)[date.weekday], w.dayIndex);
@@ -83,7 +85,7 @@ void main() {
       }
     });
 
-    test('the next day is today, the first day, in week 9 of 10, on any '
+    test('the next day is today, the second day, in week 9 of 10, on any '
         'weekday', () {
       for (var d = 0; d < 7; d++) {
         final day = today.addDays(d);
@@ -92,7 +94,7 @@ void main() {
         expect(active.programId, demoProgramId);
         expect(active.schedule, demoSchedule(day));
         expect(active.nextDate, day);
-        expect(active.nextDayIndex, 0);
+        expect(active.nextDayIndex, 1);
         final schedule = ProgramSchedule(
           active,
           dayCount: s.program.days.length,
@@ -127,7 +129,7 @@ void main() {
         expect(e.weightKg, isNotNull);
         expect(e.measurements.keys, containsAll(bodyFatMeasurements(Sex.male)));
       }
-      expect(seed.cardio, hasLength(15));
+      expect(seed.cardio, hasLength(16));
       for (final c in seed.cardio) {
         final date = CalendarDate.of(c.date);
         expect(demoSchedule(today).containsKey(date.weekday), isFalse);
@@ -152,7 +154,7 @@ void main() {
           program: s.program,
         );
         final schedule = demoSchedule(day);
-        final restDay = day.addDays(6).weekday;
+        final restDay = day.addDays(-healthRideDaysAgo).weekday;
         for (
           var date = range.from;
           date.isBefore(day);
@@ -162,8 +164,7 @@ void main() {
             calendarMarks(entries[date] ?? const []),
             schedule.containsKey(date.weekday)
                 ? [CalendarMark.workout]
-                : date.weekday == restDay ||
-                      day.daysSince(date) == healthRideDaysAgo
+                : date.weekday == restDay
                 ? isEmpty
                 : [CalendarMark.cardio],
             reason: '$date on $day',
@@ -256,7 +257,7 @@ void main() {
 
     test('the first two lifts of a day are warmed up at the suggested '
         'weights, the others not', () {
-      final w = seed.workouts.first;
+      final w = firstUpper;
       final bench = w.exercises.first;
       expect(
         [
@@ -417,9 +418,9 @@ void main() {
     };
 
     // Another workout of the user's own, with a heavier bench press.
-    final own = seed.workouts.first.copyWith(
+    final own = firstUpper.copyWith(
       exercises: [
-        seed.workouts.first.exercises.first.copyWith(
+        firstUpper.exercises.first.copyWith(
           sets: [const WorkoutSet(weightKg: 100, reps: 3, done: true)],
         ),
       ],

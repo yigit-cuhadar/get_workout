@@ -203,8 +203,9 @@ Everything still open, each item once; an item goes when done.
 - **1.1.0's store content**:
   - Screenshots: the redesigned set of eight is drawn and picked on branch
     `store-shots-redesign` (its `workflow/store-screenshots.md` has the steps,
-    its `design/decisions.md` the picks). Left: run the capture on the
-    simulator, never tried yet, in every app language, looking for app bugs in
+    its `design/decisions.md` the picks). The capture runs on the
+    simulator; en, de, ar and ja are taken. Left: every app language
+    (`capture.sh all`), looking for app bugs in
     every raw capture (the owner's wish); compose, look, merge, upload with
     `tool/store/upload.sh`. Any date works: in the first half of a month the
     calendar shot shows last month.

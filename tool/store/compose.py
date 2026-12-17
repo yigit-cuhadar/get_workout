@@ -32,7 +32,8 @@ ORDER = ['benchm', 'strength', 'sets', 'calendar', 'plan', 'today', 'body', 'loc
 # capture: the file in CAPS. card: where the enlarged card's source is, as
 # ('find', anchor y) for a white card found around that row, ('plan',) for the
 # plan page's dark header, ('month',) and ('week',) for the calendar's month
-# and this week's list, or a fixed box; width: the card's width on the
+# and this week's list, ('activity',) for the lock screen's Live Activity, or
+# a fixed box; width: the card's width on the
 # stage; cards: several such cards, top to bottom; figs: (figure, left, top,
 # height) on the stage, drawn over the phone.
 SCREENS = {
@@ -45,7 +46,7 @@ SCREENS = {
                  style='outline:1px solid rgba(255,255,255,.16);outline-offset:-1px'),
     'today': dict(capture='today', card=('find', 950), width=350, premium=True),
     'body': dict(capture='progress', card=('find', 408), width=330),
-    'lock': dict(capture='lock', full=True, card=[35, 947, 686, 1214], width=350, radius=36),
+    'lock': dict(capture='lock', full=True, card=('activity',), width=350, radius=40),
 }
 
 # Headlines whose breaks the owner approved; the others are balanced, so no
@@ -53,6 +54,9 @@ SCREENS = {
 OWN_BREAKS = {'benchm', 'strength', 'sets'}
 RTL = {'ar', 'he'}
 HTML_LANG = {'pt': 'pt-BR', 'zh-Hant': 'zh-Hant-TW', 'zh-Hans': 'zh-Hans-CN'}
+# The lock screen's date and time are formatted in the capture's locale
+# (capture.sh's locale_of) where the language alone formats otherwise.
+DATE_LANG = {'ar': 'ar-SA-u-nu-latn-ca-gregory'}
 # Fonts for the scripts Geist lacks; Geist keeps the Latin parts (3D, 1RM, digits).
 SCRIPT_FONT = {
     'ja': '"Hiragino Sans"', 'ko': '"Apple SD Gothic Neo"',
@@ -166,7 +170,13 @@ def calendar_boxes(im):
             break
     if month is None:
         raise SystemExit('no month card')
-    rows = bands(*month, ink)
+    rows = []
+    for row in bands(*month, ink):
+        # A planned day's dashes leave a row or two bare inside its circle.
+        if rows and row[0] - rows[-1][1] <= 4:
+            rows[-1] = rows[-1][0], row[1]
+        else:
+            rows.append(row)
     weeks = [b for b in rows if b[1] - b[0] >= 40]  # day circles; the legend is short
     after = [b for b in rows if b[0] > weeks[-1][1]]
     cut = (weeks[-1][1] + after[0][0]) // 2 if after else month[1] + 8
@@ -193,6 +203,21 @@ def plan_header(im):
     px = im.load()
     end = max(i for i in range(im.height * 2 // 3) if sum(px[12, i]) < 300) + 1
     return [0, 0, 720, end]
+
+
+def activity(im):
+    """The lock screen's Live Activity with its rim: the rows dark from side
+    to side, which the wallpaper's never are. The system insets it the same
+    in every language."""
+    px, h = im.load(), im.height
+    dark = lambda y: all(max(px[x, y]) < 52 for x in (60, 200, 360, 520, 660))
+    runs = [b for b in bands(h // 2, h - 40, dark) if b[1] - b[0] > 12]
+    if not runs:
+        raise SystemExit('no Live Activity on the lock screen')
+    top, bottom = runs[0][0] - 2, runs[-1][1] + 3
+    if bottom - top > 400:
+        raise SystemExit('the lock screen asks to allow Live Activities: tap Allow and capture it again')
+    return [24, top, 696, bottom]
 
 
 def screen_image(caps, work, scr, spec):
@@ -231,10 +256,29 @@ ICONS = ('<svg width="{w:.2f}" height="{h:.2f}" viewBox="0 0 50 10" fill="curren
          '<rect x="37.6" y="2.6" width="8.8" height="4.8" rx="1.2"/><rect x="48.6" y="3.6" width="1.2" height="2.8" rx=".5"/></svg>')
 
 
-def phone(g, src, top, spec, rtl):
-    if spec.get('full'):  # the lock screen keeps the system's own status bar
-        inner = f'<img class="s" src="file://{src}" style="top:0">'
-        fill = '#000'
+def lock_screen(g, src, box, lang):
+    """A lock screen drawn here, on a dark wallpaper the simulator cannot
+    be given: the date and the time of the status bar's override in the
+    language's own format, and the capture's Live Activity in its place."""
+    k, (cx, cy, cx2, cy2) = g['ks'], box
+    text = 'position:absolute;left:0;right:0;text-align:center;font-family:-apple-system,sans-serif'
+    return (f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,#3A4860 0%,#1E2735 52%,#10151D 100%)"></div>'
+            f'<div id="date" style="{text};top:{172 * k}px;font-weight:600;font-size:{36 * k}px;line-height:1;color:rgba(255,255,255,.86)"></div>'
+            f'<div id="time" style="{text};top:{194 * k}px;font-weight:500;font-size:{214 * k}px;line-height:1;letter-spacing:-.01em;'
+            f'color:rgba(255,255,255,.9);transform:scaleX(.9)"></div>'
+            f'<script>const at=new Date(2000,0,1,9,41),tag="{DATE_LANG.get(lang, HTML_LANG.get(lang, lang))}";'
+            f'date.textContent=new Intl.DateTimeFormat(tag,{{weekday:"short",month:"short",day:"numeric"}}).format(at)'
+            f'.replace(/[,،]/g,"");'  # as iOS writes it: "Sat Jan 1", "Sa. 1. Jan."
+            f'time.textContent=new Intl.DateTimeFormat(tag,{{timeStyle:"short"}}).formatToParts(at)'
+            f'.filter(p=>p.type!="dayPeriod").map(p=>p.value).join("").trim();</script>'
+            f'<div style="position:absolute;left:{cx * k}px;top:{(cy + SB_720) * k}px;width:{(cx2 - cx) * k}px;height:{(cy2 - cy) * k}px;'
+            f'border-radius:{40 * k}px;background:url(file://{src}) {-cx * k}px {-(cy + SB_720) * k}px/{720 * k}px auto no-repeat"></div>')
+
+
+def phone(g, src, top, spec, rtl, lock=''):
+    if spec.get('full'):
+        inner = lock
+        fill = '#1d2431'
     else:
         ink = '#fff' if spec.get('dark') else '#111'
         bar = (f'<div class="sb" style="height:{g["sbh"]}px;background:{top};color:{ink};font-size:{g["sw"] * .042}px;'
@@ -278,7 +322,6 @@ def stage(lang, scr, caps, work, caption, overrides):
         x = 390 - x - w
     g = geometry(x, y, w)
     src, top = screen_image(caps, work, scr, spec)
-    html += phone(g, src, top, spec, rtl)
     tops = [g['y']]
     cards = spec.get('cards') or ([spec] if 'card' in spec else [])
     im720 = to720(load(caps, spec['capture'])) if cards else None
@@ -294,7 +337,10 @@ def stage(lang, scr, caps, work, caption, overrides):
             box, extra = find_card(im720, box[1])
         elif box[0] in ('month', 'week'):
             box = calendar_boxes(im720)[box[0] == 'week']
+        elif box[0] == 'activity':
+            box = activity(im720)
         found.append((box, extra, {**spec, **c}))
+    html += phone(g, src, top, spec, rtl, lock_screen(g, src, found[0][0], lang) if spec.get('full') else '')
     # Cards a step narrower until each clears the one above it.
     for shrink in [1 - i / 100 for i in range(0, 16)]:
         made = [card(g, src, box, extra, {**c, 'width': c['width'] * shrink}) for box, extra, c in found]
@@ -354,16 +400,23 @@ def page(lang, body):
 
 
 def shoot(html_path, png, w, h, work):
+    if os.path.exists(png):
+        os.remove(png)
+    # No check of how Chrome ends: on a busy machine its teardown watchdog
+    # fails it after the picture is written. The file tells.
     subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
                     f'--user-data-dir={work}/chrome', '--force-device-scale-factor=1', f'--window-size={w},{h}',
-                    f'--screenshot={png}', f'file://{html_path}'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                   check=True)
+                    f'--screenshot={png}', f'file://{html_path}'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if not os.path.exists(png):
+        raise SystemExit(f'Chrome wrote no {png}')
     im = Image.open(png)
     if im.size != (w, h) or im.mode != 'RGB':
         im.convert('RGB').crop((0, 0, w, h)).save(png)
 
 
 def main(lang, only):
+    if unknown := set(only) - set(ORDER):
+        raise SystemExit(f'No screen {", ".join(sorted(unknown))}: {" ".join(ORDER)}')
     caps = os.environ.get('CAPS') or f'{APP}/store/screenshots/captures/{lang}'
     out = os.environ.get('OUT') or f'{APP}/store/screenshots/{lang}'
     work = f'{APP}/build/store/work/{lang}'

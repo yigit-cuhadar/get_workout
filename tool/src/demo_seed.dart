@@ -36,10 +36,12 @@ const sourceProgramId = 'pr_upper_lower_4_day';
 const demoProgramId = '${demoPrefix}upper_lower_4_day';
 
 /// The training weekdays with their days, counted from [today]'s: Upper 1
-/// today, Lower 1 the day after, Upper 2 and Lower 2 three and four days
-/// after, so whatever the weekday, Today shows a training day.
+/// the day before, Lower 1 today, Upper 2 and Lower 2 two and three days
+/// after. So whatever the weekday, Today shows a training day and Recovery
+/// yesterday's workout: a set's fatigue is gone after three days
+/// (`RecoveryRules.window`).
 Map<int, int> demoSchedule(CalendarDate today) => {
-  for (final (day, offset) in const [0, 1, 3, 4].indexed)
+  for (final (day, offset) in const [-1, 0, 2, 3].indexed)
     today.addDays(offset).weekday: day,
 };
 
@@ -47,7 +49,7 @@ Map<int, int> demoSchedule(CalendarDate today) => {
 const demoDays = 56;
 
 /// Program sessions left out, by position, so the history is not perfect:
-/// an Upper 2 and a Lower 1 of the first two weeks, before the dates any
+/// a Lower 2 and an Upper 2 of the first two weeks, before the dates any
 /// month showing today can hold, so this month's calendar has none.
 const skippedSessions = {2, 5};
 
@@ -463,22 +465,23 @@ List<BodyEntry> bodyEntries({
   ];
 }
 
-/// Days before today left free of cardio: the store capture's Apple Health
-/// ride (`lib/app/store_capture/capture_health.dart`) is on it.
+/// Days before today to the week's rest day without cardio: the store
+/// capture's Apple Health ride (`lib/app/store_capture/capture_health.dart`)
+/// is on the latest one.
 const healthRideDaysAgo = 2;
 
 /// A session on each rest day two and five days after a week's Upper 1
-/// ([demoSchedule]) over the [demoDays] before [today], but the one
-/// [healthRideDaysAgo]; walks, rides and runs in turn.
+/// ([demoSchedule]) over the [demoDays] before [today]; walks, rides and
+/// runs in turn.
 List<CardioSession> cardioSessions(CalendarDate today) {
-  final restDays = {today.addDays(2).weekday, today.addDays(5).weekday};
+  final restDays = {today.addDays(1).weekday, today.addDays(4).weekday};
   final dates = [
     for (var d = demoDays; d >= 1; d--)
       if (today.addDays(-d) case final date
-          when d != healthRideDaysAgo && restDays.contains(date.weekday))
+          when restDays.contains(date.weekday))
         date,
   ];
-  final lateDay = today.addDays(5).weekday;
+  final lateDay = today.addDays(4).weekday;
   const kinds = [
     (CardioType.treadmillWalk, 35, 3.2, 270, 118, 8.0),
     (CardioType.stationaryBike, 30, 12.4, 260, 126, null),
