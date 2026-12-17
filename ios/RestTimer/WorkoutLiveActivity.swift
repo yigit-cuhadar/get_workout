@@ -364,12 +364,13 @@ struct SetDots: View {
 
 /// A set as the app names it, "Next: Bench Press · set 2 of 3", on one
 /// line: a long exercise name ends with "…", the part from the last " · "
-/// on is never cut.
+/// (Japanese "・") on is never cut.
 struct SetLine: View {
   let line: String
 
   var body: some View {
-    if let split = line.range(of: " · ", options: .backwards) {
+    if let split = line.range(of: " · ", options: .backwards)
+      ?? line.range(of: "・", options: .backwards) {
       HStack(spacing: 0) {
         Text(line[..<split.lowerBound]).lineLimit(1)
         Text(line[split.lowerBound...]).lineLimit(1).fixedSize()

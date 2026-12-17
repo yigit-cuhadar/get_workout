@@ -126,8 +126,7 @@ extension WorkoutText on AppLocalizations {
         _lockScreenSetName(exercise.sets, stopwatch.set.set),
         if (stopwatch.unilateral) stopwatchSideText(stopwatch.side),
         ?stopwatchGoalText(exercise),
-        // The native lock screen's line keeps its own separator.
-      ].join(' · '),
+      ].join(partSeparator),
       goalTitle: stopwatchGoalReached,
       goalBody: setToDo(exercise, stopwatch.set.set),
     );
@@ -550,11 +549,6 @@ extension WorkoutText on AppLocalizations {
       if (type.isDurationBased) seconds == null ? '' : programSeconds(seconds),
     ];
   }
-
-  /// The effort of [set] on [scale] and its note, e.g. `Hard · last rep
-  /// slow`; empty without either.
-  String setRemark(WorkoutSet set, EffortScale scale) =>
-      [?effortText(set, scale), ?set.note].join(partSeparator);
 
   /// Today's target of an exercise of [type], e.g. `Today: 85 kg × 6–8`,
   /// `Today: 9 reps` or `Today: 50 s`.
