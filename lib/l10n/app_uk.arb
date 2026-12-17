@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{на місяць} one{кожен {count} місяць} few{кожні {count} місяці} many{кожні {count} місяців} other{кожні {count} місяця}}",
   "everyYears": "{count, plural, =1{на рік} one{кожен {count} рік} few{кожні {count} роки} many{кожні {count} років} other{кожні {count} року}}",
   "paywallIntroTerms": "{offer}, потім {price}. Поновлюється автоматично; скасувати можна будь-коли в налаштуваннях магазину.",
-  "paywallWinBackTag": "З поверненням · {offer}",
+  "paywallWelcomeBack": "З поверненням",
   "paywallStartWinBack": "Почати безкоштовний {unit, select, day{день} week{тиждень} month{місяць} year{рік} other{період}}",
   "paywallSubscribe": "Підписатися",
   "paywallBuy": "Купити",

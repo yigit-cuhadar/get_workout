@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{ανά μήνα} other{κάθε {count} μήνες}}",
   "everyYears": "{count, plural, =1{ανά έτος} other{κάθε {count} έτη}}",
   "paywallIntroTerms": "{offer}, μετά {price}. Ανανεώνεται αυτόματα. Ακύρωσε όποτε θέλεις στις ρυθμίσεις του καταστήματος.",
-  "paywallWinBackTag": "Καλώς ήρθες ξανά · {offer}",
+  "paywallWelcomeBack": "Καλώς ήρθες ξανά",
   "paywallStartWinBack": "Ξεκίνα δωρεάν {unit, select, day{ημέρα} week{εβδομάδα} month{μήνα} year{έτος} other{περίοδο}}",
   "paywallSubscribe": "Εγγραφή",
   "paywallBuy": "Αγορά",

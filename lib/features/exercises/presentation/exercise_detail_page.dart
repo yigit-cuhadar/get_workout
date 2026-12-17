@@ -28,6 +28,7 @@ import 'exercise_motion_cubit.dart';
 import 'favorites_cubit.dart';
 import 'vocabulary_labels.dart';
 import 'widgets/exercise_motion_view.dart';
+import 'widgets/stage_switch.dart';
 import 'widgets/exercise_stage.dart';
 import 'widgets/exercise_tile.dart';
 import 'widgets/playing_mistake.dart';
@@ -1046,18 +1047,9 @@ class _HeroState extends State<_Hero> {
       secondary: secondary,
       overlays: [
         if (ready != null)
-          PositionedDirectional(
-            top: Gap.sm,
-            start: Gap.md,
-            width: 200,
-            child: ForgeSegmentedControl<bool>(
-              segments: [
-                ForgeSegment(value: true, label: l10n.motionTab),
-                ForgeSegment(value: false, label: l10n.musclesTab),
-              ],
-              selected: _moving,
-              onChanged: (moving) => setState(() => _moving = moving),
-            ),
+          StageSwitch(
+            moving: _moving,
+            onChanged: (moving) => setState(() => _moving = moving),
           ),
         if (ready != null && _moving && ready.selected != 0)
           Positioned(

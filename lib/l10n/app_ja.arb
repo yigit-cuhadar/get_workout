@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{毎月} other{{count}か月ごとに}}",
   "everyYears": "{count, plural, =1{毎年} other{{count}年ごとに}}",
   "paywallIntroTerms": "{offer}、その後{price}。自動更新されます。ストアの設定からいつでも解約できます。",
-  "paywallWinBackTag": "おかえりなさい・{offer}",
+  "paywallWelcomeBack": "おかえりなさい",
   "paywallStartWinBack": "無料の{unit, select, day{1日} week{1週間} month{1か月} year{1年} other{期間}}を開始",
   "paywallSubscribe": "登録する",
   "paywallBuy": "購入する",

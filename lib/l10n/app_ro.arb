@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{pe lună} one{pe lună} few{la fiecare {count} luni} other{la fiecare {count} de luni}}",
   "everyYears": "{count, plural, =1{pe an} one{pe an} few{la fiecare {count} ani} other{la fiecare {count} de ani}}",
   "paywallIntroTerms": "{offer}, apoi {price}. Se reînnoiește automat; anulezi oricând din setările magazinului.",
-  "paywallWinBackTag": "Bine ai revenit · {offer}",
+  "paywallWelcomeBack": "Bine ai revenit",
   "paywallStartWinBack": "Începe {unit, select, day{ziua gratuită} week{săptămâna gratuită} month{luna gratuită} year{anul gratuit} other{perioada gratuită}}",
   "paywallSubscribe": "Abonează-te",
   "paywallBuy": "Cumpără",

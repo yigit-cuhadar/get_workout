@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{mỗi tháng} other{mỗi {count} tháng}}",
   "everyYears": "{count, plural, =1{mỗi năm} other{mỗi {count} năm}}",
   "paywallIntroTerms": "{offer}, sau đó {price}. Tự động gia hạn; hủy bất cứ lúc nào trong cài đặt cửa hàng.",
-  "paywallWinBackTag": "Chào mừng trở lại · {offer}",
+  "paywallWelcomeBack": "Chào mừng trở lại",
   "paywallStartWinBack": "Bắt đầu {unit, select, day{ngày} week{tuần} month{tháng} year{năm} other{giai đoạn}} miễn phí",
   "paywallSubscribe": "Đăng ký",
   "paywallBuy": "Mua",

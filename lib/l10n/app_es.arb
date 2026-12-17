@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{al mes} other{cada {count} meses}}",
   "everyYears": "{count, plural, =1{al año} other{cada {count} años}}",
   "paywallIntroTerms": "{offer}, luego {price}. Se renueva automáticamente; cancela cuando quieras en los ajustes de tu tienda.",
-  "paywallWinBackTag": "Bienvenido de nuevo · {offer}",
+  "paywallWelcomeBack": "Bienvenido de nuevo",
   "paywallStartWinBack": "Empezar {unit, select, day{día} week{semana} month{mes} year{año} other{periodo}} gratis",
   "paywallSubscribe": "Suscribirse",
   "paywallBuy": "Comprar",

@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{לחודש} other{כל {count} חודשים}}",
   "everyYears": "{count, plural, =1{לשנה} other{כל {count} שנים}}",
   "paywallIntroTerms": "{offer}, ואחר כך {price}. מתחדש אוטומטית; אפשר לבטל בכל עת בהגדרות החנות.",
-  "paywallWinBackTag": "ברוך שובך · {offer}",
+  "paywallWelcomeBack": "ברוך שובך",
   "paywallStartWinBack": "התחלת {unit, select, day{יום} week{שבוע} month{חודש} year{שנה} other{תקופה}} חינם",
   "paywallSubscribe": "הרשמה למינוי",
   "paywallBuy": "רכישה",

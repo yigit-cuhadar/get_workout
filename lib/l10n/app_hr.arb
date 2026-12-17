@@ -1205,7 +1205,7 @@
   "everyMonths": "{count, plural, =1{mjesečno} one{svaki {count} mjesec} few{svaka {count} mjeseca} other{svakih {count} mjeseci}}",
   "everyYears": "{count, plural, =1{godišnje} one{svaku {count} godinu} few{svake {count} godine} other{svakih {count} godina}}",
   "paywallIntroTerms": "{offer}, zatim {price}. Obnavlja se automatski; otkaži bilo kada u postavkama trgovine.",
-  "paywallWinBackTag": "Lijepo te opet vidjeti · {offer}",
+  "paywallWelcomeBack": "Lijepo te opet vidjeti",
   "paywallStartWinBack": "{unit, select, day{Započni besplatni dan} week{Započni besplatni tjedan} month{Započni besplatni mjesec} year{Započni besplatnu godinu} other{Započni besplatno razdoblje}}",
   "paywallSubscribe": "Pretplati se",
   "paywallBuy": "Kupi",
