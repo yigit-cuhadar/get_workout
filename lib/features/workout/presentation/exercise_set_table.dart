@@ -87,7 +87,7 @@ class ExerciseSetTable extends StatelessWidget {
         if (exercise.sets.where((s) => s.type == SetType.warmup).length
             case final warmups when warmups > 0)
           l10n.historyWarmupCount(warmups),
-      ].join(' · '),
+      ].join(l10n.partSeparator),
       open: open,
       onToggle: onToggle,
       rows: [

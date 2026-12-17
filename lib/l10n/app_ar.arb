@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "البروتين والدهون وحدهما يتجاوزان هدف السعرات هذا. خفضهما أو ارفع السعرات.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": "، ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "لا برامج بعد. ابدأ ببرنامج جاهز أو أنشئ برنامجك.",
   "programsLoadFailed": "تعذر تحميل برامجك",

@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Pelkkä proteiini ja rasva ylittävät tämän kaloritavoitteen. Laske niitä tai nosta kaloreita.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Ei vielä ohjelmia. Aloita valmiista tai tee omasi.",
   "programsLoadFailed": "Ohjelmien lataus epäonnistui",

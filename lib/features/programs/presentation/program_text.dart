@@ -43,7 +43,9 @@ extension ProgramText on AppLocalizations {
     final work = duration != null ? programSeconds(duration) : itemReps(item);
     final target = item.targetKg;
     final sets = programSetsTimes(item.sets, work);
-    return target == null ? sets : '$sets · ${liftedWeightText(target, unit)}';
+    return target == null
+        ? sets
+        : '$sets$partSeparator${liftedWeightText(target, unit)}';
   }
 
   /// The reps of [item]: `8` or `6–8`.

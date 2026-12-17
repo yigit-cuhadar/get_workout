@@ -158,7 +158,7 @@ class SetBar extends StatelessWidget {
             exercise,
             exercise.sets[ref.set],
             unit,
-          ).join(' · '),
+          ).join(l10n.partSeparator),
           controls: controls!,
           onOptions: () => showForgeBottomSheet<void>(
             context: context,
@@ -253,7 +253,7 @@ class SetBar extends StatelessWidget {
       description: set.type == SetType.warmup
           ? l10n.setTypeHint(set.type)
           : null,
-      details: [if (details.isNotEmpty) details.join(' · ')],
+      details: [if (details.isNotEmpty) details.join(l10n.partSeparator)],
       labels: SetPanelLabels(
         log: l10n.workoutLogSet,
         done: l10n.setPanelDone,

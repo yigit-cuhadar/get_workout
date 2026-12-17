@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Только белки и жиры уже превышают эту калорийность. Уменьши их или добавь калорий.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Программ пока нет. Начни с готовой или собери свою.",
   "programsLoadFailed": "Не удалось загрузить программы",

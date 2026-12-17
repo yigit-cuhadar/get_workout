@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Samo białko i tłuszcze przekraczają ten cel kaloryczny. Zmniejsz je lub zwiększ kalorie.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Brak planów. Zacznij od gotowego lub stwórz własny.",
   "programsLoadFailed": "Nie udało się wczytać planów",

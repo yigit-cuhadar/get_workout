@@ -445,7 +445,7 @@ class _Band extends StatelessWidget {
       return FeaturedCard(
         form: FeaturedCardForm.band,
         eyebrow: l10n.programStateInactive,
-        title: size.join(' · '),
+        title: size.join(l10n.partSeparator),
         locked: locked,
         note: note,
         action: FeaturedAction(
@@ -464,7 +464,7 @@ class _Band extends StatelessWidget {
     if (list.finished) {
       return FeaturedCard(
         form: FeaturedCardForm.band,
-        eyebrow: [...size, weekdays].join(' · '),
+        eyebrow: [...size, weekdays].join(l10n.partSeparator),
         title: l10n.programFinished,
         locked: locked,
         note: note,
@@ -487,7 +487,7 @@ class _Band extends StatelessWidget {
       else
         l10n.programEyebrowWeekOf(week, weeks),
       weekdays,
-    ].join(' · ');
+    ].join(l10n.partSeparator);
     final progress = weeks != null && week != null ? week / weeks : null;
     final mismatch =
         active.schedule.values.any((day) => day >= program.days.length)

@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Самі лише білки та жири перевищують цю калорійність. Зменш їх або збільш калорії.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Програм ще немає. Почни з готової або створи власну.",
   "programsLoadFailed": "Не вдалося завантажити програми",

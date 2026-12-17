@@ -11,14 +11,14 @@ extension CatalogueTextLabels on AppLocalizations {
     goalName(program.goal),
     catalogueDaysPerWeek(program.daysPerWeek),
     if (program.lengthWeeks case final weeks?) programWeekCount(weeks),
-  ].join(' · ');
+  ].join(partSeparator);
 
   /// "3 days · Intermediate · 8 weeks".
   String catalogueRowFacts(CatalogueProgram program) => [
     programDayCount(program.daysPerWeek),
     levelName(program.level),
     if (program.lengthWeeks case final weeks?) programWeekCount(weeks),
-  ].join(' · ');
+  ].join(partSeparator);
 
   /// Level, goal, days a week, length, equipment and session time, each a
   /// tag of its card.

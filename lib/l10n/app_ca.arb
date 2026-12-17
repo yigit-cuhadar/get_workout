@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Només la proteïna i el greix ja superen aquest objectiu de calories. Baixa'ls o puja les calories.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Encara no hi ha programes. Comença amb un de preparat o crea el teu.",
   "programsLoadFailed": "No s'han pogut carregar els teus programes",
