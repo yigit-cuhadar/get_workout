@@ -24,8 +24,9 @@ the header and search image (H-B, S-B). The set, in order:
 | 7 | body | `progress` | The Progress tab's Body card |
 | 8 | lock | `lock` | The rest timer's Live Activity on the lock screen, dark navy wallpaper |
 
-Every store image is free of the DEBUG ribbon, and every figure outside
-shot 1 shows its exercise done right, with no mistake rings
+Every store image is free of the DEBUG ribbon. Shot 1 keeps its mistake
+rings: the owner approved that picture, form check is its subject. Every
+other figure shows its exercise done right, with no rings
 (`tool/store/figures/lineup_*.png`).
 
 ## Languages
@@ -54,16 +55,6 @@ English set, es-MX the Spanish, fr-CA the French, pt-PT the Portuguese.
 | `tool/store/feature.py` | The 1024x500 Play feature graphic of a language |
 | `tool/store/creative.py` | `store/creative/`: header, search image and promotion images, one set for all languages |
 | `tool/store/figures/` | Figures drawn off screen from the app's model: `render_mistake_test.dart` (shot 1), `render_volume_test.dart` (shot 3), `render_figures_test.dart` (the lineup) |
-
-## Before the first capture
-
-Ask the owner, one question each, before the work that depends on it:
-
-- Shot 1 keeps the mistake rings it was picked with, while all other art
-  shows exercises done right: keep it so?
-- The custom product page "Gym log" leads with the set panel, which the
-  eight do not have: add a ninth shot of the workout's set panel, or lead
-  with the lock screen and Strength?
 
 ## Capture, per language
 
@@ -129,13 +120,13 @@ Version 1.1.0 was taken back from review and is editable;
    same without `--dry-run`. It refuses a language without this set's eight.
 2. iPhone Duo (below): `python3 ../../tools/asc_screenshots.py <app id>
    APP_IPHONE_DUO en-US store/screenshots/en/duo/*.png`.
-3. Custom product pages (`store/custom_product_pages.json`, three drafts):
-   each page's screenshots in its `lead_screenshots` order first, then the
-   rest of the eight: Strength program 5, 4, 6, then 1, 2, 3, 7, 8;
-   3D exercise guide 1, 3, then 2, 4, 5, 6, 7, 8; Gym log as the owner
-   answers above. `asc_screenshots.py` takes only the version's sets:
-   a page's sets need it extended (a Forge PR) or the website. Submit the
-   pages after the screenshots.
+3. Custom product pages: the three drafts of `store/custom_product_pages.json`
+   take the same eight, each page in its `screenshots` order (the owner's:
+   Gym log leads with sets, then the calendar; there is no ninth shot).
+   The way is the forge's `tools/asc_screenshots.py` once it fills custom
+   product pages (being taught that in a Forge PR); its usage text, at the
+   top of the file, is the reference. Submit the pages after their
+   screenshots.
 4. Then the item Sending 1.1.0 again of `SPEC.md` › An agent can do now,
    well before 7 January 2027, the date of the featuring nomination.
 

@@ -250,8 +250,8 @@ Everything still open, each item once; an item goes when done.
 
 - **App Store Connect, what is left** (everything else is entered): the
   three custom product pages (`store/custom_product_pages.json`, drafts with
-  their texts in 50 locales, en-US keywords) need their screenshots, then a
-  submission; once 1.1.0 is live, keywords in the other locales (Apple takes
+  their texts in 50 locales, en-US keywords) need their screenshots, the
+  eight in each page's `screenshots` order, then a submission; once 1.1.0 is live, keywords in the other locales (Apple takes
   them only from a live version's). TestFlight's What to Test goes with each build. Not made: an app preview video, a
   privacy choices page.
 
