@@ -337,11 +337,10 @@ class _Summary extends StatelessWidget {
           final difference? => change(difference),
           null => l10n.bodyNoValue,
         },
-        // The unit goes with the "to" side, so in Arabic, where the line is
-        // a sentence, "82 kg" stays together.
-        fromTo: l10n.bodyFromTo(
+        fromTo: l10n.bodyFromToWithUnit(
           side(pair.before, number),
-          l10n.ltrFigure(withUnit(side(pair.after, number))),
+          side(pair.after, number),
+          withUnit,
         ),
       );
     }

@@ -81,6 +81,17 @@ extension BodyText on AppLocalizations {
       DateFormat.yMMMEd(localeName).format(date.toLocal());
 
   /// "Oct 18 → Nov 1, 2026": the year once, unless the days' years differ.
+  /// [from] → [to] with its unit once, as [withUnit] writes it. In a
+  /// right-to-left language the unit goes with [to] alone, so in Arabic,
+  /// where the line is a sentence, "82 kg" stays together.
+  String bodyFromToWithUnit(
+    String from,
+    String to,
+    String Function(String) withUnit,
+  ) => Bidi.isRtlLanguage(localeName)
+      ? bodyFromTo(from, ltrFigure(withUnit(to)))
+      : withUnit(bodyFromTo(from, to));
+
   String bodyDateSpan(DateTime from, DateTime to) => bodyFromTo(
     from.toLocal().year == to.toLocal().year
         ? DateFormat.MMMd(localeName).format(from.toLocal())

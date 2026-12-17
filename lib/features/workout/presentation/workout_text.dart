@@ -2,7 +2,6 @@ import 'package:intl/intl.dart';
 
 import '../../../core/grouping.dart';
 import '../../../core/ltr_figure.dart';
-
 import '../../../l10n/app_localizations.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../programs/domain/program.dart';

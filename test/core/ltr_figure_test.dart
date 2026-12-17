@@ -67,6 +67,26 @@ void main() {
     }
   });
 
+  test('a from–to line takes its unit once, beside "to" only in RTL', () {
+    String line(String code, String Function(AppLocalizations) unit) {
+      final l10n = lookupAppLocalizations(Locale(code));
+      return l10n.bodyFromToWithUnit(
+        '80',
+        '82',
+        (text) => l10n.bodyQuantity(text, unit(l10n)),
+      );
+    }
+
+    final tr = lookupAppLocalizations(const Locale('tr'));
+    expect(
+      tr.bodyFromToWithUnit('22,1', '20,5', tr.bodyFatValue),
+      '%22,1 → 20,5',
+    );
+    expect(line('en', (l10n) => l10n.unitKg), '80 → 82 kg');
+    expect(line('ar', (l10n) => l10n.unitKg), 'من 80 إلى ${lri}82 kg$pdi');
+    expect(line('he', (l10n) => l10n.unitKg), '${lri}80 → ${lri}82 kg$pdi$pdi');
+  });
+
   test('a left-to-right language is left as it is', () {
     final l10n = lookupAppLocalizations(const Locale('en'));
     expect(l10n.distanceText(5, DistanceUnit.km), '5 km');
