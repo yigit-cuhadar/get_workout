@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:forge_ui/forge_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/widgets/muscle_model.dart';
+import '../../../core/widgets/switch_width.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../../exercises/presentation/body_model_cubit.dart';
@@ -60,10 +63,6 @@ class AreaPicker extends StatelessWidget {
   final Set<FocusArea> focus;
   final bool _leaveOut;
 
-  /// The part of the width the Model / List switch takes, as the model's
-  /// Front / Back.
-  static const double _switchShare = 1 / 3;
-
   bool _enabled(FocusArea area) =>
       picked.contains(area) || (picked.length < max && !focus.contains(area));
 
@@ -76,20 +75,39 @@ class AreaPicker extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final areas = this.areas;
     if (areas == null) return _list(context);
-    final viewSwitch = Align(
-      alignment: AlignmentDirectional.topStart,
-      child: FractionallySizedBox(
-        widthFactor: _switchShare,
-        child: ForgeSegmentedControl<AreaView>(
-          segments: [
-            ForgeSegment(
-              value: AreaView.model,
-              label: l10n.generatorAreasModel,
+    final viewSwitch = LayoutBuilder(
+      builder: (context, constraints) => Align(
+        alignment: AlignmentDirectional.topStart,
+        child: SizedBox(
+          // Sized as the model's Front / Back, and clear of it at large text
+          // sizes, where the labels are cut instead.
+          width: math.min(
+            switchWidth(context, [
+              l10n.generatorAreasModel,
+              l10n.generatorAreasList,
+            ]),
+            math.max(
+              0,
+              constraints.maxWidth -
+                  switchWidth(context, [l10n.libraryFront, l10n.libraryBack]) -
+                  (MuscleModel.sidesInset - Gap.sm) -
+                  Gap.sm,
             ),
-            ForgeSegment(value: AreaView.list, label: l10n.generatorAreasList),
-          ],
-          selected: view,
-          onChanged: onView,
+          ),
+          child: ForgeSegmentedControl<AreaView>(
+            segments: [
+              ForgeSegment(
+                value: AreaView.model,
+                label: l10n.generatorAreasModel,
+              ),
+              ForgeSegment(
+                value: AreaView.list,
+                label: l10n.generatorAreasList,
+              ),
+            ],
+            selected: view,
+            onChanged: onView,
+          ),
         ),
       ),
     );
