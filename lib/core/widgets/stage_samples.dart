@@ -310,27 +310,38 @@ class StageWeek extends StatelessWidget {
       color: fill,
       borderRadius: BorderRadius.circular(style.radii.md),
     ),
-    child: FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            letter,
-            style: text.labelLarge!.copyWith(
-              fontWeight: FontWeight.w600,
-              color: ink,
-            ),
-          ),
-          if (label != null)
-            Text(
-              label,
-              style: text.labelSmall!.copyWith(
-                fontWeight: FontWeight.w400,
-                color: muted,
+    // Only a long label shrinks to the tile's width, so the letters stay one
+    // size on every tile; the whole tile shrinks only under a large text
+    // scale, to keep within its height.
+    child: LayoutBuilder(
+      builder: (context, constraints) => FittedBox(
+        fit: BoxFit.scaleDown,
+        child: SizedBox(
+          width: constraints.maxWidth,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                letter,
+                style: text.labelLarge!.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: ink,
+                ),
               ),
-            ),
-        ],
+              if (label != null)
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    style: text.labelSmall!.copyWith(
+                      fontWeight: FontWeight.w400,
+                      color: muted,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     ),
   );

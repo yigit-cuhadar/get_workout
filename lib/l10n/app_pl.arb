@@ -2080,7 +2080,7 @@
   "planObstacleTime": "Czas każdego treningu na widoku",
   "planPreparingProgram": "Twój plan",
   "planEyebrow": "Ułożony na podstawie Twoich odpowiedzi",
-  "planWeekRest": "Odpoczynek",
+  "planWeekRest": "Wolne",
   "planPerWorkout": "na trening",
   "planProgramLength": "plan",
   "planSetsAWeek": "{count, plural, =1{seria tygodniowo} few{serie tygodniowo} many{serii tygodniowo} other{serii tygodniowo}}",
