@@ -211,6 +211,8 @@ Everything still open, each item once; an item goes when done.
   - The new product page header and search image (a lineup of exercises, same
     branch, `store/creative/`) are set on 1.1.0 and go to App Review with it;
     today's approved ones stay until then.
+- **Small iPhone** (iPhone SE, seen 2026-12-17): the body figure on the
+  plan-building screen overlaps its title and list. In build 381 too.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in `design/decisions.md`)
   are built on Forge v0.114.0 and checked on the iOS simulator; left: an
