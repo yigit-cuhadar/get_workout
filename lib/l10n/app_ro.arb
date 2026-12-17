@@ -1935,7 +1935,7 @@
   "recoveryReady": "Gata",
   "recoveryRecovering": "Se recuperează",
   "recoveryTired": "Obosit",
-  "recoveryLineTired": "{muscle} obosiți · gata în circa {hours} h",
+  "recoveryLineTired": "{muscle}: oboseală · gata în circa {hours} h",
   "recoveryLineRecovering": "{muscle} în recuperare · gata în circa {hours} h",
   "recoveryReadyIn": "Gata în circa {hours} h",
   "obstacleQuestion": "Ce te-a oprit până acum?",

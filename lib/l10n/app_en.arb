@@ -457,7 +457,7 @@
   "@progressWeekRange": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
   "progressVolumeThisWeek": "This week",
   "progressVolumeOfPlanned": "{done} of {planned} planned sets",
-  "@progressVolumeOfPlanned": {"placeholders": {"done": {"type": "String"}, "planned": {"type": "String"}}},
+  "@progressVolumeOfPlanned": {"placeholders": {"done": {"type": "String"}, "planned": {"type": "int", "format": "decimalPattern"}}},
   "progressVolumeUnder": "Under {min} · {count}",
   "@progressVolumeUnder": {"description": "Key of the colour of muscles below the weekly sets band, with how many are.", "placeholders": {"min": {"type": "int"}, "count": {"type": "int"}}},
   "progressVolumeWithin": "{min}–{max} · {count}",

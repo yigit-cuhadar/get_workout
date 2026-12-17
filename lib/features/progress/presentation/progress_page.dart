@@ -394,7 +394,7 @@ class _VolumeCard extends StatelessWidget {
                       ? l10n.setsText(week.totalSets.toDouble())
                       : l10n.progressVolumeOfPlanned(
                           _count(l10n, week.totalSets),
-                          _count(l10n, planned),
+                          planned,
                         ),
                   style: ForgeStyle.of(context).data,
                 ),

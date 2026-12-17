@@ -385,7 +385,7 @@
   "progressThisWeek": "эта неделя",
   "progressWeekRange": "{start}–{end}",
   "progressVolumeThisWeek": "Эта неделя",
-  "progressVolumeOfPlanned": "{done} из {planned} запланированных подходов",
+  "progressVolumeOfPlanned": "{planned, plural, one{{done} из {planned} запланированного подхода} other{{done} из {planned} запланированных подходов}}",
   "progressVolumeUnder": "Меньше {min} · {count}",
   "progressVolumeWithin": "{min}–{max} · {count}",
   "progressVolumeOver": "Больше {max} · {count}",
