@@ -1936,7 +1936,7 @@
   "recoveryRecovering": "Återhämtar sig",
   "recoveryTired": "Trött",
   "recoveryLineTired": "{muscle}: trötthet · redo om cirka {hours} h",
-  "recoveryLineRecovering": "{muscle} återhämtar sig · redo om cirka {hours} h",
+  "recoveryLineRecovering": "{muscle}: återhämtning · redo om cirka {hours} h",
   "recoveryReadyIn": "Redo om cirka {hours} h",
   "obstacleQuestion": "Vad har stoppat dig tidigare?",
   "obstacleDontKnow": "Jag visste inte vad jag skulle göra",

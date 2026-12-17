@@ -358,7 +358,7 @@
   "volumeTotalTrendLabel": "Всего подходов за неделю, начиная с самой ранней недели: {values}",
   "volumeTrendPoint": "{sets} · {date}",
   "volumeSets": "{count, plural, =1{{sets} подход} one{{sets} подход} few{{sets} подхода} many{{sets} подходов} other{{sets} подхода}}",
-  "volumeSetsAssisting": "{sets} · {main} основных + {assisting} вспомогательных (½)",
+  "volumeSetsAssisting": "{sets} · {main, plural, one{{main} основной} other{{main} основных}} + {assisting, plural, one{{assisting} вспомогательный} other{{assisting} вспомогательных}} (½)",
   "volumeKeyMain": "Основные",
   "volumeKeyAssisting": "Вспомогательные, считаются вполовину",
   "volumeBelow": "Меньше {min} подходов",

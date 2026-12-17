@@ -416,7 +416,7 @@
   "volumeSets": "{count, plural, =1{{sets} set} other{{sets} sets}}",
   "@volumeSets": {"placeholders": {"count": {"type": "num"}, "sets": {"type": "String"}}},
   "volumeSetsAssisting": "{sets} · {main} main + {assisting} assisting (½)",
-  "@volumeSetsAssisting": {"description": "A muscle's counted sets, then its main sets plus its assisting sets (counted half).", "placeholders": {"sets": {"type": "String"}, "main": {"type": "String"}, "assisting": {"type": "String"}}},
+  "@volumeSetsAssisting": {"description": "A muscle's counted sets, then its main sets plus its assisting sets (counted half).", "placeholders": {"sets": {"type": "String"}, "main": {"type": "int", "format": "decimalPattern"}, "assisting": {"type": "int", "format": "decimalPattern"}}},
   "volumeKeyMain": "Main",
   "volumeKeyAssisting": "Assisting, counted half",
   "volumeBelow": "Under {min} sets",

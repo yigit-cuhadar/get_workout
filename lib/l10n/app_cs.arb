@@ -358,7 +358,7 @@
   "volumeTotalTrendLabel": "Celkem sérií za týden, od nejstaršího týdne: {values}",
   "volumeTrendPoint": "{sets} · {date}",
   "volumeSets": "{count, plural, =1{{sets} série} few{{sets} série} many{{sets} série} other{{sets} sérií}}",
-  "volumeSetsAssisting": "{sets} · {main} hlavní + {assisting} pomocné (½)",
+  "volumeSetsAssisting": "{sets} · {main, plural, one{{main} hlavní} few{{main} hlavní} other{{main} hlavních}} + {assisting, plural, one{{assisting} pomocná} few{{assisting} pomocné} other{{assisting} pomocných}} (½)",
   "volumeKeyMain": "Hlavní",
   "volumeKeyAssisting": "Pomocné, počítané napůl",
   "volumeBelow": "Méně než {min} sérií",
