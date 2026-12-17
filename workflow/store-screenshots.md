@@ -142,7 +142,7 @@ Separately:
 
 - The header and search image (`store/creative/header.png`, `search.png`)
   are uploaded (website, 2026-12-17) to the Asset Library and set on
-  version 1.1.0's product page in English (U.S.), Prepare for Submission;
+  version 1.1.0's product page in English (U.S.) (every other locale uses it), Prepare for Submission;
   they go to App Review with 1.1.0. The approved ones stay in use until
   then.
 - The nine Play feature graphics (`store/screenshots/<lang>/feature_graphic.png`,
