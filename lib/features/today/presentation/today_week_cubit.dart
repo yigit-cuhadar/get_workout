@@ -76,7 +76,6 @@ class TodayWeekCubit extends Cubit<TodayWeekState> {
         .distinct()
         .listen((uid) {
           _uid = uid;
-          _health = const [];
           _follow();
         });
   }
@@ -100,10 +99,13 @@ class TodayWeekCubit extends Cubit<TodayWeekState> {
   ActiveProgram? _active;
   bool _activeKnown = false;
 
-  /// The health store's sessions, read whenever the week is followed and
-  /// on [refreshNow]; none until read, and the last ones read when a read
-  /// fails.
+  /// The health store's sessions of the week, read whenever it is followed
+  /// and on [refreshNow]; none until read, and the last ones read when a
+  /// read fails.
   List<CardioSession> _health = const [];
+
+  /// Counts the health reads started, so only the last one counts.
+  int _healthReads = 0;
 
   static TodayWeekState _initial(int firstWeekday, DateTime Function() clock) {
     final today = CalendarDate.of(clock());
@@ -147,6 +149,8 @@ class TodayWeekCubit extends Cubit<TodayWeekState> {
     _programs = null;
     _active = null;
     _activeKnown = false;
+    _health = const [];
+    _healthReads++;
     final loading = _initial(_firstWeekday, _clock);
     if (state != loading) emit(loading);
     final uid = _uid;
@@ -192,12 +196,15 @@ class TodayWeekCubit extends Cubit<TodayWeekState> {
     ]);
   }
 
-  /// The week never waits on it.
+  /// Reads the week shown; the week never waits on it.
   Future<void> _readHealth() async {
-    final uid = _uid;
-    if (uid == null) return;
-    final result = await _getHealth();
-    if (isClosed || uid != _uid) return;
+    if (_uid == null) return;
+    final read = ++_healthReads;
+    final result = await _getHealth((
+      first: state.days.first.toLocalDateTime(),
+      last: state.days.last.toLocalDateTime(),
+    ));
+    if (isClosed || read != _healthReads) return;
     switch (result) {
       case Err(:final failure):
         Log.e('today', 'health store not read: ${failure.message}');

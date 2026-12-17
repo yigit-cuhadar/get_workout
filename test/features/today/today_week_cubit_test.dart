@@ -78,6 +78,10 @@ void main() {
 
   late AuthUsers users;
   late FakeHealthSteps health;
+
+  /// The health reads asked of [holdHealth]'s use case, held until
+  /// completed.
+  late List<Completer<Result<List<CardioSession>>>> reads;
   late MockWorkoutRepository workouts;
   late MockCardioRepository cardio;
   late MockProgramRepository programs;
@@ -91,12 +95,16 @@ void main() {
   String key(Invocation call) =>
       '${call.positionalArguments.first} ${call.namedArguments[#from]}';
 
-  setUpAll(() => registerFallbackValue(d(2026, 1, 1)));
+  setUpAll(() {
+    registerFallbackValue(d(2026, 1, 1));
+    registerFallbackValue((first: DateTime(2026), last: DateTime(2026)));
+  });
 
   setUp(() {
     now = DateTime(2026, 11, 13, 12);
     users = AuthUsers();
     health = FakeHealthSteps(clock: () => now);
+    reads = [];
     workouts = MockWorkoutRepository();
     cardio = MockCardioRepository();
     programs = MockProgramRepository();
@@ -149,6 +157,16 @@ void main() {
 
   tearDown(() => users.close());
 
+  MockGetHealthCardio holdHealth() {
+    final getHealth = MockGetHealthCardio();
+    when(() => getHealth(any())).thenAnswer((_) {
+      final read = Completer<Result<List<CardioSession>>>();
+      reads.add(read);
+      return read.future;
+    });
+    return getHealth;
+  }
+
   TodayWeekCubit build({
     int firstWeekday = DateTime.sunday,
     GetHealthCardio? getHealth,
@@ -162,7 +180,7 @@ void main() {
       watchCardio: WatchCardioBetween(cardio),
       watchPrograms: WatchPrograms(programs),
       watchActiveProgram: WatchActiveProgram(programs),
-      getHealth: getHealth ?? GetHealthCardio(health, clock: () => now),
+      getHealth: getHealth ?? GetHealthCardio(health),
       clock: () => now,
     );
   }
@@ -273,18 +291,26 @@ void main() {
     await cubit.close();
   });
 
-  test(
-    'without access to the health store only the stored ones show',
-    () async {
-      health.workoutList = [ride];
-      final cubit = build();
-      await load(alice, sessions: [run]);
-      expect(cubit.state.status, TodayWeekStatus.ready);
-      expect(marksOn(cubit, d(2026, 11, 11)), isEmpty);
-      expect(marksOn(cubit, d(2026, 11, 13)), [CalendarMark.cardio]);
-      await cubit.close();
-    },
-  );
+  test('reads only its own week from the health store', () async {
+    final getHealth = holdHealth();
+    final cubit = build(getHealth: getHealth);
+    await load(alice);
+    verify(
+      () => getHealth((
+        first: DateTime(2026, 11, 8),
+        last: DateTime(2026, 11, 14),
+      )),
+    ).called(1);
+    cubit.changeFirstWeekday(DateTime.monday);
+    await pumpEventQueue();
+    verify(
+      () => getHealth((
+        first: DateTime(2026, 11, 9),
+        last: DateTime(2026, 11, 15),
+      )),
+    ).called(1);
+    await cubit.close();
+  });
 
   test('a failed health read leaves the week without them', () async {
     health
@@ -300,25 +326,19 @@ void main() {
   });
 
   test('the week does not wait on the health store', () async {
-    final read = Completer<Result<List<CardioSession>>>();
-    final getHealth = MockGetHealthCardio();
-    when(() => getHealth()).thenAnswer((_) => read.future);
-    final cubit = build(getHealth: getHealth);
+    final cubit = build(getHealth: holdHealth());
     await load(alice, sessions: [run]);
     expect(cubit.state.status, TodayWeekStatus.ready);
     expect(marksOn(cubit, d(2026, 11, 11)), isEmpty);
 
-    read.complete(Ok([?healthSession(ride)]));
+    reads.single.complete(Ok([?healthSession(ride)]));
     await pumpEventQueue();
     expect(marksOn(cubit, d(2026, 11, 11)), [CalendarMark.cardio]);
     await cubit.close();
   });
 
   test('a health read landing after a failure leaves it failed', () async {
-    final read = Completer<Result<List<CardioSession>>>();
-    final getHealth = MockGetHealthCardio();
-    when(() => getHealth()).thenAnswer((_) => read.future);
-    final cubit = build(getHealth: getHealth);
+    final cubit = build(getHealth: holdHealth());
     await load(alice);
     expect(cubit.state.status, TodayWeekStatus.ready);
 
@@ -326,11 +346,20 @@ void main() {
     await pumpEventQueue();
     expect(cubit.state.status, TodayWeekStatus.failure);
 
-    read.complete(Ok([?healthSession(ride)]));
+    reads.single.complete(Ok([?healthSession(ride)]));
     await pumpEventQueue();
     expect(cubit.state.status, TodayWeekStatus.failure);
     expect(cubit.state.failure, const NetworkFailure('offline'));
     await cubit.close();
+  });
+
+  test('a health read landing after closing is dropped', () async {
+    final cubit = build(getHealth: holdHealth());
+    await load(alice);
+    await cubit.close();
+    reads.single.complete(Ok([?healthSession(ride)]));
+    await pumpEventQueue();
+    expect(marksOn(cubit, d(2026, 11, 11)), isEmpty);
   });
 
   test('reads the health store again when the app comes back', () async {
@@ -347,18 +376,33 @@ void main() {
     await cubit.close();
   });
 
-  test('a user change drops the previous user\'s health sessions', () async {
-    health
-      ..workoutsPermissionStatus = HealthPermission.granted
-      ..workoutList = [ride];
-    final cubit = build();
+  test('an older health read landing last is dropped', () async {
+    final cubit = build(getHealth: holdHealth());
     await load(alice);
-    expect(marksOn(cubit, d(2026, 11, 11)), [CalendarMark.cardio]);
+    // Two resumes in quick succession.
+    cubit.refreshNow();
+    expect(reads, hasLength(2));
 
-    health.workoutList = const [];
+    reads.last.complete(const Ok([]));
+    await pumpEventQueue();
+    reads.first.complete(Ok([?healthSession(ride)]));
+    await pumpEventQueue();
+    expect(cubit.state.status, TodayWeekStatus.ready);
+    expect(marksOn(cubit, d(2026, 11, 11)), isEmpty);
+    await cubit.close();
+  });
+
+  test('a user change drops the previous user\'s health read', () async {
+    final cubit = build(getHealth: holdHealth());
+    await load(alice);
     users.add(bob);
     await pumpEventQueue();
     await load(bob);
+    expect(reads, hasLength(2));
+
+    // Alice's read lands after Bob's week is ready.
+    reads.first.complete(Ok([?healthSession(ride)]));
+    await pumpEventQueue();
     expect(cubit.state.status, TodayWeekStatus.ready);
     expect(cubit.state.entries, isEmpty);
     await cubit.close();

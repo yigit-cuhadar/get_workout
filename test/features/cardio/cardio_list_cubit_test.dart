@@ -125,7 +125,6 @@ void main() {
           ],
           clock: () => now,
         ),
-        clock: () => now,
       ),
       healthConnected: IsHealthCardioConnected(FakeHealthSteps()),
       watchRejectedWrites: WatchRejectedCardioWrites(cardio),

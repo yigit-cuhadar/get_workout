@@ -118,6 +118,7 @@ cardio, planned days (Start) and missed ones (Do it today).
 - Those need the workouts permission (Android: READ_EXERCISE, READ_DISTANCE,
   READ_TOTAL_CALORIES_BURNED, READ_HEART_RATE); without it none are read. The
   Steps page's Allow access asks steps, then workouts.
-- They show on Cardio, the Calendar and the Progress card, and cannot be
-  edited or deleted here. Their tag names the store on iOS; on Android the app
+- They show on Cardio, the Calendar and Progress's Cardio and Calendar
+  (week) cards, and cannot be edited or deleted here. The week card reads
+  only its week. Their tag names the store on iOS; on Android the app
   that saved them when its package is known, else Health Connect.
