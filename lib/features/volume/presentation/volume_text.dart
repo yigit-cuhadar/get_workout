@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../programs/domain/calendar_date.dart';
+import '../../programs/presentation/program_text.dart';
 import '../domain/weekly_volume.dart';
 
 extension VolumeText on AppLocalizations {
@@ -23,14 +24,6 @@ extension VolumeText on AppLocalizations {
 
 /// The week starting on [start]: "Nov 9–15", or "Oct 26–Nov 1" across two
 /// months.
-String weekRangeText(BuildContext context, CalendarDate start) {
-  final l10n = AppLocalizations.of(context);
-  final dates = MaterialLocalizations.of(context);
-  final last = start.addDays(DateTime.daysPerWeek - 1);
-  return l10n.progressWeekRange(
-    dates.formatShortMonthDay(start.toLocalDateTime()),
-    start.month == last.month
-        ? '${last.day}'
-        : dates.formatShortMonthDay(last.toLocalDateTime()),
-  );
-}
+String weekRangeText(BuildContext context, CalendarDate start) =>
+    AppLocalizations.of(context)
+        .dateRange(start, start.addDays(DateTime.daysPerWeek - 1));
