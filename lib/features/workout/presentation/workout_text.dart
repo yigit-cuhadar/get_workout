@@ -189,7 +189,7 @@ extension WorkoutText on AppLocalizations {
               : programSeconds(set.durationS!)
         : '${set.reps ?? ''}';
     if (!type.logsWeight || kg == null || kg == 0) return work;
-    return '${weightField(kg, unit)} × $work';
+    return ltrFigure('${weightField(kg, unit)} × $work');
   }
 
   /// The program goal of [exercise], e.g. `3 × 8–12 · 60 kg`.
@@ -446,7 +446,9 @@ extension WorkoutText on AppLocalizations {
       EffortScale.rir =>
         step.rir >= WorkoutLimits.maxRir ? workoutRirFivePlus : '${step.rir}',
       EffortScale.rpe =>
-        step.rir >= 4 ? effortRpeSixOrLess : workoutRpe(10 - step.rir),
+        step.rir >= 4
+            ? effortRpeSixOrLess
+            : ltrFigure(workoutRpe(10 - step.rir)),
     };
   }
 
@@ -458,7 +460,7 @@ extension WorkoutText on AppLocalizations {
     if (step.failed) return effortFailed;
     return switch (scale) {
       EffortScale.byFeel || EffortScale.rpe => effortStepLabel(step, scale),
-      EffortScale.rir => workoutRir(step.rir),
+      EffortScale.rir => ltrFigure(workoutRir(step.rir)),
     };
   }
 

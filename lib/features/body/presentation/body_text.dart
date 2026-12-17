@@ -1,5 +1,6 @@
 import 'package:intl/intl.dart';
 
+import '../../../core/ltr_figure.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../settings/domain/user_settings.dart';
 import '../domain/body_chart.dart';
@@ -22,10 +23,10 @@ extension BodyText on AppLocalizations {
   };
 
   String bodyWeight(double kg, WeightUnit unit) =>
-      bodyQuantity(_number(unit.fromKg(kg)), bodyWeightUnit(unit));
+      _quantity(_number(unit.fromKg(kg)), bodyWeightUnit(unit));
 
   String bodyLength(double cm, LengthUnit unit) =>
-      bodyQuantity(_number(unit.fromCm(cm)), bodyLengthUnit(unit));
+      _quantity(_number(unit.fromCm(cm)), bodyLengthUnit(unit));
 
   /// Signed; "0" for no change.
   String bodyWeightChange(double kg, WeightUnit unit) =>
@@ -97,8 +98,11 @@ extension BodyText on AppLocalizations {
     return format(localeName).format(local);
   }
 
+  String _quantity(String value, String unit) =>
+      ltrFigure(bodyQuantity(value, unit));
+
   String _signed(double value, String unit) {
-    final text = bodyQuantity(_number(value.abs()), unit);
+    final text = _quantity(_number(value.abs()), unit);
     // Anything that rounds to zero shows no sign.
     if (_number(value.abs()) == _number(0)) return text;
     return value > 0 ? bodyIncrease(text) : bodyDecrease(text);

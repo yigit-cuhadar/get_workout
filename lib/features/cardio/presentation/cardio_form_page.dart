@@ -7,6 +7,7 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/day_time.dart';
+import '../../../core/ltr_figure.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../settings/presentation/settings_cubit.dart';
 import '../../workout/presentation/workout_editor_view.dart';
@@ -214,7 +215,7 @@ class _CardioFormViewState extends State<_CardioFormView> {
                 ListRow(
                   title: l10n.cardioCaloriesRow,
                   value: switch (state.calories) {
-                    final kcal? => l10n.cardioKcal(kcal),
+                    final kcal? => l10n.kcalText(kcal),
                     null => noValue,
                   },
                   dataValue: true,
@@ -231,7 +232,7 @@ class _CardioFormViewState extends State<_CardioFormView> {
                 ListRow(
                   title: l10n.cardioHeartRateRow,
                   value: switch (state.heartRate) {
-                    final bpm? => l10n.cardioBpm(bpm),
+                    final bpm? => l10n.bpmText(bpm),
                     null => noValue,
                   },
                   dataValue: true,
@@ -320,10 +321,10 @@ class _CardioFormViewState extends State<_CardioFormView> {
 
   String _distanceText(AppLocalizations l10n, double value) {
     final text = formatDecimal(value, 2);
-    return switch (widget.unit) {
+    return l10n.ltrFigure(switch (widget.unit) {
       DistanceUnit.km => l10n.cardioDistanceKm(text),
       DistanceUnit.mile => l10n.cardioDistanceMi(text),
-    };
+    });
   }
 
   /// "Pace 5:31 /km", or "Speed 22.4 km/h" for a type that shows speed.

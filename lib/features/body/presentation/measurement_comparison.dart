@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/widgets/featured_card.dart';
+import '../../../core/ltr_figure.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../analytics/domain/analytics.dart';
 import '../../settings/domain/user_settings.dart';
@@ -320,10 +321,12 @@ class _Summary extends StatelessWidget {
         final after = [for (final pair in values) side(pair.after, number)];
         return StatTile.compact(
           label: label,
-          figure: withUnit(
-            after.length == 2
-                ? l10n.bodyPair(after[0], after[1])
-                : after.single,
+          figure: l10n.ltrFigure(
+            withUnit(
+              after.length == 2
+                  ? l10n.bodyPair(after[0], after[1])
+                  : after.single,
+            ),
           ),
         );
       }
