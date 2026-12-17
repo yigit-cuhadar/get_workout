@@ -56,6 +56,14 @@ void main() {
           allOf(startsWith(lri), endsWith('e1RM 104$pdi')),
         );
       });
+
+      test('$code: messages isolate their own figures', () {
+        expect(l10n.summaryGainReps(3), contains('$lri+3$pdi'));
+        expect(l10n.effortRepsLeftPlus(5), contains('${lri}5+$pdi'));
+        expect(l10n.effortRpeSixOrLess, startsWith('${lri}RPE 6$pdi'));
+        expect(l10n.pickerSwapLogged(4), contains('${lri}1–4$pdi'));
+        expect(l10n.pickerSwapBothLogged(1, 4), contains('${lri}1–4$pdi'));
+      });
     }
   });
 
