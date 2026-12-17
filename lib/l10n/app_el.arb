@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Η πρωτεΐνη και τα λιπαρά μόνα τους ξεπερνούν αυτόν τον στόχο θερμίδων. Μείωσέ τα ή αύξησε τις θερμίδες.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Κανένα πρόγραμμα ακόμη. Ξεκίνα με ένα έτοιμο ή φτιάξε το δικό σου.",
   "programsLoadFailed": "Τα προγράμματά σου δεν φορτώθηκαν",

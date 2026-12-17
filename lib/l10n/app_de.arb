@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Protein und Fett allein überschreiten dieses Kalorienziel. Senke sie oder erhöhe die Kalorien.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Noch keine Pläne. Starte mit einem fertigen Plan oder erstelle deinen eigenen.",
   "programsLoadFailed": "Deine Pläne konnten nicht geladen werden",

@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Protein dan lemak saja sudah melebihi target kalori ini. Turunkan keduanya atau naikkan kalorinya.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Belum ada program. Mulai dengan program siap pakai atau buat sendiri.",
   "programsLoadFailed": "Gagal memuat programmu",

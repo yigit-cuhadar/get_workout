@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Samotné bielkoviny a tuky presahujú tento kalorický cieľ. Zníž ich alebo zvýš kalórie.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Zatiaľ žiadne programy. Začni hotovým alebo si zostav vlastný.",
   "programsLoadFailed": "Programy sa nepodarilo načítať",

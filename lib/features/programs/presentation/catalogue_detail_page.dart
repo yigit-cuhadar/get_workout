@@ -463,6 +463,6 @@ extension on AppLocalizations {
             ? programEstimate(minutes.min)
             : catalogueMinutesSpan(minutes.min, minutes.max),
     ];
-    return parts.isEmpty ? null : parts.join(' · ');
+    return parts.isEmpty ? null : parts.join(partSeparator);
   }
 }

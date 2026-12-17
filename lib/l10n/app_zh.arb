@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "光是蛋白質和脂肪就超過這個熱量目標了。請調低它們，或提高熱量。",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": "、",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "還沒有課表。從現成的課表開始，或自己建立一個。",
   "programsLoadFailed": "無法載入你的課表",

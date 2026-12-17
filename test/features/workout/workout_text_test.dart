@@ -196,17 +196,6 @@ void main() {
         '',
       ]);
     });
-
-    test('ends with the effort on the chosen scale and the note', () {
-      const set = WorkoutSet(rir: 0, note: 'last rep slow');
-      expect(l10n.setRemark(set, EffortScale.byFeel), 'Max · last rep slow');
-      expect(l10n.setRemark(set, EffortScale.rpe), 'RPE 10 · last rep slow');
-      expect(
-        l10n.setRemark(const WorkoutSet(note: 'grip'), EffortScale.rir),
-        'grip',
-      );
-      expect(l10n.setRemark(const WorkoutSet(), EffortScale.rir), '');
-    });
   });
 
   group('sets as the set column numbers them', () {

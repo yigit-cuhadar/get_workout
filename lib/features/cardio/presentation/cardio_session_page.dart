@@ -132,7 +132,7 @@ class _Session extends StatelessWidget {
             ),
             const SizedBox(height: Gap.xs),
             Text(
-              '${l10n.planDate(CalendarDate.of(start))} · '
+              '${l10n.planDate(CalendarDate.of(start))}${l10n.partSeparator}'
               '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(start))}',
               style: text.bodyMedium!.copyWith(color: style.colors.inkMuted),
             ),

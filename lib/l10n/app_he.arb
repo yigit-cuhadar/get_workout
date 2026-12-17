@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "החלבון והשומן לבדם עוברים את יעד הקלוריות. אפשר להוריד אותם או להעלות את הקלוריות.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "אין עדיין תוכניות. אפשר להתחיל בתוכנית מוכנה או לבנות אחת משלך.",
   "programsLoadFailed": "לא ניתן לטעון את התוכניות",

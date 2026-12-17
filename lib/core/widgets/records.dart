@@ -206,7 +206,10 @@ class RecordList extends StatelessWidget {
                               Text.rich(
                                 TextSpan(
                                   children: [
-                                    TextSpan(text: '${record.detail} · '),
+                                    TextSpan(
+                                      text:
+                                          '${record.detail}${l10n.partSeparator}',
+                                    ),
                                     TextSpan(
                                       text: record.value,
                                       style: style.data.copyWith(

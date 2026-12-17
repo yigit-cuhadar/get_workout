@@ -37,6 +37,7 @@ import 'program_catalogue_cubit.dart';
 import 'program_text.dart';
 import 'suggestion_flow_cubit.dart';
 import 'training_days_sheet.dart';
+import 'widgets/plan_figures.dart';
 import '../../settings/presentation/app_language.dart';
 
 /// After onboarding's questions ([SuggestionFlowCubit] orders the pages):
@@ -753,50 +754,7 @@ class _PlanHeader extends StatelessWidget {
                 training: header.week,
                 restLabel: l10n.planWeekRest,
               ),
-            if (figures.isNotEmpty)
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final (i, (figure, caption)) in figures.indexed) ...[
-                      if (i > 0)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: Gap.sm,
-                          ),
-                          child: Container(
-                            width: 1,
-                            color: colors.onFeatured.withValues(alpha: 0.2),
-                          ),
-                        ),
-                      Expanded(
-                        child: MergeSemantics(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                figure,
-                                style: style.data.copyWith(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w600,
-                                  color: colors.onFeatured,
-                                ),
-                              ),
-                              Text(
-                                caption,
-                                style: text.labelSmall!.copyWith(
-                                  fontWeight: FontWeight.w400,
-                                  color: muted,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
+            if (figures.isNotEmpty) PlanFigures(figures, muted: muted),
           ],
         ),
       ),

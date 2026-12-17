@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "โปรตีนและไขมันอย่างเดียวก็เกินแคลอรี่เป้าหมายแล้ว ลดสองอย่างนี้ลงหรือเพิ่มแคลอรี่",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "ยังไม่มีโปรแกรม เริ่มจากโปรแกรมสำเร็จรูปหรือสร้างเอง",
   "programsLoadFailed": "โหลดโปรแกรมของคุณไม่ได้",

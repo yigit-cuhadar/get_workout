@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "仅蛋白质和脂肪就已超过这个热量目标。请降低它们，或提高热量。",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": "、",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "还没有训练计划。可以从现成的开始，或自己制定。",
   "programsLoadFailed": "无法加载你的训练计划",

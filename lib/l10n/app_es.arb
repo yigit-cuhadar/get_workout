@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "La proteína y la grasa ya superan este objetivo de calorías. Bájalas o sube las calorías.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Aún no hay programas. Empieza con uno ya hecho o crea el tuyo.",
   "programsLoadFailed": "No se pudieron cargar tus programas",

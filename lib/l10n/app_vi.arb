@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Chỉ riêng đạm và chất béo đã vượt mức calo này. Hãy giảm chúng hoặc tăng lượng calo.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Chưa có chương trình nào. Hãy bắt đầu với một chương trình có sẵn hoặc tự tạo.",
   "programsLoadFailed": "Không thể tải các chương trình",

@@ -78,7 +78,7 @@ Future<void> addToProgram(
         (
           i,
           d.items.length >= ProgramLimits.maxItemsPerDay
-              ? '${l10n.dayName(d, i)} · ${l10n.addToProgramDayFull}'
+              ? '${l10n.dayName(d, i)}${l10n.partSeparator}${l10n.addToProgramDayFull}'
               : l10n.dayName(d, i),
           d.items.length < ProgramLimits.maxItemsPerDay,
         ),
@@ -86,7 +86,8 @@ Future<void> addToProgram(
   );
   if (day == null || !context.mounted) return;
   final name = exercise.localized(context).name;
-  final dayName = '${program.name} · ${l10n.dayName(program.days[day], day)}';
+  final dayName =
+      '${program.name}${l10n.partSeparator}${l10n.dayName(program.days[day], day)}';
   final added = await cubit.add(program, day, exercise);
   if (!context.mounted) return;
   showForgeSnackbar(

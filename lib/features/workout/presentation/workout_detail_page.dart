@@ -251,7 +251,7 @@ class _Header extends StatelessWidget {
     return FeaturedCard(
       form: FeaturedCardForm.band,
       eyebrow:
-          '${l10n.planDate(CalendarDate.of(start))} · '
+          '${l10n.planDate(CalendarDate.of(start))}${l10n.partSeparator}'
           '${dates.formatTimeOfDay(TimeOfDay.fromDateTime(start))}',
       title: workout.name,
       origin: origin,

@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Már a fehérje és a zsír is meghaladja ezt a kalóriacélt. Csökkentsd őket, vagy emeld a kalóriát.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Még nincs programod. Kezdj egy kész programmal, vagy építsd meg a sajátodat.",
   "programsLoadFailed": "Nem sikerült betölteni a programjaidat",

@@ -159,7 +159,7 @@ class _WorkoutSummaryViewState extends State<WorkoutSummaryView> {
                 form: FeaturedCardForm.block,
                 eyebrow: l10n.summaryDoneOn(date.format(workout.startedAt)),
                 title: day,
-                note: compare.isEmpty ? null : compare.join(' · '),
+                note: compare.isEmpty ? null : compare.join(l10n.partSeparator),
                 stats: _stats(l10n, summary, date),
               ),
               const SizedBox(height: 10),
@@ -183,7 +183,7 @@ class _WorkoutSummaryViewState extends State<WorkoutSummaryView> {
                         detail: [
                           for (final kind in record.kinds)
                             l10n.recordName(kind),
-                        ].join(' · '),
+                        ].join(l10n.partSeparator),
                         value: l10n.setText(
                           record.set,
                           record.loggingType,

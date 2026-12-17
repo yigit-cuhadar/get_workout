@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Protein og fett alene overstiger dette kalorimålet. Senk dem eller øk kaloriene.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Ingen programmer ennå. Start med et ferdig program eller lag ditt eget.",
   "programsLoadFailed": "Kunne ikke laste inn programmene dine",

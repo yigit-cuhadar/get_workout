@@ -682,6 +682,7 @@
   "calcNegativeCarbs": "Proteini i masti sami premašuju ovaj kalorijski cilj. Smanji ih ili povećaj kalorije.",
   "exerciseSummary": "{muscles} · {equipment}",
   "listSeparator": ", ",
+  "partSeparator": " · ",
   "stepBullet": "• {step}",
   "programsEmpty": "Još nema programa. Počni s gotovim ili izradi vlastiti.",
   "programsLoadFailed": "Programi se nisu učitali",

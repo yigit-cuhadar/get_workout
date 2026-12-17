@@ -367,7 +367,7 @@ class _Month extends StatelessWidget {
       if (counts.cardio > 0) l10n.calendarSummaryCardio(counts.cardio),
       if (counts.missed > 0) l10n.calendarSummaryMissed(counts.missed),
     ];
-    return parts.isEmpty ? null : parts.join(' · ');
+    return parts.isEmpty ? null : parts.join(l10n.partSeparator);
   }
 }
 
@@ -428,7 +428,7 @@ class _EntryRow extends StatelessWidget {
           detail: [
             l10n.durationMinutes(summary.duration),
             l10n.historySetCount(summary.setCount),
-          ].join(' · '),
+          ].join(l10n.partSeparator),
           end: ListRowEnd.chevron,
           onTap: () => context.go(Routes.calendarWorkout(workout.id)),
         );
