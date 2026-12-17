@@ -4,9 +4,14 @@ import 'package:get_workout/features/programs/domain/calendar_date.dart';
 import 'package:get_workout/features/programs/presentation/program_text.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 
 void main() {
-  setUpAll(initializeDateFormatting);
+  setUpAll(() async {
+    await initializeDateFormatting();
+    // As lib/app/bootstrap.dart sets it.
+    DateFormat.useNativeDigitsByDefaultFor('ar', false);
+  });
 
   String range(String locale, CalendarDate first, CalendarDate last) =>
       lookupAppLocalizations(
@@ -35,6 +40,35 @@ void main() {
     for (final MapEntry(key: locale, value: text) in expected.entries) {
       expect(range(locale, sameMonth.$1, sameMonth.$2), text, reason: locale);
     }
+  });
+
+  test('names the month once in every shipped locale', () {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = lookupAppLocalizations(locale);
+      final name = l10n.localeName;
+      final monthDay = DateFormat.MMMd(name);
+      final (first, last) = sameMonth;
+      final text = l10n.dateRange(first, last);
+      final bothInFull = l10n.progressWeekRange(
+        monthDay.format(first.toLocalDateTime()),
+        monthDay.format(last.toLocalDateTime()),
+      );
+      expect(text, isNot(bothInFull), reason: name);
+      // Quoted so intl takes the field as a pattern, not as a skeleton
+      // with its own standalone form ("Thg 12" for "thg 12").
+      final monthField = RegExp('M+').firstMatch(monthDay.pattern!)![0]!;
+      final month = DateFormat(
+        "'<'$monthField'>'",
+        name,
+      ).format(first.toLocalDateTime()).replaceAll(RegExp('[<>]'), '');
+      expect(month.allMatches(text), hasLength(1), reason: '$name: $text');
+    }
+  });
+
+  test('writes one date when the range is a single day', () {
+    final day = CalendarDate(2026, 12, 31);
+    expect(range('en', day, day), 'Dec 31');
+    expect(range('de', day, day), '31. Dez.');
   });
 
   test('writes both ends in full across two months', () {
