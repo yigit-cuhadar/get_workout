@@ -4,10 +4,11 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The plan stage's figures side by side, each over its caption in [muted],
-/// between thin rules: "34–51 min" over "per workout". Each figure keeps to
-/// one line: when the widest would not fit its share of the row, every
-/// figure shrinks by the same factor, so they stay one size and their
-/// captions in line.
+/// between thin rules: "34–51 min" over "per workout". All figures share one
+/// size, the largest up to 20 at which the widest fits its share of the row
+/// on one line. The shrink makes up only for a long word, never for the
+/// user's text size: it stops at the size that fits at text scale 1, and
+/// figures still too wide there wrap. Captions stay in line either way.
 class PlanFigures extends StatelessWidget {
   const PlanFigures(this.figures, {super.key, required this.muted});
 
@@ -17,6 +18,9 @@ class PlanFigures extends StatelessWidget {
 
   static const double _size = 20;
   static const double _rule = 1;
+
+  /// Halvings of the size range in the search for the fitting size.
+  static const int _steps = 12;
 
   @override
   Widget build(BuildContext context) {
@@ -30,18 +34,70 @@ class PlanFigures extends StatelessWidget {
         color: colors.onFeatured,
       ),
     );
+    // Measured as Text draws it.
+    final drawnStyle = MediaQuery.boldTextOf(context)
+        ? figureStyle.merge(const TextStyle(fontWeight: FontWeight.bold))
+        : figureStyle;
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    final locale = Localizations.maybeLocaleOf(context);
+
+    TextPainter painter(String figure, double size, TextScaler scaler) =>
+        TextPainter(
+          text: TextSpan(
+            text: figure,
+            style: drawnStyle.copyWith(fontSize: size),
+          ),
+          textDirection: direction,
+          textScaler: scaler,
+          locale: locale,
+        );
+
     return LayoutBuilder(
       builder: (context, constraints) {
         final share =
             (constraints.maxWidth -
                 (figures.length - 1) * (2 * Gap.sm + _rule)) /
             figures.length;
-        final widest = figures
-            .map((figure) => _width(context, figure.$1, figureStyle))
+
+        bool fits(double size, TextScaler scaler) => figures.every((figure) {
+          final measure = painter(figure.$1, size, scaler)..layout();
+          final width = measure.width;
+          measure.dispose();
+          return width <= share;
+        });
+
+        // The largest size in [low, high] that [test] accepts, or [low] when
+        // none does.
+        double largest(double low, double high, bool Function(double) test) {
+          if (test(high)) return high;
+          for (var i = 0; i < _steps; i++) {
+            final middle = (low + high) / 2;
+            if (test(middle)) {
+              low = middle;
+            } else {
+              high = middle;
+            }
+          }
+          return low;
+        }
+
+        final size = largest(
+          largest(0, _size, (size) => fits(size, TextScaler.noScaling)),
+          _size,
+          (size) => fits(size, scaler),
+        );
+        // Wrapped figures may take more lines than their neighbours; each
+        // gets the tallest one's height so the captions stay in line.
+        final height = figures
+            .map((figure) {
+              final measure = painter(figure.$1, size, scaler)
+                ..layout(maxWidth: share);
+              final height = measure.height;
+              measure.dispose();
+              return height;
+            })
             .reduce(math.max);
-        final fitted = widest > share
-            ? figureStyle.copyWith(fontSize: _size * share / widest)
-            : figureStyle;
         return IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -60,7 +116,14 @@ class PlanFigures extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(figure, style: fitted, softWrap: false),
+                        Container(
+                          constraints: BoxConstraints(minHeight: height),
+                          alignment: AlignmentDirectional.topStart,
+                          child: Text(
+                            figure,
+                            style: figureStyle.copyWith(fontSize: size),
+                          ),
+                        ),
                         Text(
                           caption,
                           style: text.labelSmall!.copyWith(
@@ -78,17 +141,5 @@ class PlanFigures extends StatelessWidget {
         );
       },
     );
-  }
-
-  double _width(BuildContext context, String figure, TextStyle style) {
-    final painter = TextPainter(
-      text: TextSpan(text: figure, style: style),
-      textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
-      maxLines: 1,
-    )..layout();
-    final width = painter.width;
-    painter.dispose();
-    return width;
   }
 }

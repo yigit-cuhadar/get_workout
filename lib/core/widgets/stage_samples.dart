@@ -265,6 +265,19 @@ class StageWeek extends StatelessWidget {
     final colors = style.colors;
     final text = Theme.of(context).textTheme;
     final letters = MaterialLocalizations.of(context).narrowWeekdays;
+    final labelStyle = text.labelSmall!.copyWith(fontWeight: FontWeight.w400);
+    // One full label line on every tile once any tile has a label, so every
+    // tile's column is as tall and a large text scale shrinks all alike.
+    double? labelLine;
+    if (restLabel != null || training.values.any((label) => label != null)) {
+      final line = TextPainter(
+        text: TextSpan(text: ' ', style: labelStyle),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout();
+      labelLine = line.height;
+      line.dispose();
+    }
     return Row(
       spacing: Gap.xs + 2,
       children: [
@@ -275,19 +288,23 @@ class StageWeek extends StatelessWidget {
                 style,
                 letter: letters[weekday % 7],
                 label: training[weekday],
+                labelLine: labelLine,
                 fill: colors.surface,
                 ink: colors.ink,
                 muted: colors.inkMuted,
                 text: text,
+                labelStyle: labelStyle,
               ),
               false => _tile(
                 style,
                 letter: letters[weekday % 7],
                 label: restLabel,
+                labelLine: labelLine,
                 fill: colors.onFeatured.withValues(alpha: _fade),
                 ink: colors.onFeatured.withValues(alpha: _fadeText),
                 muted: colors.onFeatured.withValues(alpha: _fadeText),
                 text: text,
+                labelStyle: labelStyle,
               ),
             },
           ),
@@ -299,10 +316,12 @@ class StageWeek extends StatelessWidget {
     ForgeStyle style, {
     required String letter,
     required String? label,
+    required double? labelLine,
     required Color fill,
     required Color ink,
     required Color muted,
     required TextTheme text,
+    required TextStyle labelStyle,
   }) => Container(
     height: _height,
     padding: const EdgeInsets.symmetric(horizontal: 2),
@@ -328,16 +347,18 @@ class StageWeek extends StatelessWidget {
                   color: ink,
                 ),
               ),
-              if (label != null)
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    label,
-                    style: text.labelSmall!.copyWith(
-                      fontWeight: FontWeight.w400,
-                      color: muted,
-                    ),
-                  ),
+              if (labelLine != null)
+                SizedBox(
+                  height: labelLine,
+                  child: label == null
+                      ? null
+                      : FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            label,
+                            style: labelStyle.copyWith(color: muted),
+                          ),
+                        ),
                 ),
             ],
           ),

@@ -6,6 +6,8 @@ import 'package:get_workout/core/widgets/stage_samples.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../text_scalers.dart';
+
 /// Languages whose letters the app's font draws; the others fall back to
 /// the system's fonts, which a test does not have.
 const _geist = {
@@ -25,8 +27,14 @@ void main() {
   });
 
   /// The plan page's week, Monday first, training Monday, Tuesday, Thursday
-  /// and Friday, on an iPhone 17's width inside the stage's padding.
-  Future<void> pump(WidgetTester tester, String restLabel) async {
+  /// and Friday, on an iPhone 17's width inside the stage's padding, under
+  /// [scaler] and in bold if [bold].
+  Future<void> pump(
+    WidgetTester tester,
+    String restLabel, {
+    TextScaler scaler = TextScaler.noScaling,
+    bool bold = false,
+  }) async {
     tester.view
       ..physicalSize = const Size(1206, 2622)
       ..devicePixelRatio = 3;
@@ -34,6 +42,11 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppPreset.slate.lightTheme(),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: scaler, boldText: bold),
+          child: child!,
+        ),
         home: Scaffold(
           body: Padding(
             padding: const EdgeInsets.symmetric(horizontal: Gap.md),
@@ -76,6 +89,52 @@ void main() {
     }
     expect(small, isEmpty);
   });
+
+  /// [finder]'s first text drawn inside its tile.
+  void expectInTile(WidgetTester tester, Finder finder, String reason) {
+    final tile = tester.getRect(
+      find.ancestor(of: finder.first, matching: find.byType(Container)).first,
+    );
+    final drawn = Rect.fromPoints(
+      tester.getTopLeft(finder.first),
+      tester.getBottomRight(finder.first),
+    );
+    expect(tile.inflate(0.01).contains(drawn.topLeft), isTrue, reason: reason);
+    expect(
+      tile.inflate(0.01).contains(drawn.bottomRight),
+      isTrue,
+      reason: reason,
+    );
+  }
+
+  for (final (name, scaler, bold) in [
+    ('bold text', TextScaler.noScaling, true),
+    ('text scale 1.3', const TextScaler.linear(1.3), false),
+    ('text scale 2', const TextScaler.linear(2), false),
+    ('a non-linear text scale', const NonLinearScaler(), false),
+  ]) {
+    testWidgets('under $name, in every language the letters are one size on '
+        'rest and training tiles and nothing leaves its tile', (tester) async {
+      for (final locale in AppLocalizations.supportedLocales) {
+        if (!_geist.contains(locale.languageCode)) continue;
+        final label = (await AppLocalizations.delegate.load(locale))
+            .planWeekRest;
+        await pump(tester, label, scaler: scaler, bold: bold);
+
+        final reason = '$locale, $name';
+        expect(tester.takeException(), isNull, reason: reason);
+        // Monday trains, Wednesday rests.
+        expect(
+          scaleOf(tester, find.text('M')),
+          closeTo(scaleOf(tester, find.text('W')), 0.001),
+          reason: reason,
+        );
+        for (final text in ['M', 'W', 'U1', label]) {
+          expectInTile(tester, find.text(text), reason);
+        }
+      }
+    });
+  }
 
   testWidgets('English keeps its rest label at full size', (tester) async {
     await pump(tester, 'Rest');
