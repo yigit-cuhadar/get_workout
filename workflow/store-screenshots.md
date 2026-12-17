@@ -141,9 +141,10 @@ refuses a language without this set's eight.
 Separately:
 
 - The header and search image (`store/creative/header.png`, `search.png`)
-  go in as their own submission, not with 1.1.0: App Store Connect › Asset
-  Library holds the draft; Apple takes no third submission while two are in
-  review. Today's approved ones stay until then.
+  are uploaded (website, 2026-12-17) to the Asset Library and set on
+  version 1.1.0's product page in English (U.S.), Prepare for Submission;
+  they go to App Review with 1.1.0. The approved ones stay in use until
+  then.
 - The nine Play feature graphics (`store/screenshots/<lang>/feature_graphic.png`,
   de en es fr it ja ko pt tr) wait for Google's review of the closed test
   (`SPEC.md` › Waits outside); the Play API's `edits.images` takes them
