@@ -125,15 +125,27 @@ extension ProgramText on AppLocalizations {
   String planDate(CalendarDate date) =>
       DateFormat.MMMEd(localeName).format(date.toLocalDateTime());
 
-  /// "Nov 9–15", or "Oct 30–Nov 5" across two months.
+  /// "Dec 14–20" or "14.–20. Dez." in the locale's month-day pattern, or
+  /// "Oct 30–Nov 5" across two months; one date when [first] is [last].
   String dateRange(CalendarDate first, CalendarDate last) {
     final monthDay = DateFormat.MMMd(localeName);
-    return progressWeekRange(
-      monthDay.format(first.toLocalDateTime()),
-      first.month == last.month
-          ? '${last.day}'
-          : monthDay.format(last.toLocalDateTime()),
-    );
+    final (from, to) = (first.toLocalDateTime(), last.toLocalDateTime());
+    if (first == last) return monthDay.format(from);
+    // The pattern around its day field, outside quoted literals. A unit
+    // glued to the day goes with each day ("d. MMM" gives "14.–20. Dez.",
+    // "M月d日" gives "12月14日〜20日"), but not a dot that ends the date
+    // ("MMM d." gives "dec. 14–20.").
+    final parts = RegExp(
+      r"^((?:[^'d]|'[^']*')*)(d+)((?:[^\s'A-Za-z.]|\.(?=.))*)(.*)$",
+    ).firstMatch(monthDay.pattern!);
+    if (first.month != last.month || first.year != last.year || parts == null) {
+      return progressWeekRange(monthDay.format(from), monthDay.format(to));
+    }
+    // Not DateFormat('d'): intl reads that as a skeleton, "d日" in Japanese.
+    final number = NumberFormat('0' * parts[2]!.length, localeName);
+    String day(CalendarDate date) => '${number.format(date.day)}${parts[3]}';
+    final days = progressWeekRange(day(first), day(last));
+    return DateFormat("${parts[1]}'$days'${parts[4]}", localeName).format(from);
   }
 
   String programIssueText(ProgramIssue issue) => switch (issue) {
