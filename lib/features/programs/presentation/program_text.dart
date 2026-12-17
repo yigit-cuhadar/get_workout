@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../settings/domain/user_settings.dart';
+import '../../workout/presentation/workout_text.dart';
 import '../domain/calendar_date.dart';
 import '../domain/program.dart';
 import '../domain/program_validation.dart';
@@ -80,12 +81,14 @@ extension ProgramText on AppLocalizations {
         localeName,
       )..maximumFractionDigits = maxDecimals).format(value);
 
+  /// Kept left to right in a right-to-left language, so a weight alone
+  /// reads `102 kg` as it does inside a set (`82.5 kg × 7`).
   String _weightText(double value, WeightUnit unit, int maxDecimals) {
     final number = _weightNumber(value, maxDecimals);
-    return switch (unit) {
+    return ltrFigure(switch (unit) {
       WeightUnit.kg => programWeightKg(number),
       WeightUnit.lb => programWeightLb(number),
-    };
+    });
   }
 
   String weightUnitLabel(WeightUnit unit) => switch (unit) {

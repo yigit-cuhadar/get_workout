@@ -597,4 +597,25 @@ void main() {
       expect(l10n.weightText(kg80, lb), '176.4 lb');
     });
   });
+
+  group('a weight in a right-to-left language', () {
+    test('keeps its number before its unit, alone and inside a set', () {
+      for (final code in ['ar', 'he']) {
+        final rtl = lookupAppLocalizations(Locale(code));
+        expect(
+          rtl.liftedWeightText(82.5, WeightUnit.kg),
+          '\u206682.5 kg\u2069',
+        );
+        expect(
+          rtl.estimatedWeightText(102.3, WeightUnit.kg),
+          '\u2066102.5 kg\u2069',
+        );
+        expect(rtl.weightText(600, WeightUnit.kg), '\u2066600 kg\u2069');
+      }
+    });
+
+    test('is left as it is in a left-to-right language', () {
+      expect(l10n.liftedWeightText(82.5, WeightUnit.kg), '82.5 kg');
+    });
+  });
 }
