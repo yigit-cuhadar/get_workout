@@ -3,8 +3,8 @@
 GetWorkout's store images: the eight iPhone screenshots in every app
 language, the iPhone Duo set, the Play feature graphics, and the language-free
 product page header, search image and promotion images. Everything here runs
-from this file and the repo; `LOCAL.md` holds the app id, the simulator's UDID
-and how credentials are reached.
+from this file and the repo; `LOCAL.md` holds the app id, the iOS
+simulator's UDID and how credentials are reached.
 
 ## What the owner picked
 
@@ -42,19 +42,20 @@ English set, es-MX the Spanish, fr-CA the French, pt-PT the Portuguese.
 
 | Path | Holds |
 |---|---|
-| `store/screenshots/captures/<lang>/` | Simulator captures, 1206x2622 (iPhone 17), named by the capture column above |
+| `store/screenshots/captures/<lang>/` | Simulator captures, 1206x2622 (iPhone 16 Pro or 17), named by the capture column above |
 | `store/screenshots/<lang>/` | The finished screenshots `NN_<screen>.png`, and `feature_graphic.png` for Play |
 | `lib/app/store_capture/` | The app's capture mode, debug builds only, started by the `run` file `capture.sh` leaves in the app's Documents |
 | `tool/store/capture.sh` | The unattended captures: language, launch in capture mode, seed, every shot |
+| `tool/store/simbutton.swift` | The simulator's lock and home buttons for `capture.sh` (Xcode's private SimulatorKit) |
 | `tool/store/prep_user.sh`, `tool/seed_demo.dart` | The demo account on getworkout-dev, seeded when the app asks |
 | `tool/store/compose.py` | Captures + captions → finished screenshots (headless Chrome); `--ribbon` checks captures |
 | `tool/store/captions.json` | Caption, subline and pill per app language and screen |
 | `tool/store/check_captions.py` | Fails when a caption is missing or takes three lines |
 | `tool/store/crops.json` | Per-language card boxes that override the ones `compose.py` finds |
-| `tool/store/upload.sh` | The eight to every App Store locale with the forge's `tools/asc_screenshots.py` |
+| `tool/store/upload.sh` | The eight to every App Store locale of the version or of a custom product page, with the forge's `tools/asc_screenshots.py` |
 | `tool/store/feature.py` | The 1024x500 Play feature graphic of a language |
 | `tool/store/creative.py` | `store/creative/`: header, search image and promotion images, one set for all languages |
-| `tool/store/figures/` | Figures drawn off screen from the app's model: `render_mistake_test.dart` (shot 1), `render_volume_test.dart` (shot 3), `render_figures_test.dart` (the lineup) |
+| `tool/store/figures/` | Figures drawn off screen from the app's model by `tool/store/render_mistake_test.dart` (shot 1), `render_volume_test.dart` (shot 3) and `render_figures_test.dart` (the lineup) |
 
 ## Capture, per language
 
@@ -72,11 +73,13 @@ merged with main:
    takes before `runApp`; without it within 20 s the script stops), the seed
    when the app asks for it (`prep_user.sh`), then each shot, each checked
    for the DEBUG ribbon. The lock screens follow as a group of their own,
-   every language again: at each the script waits; press LOCK with the
-   simulator tool, then `touch build/store/locked`; it captures once the
-   program's real rest is under 1:00. Tap Allow on the first lock's Live
-   Activities question, once. About 5–6 minutes a language. `--shots a,b`
-   takes some shots only.
+   every language again: the script presses the simulator's lock button
+   with `tool/store/simbutton.swift` (built once into `build/store/`),
+   captures once the program's real rest is under 1:00 and presses home.
+   Where simbutton fails it says so and waits: lock by hand with Simulator
+   › Device › Lock, then `touch build/store/locked`. Tap Allow on the first
+   lock's Live Activities question, once, before the capture. About 5–6
+   minutes a language. `--shots a,b` takes some shots only.
 3. The bug hunt, the owner's wish: look at every raw capture, not only the
    composed eight: text clipped, overlapping or left in English, wrong
    plurals, dates, numbers or units, a layout not mirrored in ar and he,
@@ -113,20 +116,25 @@ month's list holds its weeks, without today's planned day.
 
 ## Upload
 
-Version 1.1.0 was taken back from review and is editable;
-`tools/asc_screenshots.py` finds it by itself and replaces each locale's set.
+Version 1.1.0 is editable; `tools/asc_screenshots.py` (the forge's; its
+usage text, at the top of the file, is the reference) finds it, or a custom
+product page by its name, and replaces each locale's set in the order given.
+`APP_ID` is in `LOCAL.md`. Each command with `--dry-run` first: it reads App
+Store Connect and prints what would change, changing nothing. `upload.sh`
+refuses a language without this set's eight.
 
-1. iPhone: `APP_ID=<app id> tool/store/upload.sh --dry-run all`, then the
-   same without `--dry-run`. It refuses a language without this set's eight.
-2. iPhone Duo (below): `python3 ../../tools/asc_screenshots.py <app id>
-   APP_IPHONE_DUO en-US store/screenshots/en/duo/*.png`.
-3. Custom product pages: the three drafts of `store/custom_product_pages.json`
-   take the same eight, each page in its `screenshots` order (the owner's:
-   Gym log leads with sets, then the calendar; there is no ninth shot).
-   The way is the forge's `tools/asc_screenshots.py` once it fills custom
-   product pages (being taught that in a Forge PR); its usage text, at the
-   top of the file, is the reference. Submit the pages after their
-   screenshots.
+1. iPhone, every locale of 1.1.0:
+   `APP_ID=<app id> tool/store/upload.sh --dry-run all`, then without
+   `--dry-run`.
+2. iPhone Duo, en-US only, the set already in git (below):
+   `python3 ../../tools/asc_screenshots.py --dry-run <app id> APP_IPHONE_DUO
+   en-US store/screenshots/en/duo/*.png`, then without `--dry-run`.
+3. Custom product pages, every locale of each of the three drafts of
+   `store/custom_product_pages.json`, in the page's `screenshots` order (the
+   owner's: Gym log leads with sets, then the calendar; there is no ninth
+   shot): `APP_ID=<app id> tool/store/upload.sh --dry-run --page "Gym log"
+   all`, the same for "Strength program" and "3D exercise guide", then
+   without `--dry-run`. Submit the pages after their screenshots.
 4. Then the item Sending 1.1.0 again of `SPEC.md` › An agent can do now,
    well before 7 January 2027, the date of the featuring nomination.
 
@@ -146,10 +154,12 @@ Separately:
 ## Never run yet
 
 Written without a simulator: `capture.sh`, the run file, the seed request,
-the lock step, Today scrolled so Recovery shows whole, the calendar's two
+the lock step and `simbutton.swift` (it compiles and finds SimulatorKit, but
+has pressed no button yet), Today scrolled so Recovery shows whole, the calendar's two
 cards (`calendar_boxes` in `compose.py` was tuned on a drawing of the page,
 not on a capture), last month on the calendar, the Apple Health ride, the
-DEBUG banner override and `upload.sh`. Every capture in git is older and
+DEBUG banner override. `upload.sh` has run only with `--dry-run`, on stand-in
+files. Every capture in git is older and
 shows the ribbon, so `compose.py` refuses them until they are taken again.
 
 The first run, each step looked at before the next:
@@ -182,30 +192,13 @@ The first run, each step looked at before the next:
 ## iPhone Duo
 
 Five 2853x2007 screenshots of the unfolded inner screen in landscape
-(App Store Connect's `APP_IPHONE_DUO` display type), English only for
-now: today, benchm, logger, plan, strength, with the iPhone set's
-captions. `design/canvas/store-screenshots-duo.html` shows them.
-
-| Path | Holds |
-|---|---|
-| `store/screenshots/captures_duo/<lang>/` | Inner-screen captures, 2853x2007: `today`, `exercise_bench`, `logger`, `program` (the Programs tab), `progress` (the Progress tab) |
-| `store/screenshots/<lang>/duo/` | The finished screenshots, `NN_<screen>.png` |
-| `tool/store/compose_duo.py` | Captures + captions → finished screenshots; fills the status column at the right edge with the page's ground and draws its own status pill |
-
-1. On the iPhone Duo simulator, in the closed posture, a seeded Premium
-   guest: `SIM=<udid> tool/store/capture.sh --install --shots plan <lang>`
-   (untried on the Duo), then open it (`set_posture open`). A first open
-   can stay black: close and open again.
-2. `xcrun simctl io <udid> screenshot` takes the outer screen. Take the
-   inner one by its display: `xcrun simctl io <udid> enumerate` lists the
-   port whose default size is 2007x2853; pass its UUID as `--display`.
-3. Captures, each tip dismissed: `today` (Today); `program` (Programs);
-   `progress` (Progress); `exercise_bench` (Exercises, search, Barbell
-   Bench Press, then the play button of "Flaring the elbows" so the
-   model marks it); `logger` (Today, Start, "Not now" to the rest alert,
-   both warm-ups logged).
-4. `python3 tool/store/compose_duo.py <lang>` and look at all five.
-5. Upload: step 2 of Upload above.
+(App Store Connect's `APP_IPHONE_DUO` display type), English only: today,
+benchm, logger, plan, strength, with the iPhone set's captions, in
+`store/screenshots/en/duo/` (`design/canvas/store-screenshots-duo.html`
+shows them). They are final: only this set is uploaded (step 2 of Upload),
+and nothing is captured on the Duo simulator again, since the owner does not
+want its runtime used. `store/screenshots/captures_duo/en/` and
+`tool/store/compose_duo.py` are what made them.
 
 ## Afterwards
 

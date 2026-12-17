@@ -1,7 +1,7 @@
 #!/bin/bash
 # SIM=<udid> tool/store/capture.sh [--install] [--shots <a,b,...>] <lang>... | all
 #
-# Unattended store captures on the iPhone 17 simulator with the debug build
+# Unattended store captures on the iOS simulator of LOCAL.md with the debug build
 # (flutter build ios --simulator --debug; --install installs it, keeping the
 # app's data). Per language: the simulator's language (a reboot when it
 # changes), the app launched in capture mode (lib/app/store_capture/: the
@@ -12,12 +12,12 @@
 #
 # One guest serves every language: the first run starts it, later ones
 # reseed it. The lock screens are a group of their own, after every other
-# shot of every language: at each the script waits for whoever drives the
-# simulator to lock it (its LOCK button) and then create build/store/locked;
-# it captures once the rest timer is under a minute. The first lock after an
-# install asks to allow the app's Live Activities: tap Allow once. The next
-# language's reboot unlocks the device; for a rerun in the same language,
-# unlock it by hand.
+# shot of every language: at each the script presses the simulator's lock
+# button (tool/store/simbutton.swift, Xcode's private SimulatorKit), captures
+# once the rest timer is under a minute and presses home to unlock. Where
+# simbutton fails it waits instead: lock by hand (Simulator › Device › Lock),
+# then create build/store/locked. The first lock after an install asks to
+# allow the app's Live Activities: tap Allow once, before the capture.
 set -uo pipefail
 
 SIM=${SIM:?set SIM to the simulator UDID (LOCAL.md)}
@@ -30,13 +30,14 @@ ALL_LANGS="en tr es de fr pt it ja ko zh-Hant pl nl ar he id vi th sv da nb cs r
 # above it the countdown shows "M:--".
 REST_LEFT=55
 LOCKED=$ROOT/build/store/locked
+BUTTON=$ROOT/build/store/simbutton
 # Seconds to wait for the app's next request: a debug start, or a seed.
 WAIT=300
 # Seconds for the app to take its run file: only a debug build of the
 # capture mode does.
 START=20
 
-usage() { sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+usage() { sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 
 locale_of() {
   case $1 in
@@ -102,17 +103,29 @@ next_request() {
   return 1
 }
 
+# press lock|home: the simulator's button through simbutton, built once.
+press() {
+  if [[ ! -x $BUTTON ]]; then
+    mkdir -p "$(dirname "$BUTTON")"
+    xcrun swiftc -O "$ROOT/tool/store/simbutton.swift" -o "$BUTTON" >/dev/null 2>&1
+  fi
+  [[ -x $BUTTON ]] && "$BUTTON" "$SIM" "$1" >/dev/null 2>&1
+}
+
 # The lock screen, once it is locked and the rest is under a minute.
 lock_shot() {
   local out=$1 left
-  mkdir -p "$(dirname "$LOCKED")" && rm -f "$LOCKED"
-  echo "$lang: lock the simulator now (LOCK), then: touch $LOCKED"
-  until [[ -e $LOCKED ]]; do sleep 1; done
-  rm -f "$LOCKED"
+  if ! press lock; then
+    mkdir -p "$(dirname "$LOCKED")" && rm -f "$LOCKED"
+    echo "$lang: lock the simulator now (Simulator › Device › Lock), then: touch $LOCKED"
+    until [[ -e $LOCKED ]]; do sleep 1; done
+    rm -f "$LOCKED"
+  fi
   left=$(($(cat "$dir/rest_end") - $(date +%s)))
   ((left > 5)) || { echo "$lang: the rest ran out before the lock" >&2; return 1; }
   ((left > REST_LEFT)) && sleep $((left - REST_LEFT))
-  xcrun simctl io "$SIM" screenshot "$out/lock.png" >/dev/null 2>&1
+  xcrun simctl io "$SIM" screenshot "$out/lock.png" >/dev/null 2>&1 || return 1
+  press home || echo "$lang: unlock the simulator by hand (Simulator › Device › Home)"
 }
 
 # capture <lang> <shots>: one launch in capture mode taking <shots>.
