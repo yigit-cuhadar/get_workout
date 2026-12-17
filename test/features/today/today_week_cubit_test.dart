@@ -4,11 +4,13 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
+import 'package:forge_health/forge_health.dart';
 import 'package:get_workout/features/calendar/domain/calendar_month.dart';
 import 'package:get_workout/features/cardio/domain/cardio_repository.dart';
 import 'package:get_workout/features/cardio/domain/cardio_session.dart';
 import 'package:get_workout/features/cardio/domain/cardio_type.dart';
 import 'package:get_workout/features/cardio/domain/cardio_usecases.dart';
+import 'package:get_workout/features/cardio/domain/health_cardio.dart';
 import 'package:get_workout/features/programs/domain/active_program.dart';
 import 'package:get_workout/features/programs/domain/calendar_date.dart';
 import 'package:get_workout/features/programs/domain/program.dart';
@@ -31,6 +33,8 @@ class MockWorkoutRepository extends Mock implements WorkoutRepository {}
 class MockCardioRepository extends Mock implements CardioRepository {}
 
 class MockProgramRepository extends Mock implements ProgramRepository {}
+
+class MockGetHealthCardio extends Mock implements GetHealthCardio {}
 
 CalendarDate d(int year, int month, int day) => CalendarDate(year, month, day);
 
@@ -63,8 +67,17 @@ void main() {
     date: DateTime(2026, 11, 13, 7),
     duration: const Duration(minutes: 30),
   );
+  // Wednesday's ride, in the health store only.
+  final ride = HealthWorkout(
+    id: 'h1',
+    type: HealthWorkoutType.cycling,
+    start: DateTime(2026, 11, 11, 7),
+    duration: const Duration(minutes: 45),
+    source: 'com.apple.health',
+  );
 
   late AuthUsers users;
+  late FakeHealthSteps health;
   late MockWorkoutRepository workouts;
   late MockCardioRepository cardio;
   late MockProgramRepository programs;
@@ -83,6 +96,7 @@ void main() {
   setUp(() {
     now = DateTime(2026, 11, 13, 12);
     users = AuthUsers();
+    health = FakeHealthSteps(clock: () => now);
     workouts = MockWorkoutRepository();
     cardio = MockCardioRepository();
     programs = MockProgramRepository();
@@ -135,7 +149,10 @@ void main() {
 
   tearDown(() => users.close());
 
-  TodayWeekCubit build({int firstWeekday = DateTime.sunday}) {
+  TodayWeekCubit build({
+    int firstWeekday = DateTime.sunday,
+    GetHealthCardio? getHealth,
+  }) {
     final auth = MockAuthRepository();
     when(auth.watchUser).thenAnswer((_) => users.stream);
     return TodayWeekCubit(
@@ -145,6 +162,7 @@ void main() {
       watchCardio: WatchCardioBetween(cardio),
       watchPrograms: WatchPrograms(programs),
       watchActiveProgram: WatchActiveProgram(programs),
+      getHealth: getHealth ?? GetHealthCardio(health, clock: () => now),
       clock: () => now,
     );
   }
@@ -238,6 +256,113 @@ void main() {
       expect(marksOn(cubit, d(2026, 11, 14)), isEmpty);
     },
   );
+
+  test('marks the health store\'s sessions as the calendar does', () async {
+    health
+      ..workoutsPermissionStatus = HealthPermission.granted
+      ..workoutList = [ride];
+    final cubit = build();
+    await load(alice, sessions: [run]);
+    expect(cubit.state.status, TodayWeekStatus.ready);
+    expect(marksOn(cubit, d(2026, 11, 11)), [CalendarMark.cardio]);
+    expect(
+      cubit.state.entriesOn(d(2026, 11, 11)).single,
+      isA<CardioEntry>().having((e) => e.session.id, 'id', 'health-h1'),
+    );
+    expect(marksOn(cubit, d(2026, 11, 13)), [CalendarMark.cardio]);
+    await cubit.close();
+  });
+
+  test(
+    'without access to the health store only the stored ones show',
+    () async {
+      health.workoutList = [ride];
+      final cubit = build();
+      await load(alice, sessions: [run]);
+      expect(cubit.state.status, TodayWeekStatus.ready);
+      expect(marksOn(cubit, d(2026, 11, 11)), isEmpty);
+      expect(marksOn(cubit, d(2026, 11, 13)), [CalendarMark.cardio]);
+      await cubit.close();
+    },
+  );
+
+  test('a failed health read leaves the week without them', () async {
+    health
+      ..workoutsPermissionStatus = HealthPermission.granted
+      ..workoutList = [ride]
+      ..failure = const UnknownFailure('store down');
+    final cubit = build();
+    await load(alice, sessions: [run]);
+    expect(cubit.state.status, TodayWeekStatus.ready);
+    expect(marksOn(cubit, d(2026, 11, 11)), isEmpty);
+    expect(marksOn(cubit, d(2026, 11, 13)), [CalendarMark.cardio]);
+    await cubit.close();
+  });
+
+  test('the week does not wait on the health store', () async {
+    final read = Completer<Result<List<CardioSession>>>();
+    final getHealth = MockGetHealthCardio();
+    when(() => getHealth()).thenAnswer((_) => read.future);
+    final cubit = build(getHealth: getHealth);
+    await load(alice, sessions: [run]);
+    expect(cubit.state.status, TodayWeekStatus.ready);
+    expect(marksOn(cubit, d(2026, 11, 11)), isEmpty);
+
+    read.complete(Ok([?healthSession(ride)]));
+    await pumpEventQueue();
+    expect(marksOn(cubit, d(2026, 11, 11)), [CalendarMark.cardio]);
+    await cubit.close();
+  });
+
+  test('a health read landing after a failure leaves it failed', () async {
+    final read = Completer<Result<List<CardioSession>>>();
+    final getHealth = MockGetHealthCardio();
+    when(() => getHealth()).thenAnswer((_) => read.future);
+    final cubit = build(getHealth: getHealth);
+    await load(alice);
+    expect(cubit.state.status, TodayWeekStatus.ready);
+
+    workoutStreams['u1 $sunday']!.addError(const NetworkFailure('offline'));
+    await pumpEventQueue();
+    expect(cubit.state.status, TodayWeekStatus.failure);
+
+    read.complete(Ok([?healthSession(ride)]));
+    await pumpEventQueue();
+    expect(cubit.state.status, TodayWeekStatus.failure);
+    expect(cubit.state.failure, const NetworkFailure('offline'));
+    await cubit.close();
+  });
+
+  test('reads the health store again when the app comes back', () async {
+    health.workoutsPermissionStatus = HealthPermission.granted;
+    final cubit = build();
+    await load(alice);
+    expect(marksOn(cubit, d(2026, 11, 11)), isEmpty);
+
+    health.workoutList = [ride];
+    cubit.refreshNow();
+    await pumpEventQueue();
+    expect(cubit.state.status, TodayWeekStatus.ready);
+    expect(marksOn(cubit, d(2026, 11, 11)), [CalendarMark.cardio]);
+    await cubit.close();
+  });
+
+  test('a user change drops the previous user\'s health sessions', () async {
+    health
+      ..workoutsPermissionStatus = HealthPermission.granted
+      ..workoutList = [ride];
+    final cubit = build();
+    await load(alice);
+    expect(marksOn(cubit, d(2026, 11, 11)), [CalendarMark.cardio]);
+
+    health.workoutList = const [];
+    users.add(bob);
+    await pumpEventQueue();
+    await load(bob);
+    expect(cubit.state.status, TodayWeekStatus.ready);
+    expect(cubit.state.entries, isEmpty);
+    await cubit.close();
+  });
 
   blocTest<TodayWeekCubit, TodayWeekState>(
     'plans the next day on its date',

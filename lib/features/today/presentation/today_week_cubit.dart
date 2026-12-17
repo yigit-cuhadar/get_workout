@@ -7,6 +7,7 @@ import 'package:forge_core/forge_core.dart';
 import '../../calendar/domain/calendar_month.dart';
 import '../../cardio/domain/cardio_session.dart';
 import '../../cardio/domain/cardio_usecases.dart';
+import '../../cardio/domain/health_cardio.dart';
 import '../../programs/domain/active_program.dart';
 import '../../programs/domain/calendar_date.dart';
 import '../../programs/domain/program.dart';
@@ -53,7 +54,8 @@ class TodayWeekState extends Equatable {
 }
 
 /// The current week of whoever is signed in, as the calendar shows it:
-/// workouts and cardio done, the active program's days planned or missed.
+/// workouts and cardio done, the health store's sessions among them (see
+/// [GetHealthCardio]), the active program's days planned or missed.
 /// Weeks start on ISO weekday [firstWeekday], the app's. Resets
 /// on every user change.
 class TodayWeekCubit extends Cubit<TodayWeekState> {
@@ -64,6 +66,7 @@ class TodayWeekCubit extends Cubit<TodayWeekState> {
     required this._watchCardio,
     required this._watchPrograms,
     required this._watchActiveProgram,
+    required this._getHealth,
     DateTime Function()? clock,
   }) : _firstWeekday = firstWeekday,
        _clock = clock ?? DateTime.now,
@@ -73,6 +76,7 @@ class TodayWeekCubit extends Cubit<TodayWeekState> {
         .distinct()
         .listen((uid) {
           _uid = uid;
+          _health = const [];
           _follow();
         });
   }
@@ -83,6 +87,7 @@ class TodayWeekCubit extends Cubit<TodayWeekState> {
   final WatchCardioBetween _watchCardio;
   final WatchPrograms _watchPrograms;
   final WatchActiveProgram _watchActiveProgram;
+  final GetHealthCardio _getHealth;
   final DateTime Function() _clock;
   late final StreamSubscription<String?> _userSubscription;
   final _subscriptions = <StreamSubscription<Object?>>[];
@@ -95,6 +100,11 @@ class TodayWeekCubit extends Cubit<TodayWeekState> {
   ActiveProgram? _active;
   bool _activeKnown = false;
 
+  /// The health store's sessions, read whenever the week is followed and
+  /// on [refreshNow]; none until read, and the last ones read when a read
+  /// fails.
+  List<CardioSession> _health = const [];
+
   static TodayWeekState _initial(int firstWeekday, DateTime Function() clock) {
     final today = CalendarDate.of(clock());
     final start = today.startOfWeek(firstWeekday);
@@ -105,17 +115,17 @@ class TodayWeekCubit extends Cubit<TodayWeekState> {
   }
 
   /// Moves to the current day, and week when it changed, e.g. after the
-  /// app slept over midnight; a snapshot arriving after the week ended
-  /// moves to the new week too.
+  /// app slept over midnight, and reads the health store again; a snapshot
+  /// arriving after the week ended moves to the new week too.
   void refreshNow() {
     final now = _initial(_firstWeekday, _clock);
-    if (now.today == state.today) return;
-    if (now.days.first != state.days.first ||
-        state.status == TodayWeekStatus.failure) {
-      _follow();
-    } else {
-      _emitReady();
+    if (now.today != state.today &&
+        (now.days.first != state.days.first ||
+            state.status == TodayWeekStatus.failure)) {
+      return _follow();
     }
+    unawaited(_readHealth());
+    if (now.today != state.today) _emitReady();
   }
 
   /// Starts the week on [firstWeekday] from now on.
@@ -141,6 +151,7 @@ class TodayWeekCubit extends Cubit<TodayWeekState> {
     if (state != loading) emit(loading);
     final uid = _uid;
     if (uid == null) return;
+    unawaited(_readHealth());
     final from = loading.days.first;
     final to = loading.days.last;
     _subscriptions.addAll([
@@ -181,6 +192,21 @@ class TodayWeekCubit extends Cubit<TodayWeekState> {
     ]);
   }
 
+  /// The week never waits on it.
+  Future<void> _readHealth() async {
+    final uid = _uid;
+    if (uid == null) return;
+    final result = await _getHealth();
+    if (isClosed || uid != _uid) return;
+    switch (result) {
+      case Err(:final failure):
+        Log.e('today', 'health store not read: ${failure.message}');
+      case Ok(value: final health):
+        _health = health;
+        _emitReady();
+    }
+  }
+
   void _emitReady() {
     final workouts = _workouts;
     final cardio = _cardio;
@@ -206,7 +232,7 @@ class TodayWeekCubit extends Cubit<TodayWeekState> {
           to: days.last,
           today: today,
           workouts: workouts,
-          cardio: cardio,
+          cardio: [...cardio, ..._health],
           active: active,
           program: active == null
               ? null
@@ -218,6 +244,13 @@ class TodayWeekCubit extends Cubit<TodayWeekState> {
 
   void _fail(Object error) {
     _cancel();
+    // A health read still in flight would otherwise find every part there
+    // and emit the week as ready again, over the failure.
+    _workouts = null;
+    _cardio = null;
+    _programs = null;
+    _active = null;
+    _activeKnown = false;
     emit(
       TodayWeekState(
         today: state.today,

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_auth/forge_auth.dart';
+import 'package:forge_health/forge_health.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_purchases/forge_purchases.dart';
 import 'package:forge_remote_config/forge_remote_config.dart';
@@ -14,6 +15,7 @@ import 'package:get_workout/app/theme.dart';
 import 'package:get_workout/features/calculators/domain/calculators_usecases.dart';
 import 'package:get_workout/features/cardio/domain/cardio_repository.dart';
 import 'package:get_workout/features/cardio/domain/cardio_usecases.dart';
+import 'package:get_workout/features/cardio/domain/health_cardio.dart';
 import 'package:get_workout/features/exercises/domain/custom_exercise_repository.dart';
 import 'package:get_workout/features/exercises/domain/exercise.dart';
 import 'package:get_workout/features/exercises/domain/exercise_repository.dart';
@@ -799,6 +801,7 @@ class TrainingWorld {
           watchCardio: WatchCardioBetween(cardio),
           watchPrograms: WatchPrograms(programs),
           watchActiveProgram: WatchActiveProgram(programs),
+          getHealth: GetHealthCardio(FakeHealthSteps()),
           clock: _clock,
         ),
       )
