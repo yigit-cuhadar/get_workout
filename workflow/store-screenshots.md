@@ -32,7 +32,8 @@ other figure shows its exercise done right, with no rings
 ## Languages
 
 All 33 app languages of `spec/languages.md` get their own set, ar and he
-right to left. App Store locales without an app language of their own reuse
+right to left, the status bar `compose.py` draws on the phone included, as
+iOS mirrors its own. App Store locales without an app language of their own reuse
 one: en-GB, en-AU, en-CA and the 11 store-only locales (bn-BD, gu-IN, kn-IN,
 ml-IN, mr-IN, or-IN, pa-IN, ta-IN, te-IN, ur-PK, sl-SI: store text only) the
 English set, es-MX the Spanish, fr-CA the French, pt-PT the Portuguese.
@@ -176,7 +177,9 @@ Separately:
 
 On the iPhone 17 simulator (iOS 27.0, Xcode 27.1), 2026-12-17: the whole
 capture and `compose.py` for all thirty-three languages, one language per
-`capture.sh` call, four to six minutes each with its compose. Not yet:
+`capture.sh` call, four to six minutes each with its compose. The sets in
+git are those; the seed's language, Today's framing and the lock's timing
+changed since and ran for some twenty languages outside the repo. Not yet:
 `capture.sh all` in one call, last month on the calendar (a day before the
 15th), and `upload.sh` without `--dry-run` (it has run only with
 `--dry-run`, on stand-in files).
@@ -221,13 +224,19 @@ capture and `compose.py` for all thirty-three languages, one language per
   capital in some languages only and writes a few its own way ("ds 1 gen."
   for `Intl`'s "ds., 1 de gen."): `compose.py`'s `DATE_UPPER` and
   `DATE_TEXT`, found by comparing each language's capture with its drawing.
-- The lock screen can draw the rest as it was before the capture shortened
-  it ("2:22" on the card, once in thirty-three languages); `compose.py`
-  reads the timer's minutes digit and stops with "the lock screen shows a
-  minute or more of rest": take that language's lock again (`--shots lock`).
+- Of several rest changes sent at once the lock screen can keep an earlier
+  one ("2:22" or "2:07" on the card), so the capture mode shortens the rest
+  one step a second. `compose.py` still reads the timer's minutes digit and
+  stops with "the lock screen shows a minute or more of rest": take that
+  language's lock again (`--shots lock`).
 - Today is captured with its list at the top, so the workout card shows
   whole under the title; the capture scrolls only where the Recovery card's
-  last line would be under the tab bar.
+  last line would be under the tab bar. Its enlarged card is not centred on
+  its source like the others: it ends near the phone's end, over the tab
+  bar, as drawn (`foot` in `SCREENS`), and where a second line of text makes
+  it taller it covers the workout card's button, which is then cleared.
+- A card's ground is read at its leading padding (column 40 of the 720
+  space, 680 in ar and he): the trailing one can hold a chevron.
 - Headless Chrome can end in an error after it wrote the picture (its
   teardown watchdog, while the simulator keeps the machine busy);
   `compose.py` goes by the file.
