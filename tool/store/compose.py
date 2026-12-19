@@ -476,20 +476,24 @@ def stage(lang, scr, caps, work, caption, overrides):
             if not rest_under_minute(load(caps, spec['capture']), box, rtl):
                 raise SystemExit('the lock screen shows a minute or more of rest: capture it again (--shots lock)')
         found.append((box, extra, {**spec, **c}))
-    # Cards a step narrower until each clears the one above it.
-    for shrink in [1 - i / 100 for i in range(0, 16)]:
-        made = [card(g, src, box, extra, {**c, 'width': c['width'] * shrink}) for box, extra, c in found]
-        if all(b[0] >= a[1] + 8 for a, b in zip(made, made[1:])):
-            break
-    else:
-        print(f'warning: {scr} cards overlap', file=sys.stderr)
     pad = 680 if rtl else 40
-    clear = [] if spec.get('full') else [cut_by_bar(im720, pad)]
     row = lambda y: (y - g['y'] - g['bz'] - g['sbh']) / g['ks']  # a stage y in the capture's 720 space
     mirror = lambda columns: (720 - columns[1], 720 - columns[0]) if rtl else columns
+    over = lambda t, c, up=0: cut_by_edge(im720, row(t) - up, mirror(c['over']), False, pad) if 'over' in c else None
+    # Cards a step narrower until each clears the one above it, and the one
+    # that ends at the phone's foot until its top edge neither cuts a line nor
+    # touches one: a longer text makes it taller, up into the button above it.
+    for shrink in [1 - i / 100 for i in range(0, 16)]:
+        made = [card(g, src, box, extra, {**c, 'width': c['width'] * shrink}) for box, extra, c in found]
+        if (all(b[0] >= a[1] + 8 for a, b in zip(made, made[1:]))
+                and not any(c.get('foot') and (over(t, c) or over(t, c, 10)) for (t, _, _), (_, _, c) in zip(made, found))):
+            break
+    else:
+        print(f'warning: {scr} cards do not fit', file=sys.stderr)
+    clear = [] if spec.get('full') else [cut_by_bar(im720, pad)]
     for (t, b, _), (_, _, c) in zip(made, found):
         if 'over' in c:
-            clear.append(cut_by_edge(im720, row(t), mirror(c['over']), False, pad))
+            clear.append(over(t, c))
         if 'under' in c:
             clear.append(cut_by_edge(im720, row(b), mirror(c['under']), True, pad))
     top = screen_image(caps, src, spec, [rows for rows in clear if rows], pad)

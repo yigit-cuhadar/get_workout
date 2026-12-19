@@ -225,6 +225,14 @@ changed since and ran for some twenty languages outside the repo. Not yet:
   starts too slowly on a busy machine; `compose.py` then stops with "no
   Live Activity on the lock screen": take that language's lock again
   (`--shots lock`).
+- Another app's notification on the simulator comes down over a capture as
+  a banner, then stays on the lock screen under the Live Activity (it shows
+  only while one is there). The drawn lock screen leaves it out, the raw
+  `lock.png` keeps it: clear it on the lock screen during a rest and take
+  those captures again.
+- The plan shot waits a fixed time for the plan page; when the suggestion
+  arrives late the capture holds the "Building your plan" stage: take it
+  again (`--shots plan`).
 - iOS drops the comma `Intl` writes in the lock date, starts it with a
   capital in some languages only and writes a few its own way ("ds 1 gen."
   for `Intl`'s "ds., 1 de gen."): `compose.py`'s `DATE_UPPER` and
@@ -239,7 +247,8 @@ changed since and ran for some twenty languages outside the repo. Not yet:
   last line would be under the tab bar. Its enlarged card is not centred on
   its source like the others: it ends near the phone's end, over the tab
   bar, as drawn (`foot` in `SCREENS`), and where a second line of text makes
-  it taller it covers the workout card's button, which is then cleared.
+  it taller it is drawn a step narrower until it clears the workout card's
+  button.
 - A card's ground is read at its leading padding (column 40 of the 720
   space, 680 in ar and he): the trailing one can hold a chevron.
 - Headless Chrome can end in an error after it wrote the picture (its
