@@ -1,7 +1,10 @@
 # get_workout
 
 Built with MobileAppForge. This repo is cloned at `apps/get_workout` inside the
-forge; follow the forge's `AGENTS.md`.
+forge; follow the forge's `AGENTS.md`. Cloned alone (a cloud session), read
+the forge's rules at the commit `pubspec.yaml` pins `forge_core` to:
+`https://raw.githubusercontent.com/yigit-cuhadar/MobileAppForge/<ref>/AGENTS.md`,
+and its `workflow/` files beside it.
 
 - State of the app and what to do next: `SPEC.md`. How its features behave: `spec/`, one file per area. The app's own procedures: `workflow/` (`animations.md`: writing exercise animations).
 - Run: `flutter run` (debug and profile use the dev Firebase project, release uses prod)
