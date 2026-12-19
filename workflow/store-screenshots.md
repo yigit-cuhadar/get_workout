@@ -180,11 +180,12 @@ Separately:
 
 ## What has run
 
-On the iPhone 17 simulator (iOS 27.0, Xcode 27.1), 2026-12-19: the whole
-capture and `compose.py` for all thirty-three languages, thirty-two of them
-in one `capture.sh` call (about three minutes a language for the seven
-shots, three to six for each lock on a busy machine) and uk in a call of
-its own. The sets in git are those. Not yet: `capture.sh all` in one call,
+On the iPhone 17 simulator (iOS 27.0, Xcode 27.1), 2026-12-19 and 20: the
+whole capture and `compose.py` for all thirty-three languages, thirty-two
+of them in one `capture.sh` call (about three minutes a language for the
+seven shots, three to six for each lock on a busy machine); uk, pt and fr
+again whole and the plan shot of th, ja, zh-Hans and zh-Hant with
+`--shots plan`. The sets in git are those. Not yet: `capture.sh all` in one call,
 last month on the calendar (a day before the 15th), and `upload.sh` without
 `--dry-run` (it has run only with `--dry-run`, on stand-in files).
 
@@ -265,6 +266,10 @@ last month on the calendar (a day before the 15th), and `upload.sh` without
   `compose.py` goes by the file.
 - A device check of another app takes the simulator: wait for it, never run
   two.
+- On the first day of a language's week (a Sunday in pt, a Saturday in ar)
+  the week has no workout yet: the body shot shows "no sets this week"
+  under its card and the calendar's second card is a planned workout, not a
+  finished one. Any other day gives the fuller pictures.
 - `design/canvas/store-screenshots-redesign.html` draws the calendar with a
   missed day: the real data has none.
 
