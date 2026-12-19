@@ -558,7 +558,7 @@
   "cardioErrorDuration": "時間を入力してください",
   "cardioErrorDurationTooLong": "セッションは最長24時間です",
   "cardioErrorDateInFuture": "開始時刻を未来にすることはできません",
-  "cardioErrorDistance": "距離は0.01〜500 km（310 mi）で入力してください",
+  "cardioErrorDistance": "距離は0.01〜500 km（310 mi）で入力してください",
   "cardioErrorCalories": "カロリーは1〜10000で入力してください",
   "cardioErrorHeartRate": "心拍数は30〜240 bpmで入力してください",
   "cardioErrorIncline": "傾斜は-10〜40%で入力してください",

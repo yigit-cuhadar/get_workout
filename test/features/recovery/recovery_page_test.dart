@@ -133,9 +133,9 @@ void main() {
       expect(find.text(label), findsOneWidget);
     }
     expect(find.text('Chest'), findsOneWidget);
-    expect(find.text('Ready in about 54 h'), findsOneWidget);
+    expect(find.text('Ready in about 54\u00a0h'), findsOneWidget);
     expect(find.text('Triceps'), findsOneWidget);
-    expect(find.text('Ready in about 24 h'), findsOneWidget);
+    expect(find.text('Ready in about 24\u00a0h'), findsOneWidget);
     expect(find.text('Lats'), findsOneWidget);
   });
 
