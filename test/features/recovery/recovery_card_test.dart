@@ -122,7 +122,7 @@ void main() {
     expect(find.text('Ready'), findsOneWidget);
     expect(find.text('Recovering'), findsOneWidget);
     expect(find.text('Tired'), findsOneWidget);
-    expect(find.text('Chest tired · ready in about 54 h'), findsOneWidget);
+    expect(find.text('Chest tired · ready in about 54\u00a0h'), findsOneWidget);
     expect(find.text('Your recovery map'), findsNothing);
   });
 
@@ -130,7 +130,10 @@ void main() {
     show(ready(2));
     await pump(tester);
 
-    expect(find.text('Chest recovering · ready in about 36 h'), findsOneWidget);
+    expect(
+      find.text('Chest recovering · ready in about 36\u00a0h'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('nothing trained: everything is ready', (tester) async {
@@ -143,7 +146,7 @@ void main() {
     show(ready(4));
     await pump(tester);
 
-    await tester.tap(find.text('Chest tired · ready in about 54 h'));
+    await tester.tap(find.text('Chest tired · ready in about 54\u00a0h'));
     await tester.pumpAndSettle();
 
     expect(find.text('at the recovery page'), findsOneWidget);

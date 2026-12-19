@@ -417,7 +417,7 @@ void main() {
       await tester.tap(find.widgetWithText(ForgeButton, 'Save'));
       await tester.pumpAndSettle();
       expect(
-        find.text('Enter a distance from 0.01 to 500 km (310 mi)'),
+        find.text('Enter a distance from 0.01 to 500\u00a0km (310\u00a0mi)'),
         findsOneWidget,
       );
       verifyNever(() => form.setDistance(any()));
