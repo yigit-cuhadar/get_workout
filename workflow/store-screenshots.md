@@ -61,8 +61,8 @@ English set, es-MX the Spanish, fr-CA the French, pt-PT the Portuguese.
 ## Capture, per language
 
 One simulator at a time, as the forge's rules say: no other app's device
-check or capture runs meanwhile. From the app root, on this branch
-merged with main:
+check or capture runs meanwhile. From the app root, in a worktree of a
+branch from main:
 
 1. `flutter build ios --simulator --debug`. The debug build serves every
    language: its fake store grants Premium, and only a debug build has the
@@ -99,7 +99,7 @@ merged with main:
    stream beside the run ends at each shutdown). Each bug found goes into
    the run's report. A bug is
    fixed in a PR of its own from main; once it is merged, merge main into
-   this branch, build again and retake the shots it touched. The fix also
+   the captures' branch, build again and retake the shots it touched. The fix also
    reaches the store build: a new build from main is uploaded with
    `tools/ios_upload.sh` and attached to 1.1.0 in place of the current one
    (the item Sending 1.1.0 again of `SPEC.md` › An agent can do now).
@@ -108,7 +108,8 @@ merged with main:
    dialog in view. A wrong card box goes into `crops.json` (`calendar.0` and
    `calendar.1` for the calendar's two cards). `compose.py` refuses a
    capture with the ribbon and a lock screen whose rest shows a minute or
-   more. It leaves no line of text cut: the row that the tab bar or the
+   more, and fails, after writing the set, naming each screen whose cards
+   do not fit or reach into the caption. It leaves no line of text cut: the row that the tab bar or the
    plan's button bar cuts is painted over with its card's ground on every
    screen, and so is the row that the enlarged card's edge cuts on the
    calendar, the plan and Today (`under`, `over` in `SCREENS`).
@@ -125,9 +126,7 @@ merged with main:
    headline that this pushes to a third line is set smaller, to 27 px of
    its 31 at most; `check_captions.py` names those.
 
-Then commit the captures and the composed set to this branch, delete the old
-captures no shot uses any more (`body.png`, `logger.png`), take PR 402 out
-of draft and let it merge.
+Then the captures and the composed sets go into one PR, as any change does.
 
 ## The calendar shot
 
@@ -167,9 +166,9 @@ refuses a language without this set's eight.
 Separately:
 
 - The header and search image (`store/creative/header.png`, `search.png`)
-  are uploaded (website, 2026-12-17) to the Asset Library and set on
-  version 1.1.0's product page in English (U.S.) (every other locale uses it), Prepare for Submission;
-  they go to App Review with 1.1.0. The approved ones stay in use until
+  are in the Asset Library (uploaded on the website) and set on version
+  1.1.0's product page in English (U.S.), Prepare for Submission; every
+  other locale uses it. They go to App Review with 1.1.0. The approved ones stay in use until
   then.
 - The nine Play feature graphics (`store/screenshots/<lang>/feature_graphic.png`,
   de en es fr it ja ko pt tr) wait for Google's review of the closed test
@@ -178,19 +177,11 @@ Separately:
 - `promo_yearly.png` and `promo_monthly.png` are the subscriptions' images,
   already waiting for review.
 
-## What has run
-
-On the iPhone 17 simulator (iOS 27.0, Xcode 27.1), 2026-12-19 and 20: the
-whole capture and `compose.py` for all thirty-three languages, thirty-two
-of them in one `capture.sh` call (about three minutes a language for the
-seven shots, three to six for each lock on a busy machine); uk, pt and fr
-again whole and the plan shot of th, ja, zh-Hans and zh-Hant with
-`--shots plan`. The sets in git are those. Not yet: `capture.sh all` in one call,
-last month on the calendar (a day before the 15th), and `upload.sh` without
-`--dry-run` (it has run only with `--dry-run`, on stand-in files).
-
 ## Traps
 
+- Three paths have never run: `capture.sh all` in one call (thirty-two
+  languages was the most), last month on the calendar (a day before the
+  15th), and `upload.sh` without `--dry-run`. Watch the first of each.
 - This week's list puts today and the days to come first, so the Apple
   Health ride is in the enlarged rows on some weekdays only; it is always a
   cardio mark on the month.

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forge_auth/forge_auth.dart';
 import 'package:get_workout/app/store_capture/capture_handshake.dart';
 import 'package:get_workout/app/store_capture/store_capture.dart';
 import 'package:mocktail/mocktail.dart';
@@ -8,6 +9,25 @@ class _MockScreens extends Mock implements CaptureScreens {}
 class _MockHandshake extends Mock implements CaptureHandshake {}
 
 void main() {
+  group('guestUid', () {
+    test('a guest is the user the host seeds', () {
+      expect(guestUid(const AuthUser(id: 'g1', isAnonymous: true)), 'g1');
+    });
+
+    test('an account is refused, named by its address', () {
+      expect(
+        () => guestUid(const AuthUser(id: 'u1', email: 'dev@example.com')),
+        throwsA(
+          isA<StateError>().having(
+            (error) => error.message,
+            'message',
+            contains('dev@example.com'),
+          ),
+        ),
+      );
+    });
+  });
+
   group('parseShots', () {
     test('all is every shot, the lock screen last', () {
       expect(parseShots('all'), Shot.values);
@@ -116,6 +136,16 @@ void main() {
       verify(() => host.fail(any(that: isA<StateError>()))).called(1);
       verifyNever(() => host.request('today'));
       verifyNever(() => screens.show(Shot.progress));
+    });
+
+    test('a user the app refuses is told to the host, and nothing is '
+        'seeded', () async {
+      when(() => screens.signedInUid())
+          .thenThrow(StateError('The store capture seeds over its user'));
+      await expectLater(run('today'), throwsStateError);
+      verify(() => host.fail(any(that: isA<StateError>()))).called(1);
+      verifyNever(() => host.writeUid(any()));
+      verifyNever(() => host.request(any()));
     });
 
     test('a bad request is told to the host before anything', () async {

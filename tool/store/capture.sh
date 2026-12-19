@@ -17,9 +17,10 @@
 # the rest timer is under a minute and shuts the simulator down, as only a
 # restart unlocks it; the next capture boots it. Where simlock fails it
 # waits instead: lock by hand (the side button), then create
-# build/store/locked. The first lock after an install asks to allow the
-# app's Live Activities: take one language's lock with REST_LEFT=15 and tap
-# Allow before its capture (workflow/store-screenshots.md).
+# build/store/locked. After a first install the first two locks ask about
+# the app's Live Activities (Allow, then Always Allow): take en's lock twice
+# with REST_LEFT=12, answering each in the time that leaves, before the
+# languages (workflow/store-screenshots.md, step 2).
 set -uo pipefail
 
 SIM=${SIM:?set SIM to the simulator UDID (LOCAL.md)}
@@ -29,7 +30,7 @@ ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 SHOTS="plan today progress calendar volume strength exercise_bench lock"
 ALL_LANGS="en tr es de fr pt it ja ko zh-Hant pl nl ar he id vi th sv da nb cs ro uk hu zh-Hans ru ca hr sk el fi hi ms"
 # The lock screen is captured with this many seconds of rest left. Less of
-# it leaves time to tap Allow on the first lock after an install.
+# it leaves time to answer the question about Live Activities.
 REST_LEFT=${REST_LEFT:-55}
 LOCKED=$ROOT/build/store/locked
 LOCK=$ROOT/build/store/simlock
@@ -39,7 +40,7 @@ WAIT=300
 # capture mode does.
 START=20
 
-usage() { sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+usage() { sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 
 locale_of() {
   case $1 in
@@ -153,8 +154,9 @@ capture() {
   mkdir -p "$out"
   set_language "$lang" || return 1
   data=$(xcrun simctl get_app_container "$SIM" "$APP_ID" data) || return 1
+  [[ -d $data ]] || { echo "$lang: no container of $APP_ID on the simulator" >&2; return 1; }
   dir=$data/Documents/store_capture
-  rm -rf "$dir" && mkdir -p "$dir"
+  rm -rf "${dir:?}" && mkdir -p "$dir"
   printf '%s\n' "$asked" >"$dir/run.part" && mv "$dir/run.part" "$dir/run"
   xcrun simctl launch --terminate-running-process "$SIM" "$APP_ID" >/dev/null || return 1
   for ((i = 0; i < START * 4; i++)); do

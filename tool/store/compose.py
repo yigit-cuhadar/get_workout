@@ -5,7 +5,8 @@ python3 tool/store/compose.py --ribbon <capture.png>...  (fails on a DEBUG ribbo
 Reads store/screenshots/captures/<lang>/<capture>.png (1206x2622 simulator
 captures), captions.json, crops.json and tool/store/figures; writes
 store/screenshots/<lang>/NN_<screen>.png (CAPS and OUT override both
-folders). Needs Google Chrome (headless) and macOS's fonts for the scripts
+folders). A screen whose cards do not fit or reach into the caption is
+written too, then named, and the run fails. Needs Google Chrome (headless) and macOS's fonts for the scripts
 Geist lacks. Procedure: workflow/store-screenshots.md.
 
 Every enlarged card is centred on its source and covers it. Its box is found
@@ -579,7 +580,10 @@ def card(g, src, box, extra, spec):
 
 
 def stage(lang, scr, caps, work, caption, overrides):
+    """The stage's HTML of [scr], where its content starts, and what is
+    wrong with it, if anything."""
     spec = SCREENS[scr]
+    wrong = []
     rtl = lang in RTL
     pill = f'<span class="pill">{caption["premium"]}</span>' if spec.get('premium') else ''
     x, y, w = spec.get('phone', PHONE)
@@ -620,7 +624,7 @@ def stage(lang, scr, caps, work, caption, overrides):
                 and not any(c.get('foot') and (over(t, c) or over(t, c, 10)) for (t, _, _), (_, _, c) in zip(made, found))):
             break
     else:
-        print(f'warning: {scr} cards do not fit', file=sys.stderr)
+        wrong.append('its cards do not fit')
     clear = [] if spec.get('full') else [cut_by_bar(im720, pad)]
     for (t, b, _), (_, _, c) in zip(made, found):
         if 'over' in c:
@@ -651,7 +655,9 @@ def stage(lang, scr, caps, work, caption, overrides):
         html += (f'<img src="file://{FIG}/{f}.png" style="position:absolute;z-index:5;left:{fx}px;top:{fy}px;height:{fh}px;'
                  f'{"transform:scaleX(-1);" if flip else ""}filter:drop-shadow(0 22px 26px rgba(0,0,0,.6))">')
         tops.append(fy)
-    return html + SEPARATORS, min(tops)
+    if min(tops) < 200:  # two caption lines, two sublines and the pill end at 184
+        wrong.append(f'it starts at y {min(tops):.0f}, into the caption')
+    return html + SEPARATORS, wrong
 
 
 def css(lang):
@@ -714,15 +720,14 @@ def main(lang, only):
         os.makedirs(d, exist_ok=True)
     caption = json.load(open(f'{S}/captions.json'))[lang]
     overrides = json.load(open(f'{S}/crops.json')).get(lang, {})
-    names = []
+    names, failed = [], []
     for i, scr in enumerate(ORDER):
         name = f'{i + 1:02d}_{scr}.png'
         names.append(name)
         if only and scr not in only:
             continue
-        body, content_top = stage(lang, scr, caps, work, caption, overrides)
-        if content_top < 200:  # two caption lines, two sublines and the pill end at 184
-            print(f'warning: {scr} starts at y {content_top:.0f}, into the caption', file=sys.stderr)
+        body, wrong = stage(lang, scr, caps, work, caption, overrides)
+        failed += [f'{out}/{name}: {what}' for what in wrong]
         html_path = f'{work}/{name[:-4]}.html'
         open(html_path, 'w').write(page(lang, body))
         shoot(html_path, f'{out}/{name}', 1320, 2868, work)
@@ -731,6 +736,8 @@ def main(lang, only):
         for f in os.listdir(out):
             if re.fullmatch(r'\d\d_\w+\.png', f) and f not in names:
                 os.remove(f'{out}/{f}')
+    if failed:
+        raise SystemExit('\n'.join(failed))
 
 
 if __name__ == '__main__':

@@ -84,7 +84,7 @@ class AppCapture implements CaptureScreens {
   @override
   Future<String> signedInUid() async {
     final state = await _until(sl<AuthCubit>(), (s) => s is Authenticated);
-    return (state as Authenticated).user.id;
+    return guestUid((state as Authenticated).user);
   }
 
   @override

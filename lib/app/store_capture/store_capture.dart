@@ -1,3 +1,5 @@
+import 'package:forge_auth/forge_auth.dart';
+
 import 'capture_handshake.dart';
 
 /// The request that has the host seed the demo data for the uid written
@@ -51,9 +53,19 @@ List<Shot> parseShots(String value) {
 /// weeks).
 bool calendarShowsLastMonth(DateTime today) => today.day < 15;
 
+/// The uid the host may seed: [user]'s when it is a guest. The host's seed
+/// deletes the user's own workouts and body entries and overwrites the
+/// profile and the program, so an account somebody signed in to is refused.
+String guestUid(AuthUser user) => user.isAnonymous
+    ? user.id
+    : throw StateError(
+        'The store capture seeds over its user: sign out of '
+        '${user.email ?? user.id} and run it on a guest.',
+      );
+
 /// What the app does for the capture.
 abstract interface class CaptureScreens {
-  /// Waits for the signed-in user.
+  /// Waits for the signed-in user, who must be a guest ([guestUid]).
   Future<String> signedInUid();
 
   /// Once the demo data is seeded: Premium, no tips, no workout in

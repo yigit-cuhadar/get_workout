@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_workout/app/store_capture/capture_health.dart';
 import 'package:get_workout/features/body/data/firestore_body_repository.dart';
 import 'package:get_workout/features/body/domain/entry_body_fat.dart';
 import 'package:get_workout/features/calendar/domain/calendar_days.dart';
@@ -160,6 +161,8 @@ void main() {
           program: s.program,
         );
         final schedule = demoSchedule(day);
+        // The day the store capture's Apple Health ride is on.
+        expect(healthRideDaysAgo, captureRideDaysAgo);
         final restDay = day.addDays(-healthRideDaysAgo).weekday;
         for (
           var date = range.from;
