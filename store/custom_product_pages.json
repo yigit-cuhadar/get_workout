@@ -1,5 +1,5 @@
 {
-  "_about": "Custom product pages on App Store Connect, drafts until their screenshots are uploaded and the pages are submitted. promotionalText per App Store locale. Keywords can only be picked from the live version's keywords, so only en-US has them until 1.1.0 is released; then add the same intent's words per locale.",
+  "_about": "Custom product pages on App Store Connect, drafts until their screenshots are uploaded and the pages are submitted. screenshots is each page's order of the eight iPhone screenshots (store/screenshots/<lang>/NN_<screen>.png, by screen), the same in every locale. promotionalText per App Store locale. Keywords can only be picked from the live version's keywords, so only en-US has them until 1.1.0 is released; then add the same intent's words per locale.",
   "pages": [
     {
       "name": "Strength program",
@@ -10,10 +10,15 @@
         "planner",
         "training"
       ],
-      "lead_screenshots": [
-        "onboarding's program suggestion for the answers",
-        "the program's week, days spread over the week",
-        "Today with the next workout"
+      "screenshots": [
+        "plan",
+        "calendar",
+        "today",
+        "benchm",
+        "strength",
+        "sets",
+        "body",
+        "lock"
       ],
       "promotionalText": {
         "ar-SA": "أجب عن عشرة أسئلة واحصل على برنامج قوة يناسب هدفك وأيام تدريبك ومعداتك، موزعًا على أسبوعك.",
@@ -76,10 +81,15 @@
         "muscle",
         "body"
       ],
-      "lead_screenshots": [
-        "an exercise page with the 3D body mid-movement",
-        "its muscles worked",
-        "its common mistakes"
+      "screenshots": [
+        "benchm",
+        "sets",
+        "strength",
+        "calendar",
+        "plan",
+        "today",
+        "body",
+        "lock"
       ],
       "promotionalText": {
         "ar-SA": "419 تمرينًا على جسم ثلاثي الأبعاد: شاهد كل حركة من أي زاوية، والعضلات التي تعمل عليها، والأخطاء الشائعة التي عليك تجنبها.",
@@ -142,10 +152,15 @@
         "lifting",
         "weight"
       ],
-      "lead_screenshots": [
-        "the workout's set panel",
-        "the rest timer as a Live Activity on the lock screen",
-        "Strength chart with records"
+      "screenshots": [
+        "sets",
+        "calendar",
+        "benchm",
+        "strength",
+        "plan",
+        "today",
+        "body",
+        "lock"
       ],
       "promotionalText": {
         "ar-SA": "سجّل المجموعات والتكرارات في ثوانٍ، مع مؤقت الراحة على شاشة القفل، وأرقامك القياسية الشخصية، ورسوم بيانية تُظهر نمو قوتك.",

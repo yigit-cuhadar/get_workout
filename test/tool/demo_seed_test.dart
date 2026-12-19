@@ -5,6 +5,8 @@ import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_workout/features/body/data/firestore_body_repository.dart';
 import 'package:get_workout/features/body/domain/entry_body_fat.dart';
+import 'package:get_workout/features/calendar/domain/calendar_days.dart';
+import 'package:get_workout/features/calendar/domain/calendar_month.dart';
 import 'package:get_workout/features/cardio/data/firestore_cardio_repository.dart';
 import 'package:get_workout/features/exercises/data/firestore_user_library_repository.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
@@ -44,12 +46,20 @@ void main() {
   );
   // A Sunday.
   final today = CalendarDate(2026, 11, 22);
-  DemoSeed seedOn(CalendarDate today) => buildDemoSeed(
+  DemoSeed seedOn(
+    CalendarDate today, {
+    String language = 'en',
+    String workoutName = '{program} · {day}',
+  }) => buildDemoSeed(
     today: today,
     programJson: content.program,
     catalogue: content.catalogue,
+    language: language,
+    workoutName: workoutName,
   );
   final seed = seedOn(today);
+  // The first Upper 1: it opens with the bench press.
+  final firstUpper = seed.workouts.firstWhere((w) => w.dayIndex == 0);
 
   List<(Workout, WorkoutExercise)> sessionsOf(DemoSeed seed, String id) => [
     for (final w in seed.workouts)
@@ -59,7 +69,7 @@ void main() {
 
   group('dates', () {
     test('about 30 sessions over eight weeks on the training days, '
-        'the last 1 to 3 days ago, on any weekday', () {
+        'the last yesterday, on any weekday', () {
       for (var d = 0; d < 7; d++) {
         final day = today.addDays(d);
         final s = seedOn(day);
@@ -67,10 +77,10 @@ void main() {
         final first = CalendarDate.of(s.workouts.first.startedAt);
         final last = CalendarDate.of(s.workouts.last.startedAt);
         expect(day.daysSince(first), inInclusiveRange(52, 56));
-        expect(day.daysSince(last), inInclusiveRange(1, 3));
+        expect(day.daysSince(last), 1);
         for (final w in s.workouts) {
           final date = CalendarDate.of(w.startedAt);
-          expect(demoSchedule[date.weekday], w.dayIndex);
+          expect(demoSchedule(day)[date.weekday], w.dayIndex);
           expect(w.programId, demoProgramId);
           expect(w.finishedAt!.isAfter(w.startedAt), isTrue);
           expect(
@@ -81,20 +91,16 @@ void main() {
       }
     });
 
-    test('the next day is today or the next training day, with its own '
-        'day, in week 9 of 10', () {
+    test('the next day is today, the second day, in week 9 of 10, on any '
+        'weekday', () {
       for (var d = 0; d < 7; d++) {
         final day = today.addDays(d);
         final s = seedOn(day);
         final active = s.active;
         expect(active.programId, demoProgramId);
-        expect(active.schedule, demoSchedule);
-        expect(active.nextDate.isBefore(day), isFalse);
-        expect(
-          active.nextDate,
-          ProgramSchedule.nextWeekday(demoSchedule.keys, from: day),
-        );
-        expect(active.nextDayIndex, demoSchedule[active.nextDate.weekday]);
+        expect(active.schedule, demoSchedule(day));
+        expect(active.nextDate, day);
+        expect(active.nextDayIndex, 1);
         final schedule = ProgramSchedule(
           active,
           dayCount: s.program.days.length,
@@ -118,7 +124,7 @@ void main() {
     });
 
     test('weigh-ins every few days from 85.5 to 82 kg, four measurement '
-        'days, cardio on rest days in the last two weeks', () {
+        'days, cardio on two rest days a week', () {
       final entries = seed.bodyEntries;
       expect(entries.first.weightKg, 85.5);
       expect(entries.last.weightKg, 82.0);
@@ -129,11 +135,79 @@ void main() {
         expect(e.weightKg, isNotNull);
         expect(e.measurements.keys, containsAll(bodyFatMeasurements(Sex.male)));
       }
-      expect(seed.cardio, hasLength(3));
+      expect(seed.cardio, hasLength(16));
       for (final c in seed.cardio) {
         final date = CalendarDate.of(c.date);
-        expect(demoSchedule.containsKey(date.weekday), isFalse);
-        expect(today.daysSince(date), inInclusiveRange(1, 14));
+        expect(demoSchedule(today).containsKey(date.weekday), isFalse);
+        expect(today.daysSince(date), inInclusiveRange(1, demoDays));
+      }
+    });
+
+    test("today's month has every training day before today done, cardio "
+        "on two rest days a week but the health ride's, today planned and "
+        'nothing missed, on any date', () {
+      for (var d = 0; d < 62; d++) {
+        final day = CalendarDate(2026, 11, 1).addDays(d);
+        final s = seedOn(day);
+        final range = monthRange(day);
+        final entries = calendarEntries(
+          from: range.from,
+          to: range.to,
+          today: day,
+          workouts: s.workouts,
+          cardio: s.cardio,
+          active: s.active,
+          program: s.program,
+        );
+        final schedule = demoSchedule(day);
+        final restDay = day.addDays(-healthRideDaysAgo).weekday;
+        for (
+          var date = range.from;
+          date.isBefore(day);
+          date = date.addDays(1)
+        ) {
+          expect(
+            calendarMarks(entries[date] ?? const []),
+            schedule.containsKey(date.weekday)
+                ? [CalendarMark.workout]
+                : date.weekday == restDay
+                ? isEmpty
+                : [CalendarMark.cardio],
+            reason: '$date on $day',
+          );
+        }
+        expect(calendarMarks(entries[day]!), [CalendarMark.planned]);
+        expect(monthCounts(day, (date) => entries[date] ?? []).missed, 0);
+      }
+    });
+
+    test('last month, which the capture shows in the first half of a month, '
+        'has every training day done and nothing missed', () {
+      for (var d = 0; d < 62; d++) {
+        final day = CalendarDate(2026, 11, 1).addDays(d);
+        if (day.day >= 15) continue;
+        final s = seedOn(day);
+        final month = addMonths(monthOf(day), -1);
+        final range = monthRange(month);
+        final entries = calendarEntries(
+          from: range.from,
+          to: range.to,
+          today: day,
+          workouts: s.workouts,
+          cardio: s.cardio,
+          active: s.active,
+          program: s.program,
+        );
+        final schedule = demoSchedule(day);
+        final last = addMonths(month, 1);
+        for (var date = month; date.isBefore(last); date = date.addDays(1)) {
+          if (schedule.containsKey(date.weekday)) {
+            expect(calendarMarks(entries[date] ?? const []), [
+              CalendarMark.workout,
+            ], reason: '$date on $day');
+          }
+        }
+        expect(monthCounts(month, (date) => entries[date] ?? []).missed, 0);
       }
     });
   });
@@ -189,7 +263,7 @@ void main() {
 
     test('the first two lifts of a day are warmed up at the suggested '
         'weights, the others not', () {
-      final w = seed.workouts.first;
+      final w = firstUpper;
       final bench = w.exercises.first;
       expect(
         [
@@ -276,6 +350,25 @@ void main() {
       expect(FirestoreProgramRepository.activeFromMap(active), seed.active);
     });
 
+    test("the copy and its workouts are named in the user's language, in "
+        'English where the program has no text in it', () {
+      expect(firstUpper.name, 'Upper/Lower 4-Day · Upper 1');
+
+      final ja = seedOn(today, language: 'ja', workoutName: '{program}・{day}');
+      expect(ja.program.name, 'Upper/Lower 週4日');
+      expect(ja.program.days.first.name, 'Upper 1');
+      expect(
+        ja.workouts.firstWhere((w) => w.dayIndex == 0).name,
+        'Upper/Lower 週4日・Upper 1',
+      );
+      expect(ja.workouts.map((w) => w.exercises), [
+        for (final w in seed.workouts) w.exercises,
+      ]);
+
+      final other = seedOn(today, language: 'xx');
+      expect(other.program.name, 'Upper/Lower 4-Day');
+    });
+
     test('body entries and cardio are written as the app writes them', () {
       for (final e in seed.bodyEntries) {
         final doc = _doc(bodyEntryDoc(e));
@@ -350,9 +443,9 @@ void main() {
     };
 
     // Another workout of the user's own, with a heavier bench press.
-    final own = seed.workouts.first.copyWith(
+    final own = firstUpper.copyWith(
       exercises: [
-        seed.workouts.first.exercises.first.copyWith(
+        firstUpper.exercises.first.copyWith(
           sets: [const WorkoutSet(weightKg: 100, reps: 3, done: true)],
         ),
       ],

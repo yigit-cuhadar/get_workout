@@ -203,13 +203,16 @@ Everything still open, each item once; an item goes when done.
 - **1.1.0's store content**:
   - Screenshots: the redesigned set of eight is drawn and picked on branch
     `store-shots-redesign` (its `workflow/store-screenshots.md` has the steps,
-    its `design/decisions.md` the picks). Left: run the capture on the
-    simulator, never tried yet, in every app language, looking for app bugs in
-    every raw capture (the owner's wish); compose, look, merge, upload with
-    `tools/asc_screenshots.py`. Any day of the month will do.
+    its `design/decisions.md` the picks). The capture runs on the
+    simulator and every language is taken and composed. Left: looking
+    for app bugs in every raw capture (the owner's wish), a look at each
+    composed set, merge, upload with `tool/store/upload.sh`. Any date works: in the first half of a month the
+    calendar shot shows last month.
   - The new product page header and search image (a lineup of exercises, same
     branch, `store/creative/`) are set on 1.1.0 and go to App Review with it;
     today's approved ones stay until then.
+- **Small iPhone** (iPhone SE, seen 2026-12-17): the body figure on the
+  plan-building screen overlaps its title and list. In build 381 too.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in `design/decisions.md`)
   are built on Forge v0.114.0 and checked on the iOS simulator; left: an
@@ -250,8 +253,8 @@ Everything still open, each item once; an item goes when done.
 
 - **App Store Connect, what is left** (everything else is entered): the
   three custom product pages (`store/custom_product_pages.json`, drafts with
-  their texts in 50 locales, en-US keywords) need their screenshots, then a
-  submission; once 1.1.0 is live, keywords in the other locales (Apple takes
+  their texts in 50 locales, en-US keywords) need their screenshots, the
+  eight in each page's `screenshots` order, then a submission; once 1.1.0 is live, keywords in the other locales (Apple takes
   them only from a live version's). TestFlight's What to Test goes with each build. Not made: an app preview video, a
   privacy choices page.
 
