@@ -216,6 +216,11 @@ changed since and ran for some twenty languages outside the repo. Not yet:
   back, so `capture.sh` deletes the activity from the shut-down simulator's
   `Library/sessionkitd/liveactivitiesd.sql`; the answer to the Live
   Activities prompt is in a preferences file and stays.
+- The lock capture leaves its workout open: the shutdown that unlocks gives
+  the app no turn. The next capture throws it away; four hours later it has
+  ended itself and is stored at the next launch, so `prep_user.sh` drops the
+  guest's workouts that are not the demo's and the capture mode closes the
+  bar of its summary.
 - A lock capture can come out without the Live Activity when its extension
   starts too slowly on a busy machine; `compose.py` then stops with "no
   Live Activity on the lock screen": take that language's lock again

@@ -120,6 +120,9 @@ class AppCapture implements CaptureScreens {
       (s) => s.status != WorkoutStatus.loading,
     );
     if (current.inProgress) await workout.discard();
+    // The one the last lock screen left open ended itself if four hours
+    // passed (the host's seed removes it): no bar for its summary.
+    workout.summaryShown();
     final rest = sl<RestTimerCubit>();
     if (await rest.shouldAskNotify()) await rest.answerNotify(allow: false);
   }
