@@ -33,6 +33,8 @@ jobs:
           flutter-version: 3.50.1
           cache: true
       - run: flutter pub get
+      # The Runner's FlutterFire build phases call it.
+      - run: dart pub global activate flutterfire_cli 1.5.0
       - name: Boot the newest iPhone simulator
         run: |
           xcodebuild -version
