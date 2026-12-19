@@ -13,7 +13,7 @@ in the capture (text length moves it per language); crops.json overrides a
 box per language and screen (`<screen>.<n>` for the nth of several cards),
 in the 720-wide status-bar-free capture space.
 """
-import json, os, re, subprocess, sys
+import html, json, os, re, subprocess, sys
 from PIL import Image
 
 S = os.path.dirname(os.path.abspath(__file__))
@@ -35,21 +35,29 @@ ORDER = ['benchm', 'strength', 'sets', 'calendar', 'plan', 'today', 'body', 'loc
 # and this week's list, ('activity',) for the lock screen's Live Activity, or
 # a fixed box; width: the card's width on the
 # stage; cards: several such cards, top to bottom; figs: (figure, left, top,
-# height) on the stage, drawn over the phone.
+# height) on the stage, drawn over the phone. No line of text is left cut:
+# the one the bar under the page cuts (the tab bar, the plan's buttons) is
+# cleared on every screen, and with under and over the one a card's bottom
+# or top edge cuts or touches, looked for between these columns of the
+# capture (720 space; the plan's leave out its rows' ticks, which the
+# approved drawing cuts).
 SCREENS = {
     'benchm': dict(capture='exercise_bench', blank=(192, 756), glow=(590, 90, .28),
                    figs=[('bench_elbows_full', -6, 350, 291)]),
     'strength': dict(capture='strength', card=('find', 536), width=330, premium=True),
     'sets': dict(capture='volume', bare=True, glow=(610, 70, .25), figs=[('volume_front', 94, 292, 365)]),
-    'calendar': dict(capture='calendar', cards=[dict(card=('month',), width=360), dict(card=('week',), width=320)]),
-    'plan': dict(capture='plan', card=('plan',), width=370, dark=True,
+    'calendar': dict(capture='calendar',
+                     cards=[dict(card=('month',), width=360), dict(card=('week',), width=320, under=(60, 660))]),
+    'plan': dict(capture='plan', card=('plan',), width=370, dark=True, under=(110, 660),
                  style='outline:1px solid rgba(255,255,255,.16);outline-offset:-1px'),
-    'today': dict(capture='today', card=('find', 950), width=350, premium=True),
+    'today': dict(capture='today', card=('find', 950), width=350, premium=True, foot=True,
+                  over=(60, 660)),
     'body': dict(capture='progress', card=('find', 408), width=330),
     'lock': dict(capture='lock', full=True, card=('activity',), width=350, radius=40),
 }
 
-# Headlines whose breaks the owner approved; the others are balanced, so no
+# Headlines whose breaks the owner approved, in English, the language they
+# were drawn in; every other headline and every subline is balanced, so no
 # line is left with one word.
 OWN_BREAKS = {'benchm', 'strength', 'sets'}
 RTL = {'ar', 'he'}
@@ -71,8 +79,25 @@ SCRIPT_FONT = {
 }
 
 
-def cap_class(scr):
-    return 'cap' if scr in OWN_BREAKS else 'cap bal'
+def caption_html(lang, scr, caption):
+    """A screen's headline and subline. A Thai headline breaks only between
+    its phrases, where the caption has a space (a phrase too long for a line
+    still breaks inside); a Japanese one hides the "・" a line would end
+    with (SEPARATORS)."""
+    head, sub = (html.escape(text, quote=False) for text in caption[scr])
+    if lang == 'th':
+        head = ' '.join(f'<span class="phrase">{phrase}</span>' for phrase in head.split(' '))
+    if lang == 'ja':
+        head = head.replace('・', '<span class="sep">・</span>')
+    own = scr in OWN_BREAKS and lang == 'en'
+    return (f'<div class="{"cap" if own else "cap bal"}"{" dir=rtl" if lang in RTL else ""}>'
+            f'<h3>{head}</h3><div class="sub">{sub}</div>')
+
+
+SEPARATORS = ('<script>const seps=()=>document.querySelectorAll(".sep").forEach(s=>{const n=s.nextSibling;if(!n)return;'
+              'const r=document.createRange();r.setStart(n,0);r.setEnd(n,1);'
+              's.style.visibility=r.getBoundingClientRect().top>s.getBoundingClientRect().top+4?"hidden":""});'
+              'seps();document.fonts.ready.then(seps)</script>')
 
 
 def font_stack(lang):
@@ -158,6 +183,93 @@ def bands(y0, y1, test):
     return out
 
 
+def on_card(px, y):
+    """Whether row y of a capture (720 space) crosses a card: at a card's
+    padding it is not the page's ground."""
+    return max(abs(a - b) for a, b in zip(px[40, y], PAGE)) > 6
+
+
+def marks(px, y0, y1, x0, x1, pad):
+    """The runs of rows from y0 to y1 with anything between columns x0 and
+    x1 on the row's own ground, its colour at column [pad], in the card's
+    leading padding (the trailing one can hold a chevron): lines of text,
+    icons, dividers."""
+    def mark(y):
+        ground = px[pad, y]
+        return any(max(abs(a - b) for a, b in zip(px[x, y], ground)) > 20 for x in range(x0, x1, 2))
+    return bands(y0, y1, mark)
+
+
+def cut_by_bar(im, pad):
+    """The rows of the line that the bar under the page cuts in the card
+    above it, down to the bar; None when it cuts none."""
+    px = im.load()
+    bar = tab_top(px, im.height)
+    top = bar - 1
+    if not on_card(px, top):
+        return None
+    while top > 0 and on_card(px, top - 1):
+        top -= 1
+    lines = marks(px, top, bar - 1, 60, 660, pad)
+    return (lines[-1][0], bar - 1) if lines and lines[-1][1] >= bar - 5 else None
+
+
+def cut_by_edge(im, edge, columns, below, pad):
+    """The rows to clear where an enlarged card's edge at row [edge] cuts a
+    line between [columns] of the card it covers: under a bottom edge
+    ([below]) the rest of that row, to the next divider or the card's end;
+    over a top edge the line's own rows. None when it cuts none."""
+    px = im.load()
+    edge, bar = round(edge), tab_top(px, im.height)
+    if not 0 < edge < bar or not on_card(px, edge):
+        return None
+    top = end = edge
+    while top > 0 and on_card(px, top - 1):
+        top -= 1
+    while end < bar - 1 and on_card(px, end + 1):
+        end += 1
+    near = 4 if below else 0  # a line that starts right under the edge reads as cut
+    cut = [line for line in marks(px, top, end, *columns, pad) if line[0] < edge - 1 + near and line[1] > edge + 1]
+    if not cut:
+        return None
+    # Three rows more, behind the card: its edge falls between rows.
+    if not below:
+        return cut[0][0], edge + 3
+    divider = lambda y: sum(max(abs(a - b) for a, b in zip(px[x, y], px[pad, y])) > 12 for x in range(60, 660, 4)) > 135
+    return edge - 3, next((y for y in range(cut[0][1] + 1, end + 1) if divider(y)), end + 1) - 1
+
+
+def rest_under_minute(im, box, rtl):
+    """Whether the Live Activity in [box] (720 space) of lock capture [im]
+    counts under a minute: its timer's minutes, the fourth glyph from the
+    card's outer side ("0:55", "0.55"), is a zero, a ring empty over more
+    than half its height. The lock screen can draw the rest as it was before
+    the capture shortened it."""
+    k, px = CAP_W / 720, im.load()
+    x0, x1 = round(box[0] * k) + 40, round(box[2] * k) - 40
+    top, height = round(box[1] * k) + CAP_SB, (box[3] - box[1]) * k
+    rows = range(top + round(height * .10), top + round(height * .36))
+    lit = lambda x, y: min(px[x, y]) > 160
+    runs, start = [], None
+    for x in list(range(x0, x1)) + [x1]:
+        if x < x1 and any(lit(x, y) for y in rows):
+            start = x if start is None else start
+        elif start is not None:
+            runs.append((start, x - 1))
+            start = None
+    if len(runs) < 4:
+        return False
+    a, b = runs[0] if rtl else runs[-4]
+    ys = [y for y in rows if any(lit(x, y) for x in range(a, b + 1))]
+    cx, cy = (a + b) // 2, (ys[0] + ys[-1]) // 2
+    empty = best = 0
+    for y in range(ys[0], ys[-1] + 1):
+        empty = empty + 1 if max(px[cx, y]) < 110 else 0
+        best = max(best, empty)
+    return (best > .55 * (ys[-1] - ys[0] + 1) and any(lit(x, cy) for x in range(a, cx))
+            and any(lit(x, cy) for x in range(cx + 1, b + 1)))
+
+
 def calendar_boxes(im):
     """The calendar's month card without its legend (which names the missed
     mark), and this week's list cut under its last whole row above the tab
@@ -232,14 +344,20 @@ def activity(im):
     return [24, top, 696, bottom]
 
 
-def screen_image(caps, work, scr, spec):
-    """The phone's screen image, written to work/: the capture without its
-    status bar (the phone draws its own), or whole for the lock screen."""
+def screen_image(caps, path, spec, clear, pad):
+    """The phone's screen image, written to [path]: the capture without its
+    status bar (the phone draws its own), or whole for the lock screen. The
+    rows in [clear] (first and last, 720 space) are painted with their
+    card's own ground, its colour at column [pad]. Returns the colour under
+    the status bar."""
     im = load(caps, spec['capture'])
     top = im.getpixel((30, 185))
     if not spec.get('full'):
         im = im.crop((0, CAP_SB, CAP_W, CAP_H))
     k = CAP_W / 720
+    for first, last in clear:
+        for y in range(round(first * k), min(round((last + 1) * k), im.height)):
+            im.paste(im.getpixel((round(pad * k), y)), (round(34 * k), y, round(686 * k), y + 1))
     if 'blank' in spec:  # the app's own model would show behind the figure
         y0, y1 = spec['blank']
         im.paste(im.getpixel((round(20 * k), round(196 * k))), (0, round(y0 * k), CAP_W, round(y1 * k)))
@@ -256,12 +374,11 @@ def screen_image(caps, work, scr, spec):
         for y in range(round(128 * k), round(166 * k)):
             for x in range(round(150 * k), round(570 * k)):
                 px[x, y] = bg
-    path = f'{work}/{scr}.png'
     im.save(path)
-    return path, '#%02x%02x%02x' % top
+    return '#%02x%02x%02x' % top
 
 
-ICONS = ('<svg width="{w:.2f}" height="{h:.2f}" viewBox="0 0 50 10" fill="currentColor"><rect x="0" y="6" width="3" height="4" rx="1"/>'
+ICONS = ('<svg width="{w:.2f}" height="{h:.2f}" style="{flip}" viewBox="0 0 50 10" fill="currentColor"><rect x="0" y="6" width="3" height="4" rx="1"/>'
          '<rect x="5" y="4" width="3" height="6" rx="1"/><rect x="10" y="2" width="3" height="8" rx="1"/><rect x="15" y="0" width="3" height="10" rx="1"/>'
          '<path d="M22 3.5a8 8 0 0 1 11 0l-1.4 1.5a6 6 0 0 0-8.2 0zM24.6 6.3a4.3 4.3 0 0 1 5.8 0L27.5 9.5z"/>'
          '<rect x="36" y="1" width="12" height="8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1"/>'
@@ -299,7 +416,9 @@ def phone(g, src, top, spec, rtl, lock=''):
         ink = '#fff' if spec.get('dark') else '#111'
         bar = (f'<div class="sb" style="height:{g["sbh"]}px;background:{top};color:{ink};font-size:{g["sw"] * .042}px;'
                f'padding:0 {g["sw"] * .12}px 0 {g["sw"] * .13}px;flex-direction:{"row-reverse" if rtl else "row"}">'
-               f'<span>9:41</span>{ICONS.format(w=g["sw"] * .2, h=g["sw"] * .04)}</div>')
+               f'<span>9:41</span>'
+               # iOS mirrors the icons with the bar: battery, Wi-Fi, signal.
+               f'{ICONS.format(w=g["sw"] * .2, h=g["sw"] * .04, flip="transform:scaleX(-1)" if rtl else "")}</div>')
         inner = bar + f'<img class="s" src="file://{src}" style="top:{g["sbh"]}px">'
         fill = top
     return (f'<div class="ph" style="left:{g["x"]}px;top:{g["y"]}px;width:{g["w"]}px;height:{g["sh"]}px;border-radius:{g["r"]}px">'
@@ -309,8 +428,9 @@ def phone(g, src, top, spec, rtl, lock=''):
 
 
 def card(g, src, box, extra, spec):
-    """The enlarged card, centred on its source both ways; [extra] rows of
-    white continue it below the box (720 space)."""
+    """The enlarged card, centred on its source both ways, or with foot down
+    over the tab bar to the phone's end, as Today's is drawn; [extra] rows
+    of white continue it below the box (720 space)."""
     cx, cy, cx2, cy2 = box
     w = spec['width']
     k = w / (cx2 - cx)
@@ -320,7 +440,7 @@ def card(g, src, box, extra, spec):
     sx = g['x'] + g['bz'] + cx * g['ks']
     sy = origin + (cy + off) * g['ks']
     left = sx + (cx2 - cx) * g['ks'] / 2 - w / 2
-    top = sy + (cy2 - cy + extra) * g['ks'] / 2 - h / 2
+    top = g['y'] + g['sh'] - 12 - h if spec.get('foot') else sy + (cy2 - cy + extra) * g['ks'] / 2 - h / 2
     r = spec.get('radius', 36) * k
     return top, top + h, (f'<div class="crop" style="left:{left}px;top:{top}px;width:{w}px;height:{h}px;border-radius:{r}px;{spec.get("style", "")}">'
                  f'<div style="height:{(cy2 - cy) * k}px;background:url(file://{src}) {-cx * k}px {-(cy + off) * k}px/{720 * k}px auto no-repeat">'
@@ -330,17 +450,15 @@ def card(g, src, box, extra, spec):
 def stage(lang, scr, caps, work, caption, overrides):
     spec = SCREENS[scr]
     rtl = lang in RTL
-    head, sub = caption[scr]
     pill = f'<span class="pill">{caption["premium"]}</span>' if spec.get('premium') else ''
-    html = f'<div class="{cap_class(scr)}"{" dir=rtl" if rtl else ""}><h3>{head}</h3><div class="sub">{sub}</div>{pill}</div>'
     x, y, w = spec.get('phone', PHONE)
     if rtl:
         x = 390 - x - w
     g = geometry(x, y, w)
-    src, top = screen_image(caps, work, scr, spec)
+    src = f'{work}/{scr}.png'
     tops = [g['y']]
     cards = spec.get('cards') or ([spec] if 'card' in spec else [])
-    im720 = to720(load(caps, spec['capture'])) if cards else None
+    im720 = to720(load(caps, spec['capture']))
     found = []
     for i, c in enumerate(cards):
         box, extra = c['card'], 0
@@ -355,8 +473,9 @@ def stage(lang, scr, caps, work, caption, overrides):
             box = calendar_boxes(im720)[box[0] == 'week']
         elif box[0] == 'activity':
             box = activity(im720)
+            if not rest_under_minute(load(caps, spec['capture']), box, rtl):
+                raise SystemExit('the lock screen shows a minute or more of rest: capture it again (--shots lock)')
         found.append((box, extra, {**spec, **c}))
-    html += phone(g, src, top, spec, rtl, lock_screen(g, src, found[0][0], lang) if spec.get('full') else '')
     # Cards a step narrower until each clears the one above it.
     for shrink in [1 - i / 100 for i in range(0, 16)]:
         made = [card(g, src, box, extra, {**c, 'width': c['width'] * shrink}) for box, extra, c in found]
@@ -364,6 +483,18 @@ def stage(lang, scr, caps, work, caption, overrides):
             break
     else:
         print(f'warning: {scr} cards overlap', file=sys.stderr)
+    pad = 680 if rtl else 40
+    clear = [] if spec.get('full') else [cut_by_bar(im720, pad)]
+    row = lambda y: (y - g['y'] - g['bz'] - g['sbh']) / g['ks']  # a stage y in the capture's 720 space
+    mirror = lambda columns: (720 - columns[1], 720 - columns[0]) if rtl else columns
+    for (t, b, _), (_, _, c) in zip(made, found):
+        if 'over' in c:
+            clear.append(cut_by_edge(im720, row(t), mirror(c['over']), False, pad))
+        if 'under' in c:
+            clear.append(cut_by_edge(im720, row(b), mirror(c['under']), True, pad))
+    top = screen_image(caps, src, spec, [rows for rows in clear if rows], pad)
+    html = caption_html(lang, scr, caption) + pill + '</div>'
+    html += phone(g, src, top, spec, rtl, lock_screen(g, src, found[0][0], lang) if spec.get('full') else '')
     for t, _, h in made:
         tops.append(t)
         html += h
@@ -379,7 +510,7 @@ def stage(lang, scr, caps, work, caption, overrides):
         html += (f'<img src="file://{FIG}/{f}.png" style="position:absolute;z-index:5;left:{fx}px;top:{fy}px;height:{fh}px;'
                  f'{"transform:scaleX(-1);" if flip else ""}filter:drop-shadow(0 22px 26px rgba(0,0,0,.6))">')
         tops.append(fy)
-    return html, min(tops)
+    return html + SEPARATORS, min(tops)
 
 
 def css(lang):
@@ -397,7 +528,8 @@ html[lang=ja] .cap{{word-break:auto-phrase}}
 .cap{{position:absolute;left:28px;right:28px;top:40px;z-index:6;color:#fff}}
 .cap[dir=rtl]{{text-align:right}}
 .cap h3{{margin:0;font-size:31px;line-height:1.08;letter-spacing:-.02em;font-weight:700}}
-.cap.bal h3{{text-wrap:balance}}
+.cap.bal h3,.cap .sub{{text-wrap:balance}}
+.cap .phrase{{display:inline-block}}
 .cap[dir=rtl] h3,html[lang=th] .cap h3,html[lang=hi] .cap h3{{letter-spacing:0;line-height:1.2}}
 .cap .sub{{margin-top:8px;font-size:15px;line-height:1.3;color:#AEB8C6}}
 .pill{{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid #AEB8C6;color:#AEB8C6}}

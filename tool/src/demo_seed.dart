@@ -5,6 +5,7 @@
 // repositories write.
 import 'dart:math' as math;
 
+import 'package:forge_core/forge_core.dart';
 import 'package:get_workout/features/body/domain/body_entry.dart';
 import 'package:get_workout/features/cardio/domain/cardio_session.dart';
 import 'package:get_workout/features/cardio/domain/cardio_type.dart';
@@ -213,11 +214,15 @@ class DemoSeed {
 
 /// The demo account as of [today], following ready-made program
 /// [programJson] (a `content/programs/*.json` file) with the exercises of
-/// [catalogue].
+/// [catalogue], named as the app names them for a user of [language]: the
+/// copy as `CatalogueProgram.copy` does, a workout by [workoutName], the
+/// language's `workoutProgramDayName` message, as `startProgramDay` does.
 DemoSeed buildDemoSeed({
   required CalendarDate today,
   required Map<String, Object?> programJson,
   required Map<String, Exercise> catalogue,
+  required String language,
+  required String workoutName,
 }) {
   final entry = ProgramEntry(programJson);
   if (entry.id != sourceProgramId || entry.isPremium) {
@@ -226,7 +231,13 @@ DemoSeed buildDemoSeed({
   final source = entry.program;
   final program = Program(
     id: demoProgramId,
-    name: source.name,
+    name: switch (programJson['l10n']) {
+      final Map<Object?, Object?> l10n => switch (l10n[language]) {
+        {'name': final String name} => name,
+        _ => source.name,
+      },
+      _ => source.name,
+    },
     origin: source.origin,
     sourceId: source.sourceId,
     lengthWeeks: source.lengthWeeks,
@@ -241,7 +252,14 @@ DemoSeed buildDemoSeed({
     startedAt: _at(start, 8, 10),
   );
   final dates = sessionDates(start: started.nextDate, today: today);
-  final workouts = _workouts(program, catalogue, dates, schedule);
+  final workouts = _workouts(
+    program,
+    catalogue,
+    dates,
+    schedule,
+    language,
+    workoutName,
+  );
   final last = CalendarDate.of(workouts.last.startedAt);
   final plan = ProgramSchedule(started, dayCount: program.days.length);
   return DemoSeed(
@@ -306,6 +324,8 @@ List<Workout> _workouts(
   Map<String, Exercise> catalogue,
   List<CalendarDate> dates,
   Map<int, int> schedule,
+  String language,
+  String workoutName,
 ) {
   final days = [for (final date in dates) schedule[date.weekday]!];
   final counts = <int, int>{};
@@ -325,11 +345,16 @@ List<Workout> _workouts(
         final planned = workoutFromProgramDay(
           id: '${demoPrefix}w${(i + 1).toString().padLeft(2, '0')}',
           startedAt: startedAt,
-          name: '${program.name} · ${day.name}',
+          name: cutToLength(
+            workoutName
+                .replaceAll('{program}', program.name)
+                .replaceAll('{day}', day.name),
+            WorkoutLimits.maxNameLength,
+          ),
           program: program,
           dayIndex: dayIndex,
           catalogue: catalogue,
-          language: Exercise.fallbackLanguage,
+          language: language,
           warmups: const WarmupSettings(),
         );
         final exercises = [

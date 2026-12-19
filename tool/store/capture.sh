@@ -136,7 +136,8 @@ lock_shot() {
   fi
   left=$(($(cat "$dir/rest_end") - $(date +%s)))
   ((left > 5)) || { echo "$lang: the rest ran out before the lock" >&2; return 1; }
-  ((left > REST_LEFT)) && sleep $((left - REST_LEFT))
+  # By the clock: one long sleep of a background script can end seconds late.
+  until (($(cat "$dir/rest_end") - $(date +%s) <= REST_LEFT)); do sleep 0.2; done
   shoot "$out/lock.png" || return 1
   xcrun simctl shutdown "$SIM"
   # The rest's Live Activity outlives the shutdown: at the next boot iOS
@@ -172,7 +173,7 @@ capture() {
       seed)
         # A dropped connection stops the seed; it starts over from its deletes.
         for ((i = 0; i < 3; i++)); do
-          "$ROOT/tool/store/prep_user.sh" "$(cat "$dir/uid")" && break
+          "$ROOT/tool/store/prep_user.sh" "$(cat "$dir/uid")" "$lang" && break
         done
         ((i < 3)) || return 1
         ;;

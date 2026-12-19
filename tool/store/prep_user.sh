@@ -1,12 +1,12 @@
 #!/bin/bash
-# prep_user.sh <uid>: seed the demo weeks for a guest on getworkout-dev and
-# drop the onboarding's own weigh-in (70 kg today), which would break the
-# demo trend.
+# prep_user.sh <uid> <lang>: seed the demo weeks for a guest on getworkout-dev,
+# named as the app names them in <lang> (one of capture.sh's), and drop the
+# onboarding's own weigh-in (70 kg today), which would break the demo trend.
 set -eo pipefail
-U=$1
+U=$1 L=$2
 cd "$(dirname "$0")/../.."
 T=$(../../tools/google_token.sh)
-GOOGLE_ACCESS_TOKEN=$T dart run tool/seed_demo.dart --project getworkout-dev --uid "$U" 2>&1 | tail -1
+GOOGLE_ACCESS_TOKEN=$T dart run tool/seed_demo.dart --project getworkout-dev --uid "$U" --language "$L" 2>&1 | tail -1
 B="https://firestore.googleapis.com/v1/projects/getworkout-dev/databases/(default)/documents/users/$U/bodyEntries"
 call() {
   curl -sS -m 30 --retry 3 --retry-all-errors -H "Authorization: Bearer $T" \

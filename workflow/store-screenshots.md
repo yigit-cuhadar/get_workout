@@ -47,10 +47,10 @@ English set, es-MX the Spanish, fr-CA the French, pt-PT the Portuguese.
 | `lib/app/store_capture/` | The app's capture mode, debug builds only, started by the `run` file `capture.sh` leaves in the app's Documents |
 | `tool/store/capture.sh` | The unattended captures: language, launch in capture mode, seed, every shot |
 | `tool/store/simlock.m`, `simlock.plist` | Locks the simulator from inside for `capture.sh` (SpringBoard's private lock service, with the entitlement it asks for) |
-| `tool/store/prep_user.sh`, `tool/seed_demo.dart` | The demo account on getworkout-dev, seeded when the app asks |
+| `tool/store/prep_user.sh`, `tool/seed_demo.dart` | The demo account on getworkout-dev, seeded when the app asks, its program and workouts named in the capture's language as the app stores them |
 | `tool/store/compose.py` | Captures + captions → finished screenshots (headless Chrome); `--ribbon` checks captures |
 | `tool/store/captions.json` | Caption, subline and pill per app language and screen |
-| `tool/store/check_captions.py` | Fails when a caption is missing or takes three lines |
+| `tool/store/check_captions.py` | Fails when a caption is missing, takes three lines or ends in a lone word |
 | `tool/store/crops.json` | Per-language card boxes that override the ones `compose.py` finds |
 | `tool/store/upload.sh` | The eight to every App Store locale of the version or of a custom product page, with the forge's `tools/asc_screenshots.py` |
 | `tool/store/feature.py` | The 1024x500 Play feature graphic of a language |
@@ -73,7 +73,7 @@ merged with main:
    when the app asks for it (`prep_user.sh`, tried three times), then each
    shot, each checked for the DEBUG ribbon. The lock screens follow as a
    group of their own, every language again: the app starts today's workout
-   and shortens the rest after its first working set to 75 s or less, the
+   and shortens the rest after its first working set to 90 s or less, the
    script locks the simulator with `tool/store/simlock.m` (built once into
    `build/store/`), captures with 55 s of rest left and shuts the simulator
    down, the only way to unlock it; the next capture boots it. Where simlock
@@ -106,10 +106,18 @@ merged with main:
    size: a card off its source, a row cut through its text, a tip or a
    dialog in view. A wrong card box goes into `crops.json` (`calendar.0` and
    `calendar.1` for the calendar's two cards). `compose.py` refuses a
-   capture with the ribbon.
+   capture with the ribbon and a lock screen whose rest shows a minute or
+   more. It leaves no line of text cut: the row that the tab bar or the
+   plan's button bar cuts is painted over with its card's ground on every
+   screen, and so is the row that the enlarged card's edge cuts on the
+   calendar, the plan and Today (`under`, `over` in `SCREENS`).
 5. Captions change only with `python3 tool/store/check_captions.py`
    passing (about 70 s), in the address and terms of `spec/languages.md` and
-   the app's ARB files.
+   the app's ARB files. `captions.json` holds plain text: `compose.py`
+   balances every headline and subline, but English's first three
+   headlines, whose breaks the owner approved as drawn; a Thai headline
+   breaks only at the caption's spaces, and a Japanese one drops the "・" a
+   line would end with.
 
 Then commit the captures and the composed set to this branch, delete the old
 captures no shot uses any more (`body.png`, `logger.png`), take PR 402 out
@@ -214,8 +222,12 @@ capture and `compose.py` for all thirty-three languages, one language per
   for `Intl`'s "ds., 1 de gen."): `compose.py`'s `DATE_UPPER` and
   `DATE_TEXT`, found by comparing each language's capture with its drawing.
 - The lock screen can draw the rest as it was before the capture shortened
-  it ("2:22" on the card, once in thirty-three languages): look at each
-  lock's timer and take that one again (`--shots lock`).
+  it ("2:22" on the card, once in thirty-three languages); `compose.py`
+  reads the timer's minutes digit and stops with "the lock screen shows a
+  minute or more of rest": take that language's lock again (`--shots lock`).
+- Today is captured with its list at the top, so the workout card shows
+  whole under the title; the capture scrolls only where the Recovery card's
+  last line would be under the tab bar.
 - Headless Chrome can end in an error after it wrote the picture (its
   teardown watchdog, while the simulator keeps the machine busy);
   `compose.py` goes by the file.

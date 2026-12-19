@@ -46,10 +46,16 @@ void main() {
   );
   // A Sunday.
   final today = CalendarDate(2026, 11, 22);
-  DemoSeed seedOn(CalendarDate today) => buildDemoSeed(
+  DemoSeed seedOn(
+    CalendarDate today, {
+    String language = 'en',
+    String workoutName = '{program} · {day}',
+  }) => buildDemoSeed(
     today: today,
     programJson: content.program,
     catalogue: content.catalogue,
+    language: language,
+    workoutName: workoutName,
   );
   final seed = seedOn(today);
   // The first Upper 1: it opens with the bench press.
@@ -342,6 +348,25 @@ void main() {
       final active = _doc(activeProgramMap(seed.active));
       expect(active, FirestoreProgramRepository.activeToMap(seed.active));
       expect(FirestoreProgramRepository.activeFromMap(active), seed.active);
+    });
+
+    test("the copy and its workouts are named in the user's language, in "
+        'English where the program has no text in it', () {
+      expect(firstUpper.name, 'Upper/Lower 4-Day · Upper 1');
+
+      final ja = seedOn(today, language: 'ja', workoutName: '{program}・{day}');
+      expect(ja.program.name, 'Upper/Lower 週4日');
+      expect(ja.program.days.first.name, 'Upper 1');
+      expect(
+        ja.workouts.firstWhere((w) => w.dayIndex == 0).name,
+        'Upper/Lower 週4日・Upper 1',
+      );
+      expect(ja.workouts.map((w) => w.exercises), [
+        for (final w in seed.workouts) w.exercises,
+      ]);
+
+      final other = seedOn(today, language: 'xx');
+      expect(other.program.name, 'Upper/Lower 4-Day');
     });
 
     test('body entries and cardio are written as the app writes them', () {

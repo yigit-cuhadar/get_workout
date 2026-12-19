@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_auth/forge_auth.dart';
@@ -14,6 +15,7 @@ import '../../features/calendar/presentation/calendar_cubit.dart';
 import '../../features/profile/domain/obstacle.dart';
 import '../../features/profile/presentation/profile_cubit.dart';
 import '../../features/programs/presentation/program_list_cubit.dart';
+import '../../features/recovery/presentation/recovery_card.dart';
 import '../../features/settings/domain/user_settings.dart';
 import '../../features/settings/presentation/settings_cubit.dart';
 import '../../features/strength/domain/strength.dart';
@@ -75,8 +77,9 @@ class AppCapture implements CaptureScreens {
   static const _benchPress = 'ex_barbell_bench_press';
   static const _timeout = Duration(minutes: 2);
 
-  /// The most rest left when the host is asked for the lock screen.
-  static const _restShown = Duration(seconds: 75);
+  /// The most rest left when the host is asked for the lock screen: the
+  /// host captures at 55 s, so it has some 20 s or more to lock the device.
+  static const _restShown = Duration(seconds: 90);
 
   @override
   Future<String> signedInUid() async {
@@ -133,7 +136,7 @@ class AppCapture implements CaptureScreens {
         _router.go(Routes.afterOnboarding);
       case Shot.today:
         _router.go(Routes.today);
-        await _toEnd(await _element((widget) => widget is TodayPage));
+        await _showRecovery(await _element((widget) => widget is TodayPage));
       case Shot.progress:
         _router.go(Routes.progress);
       case Shot.calendar:
@@ -196,8 +199,10 @@ class AppCapture implements CaptureScreens {
     }
     var rest = (await _until(workout, (s) => s.rest?.after == working)).rest!;
     // The host captures with under a minute left: nobody waits for the
-    // rest of it.
+    // rest of it. One step a second: of several sent at once the lock
+    // screen can keep an earlier one.
     while (rest.endsAt.difference(DateTime.now()) > _restShown) {
+      await Future<void>.delayed(const Duration(seconds: 1));
       workout.shortenRest();
       rest = workout.state.rest!;
     }
@@ -227,22 +232,20 @@ class AppCapture implements CaptureScreens {
     return found ?? (throw StateError('No $T below its provider'));
   }
 
-  /// [page]'s vertical list scrolled to its end, once its cards have
-  /// loaded, so the last one (Today's Recovery) shows whole above the tab
-  /// bar.
-  static Future<void> _toEnd(Element page) async {
-    final list = _first(
-      page,
-      (element) =>
-          element is StatefulElement &&
-          element.state is ScrollableState &&
-          (element.state as ScrollableState).position.axis == Axis.vertical,
-    );
-    if (list == null) throw StateError('No list on the page');
-    final position =
-        ((list as StatefulElement).state as ScrollableState).position;
+  /// [page]'s list left at its top, so today's workout card shows whole
+  /// under the title, once its cards have loaded; where the Recovery card's
+  /// last line would then be under the tab bar, scrolled just far enough to
+  /// show it.
+  static Future<void> _showRecovery(Element page) async {
     await Future<void>.delayed(const Duration(seconds: 2));
-    position.jumpTo(position.maxScrollExtent);
+    final card = _first(page, (element) => element.widget is RecoveryCard);
+    if (card == null) throw StateError('No Recovery card on the page');
+    final box = card.renderObject!;
+    // The composer continues a card whose bottom padding the tab bar hides.
+    final shown =
+        RenderAbstractViewport.of(box).getOffsetToReveal(box, 1).offset - 12;
+    final position = Scrollable.of(card).position;
+    position.jumpTo(shown.clamp(0, position.maxScrollExtent));
   }
 
   /// The first element under [root] passing [test], depth first.
