@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,6 +18,12 @@ const _geist = {
   'ms', 'nb', 'nl', 'pl', 'pt', 'ro', 'ru', 'sk', 'sv', 'tr', 'uk',
 };
 
+/// iOS's Thai and Japanese fonts on a Mac.
+const _fallbacks = [
+  ('ThonburiUI', '/System/Library/Fonts/ThonburiUI.ttc'),
+  ('Hiragino', '/System/Library/Fonts/Hiragino Sans GB.ttc'),
+];
+
 void main() {
   setUpAll(() async {
     final loader = FontLoader('packages/forge_ui/Geist');
@@ -25,10 +33,21 @@ void main() {
       );
     }
     await loader.load();
+    // iOS's fonts for Thai and Japanese, where this machine has them: the
+    // app's font has neither script and the phone falls back to these.
+    for (final (family, path) in _fallbacks) {
+      if (!File(path).existsSync()) continue;
+      final fallback = FontLoader(family)
+        ..addFont(
+          Future.value(ByteData.sublistView(File(path).readAsBytesSync())),
+        );
+      await fallback.load();
+    }
   });
 
   /// The plan page's three figures in [locale], on an iPhone 17's width
-  /// inside the stage's padding, under [scaler] and in bold if [bold].
+  /// inside the stage's padding, under [scaler] and in bold if [bold];
+  /// letters the app's font lacks fall back to [_fallbacks].
   Future<List<(String, String)>> pump(
     WidgetTester tester,
     Locale locale, {
@@ -56,7 +75,16 @@ void main() {
         home: Scaffold(
           body: Padding(
             padding: const EdgeInsets.symmetric(horizontal: Gap.md),
-            child: Column(children: [PlanFigures(figures, muted: Colors.grey)]),
+            child: DefaultTextStyle.merge(
+              style: TextStyle(
+                fontFamilyFallback: [
+                  for (final (family, _) in _fallbacks) family,
+                ],
+              ),
+              child: Column(
+                children: [PlanFigures(figures, muted: Colors.grey)],
+              ),
+            ),
           ),
         ),
       ),
@@ -166,4 +194,39 @@ void main() {
       lessThanOrEqualTo(size * 1.3 + 1),
     );
   });
+
+  for (final language in ['en', 'th', 'ja']) {
+    testWidgets('$language: the three figures share one baseline', (
+      tester,
+    ) async {
+      if (language != 'en' &&
+          !_fallbacks.every((font) => File(font.$2).existsSync())) {
+        return;
+      }
+      final figures = await pump(tester, Locale(language));
+
+      double baseline(String figure) {
+        final paragraph = tester.renderObject<RenderParagraph>(
+          find.text(figure),
+        );
+        final painter = TextPainter(
+          text: paragraph.text,
+          textDirection: paragraph.textDirection,
+          textScaler: paragraph.textScaler,
+          strutStyle: paragraph.strutStyle,
+          locale: paragraph.locale,
+        )..layout(maxWidth: paragraph.size.width);
+        final distance = painter.computeDistanceToActualBaseline(
+          TextBaseline.alphabetic,
+        );
+        painter.dispose();
+        return tester.getTopLeft(find.text(figure)).dy + distance;
+      }
+
+      final first = baseline(figures.first.$1);
+      for (final (figure, _) in figures) {
+        expect(baseline(figure), closeTo(first, 0.01), reason: figure);
+      }
+    });
+  }
 }

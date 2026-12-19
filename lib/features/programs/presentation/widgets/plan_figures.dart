@@ -42,6 +42,14 @@ class PlanFigures extends StatelessWidget {
     final direction = Directionality.of(context);
     final locale = Localizations.maybeLocaleOf(context);
 
+    // Every line takes the app font's metrics at [size]: a figure with a
+    // unit in a script that font lacks ("10 สัปดาห์") would otherwise take
+    // the fallback font's taller ascent and sit lower than a bare "81".
+    StrutStyle strut(double size) => StrutStyle.fromTextStyle(
+      figureStyle.copyWith(fontSize: size),
+      forceStrutHeight: true,
+    );
+
     TextPainter painter(String figure, double size, TextScaler scaler) =>
         TextPainter(
           text: TextSpan(
@@ -50,6 +58,7 @@ class PlanFigures extends StatelessWidget {
           ),
           textDirection: direction,
           textScaler: scaler,
+          strutStyle: strut(size),
           locale: locale,
         );
 
@@ -122,6 +131,7 @@ class PlanFigures extends StatelessWidget {
                           child: Text(
                             figure,
                             style: figureStyle.copyWith(fontSize: size),
+                            strutStyle: strut(size),
                           ),
                         ),
                         Text(
