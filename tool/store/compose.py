@@ -13,7 +13,7 @@ in the capture (text length moves it per language); crops.json overrides a
 box per language and screen (`<screen>.<n>` for the nth of several cards),
 in the 720-wide status-bar-free capture space.
 """
-import html, json, os, re, subprocess, sys
+import html, json, os, re, subprocess, sys, unicodedata
 from PIL import Image
 
 S = os.path.dirname(os.path.abspath(__file__))
@@ -35,7 +35,9 @@ ORDER = ['benchm', 'strength', 'sets', 'calendar', 'plan', 'today', 'body', 'loc
 # and this week's list, ('activity',) for the lock screen's Live Activity, or
 # a fixed box; width: the card's width on the
 # stage; cards: several such cards, top to bottom; figs: (figure, left, top,
-# height) on the stage, drawn over the phone. No line of text is left cut:
+# height) on the stage, drawn over the phone; title: the row under which the
+# first dark line is the title of the card the figure stands on, which the
+# figure leaves whole in ar and he. No line of text is left cut:
 # the one the bar under the page cuts (the tab bar, the plan's buttons) is
 # cleared on every screen, and with under and over the one a card's bottom
 # or top edge cuts or touches, looked for between these columns of the
@@ -45,7 +47,8 @@ SCREENS = {
     'benchm': dict(capture='exercise_bench', blank=(192, 756), glow=(590, 90, .28),
                    figs=[('bench_elbows_full', -6, 350, 291)]),
     'strength': dict(capture='strength', card=('find', 536), width=330, premium=True),
-    'sets': dict(capture='volume', bare=True, glow=(610, 70, .25), figs=[('volume_front', 94, 292, 365)]),
+    'sets': dict(capture='volume', bare=True, glow=(610, 70, .25), figs=[('volume_front', 94, 292, 365)],
+                 title=830),
     'calendar': dict(capture='calendar',
                      cards=[dict(card=('month',), width=360), dict(card=('week',), width=320, under=(60, 660))]),
     'plan': dict(capture='plan', card=('plan',), width=370, dark=True, under=(110, 660),
@@ -70,6 +73,16 @@ DATE_LANG = {'ar': 'ar-SA-u-nu-latn-ca-gregory'}
 # DATE_TEXT it follows another pattern than Intl's.
 DATE_UPPER = {'es', 'fr', 'pt', 'it', 'pl', 'nl', 'uk', 'ru'}
 DATE_TEXT = {'vi': 'Thứ 7, 1 thg 1', 'ca': 'ds 1 gen.'}
+# No line of a caption ends in a word of one or two letters (an article, a
+# preposition, a conjunction: it leads into the word after it) or inside a
+# compound joined by a hyphen; KEEP holds what else stays on one line. Not in
+# the languages that set no spaces between words or whose short words follow
+# what they belong to, and not the words in TRAILS, which do so in theirs
+# (Croatian's enclitics, the verb that ends a Dutch clause).
+NO_LEAD = {'ja', 'ko', 'zh-Hans', 'zh-Hant', 'th', 'hi'}
+TRAILS = {'hr': {'je', 'su', 'se', 'li', 'bi'}, 'nl': {'is'}}
+KEEP = {'ca': ['per a'], 'es': ['cuerpo 3D'], 'fr': ['sur un', 'corps 3D'], 'pt': ['corpo 3D'], 'it': ['corpo 3D'],
+        'nl': ['klaar is'], 'ro': ['corp 3D'], 'vi': ['cơ thể 3D']}
 # Fonts for the scripts Geist lacks; Geist keeps the Latin parts (3D, 1RM, digits).
 SCRIPT_FONT = {
     'ja': '"Hiragino Sans"', 'ko': '"Apple SD Gothic Neo"',
@@ -79,25 +92,59 @@ SCRIPT_FONT = {
 }
 
 
+def leads(lang, word):
+    """Whether [word] leads into the word after it, so that no line ends in it."""
+    return lang not in NO_LEAD and len(word) <= 2 and word.isalpha() and word.lower() not in TRAILS.get(lang, ())
+
+
+def joined(lang, text):
+    """[text] as HTML that breaks only where a caption may: a no-break space
+    after each word that leads into the next and inside KEEP's phrases, a
+    compound with a hyphen kept whole."""
+    text = unicodedata.normalize('NFC', text)
+    for phrase in KEEP.get(lang, ()):
+        text = re.sub(rf'(?<!\w){re.escape(phrase)}(?!\w)', phrase.replace(' ', '\u00a0'), text)
+    words = text.split(' ')
+    out = ''
+    for i, word in enumerate(words):
+        part = html.escape(word, quote=False)
+        if re.search(r'\w-\w', word):
+            part = f'<span class=nb>{part}</span>'
+        end = '' if i == len(words) - 1 else '\u00a0' if leads(lang, word.split('\u00a0')[-1]) else ' '
+        out += part + end
+    return out
+
+
 def caption_html(lang, scr, caption):
     """A screen's headline and subline. A Thai headline breaks only between
     its phrases, where the caption has a space (a phrase too long for a line
     still breaks inside); a Japanese one hides the "・" a line would end
     with (SEPARATORS)."""
-    head, sub = (html.escape(text, quote=False) for text in caption[scr])
-    if lang == 'th':
-        head = ' '.join(f'<span class="phrase">{phrase}</span>' for phrase in head.split(' '))
+    own = scr in OWN_BREAKS and lang == 'en'
+    head, sub = caption[scr]
+    sub = joined(lang, sub)
+    if own:
+        head = html.escape(head, quote=False)
+    elif lang == 'th':
+        head = ' '.join(f'<span class="phrase">{html.escape(phrase, quote=False)}</span>' for phrase in head.split(' '))
+    else:
+        head = joined(lang, head)
     if lang == 'ja':
         head = head.replace('・', '<span class="sep">・</span>')
-    own = scr in OWN_BREAKS and lang == 'en'
     return (f'<div class="{"cap" if own else "cap bal"}"{" dir=rtl" if lang in RTL else ""}>'
             f'<h3>{head}</h3><div class="sub">{sub}</div>')
 
 
-SEPARATORS = ('<script>const seps=()=>document.querySelectorAll(".sep").forEach(s=>{const n=s.nextSibling;if(!n)return;'
+# A headline that takes a third line where no line may end in a short word
+# is set a step smaller until it takes two, down to FIT_MIN px of its 31.
+FIT_MIN = 27
+FIT = ('const fit=()=>document.querySelectorAll(".cap h3").forEach(h=>{let s=31;h.style.fontSize="";'
+       'const lines=()=>Math.round(h.offsetHeight/parseFloat(getComputedStyle(h).lineHeight));'
+       f'while(lines()>2&&s>{FIT_MIN}){{s-=.5;h.style.fontSize=s+"px"}}}});')
+SEPARATORS = (f'<script>{FIT}const seps=()=>document.querySelectorAll(".sep").forEach(s=>{{const n=s.nextSibling;if(!n)return;'
               'const r=document.createRange();r.setStart(n,0);r.setEnd(n,1);'
               's.style.visibility=r.getBoundingClientRect().top>s.getBoundingClientRect().top+4?"hidden":""});'
-              'seps();document.fonts.ready.then(seps)</script>')
+              'fit();seps();document.fonts.ready.then(()=>{fit();seps()})</script>')
 
 
 def font_stack(lang):
@@ -211,7 +258,14 @@ def cut_by_bar(im, pad):
     while top > 0 and on_card(px, top - 1):
         top -= 1
     lines = marks(px, top, bar - 1, 60, 660, pad)
-    return (lines[-1][0], bar - 1) if lines and lines[-1][1] >= bar - 5 else None
+    if not lines or lines[-1][1] < bar - 5:
+        return None
+    # A round button starts with a rim fainter than a mark: its rows too.
+    first = lines[-1][0]
+    faint = lambda y: any(max(abs(a - b) for a, b in zip(px[x, y], px[pad, y])) > 5 for x in range(60, 660))
+    while first > top and faint(first - 1):
+        first -= 1
+    return first, bar - 1
 
 
 def cut_by_edge(im, edge, columns, below, pad):
@@ -344,12 +398,84 @@ def activity(im):
     return [24, top, 696, bottom]
 
 
-def screen_image(caps, path, spec, clear, pad):
+def shade(g, name, fx, fy, fh, flip):
+    """Whether the figure [name], drawn at (fx, fy) on the stage fh high
+    (mirrored with [flip]), covers a point of the capture's 720 space, and
+    the rows it reaches."""
+    alpha = Image.open(f'{FIG}/{name}.png').getchannel('A')
+    px, k = alpha.load(), alpha.height / fh
+    left, top = g['x'] + g['bz'], g['y'] + g['bz'] + g['sbh']
+
+    def at(x, y):
+        u, v = (left + x * g['ks'] - fx) * k, (top + y * g['ks'] - fy) * k
+        u = alpha.width - 1 - u if flip else u
+        return 0 <= u < alpha.width and 0 <= v < alpha.height and px[int(u), int(v)] > 100
+    return at, max(0, int((fy - top) / g['ks'])), int((fy + fh - top) / g['ks'])
+
+
+def aside(im, at, under):
+    """How far left (720 space) a figure must stand for the first dark line
+    under row [under] to show whole from its left end: the title of the card
+    under it in ar and he, where a word cut in its joined letters reads as a
+    broken one. Nothing when the figure crosses the line further in."""
+    px = im.load()
+    dark = lambda y: [x for x in range(40, 680) if max(px[x, y]) < 90]
+    y = under
+    while min(px[40, y]) < 245:
+        y += 1
+    while not dark(y):
+        y += 1
+    rows = [y]
+    while dark(rows[-1] + 1):
+        rows.append(rows[-1] + 1)
+    xs = sorted({x for y in rows for x in dark(y)})
+    start = next(x for i, x in enumerate(xs) if all(b - a <= 40 for a, b in zip(xs[i:], xs[i + 1:])))
+    hidden = [x for x in xs if x >= start and any(at(x, y) for y in rows)]
+    if not hidden or max(hidden) - start > 40:
+        return 0
+    return max(hidden) - start + 9
+
+
+def stubs(im, at, y0, y1, pad):
+    """The boxes (720 space) of what a figure leaves as a stub beside it, of
+    each line of screen [im] it crosses between rows y0 and y1: a part still
+    in view, next to one it hides, that is narrower than the line is high. A
+    word going under a leg reads on; a letter or a sliver of one beside it
+    reads as dirt, and a number's first digit as another number."""
+    px = im.load()
+    ink = lambda x, y: max(abs(a - b) for a, b in zip(px[x, y], px[pad, y])) > 20
+    boxes = []
+    for a, b in bands(y0, min(y1, tab_top(px, im.height) - 1), lambda y: any(ink(x, y) for x in range(60, 660))):
+        high = min(b - a + 1, 26)
+        # Per column with ink: whether any of it is in view.
+        seen = {x: any(not at(x, y) for y in ys) for x in range(60, 660) if (ys := [y for y in range(a, b + 1) if ink(x, y)])}
+        part, cut, last = [], False, None  # the columns in view, whether hidden ink is before them, the last column
+
+        def close(hidden_after):
+            if part and (cut or hidden_after) and part[-1] - part[0] + 1 < high:
+                boxes.append((part[0] - 1, a - 1, part[-1] + 2, b + 2))
+            part.clear()
+        for x in sorted(seen):
+            if last is not None and x - last > 1.2 * high:  # another phrase
+                close(False)
+                cut = False
+            if seen[x]:
+                part.append(x)
+            else:
+                close(True)
+                cut = True
+            last = x
+        close(False)
+    return boxes
+
+
+def screen_image(caps, path, spec, clear, pad, shades):
     """The phone's screen image, written to [path]: the capture without its
     status bar (the phone draws its own), or whole for the lock screen. The
     rows in [clear] (first and last, 720 space) are painted with their
-    card's own ground, its colour at column [pad]. Returns the colour under
-    the status bar."""
+    card's own ground, its colour at column [pad], and so is what each of
+    the figures in [shades] leaves as a stub. Returns the colour under the
+    status bar."""
     im = load(caps, spec['capture'])
     top = im.getpixel((30, 185))
     if not spec.get('full'):
@@ -374,6 +500,11 @@ def screen_image(caps, path, spec, clear, pad):
         for y in range(round(128 * k), round(166 * k)):
             for x in range(round(150 * k), round(570 * k)):
                 px[x, y] = bg
+    for at, y0, y1 in shades:
+        small = im.resize((720, round(im.height * 720 / CAP_W)))
+        for x0, top_, x1, bottom in stubs(small, at, y0, y1, pad):
+            for y in range(round(top_ * k), min(round(bottom * k), im.height)):
+                im.paste(im.getpixel((round(pad * k), y)), (round(x0 * k), y, round(x1 * k), y + 1))
     im.save(path)
     return '#%02x%02x%02x' % top
 
@@ -496,7 +627,17 @@ def stage(lang, scr, caps, work, caption, overrides):
             clear.append(over(t, c))
         if 'under' in c:
             clear.append(cut_by_edge(im720, row(b), mirror(c['under']), True, pad))
-    top = screen_image(caps, src, spec, [rows for rows in clear if rows], pad)
+    figs, shades = [], []
+    for f, fx, fy, fh in spec.get('figs', []):
+        fw = fh * Image.open(f'{FIG}/{f}.png').width / Image.open(f'{FIG}/{f}.png').height
+        flip = rtl and spec.get('phone')  # a figure beside a moved phone turns to face it
+        if rtl:
+            fx = 390 - fx - fw
+            if 'title' in spec:
+                fx -= aside(im720, shade(g, f, fx, fy, fh, flip)[0], spec['title']) * g['ks']
+        figs.append((f, fx, fy, fh, flip))
+        shades.append(shade(g, f, fx, fy, fh, flip))
+    top = screen_image(caps, src, spec, [rows for rows in clear if rows], pad, shades)
     html = caption_html(lang, scr, caption) + pill + '</div>'
     html += phone(g, src, top, spec, rtl, lock_screen(g, src, found[0][0], lang) if spec.get('full') else '')
     for t, _, h in made:
@@ -506,11 +647,7 @@ def stage(lang, scr, caps, work, caption, overrides):
         gt, gh, a = spec['glow']
         html += (f'<div style="position:absolute;z-index:4;left:-10px;top:{gt}px;width:410px;height:{gh}px;'
                  f'background:radial-gradient(50% 50% at 50% 50%,rgba(170,190,215,{a}),rgba(170,190,215,0))"></div>')
-    for f, fx, fy, fh in spec.get('figs', []):
-        fw = fh * Image.open(f'{FIG}/{f}.png').width / Image.open(f'{FIG}/{f}.png').height
-        flip = rtl and spec.get('phone')  # a figure beside a moved phone turns to face it
-        if rtl:
-            fx = 390 - fx - fw
+    for f, fx, fy, fh, flip in figs:
         html += (f'<img src="file://{FIG}/{f}.png" style="position:absolute;z-index:5;left:{fx}px;top:{fy}px;height:{fh}px;'
                  f'{"transform:scaleX(-1);" if flip else ""}filter:drop-shadow(0 22px 26px rgba(0,0,0,.6))">')
         tops.append(fy)
@@ -534,6 +671,7 @@ html[lang=ja] .cap{{word-break:auto-phrase}}
 .cap h3{{margin:0;font-size:31px;line-height:1.08;letter-spacing:-.02em;font-weight:700}}
 .cap.bal h3,.cap .sub{{text-wrap:balance}}
 .cap .phrase{{display:inline-block}}
+.cap .nb{{white-space:nowrap}}
 .cap[dir=rtl] h3,html[lang=th] .cap h3,html[lang=hi] .cap h3{{letter-spacing:0;line-height:1.2}}
 .cap .sub{{margin-top:8px;font-size:15px;line-height:1.3;color:#AEB8C6}}
 .pill{{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid #AEB8C6;color:#AEB8C6}}

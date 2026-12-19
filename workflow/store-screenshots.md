@@ -51,7 +51,7 @@ English set, es-MX the Spanish, fr-CA the French, pt-PT the Portuguese.
 | `tool/store/prep_user.sh`, `tool/seed_demo.dart` | The demo account on getworkout-dev, seeded when the app asks, its program and workouts named in the capture's language as the app stores them |
 | `tool/store/compose.py` | Captures + captions → finished screenshots (headless Chrome); `--ribbon` checks captures |
 | `tool/store/captions.json` | Caption, subline and pill per app language and screen |
-| `tool/store/check_captions.py` | Fails when a caption is missing, takes three lines or ends in a lone word |
+| `tool/store/check_captions.py` | Fails when a caption is missing, takes three lines, ends in a lone word, or a line of it ends in a short word or inside a compound |
 | `tool/store/crops.json` | Per-language card boxes that override the ones `compose.py` finds |
 | `tool/store/upload.sh` | The eight to every App Store locale of the version or of a custom product page, with the forge's `tools/asc_screenshots.py` |
 | `tool/store/feature.py` | The 1024x500 Play feature graphic of a language |
@@ -118,7 +118,12 @@ merged with main:
    balances every headline and subline, but English's first three
    headlines, whose breaks the owner approved as drawn; a Thai headline
    breaks only at the caption's spaces, and a Japanese one drops the "・" a
-   line would end with.
+   line would end with. No line ends in a word of one or two letters or
+   inside a compound with a hyphen (not in ja, ko, zh, th and hi); a phrase
+   that must stay on one line besides goes into `KEEP` in `compose.py`, a
+   short word that closes what is before it into `TRAILS`. A
+   headline that this pushes to a third line is set smaller, to 27 px of
+   its 31 at most; `check_captions.py` names those.
 
 Then commit the captures and the composed set to this branch, delete the old
 captures no shot uses any more (`body.png`, `logger.png`), take PR 402 out
@@ -248,6 +253,11 @@ last month on the calendar (a day before the 15th), and `upload.sh` without
   bar, as drawn (`foot` in `SCREENS`), and where a second line of text makes
   it taller it is drawn a step narrower until it clears the workout card's
   button.
+- The figure over shots 1 and 3 hides part of the text under it. A word
+  that goes under a leg stays; what is left beside the leg narrower than
+  its line is high (a letter, a sliver of one, the "1" of "10") is painted
+  out. In ar and he the body of shot 3 stands a few points left of the
+  centre where its leg would cut the card title's last word.
 - A card's ground is read at its leading padding (column 40 of the 720
   space, 680 in ar and he): the trailing one can hold a chevron.
 - Headless Chrome can end in an error after it wrote the picture (its
