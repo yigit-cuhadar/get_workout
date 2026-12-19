@@ -175,14 +175,13 @@ Separately:
 
 ## What has run
 
-On the iPhone 17 simulator (iOS 27.0, Xcode 27.1), 2026-12-17: the whole
-capture and `compose.py` for all thirty-three languages, one language per
-`capture.sh` call, four to six minutes each with its compose. The sets in
-git are those; the seed's language, Today's framing and the lock's timing
-changed since and ran for some twenty languages outside the repo. Not yet:
-`capture.sh all` in one call, last month on the calendar (a day before the
-15th), and `upload.sh` without `--dry-run` (it has run only with
-`--dry-run`, on stand-in files).
+On the iPhone 17 simulator (iOS 27.0, Xcode 27.1), 2026-12-19: the whole
+capture and `compose.py` for all thirty-three languages, thirty-two of them
+in one `capture.sh` call (about three minutes a language for the seven
+shots, three to six for each lock on a busy machine) and uk in a call of
+its own. The sets in git are those. Not yet: `capture.sh all` in one call,
+last month on the calendar (a day before the 15th), and `upload.sh` without
+`--dry-run` (it has run only with `--dry-run`, on stand-in files).
 
 ## Traps
 
