@@ -10,6 +10,7 @@ import '../../features/exercises/domain/vocabulary.dart';
 import '../../features/exercises/presentation/vocabulary_labels.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
+import 'switch_width.dart';
 
 /// The body's colour where no muscle colour is given. On a dark surface it is
 /// halfway to the ink, so the lit model reads as a light grey sculpture
@@ -82,6 +83,9 @@ class MuscleModel extends StatefulWidget {
   /// as they are (the Premium lock over the model).
   final Widget Function(Widget viewer)? frame;
 
+  /// How far Front / Back sits in from the top and end corner.
+  static const double sidesInset = 10;
+
   @override
   State<MuscleModel> createState() => _MuscleModelState();
 }
@@ -91,30 +95,6 @@ class _MuscleModelState extends State<MuscleModel> {
 
   /// The muscle under the finger while sliding.
   Muscle? _scrubbed;
-
-  static const double _minSegmentsWidth = 120;
-
-  /// The Front / Back control's width: [_minSegmentsWidth], or wider when a
-  /// language's labels need it. Each segment pads its label by [Gap.sm] a
-  /// side; ForgeSegmentedControl's track adds 3 a side and 2 between.
-  double _segmentsWidth(BuildContext context, List<String> labels) {
-    final style = Theme.of(context).textTheme.bodySmall!
-        .copyWith(fontWeight: FontWeight.w600);
-    var widest = 0.0;
-    for (final label in labels) {
-      final painter = TextPainter(
-        text: TextSpan(text: label, style: style),
-        textDirection: Directionality.of(context),
-        textScaler: MediaQuery.textScalerOf(context),
-        maxLines: 1,
-      )..layout();
-      widest = math.max(widest, painter.width);
-      painter.dispose();
-    }
-    return math
-        .max(_minSegmentsWidth, 2 * (widest + 2 * Gap.sm) + 8)
-        .ceilToDouble();
-  }
 
   @override
   void dispose() {
@@ -150,7 +130,7 @@ class _MuscleModelState extends State<MuscleModel> {
     final onRetry = widget.onRetry;
     final opens = widget.onOpen != null;
     final segments = SizedBox(
-      width: _segmentsWidth(context, [l10n.libraryFront, l10n.libraryBack]),
+      width: switchWidth(context, [l10n.libraryFront, l10n.libraryBack]),
       child: ListenableBuilder(
         listenable: _camera,
         builder: (context, _) => ForgeSegmentedControl<bool>(
@@ -187,7 +167,11 @@ class _MuscleModelState extends State<MuscleModel> {
         children: [
           Positioned.fill(child: widget.frame?.call(viewer) ?? viewer),
           if (widget.sides)
-            PositionedDirectional(top: 10, end: 10, child: segments),
+            PositionedDirectional(
+              top: MuscleModel.sidesInset,
+              end: MuscleModel.sidesInset,
+              child: segments,
+            ),
           if (scrubbed != null)
             Positioned(
               left: 12,
@@ -212,8 +196,8 @@ class _MuscleModelState extends State<MuscleModel> {
           const Center(child: _SkeletonFigure()),
           if (widget.sides)
             PositionedDirectional(
-              top: 10,
-              end: 10,
+              top: MuscleModel.sidesInset,
+              end: MuscleModel.sidesInset,
               child: IgnorePointer(
                 child: Opacity(opacity: 0.5, child: segments),
               ),
