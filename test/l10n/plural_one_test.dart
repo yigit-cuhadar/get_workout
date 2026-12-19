@@ -4,11 +4,13 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 
-/// gen-l10n passes a plural's `=1{…}` to `Intl.pluralLogic` as `one`, so
-/// without a `one{…}` after it, its text shows for every number of the
-/// language's `one` category: in Ukrainian for 21 and 81 as well as 1.
-/// Wherever that category holds more than the number 1, a `=1` written for
-/// 1 alone needs a `one` after it, and a `one` must not be written so.
+/// gen-l10n passes a plural's `=1{…}` and `one{…}` to `Intl.pluralLogic`
+/// as its `one`, the later of the two winning, so the winner's text shows
+/// for every number of the language's `one` category: in Ukrainian for 21
+/// and 81 as well as 1. Wherever that category holds more than the number
+/// 1, the winner must not be written for 1 alone. A `one` that writes the
+/// number as a word ("один подход") cannot be told from a legitimate
+/// bare-noun `one`, so it is not caught.
 void main() {
   final dir = Directory('lib/l10n');
   final template = _read(File('${dir.path}/app_en.arb'));
@@ -22,41 +24,73 @@ void main() {
         },
   };
 
-  test('no =1 text stands for other numbers of a one category', () {
+  test('no =1 or one text stands for other numbers of a one category', () {
     final findings = <String>[];
     final files = dir.listSync().whereType<File>().where(
       (f) => RegExp(r'app_\w+\.arb$').hasMatch(f.path),
     );
     for (final file in files) {
       final locale = file.path.split('app_').last.replaceAll('.arb', '');
-      final language = locale.split('_').first;
-      final others = _alsoOne(language);
+      final others = _alsoOne(locale.split('_').first);
       for (final MapEntry(:key, :value) in _read(file).entries) {
         if (key.startsWith('@') || value is! String) continue;
-        for (final plural in _plurals(value)) {
-          final one = plural.cases['one'];
-          final literal = one ?? plural.cases['=1'];
-          if (literal == null ||
-              !_forOneOnly(literal, plural.argument, bareOnly: one != null)) {
-            continue;
-          }
-          final fractional = const {
-            'num',
-            'double',
-          }.contains(types[key]?[plural.argument]);
-          final reached = others
-              .where((n) => fractional || n == n.truncate())
-              .toList();
-          if (reached.isNotEmpty) {
-            final branch = one == null ? '=1' : 'one';
-            findings.add('$locale $key: $branch "$literal" also for $reached');
-          }
+        for (final finding in _audit(
+          value,
+          others,
+          fractional: (argument) =>
+              const {'num', 'double'}.contains(types[key]?[argument]),
+        )) {
+          findings.add('$locale $key: $finding');
         }
       }
     }
     expect(findings..sort(), isEmpty, reason: findings.join('\n'));
   });
+
+  test('the audit reads the later of =1 and one', () {
+    final uk = _alsoOne('uk');
+    bool flagged(String text) =>
+        _audit(text, uk, fractional: (_) => false).isNotEmpty;
+    expect(
+      flagged(
+        '{count, plural, one{усього {count}} =1{усього 1} other{усього {count}}}',
+      ),
+      isTrue,
+    );
+    expect(
+      flagged(
+        '{count, plural, =1{усього 1} one{усього {count}} other{усього {count}}}',
+      ),
+      isFalse,
+    );
+  });
 }
+
+/// What is wrong in [text]: each plural whose winning `=1` or `one` is
+/// written for 1 alone though [others] (whole ones, unless [fractional]
+/// says its argument may be fractional) share its category.
+List<String> _audit(
+  String text,
+  List<num> others, {
+  required bool Function(String argument) fractional,
+}) => [
+  for (final plural in _plurals(text))
+    if (plural.cases.keys.lastWhere(
+          (k) => k == '=1' || k == 'one',
+          orElse: () => '',
+        )
+        case final branch when branch.isNotEmpty)
+      if (_forOneOnly(
+        plural.cases[branch]!,
+        plural.argument,
+        bareOnly: branch == 'one',
+      ))
+        if (others
+                .where((n) => fractional(plural.argument) || n == n.truncate())
+                .toList()
+            case final reached when reached.isNotEmpty)
+          '$branch "${plural.cases[branch]}" also for $reached',
+];
 
 /// Whether [text] reads for the number 1 alone: it has a literal 1 and not
 /// [argument]'s placeholder or, unless [bareOnly], no placeholder at all
@@ -71,9 +105,8 @@ Map<String, Object?> _read(File file) =>
     jsonDecode(file.readAsStringSync()) as Map<String, Object?>;
 
 /// The numbers but 0 and 1 of [language]'s `one` category, from a sample.
-/// A count of 0 is left out: the messages with a set number in their `one`
-/// never get it, and `tools/arb_check.py` checks the French and Portuguese
-/// plurals that could.
+/// A count of 0 is not audited here: where French, Portuguese and Hindi
+/// could reach it, those messages are read by hand.
 List<num> _alsoOne(String language) => [
   for (final num n in [for (var i = 2; i <= 1001; i++) i, 0.5, 1.5, 2.5, 21.5])
     if (Intl.pluralLogic(
