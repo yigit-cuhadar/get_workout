@@ -18,10 +18,10 @@ const _geist = {
   'ms', 'nb', 'nl', 'pl', 'pt', 'ro', 'ru', 'sk', 'sv', 'tr', 'uk',
 };
 
-/// iOS's Thai and Japanese fonts on a Mac.
+/// iOS's Thai and Japanese fonts on a Mac: Thonburi and Hiragino Sans.
 const _fallbacks = [
   ('ThonburiUI', '/System/Library/Fonts/ThonburiUI.ttc'),
-  ('Hiragino', '/System/Library/Fonts/Hiragino Sans GB.ttc'),
+  ('HiraginoSans', '/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc'),
 ];
 
 void main() {
@@ -195,38 +195,39 @@ void main() {
     );
   });
 
+  final fallbacksMissing = !_fallbacks.every(
+    (font) => File(font.$2).existsSync(),
+  );
   for (final language in ['en', 'th', 'ja']) {
-    testWidgets('$language: the three figures share one baseline', (
-      tester,
-    ) async {
-      if (language != 'en' &&
-          !_fallbacks.every((font) => File(font.$2).existsSync())) {
-        return;
-      }
-      final figures = await pump(tester, Locale(language));
+    testWidgets(
+      '$language: the three figures share one baseline',
+      skip: language != 'en' && fallbacksMissing,
+      (tester) async {
+        final figures = await pump(tester, Locale(language));
 
-      double baseline(String figure) {
-        final paragraph = tester.renderObject<RenderParagraph>(
-          find.text(figure),
-        );
-        final painter = TextPainter(
-          text: paragraph.text,
-          textDirection: paragraph.textDirection,
-          textScaler: paragraph.textScaler,
-          strutStyle: paragraph.strutStyle,
-          locale: paragraph.locale,
-        )..layout(maxWidth: paragraph.size.width);
-        final distance = painter.computeDistanceToActualBaseline(
-          TextBaseline.alphabetic,
-        );
-        painter.dispose();
-        return tester.getTopLeft(find.text(figure)).dy + distance;
-      }
+        double baseline(String figure) {
+          final paragraph = tester.renderObject<RenderParagraph>(
+            find.text(figure),
+          );
+          final painter = TextPainter(
+            text: paragraph.text,
+            textDirection: paragraph.textDirection,
+            textScaler: paragraph.textScaler,
+            strutStyle: paragraph.strutStyle,
+            locale: paragraph.locale,
+          )..layout(maxWidth: paragraph.size.width);
+          final distance = painter.computeDistanceToActualBaseline(
+            TextBaseline.alphabetic,
+          );
+          painter.dispose();
+          return tester.getTopLeft(find.text(figure)).dy + distance;
+        }
 
-      final first = baseline(figures.first.$1);
-      for (final (figure, _) in figures) {
-        expect(baseline(figure), closeTo(first, 0.01), reason: figure);
-      }
-    });
+        final first = baseline(figures.first.$1);
+        for (final (figure, _) in figures) {
+          expect(baseline(figure), closeTo(first, 0.01), reason: figure);
+        }
+      },
+    );
   }
 }
