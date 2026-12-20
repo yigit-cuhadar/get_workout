@@ -7,9 +7,10 @@ screenshots are the English ones. The listing addresses the reader as
 Superset, Circuit, Premium, Free, 1RM, Skip and Apple Health stay in Latin
 letters; the Apple Account is "Apple ఖాతా". The keywords repeat no word of
 the name or subtitle and none of the en-GB or hi listings the India
-storefront already indexes; they add romanised Telugu (vyayamam,
-kasarattu), Telugu-script gym words and the English words assigned to
-Telugu.
+storefront already indexes; they add the romanised vyayamam (kasarattu is in
+the kn-IN listing), Telugu-script gym words and the English words assigned to
+Telugu. They differ from version 1.1.0's and go in with the version after
+it.
 
 NAME
 GetWorkout: జిమ్ ఫిట్‌నెస్
@@ -18,7 +19,7 @@ SUBTITLE
 వర్కౌట్ ప్లానర్, 3D వ్యాయామాలు
 
 KEYWORDS
-vyayamam,kasarattu,కసరత్తు,బరువులు,కండరాలు,బాడీబిల్డింగ్,శిక్షణ,డంబెల్,body,measurements,photos
+vyayamam,calisthenics,కసరత్తు,బరువులు,కండరాలు,బాడీబిల్డింగ్,శిక్షణ,డంబెల్,body,measurements,photos
 
 PROMOTIONAL TEXT
 పది ప్రశ్నలకు సమాధానం ఇవ్వండి, మీ వారానికి సరిపోయే ప్రోగ్రామ్ పొందండి. ప్రతి వ్యాయామం 3Dలో, సాధారణ తప్పులు మోడల్‌పై గుర్తించి, పెరుగుతూ కనిపించే మీ బలం.

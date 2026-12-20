@@ -1,15 +1,256 @@
 {
-  "_about": "Custom product pages on App Store Connect. screenshots is each page's order of the eight iPhone screenshots (store/screenshots/<lang>/NN_<screen>.png, by screen), the same in every locale. promotionalText per App Store locale. Keywords can only be picked from the live version's keywords, so only en-US has them until 1.1.0 is released; then add the same intent's words per locale.",
+  "_about": "Custom product pages on App Store Connect; a page without an id is not created there yet. screenshots is each page's order of the eight iPhone screenshots (store/screenshots/<lang>/NN_<screen>.png, by screen), the same in every locale. promotionalText per App Store locale. keywords per App Store locale: the terms of that locale's keyword field in version 1.1.0 that lead to the page, no term on two pages, a locale left out where no term fits. App Store Connect offers a page only the live version's keywords, so until 1.1.0 is released the three pages with an id hold en-US picks from 1.0.0's list there; a locale whose keyword field changes with a later version is picked again from the new field. tools/asc_pages.py (the forge's) creates the pages and enters promotionalText and keywords.",
   "pages": [
     {
       "name": "Strength program",
       "id": "e909bf01-c794-40bf-ba37-7a2011d05022",
-      "keywords_en_US": [
-        "strength",
-        "plan",
-        "planner",
-        "training"
-      ],
+      "keywords": {
+        "ar-SA": [
+          "برنامج",
+          "قوة"
+        ],
+        "bn-BD": [
+          "beginner",
+          "রুটিন"
+        ],
+        "ca": [
+          "rutines",
+          "força",
+          "programa",
+          "pla"
+        ],
+        "cs": [
+          "trénink",
+          "síla",
+          "split"
+        ],
+        "da": [
+          "styrke",
+          "split"
+        ],
+        "de-DE": [
+          "krafttraining",
+          "kraft",
+          "training",
+          "split"
+        ],
+        "el": [
+          "προπόνηση",
+          "δύναμη",
+          "πρόγραμμα",
+          "split"
+        ],
+        "en-US": [
+          "strength",
+          "training",
+          "program",
+          "routine",
+          "split"
+        ],
+        "en-AU": [
+          "programme",
+          "planner",
+          "powerlifting"
+        ],
+        "en-CA": [
+          "planner",
+          "strength",
+          "powerlifting"
+        ],
+        "en-GB": [
+          "planner",
+          "plan",
+          "powerlifting"
+        ],
+        "es-ES": [
+          "entrenamiento",
+          "fuerza",
+          "programa",
+          "plan"
+        ],
+        "es-MX": [
+          "planificador",
+          "fuerza",
+          "rutina"
+        ],
+        "fi": [
+          "treeni",
+          "treeniohjelma",
+          "voimaharjoittelu",
+          "jako"
+        ],
+        "fr-FR": [
+          "programme",
+          "force"
+        ],
+        "fr-CA": [
+          "dynamophilie",
+          "programme",
+          "routine",
+          "plan"
+        ],
+        "gu-IN": [
+          "તાકાત",
+          "રૂટિન"
+        ],
+        "he": [
+          "כוח",
+          "ספליט"
+        ],
+        "hi": [
+          "strength",
+          "training",
+          "routine",
+          "split"
+        ],
+        "hr": [
+          "snaga",
+          "program",
+          "rutina"
+        ],
+        "hu": [
+          "erőedzés",
+          "edzőprogram",
+          "split"
+        ],
+        "id": [
+          "kekuatan",
+          "split"
+        ],
+        "it": [
+          "forza",
+          "programma"
+        ],
+        "ja": [
+          "トレーニング",
+          "筋力",
+          "プログラム",
+          "分割"
+        ],
+        "kn-IN": [
+          "ಶಕ್ತಿ",
+          "ತರಬೇತಿ"
+        ],
+        "ko": [
+          "트레이닝",
+          "프로그램",
+          "분할",
+          "파워리프팅",
+          "헬린이"
+        ],
+        "ml-IN": [
+          "പരിശീലനം",
+          "റൂട്ടീൻ",
+          "പ്രോഗ്രാം"
+        ],
+        "mr-IN": [
+          "superset",
+          "circuit",
+          "takad",
+          "ताकद",
+          "प्रशिक्षण"
+        ],
+        "ms": [
+          "kekuatan",
+          "rutin",
+          "program",
+          "split"
+        ],
+        "no": [
+          "styrke",
+          "split"
+        ],
+        "nl-NL": [
+          "krachttraining",
+          "schema"
+        ],
+        "or-IN": [
+          "ଶକ୍ତି",
+          "ଟ୍ରେନିଂ",
+          "ରୁଟିନ"
+        ],
+        "pa-IN": [
+          "ਤਾਕਤ",
+          "ਟ੍ਰੇਨਿੰਗ",
+          "ਰੁਟੀਨ"
+        ],
+        "pl": [
+          "siła",
+          "rozpiska",
+          "split"
+        ],
+        "pt-BR": [
+          "força",
+          "plano",
+          "rotina"
+        ],
+        "pt-PT": [
+          "plano",
+          "programa",
+          "planeador",
+          "força"
+        ],
+        "ro": [
+          "program",
+          "split"
+        ],
+        "ru": [
+          "сила",
+          "сплит"
+        ],
+        "sk": [
+          "tréning",
+          "sila",
+          "split"
+        ],
+        "sl-SI": [
+          "moč"
+        ],
+        "sv": [
+          "styrketräning",
+          "styrka",
+          "schema"
+        ],
+        "ta-IN": [
+          "வலிமை"
+        ],
+        "te-IN": [
+          "శిక్షణ"
+        ],
+        "th": [
+          "เวทเทรนนิ่ง",
+          "โปรแกรม"
+        ],
+        "tr": [
+          "kuvvet",
+          "güç",
+          "program",
+          "split"
+        ],
+        "uk": [
+          "програма"
+        ],
+        "ur-PK": [
+          "program",
+          "taqat",
+          "طاقت",
+          "ٹریننگ",
+          "روٹین"
+        ],
+        "vi": [
+          "lịch",
+          "sức mạnh"
+        ],
+        "zh-Hans": [
+          "分化",
+          "力量举"
+        ],
+        "zh-Hant": [
+          "肌力",
+          "菜單",
+          "分化"
+        ]
+      },
       "screenshots": [
         "plan",
         "calendar",
@@ -76,11 +317,189 @@
     {
       "name": "3D exercise guide",
       "id": "5eb48b69-ac30-49f1-b989-06fb5bd8959b",
-      "keywords_en_US": [
-        "exercise",
-        "muscle",
-        "body"
-      ],
+      "keywords": {
+        "ar-SA": [
+          "عضلات",
+          "بنش",
+          "سكوات"
+        ],
+        "bn-BD": [
+          "byayam",
+          "পেশি",
+          "মাসল"
+        ],
+        "ca": [
+          "múscul"
+        ],
+        "cs": [
+          "cvičení",
+          "svaly"
+        ],
+        "da": [
+          "muskler"
+        ],
+        "el": [
+          "μύες"
+        ],
+        "en-US": [
+          "muscle"
+        ],
+        "es-ES": [
+          "músculo"
+        ],
+        "gu-IN": [
+          "abs",
+          "vyayam",
+          "વ્યાયામ",
+          "સ્નાયુ"
+        ],
+        "he": [
+          "שריר",
+          "סקוואט",
+          "דדליפט"
+        ],
+        "hi": [
+          "muscle",
+          "kasrat",
+          "कसरत",
+          "व्यायाम"
+        ],
+        "hr": [
+          "mišići",
+          "vježbanje"
+        ],
+        "id": [
+          "otot",
+          "barbel"
+        ],
+        "it": [
+          "muscoli",
+          "esercizi",
+          "bilanciere"
+        ],
+        "ja": [
+          "筋肉",
+          "ベンチプレス",
+          "スクワット",
+          "デッドリフト",
+          "バーベル"
+        ],
+        "kn-IN": [
+          "vyayama",
+          "kasarattu",
+          "ಕಸರತ್ತು",
+          "ಸ್ನಾಯು",
+          "chest"
+        ],
+        "ko": [
+          "근육",
+          "바벨",
+          "스쿼트",
+          "데드리프트",
+          "벤치프레스"
+        ],
+        "ml-IN": [
+          "vyayamam",
+          "എക്സർസൈസ്",
+          "മസിൽ",
+          "biceps"
+        ],
+        "mr-IN": [
+          "legs",
+          "vyayam",
+          "स्नायू",
+          "बारबेल"
+        ],
+        "ms": [
+          "otot"
+        ],
+        "no": [
+          "muskler"
+        ],
+        "or-IN": [
+          "byayam",
+          "ମାଂସପେଶୀ",
+          "କସରତ"
+        ],
+        "pa-IN": [
+          "ਮਾਸਪੇਸ਼ੀਆਂ"
+        ],
+        "pl": [
+          "mięśnie",
+          "sztanga",
+          "przysiad"
+        ],
+        "pt-BR": [
+          "exercícios"
+        ],
+        "pt-PT": [
+          "músculo"
+        ],
+        "ro": [
+          "mușchi",
+          "bară"
+        ],
+        "ru": [
+          "мышцы",
+          "штанга"
+        ],
+        "sk": [
+          "svaly"
+        ],
+        "sl-SI": [
+          "mišice",
+          "telovadba"
+        ],
+        "sv": [
+          "muskler",
+          "skivstång",
+          "bänkpress",
+          "knäböj",
+          "marklyft"
+        ],
+        "ta-IN": [
+          "udarpayirchi",
+          "தசை"
+        ],
+        "te-IN": [
+          "vyayamam",
+          "kasarattu",
+          "కసరత్తు",
+          "కండరాలు"
+        ],
+        "tr": [
+          "kas"
+        ],
+        "uk": [
+          "мʼязи",
+          "штанга",
+          "жим"
+        ],
+        "ur-PK": [
+          "warzish",
+          "varzish",
+          "کسرت",
+          "پٹھے",
+          "مسلز"
+        ],
+        "vi": [
+          "squat"
+        ],
+        "zh-Hans": [
+          "卧推",
+          "深蹲",
+          "硬拉",
+          "杠铃",
+          "锻炼"
+        ],
+        "zh-Hant": [
+          "臥推",
+          "深蹲",
+          "硬舉",
+          "槓鈴",
+          "鍛鍊"
+        ]
+      },
       "screenshots": [
         "benchm",
         "sets",
@@ -147,11 +566,238 @@
     {
       "name": "Gym log",
       "id": "f258c706-99ca-4c01-be55-6f1196baeb70",
-      "keywords_en_US": [
-        "log",
-        "lifting",
-        "weight"
-      ],
+      "keywords": {
+        "ar-SA": [
+          "حديد",
+          "سجل"
+        ],
+        "bn-BD": [
+          "লগ",
+          "ট্র্যাকার"
+        ],
+        "ca": [
+          "pesos",
+          "registre"
+        ],
+        "cs": [
+          "deník",
+          "činky"
+        ],
+        "da": [
+          "træningsdagbog",
+          "træningslog",
+          "vægtløftning"
+        ],
+        "de-DE": [
+          "tracker"
+        ],
+        "el": [
+          "βάρη",
+          "καταγραφή"
+        ],
+        "en-US": [
+          "log",
+          "lifting",
+          "tracker",
+          "weightlifting"
+        ],
+        "en-AU": [
+          "tracker",
+          "log",
+          "diary",
+          "weights",
+          "lifting",
+          "PB"
+        ],
+        "en-CA": [
+          "tracker",
+          "log",
+          "journal",
+          "weights",
+          "lifting",
+          "PR"
+        ],
+        "en-GB": [
+          "tracker",
+          "diary",
+          "journal",
+          "weights",
+          "lifting",
+          "PB"
+        ],
+        "es-ES": [
+          "pesas",
+          "registro"
+        ],
+        "es-MX": [
+          "pesas",
+          "bitácora"
+        ],
+        "fi": [
+          "punttis",
+          "seuranta"
+        ],
+        "fr-FR": [
+          "séance",
+          "carnet",
+          "suivi",
+          "poids"
+        ],
+        "fr-CA": [
+          "journal"
+        ],
+        "gu-IN": [
+          "ટ્રેકર",
+          "લોગ"
+        ],
+        "he": [
+          "משקולות",
+          "יומן",
+          "מעקב"
+        ],
+        "hi": [
+          "tracker",
+          "log"
+        ],
+        "hr": [
+          "dnevnik",
+          "tracker",
+          "utezi"
+        ],
+        "hu": [
+          "súlyzós",
+          "súlyemelés"
+        ],
+        "id": [
+          "angkat",
+          "beban",
+          "tracker",
+          "catatan"
+        ],
+        "it": [
+          "pesi",
+          "diario"
+        ],
+        "ja": [
+          "ウエイト",
+          "ノート",
+          "ログ"
+        ],
+        "kn-IN": [
+          "ಟ್ರ್ಯಾಕರ್"
+        ],
+        "ko": [
+          "웨이트",
+          "일지",
+          "1RM"
+        ],
+        "ml-IN": [
+          "reps",
+          "sets"
+        ],
+        "mr-IN": [
+          "नोंद"
+        ],
+        "ms": [
+          "angkat berat",
+          "penjejak"
+        ],
+        "no": [
+          "treningsdagbok",
+          "treningslogg",
+          "vektløfting"
+        ],
+        "nl-NL": [
+          "tracker",
+          "logboek"
+        ],
+        "or-IN": [
+          "ଟ୍ରାକର",
+          "ଲଗ",
+          "warmup",
+          "rest",
+          "timer"
+        ],
+        "pa-IN": [
+          "plates",
+          "calculator",
+          "1rm",
+          "ਡਾਇਰੀ",
+          "ਟ੍ਰੈਕਰ"
+        ],
+        "pl": [
+          "dziennik"
+        ],
+        "pt-BR": [
+          "registro"
+        ],
+        "pt-PT": [
+          "registo",
+          "pesos",
+          "diário",
+          "halterofilia"
+        ],
+        "ro": [
+          "jurnal",
+          "greutăți",
+          "tracker"
+        ],
+        "ru": [
+          "качалка",
+          "дневник",
+          "трекер"
+        ],
+        "sk": [
+          "denník",
+          "činky"
+        ],
+        "sl-SI": [
+          "uteži",
+          "dnevnik",
+          "rekord",
+          "dvigovanje"
+        ],
+        "sv": [
+          "logg"
+        ],
+        "ta-IN": [
+          "பளு"
+        ],
+        "te-IN": [
+          "బరువులు"
+        ],
+        "th": [
+          "บันทึก"
+        ],
+        "tr": [
+          "takip",
+          "kayıt",
+          "ağırlık",
+          "halter"
+        ],
+        "uk": [
+          "качалка",
+          "трекер",
+          "щоденник"
+        ],
+        "ur-PK": [
+          "weightlifting"
+        ],
+        "vi": [
+          "nâng tạ",
+          "nhật ký"
+        ],
+        "zh-Hans": [
+          "撸铁",
+          "举铁",
+          "打卡"
+        ],
+        "zh-Hant": [
+          "日誌",
+          "tracker",
+          "lifting"
+        ]
+      },
       "screenshots": [
         "sets",
         "calendar",
@@ -213,6 +859,599 @@
         "vi": "Ghi set và rep chỉ trong vài giây, có hẹn giờ nghỉ trên màn hình khóa, kỷ lục cá nhân và biểu đồ cho thấy sức mạnh của bạn tăng lên.",
         "zh-Hans": "几秒钟记录组数和次数，锁定屏幕上有休息计时，还有个人纪录和展示力量增长的图表。",
         "zh-Hant": "幾秒鐘記錄組數和次數，鎖定畫面上有休息計時器，還有個人紀錄和呈現力量成長的圖表。"
+      }
+    },
+    {
+      "name": "Home & dumbbell plan",
+      "keywords": {
+        "ar-SA": [
+          "دمبل",
+          "منزلي"
+        ],
+        "bn-BD": [
+          "home",
+          "bodyweight",
+          "ডাম্বেল"
+        ],
+        "cs": [
+          "jednoručky",
+          "kalistenika"
+        ],
+        "de-DE": [
+          "hantel"
+        ],
+        "en-AU": [
+          "dumbbell"
+        ],
+        "en-CA": [
+          "dumbbell"
+        ],
+        "en-GB": [
+          "dumbbell"
+        ],
+        "es-MX": [
+          "mancuernas"
+        ],
+        "fr-FR": [
+          "haltères"
+        ],
+        "gu-IN": [
+          "kettlebell",
+          "bands",
+          "ડમ્બેલ"
+        ],
+        "he": [
+          "בבית"
+        ],
+        "hi": [
+          "डंबल"
+        ],
+        "id": [
+          "dumbel"
+        ],
+        "it": [
+          "manubri"
+        ],
+        "ja": [
+          "ダンベル",
+          "宅トレ",
+          "自重"
+        ],
+        "kn-IN": [
+          "ಡಂಬೆಲ್"
+        ],
+        "ko": [
+          "홈트",
+          "덤벨",
+          "케틀벨"
+        ],
+        "ml-IN": [
+          "ഡംബൽ"
+        ],
+        "mr-IN": [
+          "डंबेल"
+        ],
+        "ms": [
+          "dumbbell"
+        ],
+        "nl-NL": [
+          "halter"
+        ],
+        "or-IN": [
+          "ଡମ୍ବେଲ"
+        ],
+        "pa-IN": [
+          "ਡੰਬਲ"
+        ],
+        "pl": [
+          "hantle"
+        ],
+        "pt-BR": [
+          "halteres"
+        ],
+        "ro": [
+          "gantere",
+          "acasă"
+        ],
+        "ru": [
+          "дома",
+          "гантели"
+        ],
+        "sk": [
+          "jednoručky",
+          "kalistenika"
+        ],
+        "sl-SI": [
+          "ročke"
+        ],
+        "sv": [
+          "hantlar",
+          "kroppsvikt"
+        ],
+        "ta-IN": [
+          "டம்பெல்"
+        ],
+        "te-IN": [
+          "డంబెల్"
+        ],
+        "th": [
+          "ดัมเบล",
+          "บอดี้เวท"
+        ],
+        "tr": [
+          "dambıl"
+        ],
+        "uk": [
+          "гантелі"
+        ],
+        "ur-PK": [
+          "ڈمبل"
+        ],
+        "vi": [
+          "tạ đơn"
+        ],
+        "zh-Hans": [
+          "哑铃",
+          "壶铃",
+          "居家",
+          "自重"
+        ],
+        "zh-Hant": [
+          "啞鈴",
+          "居家",
+          "徒手"
+        ]
+      },
+      "screenshots": [
+        "plan",
+        "today",
+        "body",
+        "calendar",
+        "sets",
+        "benchm",
+        "strength",
+        "lock"
+      ],
+      "promotionalText": {
+        "ar-SA": "تمرّن في البيت بما لديك: دمبلز، حبال مقاومة، بار عقلة أو وزن جسمك فقط. أجب عن عشرة أسئلة واحصل على خطة مبنية على معداتك.",
+        "bn-BD": "ঘরেই ট্রেনিং করুন, যা আছে তা দিয়েই: ডাম্বেল, রেজিস্ট্যান্স ব্যান্ড, পুল-আপ বার বা শুধু বডিওয়েট। দশটি প্রশ্নের উত্তর দিন আর আপনার সরঞ্জাম অনুযায়ী প্ল্যান পান।",
+        "ca": "Entrena a casa amb el que tens: manuelles, bandes elàstiques, una barra de dominades o només el pes corporal. Respon deu preguntes i rep un pla fet per al teu equip.",
+        "cs": "Trénuj doma s tím, co máš: jednoručky, odporové gumy, hrazda nebo jen vlastní váha. Odpověz na deset otázek a dostaneš plán postavený na tvém vybavení.",
+        "da": "Træn hjemme med det, du har: håndvægte, træningselastikker, en pull-up-stang eller bare din kropsvægt. Svar på ti spørgsmål, og få en plan bygget til dit udstyr.",
+        "de-DE": "Trainiere zu Hause mit dem, was du hast: Kurzhanteln, Widerstandsbänder, Klimmzugstange oder nur Körpergewicht. Zehn Fragen, und du hast einen Plan für dein Equipment.",
+        "el": "Προπονήσου στο σπίτι με ό,τι έχεις: αλτήρες, λάστιχα, μονόζυγο ή μόνο το σωματικό σου βάρος. Απάντησε σε δέκα ερωτήσεις και πάρε ένα πλάνο για τον εξοπλισμό σου.",
+        "en-US": "Train at home with what you have: dumbbells, bands, a pull-up bar or just your bodyweight. Answer ten questions and get a plan built around your equipment.",
+        "en-AU": "Train at home with what you have: dumbbells, bands, a pull-up bar or just your bodyweight. Answer ten questions and get a plan built around your equipment.",
+        "en-CA": "Train at home with what you have: dumbbells, bands, a pull-up bar or just your bodyweight. Answer ten questions and get a plan built around your equipment.",
+        "en-GB": "Train at home with what you have: dumbbells, bands, a pull-up bar or just your bodyweight. Answer ten questions and get a plan built around your equipment.",
+        "es-ES": "Entrena en casa con lo que tienes: mancuernas, bandas elásticas, barra de dominadas o solo tu peso corporal. Responde diez preguntas y recibe un plan para tu equipo.",
+        "es-MX": "Entrena en casa con lo que tienes: mancuernas, bandas elásticas, barra de dominadas o solo tu peso corporal. Responde diez preguntas y recibe un plan según tu equipo.",
+        "fi": "Treenaa kotona sillä, mitä löytyy: käsipainot, kuminauhat, leuanvetotanko tai pelkkä kehonpaino. Vastaa kymmeneen kysymykseen ja saat välineisiisi sopivan ohjelman.",
+        "fr-FR": "Entraîne-toi chez toi avec ce que tu as : haltères, élastiques, barre de traction ou poids du corps. Réponds à dix questions et obtiens un plan conçu pour ton matériel.",
+        "fr-CA": "Entraîne-toi chez toi avec ce que tu as : haltères, élastiques, barre de traction ou poids du corps. Réponds à dix questions et obtiens un plan conçu pour ton équipement.",
+        "gu-IN": "ઘરે જ ટ્રેનિંગ કરો, જે છે તેનાથી: ડમ્બેલ, રેઝિસ્ટન્સ બેન્ડ, પુલ-અપ બાર કે ફક્ત બોડીવેઇટ. દસ સવાલોના જવાબ આપો અને તમારા સાધનો પ્રમાણેનો પ્લાન મેળવો.",
+        "he": "מתאמנים בבית עם מה שיש: משקולות יד, גומיות התנגדות, מוט מתח או רק משקל גוף. עונים על עשר שאלות ומקבלים תוכנית שבנויה סביב הציוד שלך.",
+        "hi": "घर पर ट्रेन करें, जो आपके पास है उसी से: डंबल, रेज़िस्टेंस बैंड, पुल-अप बार या सिर्फ़ बॉडीवेट। दस सवालों के जवाब दें और अपने उपकरण के हिसाब का प्लान पाएं।",
+        "hr": "Treniraj kod kuće s onim što imaš: bučice, elastične trake, šipka za zgibove ili samo tjelesna težina. Odgovori na deset pitanja i dobit ćeš plan prema svojoj opremi.",
+        "hu": "Eddz otthon azzal, amid van: kézisúlyzók, gumiszalagok, húzódzkodó rúd vagy csak a saját testsúlyod. Válaszolj tíz kérdésre, és megkapod az eszközeidre szabott tervet.",
+        "id": "Latihan di rumah dengan alat yang ada: dumbel, resistance band, palang pull-up, atau cukup berat badan. Jawab sepuluh pertanyaan dan dapatkan program untuk alatmu.",
+        "it": "Allenati a casa con quello che hai: manubri, elastici, sbarra per trazioni o solo corpo libero. Rispondi a dieci domande e ottieni un piano fatto per la tua attrezzatura.",
+        "ja": "自宅にあるものでトレーニング。ダンベル、トレーニングチューブ、懸垂バー、自重だけでもOK。10の質問に答えるだけで、使える器具に合わせたプランが届きます。",
+        "kn-IN": "ಮನೆಯಲ್ಲೇ ತರಬೇತಿ ಮಾಡಿ, ಇರುವುದರಿಂದಲೇ: ಡಂಬೆಲ್, ರೆಸಿಸ್ಟೆನ್ಸ್ ಬ್ಯಾಂಡ್, ಪುಲ್-ಅಪ್ ಬಾರ್ ಅಥವಾ ಬರೀ ಬಾಡಿವೇಟ್. ಹತ್ತು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ, ನಿಮ್ಮ ಉಪಕರಣಗಳಿಗೆ ಹೊಂದುವ ಪ್ಲಾನ್ ಪಡೆಯಿರಿ.",
+        "ko": "집에 있는 장비로 운동하세요. 덤벨, 저항 밴드, 철봉, 맨몸만으로도 충분해요. 질문 10개에 답하면 가진 장비에 맞춘 플랜이 나와요.",
+        "ml-IN": "വീട്ടിൽ തന്നെ ട്രെയിൻ ചെയ്യൂ: ഡംബൽ, റെസിസ്റ്റൻസ് ബാൻഡ്, പുൾ-അപ്പ് ബാർ അല്ലെങ്കിൽ ബോഡിവെയ്റ്റ് മാത്രം. പത്ത് ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകൂ, ഉപകരണങ്ങൾക്ക് ചേരുന്ന പ്ലാൻ നേടൂ.",
+        "mr-IN": "घरीच ट्रेनिंग करा, जे आहे त्यानेच: डंबेल, रेझिस्टन्स बँड, पुल-अप बार किंवा फक्त बॉडीवेट. दहा प्रश्नांची उत्तरे द्या आणि तुमच्या साहित्याला साजेसा प्लॅन मिळवा.",
+        "ms": "Berlatih di rumah dengan apa yang ada: dumbbell, resistance band, palang pull-up atau berat badan sahaja. Jawab sepuluh soalan dan dapatkan pelan untuk peralatan anda.",
+        "no": "Tren hjemme med det du har: manualer, treningsstrikker, en chinsstang eller bare kroppsvekten. Svar på ti spørsmål og få en plan bygget rundt utstyret ditt.",
+        "nl-NL": "Train thuis met wat je hebt: dumbbells, weerstandsbanden, een optrekstang of alleen je lichaamsgewicht. Beantwoord tien vragen en krijg een schema voor jouw materiaal.",
+        "or-IN": "ଘରେ ହିଁ ଟ୍ରେନିଂ କରନ୍ତୁ, ଯାହା ଅଛି ସେଥିରେ: ଡମ୍ବେଲ, ରେଜିଷ୍ଟାନ୍ସ ବ୍ୟାଣ୍ଡ, ପୁଲ-ଅପ ବାର କିମ୍ବା କେବଳ ବଡିୱେଟ। ଦଶଟି ପ୍ରଶ୍ନର ଉତ୍ତର ଦିଅନ୍ତୁ ଓ ଆପଣଙ୍କ ଉପକରଣ ଅନୁସାରେ ପ୍ଲାନ ପାଆନ୍ତୁ।",
+        "pa-IN": "ਘਰ ਵਿੱਚ ਹੀ ਟ੍ਰੇਨਿੰਗ ਕਰੋ, ਜੋ ਤੁਹਾਡੇ ਕੋਲ ਹੈ ਉਸੇ ਨਾਲ: ਡੰਬਲ, ਰਜ਼ਿਸਟੈਂਸ ਬੈਂਡ, ਪੁੱਲ-ਅੱਪ ਬਾਰ ਜਾਂ ਸਿਰਫ਼ ਬਾਡੀਵੇਟ। ਦਸ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦਿਓ ਅਤੇ ਆਪਣੇ ਸਾਮਾਨ ਮੁਤਾਬਕ ਪਲਾਨ ਪਾਓ।",
+        "pl": "Trenuj w domu z tym, co masz: hantle, gumy oporowe, drążek albo sama masa ciała. Odpowiedz na dziesięć pytań i dostań plan ułożony pod Twój sprzęt.",
+        "pt-BR": "Treine em casa com o que você tem: halteres, elásticos, barra fixa ou só o peso corporal. Responda dez perguntas e receba um plano montado para o seu equipamento.",
+        "pt-PT": "Treina em casa com o que tens: halteres, elásticos, barra fixa ou só o peso corporal. Responde a dez perguntas e recebe um plano feito para o teu equipamento.",
+        "ro": "Antrenează-te acasă cu ce ai: gantere, benzi elastice, bară de tracțiuni sau greutatea corpului. Răspunde la zece întrebări și primești un plan pentru echipamentul tău.",
+        "ru": "Тренируйся дома с тем, что есть: гантели, резинки, турник или только собственный вес. Ответь на десять вопросов и получи план под твоё оборудование.",
+        "sk": "Trénuj doma s tým, čo máš: jednoručky, odporové gumy, hrazda alebo len vlastná váha. Odpovedz na desať otázok a dostaneš plán postavený na tvojom vybavení.",
+        "sl-SI": "Treniraj doma s tem, kar imaš: ročke, elastike, drog za zgibe ali samo lastna teža. Odgovori na deset vprašanj in dobi načrt, sestavljen za tvojo opremo.",
+        "sv": "Träna hemma med det du har: hantlar, gummiband, en chinsstång eller bara kroppsvikten. Svara på tio frågor och få en plan byggd kring din utrustning.",
+        "ta-IN": "வீட்டிலேயே பயிற்சி செய்யுங்கள்: டம்பெல், ரெசிஸ்டன்ஸ் பேண்ட், புல்-அப் பார் அல்லது உடல் எடை மட்டும். பத்துக் கேள்விகளுக்குப் பதில் சொல்லி, ஏற்ற பிளானைப் பெறுங்கள்.",
+        "te-IN": "ఇంట్లోనే ట్రైనింగ్ చేయండి: డంబెల్స్, రెసిస్టెన్స్ బ్యాండ్లు, పుల్-అప్ బార్ లేదా కేవలం బాడీవెయిట్. పది ప్రశ్నలకు సమాధానం ఇవ్వండి, మీ పరికరాలకు సరిపోయే ప్లాన్ పొందండి.",
+        "th": "ฝึกที่บ้านด้วยอุปกรณ์ที่คุณมี ไม่ว่าจะเป็นดัมเบล ยางยืด บาร์โหน หรือบอดี้เวทล้วน ตอบสิบคำถาม แล้วรับแผนฝึกที่จัดมาให้เข้ากับอุปกรณ์ของคุณ",
+        "tr": "Evde, elindekilerle antrenman yap: dambıl, direnç bandı, barfiks barı ya da sadece vücut ağırlığın. On soruyu cevapla, ekipmanına göre hazırlanmış planını al.",
+        "uk": "Тренуйся вдома з тим, що маєш: гантелі, гумові петлі, турнік або лише власна вага. Дай відповідь на десять питань і отримай план під твоє обладнання.",
+        "ur-PK": "گھر پر ہی ٹریننگ کریں، جو آپ کے پاس ہے اسی سے: ڈمبل، ریزسٹنس بینڈ، پُل اپ بار یا صرف باڈی ویٹ۔ دس سوالوں کے جواب دیں اور اپنے سامان کے مطابق پلان پائیں۔",
+        "vi": "Tập tại nhà với những gì bạn có: tạ đơn, dây kháng lực, xà đơn hoặc chỉ trọng lượng cơ thể. Trả lời mười câu hỏi và nhận giáo án xây theo dụng cụ của bạn.",
+        "zh-Hans": "在家用手头的器材训练：哑铃、弹力带、引体向上杆，或者只靠自重。回答十个问题，就能得到按你的器材编排的训练计划。",
+        "zh-Hant": "在家用手邊的器材訓練：啞鈴、彈力帶、單槓，或只靠徒手。回答十個問題，就能取得依你的器材安排的課表。"
+      }
+    },
+    {
+      "name": "Muscle recovery map",
+      "keywords": {
+        "ar-SA": [
+          "كمال",
+          "أجسام",
+          "تضخيم"
+        ],
+        "ca": [
+          "hipertròfia",
+          "culturisme"
+        ],
+        "cs": [
+          "kulturistika"
+        ],
+        "da": [
+          "bodybuilding"
+        ],
+        "de-DE": [
+          "muskelaufbau",
+          "bodybuilding"
+        ],
+        "el": [
+          "bodybuilding"
+        ],
+        "en-US": [
+          "bodybuilding"
+        ],
+        "en-AU": [
+          "hypertrophy"
+        ],
+        "en-CA": [
+          "hypertrophy"
+        ],
+        "en-GB": [
+          "hypertrophy"
+        ],
+        "es-ES": [
+          "hipertrofia",
+          "culturismo"
+        ],
+        "es-MX": [
+          "fisicoculturismo"
+        ],
+        "fi": [
+          "kehonrakennus",
+          "lihaskasvu"
+        ],
+        "fr-FR": [
+          "bodybuilding"
+        ],
+        "fr-CA": [
+          "hypertrophie"
+        ],
+        "gu-IN": [
+          "બોડીબિલ્ડિંગ"
+        ],
+        "he": [
+          "מסה",
+          "פיתוח"
+        ],
+        "hi": [
+          "bodybuilding"
+        ],
+        "hr": [
+          "bodybuilding"
+        ],
+        "hu": [
+          "testépítés",
+          "izomépítés"
+        ],
+        "id": [
+          "binaraga"
+        ],
+        "it": [
+          "bodybuilding",
+          "massa"
+        ],
+        "ja": [
+          "バルクアップ"
+        ],
+        "kn-IN": [
+          "ದೇಹದಾರ್ಢ್ಯ"
+        ],
+        "ko": [
+          "벌크업",
+          "보디빌딩"
+        ],
+        "ml-IN": [
+          "ബോഡിബിൽഡിംഗ്"
+        ],
+        "ms": [
+          "bina badan"
+        ],
+        "no": [
+          "kroppsbygging"
+        ],
+        "nl-NL": [
+          "spieropbouw",
+          "bodybuilding"
+        ],
+        "or-IN": [
+          "ବଡିବିଲ୍ଡିଂ"
+        ],
+        "pa-IN": [
+          "ਬਾਡੀਬਿਲਡਿੰਗ"
+        ],
+        "pl": [
+          "kulturystyka",
+          "masa"
+        ],
+        "pt-BR": [
+          "hipertrofia",
+          "maromba"
+        ],
+        "pt-PT": [
+          "massa"
+        ],
+        "ro": [
+          "culturism"
+        ],
+        "ru": [
+          "бодибилдинг"
+        ],
+        "sk": [
+          "kulturistika"
+        ],
+        "ta-IN": [
+          "உடற்கட்டு",
+          "பாடிபில்டிங்",
+          "recovery"
+        ],
+        "te-IN": [
+          "బాడీబిల్డింగ్"
+        ],
+        "th": [
+          "สร้างกล้าม",
+          "เพาะกาย"
+        ],
+        "tr": [
+          "vücut geliştirme"
+        ],
+        "uk": [
+          "бодібілдинг"
+        ],
+        "ur-PK": [
+          "باڈی بلڈنگ"
+        ],
+        "vi": [
+          "tăng cơ"
+        ],
+        "zh-Hans": [
+          "增肌",
+          "健美"
+        ],
+        "zh-Hant": [
+          "增肌",
+          "健美"
+        ]
+      },
+      "screenshots": [
+        "today",
+        "sets",
+        "benchm",
+        "plan",
+        "calendar",
+        "strength",
+        "body",
+        "lock"
+      ],
+      "promotionalText": {
+        "ar-SA": "اعرف أي عضلاتك جاهزة وأيها تتعافى أو متعبة على جسم ثلاثي الأبعاد بعد كل تمرين، وهل نالت كل عضلة مجموعات كافية هذا الأسبوع.",
+        "bn-BD": "প্রতিটি ওয়ার্কআউটের পর 3D শরীরে দেখুন কোন পেশি তৈরি, কোনটি রিকভার করছে আর কোনটি ক্লান্ত, আর এই সপ্তাহে প্রতিটি পেশি যথেষ্ট সেট পেল কি না।",
+        "ca": "Mira en un cos 3D quins músculs estan a punt, recuperant-se o amb cansament alt després de cada entrenament, i si cadascun ha rebut prou sèries aquesta setmana.",
+        "cs": "Po každém tréninku uvidíš na 3D těle, které svaly jsou připravené, v regeneraci nebo unavené, a jestli každý dostal tento týden dost sérií.",
+        "da": "Se på en 3D-krop, hvilke muskler der er klar, restituerer eller er trætte efter hver træning, og om hver muskel har fået nok sæt i denne uge.",
+        "de-DE": "Sieh an einem 3D-Körper, welche Muskeln nach jedem Training bereit, in Erholung oder müde sind und ob jeder Muskel diese Woche genug Sätze bekommen hat.",
+        "el": "Δες σε σώμα 3D ποιοι μύες είναι έτοιμοι, σε αποκατάσταση ή κουρασμένοι μετά από κάθε προπόνηση, και αν ο καθένας πήρε αρκετά σετ αυτή την εβδομάδα.",
+        "en-US": "See which muscles are ready, recovering or tired on a 3D body after every workout, and whether each one got enough sets this week.",
+        "en-AU": "See which muscles are ready, recovering or tired on a 3D body after every workout, and whether each one got enough sets this week.",
+        "en-CA": "See which muscles are ready, recovering or tired on a 3D body after every workout, and whether each one got enough sets this week.",
+        "en-GB": "See which muscles are ready, recovering or tired on a 3D body after every workout, and whether each one got enough sets this week.",
+        "es-ES": "Mira en un cuerpo 3D qué músculos están disponibles, recuperándose o con cansancio alto tras cada entrenamiento, y si cada uno ha recibido suficientes sets esta semana.",
+        "es-MX": "Mira en un cuerpo 3D qué músculos están disponibles, recuperándose o con cansancio alto después de cada entrenamiento, y si cada uno recibió suficientes sets esta semana.",
+        "fi": "Näe 3D-keholla jokaisen treenin jälkeen, mitkä lihakset ovat valmiita, palautumassa tai väsyneitä, ja saiko jokainen tällä viikolla tarpeeksi sarjoja.",
+        "fr-FR": "Vois sur un corps en 3D quels muscles sont disponibles, en récupération ou en fatigue élevée après chaque séance, et si chacun a reçu assez de séries cette semaine.",
+        "fr-CA": "Vois sur un corps en 3D quels muscles sont disponibles, en récupération ou en fatigue élevée après chaque entraînement, et si chacun a eu assez de séries cette semaine.",
+        "gu-IN": "દરેક વર્કઆઉટ પછી 3D શરીર પર જુઓ કે કયા સ્નાયુ તૈયાર છે, કયા રિકવર થઈ રહ્યા છે અને કયા થાકેલા છે, અને આ અઠવાડિયે દરેકને પૂરતા સેટ મળ્યા કે નહીં.",
+        "he": "רואים על גוף תלת־ממדי אילו שרירים מוכנים, בהתאוששות או עייפים אחרי כל אימון, ואם כל שריר קיבל מספיק סטים השבוע.",
+        "hi": "हर वर्कआउट के बाद 3D बॉडी पर देखें कि कौन सी मसल तैयार हैं, किनकी रिकवरी जारी है और किनमें थकान है, और इस हफ़्ते हर मसल को काफ़ी सेट मिले या नहीं।",
+        "hr": "Na 3D tijelu vidi koji su mišići spremni, koji se oporavljaju, a koji su umorni nakon svakog treninga, i je li svaki ovaj tjedan dobio dovoljno serija.",
+        "hu": "Nézd meg egy 3D testen, mely izmaid készek, regenerálódnak vagy fáradtak minden edzés után, és hogy mindegyik kapott-e elég sorozatot a héten.",
+        "id": "Lihat pada tubuh 3D otot mana yang siap, sedang pulih, atau lelah setelah tiap latihan, dan apakah tiap otot sudah dapat cukup set minggu ini.",
+        "it": "Guarda su un corpo 3D quali muscoli sono disponibili, in recupero o con affaticamento alto dopo ogni allenamento, e se ognuno ha ricevuto abbastanza set questa settimana.",
+        "ja": "ワークアウトのたびに、準備OK・回復中・疲労大の筋肉を3D人体モデルでチェック。今週、筋肉ごとに十分なセット数をこなせたかもわかります。",
+        "kn-IN": "ಪ್ರತಿ ವರ್ಕೌಟ್ ನಂತರ 3D ದೇಹದ ಮೇಲೆ ಯಾವ ಸ್ನಾಯುಗಳು ಸಿದ್ಧ, ಯಾವುವು ಚೇತರಿಸಿಕೊಳ್ಳುತ್ತಿವೆ, ಯಾವುವು ದಣಿದಿವೆ ಎಂದು ನೋಡಿ; ಈ ವಾರ ಪ್ರತಿ ಸ್ನಾಯುವಿಗೆ ಸಾಕಷ್ಟು ಸೆಟ್ ಸಿಕ್ಕಿವೆಯೇ ಎಂದೂ.",
+        "ko": "운동할 때마다 준비된 근육, 회복 중인 근육, 피로가 높은 근육을 3D 인체로 확인하세요. 이번 주에 근육마다 세트를 충분히 채웠는지도 보여 줘요.",
+        "ml-IN": "ഓരോ വർക്കൗട്ടിനു ശേഷവും ഏത് മസിലുകൾ റെഡി, ഏതാണ് റിക്കവർ ചെയ്യുന്നത്, ഏതാണ് ക്ഷീണിച്ചത് എന്ന് 3D ബോഡിയിൽ കാണൂ; ഈ ആഴ്ച ഓരോ മസിലിനും മതിയായ സെറ്റുകൾ കിട്ടിയോ എന്നും.",
+        "mr-IN": "प्रत्येक वर्कआउटनंतर 3D शरीरावर पाहा कोणते स्नायू तयार आहेत, कोणते रिकव्हर होत आहेत आणि कोणते थकले आहेत, आणि या आठवड्यात प्रत्येकाला पुरेसे सेट मिळाले का.",
+        "ms": "Lihat pada badan 3D otot mana yang sedia, sedang pulih atau letih selepas setiap senaman, dan sama ada setiap otot mendapat set yang cukup minggu ini.",
+        "no": "Se på en 3D-kropp hvilke muskler som er klare, restituerer eller er slitne etter hver økt, og om hver muskel har fått nok sett denne uken.",
+        "nl-NL": "Zie op een 3D-lichaam welke spieren klaar zijn, herstellen of vermoeid zijn na elke training, en of elke spier deze week genoeg sets heeft gekregen.",
+        "or-IN": "ପ୍ରତ୍ୟେକ ୱର୍କଆଉଟ ପରେ 3D ଶରୀର ଉପରେ ଦେଖନ୍ତୁ କେଉଁ ମାଂସପେଶୀ ପ୍ରସ୍ତୁତ, କେଉଁଟି ରିକଭର ହେଉଛି ଓ କେଉଁଟି କ୍ଲାନ୍ତ, ଏବଂ ଏହି ସପ୍ତାହରେ ପ୍ରତ୍ୟେକକୁ ଯଥେଷ୍ଟ ସେଟ ମିଳିଲା କି ନାହିଁ।",
+        "pa-IN": "ਹਰ ਵਰਕਆਊਟ ਤੋਂ ਬਾਅਦ 3D ਸਰੀਰ 'ਤੇ ਵੇਖੋ ਕਿਹੜੀਆਂ ਮਾਸਪੇਸ਼ੀਆਂ ਤਿਆਰ ਹਨ, ਕਿਹੜੀਆਂ ਰਿਕਵਰ ਹੋ ਰਹੀਆਂ ਹਨ ਅਤੇ ਕਿਹੜੀਆਂ ਥੱਕੀਆਂ ਹਨ, ਅਤੇ ਇਸ ਹਫ਼ਤੇ ਹਰੇਕ ਨੂੰ ਕਾਫ਼ੀ ਸੈੱਟ ਮਿਲੇ ਜਾਂ ਨਹੀਂ।",
+        "pl": "Zobacz na modelu 3D, które mięśnie są gotowe, w regeneracji albo zmęczone po każdym treningu, i czy każdy dostał w tym tygodniu dość serii.",
+        "pt-BR": "Veja em um corpo 3D quais músculos estão disponíveis, recuperando ou com cansaço alto depois de cada treino, e se cada um recebeu sets suficientes nesta semana.",
+        "pt-PT": "Vê num corpo 3D que músculos estão disponíveis, a recuperar ou com cansaço alto depois de cada treino, e se cada um teve séries suficientes esta semana.",
+        "ro": "Vezi pe un corp 3D ce mușchi sunt gata, se recuperează sau sunt obosiți după fiecare antrenament și dacă fiecare a primit destule seturi săptămâna aceasta.",
+        "ru": "Смотри на 3D-модели тела, какие мышцы готовы, какие на восстановлении, а какие устали после каждой тренировки, и хватило ли каждой подходов на этой неделе.",
+        "sk": "Po každom tréningu uvidíš na 3D tele, ktoré svaly sú pripravené, v regenerácii alebo unavené, a či každý dostal tento týždeň dosť sérií.",
+        "sl-SI": "Na 3D telesu poglej, katere mišice so pripravljene, se obnavljajo ali so utrujene po vsaki vadbi, in ali je vsaka ta teden dobila dovolj serij.",
+        "sv": "Se på en 3D-kropp vilka muskler som är redo, återhämtar sig eller är trötta efter varje pass, och om varje muskel har fått tillräckligt med set den här veckan.",
+        "ta-IN": "ஒவ்வொரு ஒர்க்அவுட்டுக்குப் பிறகும் எந்தத் தசைகள் தயார், மீண்டு வருகின்றன அல்லது களைத்துள்ளன என்பதை 3D உடலில் பாருங்கள்; இந்த வாரம் போதுமான செட்கள் கிடைத்ததா என்பதையும்.",
+        "te-IN": "ప్రతి వర్కౌట్ తర్వాత ఏ కండరాలు సిద్ధంగా ఉన్నాయో, ఏవి కోలుకుంటున్నాయో, ఏవి అలసిపోయాయో 3D శరీరంపై చూడండి; ఈ వారం ప్రతి కండరానికి తగినన్ని సెట్లు అందాయో లేదో కూడా.",
+        "th": "หลังทุกการฝึก ดูบนร่างกาย 3D ว่ากล้ามเนื้อส่วนไหนพร้อม กำลังฟื้นตัว หรือล้า และสัปดาห์นี้แต่ละส่วนได้จำนวนเซ็ตเพียงพอหรือยัง",
+        "tr": "Her antrenmandan sonra hangi kaslarının hazır, hangilerinin toparlandığını ya da yorgun olduğunu 3D vücutta gör; her kasın bu hafta yeterince set alıp almadığını da.",
+        "uk": "Дивись на 3D-моделі тіла, які мʼязи готові, відновлюються чи втомлені після кожного тренування, і чи вистачило кожному підходів цього тижня.",
+        "ur-PK": "ہر ورک آؤٹ کے بعد 3D جسم پر دیکھیں کہ کون سے مسلز تیار ہیں، کون سے ریکور ہو رہے ہیں اور کون سے تھکے ہوئے ہیں، اور اس ہفتے ہر مسل کو کافی سیٹ ملے یا نہیں۔",
+        "vi": "Sau mỗi buổi tập, xem trên cơ thể 3D nhóm cơ nào đã sẵn sàng, đang hồi phục hay còn mỏi, và tuần này mỗi nhóm cơ đã đủ số set chưa.",
+        "zh-Hans": "每次训练后，在 3D 人体上看清哪些肌肉已恢复、恢复中或疲劳，以及这一周每块肌肉的组数够不够。",
+        "zh-Hant": "每次訓練後，在 3D 人體上看清哪些肌群可訓練、恢復中或疲勞，以及這一週每個肌群的組數夠不夠。"
+      }
+    },
+    {
+      "name": "Body & progress",
+      "keywords": {
+        "ar-SA": [
+          "تنشيف",
+          "وزن",
+          "حرق",
+          "دهون"
+        ],
+        "bn-BD": [
+          "ওজন"
+        ],
+        "cs": [
+          "hubnutí"
+        ],
+        "gu-IN": [
+          "વજન"
+        ],
+        "he": [
+          "חיטוב",
+          "גוף"
+        ],
+        "ja": [
+          "体づくり",
+          "ボディメイク"
+        ],
+        "kn-IN": [
+          "ತೂಕ"
+        ],
+        "ko": [
+          "다이어트",
+          "바디프로필"
+        ],
+        "ml-IN": [
+          "ഭാരം"
+        ],
+        "mr-IN": [
+          "वजन",
+          "vajan"
+        ],
+        "nl-NL": [
+          "afvallen"
+        ],
+        "or-IN": [
+          "ଓଜନ",
+          "ଶରୀର"
+        ],
+        "pa-IN": [
+          "ਵਜ਼ਨ",
+          "ਭਾਰ"
+        ],
+        "pl": [
+          "redukcja"
+        ],
+        "pt-PT": [
+          "progresso"
+        ],
+        "ro": [
+          "progres"
+        ],
+        "ru": [
+          "похудение"
+        ],
+        "sk": [
+          "chudnutie"
+        ],
+        "sl-SI": [
+          "napredek"
+        ],
+        "ta-IN": [
+          "எடை",
+          "progress"
+        ],
+        "te-IN": [
+          "body",
+          "measurements",
+          "photos"
+        ],
+        "th": [
+          "ลดไขมัน",
+          "ลดน้ำหนัก"
+        ],
+        "uk": [
+          "схуднення"
+        ],
+        "ur-PK": [
+          "وزن"
+        ],
+        "vi": [
+          "giảm mỡ",
+          "giảm cân"
+        ],
+        "zh-Hans": [
+          "减脂",
+          "体脂",
+          "塑形"
+        ],
+        "zh-Hant": [
+          "減脂",
+          "體態",
+          "體脂"
+        ]
+      },
+      "screenshots": [
+        "body",
+        "strength",
+        "calendar",
+        "sets",
+        "today",
+        "plan",
+        "benchm",
+        "lock"
+      ],
+      "promotionalText": {
+        "ar-SA": "تابع وزنك بمتوسط 7 أيام، ونسبة الدهون، والقياسات وصور التقدم، وشاهد منحناك يقترب من هدفك.",
+        "bn-BD": "7 দিনের গড়সহ ওজন, বডি ফ্যাট, মাপ আর প্রগ্রেস ফটো ট্র্যাক করুন, আর দেখুন আপনার ট্রেন্ড লক্ষ্যের দিকে এগোচ্ছে।",
+        "ca": "Segueix el teu pes amb la mitjana de 7 dies, el greix corporal, les mesures i les fotos de progrés, i mira com la teva tendència s'acosta al teu objectiu.",
+        "cs": "Sleduj svou váhu se 7denním průměrem, tělesný tuk, míry a fotky pokroku a dívej se, jak se tvůj trend blíží k cíli.",
+        "da": "Følg din vægt med 7-dages gennemsnit, fedtprocent, mål og fremskridtsbilleder, og se din udvikling nærme sig dit mål.",
+        "de-DE": "Verfolge dein Gewicht mit 7-Tage-Schnitt, Körperfett, Maße und Fortschrittsfotos und sieh, wie sich dein Trend deinem Ziel nähert.",
+        "el": "Παρακολούθησε το βάρος σου με μέσο όρο 7 ημερών, το σωματικό λίπος, τις μετρήσεις και τις φωτογραφίες προόδου, και δες την τάση σου να πλησιάζει τον στόχο σου.",
+        "en-US": "Track your weight with a 7-day average, body fat, measurements and progress photos, and watch your trend move toward your goal.",
+        "en-AU": "Track your weight with a 7-day average, body fat, measurements and progress photos, and watch your trend move towards your goal.",
+        "en-CA": "Track your weight with a 7-day average, body fat, measurements and progress photos, and watch your trend move toward your goal.",
+        "en-GB": "Track your weight with a 7-day average, body fat, measurements and progress photos, and watch your trend move towards your goal.",
+        "es-ES": "Sigue tu peso con la media de 7 días, tu grasa corporal, tus medidas y tus fotos de progreso, y mira cómo tu tendencia se acerca a tu objetivo.",
+        "es-MX": "Sigue tu peso con el promedio de 7 días, tu grasa corporal, tus medidas y tus fotos de progreso, y mira cómo tu tendencia se acerca a tu objetivo.",
+        "fi": "Seuraa painoasi 7 päivän keskiarvolla, kehonrasvaa, mittoja ja edistymiskuvia, ja näe, miten trendisi lähestyy tavoitettasi.",
+        "fr-FR": "Suis ton poids avec une moyenne sur 7 jours, ta masse grasse, tes mensurations et tes photos de progression, et regarde ta tendance se rapprocher de ton objectif.",
+        "fr-CA": "Suis ton poids avec une moyenne sur 7 jours, ta masse grasse, tes mensurations et tes photos de progrès, et regarde ta tendance se rapprocher de ton objectif.",
+        "gu-IN": "7 દિવસની સરેરાશ સાથે વજન, બોડી ફેટ, માપ અને પ્રોગ્રેસ ફોટા ટ્રેક કરો, અને તમારો ટ્રેન્ડ લક્ષ્ય તરફ આગળ વધતો જુઓ.",
+        "he": "עוקבים אחרי המשקל עם ממוצע של 7 ימים, אחוז השומן, ההיקפים ותמונות ההתקדמות, ורואים איך המגמה מתקרבת למטרה שלך.",
+        "hi": "7 दिन के औसत के साथ वज़न, बॉडी फ़ैट, माप और प्रोग्रेस फ़ोटो ट्रैक करें, और अपने ट्रेंड को लक्ष्य की ओर बढ़ते देखें।",
+        "hr": "Prati težinu uz 7-dnevni prosjek, tjelesnu mast, mjere i fotografije napretka i gledaj kako se tvoj trend približava cilju.",
+        "hu": "Kövesd a súlyodat 7 napos átlaggal, a testzsírodat, a méreteidet és a fejlődésfotóidat, és nézd, ahogy a trended közelít a célodhoz.",
+        "id": "Pantau berat badan dengan rata-rata 7 hari, lemak tubuh, ukuran tubuh, dan foto progres, lalu lihat trenmu mendekati targetmu.",
+        "it": "Segui il tuo peso con la media a 7 giorni, il grasso corporeo, le misure e le foto dei progressi, e guarda il tuo andamento avvicinarsi all'obiettivo.",
+        "ja": "体重を7日間平均とあわせて記録。体脂肪率、サイズ測定、経過写真もまとめて管理でき、目標に近づく変化がひと目でわかります。",
+        "kn-IN": "7 ದಿನಗಳ ಸರಾಸರಿಯೊಂದಿಗೆ ತೂಕ, ಬಾಡಿ ಫ್ಯಾಟ್, ಅಳತೆಗಳು ಮತ್ತು ಪ್ರೋಗ್ರೆಸ್ ಫೋಟೋಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ, ನಿಮ್ಮ ಟ್ರೆಂಡ್ ಗುರಿಯತ್ತ ಸಾಗುವುದನ್ನು ನೋಡಿ.",
+        "ko": "체중을 7일 평균과 함께 기록하고, 체지방, 신체 치수, 변화 사진까지 한곳에서 관리하세요. 목표에 가까워지는 추세를 그래프로 보여 줘요.",
+        "ml-IN": "7 ദിവസത്തെ ശരാശരിയോടെ ഭാരം, ബോഡി ഫാറ്റ്, അളവുകൾ, പ്രോഗ്രസ് ഫോട്ടോകൾ എന്നിവ ട്രാക്ക് ചെയ്യൂ, നിങ്ങളുടെ ട്രെൻഡ് ലക്ഷ്യത്തിലേക്ക് നീങ്ങുന്നത് കാണൂ.",
+        "mr-IN": "7 दिवसांच्या सरासरीसह वजन, बॉडी फॅट, मापे आणि प्रोग्रेस फोटो ट्रॅक करा, आणि तुमचा ट्रेंड ध्येयाकडे सरकताना पाहा.",
+        "ms": "Jejaki berat badan dengan purata 7 hari, lemak badan, ukuran badan dan foto kemajuan, dan lihat trend anda menghampiri matlamat.",
+        "no": "Følg vekten din med 7-dagers snitt, kroppsfett, mål og fremgangsbilder, og se utviklingen nærme seg målet ditt.",
+        "nl-NL": "Volg je gewicht met een 7-daags gemiddelde, je vetpercentage, je maten en je voortgangsfoto's, en zie je trend richting je doel bewegen.",
+        "or-IN": "7 ଦିନର ହାରାହାରି ସହ ଓଜନ, ବଡି ଫ୍ୟାଟ, ମାପ ଓ ପ୍ରୋଗ୍ରେସ ଫଟୋ ଟ୍ରାକ କରନ୍ତୁ, ଏବଂ ଆପଣଙ୍କ ଟ୍ରେଣ୍ଡ ଲକ୍ଷ୍ୟ ଆଡ଼କୁ ଯାଉଥିବା ଦେଖନ୍ତୁ।",
+        "pa-IN": "7 ਦਿਨਾਂ ਦੀ ਔਸਤ ਨਾਲ ਵਜ਼ਨ, ਬਾਡੀ ਫ਼ੈਟ, ਮਾਪ ਅਤੇ ਪ੍ਰੋਗਰੈੱਸ ਫ਼ੋਟੋਆਂ ਟ੍ਰੈਕ ਕਰੋ, ਅਤੇ ਆਪਣਾ ਟ੍ਰੈਂਡ ਟੀਚੇ ਵੱਲ ਵਧਦਾ ਵੇਖੋ।",
+        "pl": "Śledź wagę ze średnią z 7 dni, tkankę tłuszczową, wymiary i zdjęcia postępów i patrz, jak Twój trend zbliża się do celu.",
+        "pt-BR": "Acompanhe seu peso com a média de 7 dias, gordura corporal, medidas e fotos de progresso, e veja sua tendência se aproximar da sua meta.",
+        "pt-PT": "Acompanha o teu peso com a média de 7 dias, a gordura corporal, as medidas e as fotos de progresso, e vê a tua tendência a aproximar-se do teu objetivo.",
+        "ro": "Urmărește-ți greutatea cu media pe 7 zile, grăsimea corporală, măsurătorile și fotografiile de progres și vezi cum tendința ta se apropie de obiectiv.",
+        "ru": "Следи за весом со средним за 7 дней, процентом жира, замерами и фото прогресса и смотри, как твой тренд приближается к цели.",
+        "sk": "Sleduj svoju váhu so 7-dňovým priemerom, telesný tuk, miery a fotky pokroku a pozeraj, ako sa tvoj trend blíži k cieľu.",
+        "sl-SI": "Spremljaj težo s 7-dnevnim povprečjem, telesno maščobo, mere in fotografije napredka ter glej, kako se tvoj trend bliža cilju.",
+        "sv": "Följ din vikt med 7-dagarssnitt, kroppsfett, mått och framstegsbilder, och se din trend närma sig ditt mål.",
+        "ta-IN": "7 நாள் சராசரியுடன் எடை, பாடி ஃபேட், அளவுகள், முன்னேற்றப் படங்கள் ஆகியவற்றைக் கண்காணியுங்கள்; உங்கள் டிரெண்ட் இலக்கை நோக்கி நகர்வதைப் பாருங்கள்.",
+        "te-IN": "7 రోజుల సగటుతో బరువు, బాడీ ఫ్యాట్, కొలతలు, ప్రోగ్రెస్ ఫోటోలను ట్రాక్ చేయండి, మీ ట్రెండ్ లక్ష్యం వైపు సాగడం చూడండి.",
+        "th": "ติดตามน้ำหนักพร้อมค่าเฉลี่ย 7 วัน ไขมันในร่างกาย สัดส่วน และรูปความคืบหน้า แล้วดูแนวโน้มของคุณขยับเข้าใกล้เป้าหมาย",
+        "tr": "Kilonu 7 günlük ortalamayla, vücut yağını, ölçülerini ve gelişim fotoğraflarını takip et; trendinin hedefine yaklaştığını gör.",
+        "uk": "Стеж за вагою із середнім за 7 днів, відсотком жиру, замірами та фото прогресу й дивись, як твій тренд наближається до мети.",
+        "ur-PK": "7 دن کی اوسط کے ساتھ وزن، باڈی فیٹ، پیمائشیں اور پروگریس فوٹوز ٹریک کریں، اور اپنا ٹرینڈ ہدف کی طرف بڑھتا دیکھیں۔",
+        "vi": "Theo dõi cân nặng với trung bình 7 ngày, mỡ cơ thể, số đo và ảnh tiến độ, rồi xem xu hướng của bạn tiến dần tới mục tiêu.",
+        "zh-Hans": "记录体重和 7 天平均值、体脂率、围度和进度照片，看着你的趋势一步步接近目标。",
+        "zh-Hant": "記錄體重和 7 日平均、體脂率、圍度和進度照片，看著你的趨勢一步步接近目標。"
       }
     }
   ]

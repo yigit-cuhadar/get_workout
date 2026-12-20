@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://apps.apple.com/app/id6836913044"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="48"></a>
+  <a href="https://apps.apple.com/app/apple-store/id6836913044?pt=129814031&amp;ct=github&amp;mt=8"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="48"></a>
 </p>
 
 <p align="center">

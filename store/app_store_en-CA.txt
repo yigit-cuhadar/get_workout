@@ -3,8 +3,10 @@ app_store_en.txt. Enter it with the version after 1.0.0 and the English (en)
 screenshots, those of design/canvas/store-screenshots-next.html. Spelling is
 Canadian: "program" and "personalized" as in the US, "colour" as in the UK.
 The keywords repeat no word of the name or subtitle: the App Store already
-matches those. They also avoid most of app_store_en.txt's keywords, so this
-locale adds search terms.
+matches those. Canada shows this listing and app_store_fr-CA.txt, never
+app_store_en.txt, so the keywords hold the core search terms themselves and
+share no word with the fr-CA keywords. They differ from version 1.1.0's and go
+in with the version after it.
 
 NAME
 GetWorkout: Gym Workout Plan
@@ -13,7 +15,7 @@ SUBTITLE
 Fitness program & 3D exercises
 
 KEYWORDS
-tracker,log,planner,hypertrophy,powerlifting,PR,journal,weights,dumbbell,trainer,lifting,strength
+tracker,log,strength,training,muscle,bodybuilding,routine,split,weight,lifting,dumbbell,home,planner
 
 PROMOTIONAL TEXT
 Answer ten questions and get the program that fits your week. Every exercise in 3D, common mistakes circled on the model, and strength you can watch climb.

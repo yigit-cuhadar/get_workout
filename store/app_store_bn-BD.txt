@@ -11,7 +11,8 @@ fit the subtitle, so it says ট্রেনিং প্ল্যানার a
 keywords. The keywords repeat no word of the name or subtitle and none
 already in the en-GB and hi listings India indexes: Bangla words for
 exercise, muscle, weight and routine, romanised byayam, and the English
-home, bodyweight, beginner. Digits stay Latin.
+glute, bodyweight, beginner, squat. They differ from version 1.1.0's and go
+in with the version after it. Digits stay Latin.
 
 NAME
 GetWorkout: জিম ফিটনেস প্ল্যান
@@ -20,7 +21,7 @@ SUBTITLE
 ট্রেনিং প্ল্যানার, 3D ব্যায়াম
 
 KEYWORDS
-home,bodyweight,beginner,byayam,শরীরচর্চা,ওয়ার্কআউট,ডাম্বেল,পেশি,মাসল,ওজন,রুটিন,লগ,ট্র্যাকার
+glute,bodyweight,beginner,byayam,শরীরচর্চা,ওয়ার্কআউট,ডাম্বেল,পেশি,মাসল,ওজন,রুটিন,লগ,ট্র্যাকার,squat
 
 PROMOTIONAL TEXT
 দশটি প্রশ্নের উত্তর দিন আর আপনার সপ্তাহের সঙ্গে মানানসই প্রোগ্রাম পান। প্রতিটি ব্যায়াম 3D-তে, সাধারণ ভুলগুলো মডেলের ওপর দাগ দিয়ে ঘেরা, আর শক্তি বাড়ছে, তা নিজেই দেখুন।

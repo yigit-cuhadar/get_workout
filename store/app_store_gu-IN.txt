@@ -8,8 +8,10 @@ exercise. Superset, Circuit, Premium, Free, 1RM, Skip and Apple Health stay
 in Latin letters, as the English app shows them; the Apple Account is
 "Apple ખાતું". Keywords skip every word of the name, the subtitle and the
 India storefront's en-GB and hi listings; they add Gujarati words for
-strength, muscle and weight, વ્યાયામ with its romanised form vyayam, and
-the English words kettlebell, bands and abs.
+strength, muscle and weight, વ્યાયામ (its romanised form vyayam is in the
+mr-IN listing), and the English words kettlebell, bands, abs and barbell.
+They differ from version 1.1.0's and go in with the version
+after it.
 
 NAME
 GetWorkout: જિમ ફિટનેસ પ્લાન
@@ -18,7 +20,7 @@ SUBTITLE
 વર્કઆઉટ પ્લાનર અને 3D કસરતો
 
 KEYWORDS
-kettlebell,bands,abs,vyayam,વ્યાયામ,ડમ્બેલ,ટ્રેકર,તાકાત,સ્નાયુ,બોડીબિલ્ડિંગ,રૂટિન,ટ્રેનર,વજન,લોગ
+kettlebell,bands,abs,barbell,વ્યાયામ,ડમ્બેલ,ટ્રેકર,તાકાત,સ્નાયુ,બોડીબિલ્ડિંગ,રૂટિન,ટ્રેનર,વજન,લોગ
 
 PROMOTIONAL TEXT
 દસ સવાલોના જવાબ આપો અને તમારા અઠવાડિયાને અનુકૂળ પ્રોગ્રામ મેળવો. દરેક કસરત 3D માં, સામાન્ય ભૂલો મોડલ પર વર્તુળમાં, અને તાકાત જેને તમે વધતી જોઈ શકો.
