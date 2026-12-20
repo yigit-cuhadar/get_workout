@@ -279,3 +279,6 @@ The texts per locale are `store/app_store_<locale>.txt`;
 - The regulated medical device declaration ("No") and attaching an app's first
   subscriptions to a version exist only on the App Store Connect website, not
   the API.
+- A promoted purchase cannot be added to a review submission through the API:
+  it enters review with the submission that carries its subscription's
+  version.

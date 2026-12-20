@@ -6,17 +6,18 @@ has it.
 
 ## Now
 
-- **App Store**: 1.0.0 is out in US, GB, CA, AU and NZ. 1.1.0 was
-  taken back from review (the owner's call, 2026-12-16) and is editable: it
-  goes again with a new build from main (33 languages), the filled listings
-  and the new screenshots, all at once (Open › An agent can do now).
+- **App Store**: 1.0.0 is out in US, GB, CA, AU and NZ. 1.1.0 (build 401, 33
+  languages) waits for App Review in one submission with the subscription
+  group's version, both subscriptions' versions and the three custom product
+  pages; both promoted purchases are in review with it. Manual release (Open ›
+  Waits outside).
 - **Google Play**: in Google's review for the closed test; not tried on a real
   Android phone.
 - **Features**: groups 1-16 are built and on main; content, functions and the
   admin panel are live on dev and prod.
 - **Next**:
-  1. Send 1.1.0 again (Open › An agent can do now), release it by hand once
-     approved and open the countries (Open › Waits outside).
+  1. Once 1.1.0 is approved, release it by hand and open the countries (Open ›
+     Waits outside).
   2. Once Google approves the closed test, its link goes to the 12 testers for
      14 days (Open › Waits on the owner).
 - **Waits on the owner**: the checks on a real phone (Open › Waits on the
@@ -184,32 +185,6 @@ Everything still open, each item once; an item goes when done.
 
 ### An agent can do now
 
-- **Sending 1.1.0 again** (the owner's call: new build and new screenshots in
-  one submission, nothing sent before both are there): the build attached to
-  1.1.0 and the privacy policy it needs are in place. Left: the screenshots
-  below, then one submission of the version 1.1.0, the version of the
-  subscription group "GetWorkout Premium", the versions of both
-  subscriptions ("Premium Monthly" and "Premium Yearly", their new
-  localizations) and both promoted purchases (the yearly and the monthly).
-  An agent prepares it (the forge's `workflow/release.md`) and asks the owner
-  once, right before pressing submit. Manual release, no phased release. An
-  earlier build was rejected on 2026-12-15 under 3.1.2(c), the trial
-  outshining the billed amount; fixed on the paywall.
-- **iPhone Duo screenshots** (`store/screenshots/en/duo/`,
-  `workflow/store-screenshots.md` › iPhone Duo): with 1.1.0 editable again,
-  upload them to its en-US `APP_IPHONE_DUO` set with
-  `tools/asc_screenshots.py`; other languages have none yet. They earn the
-  "made for iPhone Duo" mark.
-- **1.1.0's store content**:
-  - Screenshots: the eight of every language are in `store/screenshots/`
-    (`workflow/store-screenshots.md` has how they are made, `design/decisions.md`
-    the picks). Left: uploading them to every locale of 1.1.0 with
-    `tool/store/upload.sh` (`workflow/store-screenshots.md` › Upload), beside
-    the Duo set above and the custom product pages' below; then Sending
-    1.1.0 again.
-  - The new product page header and search image (a lineup of exercises,
-    `store/creative/`) are set on 1.1.0 and go to App Review with it;
-    today's approved ones stay until then.
 - **Small iPhone** (iPhone SE): the body figure on the plan-building screen
   overlaps its title and list.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
@@ -250,12 +225,12 @@ Everything still open, each item once; an item goes when done.
   dataset's default table expiration to 425 days, as on prod.
 - **Events on Android** (`spec/analytics.md`): seen only on the iOS simulator.
 
-- **App Store Connect, what is left** (everything else is entered): the
-  three custom product pages (`store/custom_product_pages.json`, drafts with
-  their texts in 50 locales, en-US keywords) need their screenshots, the
-  eight in each page's `screenshots` order, then a submission; once 1.1.0 is live, keywords in the other locales (Apple takes
-  them only from a live version's). TestFlight's What to Test goes with each build. Not made: an app preview video, a
-  privacy choices page.
+- **App Store Connect, what is left** (everything else is entered): once
+  1.1.0 is live, the three custom product pages
+  (`store/custom_product_pages.json`, en-US keywords only) get keywords in
+  the other locales (Apple takes them only from a live version's).
+  TestFlight's What to Test goes with each build. Not made: an app preview
+  video, a privacy choices page.
 
 ### Waits on the owner
 
@@ -313,7 +288,8 @@ Everything still open, each item once; an item goes when done.
       (2026-11-18).
 - **Subscription trial** not checked: the owner's Apple ID already subscribed
   in the group, and the dev sandbox tester's sign-in looped after the
-  verification code (2026-11-24).
+  verification code (2026-11-24). Its wording has not been seen on a device
+  either: "7-day" or "1-week", by the unit StoreKit reports.
 - **Workout on the lock screen (iOS)**: on a phone (2026-11-30) the rest
   stayed at 0:00 and its notification did not come; both were changed the same
   day and wait for a phone check, as does the rest card's new layout
@@ -336,13 +312,22 @@ Everything still open, each item once; an item goes when done.
 
 ### Waits outside
 
-- **Featuring nomination** "GetWorkout 1.1: a fitting program, in 24
+- **Featuring nomination** "GetWorkout 1.1: a fitting program, in 33
   languages", sent to Apple with 7 January 2027 as its date. If 1.1.0 comes
   out later, move the date through the API (the PATCH needs `"submitted":
   true` beside it).
-- **App Review of 1.1.0**, once sent again. Once approved, release it by hand for
-  everyone at once, turn on every territory but mainland China and "available
-  in new territories" (Decisions › Countries), and read the availability back:
+- **App Review of 1.1.0** (build 401), in one submission with the version of
+  the subscription group "GetWorkout Premium", the versions of "Premium
+  Monthly" and "Premium Yearly" (their new localizations and images) and the
+  three custom product pages; both promoted purchases are in review with it,
+  and the new product page header and search image (`store/creative/`) go
+  live with it. If App Review comes back, answer it: the review notes open
+  with a section on guideline 3.1.2(c), under which an earlier build was
+  rejected (the trial outshining the billed amount; fixed on the paywall).
+  Once approved, the owner releases it by hand (manual release, no phased
+  release), well before the featuring date of 7 January 2027, for everyone at
+  once; then turn on every territory but mainland China and "available in
+  new territories" (Decisions › Countries), and read the availability back:
   on GoodNight the website's confirm switched China on although its box was
   empty.
   Then: the win-back offers promoted on the product page
@@ -362,9 +347,6 @@ Everything still open, each item once; an item goes when done.
   After it, upload the nine corrected feature graphics
   (`store/screenshots/<lang>/feature_graphic.png`): the live ones show the
   bench press as a mistake.
-- **Promoted subscriptions**: `promo_yearly.png` and `promo_monthly.png` are
-  the subscriptions' images (waiting for review) and both promoted purchases
-  are ready; they go to App Review with 1.1.0.
 - **Android, unchecked**: what the emulator could not show
   (`spec/app-shell-settings-and-onboarding.md` › Android) waits for a real
   Android phone, at the latest the closed test's.

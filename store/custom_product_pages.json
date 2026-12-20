@@ -1,5 +1,5 @@
 {
-  "_about": "Custom product pages on App Store Connect, drafts until their screenshots are uploaded and the pages are submitted. screenshots is each page's order of the eight iPhone screenshots (store/screenshots/<lang>/NN_<screen>.png, by screen), the same in every locale. promotionalText per App Store locale. Keywords can only be picked from the live version's keywords, so only en-US has them until 1.1.0 is released; then add the same intent's words per locale.",
+  "_about": "Custom product pages on App Store Connect. screenshots is each page's order of the eight iPhone screenshots (store/screenshots/<lang>/NN_<screen>.png, by screen), the same in every locale. promotionalText per App Store locale. Keywords can only be picked from the live version's keywords, so only en-US has them until 1.1.0 is released; then add the same intent's words per locale.",
   "pages": [
     {
       "name": "Strength program",
