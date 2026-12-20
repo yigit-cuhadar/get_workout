@@ -17,11 +17,12 @@ has it.
   admin panel are live on dev and prod.
 - **Next**:
   1. Once 1.1.0 is approved, release it by hand and open the countries (Open ›
-     Waits outside).
+     Waits outside), then Open › An agent can do now › App Store, after the
+     release.
   2. Once Google approves the closed test, its link goes to the 12 testers for
      14 days (Open › Waits on the owner).
-- **Waits on the owner**: the checks on a real phone (Open › Waits on the
-  owner).
+- **Waits on the owner**: the growth choices and the checks on a real phone
+  (Open › Waits on the owner).
 - **Waits outside**: Apple's reviews and trader verification, Google's review
   (Open › Waits outside).
 
@@ -225,22 +226,55 @@ Everything still open, each item once; an item goes when done.
   dataset's default table expiration to 425 days, as on prod.
 - **Events on Android** (`spec/analytics.md`): seen only on the iOS simulator.
 
-- **App Store Connect, what is left**: `store/` is ahead of it in three
-  ways (`workflow/store-screenshots.md` › Upload has the commands). Three
-  custom product pages of `store/custom_product_pages.json` ("Home &
-  dumbbell plan", "Muscle recovery map", "Body & progress") are not created:
-  creating, filling and submitting them waits until 1.1.0 is live and for
-  the owner's word. The six
-  pages' keywords per locale go in once 1.1.0 is live (Apple takes only a
-  live version's terms; today the three pages in review hold en-US picks
-  from 1.0.0's). The keyword fields of 13 `store/app_store_*.txt` files
-  (their notes say so) differ from 1.1.0's, which is locked in review: they
-  go in with the next version (`tools/asc_listing.py`), and once it is live
-  those locales' page keywords are picked again from them. TestFlight's
-  What to Test goes with each build. Not made: an app preview video, a
-  privacy choices page.
+- **App Store, after the release** of 1.1.0 and the countries (Waits
+  outside), in order; the commands: `workflow/store-screenshots.md` › Upload.
+  1. The three existing pages' keywords in every locale (step 4; its command
+     names the three on purpose). Apple takes only a live version's terms;
+     until then they hold en-US picks from 1.0.0's. It is the first write
+     `tools/asc_pages.py` makes: dry run first; whether Apple takes a keyword
+     change on an approved page without a new page version is unproven.
+  2. On the owner's word, create "Home & dumbbell plan", "Muscle recovery
+     map" and "Body & progress" of `store/custom_product_pages.json`, upload
+     their screenshots and submit them for review (step 5). The first keeps
+     its screenshot order although its first shot shows a "Full gym" plan
+     (the owner's call).
+  3. On a non-English storefront, see whether the product page header and
+     search image show: they are set on en-US alone (no other locale, no
+     custom page), and the fallback `workflow/store-screenshots.md` › Upload
+     counts on is unproven. If not, add them to every locale with the next
+     version.
+- **With the next app version**: the keyword fields of 13
+  `store/app_store_*.txt` files (their notes say so) differ from 1.1.0's,
+  locked in review, and go in with `tools/asc_listing.py`; once it is live
+  those locales' page keywords are picked again from them. TestFlight's What
+  to Test goes with each build. Not made: an app preview video, a privacy
+  choices page.
+- **Store analytics, first read**: once the report request has instances (a
+  day or two after it), run Operations › Store analytics' `funnel` once. Its
+  column names come from Apple's documentation, not a real file: where it
+  stops naming a header, fix the tool. No baseline: App Analytics and Trends
+  show nothing for the last 90 days, and the app has no ratings.
 
 ### Waits on the owner
+
+- **Growth choices, put to the owner and unanswered**; January is the
+  category's peak, so earlier is worth more: one January in-app event
+  (reverses Decisions › In-app events); a web exercise library with
+  universal links (reverses Decisions › App Store marketing URL); lower
+  prices in low-income storefronts while there are no subscribers; an Apple
+  Ads diagnostic of 300-500 USD in mid-January on exact-match terms and the
+  custom pages (no Apple Ads account exists; needs RevenueCat's set-up,
+  below); faceless short videos from the mistake animations (the owner opens
+  the accounts and posts); the next build's order: share cards (workout
+  summary, record, weekly), then workouts written to Apple Health, an App
+  Shortcut and a widget.
+- **Age rating**: App Store Connect shows a banner "Review New Questions on
+  Age Ratings" (location sharing, dating). The API shows every answer given;
+  the owner opens App Information › Age Ratings once to confirm.
+- **Win-back offers**: their "App Store Status" column on the website is
+  blank; look once 1.1.0 is live.
+- **Vendor number** (App Store Connect › Payments and Financial Reports) into
+  the forge's `LOCAL.md`, for sales reports through the API (low).
 
 - **RevenueCat's Apple Search Ads set-up** for the hard paywall: the steps are
   in `spec/subscription-and-paywall.md` › Hard paywall for paid traffic.
@@ -329,7 +363,8 @@ Everything still open, each item once; an item goes when done.
   Monthly" and "Premium Yearly" (their new localizations and images) and the
   three custom product pages; both promoted purchases are in review with it,
   and the new product page header and search image (`store/creative/`) go
-  live with it. If App Review comes back, answer it: the review notes open
+  live with it. Apple's holiday notice says reviews may take longer. If App
+  Review comes back, answer it: the review notes open
   with a section on guideline 3.1.2(c), under which an earlier build was
   rejected (the trial outshining the billed amount; fixed on the paywall).
   Once approved, the owner releases it by hand (manual release, no phased
@@ -343,7 +378,8 @@ Everything still open, each item once; an item goes when done.
 - **Plate pinch carry's new walk**: approved and on dev; import it to prod
   once 1.1.0's new build (Forge v0.122.0) is released.
 - **Apple's verification of the trader status** (EU DSA), sent by the owner
-  2026-12-01, before the EU countries of Decisions › Countries: App Store
+  2026-12-01, before the EU countries of Decisions › Countries (Ireland is
+  switched on already but "cannot sell" until then): App Store
   Connect › Business › Complete Compliance Requirements, as a trader with the
   Apple account's address, the owner's phone and getworkout.support@gmail.com.
   An agent fills the form; the owner enters the email and SMS codes and
