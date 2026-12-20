@@ -1,9 +1,16 @@
-App Store listing, Simplified Chinese (zh-Hans), for the first version with
-Simplified Chinese. Enter it with that version and Simplified Chinese
-screenshots. Written for mainland China; also read in Singapore and Malaysia.
-"计划" means a training program throughout, "动作" an exercise. Apple Health is
-called “健康” in Simplified Chinese. The keywords repeat no word of the
-name or subtitle: the App Store already matches those.
+App Store listing, Simplified Chinese (zh-Hans). Enter it with the version
+after 1.1.0 (its keywords differ from 1.1.0's) and Simplified Chinese
+screenshots. The app is not sold in mainland China, so this listing is shown
+in Singapore and in the United States (App Store Connect Help, App Store
+localizations). "计划" means a training program throughout, "动作" an exercise.
+Apple Health is called “健康” in Simplified Chinese. The keywords keep four
+Chinese terms for readers who search in Chinese, none of them in the name,
+the subtitle or app_store_zh-Hant.txt, which the United States shows too;
+the rest is English for the United States storefront, terms no listing shown
+there has. By ASO tools' tests, not Apple's word, search there reads this
+listing too and matches a phrase inside one listing; this name and subtitle
+are Chinese, so "workout" is repeated here on purpose: it turns the terms
+after it into phrases ("home workout", "full body workout").
 
 NAME
 GetWorkout - 健身计划与训练记录
@@ -12,7 +19,7 @@ SUBTITLE
 力量训练、3D 动作教学与肌肉恢复
 
 KEYWORDS
-增肌,减脂,撸铁,健身房,私教,教练,举铁,卧推,深蹲,硬拉,哑铃,杠铃,壶铃,居家,自重,分化,健美,体脂,打卡,锻炼,塑形,运动,gym,fitness,workout,力量举,体能
+减脂,哑铃,锻炼,运动,workout,home,dumbbell,kettlebell,calisthenics,bodyweight,beginner,hypertrophy,full body
 
 PROMOTIONAL TEXT
 回答十个问题，就能得到适合你这一周的训练计划。每个动作都有 3D 演示，常见错误直接在模型上圈出来，看着你的力量一路增长。

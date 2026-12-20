@@ -1,11 +1,12 @@
 App Store listing, English (en-AU), for Australia and New Zealand, adapted
-from app_store_en.txt. Enter it with the version after 1.0.0 and the English
-(en) screenshots, those of design/canvas/store-screenshots-next.html. Spelling
-is Australian: "program", as Australians write it, with "personalised" and
-"colour"; the keywords carry "programme" for New Zealand. The keywords repeat
-no word of the name or subtitle: the App Store already matches those. They
-also avoid most of app_store_en.txt's keywords, so this locale adds search
-terms.
+from app_store_en.txt. Enter it with the version after 1.1.0 (its keywords
+differ from 1.1.0's) and the English (en) screenshots. Spelling is
+Australian: "program", as Australians write it, with "personalised" and
+"colour". Both storefronts show this listing and app_store_en-GB.txt, never
+app_store_en.txt (App Store Connect Help, App Store localizations); by ASO
+tools' tests, not Apple's word, search reads both and matches a phrase inside
+one listing. So the keywords repeat no word of this name or subtitle and none
+of the en-GB name, subtitle or keywords: they hold the terms en-GB leaves out.
 
 NAME
 GetWorkout: Gym & Fitness Plan
@@ -14,7 +15,7 @@ SUBTITLE
 Workout program & 3D exercises
 
 KEYWORDS
-programme,tracker,log,planner,hypertrophy,powerlifting,PB,diary,weights,dumbbell,trainer,lifting
+strength,training,muscle,bodybuilding,routine,split,weightlifting,home,kettlebell,calisthenics,glute
 
 PROMOTIONAL TEXT
 Answer ten questions and get the program that fits your week. Every exercise in 3D, common mistakes ringed on the model, and strength you can watch climb.

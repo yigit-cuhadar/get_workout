@@ -147,8 +147,9 @@ custom product page by its name, and replaces each locale's set in the order
 given. A version or a page inside a review submission is not one it finds,
 and ready for or in review its screenshots are locked: to change them its
 item leaves the submission first (the forge's `workflow/release.md` has the
-steps for one already sent). Version 1.1.0 and the three pages are in App
-Review with the sets of this file. `APP_ID` is in `LOCAL.md`. Each command with `--dry-run` first: it reads App
+steps for one already sent). Version 1.1.0 and the three pages that have an
+`id` in `store/custom_product_pages.json` are in App Review with the sets of
+this file. `APP_ID` is in `LOCAL.md`. Each command with `--dry-run` first: it reads App
 Store Connect and prints what would change, changing nothing. `upload.sh`
 refuses a language without this set's eight.
 
@@ -158,13 +159,22 @@ refuses a language without this set's eight.
 2. iPhone Duo, en-US only, the set already in git (below):
    `python3 ../../tools/asc_screenshots.py --dry-run <app id> APP_IPHONE_DUO
    en-US store/screenshots/en/duo/*.png`, then without `--dry-run`.
-3. Custom product pages, every locale of each of the three of
+3. Custom product pages, every locale of each page of
    `store/custom_product_pages.json`, in the page's `screenshots` order (the
    owner's: Gym log leads with sets, then the calendar; there is no ninth
-   shot): `APP_ID=<app id> tool/store/upload.sh --dry-run --page "Gym log"
-   all`, the same for "Strength program" and "3D exercise guide", then
-   without `--dry-run`. A page goes into a review submission after its
-   screenshots.
+   shot). A page without an `id` there does not exist yet: `python3
+   ../../tools/asc_pages.py --dry-run <app id>
+   store/custom_product_pages.json "<page name>"` creates it with its
+   promotional text in every locale; its `id` then goes into the JSON. Then
+   `APP_ID=<app id> tool/store/upload.sh --dry-run --page "<page name>" all`,
+   each then without `--dry-run`. A page goes into a review submission after
+   its screenshots.
+4. The pages' search keywords, the JSON's `keywords`: the same
+   `asc_pages.py` command without a page name. It makes each locale's
+   keywords the JSON's and removes the others, and Apple takes only terms of
+   the live version's keyword field, so it runs once the version the JSON's
+   `_about` names is live; a term Apple does not take yet is skipped and
+   named. Not while a page is in review: its keywords are locked.
 
 Every target is read back afterwards: each locale's set in the given order,
 every screenshot `COMPLETE`.

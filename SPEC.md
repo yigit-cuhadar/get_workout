@@ -225,12 +225,19 @@ Everything still open, each item once; an item goes when done.
   dataset's default table expiration to 425 days, as on prod.
 - **Events on Android** (`spec/analytics.md`): seen only on the iOS simulator.
 
-- **App Store Connect, what is left** (everything else is entered): once
-  1.1.0 is live, the three custom product pages
-  (`store/custom_product_pages.json`, en-US keywords only) get keywords in
-  the other locales (Apple takes them only from a live version's).
-  TestFlight's What to Test goes with each build. Not made: an app preview
-  video, a privacy choices page.
+- **App Store Connect, what is left**: `store/` is ahead of it in three
+  ways (`workflow/store-screenshots.md` › Upload has the commands). Three
+  custom product pages of `store/custom_product_pages.json` ("Home &
+  dumbbell plan", "Muscle recovery map", "Body & progress") are not created:
+  creating, filling and submitting them waits for the owner's word. The six
+  pages' keywords per locale go in once 1.1.0 is live (Apple takes only a
+  live version's terms; today the three pages in review hold en-US picks
+  from 1.0.0's). The keyword fields of `store/app_store_en-AU.txt` and
+  `store/app_store_zh-Hans.txt` differ from 1.1.0's, which is locked in
+  review: they go in with the next version (`tools/asc_listing.py`), and
+  those two locales' page keywords are picked again from them. TestFlight's
+  What to Test goes with each build. Not made: an app preview video, a
+  privacy choices page.
 
 ### Waits on the owner
 
@@ -385,6 +392,9 @@ Paths are from the app root; `tools/` is the forge's, run from the forge root.
   `REVENUECAT_WEBHOOK_AUTHORIZATION`, `APPLE_SIGN_IN_KEY`,
   `SUPPORT_GMAIL_APP_PASSWORD`, `REVENUECAT_API_KEY` (`spec/data-model.md` ›
   Cloud Functions).
+- **Store analytics**: the app has an ongoing analytics report request in App
+  Store Connect, made on 20 December 2026; `tools/asc_analytics.py funnel
+  <app id>` reads where its downloads come from.
 - **Google access token**: `tool/` scripts that reach a Firebase project read
   `GOOGLE_ACCESS_TOKEN`; how to get one, account ids and the owner's device
   are in the forge's `workflow/release.md` and its local notes file.
