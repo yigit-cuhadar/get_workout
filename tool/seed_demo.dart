@@ -1,5 +1,6 @@
 // Seeds a dev account with demo data, so store screenshots show a lived-in
 // account. See _usage.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:get_workout/features/programs/domain/calendar_date.dart';
@@ -16,14 +17,18 @@ const _usage =
     '''
 Usage: GOOGLE_ACCESS_TOKEN=\$(../../tools/google_token.sh) \\
          dart run tool/seed_demo.dart --project $_project --uid <uid> \\
-         [--dry-run] [--clear]
+         [--language <code>] [--dry-run] [--clear]
 
 Run from the app root. Only for $_project. Writes, for that user, eight
 weeks ending today: the onboarding answers (onboarding complete), an active
-copy of the ready-made "Upper/Lower 4-Day" program trained Mon, Tue, Thu and
-Fri, about 30 of its workouts with rising weights, the exercise stats
-rebuilt from them, weigh-ins and four measurement days, three cardio
-sessions and a few favourite exercises. No photos.
+copy of the ready-made "Upper/Lower 4-Day" program trained on today's
+weekday and the days 1, 3 and 4 after it (so today is a training day, its
+first), about 30 of its workouts with rising weights, the exercise stats
+rebuilt from them, weigh-ins and four measurement days, cardio on two
+rest days a week (but two days ago, the store capture's Apple Health ride)
+and a few favourite exercises. No photos. The program and its workouts are
+named as the app names them for a user of --language (one of the app's
+codes, "en" without it).
 
 Every document it creates has an id starting with "$demoPrefix", so a new
 run replaces the last one's. Exercise stats are rebuilt from the demo
@@ -37,6 +42,7 @@ rebuilt from the user's other workouts. The profile stays.
 
 Future<void> main(List<String> args) async {
   String? project, uid;
+  var language = 'en';
   var dryRun = false, clear = false;
   for (var i = 0; i < args.length; i++) {
     switch (args[i]) {
@@ -44,6 +50,8 @@ Future<void> main(List<String> args) async {
         project = args[++i];
       case '--uid' when i + 1 < args.length:
         uid = args[++i];
+      case '--language' when i + 1 < args.length:
+        language = args[++i];
       case '--dry-run':
         dryRun = true;
       case '--clear':
@@ -111,6 +119,8 @@ Future<void> main(List<String> args) async {
         today: CalendarDate.of(DateTime.now()),
         programJson: program,
         catalogue: catalogue,
+        language: language,
+        workoutName: _workoutName(language),
       );
       writes = seedWrites(firestore.databasePath, uid, seed, existing);
       final next = seed.active;
@@ -144,6 +154,16 @@ Future<void> main(List<String> args) async {
   } finally {
     firestore.close();
   }
+}
+
+/// [language]'s `workoutProgramDayName` message, from its ARB file (gen-l10n
+/// names Traditional Chinese `zh`).
+String _workoutName(String language) {
+  final locale = language == 'zh-Hant' ? 'zh' : language.replaceAll('-', '_');
+  final arb = File('lib/l10n/app_$locale.arb');
+  if (!arb.existsSync()) _fail('No ${arb.path} for --language $language.');
+  final messages = jsonDecode(arb.readAsStringSync()) as Map<String, Object?>;
+  return messages['workoutProgramDayName']! as String;
 }
 
 Never _fail(String message) {

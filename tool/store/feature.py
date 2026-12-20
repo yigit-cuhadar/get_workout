@@ -2,7 +2,8 @@
 
 python3 tool/store/feature.py <lang>
 The tagline is the Play listing's short description
-(store/google_play_<lang>.txt); the figures are the screenshots' own. Writes
+(store/google_play_<lang>.txt); the figures are the store art's, each exercise
+done right. Writes
 store/screenshots/<lang>/feature_graphic.png. Needs Google Chrome (headless).
 """
 import os, subprocess, sys
@@ -39,7 +40,7 @@ html[lang=ja] .t{{word-break:auto-phrase}}
   background:radial-gradient(50% 50% at 50% 50%,rgba(170,190,215,.22),rgba(170,190,215,0))}}
 </style><div class="fg"><div class="g"></div>
 <img class="f" src="file://{S}/figures/volume_front.png" style="left:766px;top:40px;height:430px">
-<img class="f" src="file://{S}/figures/bench_elbows_full.png" style="left:496px;top:170px;width:410px">
+<img class="f" src="file://{S}/figures/lineup_bench_press.png" style="left:496px;top:170px;width:410px">
 <div class="l"><div class="n"><img src="file://{ICON}">GetWorkout</div><div class="t">{tagline}</div></div>
 </div></html>'''
 html = f'{WORK}/feature.html'

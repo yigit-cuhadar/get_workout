@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_auth/forge_auth.dart';
@@ -41,7 +43,7 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('every screen opens', (tester) async {
-    app.main();
+    unawaited(app.main());
     while (!sl.isRegistered<SignInWithEmail>() ||
         find.byType(Navigator).evaluate().isEmpty) {
       await _wait(tester, seconds: 1);

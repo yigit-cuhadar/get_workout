@@ -201,15 +201,17 @@ Everything still open, each item once; an item goes when done.
   `tools/asc_screenshots.py`; other languages have none yet. They earn the
   "made for iPhone Duo" mark.
 - **1.1.0's store content**:
-  - Screenshots: the redesigned set of eight is drawn and picked on branch
-    `store-shots-redesign` (its `workflow/store-screenshots.md` has the steps,
-    its `design/decisions.md` the picks). Left: run the capture on the
-    simulator, never tried yet, in every app language, looking for app bugs in
-    every raw capture (the owner's wish); compose, look, merge, upload with
-    `tools/asc_screenshots.py`. Any day of the month will do.
-  - The new product page header and search image (a lineup of exercises, same
-    branch, `store/creative/`) are set on 1.1.0 and go to App Review with it;
+  - Screenshots: the eight of every language are in `store/screenshots/`
+    (`workflow/store-screenshots.md` has how they are made, `design/decisions.md`
+    the picks). Left: uploading them to every locale of 1.1.0 with
+    `tool/store/upload.sh` (`workflow/store-screenshots.md` › Upload), beside
+    the Duo set above and the custom product pages' below; then Sending
+    1.1.0 again.
+  - The new product page header and search image (a lineup of exercises,
+    `store/creative/`) are set on 1.1.0 and go to App Review with it;
     today's approved ones stay until then.
+- **Small iPhone** (iPhone SE): the body figure on the plan-building screen
+  overlaps its title and list.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
   `design/canvas/onboarding-redesign.html` (its row in `design/decisions.md`)
   are built on Forge v0.114.0 and checked on the iOS simulator; left: an
@@ -250,8 +252,8 @@ Everything still open, each item once; an item goes when done.
 
 - **App Store Connect, what is left** (everything else is entered): the
   three custom product pages (`store/custom_product_pages.json`, drafts with
-  their texts in 50 locales, en-US keywords) need their screenshots, then a
-  submission; once 1.1.0 is live, keywords in the other locales (Apple takes
+  their texts in 50 locales, en-US keywords) need their screenshots, the
+  eight in each page's `screenshots` order, then a submission; once 1.1.0 is live, keywords in the other locales (Apple takes
   them only from a live version's). TestFlight's What to Test goes with each build. Not made: an app preview video, a
   privacy choices page.
 
@@ -358,8 +360,8 @@ Everything still open, each item once; an item goes when done.
   rollout of 326 and the first App content declarations, store listing and
   store settings. Record the result here and in Now.
   After it, upload the nine corrected feature graphics
-  (`store/screenshots/<lang>/feature_graphic.png`, branch
-  `store-shots-redesign`): the live ones show the bench press as a mistake.
+  (`store/screenshots/<lang>/feature_graphic.png`): the live ones show the
+  bench press as a mistake.
 - **Promoted subscriptions**: `promo_yearly.png` and `promo_monthly.png` are
   the subscriptions' images (waiting for review) and both promoted purchases
   are ready; they go to App Review with 1.1.0.
