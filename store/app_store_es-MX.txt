@@ -14,7 +14,7 @@ SUBTITLE
 Entrenamiento y ejercicios 3D
 
 KEYWORDS
-gimnasio,pesas,fisicoculturismo,mancuernas,bitácora,entrenador,planificador,fitness,fuerza,casa,peso
+gimnasio,pesas,fisicoculturismo,mancuernas,bitácora,entrenador,planificador,músculo,fuerza,casa,peso
 
 PROMOTIONAL TEXT
 Responde diez preguntas y recibe el programa que se ajusta a tu semana. Cada ejercicio en 3D, los errores comunes marcados en el modelo y una fuerza que ves crecer.

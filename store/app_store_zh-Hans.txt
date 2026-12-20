@@ -11,7 +11,9 @@ there has. By ASO tools' tests, not Apple's word, search there reads this
 listing too and matches a phrase inside one listing; this name and subtitle
 are Chinese, so "workout" is repeated here on purpose, and "body" beside
 app_store_en.txt's: they turn the terms around them into phrases ("home
-workout", "full body workout").
+workout", "full body workout"). "home" is also in app_store_en-GB.txt's
+keywords, which Singapore shows beside this listing: accepted, the field is
+written for the United States.
 
 NAME
 GetWorkout - 健身计划与训练记录

@@ -2,8 +2,10 @@ App Store listing, English (en-US), for the version after 1.0.0. Enter it
 with that version and the screenshots of design/canvas/store-screenshots-next.html.
 The keywords repeat no word of the name or subtitle: the App Store already
 matches those. "dumbbell" and "body" are there so the custom product pages for
-home training and body tracking have a keyword in this locale. They differ
-from version 1.1.0's and go in with the version after it.
+home training and body tracking have a keyword in this locale. Of the other
+listings the United States shows, only es-MX and zh-Hans are balanced against
+this one; the rest repeat some of its words. The keywords differ from version
+1.1.0's and go in with the version after it.
 
 NAME
 GetWorkout: Fitness & Gym Plan

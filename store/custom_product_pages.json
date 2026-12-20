@@ -7,8 +7,7 @@
       "keywords": {
         "ar-SA": [
           "برنامج",
-          "قوة",
-          "مدرب"
+          "قوة"
         ],
         "bn-BD": [
           "beginner",
@@ -46,25 +45,21 @@
           "training",
           "program",
           "routine",
-          "split",
-          "coach"
+          "split"
         ],
         "en-AU": [
           "programme",
           "planner",
-          "trainer",
           "powerlifting"
         ],
         "en-CA": [
           "planner",
-          "trainer",
           "strength",
           "powerlifting"
         ],
         "en-GB": [
           "planner",
           "plan",
-          "trainer",
           "powerlifting"
         ],
         "es-ES": [
@@ -74,7 +69,6 @@
           "plan"
         ],
         "es-MX": [
-          "entrenador",
           "planificador",
           "fuerza",
           "rutina"
@@ -83,16 +77,13 @@
           "treeni",
           "treeniohjelma",
           "voimaharjoittelu",
-          "valmentaja",
           "jako"
         ],
         "fr-FR": [
           "programme",
-          "force",
-          "coach"
+          "force"
         ],
         "fr-CA": [
-          "entraîneur",
           "dynamophilie",
           "programme",
           "routine",
@@ -100,13 +91,11 @@
         ],
         "gu-IN": [
           "તાકાત",
-          "રૂટિન",
-          "ટ્રેનર"
+          "રૂટિન"
         ],
         "he": [
           "כוח",
-          "ספליט",
-          "מאמן"
+          "ספליט"
         ],
         "hi": [
           "strength",
@@ -116,32 +105,27 @@
         ],
         "hr": [
           "snaga",
-          "trener",
           "program",
           "rutina"
         ],
         "hu": [
           "erőedzés",
           "edzőprogram",
-          "split",
-          "edző"
+          "split"
         ],
         "id": [
           "kekuatan",
-          "split",
-          "pelatih"
+          "split"
         ],
         "it": [
           "forza",
-          "programma",
-          "coach"
+          "programma"
         ],
         "ja": [
           "トレーニング",
           "筋力",
           "プログラム",
-          "分割",
-          "コーチ"
+          "分割"
         ],
         "kn-IN": [
           "ಶಕ್ತಿ",
@@ -152,12 +136,10 @@
           "프로그램",
           "분할",
           "파워리프팅",
-          "헬린이",
-          "PT"
+          "헬린이"
         ],
         "ml-IN": [
           "പരിശീലനം",
-          "ട്രെയിനർ",
           "റൂട്ടീൻ",
           "പ്രോഗ്രാം"
         ],
@@ -172,8 +154,7 @@
           "kekuatan",
           "rutin",
           "program",
-          "split",
-          "jurulatih"
+          "split"
         ],
         "no": [
           "styrke",
@@ -201,12 +182,10 @@
         "pt-BR": [
           "força",
           "plano",
-          "personal",
           "rotina"
         ],
         "pt-PT": [
           "plano",
-          "treinador",
           "programa",
           "planeador",
           "força"
@@ -233,8 +212,7 @@
           "schema"
         ],
         "ta-IN": [
-          "வலிமை",
-          "coach"
+          "வலிமை"
         ],
         "te-IN": [
           "శిక్షణ"
@@ -261,20 +239,16 @@
         ],
         "vi": [
           "lịch",
-          "sức mạnh",
-          "PT"
+          "sức mạnh"
         ],
         "zh-Hans": [
-          "私教",
-          "教练",
           "分化",
           "力量举"
         ],
         "zh-Hant": [
           "肌力",
           "菜單",
-          "分化",
-          "教練"
+          "分化"
         ]
       },
       "screenshots": [
@@ -1044,7 +1018,7 @@
         "ca": "Entrena a casa amb el que tens: manuelles, bandes elàstiques, una barra de dominades o només el pes corporal. Respon deu preguntes i rep un pla fet per al teu equip.",
         "cs": "Trénuj doma s tím, co máš: jednoručky, odporové gumy, hrazda nebo jen vlastní váha. Odpověz na deset otázek a dostaneš plán postavený na tvém vybavení.",
         "da": "Træn hjemme med det, du har: håndvægte, træningselastikker, en pull-up-stang eller bare din kropsvægt. Svar på ti spørgsmål, og få en plan bygget til dit udstyr.",
-        "de-DE": "Trainiere zu Hause mit dem, was du hast: Kurzhanteln, Bänder, Klimmzugstange oder nur Körpergewicht. Beantworte zehn Fragen und erhalte einen Plan für dein Equipment.",
+        "de-DE": "Trainiere zu Hause mit dem, was du hast: Kurzhanteln, Widerstandsbänder, Klimmzugstange oder nur Körpergewicht. Zehn Fragen, und du hast einen Plan für dein Equipment.",
         "el": "Προπονήσου στο σπίτι με ό,τι έχεις: αλτήρες, λάστιχα, μονόζυγο ή μόνο το σωματικό σου βάρος. Απάντησε σε δέκα ερωτήσεις και πάρε ένα πλάνο για τον εξοπλισμό σου.",
         "en-US": "Train at home with what you have: dumbbells, bands, a pull-up bar or just your bodyweight. Answer ten questions and get a plan built around your equipment.",
         "en-AU": "Train at home with what you have: dumbbells, bands, a pull-up bar or just your bodyweight. Answer ten questions and get a plan built around your equipment.",
@@ -1075,7 +1049,7 @@
         "pl": "Trenuj w domu z tym, co masz: hantle, gumy oporowe, drążek albo sama masa ciała. Odpowiedz na dziesięć pytań i dostań plan ułożony pod Twój sprzęt.",
         "pt-BR": "Treine em casa com o que você tem: halteres, elásticos, barra fixa ou só o peso corporal. Responda dez perguntas e receba um plano montado para o seu equipamento.",
         "pt-PT": "Treina em casa com o que tens: halteres, elásticos, barra fixa ou só o peso corporal. Responde a dez perguntas e recebe um plano feito para o teu equipamento.",
-        "ro": "Antrenează-te acasă cu ce ai: gantere, benzi elastice, bară de tracțiuni sau doar greutatea corpului. Răspunde la zece întrebări și primești un plan pe echipamentul tău.",
+        "ro": "Antrenează-te acasă cu ce ai: gantere, benzi elastice, bară de tracțiuni sau greutatea corpului. Răspunde la zece întrebări și primești un plan pentru echipamentul tău.",
         "ru": "Тренируйся дома с тем, что есть: гантели, резинки, турник или только собственный вес. Ответь на десять вопросов и получи план под твоё оборудование.",
         "sk": "Trénuj doma s tým, čo máš: jednoručky, odporové gumy, hrazda alebo len vlastná váha. Odpovedz na desať otázok a dostaneš plán postavený na tvojom vybavení.",
         "sl-SI": "Treniraj doma s tem, kar imaš: ročke, elastike, drog za zgibe ali samo lastna teža. Odgovori na deset vprašanj in dobi načrt, sestavljen za tvojo opremo.",
@@ -1264,8 +1238,8 @@
       "promotionalText": {
         "ar-SA": "اعرف أي عضلاتك جاهزة وأيها تتعافى أو متعبة على جسم ثلاثي الأبعاد بعد كل تمرين، وهل نالت كل عضلة مجموعات كافية هذا الأسبوع.",
         "bn-BD": "প্রতিটি ওয়ার্কআউটের পর 3D শরীরে দেখুন কোন পেশি তৈরি, কোনটি রিকভার করছে আর কোনটি ক্লান্ত, আর এই সপ্তাহে প্রতিটি পেশি যথেষ্ট সেট পেল কি না।",
-        "ca": "Mira en un cos 3D quins músculs estan a punt, recuperant-se o cansats després de cada entrenament, i si cadascun ha rebut prou sèries aquesta setmana.",
-        "cs": "Po každém tréninku uvidíš na 3D těle, které svaly jsou připravené, regenerují nebo jsou unavené, a jestli každý dostal tento týden dost sérií.",
+        "ca": "Mira en un cos 3D quins músculs estan a punt, recuperant-se o amb cansament alt després de cada entrenament, i si cadascun ha rebut prou sèries aquesta setmana.",
+        "cs": "Po každém tréninku uvidíš na 3D těle, které svaly jsou připravené, v regeneraci nebo unavené, a jestli každý dostal tento týden dost sérií.",
         "da": "Se på en 3D-krop, hvilke muskler der er klar, restituerer eller er trætte efter hver træning, og om hver muskel har fået nok sæt i denne uge.",
         "de-DE": "Sieh an einem 3D-Körper, welche Muskeln nach jedem Training bereit, in Erholung oder müde sind und ob jeder Muskel diese Woche genug Sätze bekommen hat.",
         "el": "Δες σε σώμα 3D ποιοι μύες είναι έτοιμοι, σε αποκατάσταση ή κουρασμένοι μετά από κάθε προπόνηση, και αν ο καθένας πήρε αρκετά σετ αυτή την εβδομάδα.",
@@ -1273,21 +1247,21 @@
         "en-AU": "See which muscles are ready, recovering or tired on a 3D body after every workout, and whether each one got enough sets this week.",
         "en-CA": "See which muscles are ready, recovering or tired on a 3D body after every workout, and whether each one got enough sets this week.",
         "en-GB": "See which muscles are ready, recovering or tired on a 3D body after every workout, and whether each one got enough sets this week.",
-        "es-ES": "Mira en un cuerpo 3D qué músculos están listos, recuperándose o cansados después de cada entrenamiento, y si cada uno ha hecho suficientes sets esta semana.",
-        "es-MX": "Mira en un cuerpo 3D qué músculos están listos, recuperándose o cansados después de cada entrenamiento, y si cada uno recibió suficientes sets esta semana.",
+        "es-ES": "Mira en un cuerpo 3D qué músculos están disponibles, recuperándose o con cansancio alto tras cada entrenamiento, y si cada uno ha recibido suficientes sets esta semana.",
+        "es-MX": "Mira en un cuerpo 3D qué músculos están disponibles, recuperándose o con cansancio alto después de cada entrenamiento, y si cada uno recibió suficientes sets esta semana.",
         "fi": "Näe 3D-keholla jokaisen treenin jälkeen, mitkä lihakset ovat valmiita, palautumassa tai väsyneitä, ja saiko jokainen tällä viikolla tarpeeksi sarjoja.",
-        "fr-FR": "Vois sur un corps en 3D quels muscles sont prêts, en récupération ou fatigués après chaque séance, et si chacun a reçu assez de séries cette semaine.",
-        "fr-CA": "Vois sur un corps en 3D quels muscles sont prêts, en récupération ou fatigués après chaque entraînement, et si chacun a eu assez de séries cette semaine.",
+        "fr-FR": "Vois sur un corps en 3D quels muscles sont disponibles, en récupération ou en fatigue élevée après chaque séance, et si chacun a reçu assez de séries cette semaine.",
+        "fr-CA": "Vois sur un corps en 3D quels muscles sont disponibles, en récupération ou en fatigue élevée après chaque entraînement, et si chacun a eu assez de séries cette semaine.",
         "gu-IN": "દરેક વર્કઆઉટ પછી 3D શરીર પર જુઓ કે કયા સ્નાયુ તૈયાર છે, કયા રિકવર થઈ રહ્યા છે અને કયા થાકેલા છે, અને આ અઠવાડિયે દરેકને પૂરતા સેટ મળ્યા કે નહીં.",
         "he": "רואים על גוף תלת־ממדי אילו שרירים מוכנים, בהתאוששות או עייפים אחרי כל אימון, ואם כל שריר קיבל מספיק סטים השבוע.",
-        "hi": "हर वर्कआउट के बाद 3D बॉडी पर देखें कि कौन सी मसल तैयार हैं, किनकी रिकवरी जारी है और कौन सी थकी हैं, और इस हफ़्ते हर मसल को काफ़ी सेट मिले या नहीं।",
+        "hi": "हर वर्कआउट के बाद 3D बॉडी पर देखें कि कौन सी मसल तैयार हैं, किनकी रिकवरी जारी है और किनमें थकान है, और इस हफ़्ते हर मसल को काफ़ी सेट मिले या नहीं।",
         "hr": "Na 3D tijelu vidi koji su mišići spremni, koji se oporavljaju, a koji su umorni nakon svakog treninga, i je li svaki ovaj tjedan dobio dovoljno serija.",
         "hu": "Nézd meg egy 3D testen, mely izmaid készek, regenerálódnak vagy fáradtak minden edzés után, és hogy mindegyik kapott-e elég sorozatot a héten.",
         "id": "Lihat pada tubuh 3D otot mana yang siap, sedang pulih, atau lelah setelah tiap latihan, dan apakah tiap otot sudah dapat cukup set minggu ini.",
-        "it": "Guarda su un corpo 3D quali muscoli sono pronti, in recupero o affaticati dopo ogni allenamento, e se ognuno ha ricevuto abbastanza set questa settimana.",
+        "it": "Guarda su un corpo 3D quali muscoli sono disponibili, in recupero o con affaticamento alto dopo ogni allenamento, e se ognuno ha ricevuto abbastanza set questa settimana.",
         "ja": "ワークアウトのたびに、準備OK・回復中・疲労大の筋肉を3D人体モデルでチェック。今週、筋肉ごとに十分なセット数をこなせたかもわかります。",
         "kn-IN": "ಪ್ರತಿ ವರ್ಕೌಟ್ ನಂತರ 3D ದೇಹದ ಮೇಲೆ ಯಾವ ಸ್ನಾಯುಗಳು ಸಿದ್ಧ, ಯಾವುವು ಚೇತರಿಸಿಕೊಳ್ಳುತ್ತಿವೆ, ಯಾವುವು ದಣಿದಿವೆ ಎಂದು ನೋಡಿ; ಈ ವಾರ ಪ್ರತಿ ಸ್ನಾಯುವಿಗೆ ಸಾಕಷ್ಟು ಸೆಟ್ ಸಿಕ್ಕಿವೆಯೇ ಎಂದೂ.",
-        "ko": "운동할 때마다 준비된 근육, 회복 중인 근육, 피로한 근육을 3D 인체로 확인하세요. 이번 주에 근육마다 세트를 충분히 채웠는지도 보여 줘요.",
+        "ko": "운동할 때마다 준비된 근육, 회복 중인 근육, 피로가 높은 근육을 3D 인체로 확인하세요. 이번 주에 근육마다 세트를 충분히 채웠는지도 보여 줘요.",
         "ml-IN": "ഓരോ വർക്കൗട്ടിനു ശേഷവും ഏത് മസിലുകൾ റെഡി, ഏതാണ് റിക്കവർ ചെയ്യുന്നത്, ഏതാണ് ക്ഷീണിച്ചത് എന്ന് 3D ബോഡിയിൽ കാണൂ; ഈ ആഴ്ച ഓരോ മസിലിനും മതിയായ സെറ്റുകൾ കിട്ടിയോ എന്നും.",
         "mr-IN": "प्रत्येक वर्कआउटनंतर 3D शरीरावर पाहा कोणते स्नायू तयार आहेत, कोणते रिकव्हर होत आहेत आणि कोणते थकले आहेत, आणि या आठवड्यात प्रत्येकाला पुरेसे सेट मिळाले का.",
         "ms": "Lihat pada badan 3D otot mana yang sedia, sedang pulih atau letih selepas setiap senaman, dan sama ada setiap otot mendapat set yang cukup minggu ini.",
@@ -1295,12 +1269,12 @@
         "nl-NL": "Zie op een 3D-lichaam welke spieren klaar zijn, herstellen of vermoeid zijn na elke training, en of elke spier deze week genoeg sets heeft gekregen.",
         "or-IN": "ପ୍ରତ୍ୟେକ ୱର୍କଆଉଟ ପରେ 3D ଶରୀର ଉପରେ ଦେଖନ୍ତୁ କେଉଁ ମାଂସପେଶୀ ପ୍ରସ୍ତୁତ, କେଉଁଟି ରିକଭର ହେଉଛି ଓ କେଉଁଟି କ୍ଲାନ୍ତ, ଏବଂ ଏହି ସପ୍ତାହରେ ପ୍ରତ୍ୟେକକୁ ଯଥେଷ୍ଟ ସେଟ ମିଳିଲା କି ନାହିଁ।",
         "pa-IN": "ਹਰ ਵਰਕਆਊਟ ਤੋਂ ਬਾਅਦ 3D ਸਰੀਰ 'ਤੇ ਵੇਖੋ ਕਿਹੜੀਆਂ ਮਾਸਪੇਸ਼ੀਆਂ ਤਿਆਰ ਹਨ, ਕਿਹੜੀਆਂ ਰਿਕਵਰ ਹੋ ਰਹੀਆਂ ਹਨ ਅਤੇ ਕਿਹੜੀਆਂ ਥੱਕੀਆਂ ਹਨ, ਅਤੇ ਇਸ ਹਫ਼ਤੇ ਹਰੇਕ ਨੂੰ ਕਾਫ਼ੀ ਸੈੱਟ ਮਿਲੇ ਜਾਂ ਨਹੀਂ।",
-        "pl": "Zobacz na modelu 3D, które mięśnie są gotowe, regenerują się albo są zmęczone po każdym treningu, i czy każdy dostał w tym tygodniu dość serii.",
-        "pt-BR": "Veja em um corpo 3D quais músculos estão prontos, se recuperando ou cansados depois de cada treino, e se cada um recebeu sets suficientes nesta semana.",
-        "pt-PT": "Vê num corpo 3D que músculos estão prontos, em recuperação ou cansados depois de cada treino, e se cada um teve séries suficientes esta semana.",
+        "pl": "Zobacz na modelu 3D, które mięśnie są gotowe, w regeneracji albo zmęczone po każdym treningu, i czy każdy dostał w tym tygodniu dość serii.",
+        "pt-BR": "Veja em um corpo 3D quais músculos estão disponíveis, recuperando ou com cansaço alto depois de cada treino, e se cada um recebeu sets suficientes nesta semana.",
+        "pt-PT": "Vê num corpo 3D que músculos estão disponíveis, a recuperar ou com cansaço alto depois de cada treino, e se cada um teve séries suficientes esta semana.",
         "ro": "Vezi pe un corp 3D ce mușchi sunt gata, se recuperează sau sunt obosiți după fiecare antrenament și dacă fiecare a primit destule seturi săptămâna aceasta.",
-        "ru": "Смотри на 3D-модели тела, какие мышцы готовы, восстанавливаются или устали после каждой тренировки, и хватило ли каждой подходов на этой неделе.",
-        "sk": "Po každom tréningu uvidíš na 3D tele, ktoré svaly sú pripravené, regenerujú alebo sú unavené, a či každý dostal tento týždeň dosť sérií.",
+        "ru": "Смотри на 3D-модели тела, какие мышцы готовы, какие на восстановлении, а какие устали после каждой тренировки, и хватило ли каждой подходов на этой неделе.",
+        "sk": "Po každom tréningu uvidíš na 3D tele, ktoré svaly sú pripravené, v regenerácii alebo unavené, a či každý dostal tento týždeň dosť sérií.",
         "sl-SI": "Na 3D telesu poglej, katere mišice so pripravljene, se obnavljajo ali so utrujene po vsaki vadbi, in ali je vsaka ta teden dobila dovolj serij.",
         "sv": "Se på en 3D-kropp vilka muskler som är redo, återhämtar sig eller är trötta efter varje pass, och om varje muskel har fått tillräckligt med set den här veckan.",
         "ta-IN": "ஒவ்வொரு ஒர்க்அவுட்டுக்குப் பிறகும் எந்தத் தசைகள் தயார், மீண்டு வருகின்றன அல்லது களைத்துள்ளன என்பதை 3D உடலில் பாருங்கள்; இந்த வாரம் போதுமான செட்கள் கிடைத்ததா என்பதையும்.",
@@ -1477,7 +1451,7 @@
         "ur-PK": "7 دن کی اوسط کے ساتھ وزن، باڈی فیٹ، پیمائشیں اور پروگریس فوٹوز ٹریک کریں، اور اپنا ٹرینڈ ہدف کی طرف بڑھتا دیکھیں۔",
         "vi": "Theo dõi cân nặng với trung bình 7 ngày, mỡ cơ thể, số đo và ảnh tiến độ, rồi xem xu hướng của bạn tiến dần tới mục tiêu.",
         "zh-Hans": "记录体重和 7 天平均值、体脂率、围度和进度照片，看着你的趋势一步步接近目标。",
-        "zh-Hant": "記錄體重和 7 天平均、體脂率、圍度和進度照片，看著你的趨勢一步步接近目標。"
+        "zh-Hant": "記錄體重和 7 日平均、體脂率、圍度和進度照片，看著你的趨勢一步步接近目標。"
       }
     }
   ]
