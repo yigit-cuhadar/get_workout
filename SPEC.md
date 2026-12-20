@@ -394,7 +394,9 @@ Paths are from the app root; `tools/` is the forge's, run from the forge root.
   Cloud Functions).
 - **Store analytics**: the app has an ongoing analytics report request in App
   Store Connect, made on 20 December 2026; `tools/asc_analytics.py funnel
-  <app id>` reads where its downloads come from.
+  <app id>` reads where its downloads come from, by campaign too. A link to
+  the app posted on a channel is that channel's campaign link of
+  `store/campaign_links.json`.
 - **Google access token**: `tool/` scripts that reach a Firebase project read
   `GOOGLE_ACCESS_TOKEN`; how to get one, account ids and the owner's device
   are in the forge's `workflow/release.md` and its local notes file.

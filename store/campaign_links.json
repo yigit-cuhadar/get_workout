@@ -1,0 +1,45 @@
+{
+  "_about": "Campaign links to the App Store product page, one per channel: a link to the app posted on a channel is that channel's link, so App Analytics counts its downloads under ct. ct is the campaign name (Apple's limit is 30 characters): short, lowercase, without a date, and never renamed, since a new name is a new campaign. pt is the developer account's provider token, the same in every link. A campaign shows in App Analytics only after first-time downloads from at least 5 Apple Accounts; tools/asc_analytics.py funnel (the forge's) lists downloads by campaign. The app's own link to the store, its update prompt, stays plain: whoever taps it has the app.",
+  "campaigns": [
+    {
+      "channel": "GitHub, the README badge",
+      "ct": "github",
+      "link": "https://apps.apple.com/app/apple-store/id6836913044?pt=129814031&ct=github&mt=8"
+    },
+    {
+      "channel": "TikTok",
+      "ct": "tiktok",
+      "link": "https://apps.apple.com/app/apple-store/id6836913044?pt=129814031&ct=tiktok&mt=8"
+    },
+    {
+      "channel": "Instagram",
+      "ct": "instagram",
+      "link": "https://apps.apple.com/app/apple-store/id6836913044?pt=129814031&ct=instagram&mt=8"
+    },
+    {
+      "channel": "YouTube",
+      "ct": "youtube",
+      "link": "https://apps.apple.com/app/apple-store/id6836913044?pt=129814031&ct=youtube&mt=8"
+    },
+    {
+      "channel": "Reddit",
+      "ct": "reddit",
+      "link": "https://apps.apple.com/app/apple-store/id6836913044?pt=129814031&ct=reddit&mt=8"
+    },
+    {
+      "channel": "Press and reviews",
+      "ct": "press",
+      "link": "https://apps.apple.com/app/apple-store/id6836913044?pt=129814031&ct=press&mt=8"
+    },
+    {
+      "channel": "X",
+      "ct": "x",
+      "link": "https://apps.apple.com/app/apple-store/id6836913044?pt=129814031&ct=x&mt=8"
+    },
+    {
+      "channel": "Email",
+      "ct": "email",
+      "link": "https://apps.apple.com/app/apple-store/id6836913044?pt=129814031&ct=email&mt=8"
+    }
+  ]
+}
