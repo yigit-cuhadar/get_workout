@@ -101,8 +101,8 @@ branch from main:
    fixed in a PR of its own from main; once it is merged, merge main into
    the captures' branch, build again and retake the shots it touched. The fix also
    reaches the store build: a new build from main is uploaded with
-   `tools/ios_upload.sh` and attached to 1.1.0 in place of the current one
-   (the item Sending 1.1.0 again of `SPEC.md` › An agent can do now).
+   `tools/ios_upload.sh` and attached to the version in place of the current
+   one (the forge's `workflow/release.md`).
 4. `python3 tool/store/compose.py <lang>` and look at all eight at full
    size: a card off its source, a row cut through its text, a tip or a
    dialog in view. A wrong card box goes into `crops.json` (`calendar.0` and
@@ -141,47 +141,57 @@ month's list holds its weeks, without today's planned day.
 
 ## Upload
 
-Version 1.1.0 is editable; `tools/asc_screenshots.py` (the forge's; its
-usage text, at the top of the file, is the reference) finds it, or a custom
-product page by its name, and replaces each locale's set in the order given.
-`APP_ID` is in `LOCAL.md`. Each command with `--dry-run` first: it reads App
+`tools/asc_screenshots.py` (the forge's; its usage text, at the top of the
+file, is the reference) finds the app's version that can still change, or a
+custom product page by its name, and replaces each locale's set in the order
+given. A version or a page inside a review submission is not one it finds,
+and ready for or in review its screenshots are locked: to change them its
+item leaves the submission first (the forge's `workflow/release.md` has the
+steps for one already sent). Version 1.1.0 and the three pages are in App
+Review with the sets of this file. `APP_ID` is in `LOCAL.md`. Each command with `--dry-run` first: it reads App
 Store Connect and prints what would change, changing nothing. `upload.sh`
 refuses a language without this set's eight.
 
-1. iPhone, every locale of 1.1.0:
+1. iPhone, every locale of the version:
    `APP_ID=<app id> tool/store/upload.sh --dry-run all`, then without
    `--dry-run`.
 2. iPhone Duo, en-US only, the set already in git (below):
    `python3 ../../tools/asc_screenshots.py --dry-run <app id> APP_IPHONE_DUO
    en-US store/screenshots/en/duo/*.png`, then without `--dry-run`.
-3. Custom product pages, every locale of each of the three drafts of
+3. Custom product pages, every locale of each of the three of
    `store/custom_product_pages.json`, in the page's `screenshots` order (the
    owner's: Gym log leads with sets, then the calendar; there is no ninth
    shot): `APP_ID=<app id> tool/store/upload.sh --dry-run --page "Gym log"
    all`, the same for "Strength program" and "3D exercise guide", then
-   without `--dry-run`. Submit the pages after their screenshots.
-4. Then the item Sending 1.1.0 again of `SPEC.md` › An agent can do now,
-   well before 7 January 2027, the date of the featuring nomination.
+   without `--dry-run`. A page goes into a review submission after its
+   screenshots.
+
+Every target is read back afterwards: each locale's set in the given order,
+every screenshot `COMPLETE`.
 
 Separately:
 
 - The header and search image (`store/creative/header.png`, `search.png`)
   are in the Asset Library (uploaded on the website) and set on version
-  1.1.0's product page in English (U.S.), Prepare for Submission; every
-  other locale uses it. They go to App Review with 1.1.0. The approved ones stay in use until
-  then.
+  1.1.0's product page in English (U.S.); every other locale uses it. They
+  are in App Review with 1.1.0; the approved ones stay in use until it is
+  live.
 - The nine Play feature graphics (`store/screenshots/<lang>/feature_graphic.png`,
   de en es fr it ja ko pt tr) wait for Google's review of the closed test
   (`SPEC.md` › Waits outside); the Play API's `edits.images` takes them
   (`featureGraphic`), with no tool for it in `tools/` yet.
 - `promo_yearly.png` and `promo_monthly.png` are the subscriptions' images,
-  already waiting for review.
+  in review with their promoted purchases.
 
 ## Traps
 
-- Three paths have never run: `capture.sh all` in one call (thirty-two
-  languages was the most), last month on the calendar (a day before the
-  15th), and `upload.sh` without `--dry-run`. Watch the first of each.
+- Two paths have never run: `capture.sh all` in one call (thirty-two
+  languages was the most) and last month on the calendar (a day before the
+  15th). Watch the first of each.
+- `upload.sh` takes about 50 seconds a locale, some 45 minutes for one
+  target's 50. `asc_screenshots.py` does not try a failed write again:
+  `upload.sh` names the locales that failed at its end, and running their
+  languages again replaces those sets whole.
 - This week's list puts today and the days to come first, so the Apple
   Health ride is in the enlarged rows on some weekdays only; it is always a
   cardio mark on the month.
