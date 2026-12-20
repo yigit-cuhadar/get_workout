@@ -1,7 +1,9 @@
 App Store listing, English (en-US), for the version after 1.0.0. Enter it
 with that version and the screenshots of design/canvas/store-screenshots-next.html.
 The keywords repeat no word of the name or subtitle: the App Store already
-matches those.
+matches those. "dumbbell" and "body" are there so the custom product pages for
+home training and body tracking have a keyword in this locale. They differ
+from version 1.1.0's and go in with the version after it.
 
 NAME
 GetWorkout: Fitness & Gym Plan
@@ -10,7 +12,7 @@ SUBTITLE
 Workout planner & 3D exercises
 
 KEYWORDS
-tracker,log,lifting,strength,training,bodybuilding,muscle,routine,program,split,weightlifting,coach
+tracker,log,lifting,strength,training,bodybuilding,muscle,routine,program,split,weight,dumbbell,body
 
 PROMOTIONAL TEXT
 Answer ten questions and get the program that fits your week. Every exercise in 3D, common mistakes ringed on the model, and strength you can watch climb.

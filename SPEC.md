@@ -232,10 +232,10 @@ Everything still open, each item once; an item goes when done.
   creating, filling and submitting them waits for the owner's word. The six
   pages' keywords per locale go in once 1.1.0 is live (Apple takes only a
   live version's terms; today the three pages in review hold en-US picks
-  from 1.0.0's). The keyword fields of `store/app_store_en-AU.txt` and
-  `store/app_store_zh-Hans.txt` differ from 1.1.0's, which is locked in
-  review: they go in with the next version (`tools/asc_listing.py`), and
-  those two locales' page keywords are picked again from them. TestFlight's
+  from 1.0.0's). The keyword fields of 13 `store/app_store_*.txt` files
+  (their notes say so) differ from 1.1.0's, which is locked in review: they
+  go in with the next version (`tools/asc_listing.py`), and once it is live
+  those locales' page keywords are picked again from them. TestFlight's
   What to Test goes with each build. Not made: an app preview video, a
   privacy choices page.
 

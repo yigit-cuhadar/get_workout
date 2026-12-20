@@ -7,8 +7,12 @@ keeps in English (Superset, Circuit, Premium, Free, 1RM) stay in Latin
 letters. Apple Health is the "सेहत" app (the name iOS shows in Hindi), the Apple Account "Apple खाता".
 Digits stay Latin and sentences end with the danda, as in GoodNight's Hindi.
 The keywords repeat no word of the name or subtitle: the App Store already
-matches those. They mix the Latin words Indian users type (gym, workout,
-kasrat) with कसरत, व्यायाम and डंबल.
+matches those. India shows the en-GB listing too, and it holds the English
+core terms (gym, workout, strength, training, muscle, routine), so these are
+Hindi-script words, the romanised kasrat and English terms no listing shown
+in India has (planner, powerlifting, hypertrophy, PR). व्यायाम is left to the
+mr-IN subtitle. They differ from version 1.1.0's and go in with the version
+after it.
 
 NAME
 GetWorkout: जिम फ़िटनेस प्लान
@@ -17,7 +21,7 @@ SUBTITLE
 वर्कआउट प्लानर, 3D एक्सरसाइज़
 
 KEYWORDS
-gym,workout,tracker,log,strength,training,bodybuilding,muscle,routine,split,kasrat,कसरत,व्यायाम,डंबल
+kasrat,कसरत,डंबल,ट्रैकर,ताकत,मसल,बॉडीबिल्डिंग,ट्रेनिंग,रूटीन,घर,planner,powerlifting,hypertrophy,PR
 
 PROMOTIONAL TEXT
 दस सवालों के जवाब दें और अपने हफ़्ते के हिसाब का प्रोग्राम पाएं। हर एक्सरसाइज़ 3D में, आम गलतियां मॉडल पर घेरे में, और स्ट्रेंथ जिसे आप बढ़ते देख सकें।

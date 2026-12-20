@@ -6,7 +6,8 @@ Australian: "program", as Australians write it, with "personalised" and
 app_store_en.txt (App Store Connect Help, App Store localizations); by ASO
 tools' tests, not Apple's word, search reads both and matches a phrase inside
 one listing. So the keywords repeat no word of this name or subtitle and none
-of the en-GB name, subtitle or keywords: they hold the terms en-GB leaves out.
+of the en-GB name, subtitle or keywords: en-GB holds the core terms, this
+field the ones it has no room for.
 
 NAME
 GetWorkout: Gym & Fitness Plan
@@ -15,7 +16,7 @@ SUBTITLE
 Workout program & 3D exercises
 
 KEYWORDS
-strength,training,muscle,bodybuilding,routine,split,weightlifting,home,kettlebell,calisthenics,glute
+planner,hypertrophy,powerlifting,weightlifting,kettlebell,calisthenics,glute,barbell,journal,PB,body
 
 PROMOTIONAL TEXT
 Answer ten questions and get the program that fits your week. Every exercise in 3D, common mistakes ringed on the model, and strength you can watch climb.

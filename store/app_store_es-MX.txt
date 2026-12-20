@@ -4,8 +4,8 @@ from app_store_es.txt in Latin American usage (tú, "gym", "promedio",
 screenshots. "Programa" means a training program throughout, as in the app;
 the name says "rutinas de gym" because that is what Latin Americans search
 for. The keywords repeat no word of the name or subtitle: the App Store
-already matches those. They also avoid most of app_store_es.txt's keywords, so
-this locale adds search terms.
+already matches those. They differ from version 1.1.0's and go in with the
+version after it.
 
 NAME
 GetWorkout: Rutinas de Gym
@@ -14,7 +14,7 @@ SUBTITLE
 Entrenamiento y ejercicios 3D
 
 KEYWORDS
-gimnasio,pesas,fisicoculturismo,mancuernas,bitácora,entrenador,planificador,fitness,fuerza,rutina
+gimnasio,pesas,fisicoculturismo,mancuernas,bitácora,entrenador,planificador,fitness,fuerza,casa,peso
 
 PROMOTIONAL TEXT
 Responde diez preguntas y recibe el programa que se ajusta a tu semana. Cada ejercicio en 3D, los errores comunes marcados en el modelo y una fuerza que ves crecer.

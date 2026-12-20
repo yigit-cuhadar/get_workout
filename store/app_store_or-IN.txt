@@ -7,9 +7,10 @@ speakers use in Odia script (ୱର୍କଆଉଟ, ସେଟ, ରେପ, ପ୍
 app keeps in English (Superset, Circuit, Premium, Free, 1RM, Skip, Apple
 Health) stay in Latin letters; the Apple Account is "Apple ଖାତା". The
 keywords repeat no word of the name, the subtitle or the en-GB and hi
-listings: Odia-script words, the romanised byayam, and the English words
-given to this locale (warmup, rest, timer). Digits stay Latin; sentences
-end with the danda.
+listings: Odia-script words and the English words given to this locale
+(deadlift, warmup, rest, timer); the romanised byayam is in the bn-BD
+listing. They differ from version 1.1.0's and go in with the version after
+it. Digits stay Latin; sentences end with the danda.
 
 NAME
 GetWorkout: ଜିମ ଫିଟନେସ ପ୍ଲାନ
@@ -18,7 +19,7 @@ SUBTITLE
 ୱର୍କଆଉଟ ପ୍ଲାନର ଓ 3D ବ୍ୟାୟାମ
 
 KEYWORDS
-byayam,ଟ୍ରାକର,ଲଗ,ଡମ୍ବେଲ,ମାଂସପେଶୀ,ଶକ୍ତି,ବଡିବିଲ୍ଡିଂ,ଟ୍ରେନିଂ,ଓଜନ,ରୁଟିନ,କସରତ,ଶରୀର,warmup,rest,timer
+deadlift,ଟ୍ରାକର,ଲଗ,ଡମ୍ବେଲ,ମାଂସପେଶୀ,ଶକ୍ତି,ବଡିବିଲ୍ଡିଂ,ଟ୍ରେନିଂ,ଓଜନ,ରୁଟିନ,କସରତ,ଶରୀର,warmup,rest,timer
 
 PROMOTIONAL TEXT
 ଦଶଟି ପ୍ରଶ୍ନର ଉତ୍ତର ଦିଅନ୍ତୁ ଓ ଆପଣଙ୍କ ସପ୍ତାହ ପାଇଁ ଠିକ ପ୍ରୋଗ୍ରାମ ପାଆନ୍ତୁ। ପ୍ରତ୍ୟେକ ବ୍ୟାୟାମ 3Dରେ, ସାଧାରଣ ଭୁଲ ମଡେଲ ଉପରେ ଘେରାଯାଇ, ଏବଂ ଶକ୍ତି ଯାହାକୁ ବଢ଼ୁଥିବା ଆପଣ ଦେଖିପାରିବେ।

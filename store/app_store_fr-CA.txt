@@ -3,8 +3,11 @@ in Québec usage ("gym", "musculation", "minuterie", "forfait", "en tout
 temps"; no "muscu" or "exos"). Enter it with the version after 1.0.0 and the
 French (fr) screenshots. "Programme" means a training program throughout. The
 keywords repeat no word of the name or subtitle: the App Store already matches
-those. They also avoid most of app_store_fr.txt's keywords, so this locale
-adds search terms.
+those. Canada shows this listing beside app_store_en-CA.txt, so they share no
+word with its keywords ("routine" is there); "plan" repeats the en-CA name on
+purpose, since "plan d'entraînement" is matched inside one listing.
+They differ from version 1.1.0's and go in with the version
+after it.
 
 NAME
 GetWorkout: Gym et Musculation
@@ -13,7 +16,7 @@ SUBTITLE
 Entraînement et exercices 3D
 
 KEYWORDS
-conditionnement,physique,forme,entraîneur,hypertrophie,dynamophilie,programme,routine,journal,plan
+conditionnement,physique,forme,entraîneur,hypertrophie,dynamophilie,programme,journal,plan,maison
 
 PROMOTIONAL TEXT
 Réponds à dix questions et obtiens le programme qui cadre avec ta semaine. Chaque exercice en 3D, erreurs encerclées sur le modèle et une force qui grimpe à vue d'œil.

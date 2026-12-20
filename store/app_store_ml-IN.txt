@@ -6,8 +6,10 @@ Malayalam speakers use stay in Malayalam script (വർക്കൗട്ട്,
 മസിൽ, പ്രോഗ്രാം, എക്സർസൈസ്, റിക്കവറി). Superset, Circuit, Premium, Free,
 1RM, Skip and Apple Health stay in Latin letters as on the English screens;
 the Apple Account is "Apple അക്കൗണ്ട്". The keywords repeat no word of the
-name, the subtitle or the India en-GB and hi listings; they add the
-romanised vyayamam and the English reps, sets, biceps.
+name, the subtitle or the India en-GB and hi listings; they add the English
+journal, reps, sets, biceps (the romanised vyayamam is in the te-IN listing).
+They differ from version 1.1.0's and go in with the version
+after it.
 
 NAME
 GetWorkout: ജിം & ഫിറ്റ്നസ്
@@ -16,7 +18,7 @@ SUBTITLE
 വർക്കൗട്ട് പ്ലാനർ, 3D വ്യായാമം
 
 KEYWORDS
-vyayamam,എക്സർസൈസ്,മസിൽ,ബോഡിബിൽഡിംഗ്,ഡംബൽ,പരിശീലനം,ഭാരം,ട്രെയിനർ,റൂട്ടീൻ,പ്രോഗ്രാം,reps,sets,biceps
+journal,എക്സർസൈസ്,മസിൽ,ബോഡിബിൽഡിംഗ്,ഡംബൽ,പരിശീലനം,ഭാരം,ട്രെയിനർ,റൂട്ടീൻ,പ്രോഗ്രാം,reps,sets,biceps
 
 PROMOTIONAL TEXT
 പത്ത് ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകൂ, നിങ്ങളുടെ ആഴ്ചയ്ക്ക് ചേരുന്ന പ്രോഗ്രാം നേടൂ. ഓരോ എക്സർസൈസും 3D-യിൽ, സാധാരണ തെറ്റുകൾ മോഡലിൽ വട്ടമിട്ട്, കരുത്ത് കൂടുന്നത് കണ്ടറിയാം.

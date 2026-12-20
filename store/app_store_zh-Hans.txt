@@ -9,8 +9,9 @@ the subtitle or app_store_zh-Hant.txt, which the United States shows too;
 the rest is English for the United States storefront, terms no listing shown
 there has. By ASO tools' tests, not Apple's word, search there reads this
 listing too and matches a phrase inside one listing; this name and subtitle
-are Chinese, so "workout" is repeated here on purpose: it turns the terms
-after it into phrases ("home workout", "full body workout").
+are Chinese, so "workout" is repeated here on purpose, and "body" beside
+app_store_en.txt's: they turn the terms around them into phrases ("home
+workout", "full body workout").
 
 NAME
 GetWorkout - 健身计划与训练记录
@@ -19,7 +20,7 @@ SUBTITLE
 力量训练、3D 动作教学与肌肉恢复
 
 KEYWORDS
-减脂,哑铃,锻炼,运动,workout,home,dumbbell,kettlebell,calisthenics,bodyweight,beginner,hypertrophy,full body
+减脂,哑铃,锻炼,运动,workout,home,barbell,kettlebell,calisthenics,bodyweight,beginner,hypertrophy,full body
 
 PROMOTIONAL TEXT
 回答十个问题，就能得到适合你这一周的训练计划。每个动作都有 3D 演示，常见错误直接在模型上圈出来，看着你的力量一路增长。
