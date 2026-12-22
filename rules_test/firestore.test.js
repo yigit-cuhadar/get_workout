@@ -309,25 +309,46 @@ describe('users/{uid}/devices/{id}', () => {
   });
 });
 
-describe('users/{uid}/** (other subcollections)', () => {
-  const docs = {
-    'users/alice/settings/units': { weight: 'kg' },
-    'users/alice/plans/p1/weeks/w1': { done: true },
-  };
-
-  test('owner: read allow, write allow', async () => {
+describe('users/{uid}/** (any path not named)', () => {
+  test('the owner included, at any depth: read deny, write deny', async () => {
+    const message = {
+      uid: 'alice',
+      message: 'The rest timer stops.',
+      source: 'profile',
+      appVersion: '1.0.0 (1)',
+      platform: 'ios',
+      osVersion: '18.0',
+      deviceModel: 'iPhone17,1',
+      locale: 'en_US',
+      status: 'open',
+    };
+    const docs = {
+      'users/alice/settings/units': { weight: 'kg' },
+      'users/alice/plans/p1/weeks/w1': { done: true },
+      'users/alice/plans/p1/feedback/f1': message,
+      'users/alice/workouts/w1/feedback/f1': message,
+      'users/alice/feedback/f1/feedback/f1': message,
+      'users/alice/plans/p1/devices/0123456789abcdef0123456789abcdef': { model: 'iPhone17,1' },
+    };
+    await seed(env, docs);
     for (const [path, data] of Object.entries(docs)) {
-      await assertSucceeds(set(db.alice, path, data));
-      await assertSucceeds(get(db.alice, path));
-      await assertSucceeds(del(db.alice, path));
+      const written = data === message ? { ...data, createdAt: serverTimestamp() } : data;
+      for (const client of [db.alice, db.bob, db.signedOut]) {
+        await assertFails(get(client, path));
+        await assertFails(list(client, path.slice(0, path.lastIndexOf('/'))));
+        await assertFails(set(client, path, written));
+        await assertFails(set(client, `${path}x`, written));
+        await assertFails(del(client, path));
+      }
     }
-    await assertSucceeds(set(db.guest, 'users/guest/settings/units', { weight: 'lb' }));
-  });
-
-  test('anyone else: read deny, write deny', async () => {
-    for (const [path, data] of Object.entries(docs)) {
-      await othersDenied(path, data);
-    }
+    await assertFails(set(db.guest, 'users/guest/settings/units', { weight: 'lb' }));
+    await assertFails(
+      set(db.guest, 'users/guest/plans/p1/feedback/f1', {
+        ...message,
+        uid: 'guest',
+        createdAt: serverTimestamp(),
+      }),
+    );
   });
 });
 
