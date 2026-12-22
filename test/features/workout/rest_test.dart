@@ -267,6 +267,18 @@ void main() {
       expect(newlyDone(before, after), isNull);
     });
 
+    test('newlyDone ignores a set made a warm-up, which moves the others', () {
+      final after = edited([
+        exercise('squat', [
+          const WorkoutSet(type: SetType.warmup),
+          lift(100, 5),
+        ]),
+        exercise('bench', [open()]),
+      ]);
+      expect(sameShape(before, after), isFalse);
+      expect(newlyDone(before, after), isNull);
+    });
+
     test('the rest ends when its set is unticked', () {
       final after = edited([
         exercise('squat', [open(), open()]),
