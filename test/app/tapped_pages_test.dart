@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   late GoRouter router;
   late TappedPages taps;
+  late String? user;
 
   /// The app's pages a tap meets, started on [initial].
   Future<void> launch(
@@ -32,7 +33,8 @@ void main() {
       ],
     );
     addTearDown(router.dispose);
-    taps = TappedPages(router);
+    user = 'u1';
+    taps = TappedPages(router, userId: () => user);
     addTearDown(taps.dispose);
     await tester.pumpWidget(MaterialApp.router(routerConfig: router));
   }
@@ -97,6 +99,48 @@ void main() {
       expect(open(), [Routes.today]);
     });
   }
+
+  testWidgets('a tap that stays on the pages under the paywall is not held', (
+    tester,
+  ) async {
+    await launch(tester);
+    await push(tester, Routes.paywallAt(PaywallMoment.appOpen));
+
+    // An announcement of the paywall, as announcementDestination leads.
+    taps.open(
+      (open) =>
+          announcementDestination(Routes.paywall, router.configuration, open),
+    );
+    await tester.pumpAndSettle();
+    router.pop();
+    await tester.pumpAndSettle();
+
+    expect(open(), [Routes.today]);
+  });
+
+  testWidgets('a held tap is dropped when the user changes', (tester) async {
+    await launch(tester);
+    await push(tester, Routes.paywallAt(PaywallMoment.appOpen));
+    await tap(tester, workout);
+
+    user = 'u2';
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(open(), [Routes.today]);
+  });
+
+  testWidgets('a tap from before the user was known opens for them', (
+    tester,
+  ) async {
+    await launch(tester, initial: Routes.onboarding);
+    user = null;
+    await tap(tester, workout);
+
+    user = 'u1';
+    router.go(Routes.today);
+    await tester.pumpAndSettle();
+    expect(open(), [Routes.today, Routes.workout]);
+  });
 
   testWidgets('a tap held by the onboarding paywall waits for the page under '
       'it too', (tester) async {

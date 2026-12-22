@@ -105,7 +105,8 @@ class _AppState extends State<App> {
           },
     );
     _appGate = appGate.stream.listen((_) => _hardPaywall.check());
-    _tapped = TappedPages(_router);
+    final auth = sl<AuthCubit>();
+    _tapped = TappedPages(_router, userId: () => auth.user?.id);
     _taps = sl<NotificationTaps>().stream.listen((payload) {
       if (payload == NotificationPayloads.activeWorkout) {
         unawaited(_analytics.notificationOpen(NotificationKind.activeWorkout));
@@ -127,7 +128,7 @@ class _AppState extends State<App> {
     });
     final workout = sl<ActiveWorkoutCubit>();
     // A workout that ended itself opens its summary, once the app is past
-    // its start.
+    // its start and while there still is one.
     _selfEnded = workout.stream
         .map((state) => state.selfEnded)
         .distinct()
@@ -135,8 +136,8 @@ class _AppState extends State<App> {
         .listen((_) {
           _tapped.open(
             (open) => switch (selfEndedDestination(open)) {
-              final to? => (to: to, push: true),
-              null => null,
+              final to? when workout.state.selfEnded => (to: to, push: true),
+              _ => null,
             },
           );
         });
