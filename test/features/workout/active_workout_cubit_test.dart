@@ -1899,20 +1899,22 @@ void main() {
         await cubit.close();
       });
 
-      test('stays when an older version brought it back, ending when first '
-          'seen', () async {
+      test('stays when an older version brought it back, ending at most the '
+          'idle limit after its start', () async {
         final draft = workout('w0', refused.exercises, startedAt: now);
-        final seen = clock = now.add(const Duration(hours: 20));
+        final latest = now.add(workoutIdleLimit);
+        clock = now.add(const Duration(hours: 20));
         final cubit = await signedIn(
           local: LocalWorkouts(draft: draft, refused: const {'w0'}),
         );
-        expect(keptLocal().lastSetAt, seen);
+        expect(keptLocal().lastSetAt, latest);
         clock = clock.add(const Duration(hours: 20));
         cubit.appShown();
         await pumpEventQueue();
         expect(cubit.state.status, WorkoutStatus.active);
         expect(cubit.state.workout, draft);
-        expect(cubit.state.keptEnd, seen);
+        expect(cubit.state.keptEnd, latest);
+        expect(cubit.state.elapsedAt(clock), workoutIdleLimit);
         await cubit.close();
       });
     });

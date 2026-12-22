@@ -120,6 +120,11 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
   /// in progress though nobody may be training; null for any other.
   final DateTime? keptEnd;
 
+  /// How long [workout] has run at [now]; one the server refused, how long
+  /// it ran.
+  Duration elapsedAt(DateTime now) =>
+      (keptEnd ?? now).difference(workout!.startedAt);
+
   /// Workouts kept on the device could not be read and were set aside; tell
   /// the user, then call [ActiveWorkoutCubit.localUnreadableShown].
   final bool localUnreadable;
@@ -556,10 +561,17 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
         ? kept.copyWith(draft: () => null, rest: () => null)
         : kept;
     _local = local;
-    // A refused one whose end an older version did not keep: from now on.
+    // A refused one whose end an older version did not keep: now, but no
+    // later than an untouched workout would have ended.
     final noteEnd =
         local.lastSetAt == null && local.refused.contains(local.draft?.id);
-    _lastSetAt = noteEnd ? _clock() : local.lastSetAt;
+    final now = _clock();
+    final latest = local.draft?.startedAt.add(workoutIdleLimit);
+    _lastSetAt = !noteEnd
+        ? local.lastSetAt
+        : latest!.isBefore(now)
+        ? latest
+        : now;
     if (result.failureOrNull case final failure?) {
       Log.e('workout', 'kept workouts unreadable: ${failure.message}');
       emit(state.copyWith(localUnreadable: true));
