@@ -65,13 +65,17 @@ class FakePhotoStore implements BodyPhotoStore {
   /// completes, as a slow disk would.
   Completer<void>? findGate;
 
+  /// The device's storage cannot be read.
+  bool unreadable = false;
+
   @override
-  Future<Map<String, String>> find(Iterable<String> paths) async {
+  Future<Result<Map<String, String>>> find(Iterable<String> paths) async {
+    if (unreadable) return const Err(UnknownFailure('unreadable'));
     final found = {for (final path in paths) path: ?files[path]};
     final gate = findGate;
     findGate = null;
     await gate?.future;
-    return found;
+    return Ok(found);
   }
 
   @override

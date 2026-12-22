@@ -77,21 +77,31 @@ void main() {
       final text = File('${root.path}/note.txt')..writeAsStringSync('hi');
 
       expect((await store.save(front, text.path)).isOk, isFalse);
-      expect(await store.find([front]), isEmpty);
+      expect((await store.find([front])).valueOrNull, isEmpty);
     });
 
     test('finds only stored photos and only photo paths', () async {
       await store.saveBytes(front, [1, 2]);
 
-      expect(await store.find([front, 'users/u1/photos/e1/back-1.jpg']), {
-        front: '${root.path}/$front',
-      });
-      expect(await store.find(['../../etc/passwd']), isEmpty);
+      expect(
+        (await store.find([front, 'users/u1/photos/e1/back-1.jpg']))
+            .valueOrNull,
+        {front: '${root.path}/$front'},
+      );
+      expect((await store.find(['../../etc/passwd'])).valueOrNull, isEmpty);
       expect((await store.saveBytes('users/../x-1.jpg', [1])).isOk, isFalse);
       expect(
         (await store.saveBytes('users/u1/photos/e1/front.jpg', [1])).isOk,
         isFalse,
       );
+    });
+
+    test('a storage that cannot be read is no missing photo', () async {
+      final broken = FileBodyPhotoStore(
+        () async => throw const FileSystemException('locked'),
+        excludeFromBackup: (_) async {},
+      );
+      expect((await broken.find([front])).isOk, isFalse);
     });
 
     test('delete removes the photos and their empty folder', () async {

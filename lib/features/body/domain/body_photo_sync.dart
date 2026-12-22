@@ -60,7 +60,7 @@ class BodyPhotoSync {
   final _stopped = <String>{};
 
   /// The task in progress, if any.
-  Future<bool>? _current;
+  Future<void>? _current;
 
   /// Follows [users], running the queue for each user signed in and
   /// clearing their orphaned photos once. A guest who is left (signed out,
@@ -117,7 +117,9 @@ class BodyPhotoSync {
           if (isPhotoOf(path, uid) && !states.containsKey(path)) path,
     ];
     if (unknown.isEmpty) return;
-    final present = await _store.find(unknown);
+    // Unreadable now: the next entries ask again.
+    final present = (await _store.find(unknown)).valueOrNull;
+    if (present == null) return;
     await upload([
       for (final path in present.keys)
         if (!states.containsKey(path)) path,
@@ -146,18 +148,18 @@ class BodyPhotoSync {
         final MapEntry(key: path, value: state) = next;
         final version = _versions[path];
         final task = _current = _do(path, state);
-        final done = await task;
+        final after = await task;
         _current = null;
-        if (!done) {
+        if (!after.isOk) {
           if (_uid != uid) continue;
           Log.e('body', 'photo backup paused; retried later');
           return;
         }
         if (_versions[path] != version) continue;
-        if (state == BackupState.delete) {
-          states.remove(path);
+        if (after.valueOrNull case final after?) {
+          states[path] = after;
         } else {
-          states[path] = BackupState.uploaded;
+          states.remove(path);
         }
         await _persist(states);
       }
@@ -166,18 +168,31 @@ class BodyPhotoSync {
     }
   }
 
-  Future<bool> _do(String path, BackupState state) async {
+  /// Where the photo at [path] stands once [state]'s work is done, null when
+  /// the backup has nothing to do with it any more; fails when the work is to
+  /// be tried again.
+  Future<Result<BackupState?>> _do(String path, BackupState state) async {
     switch (state) {
       case BackupState.upload:
-        final file = (await _store.find([path]))[path];
+        final found = await _store.find([path]);
+        if (found case Err(:final failure)) return Err(failure);
+        final file = found.valueOrNull?[path];
         // Gone from the device before it was backed up: nothing to copy,
-        // and the entry naming it was undone or deleted.
-        if (file == null) return true;
-        return (await _backup.upload(path, file)).isOk;
+        // and no copy to claim.
+        if (file == null) return const Ok(null);
+        final uploaded = await _backup.upload(path, file);
+        return switch (uploaded) {
+          Ok() => const Ok(BackupState.uploaded),
+          Err(:final failure) => Err(failure),
+        };
       case BackupState.delete:
-        return (await _backup.delete(path)).isOk;
+        final deleted = await _backup.delete(path);
+        return switch (deleted) {
+          Ok() => const Ok(null),
+          Err(:final failure) => Err(failure),
+        };
       case BackupState.uploaded:
-        return true;
+        return const Ok(BackupState.uploaded);
     }
   }
 
@@ -191,7 +206,7 @@ class BodyPhotoSync {
       });
 
   Future<String?> _restore(String path) async {
-    final present = (await _store.find([path]))[path];
+    final present = (await _store.find([path])).valueOrNull?[path];
     if (present != null) return present;
     final uid = _uid;
     if (uid == null || !isPhotoOf(path, uid) || _stopped.contains(uid)) {

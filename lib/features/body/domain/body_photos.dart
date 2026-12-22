@@ -11,8 +11,10 @@ abstract interface class BodyPhotoStore {
   /// Stores [jpeg], a photo fetched from the backup, at [path].
   Future<Result<String>> saveBytes(String path, List<int> jpeg);
 
-  /// The files of those of [paths] that are on this device, by path.
-  Future<Map<String, String>> find(Iterable<String> paths);
+  /// The files of those of [paths] that are on this device, by path; fails
+  /// when the device's storage cannot be read, which says nothing about
+  /// whether they are.
+  Future<Result<Map<String, String>>> find(Iterable<String> paths);
 
   /// Removes the photos at [paths]; missing ones are fine.
   Future<Result<void>> delete(Iterable<String> paths);

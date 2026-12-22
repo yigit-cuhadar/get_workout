@@ -204,11 +204,15 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
   /// added would. When that changes its sets, it opens on its first undone.
   /// With a done set the done sets stay on it and the others move to
   /// [exercise] right after it (see `swapKeepingLogged`), which opens on
-  /// its first set.
-  void swapExercise(int index, Exercise exercise, String language) {
+  /// its first set. False, with nothing changed, when the workout is too
+  /// full for that second exercise.
+  bool swapExercise(int index, Exercise exercise, String language) {
     final before = state.workout?.exercises.elementAtOrNull(index);
-    if (before == null || !canEdit) return;
+    if (before == null || !canEdit) return true;
     if (before.doneSets.isNotEmpty) {
+      if (state.workout!.exercises.length >= WorkoutLimits.maxExercises) {
+        return false;
+      }
       final split = editing.swapKeepingLogged(
         state.workout!.exercises,
         index,
@@ -234,7 +238,7 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
         movesSets: true,
         select: (after) => openedExercise(after, split.swapped),
       );
-      return;
+      return true;
     }
     final swapped = editing.swapExercise(before, exercise, language);
     final settings = warmupSettings;
@@ -259,6 +263,7 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
           : current,
     );
     if (fitted.sets.length > kept.sets.length) noteWarmupsAdded();
+    return true;
   }
 
   /// [to] is where the exercise lands; see [grouping.moveItem].

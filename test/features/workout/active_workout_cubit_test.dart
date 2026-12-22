@@ -745,6 +745,38 @@ void main() {
       await cubit.close();
     });
 
+    group('a full workout', () {
+      Future<ActiveWorkoutCubit> full({required bool done}) => signedIn(
+        draft: workout('w1', [
+          exercise('squat', [lift(100, 5, done: done), const WorkoutSet()]),
+          for (var i = 1; i < WorkoutLimits.maxExercises; i++)
+            exercise('bench', [lift(60, 5)]),
+        ], startedAt: now),
+      );
+
+      test('refuses a swap that would keep the done sets as one more '
+          'exercise, and still finishes', () async {
+        final cubit = await full(done: true);
+        final before = cubit.state.workout;
+        expect(cubit.swapExercise(0, plank, 'en'), isFalse);
+        expect(cubit.state.workout, before);
+        await cubit.finish();
+        expect(cubit.state.status, WorkoutStatus.finished);
+        await cubit.close();
+      });
+
+      test('swaps an exercise with no set done', () async {
+        final cubit = await full(done: false);
+        expect(cubit.swapExercise(0, plank, 'en'), isTrue);
+        expect(cubit.state.workout!.exercises.first.exerciseId, 'plank');
+        expect(
+          cubit.state.workout!.exercises,
+          hasLength(WorkoutLimits.maxExercises),
+        );
+        await cubit.close();
+      });
+    });
+
     test('an empty workout started with an exercise gets them', () async {
       final cubit = await signedIn(warmups: true);
       cubit.startWith(bench, 'Workout', 'en');
