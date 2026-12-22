@@ -205,9 +205,11 @@ class FakeBodyRepository implements BodyRepository {
 
 class FakeProfileRepository implements ProfileRepository {
   UserProfile profile = const UserProfile();
+  bool loaded = true;
 
   @override
-  Stream<UserProfile> watchProfile(String uid) => Stream.value(profile);
+  Stream<UserProfile> watchProfile(String uid) =>
+      loaded ? Stream.value(profile) : Stream.error(const NetworkFailure());
 
   @override
   Future<Result<void>> saveFields(
@@ -228,11 +230,13 @@ class _MockLibrary extends Mock implements UserLibraryRepository {}
 
 SyncProfileWeight syncProfileWeight(
   BodyRepository repository,
-  ProfileRepository profiles,
-) => SyncProfileWeight(
+  ProfileRepository profiles, {
+  DateTime Function() now = DateTime.now,
+}) => SyncProfileWeight(
   repository,
   WatchProfile(profiles),
   UpdateProfile(profiles, SaveOwnedEquipment(_MockLibrary())),
+  now: now,
 );
 
 /// The photo pipeline of the body feature over fakes.

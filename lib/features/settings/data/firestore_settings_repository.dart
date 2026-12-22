@@ -107,6 +107,11 @@ class FirestoreSettingsRepository implements SettingsRepository {
     if (changes['warmups'] case {'scheme': _}) {
       changes['autoWarmups'] = settings.warmups.scheme != WarmupScheme.off;
     }
+    // Picking a scale turns the question on: a stored "off" must not outlive
+    // it.
+    if (changes.containsKey('effortScale')) {
+      changes['askEffort'] = settings.askEffort;
+    }
     if (changes.isEmpty) return;
     await _user(uid).set({'settings': changes}, SetOptions(merge: true));
   }, mapper: mapFirebaseError);

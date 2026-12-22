@@ -614,7 +614,7 @@ class TrainingWorld {
       updateProgramDay: UpdateProgramDay(SaveProgram(programs)),
       programs: list,
       catalogue: exerciseCatalogue,
-      watchSettings: WatchSettings(settingsRepository),
+      settingsCubit: settingsCubit,
       saveStep: SaveProgressionStep(settingsRepository),
       watchPremium: WatchPremium(FixedPremium(premium)),
       loadPlates: const LoadPlates(),

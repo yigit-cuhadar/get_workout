@@ -10,7 +10,10 @@ void main() {
 
   setUp(() {
     firestore = FakeFirebaseFirestore();
-    repository = FirestoreUserLibraryRepository(firestore);
+    repository = FirestoreUserLibraryRepository(
+      firestore,
+      isGuest: (_) => false,
+    );
   });
 
   DocumentReference<Map<String, dynamic>> user() =>

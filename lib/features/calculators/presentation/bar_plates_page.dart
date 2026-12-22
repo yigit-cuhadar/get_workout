@@ -89,9 +89,7 @@ class _Equipment extends StatelessWidget {
         ),
       );
       if (kg != null) {
-        await settingsCubit.update(
-          settingsCubit.state.settings.withBarWeight(bar, kg),
-        );
+        await settingsCubit.update((s) => s.withBarWeight(bar, kg));
       }
     }
 
@@ -105,9 +103,7 @@ class _Equipment extends StatelessWidget {
         ),
       );
       if (edited != null) {
-        await settingsCubit.update(
-          settingsCubit.state.settings.copyWith(customPlates: edited),
-        );
+        await settingsCubit.update((s) => s.copyWith(customPlates: edited));
       }
     }
 
@@ -131,7 +127,7 @@ class _Equipment extends StatelessWidget {
                   trailing: ForgeSwitch(
                     value: settings.platesInWorkout,
                     onChanged: (on) => settingsCubit.update(
-                      settings.copyWith(platesInWorkout: on),
+                      (s) => s.copyWith(platesInWorkout: on),
                     ),
                   ),
                 ),
@@ -166,9 +162,8 @@ class _Equipment extends StatelessWidget {
               ForgeButton(
                 label: l10n.calcUseStandardSet,
                 variant: ForgeButtonVariant.text,
-                onPressed: () => settingsCubit.update(
-                  settingsCubit.state.settings.withStandardEquipment(),
-                ),
+                onPressed: () =>
+                    settingsCubit.update((s) => s.withStandardEquipment()),
               ),
           ],
         ),

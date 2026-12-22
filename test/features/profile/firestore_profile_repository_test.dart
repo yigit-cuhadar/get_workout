@@ -49,6 +49,17 @@ void main() {
     await fails;
   });
 
+  test('online, an account the server has nothing for has an empty profile, '
+      'with no failure before', () async {
+    final snapshots = UserDocumentSnapshots()..server = () async => null;
+    final profile = FirestoreProfileRepository(
+      snapshots.firestore,
+      isGuest: (_) => false,
+    ).watchProfile('u1').first;
+    snapshots.add(null, cached: true);
+    expect(await profile, const UserProfile());
+  });
+
   test('offline, a new guest has an empty profile', () async {
     final snapshots = UserDocumentSnapshots();
     final profile = FirestoreProfileRepository(

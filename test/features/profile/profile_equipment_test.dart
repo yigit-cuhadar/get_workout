@@ -22,7 +22,7 @@ void main() {
   setUp(() {
     firestore = FakeFirebaseFirestore();
     profiles = FirestoreProfileRepository(firestore, isGuest: (_) => false);
-    library = FirestoreUserLibraryRepository(firestore);
+    library = FirestoreUserLibraryRepository(firestore, isGuest: (_) => false);
     final saveEquipment = SaveOwnedEquipment(library);
     updateProfile = UpdateProfile(profiles, saveEquipment);
     completeOnboarding = CompleteOnboarding(

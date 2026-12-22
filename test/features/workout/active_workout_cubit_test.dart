@@ -18,6 +18,7 @@ import 'package:get_workout/features/programs/presentation/program_list_cubit.da
 import 'package:get_workout/features/settings/domain/settings_repository.dart';
 import 'package:get_workout/features/settings/domain/settings_usecases.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
+import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:get_workout/features/workout/domain/effort.dart';
 import 'package:get_workout/features/workout/domain/exercise_stats.dart';
 import 'package:get_workout/features/workout/domain/progression.dart';
@@ -37,6 +38,7 @@ import '../../features/programs/fixtures.dart' show FixedPremium;
 import '../../fake_time.dart';
 import 'fixtures.dart';
 import '../../fake_analytics.dart';
+import '../../loaded_settings.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
@@ -111,6 +113,7 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(saved);
+    registerFallbackValue(UserSettings.defaultsFor(null));
     registerFallbackValue(<String, ExerciseStats>{});
     registerFallbackValue(DateTime(2026));
     registerFallbackValue(active);
@@ -192,6 +195,8 @@ void main() {
     await settings.close();
   });
 
+  late SettingsCubit settingsCubit;
+
   ActiveWorkoutCubit build() {
     final auth = MockAuthRepository();
     when(auth.watchUser).thenAnswer((_) => users.stream);
@@ -201,6 +206,13 @@ void main() {
     final settingsRepository = MockSettingsRepository();
     when(() => settingsRepository.watchSettings(any()))
         .thenAnswer((_) => settings.stream);
+    when(
+      () => settingsRepository.saveSettings(
+        any(),
+        any(),
+        from: any(named: 'from'),
+      ),
+    ).thenAnswer((_) async => const Ok(null));
     when(() => settingsRepository.saveProgressionStep(any(), any(), any()))
         .thenAnswer((call) async {
           pickedSteps.add((
@@ -231,7 +243,7 @@ void main() {
       updateProgramDay: UpdateProgramDay(SaveProgram(programRepository)),
       programs: programs,
       catalogue: catalogue,
-      watchSettings: WatchSettings(settingsRepository),
+      settingsCubit: settingsCubit = settingsOver(settingsRepository, auth),
       saveStep: SaveProgressionStep(settingsRepository),
       watchPremium: WatchPremium(FixedPremium(premium)),
       loadPlates: const LoadPlates(),
@@ -2238,6 +2250,25 @@ void main() {
       await pumpEventQueue();
       cubit.toggleDone(first);
       expect(cubit.state.rest, isNull);
+      await cubit.close();
+    });
+
+    test('nothing starts once the timer is turned off before the settings are '
+        'loaded, nor is effort asked', () async {
+      final cubit = await signedIn(settingsArrive: false);
+      await settingsCubit.update(
+        (s) => s.copyWith(
+          askEffort: false,
+          restTimer: s.restTimer.copyWith(enabled: false),
+        ),
+      );
+      cubit
+        ..startFree('Workout')
+        ..addExercises([squat], 'en')
+        ..setReps(first, '10')
+        ..toggleDone(first);
+      expect(cubit.state.rest, isNull);
+      expect(cubit.state.questionRef, isNull);
       await cubit.close();
     });
 

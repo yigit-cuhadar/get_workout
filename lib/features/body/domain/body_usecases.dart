@@ -147,18 +147,28 @@ class SyncProfileWeight {
   const SyncProfileWeight(
     this._repository,
     this._watchProfile,
-    this._updateProfile,
-  );
+    this._updateProfile, {
+    this._now = DateTime.now,
+  });
   final BodyRepository _repository;
   final WatchProfile _watchProfile;
   final UpdateProfile _updateProfile;
+  final DateTime Function() _now;
 
   Future<void> call(String uid) async {
     try {
       // Firestore's cache already holds the write just made.
-      final kg = latestWeightKg(await _repository.watchEntries(uid).first);
-      if (kg == null) return;
-      final profile = await _watchProfile(uid).first;
+      final weighIn = latestWeighIn(await _repository.watchEntries(uid).first);
+      if (weighIn == null) return;
+      final kg = weighIn.weightKg;
+      var profile = const UserProfile();
+      try {
+        profile = await _watchProfile(uid).first;
+      } on NetworkFailure {
+        // Not loaded on this device, so the entries may not be either: only
+        // one of today is surely the most recent.
+        if (CalendarDate.of(weighIn.date) != CalendarDate.of(_now())) return;
+      }
       if (profile.weightKg == kg) return;
       final saved = await _updateProfile((
         uid: uid,

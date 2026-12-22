@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_auth/forge_auth.dart';
@@ -11,6 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../exercises/presentation/exercise_catalogue_cubit.dart';
 import '../../exercises/presentation/widgets/exercise_stage_motion.dart';
 import '../../programs/presentation/program_text.dart';
+import '../../settings/presentation/settings_cubit.dart';
 import 'onboarding_info.dart';
 import 'profile_cubit.dart';
 import 'profile_form_cubit.dart';
@@ -73,6 +76,7 @@ class _OnboardingView extends StatelessWidget {
           // If the profile stream is down, the completion would never show
           // up and the user would stay here.
           context.read<ProfileCubit>().resume();
+          unawaited(context.read<SettingsCubit>().keepUnits());
         }
       },
       builder: (context, state) {

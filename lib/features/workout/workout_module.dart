@@ -139,7 +139,7 @@ class WorkoutModule implements FeatureModule {
           updateProgramDay: sl(),
           programs: sl(),
           catalogue: sl(),
-          watchSettings: sl(),
+          settingsCubit: sl(),
           saveStep: sl(),
           watchPremium: sl(),
           loadPlates: sl(),

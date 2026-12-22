@@ -29,11 +29,7 @@ class ReminderSettingsGroup extends StatelessWidget {
     final access = context.select((NotificationsCubit cubit) => cubit.state);
     final workout = settings.workoutReminder;
     final measurement = settings.measurementReminder;
-    // Applied to the settings as they are when the choice arrives.
-    void update(UserSettings Function(UserSettings settings) change) {
-      final cubit = context.read<SettingsCubit>();
-      cubit.update(change(cubit.state.settings));
-    }
+    final update = context.read<SettingsCubit>().update;
 
     Future<void> turn(
       bool on,

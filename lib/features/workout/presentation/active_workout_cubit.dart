@@ -16,6 +16,7 @@ import '../../programs/domain/program_usecases.dart' show WatchPremium;
 import '../../programs/presentation/program_list_cubit.dart';
 import '../../settings/domain/settings_usecases.dart';
 import '../../settings/domain/user_settings.dart';
+import '../../settings/presentation/settings_cubit.dart';
 import '../domain/exercise_stats.dart';
 import '../domain/rest.dart';
 import '../domain/set_logging.dart';
@@ -379,7 +380,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     required this._updateProgramDay,
     required this._programs,
     required this._catalogue,
-    required this._watchSettings,
+    required this._settingsCubit,
     required this._saveStep,
     required WatchPremium watchPremium,
     required this._loadPlates,
@@ -403,6 +404,9 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       _premium = premium;
       if (!isClosed) emit(state);
     });
+    _settingsSubscription = _settingsCubit.stream.listen((_) {
+      if (!isClosed) _applySettings();
+    });
   }
 
   final LoadLocalWorkouts _loadLocal;
@@ -416,7 +420,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   final UpdateProgramDay _updateProgramDay;
   final ProgramListCubit _programs;
   final ExerciseCatalogueCubit _catalogue;
-  final WatchSettings _watchSettings;
+  final SettingsCubit _settingsCubit;
   final SaveProgressionStep _saveStep;
   final LoadPlates _loadPlates;
   final ScheduleWorkoutEndNotice _scheduleEndNotice;
@@ -455,18 +459,16 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
 
   /// Whether the user has Premium; null while unknown.
   bool? _premium;
-  StreamSubscription<UserSettings>? _settingsSubscription;
+  late final StreamSubscription<SettingsState> _settingsSubscription;
 
-  /// The signed-in user's, as they arrive.
-  RestTimerSettings _restTimer = const RestTimerSettings();
+  /// As every screen shows it, with what the user changed before their
+  /// settings were loaded.
+  RestTimerSettings get _restTimer => _settingsCubit.state.settings.restTimer;
 
-  /// The user's settings once they arrived; until then no warm-up is added
-  /// automatically.
-  UserSettings? _settings;
-
-  /// Completes with the user's first settings, or null when they cannot
-  /// be read.
-  var _settingsReady = Completer<UserSettings?>();
+  /// The user's settings once they are loaded; until then no warm-up is
+  /// added automatically.
+  UserSettings? get _settings =>
+      _settingsCubit.state.loaded ? _settingsCubit.state.settings : null;
   final _statsSubscriptions = <String, StreamSubscription<ExerciseStats?>>{};
 
   /// How often the stats of each exercise of the workout in progress failed;
@@ -514,41 +516,28 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     _ => const {},
   };
 
+  void _applySettings() {
+    final settings = _settings;
+    emit(
+      state.copyWith(
+        weightUnit: () => settings?.weightUnit,
+        warmupSteps: settings?.warmups.rampSteps ?? const [],
+      ),
+    );
+  }
+
   Future<void> _onUser(String? uid) async {
     if (uid != null) _released = null;
     _uid = uid;
     _local = null;
     _retry?.cancel();
     _stopStats();
-    unawaited(_settingsSubscription?.cancel());
-    _restTimer = const RestTimerSettings();
-    _settings = null;
-    final ready = _settingsReady = Completer<UserSettings?>();
-    _settingsSubscription = uid == null
-        ? null
-        : _watchSettings(uid).listen(
-            (settings) {
-              _settings = settings;
-              _restTimer = settings.restTimer;
-              if (!ready.isCompleted) ready.complete(settings);
-              emit(
-                state.copyWith(
-                  weightUnit: () => settings.weightUnit,
-                  warmupSteps: settings.warmups.rampSteps,
-                ),
-              );
-            },
-            // The settings feature logs it; the last known ones stay, and
-            // without any no warm-up is added.
-            onError: (Object _) {
-              if (!ready.isCompleted) ready.complete(null);
-            },
-          );
     emit(
       ActiveWorkoutState(
         status: uid == null ? WorkoutStatus.none : WorkoutStatus.loading,
       ),
     );
+    _applySettings();
     if (uid == null) return;
     final result = await _loadLocal(uid);
     if (isClosed || _uid != uid || state.status != WorkoutStatus.loading) {
@@ -675,13 +664,11 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       }
     }
     // Whether to add warm-ups is the user's choice: wait for it.
-    final settings =
-        _settings ??
-        await _settingsReady.future.timeout(
-          catalogueWait,
-          onTimeout: () => null,
-        );
+    if (_settings == null) {
+      await _settingsCubit.firstRead.timeout(catalogueWait, onTimeout: () {});
+    }
     if (isClosed) return notStarted;
+    final settings = _settings;
     final catalogue = knownExercises;
     final started = _start(
       WorkoutSource.program,
@@ -1354,7 +1341,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   }
 
   @override
-  bool get asksEffort => _settings?.askEffort ?? true;
+  bool get asksEffort => _settingsCubit.state.settings.askEffort;
 
   @override
   void emitAsking(SetRef? asking) => emit(
@@ -1776,7 +1763,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     await _userSubscription.cancel();
     await _premiumSubscription.cancel();
     await _catalogueSubscription.cancel();
-    await _settingsSubscription?.cancel();
+    await _settingsSubscription.cancel();
     _stopStats();
     return super.close();
   }

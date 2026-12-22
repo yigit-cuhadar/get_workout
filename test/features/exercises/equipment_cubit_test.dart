@@ -85,9 +85,9 @@ void main() {
       latest('g1').add({});
     },
     expect: () => [
-      const EquipmentState(dumbbells),
+      const EquipmentState(dumbbells, loaded: true),
       const EquipmentState(null),
-      const EquipmentState(barbell),
+      const EquipmentState(barbell, loaded: true),
     ],
     verify: (_) => expect(latest('g1').hasListener, isFalse),
   );
@@ -97,11 +97,13 @@ void main() {
     setUp: () => savesReturn(() async => const Ok(null)),
     build: build,
     act: (cubit) async {
-      users.add(member);
-      await pumpEventQueue();
-      await cubit.save({Equipment.bodyweight, ...dumbbells});
+      await signIn(member, null);
+      await cubit.save({
+        Equipment.bodyweight,
+        ...dumbbells,
+      }, opened: cubit.state);
     },
-    expect: () => const <EquipmentState>[],
+    expect: () => [const EquipmentState(null, loaded: true)],
     verify: (_) =>
         verify(() => library.saveEquipment('u1', dumbbells)).called(1),
   );
@@ -112,13 +114,51 @@ void main() {
     build: build,
     act: (cubit) async {
       await signIn(member, barbell);
-      await cubit.save(dumbbells);
+      await cubit.save(dumbbells, opened: cubit.state);
     },
     expect: () => [
-      const EquipmentState(barbell),
-      const EquipmentState(barbell, failure: failure),
+      const EquipmentState(barbell, loaded: true),
+      const EquipmentState(barbell, failure: failure, loaded: true),
     ],
   );
+
+  blocTest<EquipmentCubit, EquipmentState>(
+    'a picker opened before the equipment arrived saves nothing, and says so '
+    'each time',
+    build: build,
+    act: (cubit) async {
+      users.add(member);
+      await pumpEventQueue();
+      final opened = cubit.state;
+      latest('u1').add(barbell);
+      await pumpEventQueue();
+      await cubit.save(dumbbells, opened: opened);
+      await cubit.save(dumbbells, opened: opened);
+    },
+    expect: () {
+      final refused = isA<EquipmentState>()
+          .having((state) => state.owned, 'owned', barbell)
+          .having((state) => state.failure, 'failure', isA<NetworkFailure>());
+      const kept = EquipmentState(barbell, loaded: true);
+      return [kept, refused, kept, refused];
+    },
+    verify: (_) => verifyNever(() => library.saveEquipment(any(), any())),
+  );
+
+  test('what changed while the picker was open stays', () async {
+    savesReturn(() async => const Ok(null));
+    final cubit = build();
+    addTearDown(cubit.close);
+    await signIn(member, dumbbells);
+    final opened = cubit.state;
+    latest('u1').add({...dumbbells, ...barbell});
+    await pumpEventQueue();
+    await cubit.save({Equipment.dumbbell}, opened: opened);
+    verify(
+      () =>
+          library.saveEquipment('u1', {Equipment.dumbbell, Equipment.barbell}),
+    ).called(1);
+  });
 
   test('a failed stream is followed again after a backoff', () {
     final states = onFakeTime(build, (async, _) {
@@ -134,8 +174,8 @@ void main() {
       latest('u1').add(dumbbells);
     });
     expect(states, [
-      const EquipmentState(barbell),
-      const EquipmentState(dumbbells),
+      const EquipmentState(barbell, loaded: true),
+      const EquipmentState(dumbbells, loaded: true),
     ]);
   });
 
@@ -148,13 +188,13 @@ void main() {
       latest('u1').addError(const NetworkFailure());
       await pumpEventQueue();
 
-      await cubit.save(dumbbells);
+      await cubit.save(dumbbells, opened: cubit.state);
       expect(watched['u1'], hasLength(2));
       latest('u1').add(dumbbells);
     },
     expect: () => [
-      const EquipmentState(barbell),
-      const EquipmentState(dumbbells),
+      const EquipmentState(barbell, loaded: true),
+      const EquipmentState(dumbbells, loaded: true),
     ],
   );
 
@@ -165,18 +205,22 @@ void main() {
     build: build,
     act: (cubit) async {
       await signIn(guest, barbell);
-      final saved = cubit.save(dumbbells);
+      final saved = cubit.save(dumbbells, opened: cubit.state);
       await signIn(member, null);
       write.complete(const Err(failure));
       await saved;
     },
-    expect: () => [const EquipmentState(barbell), const EquipmentState(null)],
+    expect: () => [
+      const EquipmentState(barbell, loaded: true),
+      const EquipmentState(null),
+      const EquipmentState(null, loaded: true),
+    ],
   );
 
   blocTest<EquipmentCubit, EquipmentState>(
     'save without a user stores nothing',
     build: build,
-    act: (cubit) => cubit.save(dumbbells),
+    act: (cubit) => cubit.save(dumbbells, opened: cubit.state),
     expect: () => const <EquipmentState>[],
     verify: (_) => verifyNever(() => library.saveEquipment(any(), any())),
   );

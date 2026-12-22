@@ -14,14 +14,14 @@ import 'package:get_workout/features/steps/presentation/steps_page.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../settings_updates.dart';
+
 class _MockSteps extends MockCubit<StepsState> implements StepsCubit {}
 
 class _MockSettings extends MockCubit<SettingsState> implements SettingsCubit {}
 
-class _FakeSettings extends Fake implements UserSettings {}
-
 void main() {
-  setUpAll(() => registerFallbackValue(_FakeSettings()));
+  setUpAll(() => registerFallbackValue(unchangedSettings));
 
   late _MockSteps steps;
   late _MockSettings settings;
@@ -109,9 +109,7 @@ void main() {
     );
     await tester.tap(plus.last);
     await tester.pump();
-    final saved =
-        verify(() => settings.update(captureAny())).captured.last
-            as UserSettings;
+    final saved = settingsUpdates(settings).last;
     expect(saved.stepGoal, 10100);
   });
 

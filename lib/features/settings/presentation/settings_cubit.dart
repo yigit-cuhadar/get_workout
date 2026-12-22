@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
@@ -40,11 +42,16 @@ class SettingsCubit extends Cubit<SettingsState> {
       userIds: watchAuthUser().map((user) => user?.id),
       watch: watchSettings.call,
       onUser: (_) {
+        _firstRead = Completer();
         // Never show, or build an update on, the previous user's settings.
         final reset = SettingsState(defaults);
         if (state != reset) emit(reset);
       },
-      onData: (settings) => emit(SettingsState(settings, loaded: true)),
+      onData: (settings) {
+        emit(SettingsState(settings, loaded: true));
+        _readOnce();
+      },
+      onError: (_) => _readOnce(),
       logTag: 'settings',
       retryDelay: retryDelay,
     );
@@ -53,23 +60,36 @@ class SettingsCubit extends Cubit<SettingsState> {
   final UpdateSettings _updateSettings;
   final MarkTipSeen _markTipSeen;
   late final UserStreamFollower<UserSettings> _follower;
+  var _firstRead = Completer<void>();
 
-  /// Stores what [settings] changes. The change shows up through the
-  /// settings stream (immediately, from Firestore's local cache); only a
-  /// failure is emitted here.
+  /// Completes once the current user's settings are loaded, or could not be
+  /// at the first try.
+  Future<void> get firstRead => _firstRead.future;
+
+  void _readOnce() {
+    if (!_firstRead.isCompleted) _firstRead.complete();
+  }
+
+  /// Stores what [change] makes of the settings as they are now, which may
+  /// be newer than those a page or an open sheet shows. The change shows up
+  /// through the settings stream (immediately, from Firestore's local
+  /// cache); only a failure is emitted here.
   ///
   /// Before the user's own settings are loaded it is shown at once and lands
-  /// on top of whatever they have stored. An edited list would replace the
-  /// stored one there, so that fails instead.
-  Future<void> update(UserSettings settings) async {
+  /// on top of whatever they have stored. What would replace a stored value
+  /// the user has not seen ([UserSettings.buildsOn]) fails instead.
+  Future<void> update(
+    UserSettings Function(UserSettings settings) change,
+  ) async {
     final uid = _follower.uid;
     final shown = state.settings;
+    final settings = change(shown);
     if (uid == null || settings == shown) return;
     _follower.resume();
+    // Clears the failure told before, so that the next one is told too.
+    if (state.failure != null) emit(SettingsState(shown, loaded: state.loaded));
     if (!state.loaded) {
-      if (settings.editsListOf(shown)) {
-        // Clears the failure told before, so this one is told too.
-        emit(SettingsState(shown));
+      if (settings.buildsOn(shown)) {
         const failure = NetworkFailure('settings not loaded');
         return emit(SettingsState(shown, failure: failure));
       }
@@ -81,6 +101,28 @@ class SettingsCubit extends Cubit<SettingsState> {
       settings: settings,
     ));
     _report(result, uid, unloaded: shown);
+  }
+
+  /// Stores the units shown even where they are the device's defaults, so
+  /// that another region set on the phone does not change them. Does nothing
+  /// before the user's own are known.
+  Future<void> keepUnits() async {
+    final uid = _follower.uid;
+    if (uid == null || !state.loaded) return;
+    final settings = state.settings;
+    // Only what differs is stored: from the other units, both do.
+    final others = settings.copyWith(
+      weightUnit: settings.weightUnit == WeightUnit.kg
+          ? WeightUnit.lb
+          : WeightUnit.kg,
+      lengthUnit: settings.lengthUnit == LengthUnit.cm
+          ? LengthUnit.inch
+          : LengthUnit.cm,
+    );
+    _report(
+      await _updateSettings((uid: uid, from: others, settings: settings)),
+      uid,
+    );
   }
 
   /// Notes that [tip] needs showing no more, once the user's settings are

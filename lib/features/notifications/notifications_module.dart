@@ -92,7 +92,7 @@ class NotificationsModule implements FeatureModule {
       ..registerLazySingleton(
         () => NotificationsCubit(
           watchAuthUser: sl(),
-          watchSettings: sl(),
+          settings: sl(),
           watchMeasured: sl(),
           programs: sl(),
           watchPremium: sl(),

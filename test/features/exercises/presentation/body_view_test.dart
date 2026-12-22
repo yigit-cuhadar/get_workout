@@ -30,7 +30,10 @@ class _Settings extends MockCubit<SettingsState> implements SettingsCubit {
   SettingsState get state => _state;
 
   @override
-  Future<void> update(UserSettings settings) async {
+  Future<void> update(
+    UserSettings Function(UserSettings settings) change,
+  ) async {
+    final settings = change(_state.settings);
     updates.add(settings);
     _state = SettingsState(settings, loaded: true);
   }

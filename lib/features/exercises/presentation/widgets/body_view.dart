@@ -78,10 +78,9 @@ class _BodyViewState extends State<BodyView> {
   void _startSweep(SettingsCubit settings) {
     if (_swept) return;
     _swept = true;
-    final plays = settings.state.settings.muscleHintPlays;
     unawaited(
       settings.update(
-        settings.state.settings.copyWith(muscleHintPlays: plays + 1),
+        (s) => s.copyWith(muscleHintPlays: s.muscleHintPlays + 1),
       ),
     );
     setState(() => _at = 0);

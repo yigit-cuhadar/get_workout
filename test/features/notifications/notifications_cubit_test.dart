@@ -10,6 +10,7 @@ import 'package:get_workout/features/body/domain/body_repository.dart';
 import 'package:get_workout/features/body/domain/body_usecases.dart';
 import 'package:get_workout/features/notifications/domain/notification_repository.dart';
 import 'package:get_workout/features/notifications/domain/notifications_usecases.dart';
+import 'package:get_workout/features/notifications/domain/reminder_settings_changes.dart';
 import 'package:get_workout/features/notifications/domain/reminder_plan.dart';
 import 'package:get_workout/features/notifications/presentation/notifications_cubit.dart';
 import 'package:get_workout/features/programs/domain/active_program.dart';
@@ -19,12 +20,13 @@ import 'package:get_workout/features/programs/domain/program_usecases.dart';
 import 'package:get_workout/features/programs/domain/program_schedule.dart';
 import 'package:get_workout/features/programs/presentation/program_list_cubit.dart';
 import 'package:get_workout/features/settings/domain/settings_repository.dart';
-import 'package:get_workout/features/settings/domain/settings_usecases.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
+import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../auth_users.dart';
 import '../../fake_analytics.dart';
+import '../../loaded_settings.dart';
 import '../programs/fixtures.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -108,6 +110,7 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(ReminderKind.workout);
+    registerFallbackValue(base);
     registerFallbackValue(_en);
   });
 
@@ -160,8 +163,12 @@ void main() {
     }
   });
 
+  late SettingsCubit settingsCubit;
+
   NotificationsCubit build({DateTime? at}) {
     final repository = MockSettingsRepository();
+    when(() => repository.saveSettings(any(), any(), from: any(named: 'from')))
+        .thenAnswer((_) async => const Ok(null));
     when(() => repository.watchSettings(any())).thenAnswer(
       (call) => settings
           .putIfAbsent(
@@ -186,7 +193,7 @@ void main() {
     });
     return NotificationsCubit(
       watchAuthUser: WatchAuthUser(auth),
-      watchSettings: WatchSettings(repository),
+      settings: settingsCubit = settingsOver(repository, auth),
       watchMeasured: WatchMeasuredDates(body),
       programs: programs,
       watchPremium: WatchPremium(_Premium(premium.stream)),
@@ -255,6 +262,22 @@ void main() {
       await cubit.close();
     },
   );
+
+  test('before the settings are loaded only a reminder turned on meanwhile is '
+      'planned', () async {
+    final cubit = build();
+    await signIn('u1');
+    emitPrograms(ready());
+    await settingsCubit.update((s) => s.copyWith(stepGoal: 7000));
+    await pumpEventQueue();
+    expect(syncs, isEmpty, reason: 'stored reminders are not known yet');
+
+    await settingsCubit.update((s) => s.withWorkoutReminder(enabled: true));
+    await pumpEventQueue();
+    expect(syncs.map((sync) => sync.kind), [ReminderKind.workout]);
+    expect(lastOf(ReminderKind.workout), isNotEmpty);
+    await cubit.close();
+  });
 
   group('measurement days', () {
     BodyEntry measuredOn(DateTime date) => BodyEntry(

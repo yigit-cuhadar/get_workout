@@ -634,7 +634,7 @@ class _HeightAnswer extends StatelessWidget {
           LengthUnit.inch => l10n.unitFtIn,
         },
         onChanged: (unit) => context.read<SettingsCubit>().update(
-          settings.copyWith(lengthUnit: unit),
+          (s) => s.copyWith(lengthUnit: unit),
         ),
       ),
       picker: NumberPicker.ruler(
@@ -712,7 +712,7 @@ class _WeightAnswer extends StatelessWidget {
         selected: unit,
         label: l10n.weightUnitName,
         onChanged: (unit) => context.read<SettingsCubit>().update(
-          settings.copyWith(weightUnit: unit),
+          (s) => s.copyWith(weightUnit: unit),
         ),
       ),
       picker: NumberPicker.ruler(

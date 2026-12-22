@@ -566,13 +566,10 @@ class RestTimerCubit extends Cubit<RestTimerState> {
   }
 
   void _storeWish(bool notify) {
-    final settings = _settings.state.settings;
-    if (settings.restTimer.notify == notify) return;
+    if (_settings.state.settings.restTimer.notify == notify) return;
     unawaited(
       _settings.update(
-        settings.copyWith(
-          restTimer: settings.restTimer.copyWith(notify: notify),
-        ),
+        (s) => s.copyWith(restTimer: s.restTimer.copyWith(notify: notify)),
       ),
     );
   }

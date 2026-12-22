@@ -372,7 +372,7 @@ class SetBar extends StatelessWidget {
     if (status == PremiumStatus.unknown) return null;
     final settingsCubit = context.read<SettingsCubit>();
     void toggle() => settingsCubit.update(
-      settings.copyWith(platesCollapsed: !settings.platesCollapsed),
+      (s) => s.copyWith(platesCollapsed: !settings.platesCollapsed),
     );
     if (settings.platesCollapsed) {
       return PlatesStrip.collapsed(onToggle: toggle);

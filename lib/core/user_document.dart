@@ -5,44 +5,72 @@ import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_firebase/forge_firebase.dart';
 
+/// How long the server is asked for a document this device does not know:
+/// about as long as Firestore itself takes to call the app offline.
+const _serverWait = Duration(seconds: 10);
+
 /// Follows `users/{uid}`, a document several features share; empty when the
 /// user has none. Errors arrive as [Failure]s.
 ///
-/// Offline, a document never loaded on this device reads as missing, or as
-/// only the fields written here meanwhile. That says nothing about what an
-/// account has stored, so it is a [NetworkFailure], after which the caller
-/// has to follow again: Firestore does not report a document the server
-/// then finds missing too. A guest ([isGuest]) lives on this device alone,
-/// so what the device knows is all there is.
+/// Firestore gives a document this device never loaded, or last heard is
+/// missing, as missing, or as only the fields written here meanwhile, even
+/// online while the server has yet to answer. That says nothing about what
+/// an account has stored, so the server is asked. Without an answer it is a
+/// [NetworkFailure], after which the caller has to follow again: Firestore
+/// does not report a document the server then finds missing too. For a guest
+/// ([isGuest]) what the device knows counts, so that onboarding opens
+/// offline.
 Stream<Map<String, dynamic>> watchUserDocument(
   FirebaseFirestore firestore,
   String uid, {
   required bool Function(String uid) isGuest,
   required String logTag,
-}) {
+}) => Stream.multi((listener) {
   // Once known, later snapshots build on it, offline too.
   var known = false;
-  return firestore
+  var asking = false;
+  void add(DocumentSnapshot<Map<String, dynamic>> snap) {
+    known = true;
+    listener.add(snap.data() ?? const {});
+  }
+
+  Future<void> ask(DocumentReference<Map<String, dynamic>> user) async {
+    asking = true;
+    try {
+      final answer = await user
+          .get(const GetOptions(source: Source.server))
+          .timeout(_serverWait);
+      // It holds the writes made here too.
+      if (!known) add(answer);
+    } on Object {
+      if (!known) listener.addError(const NetworkFailure('user not cached'));
+    } finally {
+      asking = false;
+    }
+  }
+
+  final snapshots = firestore
       .collection('users')
       .doc(uid)
       .snapshots()
-      .transform(
-        StreamTransformer.fromHandlers(
-          handleData: (snap, sink) {
-            known = known || isGuest(uid) || _isStored(snap);
-            known
-                ? sink.add(snap.data() ?? const {})
-                : sink.addError(const NetworkFailure('user not cached'));
-          },
-          handleError: (error, stack, sink) {
-            final failure =
-                mapFirebaseError(error) ?? UnknownFailure('$error', error);
-            Log.e(logTag, failure.message, error, stack);
-            sink.addError(failure, stack);
-          },
-        ),
+      .listen(
+        (snap) {
+          if (known || isGuest(uid) || _isStored(snap)) {
+            add(snap);
+          } else if (!asking) {
+            unawaited(ask(snap.reference));
+          }
+        },
+        onError: (Object error, StackTrace stack) {
+          final failure =
+              mapFirebaseError(error) ?? UnknownFailure('$error', error);
+          Log.e(logTag, failure.message, error, stack);
+          listener.addError(failure, stack);
+        },
+        onDone: listener.close,
       );
-}
+  listener.onCancel = snapshots.cancel;
+});
 
 /// Whether [snap] is what the server has, not only what this device wrote:
 /// with writes still pending, only a completed onboarding tells.

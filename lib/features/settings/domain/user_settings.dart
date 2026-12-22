@@ -719,10 +719,12 @@ class UserSettings extends Equatable {
   /// Drops the custom bars and plates, back to the standard set of the unit.
   UserSettings withStandardEquipment() => copyWith(standardEquipment: true);
 
-  /// Whether this changes one of the lists of [shown]. The change then holds
-  /// the rest of that list too, so it is only right when [shown] is what the
-  /// user has stored.
-  bool editsListOf(UserSettings shown) =>
+  /// Whether this changes something of [shown] by building on it: a list,
+  /// which holds the rest of that list too, or the start of the measurement
+  /// reminder's series. That is only right when [shown] is what the user has
+  /// stored.
+  bool buildsOn(UserSettings shown) =>
+      measurementReminder.from != shown.measurementReminder.from ||
       customPlates != shown.customPlates ||
       customTrackedMeasurements != shown.customTrackedMeasurements ||
       warmups.custom != shown.warmups.custom;

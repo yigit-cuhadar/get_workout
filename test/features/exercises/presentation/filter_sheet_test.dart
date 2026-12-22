@@ -22,15 +22,20 @@ class _EquipmentCubit extends MockCubit<EquipmentState>
     implements EquipmentCubit {}
 
 void main() {
+  const owned = EquipmentState({
+    Equipment.barbell,
+    Equipment.bench,
+  }, loaded: true);
   late _LibraryCubit library;
   late _EquipmentCubit equipment;
 
   setUp(() {
     library = _LibraryCubit();
     equipment = _EquipmentCubit();
-    when(() => equipment.state)
-        .thenReturn(const EquipmentState({Equipment.barbell, Equipment.bench}));
-    when(() => equipment.save(any())).thenAnswer((_) async {});
+    when(() => equipment.state).thenReturn(owned);
+    registerFallbackValue(const EquipmentState(null));
+    when(() => equipment.save(any(), opened: any(named: 'opened')))
+        .thenAnswer((_) async {});
   });
 
   LibraryState state({LibraryFilter filter = const LibraryFilter()}) =>
@@ -167,7 +172,7 @@ void main() {
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
-    verify(() => equipment.save({Equipment.barbell})).called(1);
+    verify(() => equipment.save({Equipment.barbell}, opened: owned)).called(1);
     expect(find.byType(FilterSheet), findsOneWidget);
   });
 

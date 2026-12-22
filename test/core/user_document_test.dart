@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
@@ -83,6 +86,70 @@ void main() {
       ..add(settings, cached: true, pending: true);
     await pumpEventQueue();
     expect(events, [isEmpty, settings]);
+  });
+
+  group('a document missing here is asked of the server', () {
+    test('which says it is missing: empty, with no error before', () async {
+      watch();
+      final answer = Completer<Map<String, dynamic>?>();
+      snapshots
+        ..server = (() => answer.future)
+        ..add(null, cached: true)
+        ..add(settings, cached: true, pending: true);
+      await pumpEventQueue();
+      expect(events, isEmpty);
+      expect(snapshots.asked, 1);
+      answer.complete(null);
+      await pumpEventQueue();
+      expect(events, [isEmpty]);
+      // Known from here on, offline too.
+      snapshots.add(settings, cached: true, pending: true);
+      await pumpEventQueue();
+      expect(events, [isEmpty, settings]);
+    });
+
+    test('which has it', () async {
+      watch();
+      snapshots
+        ..server = (() async => settings)
+        ..add(null, cached: true);
+      await pumpEventQueue();
+      expect(events, [settings]);
+    });
+
+    test('and its answer is not needed once the snapshot came', () async {
+      watch();
+      final answer = Completer<Map<String, dynamic>?>();
+      snapshots
+        ..server = (() => answer.future)
+        ..add(null, cached: true)
+        ..add(settings);
+      await pumpEventQueue();
+      answer.completeError(StateError('late'));
+      await pumpEventQueue();
+      expect(events, [settings]);
+    });
+
+    test('for 10 s at most', () {
+      fakeAsync((async) {
+        watch();
+        snapshots
+          ..server = (() => Completer<Map<String, dynamic>?>().future)
+          ..add(null, cached: true);
+        async.elapse(const Duration(milliseconds: 9900));
+        expect(events, isEmpty);
+        async.elapse(const Duration(milliseconds: 200));
+        expect(events, [isA<NetworkFailure>()]);
+      });
+    });
+
+    test('never for a guest', () async {
+      watch(guest: true);
+      snapshots.add(null, cached: true);
+      await pumpEventQueue();
+      expect(events, [isEmpty]);
+      expect(snapshots.asked, 0);
+    });
   });
 
   test('only the signed-in guest is a guest', () {

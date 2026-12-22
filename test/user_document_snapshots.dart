@@ -4,6 +4,7 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _Firestore extends Mock implements FirebaseFirestore {}
@@ -21,12 +22,32 @@ class _Metadata extends Mock implements SnapshotMetadata {}
 /// A Firestore whose `users/{uid}` gives the snapshots a test adds.
 class UserDocumentSnapshots {
   UserDocumentSnapshots() {
+    registerFallbackValue(const GetOptions());
     final users = _Users();
     final user = _User();
     when(() => firestore.collection('users')).thenReturn(users);
     when(() => users.doc(any())).thenReturn(user);
     when(user.snapshots).thenAnswer((_) => _snapshots.stream);
+    when(() => user.get(any())).thenAnswer((call) async {
+      expect(
+        (call.positionalArguments.single as GetOptions).source,
+        Source.server,
+      );
+      asked++;
+      return _snapshot(await server());
+    });
+    _user = user;
   }
+
+  late final DocumentReference<Map<String, dynamic>> _user;
+
+  /// The server's answer to being asked for the document; no connection
+  /// unless a test sets it.
+  Future<Map<String, dynamic>?> Function() server = () async =>
+      throw FirebaseException(plugin: 'cloud_firestore', code: 'unavailable');
+
+  /// How often the server was asked.
+  int asked = 0;
 
   final FirebaseFirestore firestore = _Firestore();
   final _snapshots =
@@ -38,6 +59,12 @@ class UserDocumentSnapshots {
     Map<String, dynamic>? data, {
     bool cached = false,
     bool pending = false,
+  }) => _snapshots.add(_snapshot(data, cached: cached, pending: pending));
+
+  DocumentSnapshot<Map<String, dynamic>> _snapshot(
+    Map<String, dynamic>? data, {
+    bool cached = false,
+    bool pending = false,
   }) {
     final metadata = _Metadata();
     when(() => metadata.isFromCache).thenReturn(cached);
@@ -46,6 +73,7 @@ class UserDocumentSnapshots {
     when(() => snapshot.exists).thenReturn(data != null);
     when(snapshot.data).thenReturn(data);
     when(() => snapshot.metadata).thenReturn(metadata);
-    _snapshots.add(snapshot);
+    when(() => snapshot.reference).thenReturn(_user);
+    return snapshot;
   }
 }

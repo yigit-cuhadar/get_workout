@@ -124,8 +124,8 @@ class WarmupSettingsPage extends StatelessWidget {
           builder: (context, state) {
             final settings = state.settings;
             final warmups = settings.warmups;
-            void set(WarmupSettings changed) {
-              cubit.update(settings.copyWith(warmups: changed));
+            void set(WarmupSettings Function(WarmupSettings warmups) change) {
+              cubit.update((s) => s.copyWith(warmups: change(s.warmups)));
               // Its tip has nothing left to tell.
               cubit.tipSeen(Tip.autoWarmups);
             }
@@ -135,19 +135,14 @@ class WarmupSettingsPage extends StatelessWidget {
 
             Future<void> select(WarmupScheme option) async {
               if (option != WarmupScheme.custom) {
-                set(warmups.copyWith(scheme: option));
+                set((w) => w.copyWith(scheme: option));
                 return;
               }
               if (option != scheme &&
                   !(await _unlocked(context) && context.mounted)) {
                 return;
               }
-              // The settings may have changed under the paywall.
-              final fresh = cubit.state.settings;
-              unawaited(
-                cubit.update(fresh.copyWith(warmups: fresh.warmups.toCustom())),
-              );
-              unawaited(cubit.tipSeen(Tip.autoWarmups));
+              set((w) => w.toCustom());
             }
 
             return ListView(
@@ -190,7 +185,7 @@ class WarmupSettingsPage extends StatelessWidget {
                         steps: warmups.custom,
                         locked: locked,
                         onChanged: (custom) =>
-                            set(warmups.copyWith(custom: custom)),
+                            set((w) => w.copyWith(custom: custom)),
                       ),
                       _ => _Example(scheme, settings.weightUnit),
                     },
@@ -208,7 +203,7 @@ class WarmupSettingsPage extends StatelessWidget {
                           ],
                           selected: warmups.scope,
                           onChanged: (scope) =>
-                              set(warmups.copyWith(scope: scope)),
+                              set((w) => w.copyWith(scope: scope)),
                         ),
                       ],
                     ),

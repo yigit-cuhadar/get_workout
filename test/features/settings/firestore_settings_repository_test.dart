@@ -68,6 +68,24 @@ void main() {
     );
   });
 
+  test('a scale picked is stored with its question, on whatever stands '
+      'stored; the question alone leaves the scale', () async {
+    final asked = defaults.copyWith(effortScale: EffortScale.rpe);
+    await repository.saveSettings('u1', asked, from: defaults);
+    expect((await user().get()).data(), {
+      'settings': {'effortScale': 'rpe', 'askEffort': true},
+    });
+    await user().delete();
+    await repository.saveSettings(
+      'u1',
+      asked.copyWith(askEffort: false),
+      from: asked,
+    );
+    expect((await user().get()).data(), {
+      'settings': {'askEffort': false},
+    });
+  });
+
   test('the effort scale reads its codes, by feel when unknown', () async {
     await user().set({
       'settings': {'effortScale': 'rir'},

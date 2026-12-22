@@ -9,6 +9,7 @@ import 'package:forge_motion/forge_motion.dart';
 import 'package:get_it/get_it.dart';
 
 import '../analytics/domain/analytics.dart';
+import '../../core/user_document.dart';
 import 'data/firestore_custom_exercise_repository.dart';
 import 'data/firestore_exercise_repository.dart';
 import 'data/firestore_exercise_source.dart';
@@ -69,7 +70,10 @@ class ExercisesModule implements FeatureModule {
         ),
       )
       ..registerLazySingleton<UserLibraryRepository>(
-        () => FirestoreUserLibraryRepository(FirebaseFirestore.instance),
+        () => FirestoreUserLibraryRepository(
+          FirebaseFirestore.instance,
+          isGuest: (uid) => isGuestUser(sl(), uid),
+        ),
       )
       ..registerLazySingleton<CustomExerciseRepository>(
         () => FirestoreCustomExerciseRepository(FirebaseFirestore.instance),

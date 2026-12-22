@@ -406,9 +406,10 @@ void main() {
       expect(profile.targetWeightKg, 78);
       expect(profile.onboardingCompletedAt, isNotNull);
       expect(
-        await FirestoreUserLibraryRepository(firestore)
-            .watchFavorites('u')
-            .first,
+        await FirestoreUserLibraryRepository(
+          firestore,
+          isGuest: (_) => false,
+        ).watchFavorites('u').first,
         demoFavorites.toSet(),
       );
       for (final id in demoFavorites) {
