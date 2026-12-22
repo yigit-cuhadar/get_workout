@@ -203,6 +203,11 @@ Everything still open, each item once; an item goes when done.
   8. The weekly goal with its notification (GP9, GP9b).
   9. The home screen widget (GP8).
 
+  Before any build that contains #437: re-pin to the forge release with
+  MobileAppForge #268 (`forge_account`: the sync status stops listening during
+  a deletion, or iOS can crash in `terminate()`; a failed retry keeps the
+  writes held).
+
   Also in it: the paywall layout fixed at `b`, only the benefits test staying
   (the code still reads `paywall_layout`); the trial reminder cancelled once
   auto-renew is off (it still comes today).

@@ -360,6 +360,18 @@ List<String> openLocations(RouteMatchList stack) {
   return open;
 }
 
+/// Whether a paywall the store setup may make unclosable
+/// ([PaywallMoment.offeringDecides]) is among the pages of [stack].
+bool offeringPaywallOpen(RouteMatchList stack) => stack.matches.any(
+  (match) =>
+      match is ImperativeRouteMatch &&
+      match.matches.uri.path == Routes.paywall &&
+      (_paywallMoment(match.matches.uri)?.offeringDecides ?? false),
+);
+
+PaywallMoment? _paywallMoment(Uri paywall) =>
+    PaywallMoment.values.asNameMap()[paywall.queryParameters['moment']];
+
 /// The program builder to push above the page at [location], in its tab,
 /// so that saving or leaving it returns there: in the Programs or the
 /// Exercises tab. Null elsewhere (above a workout, in another tab), where
@@ -633,11 +645,10 @@ GoRouter buildRouter(
         'paywall',
         path: Routes.paywall,
         pageBuilder: (context, state) {
-          final query = state.uri.queryParameters;
-          final moment = PaywallMoment.values.asNameMap()[query['moment']];
+          final moment = _paywallMoment(state.uri);
           final page = PaywallPage(
             moment: moment,
-            opener: PaywallOpener.parse(query['feature']),
+            opener: PaywallOpener.parse(state.uri.queryParameters['feature']),
           );
           // One the offering decides may be the hard paywall, so it is full
           // screen and no drag closes it; only its close button does, when

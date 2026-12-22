@@ -50,8 +50,8 @@ rules_version = '2';
 //   generator/rules/         generator functions, through the
 //     versions/{n}           Admin SDK)
 //   users/{uid}/feedback/{id} owner: create only, validated below   deny  allow
-//   users/*/feedback/{id}    admin claim (also as a collection      allow update
-//                            group): update changes status only,          status
+//   users/*/feedback/{id},   admin claim (also as a collection      allow update
+//     at any depth           group): update changes status only,          status
 //                            to open, replied (once replied to) or
 //                            closed
 //   users/*/feedback/{id}/   admin claim (written only by the       allow deny
@@ -64,9 +64,11 @@ rules_version = '2';
 //     bodyEntries, programs,
 //     workouts, exerciseStats,
 //     customExercises/{id}
-//   users/{uid}/**           anyone else                            deny  deny
+//   users/{uid}/**           anyone else, except the admin rows     deny  deny
+//                            above
 //   users/{uid}/**           the owner included, any path not       deny  deny
-//                            named above, at any depth
+//                            named above, at any depth, except the
+//                            admin feedback row
 //   anything else            anyone                                 deny  deny
 //
 // Firestore ORs every matching `allow`, so a path a validating rule guards

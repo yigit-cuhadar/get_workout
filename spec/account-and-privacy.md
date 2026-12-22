@@ -5,7 +5,7 @@
 - The Data row reads backed up when the server takes pending writes within 2
   s, so a normal write never flashes "Waiting to sync". No time is recorded.
 - Subscription row: the paywall when free, Manage subscription for a
-  subscription, nothing while checking or with lifetime Premium.
+  subscription, nothing while checking or with lifetime or granted Premium.
 - A failed sign-out offers Retry, which signs out without asking again.
 - A guest gets the guest card (create an account, or sign in to an existing
   one), the subscription row and "Delete my data".
@@ -90,9 +90,11 @@ cancelled.
 4. Once the server deleted the data, and still signed in so nothing of the
    next guest is touched, the app removes the user's kept workouts file,
    cancels every scheduled notification, records no consent for them, resets
-   the analytics id and unsent crash reports, and marks Firestore's offline
-   copy to be cleared at the next start. Then it signs out and a new guest
-   starts at onboarding. A local leftover is logged, not reported.
+   the analytics id and unsent crash reports, and clears Firestore's offline
+   copy. Then it signs out and a new guest starts at onboarding. A local
+   leftover is logged, not reported. An offline copy that could not be cleared
+   is cleared at the next start, after 5 s at most to send what the new guest
+   entered: offline that is lost, as the deleted data must leave the device.
 - If only the sign-in is left (the function's `details.reason`), the user
   stays held on the page, which offers only a retry.
 - A function not deployed or not callable shows as not available yet, never as

@@ -7,6 +7,7 @@ import 'package:get_workout/features/subscription/presentation/subscription_summ
 import 'package:get_workout/features/subscription/presentation/subscription_text.dart';
 import 'package:get_workout/features/subscription/subscription_module.dart';
 import 'package:get_workout/l10n/app_localizations_en.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 void main() {
   final date = DateTime.utc(2027, 3, 1);
@@ -64,6 +65,25 @@ void main() {
         active(const Entitlement(isActive: true)),
         const SubscriptionLifetime(),
       );
+    });
+
+    test('only a store subscription can be managed, not Premium granted for '
+        'a time', () async {
+      await initializeDateFormatting('en');
+      Entitlement until(PurchaseStore store) =>
+          Entitlement(isActive: true, expiresAt: date, store: store);
+
+      final granted = active(until(PurchaseStore.promotional));
+      expect(granted, SubscriptionGranted(date));
+      expect(granted.canManage, isFalse);
+      expect(
+        AppLocalizationsEn().subscriptionState(granted),
+        AppLocalizationsEn().subscriptionState(SubscriptionEnds(date)),
+      );
+      for (final store in [PurchaseStore.appStore, PurchaseStore.playStore]) {
+        expect(active(until(store)).canManage, isTrue);
+      }
+      expect(active(const Entitlement(isActive: true)).canManage, isFalse);
     });
 
     test('puts a billing issue first', () {

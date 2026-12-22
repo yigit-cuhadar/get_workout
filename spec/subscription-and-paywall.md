@@ -127,14 +127,18 @@ The onboarding moment is marked before it opens, so killing the app on it must
 not let a hard-offering user in free. `appOpen` is never marked in `seenTips`.
 
 - Due at each launch, each return from background, each time the entitlement
-  turns inactive, and each time this paywall is gone without Premium (a `go`
-  from a notification tap, a redirect, a failed load that let it close).
+  turns inactive, and each time this paywall is gone without Premium (a
+  redirect, a failed load that let it close).
 - It waits until every open page is past the start, the app gate shows
   nothing, no account deletion runs and no other paywall is open.
 - Premium ends it; unknown waits. A free user's offering loads once: soft or
   failed ends it until the next due open, hard opens the paywall.
 - A pending purchase keeps it open until approved and is not remembered across
   a relaunch.
+- A tap on a notification or the lock screen waits while this paywall or the
+  onboarding one is open, closable or not, and leads on once it closed; it is
+  dropped when the user changes meanwhile, or when it leads to a page that is
+  open already, this paywall included.
 
 ## Hard paywall for paid traffic
 
@@ -192,6 +196,10 @@ RevenueCat's Customer Center, set up in its dashboard. Where it cannot show
 (fake store, error) and on Android the store's manage page opens; if that
 fails, a snackbar.
 
+- Not offered for granted Premium, told by the entitlement's store. So a
+  subscriber who was also granted Premium has no button while RevenueCat
+  reports the grant: `forge_purchases`' management URL cannot tell, as it
+  falls back to the store's general page.
 - Its cancel path offers "1 month free" through each plan's promotional offer:
   `retention_1m_free` (monthly), `retention_1m_free_yearly` (yearly). A
   claimed month arrives through the entitlement stream.

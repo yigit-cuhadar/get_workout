@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_account/forge_account.dart';
@@ -43,6 +42,7 @@ import '../features/subscription/subscription_module.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
 import 'store_capture/app_capture.dart';
+import 'tapped_pages.dart';
 import 'theme.dart';
 
 class App extends StatefulWidget {
@@ -68,10 +68,7 @@ class _AppState extends State<App> {
   late final Analytics _analytics;
   late final ScreenViews _screenViews;
 
-  /// A tapped notification or lock-screen activity, until the app is past
-  /// its start: where it leads with the open pages ([openLocations]; null:
-  /// stay).
-  Destination? Function(List<String> open)? _tapped;
+  late final TappedPages _tapped;
 
   @override
   void initState() {
@@ -108,7 +105,8 @@ class _AppState extends State<App> {
           },
     );
     _appGate = appGate.stream.listen((_) => _hardPaywall.check());
-    _router.routerDelegate.addListener(_openTapped);
+    final auth = sl<AuthCubit>();
+    _tapped = TappedPages(_router, userId: () => auth.user?.id);
     _taps = sl<NotificationTaps>().stream.listen((payload) {
       if (payload == NotificationPayloads.activeWorkout) {
         unawaited(_analytics.notificationOpen(NotificationKind.activeWorkout));
@@ -130,17 +128,18 @@ class _AppState extends State<App> {
     });
     final workout = sl<ActiveWorkoutCubit>();
     // A workout that ended itself opens its summary, once the app is past
-    // its start.
+    // its start and while there still is one.
     _selfEnded = workout.stream
         .map((state) => state.selfEnded)
         .distinct()
         .where((ended) => ended)
         .listen((_) {
-          _tapped = (open) => switch (selfEndedDestination(open)) {
-            final to? => (to: to, push: true),
-            null => null,
-          };
-          _openTapped();
+          _tapped.open(
+            (open) => switch (selfEndedDestination(open)) {
+              final to? when workout.state.selfEnded => (to: to, push: true),
+              _ => null,
+            },
+          );
         });
     _lifecycle = AppLifecycleListener(
       onResume: () {
@@ -162,13 +161,14 @@ class _AppState extends State<App> {
   /// An announcement opens the link of its [payload], if any.
   void _openNotification(NotificationTarget target, String? payload) {
     final link = NotificationPayloads.linkOf(payload);
-    _tapped = target == NotificationTarget.announcement
-        ? (open) => announcementDestination(link, _router.configuration, open)
-        : (open) => switch (notificationDestination(target, open)) {
-            final to? => (to: to, push: false),
-            null => null,
-          };
-    _openTapped();
+    _tapped.open(
+      target == NotificationTarget.announcement
+          ? (open) => announcementDestination(link, _router.configuration, open)
+          : (open) => switch (notificationDestination(target, open)) {
+              final to? => (to: to, push: false),
+              null => null,
+            },
+    );
   }
 
   /// A tap on the workout's lock-screen activity (iOS) or notification
@@ -182,34 +182,15 @@ class _AppState extends State<App> {
       );
     }
     if (!mounted) return;
-    _tapped = (open) => switch (lockScreenDestination(
-      open,
-      inProgress: workout.state.inProgress,
-    )) {
-      final to? => (to: to, push: true),
-      null => null,
-    };
-    _openTapped();
-  }
-
-  void _openTapped() {
-    final tapped = _tapped;
-    final open = openLocations(_router.routerDelegate.currentConfiguration);
-    if (tapped == null || open.isEmpty || !isPastStart(open.last)) return;
-    _tapped = null;
-    final destination = tapped(open);
-    if (destination == null) return;
-    // Never from inside the router delegate's own notification.
-    SchedulerBinding.instance
-      ..addPostFrameCallback((_) {
-        if (!mounted) return;
-        if (destination.push) {
-          unawaited(_router.push(destination.to));
-        } else {
-          _router.go(destination.to);
-        }
-      })
-      ..ensureVisualUpdate();
+    _tapped.open(
+      (open) => switch (lockScreenDestination(
+        open,
+        inProgress: workout.state.inProgress,
+      )) {
+        final to? => (to: to, push: true),
+        null => null,
+      },
+    );
   }
 
   @override
@@ -219,7 +200,7 @@ class _AppState extends State<App> {
     unawaited(_selfEnded.cancel());
     unawaited(_appGate.cancel());
     unawaited(_hardPaywall.cancel());
-    _router.routerDelegate.removeListener(_openTapped);
+    _tapped.dispose();
     _screenViews.dispose();
     _lifecycle.dispose();
     _router.dispose();

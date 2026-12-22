@@ -208,8 +208,8 @@ class _GuestCard extends StatelessWidget {
 }
 
 /// GetWorkout Premium and the user's state: opens the paywall for a free
-/// user and the store's manage page for a subscriber; nothing while the
-/// state is unknown or for Premium that does not renew.
+/// user and the store's manage page for a subscriber
+/// ([SubscriptionSummary.canManage]); nothing otherwise.
 class _SubscriptionRow extends StatelessWidget {
   const _SubscriptionRow();
 
@@ -223,8 +223,8 @@ class _SubscriptionRow extends StatelessWidget {
       SubscriptionFree() => () => context.openPaywall(
         opener: PaywallOpener.accountRow,
       ),
-      SubscriptionChecking() || SubscriptionLifetime() => null,
-      _ => context.manageSubscription,
+      _ when summary.canManage => context.manageSubscription,
+      _ => null,
     };
     return ListRow(
       title: l10n.premiumTitle,

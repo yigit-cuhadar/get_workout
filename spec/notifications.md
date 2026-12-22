@@ -47,7 +47,8 @@ pushed announcement finds `workout` first.
 A workout reminder opens Today, or stays on the workout in progress if that is
 in front. A measurement reminder opens a new measurement day unless one is
 open. An announcement opens its link, else Today. A tap that launches the app
-waits until past splash, onboarding and email verification.
+waits until past splash, onboarding and email verification, and any tap until
+the onboarding or `appOpen` paywall is closed.
 
 ## Permission
 
