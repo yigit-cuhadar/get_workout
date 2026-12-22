@@ -79,7 +79,10 @@ class WorkoutEditState extends Equatable implements EditedWorkout {
 
   /// Never: see [WorkoutEditCubit.asksEffort].
   @override
-  SetRef? get asking => null;
+  List<int> get asking => const [];
+
+  @override
+  bool get panelAsks => false;
 
   @override
   bool get askingWithRest => false;
@@ -350,7 +353,7 @@ class WorkoutEditCubit extends Cubit<WorkoutEditState>
   bool get asksEffort => false;
 
   @override
-  void emitAsking(SetRef? asking) {}
+  void emitAsking(List<int> asking, {SetRef? ticked}) {}
 
   /// Never: see [warmupSettings].
   @override

@@ -72,7 +72,8 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     this.updatingDay = false,
     this.dayUpdated = false,
     this.picked,
-    this.asking,
+    this.asking = const [],
+    this.panelAsks = false,
     this.askingWithRest = false,
     this.entryWaitsForRest = false,
     this.doneSetPicked = false,
@@ -145,7 +146,9 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
   @override
   final SetSelection? picked;
   @override
-  final SetRef? asking;
+  final List<int> asking;
+  @override
+  final bool panelAsks;
   @override
   final bool askingWithRest;
 
@@ -262,7 +265,8 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     bool? updatingDay,
     bool? dayUpdated,
     SetSelection? Function()? picked,
-    SetRef? Function()? asking,
+    List<int>? asking,
+    bool? panelAsks,
     bool? askingWithRest,
     bool? entryWaitsForRest,
     bool? doneSetPicked,
@@ -295,7 +299,8 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     updatingDay: updatingDay ?? this.updatingDay,
     dayUpdated: dayUpdated ?? this.dayUpdated,
     picked: picked != null ? picked() : this.picked,
-    asking: asking != null ? asking() : this.asking,
+    asking: asking ?? this.asking,
+    panelAsks: panelAsks ?? this.panelAsks,
     askingWithRest: askingWithRest ?? this.askingWithRest,
     entryWaitsForRest: entryWaitsForRest ?? this.entryWaitsForRest,
     doneSetPicked: doneSetPicked ?? this.doneSetPicked,
@@ -330,6 +335,7 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     dayUpdated,
     picked,
     asking,
+    panelAsks,
     askingWithRest,
     entryWaitsForRest,
     doneSetPicked,
@@ -522,6 +528,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       state.copyWith(
         weightUnit: () => settings?.weightUnit,
         warmupSteps: settings?.warmups.rampSteps ?? const [],
+        asking: asksEffort ? null : const [],
       ),
     );
   }
@@ -719,15 +726,15 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
 
   /// The workout page opened, anew after it was left: it goes on where the
   /// user left it, as what they picked stays (kept on the device, so also
-  /// after a relaunch). A question whose tick started no rest goes; one
-  /// whose tick started a rest stays.
+  /// after a relaunch). The set bar's question goes when its tick started no
+  /// rest.
   void pageOpened() {
-    final dropsQuestion = state.asking != null && !state.askingWithRest;
+    final dropsQuestion = state.panelAsks && !state.askingWithRest;
     if (state.invalidSet == null && !dropsQuestion) return;
     emit(
       state.copyWith(
         invalidSet: () => null,
-        asking: dropsQuestion ? () => null : null,
+        panelAsks: dropsQuestion ? false : null,
       ),
     );
   }
@@ -827,7 +834,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
           goalS: exercise.goal?.durationS,
         ),
         rest: () => null,
-        asking: () => null,
+        panelAsks: false,
         invalidSet: () => null,
         entryWaitsForRest: false,
       ),
@@ -1289,7 +1296,8 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       stopwatch: () =>
           state.stopwatch?.followEdit(changed, movesSets: movesSets),
       picked: select == null ? state.picked : select(changed),
-      keepQuestion: !movesSets,
+      asking: askingAfterEdit(workout, changed, state.asking),
+      panelAsks: state.panelAsks && !movesSets,
       entryWaitsForRest: started
           ? nextSet(changed, null) != null
           : rest != null && state.entryWaitsForRest,
@@ -1314,15 +1322,15 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   }
 
   /// A new pick drops the message of a set that could not be ticked and
-  /// the effort question, and shows the picked set even while resting. It
-  /// is kept, so the workout opens on it again.
+  /// shows the picked set even while resting or asked an effort. It is
+  /// kept, so the workout opens on it again.
   @override
   void emitPicked(SetSelection? picked) {
     emit(
       state.copyWith(
         picked: () => picked,
         invalidSet: () => null,
-        asking: () => null,
+        panelAsks: false,
         entryWaitsForRest: false,
         doneSetPicked:
             picked != null && !(state.workout?.hasUndoneSets ?? true),
@@ -1344,11 +1352,12 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   bool get asksEffort => _settingsCubit.state.settings.askEffort;
 
   @override
-  void emitAsking(SetRef? asking) => emit(
+  void emitAsking(List<int> asking, {SetRef? ticked}) => emit(
     state.copyWith(
-      asking: () => asking,
+      asking: asking,
+      panelAsks: ticked != null,
       askingWithRest:
-          asking != null && restStartedBy(state.rest, asking, _clock()),
+          ticked != null && restStartedBy(state.rest, ticked, _clock()),
     ),
   );
 
@@ -1595,7 +1604,8 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     Rest? Function()? rest,
     SetStopwatch? Function()? stopwatch,
     SetSelection? picked,
-    bool keepQuestion = false,
+    List<int> asking = const [],
+    bool panelAsks = false,
     bool entryWaitsForRest = false,
     bool doneSetPicked = false,
     bool? warmupsAdded,
@@ -1610,7 +1620,8 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
         stopwatch: stopwatch ?? (workout == null ? () => null : null),
         invalidSet: () => null,
         picked: () => picked,
-        asking: keepQuestion ? null : () => null,
+        asking: asking,
+        panelAsks: panelAsks,
         entryWaitsForRest: entryWaitsForRest,
         doneSetPicked: doneSetPicked,
         warmupsAdded: warmupsAdded,

@@ -305,13 +305,62 @@ void main() {
       ]),
     ]);
 
-    test('the bar asks about a done working set', () {
-      SetRef? asked(SetRef? ref) => questionSet(w, ref);
-      expect(asked((exercise: 0, set: 1)), (exercise: 0, set: 1));
-      expect(asked(null), isNull);
-      expect(asked((exercise: 0, set: 0)), isNull);
-      expect(asked((exercise: 0, set: 2)), isNull);
-      expect(asked((exercise: 3, set: 0)), isNull);
+    test('asked of the last working set once all of them are done', () {
+      final done = workout('w', [
+        exercise('squat', [
+          lift(40, 8, type: SetType.warmup, done: false),
+          lift(100, 5),
+          lift(100, 5),
+        ]),
+        exercise('bench', [lift(40, 8, type: SetType.warmup)]),
+      ]);
+      expect(questionSet(done, const [0], 0), (exercise: 0, set: 2));
+      expect(questionSet(done, const [], 0), isNull);
+      expect(questionSet(done, const [1], 1), isNull);
+      expect(questionSet(done, const [5], 5), isNull);
+      expect(questionSet(w, const [0], 0), isNull);
+    });
+
+    test('a group is rated together, once all of it is finished', () {
+      Workout group({required bool lastDone}) => workout('w', [
+        exercise('squat', [lift(100, 5)], group: 'a'),
+        // Only a warm-up: nothing to rate.
+        exercise('plank', [lift(40, 8, type: SetType.warmup)], group: 'a'),
+        exercise('bench', [
+          lift(60, 5),
+          lift(60, 5, done: lastDone),
+        ], group: 'a'),
+        exercise('row', [lift(60, 5, done: false)]),
+      ]);
+      const squat = (exercise: 0, set: 0);
+      expect(exercisesToRate(group(lastDone: false), squat), isEmpty);
+      expect(exercisesToRate(group(lastDone: true), squat), [0, 2]);
+      expect(
+        exercisesToRate(group(lastDone: true), (exercise: 1, set: 0)),
+        isEmpty,
+      );
+    });
+
+    test('exercises an edit moved are no longer asked about', () {
+      final squat = exercise('squat', [lift(100, 5)]);
+      final bench = exercise('bench', [lift(60, 5)]);
+      final row = exercise('row', [lift(60, 5)]);
+      final before = workout('w', [squat, bench]);
+      expect(
+        askingAfterEdit(before, workout('w', [squat, bench, row]), const [1]),
+        [1],
+      );
+      expect(
+        askingAfterEdit(before, workout('w', [squat, row, bench]), const [
+          0,
+          1,
+        ]),
+        [0],
+      );
+      expect(
+        askingAfterEdit(before, workout('w', [squat]), const [1]),
+        isEmpty,
+      );
     });
 
     test('the effort row is the selected set when it is done', () {

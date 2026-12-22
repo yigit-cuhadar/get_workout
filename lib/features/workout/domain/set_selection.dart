@@ -151,10 +151,47 @@ bool _rated(Workout? workout, SetRef ref) {
   return set != null && set.done && !set.isWarmup;
 }
 
-/// The set the set bar asks the effort of, in place of the selected set's
-/// values: [asking] (the working set just ticked) while it is still done.
-SetRef? questionSet(Workout? workout, SetRef? asking) =>
-    asking != null && _rated(workout, asking) ? asking : null;
+/// The exercises whose effort is asked once [ticked] was ticked done in
+/// [workout]: its own when that finished its working sets, in a superset or
+/// circuit all of the group's once every one of them is finished; none
+/// while a working set is left, and for a warm-up.
+List<int> exercisesToRate(Workout workout, SetRef ticked) {
+  if (!_rated(workout, ticked)) return const [];
+  final exercises = workout.exercises;
+  final (start, end) = groupRange(exercises, ticked.exercise);
+  final working = [
+    for (var i = start; i < end; i++)
+      if (exercises[i].sets.any((set) => !set.isWarmup)) i,
+  ];
+  return working.every((i) => _lastRated(workout, i) != null)
+      ? working
+      : const [];
+}
+
+/// The set the effort question of [exercise] is about, its last working
+/// one; null when it is not among those [asking] or a working set of it is
+/// to do again.
+SetRef? questionSet(Workout? workout, List<int> asking, int exercise) =>
+    asking.contains(exercise) ? _lastRated(workout, exercise) : null;
+
+/// The last working set of [exercise] once all of them are done, else null.
+SetRef? _lastRated(Workout? workout, int exercise) {
+  final sets = workout?.exercises.elementAtOrNull(exercise)?.sets;
+  if (sets == null || sets.any((set) => !set.isWarmup && !set.done)) {
+    return null;
+  }
+  final last = sets.lastIndexWhere((set) => !set.isWarmup);
+  return last < 0 ? null : (exercise: exercise, set: last);
+}
+
+/// The exercises still [asking] once an edit made [after] of [before]:
+/// those it left in their place.
+List<int> askingAfterEdit(Workout before, Workout after, List<int> asking) => [
+  for (final i in asking)
+    if (before.exercises.elementAtOrNull(i)?.exerciseId ==
+        after.exercises.elementAtOrNull(i)?.exerciseId)
+      i,
+];
 
 /// The set whose effort row the set bar shows under its values: the
 /// selected set when it is done and not a warm-up; never an undone set.
