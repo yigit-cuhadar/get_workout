@@ -224,11 +224,12 @@ Everything still open, each item once; an item goes when done.
   pressed after the rest's stale date changes nothing, swiped away then back
   to the app it returns, a press with the app killed applies when the app is
   opened within 4 h (`workoutIdleLimit`) and is dropped after, and (Forge
-  v0.140.0) updating from 1.1.0 during a workout leaves one activity; Manage
-  subscription opens RevenueCat's Customer Center for a subscriber (on since
-  2026-12-14), its cancel path offering the free month, and the store's page
-  where it cannot show. In the panels: Sync from RevenueCat and the refunds
-  and billing issues card.
+  v0.140.0) updating from 1.1.0 during a workout leaves one activity once the
+  app is opened; until then its buttons change nothing on the lock screen;
+  Manage subscription opens RevenueCat's Customer Center for a subscriber (on
+  since 2026-12-14), its cancel path offering the free month, and the store's
+  page where it cannot show. In the panels: Sync from RevenueCat and the
+  refunds and billing issues card.
 - **Large text beyond Today and Progress** is still unchecked screen by
   screen; the muscle rows that overlapped are fixed (Forge v0.84.0's BandBar).
   Each accessibility feature checked across the common tasks (Larger Text,

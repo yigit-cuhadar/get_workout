@@ -23,15 +23,17 @@ abstract interface class EditedWorkout {
   /// null follows the next set to do. See [EditedSelection.selection].
   SetSelection? get picked;
 
-  /// The working set just ticked without an effort, whose effort the set
-  /// bar asks (see [questionSet]) until answered, skipped or a set is
-  /// picked, with or without a rest. Another tick, unticking it or an edit
-  /// that moves sets ends it too.
-  SetRef? get asking;
+  /// The exercises whose effort is asked, answered or not: those last
+  /// finished (see [effortAsked]), until the next ones are.
+  List<int> get asking;
 
-  /// Whether the tick of [asking] started a rest, so the question shows
-  /// the rest under it and stays when the page is left; see
-  /// [restStartedBy].
+  /// Whether the set bar shows the question of [asking] in place of the
+  /// selected set: from the tick that finished them until all are answered,
+  /// a set is picked or ticked, or an edit moves sets.
+  bool get panelAsks;
+
+  /// Whether the tick that made [panelAsks] true started a rest, so the
+  /// question shows the rest under it and stays when the page is left.
   bool get askingWithRest;
 
   /// The stats of the workout's exercises that have arrived.
@@ -51,9 +53,13 @@ extension EditedSelection on EditedWorkout {
   /// What is open and selected now; see [resolveSelection].
   SetSelection? get selection => resolveSelection(workout, picked);
 
+  /// The set the effort question of [exercise] is about, null while none is
+  /// asked; see [questionSet].
+  SetRef? askedSet(int exercise) => questionSet(workout, asking, exercise);
+
   /// The set the set bar asks the effort of instead of showing the selected
-  /// set; see [questionSet].
-  SetRef? get questionRef => questionSet(workout, asking);
+  /// set: while [panelAsks], the first of [asking] not answered yet.
+  SetRef? get questionRef => panelAsks ? unratedSet(workout, asking) : null;
 
   /// The set whose effort row shows under the selected set's values; see
   /// [effortRowSet].
@@ -106,26 +112,21 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
   /// Applies [change] to the workout, when it can be edited now, with the
   /// selection [select] gives for the changed workout (unchanged without
   /// it). [movesSets] tells that sets may have moved or gone, so a
-  /// reference to one held elsewhere may no longer point at it.
+  /// reference to one held elsewhere may no longer point at it, and
+  /// [movedTo] where the exercises went when any did.
   void edit(
     Workout Function(Workout workout) change, {
     bool movesSets = false,
+    MovedTo? movedTo,
     SetSelection? Function(Workout after)? select,
   });
 
   /// Whether [edit] changes the workout now.
   bool get canEdit;
 
-  /// Emits the state with [picked] as the selection; any pick ends the
-  /// effort question ([EditedWorkout.asking]).
+  /// Emits the state with [picked] as the selection; any pick ends
+  /// [EditedWorkout.panelAsks].
   void emitPicked(SetSelection? picked);
-
-  /// Whether ticking a working set asks its effort; see
-  /// [EditedWorkout.asking].
-  bool get asksEffort;
-
-  /// Emits the state with [asking] as [EditedWorkout.asking].
-  void emitAsking(SetRef? asking);
 
   /// Notes that warm-ups were added to the workout automatically.
   void noteWarmupsAdded();
@@ -142,11 +143,6 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
 
   /// Keyed by set and drop (null for the set's own weight).
   final _retyped = RetypedWeights<(SetRef, int?)>();
-
-  /// Asks the effort of [ref], or of none.
-  void _ask(SetRef? ref) {
-    if (state.asking != ref) emitAsking(ref);
-  }
 
   void selectSet(SetRef ref) {
     if (hasSet(ref)) emitPicked(ref);
@@ -170,7 +166,7 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
     final current = state.selection;
     final room = WorkoutLimits.maxExercises - (before?.exercises.length ?? 0);
     final fresh = [
-      for (final exercise in exercises.take(room))
+      for (final exercise in exercises.take(room < 0 ? 0 : room))
         editing.exerciseFor(exercise, language),
     ];
     final settings = warmupSettings;
@@ -195,6 +191,7 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
     _editExercises(
       (list) => _has(list, index) ? grouping.removeItem(list, index) : list,
       movesSets: true,
+      movedTo: (i) => exerciseAfterRemoval(i, index),
       select: (_) => selectionAfterExerciseRemoved(current, index),
     );
   }
@@ -236,6 +233,7 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
             i == split.swapped ? kept : e,
         ],
         movesSets: true,
+        movedTo: split.movedTo,
         select: (after) => openedExercise(after, split.swapped),
       );
       return true;
@@ -274,6 +272,7 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
     _editExercises(
       (list) => grouping.moveItem(list, from, to),
       movesSets: true,
+      movedTo: (i) => exerciseAfterMove(before, i, from, to),
       select: (_) => selectionAfterExerciseMoved(before, current, from, to),
     );
   }
@@ -475,13 +474,9 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
   void setSetNote(SetRef ref, String text) =>
       _editSet(ref, (set, _) => set.copyWith(note: () => _note(text)));
 
-  /// Null clears it. Answers the effort question about [ref], once the
-  /// edit is taken.
-  void setEffort(SetRef ref, EffortStep? step) {
-    if (!canEdit) return;
-    _editSet(ref, (set, _) => set.withEffort(step));
-    if (state.asking == ref) _ask(null);
-  }
+  /// Null clears it.
+  void setEffort(SetRef ref, EffortStep? step) =>
+      _editSet(ref, (set, _) => set.withEffort(step));
 
   void addDrop(SetRef ref) => _editSet(
     ref,
@@ -535,19 +530,11 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
 
   /// Puts [toggled] (see [toggledSet]) in the place of [ref]; ticked done,
   /// the next set to do is selected, see [selectionAfterTick], else [ref].
-  /// A working set ticked done without an effort yet (one ticked again
-  /// keeps its own) is asked its effort where [asksEffort].
-  void applyToggled(SetRef ref, WorkoutSet toggled) {
-    if (!canEdit) return;
-    _replaceSet(
-      ref,
-      toggled,
-      select: (after) => toggled.done ? selectionAfterTick(after, ref) : ref,
-    );
-    final ask =
-        asksEffort && toggled.done && !toggled.isWarmup && !toggled.hasEffort;
-    _ask(ask ? ref : null);
-  }
+  void applyToggled(SetRef ref, WorkoutSet toggled) => _replaceSet(
+    ref,
+    toggled,
+    select: (after) => toggled.done ? selectionAfterTick(after, ref) : ref,
+  );
 
   void _replaceSet(
     SetRef ref,
@@ -606,12 +593,14 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
   void _editExercises(
     List<WorkoutExercise> Function(List<WorkoutExercise> list) change, {
     bool movesSets = false,
+    MovedTo? movedTo,
     SetSelection? Function(Workout after)? select,
   }) {
     if (movesSets) _retyped.clear();
     edit(
       (workout) => workout.copyWith(exercises: change(workout.exercises)),
       movesSets: movesSets,
+      movedTo: movedTo,
       select: select,
     );
   }

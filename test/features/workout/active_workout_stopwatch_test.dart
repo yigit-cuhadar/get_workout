@@ -21,6 +21,7 @@ import 'package:get_workout/features/workout/domain/workout_end_notice.dart';
 import 'package:get_workout/features/workout/domain/workout_repository.dart';
 import 'package:get_workout/features/workout/domain/workout_usecases.dart';
 import 'package:get_workout/features/workout/presentation/active_workout_cubit.dart';
+import 'package:get_workout/features/workout/presentation/workout_editor.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../auth_users.dart';
@@ -233,15 +234,20 @@ void main() {
 
     test('ends a running rest and the question that waits', () async {
       final cubit = await start([timed(plank)], [plank]);
-      cubit.setDuration(first, '30');
-      cubit.toggleDone(first);
+      cubit
+        ..addExercises([sidePlank], 'en')
+        ..setDuration(first, '30')
+        ..toggleDone(first)
+        ..setDuration(second, '30')
+        ..toggleDone(second);
       expect(cubit.state.rest, isNotNull);
-      expect(cubit.state.asking, first);
+      expect(cubit.state.questionRef, second);
 
-      cubit.startStopwatch(second);
+      cubit.startStopwatch((exercise: 1, set: 0));
 
       expect(cubit.state.rest, isNull);
-      expect(cubit.state.asking, isNull);
+      expect(cubit.state.questionRef, isNull);
+      expect(cubit.state.asking, [0]);
       expect(cubit.state.entryWaitsForRest, isFalse);
       await cubit.close();
     });
@@ -335,8 +341,7 @@ void main() {
         cubit.state.rest,
         Rest(endsAt: clock.add(const Duration(seconds: 90)), after: first),
       );
-      // The effort of the working set just logged is asked.
-      expect(cubit.state.asking, first);
+      expect(cubit.state.asking, isEmpty);
       await pumpEventQueue();
       expect(keptLocal().stopwatch, isNull);
       await cubit.close();

@@ -100,14 +100,22 @@ step again clears it.
 - Every scale stores reps in reserve 0-5 (`rpe = 10 - rir`), and Failed (last
   rep attempted, not completed) as `toFailure` with RIR 0; the mapping is in
   `effort.dart`. Smart progression and the recovery map read it.
-- The question appears right after a working set without effort is ticked in
-  the workout in progress, in place of the panel's values; never for warm-ups
-  or past-workout edits. It has no Skip and no timeout: it goes when a step,
-  another set or another exercise is picked, another set is ticked, a set is
-  unticked, an edit moves sets, or the workout finishes.
-- While the rest it started runs and a set is left, the panel is then the rest
-  countdown.
-- Reopening the workout page drops a question whose tick started no rest.
+- Asked once per exercise of the workout in progress, when none of its
+  working sets is left to do: by a tick, or once the undone ones are removed
+  or swapped to another exercise. A superset or circuit asks for all its
+  exercises after its last round. An exercise left with an undone set,
+  warm-ups and past-workout edits are never asked.
+- The answer goes to the exercise's last working set only. The other sets have
+  no effort unless rated one by one; progression and recovery take an unrated
+  set as neither easy nor hard.
+- What is asked (`asking`) lasts until the next exercise is finished, answered
+  or not, and is not kept on the device. A working set to do again in it (one
+  added or unticked) hides it until that is done; finishing a rated exercise
+  again leaves an unanswered one open.
+- The panel shows it in place of its values only until it is answered, a set
+  is picked or ticked, an edit moves sets, or the page is reopened without a
+  rest (`panelAsks`). It has no Skip and no timeout. While the rest its tick
+  started runs, the panel is the rest countdown after the answer.
 
 ## Automatic warm-up sets
 

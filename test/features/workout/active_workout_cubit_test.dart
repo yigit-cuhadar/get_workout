@@ -777,6 +777,21 @@ void main() {
         await cubit.close();
       });
 
+      test('kept with more than fit, takes no other exercise', () async {
+        final cubit = await signedIn(
+          draft: workout('w1', [
+            for (var i = 0; i <= WorkoutLimits.maxExercises; i++)
+              exercise('bench', [lift(60, 5)]),
+          ], startedAt: now),
+        );
+        expect(cubit.addExercises([squat], 'en'), isFalse);
+        expect(
+          cubit.state.workout!.exercises,
+          hasLength(WorkoutLimits.maxExercises + 1),
+        );
+        await cubit.close();
+      });
+
       test('swaps an exercise with no set done', () async {
         final cubit = await full(done: false);
         expect(cubit.swapExercise(0, plank, 'en'), isTrue);
@@ -946,94 +961,358 @@ void main() {
       return cubit;
     }
 
-    test('nothing is asked with the question turned off', () async {
-      final cubit = await withSquat(rests: false);
-      settings.add(noRest.copyWith(askEffort: false));
-      await pumpEventQueue();
+    /// A squat of two sets, then a bench of two, values entered, nothing
+    /// done; as a superset with [group].
+    Future<ActiveWorkoutCubit> twoLifts({
+      bool rests = true,
+      String? group,
+    }) async {
+      final cubit = await signedIn(
+        draft: workout('w1', [
+          for (final id in ['squat', 'bench'])
+            exercise(id, [
+              lift(60, 8, done: false),
+              lift(60, 8, done: false),
+            ], group: group),
+        ], startedAt: now),
+      );
+      if (!rests) {
+        settings.add(noRest);
+        await pumpEventQueue();
+      }
+      return cubit;
+    }
+
+    const benchFirst = (exercise: 1, set: 0);
+    const benchSecond = (exercise: 1, set: 1);
+    SetRef? asked(ActiveWorkoutCubit cubit, int exercise) =>
+        cubit.state.askedSet(exercise);
+    WorkoutSet setAt(ActiveWorkoutCubit cubit, SetRef ref) =>
+        cubit.state.workout!.exercises[ref.exercise].sets[ref.set];
+
+    test('is asked once, after the last working set', () async {
+      final cubit = await twoLifts();
       cubit.toggleDone(first);
+      expect(cubit.state.asking, isEmpty);
       expect(cubit.state.questionRef, isNull);
-      expect(cubit.state.selection, second);
+      cubit.toggleDone(second);
+      expect(asked(cubit, 0), second);
+      expect(cubit.state.questionRef, second);
+      expect(cubit.state.selection, benchFirst);
       await cubit.close();
     });
 
-    group('with a rest', () {
-      test('asks about that set while the next waits for the rest', () async {
-        final cubit = await withSquat();
-        cubit.toggleDone(first);
-        expect(cubit.state.rest?.after, first);
-        expect(cubit.state.questionRef, first);
-        expect(cubit.state.selection, second);
-        expect(cubit.state.entryWaitsForRest, isTrue);
-        await cubit.close();
-      });
+    test('is asked when the last one done is not the last in order', () async {
+      final cubit = await twoLifts();
+      cubit.toggleDone(second);
+      expect(cubit.state.asking, isEmpty);
+      cubit.toggleDone(first);
+      expect(asked(cubit, 0), second);
+      await cubit.close();
+    });
 
-      test('an answer lands on that set; the rest alone goes on', () async {
-        final cubit = await withSquat();
+    test('nothing is asked with the question turned off', () async {
+      final cubit = await twoLifts(rests: false);
+      settings.add(noRest.copyWith(askEffort: false));
+      await pumpEventQueue();
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(second);
+      expect(cubit.state.asking, isEmpty);
+      expect(cubit.state.questionRef, isNull);
+      expect(cubit.state.selection, benchFirst);
+      await cubit.close();
+    });
+
+    test('turning the question off takes back the one asked', () async {
+      final cubit = await twoLifts(rests: false);
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(second);
+      settings.add(noRest.copyWith(askEffort: false));
+      await pumpEventQueue();
+      expect(cubit.state.asking, isEmpty);
+      await cubit.close();
+    });
+
+    test('a warm-up ends no exercise', () async {
+      final cubit = await signedIn(
+        draft: workout('w1', [
+          exercise('squat', [
+            lift(20, 8, type: SetType.warmup, done: false),
+            lift(60, 8),
+          ]),
+          exercise('bench', [lift(20, 8, type: SetType.warmup, done: false)]),
+        ], startedAt: now),
+      );
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(benchFirst);
+      expect(cubit.state.asking, isEmpty);
+      await cubit.close();
+    });
+
+    test('the answer lands on the last working set alone and leaves the '
+        'question', () async {
+      final cubit = await twoLifts();
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(second)
+        ..setEffort(second, const EffortStep.reserve(2));
+      expect((setAt(cubit, first).rir, setAt(cubit, second).rir), (null, 2));
+      expect(asked(cubit, 0), second);
+      expect(cubit.state.questionRef, isNull);
+      expect(cubit.state.rest, isNotNull);
+      expect(cubit.state.entryWaitsForRest, isTrue);
+      // Clearing it does not bring the bar's question back.
+      cubit.setEffort(second, null);
+      expect(setAt(cubit, second).hasEffort, isFalse);
+      expect(cubit.state.questionRef, isNull);
+      await cubit.close();
+    });
+
+    test('it stays until the next exercise is finished', () async {
+      final cubit = await twoLifts();
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(second)
+        ..selectSet(first)
+        ..openExercise(1)
+        ..pageOpened()
+        ..toggleDone(benchFirst);
+      expect(asked(cubit, 0), second);
+      cubit.toggleDone(benchSecond);
+      expect(asked(cubit, 0), isNull);
+      expect(asked(cubit, 1), benchSecond);
+      await cubit.close();
+    });
+
+    test('a set added is asked about once it is done', () async {
+      final cubit = await twoLifts();
+      const third = (exercise: 0, set: 2);
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(second)
+        ..setEffort(second, const EffortStep.reserve(2))
+        ..addSet(0, SetType.normal);
+      expect(asked(cubit, 0), isNull);
+      cubit
+        ..setWeight(third, '60', WeightUnit.kg)
+        ..setReps(third, '8')
+        ..toggleDone(third);
+      expect(asked(cubit, 0), third);
+      expect(cubit.state.questionRef, third);
+      expect(setAt(cubit, second).rir, 2);
+      await cubit.close();
+    });
+
+    test('unticking a set hides it until that set is done again', () async {
+      final cubit = await twoLifts();
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(second)
+        ..setEffort(second, const EffortStep.reserve(1))
+        ..toggleDone(first);
+      expect(asked(cubit, 0), isNull);
+      cubit.toggleDone(first);
+      expect(asked(cubit, 0), second);
+      // Answered already, so the bar does not ask again.
+      expect(cubit.state.questionRef, isNull);
+      expect(setAt(cubit, second).rir, 1);
+      expect(cubit.state.rest?.after, first);
+      await cubit.close();
+    });
+
+    test('it follows its set and its exercise', () async {
+      final cubit = await twoLifts();
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(second)
+        ..addSet(0, SetType.warmup);
+      expect(asked(cubit, 0), (exercise: 0, set: 2));
+      expect(cubit.state.questionRef, isNull);
+      cubit.moveExercise(0, 1);
+      expect(cubit.state.asking, [1]);
+      expect(asked(cubit, 1), (exercise: 1, set: 2));
+      cubit.removeExercise(0);
+      expect(asked(cubit, 0), (exercise: 0, set: 2));
+      cubit.removeExercise(0);
+      expect(cubit.state.asking, isEmpty);
+      await cubit.close();
+    });
+
+    test('an exercise whose undone set is removed is asked, not in the '
+        'bar', () async {
+      final cubit = await twoLifts();
+      cubit
+        ..toggleDone(first)
+        ..removeSet(second);
+      expect(asked(cubit, 0), first);
+      expect(cubit.state.panelAsks, isFalse);
+      expect(cubit.state.questionRef, isNull);
+      await cubit.close();
+    });
+
+    test('one left with an undone set is not asked', () async {
+      final cubit = await twoLifts();
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(benchFirst)
+        ..toggleDone(benchSecond);
+      expect(cubit.state.asking, [1]);
+      await cubit.close();
+    });
+
+    test('a superset is asked once its last undone set or the partner that '
+        'had it is removed', () async {
+      final cubit = await twoLifts(group: 'A');
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(benchFirst)
+        ..toggleDone(second)
+        ..removeSet(benchSecond);
+      expect((asked(cubit, 0), asked(cubit, 1)), (second, benchFirst));
+      await cubit.close();
+
+      final other = await twoLifts(group: 'A');
+      other
+        ..toggleDone(benchFirst)
+        ..toggleDone(benchSecond);
+      expect(other.state.asking, isEmpty);
+      other.removeExercise(0);
+      expect(asked(other, 0), second);
+      await other.close();
+    });
+
+    test('making the last undone set a warm-up asks, not in the bar', () async {
+      final cubit = await twoLifts();
+      cubit
+        ..toggleDone(first)
+        ..setType(second, SetType.warmup);
+      expect(cubit.state.asking, [0]);
+      expect(asked(cubit, 0), second);
+      expect(cubit.state.panelAsks, isFalse);
+      await cubit.close();
+    });
+
+    test('ungrouping asks the finished exercise that waited for its '
+        'partner', () async {
+      final cubit = await twoLifts(group: 'A');
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(second);
+      expect(cubit.state.asking, isEmpty);
+      cubit.ungroup(0);
+      expect(cubit.state.asking, [0]);
+      expect(cubit.state.panelAsks, isFalse);
+      await cubit.close();
+    });
+
+    test('the done part of a swapped exercise is asked', () async {
+      final cubit = await twoLifts();
+      cubit
+        ..toggleDone(first)
+        ..swapExercise(0, plank, 'en');
+      expect(cubit.state.asking, [0]);
+      expect(asked(cubit, 0), first);
+      await cubit.close();
+
+      // In a superset it leaves the group, to before it.
+      final grouped = await twoLifts(group: 'A');
+      grouped
+        ..toggleDone(benchFirst)
+        ..swapExercise(1, plank, 'en');
+      expect(grouped.state.workout!.exercises.map((e) => e.exerciseId), [
+        'bench',
+        'squat',
+        'plank',
+      ]);
+      expect(grouped.state.asking, [0]);
+      await grouped.close();
+    });
+
+    test('correcting a rated exercise leaves the open question', () async {
+      final cubit = await twoLifts();
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(second)
+        ..setEffort(second, const EffortStep.reserve(2))
+        ..toggleDone(benchFirst)
+        ..toggleDone(benchSecond)
+        ..toggleDone(first)
+        ..toggleDone(first);
+      expect(asked(cubit, 1), benchSecond);
+      expect(asked(cubit, 0), isNull);
+      await cubit.close();
+    });
+
+    test('a superset asks for all its exercises after its last '
+        'round', () async {
+      final cubit = await twoLifts(group: 'a');
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(benchFirst)
+        ..toggleDone(second);
+      expect(cubit.state.asking, isEmpty);
+      cubit.toggleDone(benchSecond);
+      expect(asked(cubit, 0), second);
+      expect(asked(cubit, 1), benchSecond);
+      // The bar asks one after the other.
+      expect(cubit.state.questionRef, second);
+      cubit.setEffort(second, const EffortStep.reserve(3));
+      expect(cubit.state.questionRef, benchSecond);
+      cubit.setEffort(benchSecond, const EffortStep.reserve(1));
+      expect(cubit.state.questionRef, isNull);
+      expect((setAt(cubit, second).rir, setAt(cubit, benchSecond).rir), (3, 1));
+      await cubit.close();
+    });
+
+    group('in the bar', () {
+      test('it outlasts the rest, run out or skipped', () async {
+        final cubit = await twoLifts();
         cubit
           ..toggleDone(first)
-          ..setEffort(first, const EffortStep.reserve(2));
-        final sets = cubit.state.workout!.exercises[0].sets;
-        expect((sets[0].rir, sets[1].rir), (2, null));
-        expect(cubit.state.questionRef, isNull);
-        expect(cubit.state.rest, isNotNull);
-        expect(cubit.state.entryWaitsForRest, isTrue);
-        await cubit.close();
-      });
-
-      test('it outlasts the rest, run out or skipped', () async {
-        final cubit = await withSquat();
-        cubit.toggleDone(first);
+          ..toggleDone(second);
+        expect(cubit.state.rest?.after, second);
+        expect(cubit.state.askingWithRest, isTrue);
         clock = clock.add(const Duration(seconds: 91));
-        expect(cubit.state.questionRef, first);
+        expect(cubit.state.questionRef, second);
         clock = now;
         cubit.skipRest();
         expect(cubit.state.rest, isNull);
-        expect(cubit.state.questionRef, first);
-        cubit.setEffort(first, const EffortStep.reserve(2));
-        expect(cubit.state.questionRef, isNull);
+        expect(cubit.state.questionRef, second);
         await cubit.close();
       });
 
       test('picking a set ends it and shows that set at once', () async {
-        final cubit = await withSquat();
+        final cubit = await twoLifts();
         cubit
-          ..addExercises([bench], 'en')
           ..toggleDone(first)
-          ..selectSet((exercise: 1, set: 0));
+          ..toggleDone(second)
+          ..selectSet(benchSecond);
         expect(cubit.state.questionRef, isNull);
         expect(cubit.state.entryWaitsForRest, isFalse);
-        expect(cubit.state.selection, (exercise: 1, set: 0));
+        expect(cubit.state.selection, benchSecond);
         expect(cubit.state.rest, isNotNull);
         await cubit.close();
       });
 
       test('adding a set shows it at once', () async {
-        final cubit = await withSquat();
+        final cubit = await twoLifts();
         cubit
           ..toggleDone(first)
-          ..setEffort(first, const EffortStep.reserve(2))
           ..addSet(0, SetType.normal);
         expect(cubit.state.entryWaitsForRest, isFalse);
         expect(cubit.state.selection, (exercise: 0, set: 2));
         await cubit.close();
       });
 
-      test('another tick replaces it; moving sets ends it', () async {
-        final cubit = await withSquat();
+      test('another tick ends it', () async {
+        final cubit = await twoLifts();
         cubit
           ..toggleDone(first)
-          ..toggleDone(second);
-        expect(cubit.state.questionRef, second);
-        cubit.addSet(0, SetType.warmup);
-        expect(cubit.state.questionRef, isNull);
-        await cubit.close();
-      });
-
-      test('unticking the set ends it', () async {
-        final cubit = await withSquat();
-        cubit
-          ..toggleDone(first)
-          ..toggleDone(first);
+          ..toggleDone(second)
+          ..toggleDone(benchFirst);
         expect(cubit.state.questionRef, isNull);
         await cubit.close();
       });
@@ -1042,7 +1321,6 @@ void main() {
         final cubit = await withSquat();
         cubit
           ..toggleDone(first)
-          ..setEffort(first, const EffortStep.reserve(2))
           ..toggleDone(second);
         expect(cubit.state.rest, isNull);
         expect(cubit.state.selection, second);
@@ -1052,115 +1330,46 @@ void main() {
         await cubit.close();
       });
 
-      test('a set ticked again keeps its effort and is not asked', () async {
-        final cubit = await withSquat();
+      test('opening the page again drops it without a rest', () async {
+        final cubit = await twoLifts(rests: false);
         cubit
           ..toggleDone(first)
-          ..setEffort(first, const EffortStep.reserve(1))
-          ..toggleDone(first)
-          ..toggleDone(first);
-        expect(cubit.state.workout!.exercises[0].sets[0].rir, 1);
-        expect(cubit.state.rest?.after, first);
+          ..toggleDone(second);
+        expect(cubit.state.questionRef, second);
+        cubit.pageOpened();
         expect(cubit.state.questionRef, isNull);
-        expect(cubit.state.entryWaitsForRest, isTrue);
+        expect(cubit.state.selection, benchFirst);
         await cubit.close();
       });
 
-      test('it has no timeout, however long it takes', () {
-        fakeAsync((async) {
-          late ActiveWorkoutCubit cubit;
-          unawaited(withSquat().then((built) => cubit = built));
-          async.elapse(const Duration(seconds: 1));
-          cubit.toggleDone(first);
-          expect(cubit.state.askingWithRest, isTrue);
-          async.elapse(const Duration(minutes: 1));
-          clock = clock.add(const Duration(minutes: 5));
-          async.elapse(const Duration(minutes: 1));
-          expect(cubit.state.questionRef, first);
-          unawaited(cubit.close());
-          async.flushMicrotasks();
-        });
-      });
-
-      test('a rest kept from before a relaunch asks nothing', () async {
-        final draft = workout('w1', [
-          exercise('squat', [lift(100, 5), const WorkoutSet()]),
-        ]);
-        final cubit = await signedIn(
-          local: LocalWorkouts(
-            draft: draft,
-            rest: Rest(
-              endsAt: now.add(const Duration(seconds: 60)),
-              after: first,
-            ),
-          ),
-        );
-        expect(cubit.state.rest, isNotNull);
-        expect(cubit.state.questionRef, isNull);
-        expect(cubit.state.entryWaitsForRest, isFalse);
-        await cubit.close();
-      });
-
-      test('mid-round while the round before rests: the bar asks', () async {
-        final cubit = await withSquat();
+      test('opening the page again keeps it with a running rest', () async {
+        final cubit = await twoLifts();
         cubit
-          ..addExercises([bench], 'en')
-          ..linkWithNext(0)
-          // Bench has a second round too.
-          ..addSet(1, SetType.normal)
           ..toggleDone(first)
-          ..setWeight((exercise: 1, set: 0), '60', WeightUnit.kg)
-          ..setReps((exercise: 1, set: 0), '8')
-          ..toggleDone((exercise: 1, set: 0));
-        // The round's last set started the rest.
-        expect(cubit.state.rest?.after, (exercise: 1, set: 0));
-        cubit.toggleDone(second);
-        expect(cubit.state.rest?.after, (exercise: 1, set: 0));
+          ..toggleDone(second)
+          ..pageOpened();
         expect(cubit.state.questionRef, second);
         await cubit.close();
       });
     });
 
-    group('without a rest', () {
-      test('asks about that set; an answer or a pick ends it', () async {
-        final cubit = await withSquat(rests: false);
-        cubit.toggleDone(first);
-        expect(cubit.state.rest, isNull);
-        expect(cubit.state.questionRef, first);
-        expect(cubit.state.entryWaitsForRest, isFalse);
-        cubit.setEffort(first, const EffortStep.reserve(2));
-        expect(cubit.state.questionRef, isNull);
-        cubit
-          ..toggleDone(second)
-          ..selectSet(first);
-        expect(cubit.state.questionRef, isNull);
-        await cubit.close();
-      });
-
-      test('mid-round in a superset no rest starts: the bar asks', () async {
-        final cubit = await withSquat();
-        cubit
-          ..addExercises([bench], 'en')
-          ..linkWithNext(0)
-          ..toggleDone(first);
-        expect(cubit.state.rest, isNull);
-        expect(cubit.state.questionRef, first);
-        await cubit.close();
-      });
-
-      test('without a rest it has no timeout either', () {
-        fakeAsync((async) {
-          late ActiveWorkoutCubit cubit;
-          unawaited(withSquat(rests: false).then((built) => cubit = built));
-          async.elapse(const Duration(seconds: 1));
-          cubit.toggleDone(first);
-          expect(cubit.state.askingWithRest, isFalse);
-          async.elapse(const Duration(minutes: 10));
-          expect(cubit.state.questionRef, first);
-          unawaited(cubit.close());
-          async.flushMicrotasks();
-        });
-      });
+    test('a workout kept from before a relaunch asks nothing', () async {
+      final cubit = await signedIn(
+        local: LocalWorkouts(
+          draft: workout('w1', [
+            exercise('squat', [lift(100, 5)]),
+            exercise('bench', [lift(60, 8, done: false)]),
+          ]),
+          rest: Rest(
+            endsAt: now.add(const Duration(seconds: 60)),
+            after: first,
+          ),
+        ),
+      );
+      expect(cubit.state.rest, isNotNull);
+      expect(cubit.state.asking, isEmpty);
+      expect(cubit.state.entryWaitsForRest, isFalse);
+      await cubit.close();
     });
 
     test('opening the page again goes on where the user left it', () async {
@@ -1191,49 +1400,20 @@ void main() {
       await cubit.close();
     });
 
-    test('opening the page again drops a question with no rest', () async {
-      final bar = await withSquat(rests: false);
-      bar.toggleDone(first);
-      expect(bar.state.questionRef, first);
-      bar.pageOpened();
-      expect(bar.state.questionRef, isNull);
-      expect(bar.state.selection, second);
-      await bar.close();
-    });
-
-    test(
-      'a question with a running rest survives the page reopening',
-      () async {
-        final cubit = await withSquat();
-        cubit.toggleDone(first);
-        cubit.pageOpened();
-        expect(cubit.state.questionRef, first);
-        await cubit.close();
-      },
-    );
-
-    test('a warm-up is never asked about', () async {
-      final cubit = await withSquat(warmups: true);
-      cubit.toggleDone(first);
-      expect(cubit.state.workout!.exercises[0].sets[0].isWarmup, isTrue);
-      expect(cubit.state.questionRef, isNull);
+    test('an answer while finishing is refused and keeps the '
+        'question', () async {
+      final cubit = await withSquat();
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(second);
+      final finishing = cubit.finish();
+      expect(cubit.state.status, WorkoutStatus.finishing);
+      cubit.setEffort(second, const EffortStep.reserve(2));
+      expect(asked(cubit, 0), second);
+      expect(setAt(cubit, second).rir, isNull);
+      await finishing;
       await cubit.close();
     });
-
-    test(
-      'an answer while finishing is refused and keeps the question',
-      () async {
-        final cubit = await withSquat();
-        cubit.toggleDone(first);
-        final finishing = cubit.finish();
-        expect(cubit.state.status, WorkoutStatus.finishing);
-        cubit.setEffort(first, const EffortStep.reserve(2));
-        expect(cubit.state.asking, first);
-        expect(cubit.state.workout!.exercises[0].sets[0].rir, isNull);
-        await finishing;
-        await cubit.close();
-      },
-    );
 
     test('nothing is emitted once closed', () {
       fakeAsync((async) {
@@ -1908,6 +2088,15 @@ void main() {
         await cubit.finish();
         expect(cubit.state.workout!.finishedAt, end);
         expect(cubit.state.keptEnd, isNull);
+        await cubit.close();
+      });
+
+      test('keeps its end when its undone set becomes a warm-up', () async {
+        final cubit = await signedIn(local: LocalWorkouts(finished: [refused]));
+        clock = now.add(const Duration(hours: 3));
+        cubit.setType((exercise: 0, set: 1), SetType.warmup);
+        expect(cubit.state.workout!.exercises.first.sets.last, lift(100, 5));
+        expect(cubit.state.keptEnd, end);
         await cubit.close();
       });
 

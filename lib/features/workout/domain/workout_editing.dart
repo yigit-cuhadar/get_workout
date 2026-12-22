@@ -177,9 +177,11 @@ WorkoutExercise swapExercise(
 /// and its other sets go to [replacement] (as [swapExercise] fits them)
 /// right after it, one empty set when none is left. In a superset or
 /// circuit the replacement takes its place and the finished exercise
-/// leaves the group, just before it. Returns the list and where the
-/// replacement is. With no done set it is a plain [swapExercise].
-({List<WorkoutExercise> exercises, int swapped}) swapKeepingLogged(
+/// leaves the group, just before it. Returns the list, where the
+/// replacement is and where each exercise went. With no done set it is a
+/// plain [swapExercise].
+({List<WorkoutExercise> exercises, int swapped, int Function(int) movedTo})
+swapKeepingLogged(
   List<WorkoutExercise> exercises,
   int index,
   Exercise replacement,
@@ -194,6 +196,7 @@ WorkoutExercise swapExercise(
           i == index ? swapExercise(exercise, replacement, language) : exercise,
       ],
       swapped: index,
+      movedTo: (i) => i,
     );
   }
   final rest = [
@@ -225,7 +228,15 @@ WorkoutExercise swapExercise(
           moved,
           ...exercises.sublist(index + 1),
         ];
-  return (exercises: relabelGroups(list), swapped: index + 1);
+  return (
+    exercises: relabelGroups(list),
+    swapped: index + 1,
+    movedTo: (i) => i == index
+        ? start
+        : i < start
+        ? i
+        : i + 1,
+  );
 }
 
 /// [workout] finished [at], never before it started (a device clock set

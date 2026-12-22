@@ -1,4 +1,5 @@
 import '../../../core/grouping.dart';
+import 'effort.dart';
 import 'rest.dart';
 import 'workout.dart';
 
@@ -88,11 +89,18 @@ SetSelection? selectionAfterExerciseRemoved(
   SetSelection? current,
   int removed,
 ) {
-  if (current == null || current.exercise == removed) return null;
-  return current.exercise < removed
-      ? current
-      : (exercise: current.exercise - 1, set: current.set);
+  if (current == null) return null;
+  final to = exerciseAfterRemoval(current.exercise, removed);
+  return to == null ? null : (exercise: to, set: current.set);
 }
+
+/// Where exercise [index] went once the one at [removed] was removed; null
+/// for that one.
+int? exerciseAfterRemoval(int index, int removed) => index == removed
+    ? null
+    : index < removed
+    ? index
+    : index - 1;
 
 /// After the exercise at [from] of [before] was moved to [to] as
 /// [moveItem] moves it (a group moving as one): [current] where its
@@ -102,18 +110,25 @@ SetSelection? selectionAfterExerciseMoved(
   SetSelection? current,
   int from,
   int to,
-) {
-  if (current == null) return null;
-  final moved = moveItem(
-    [for (final (i, exercise) in before.indexed) _Position(i, exercise.group)],
-    from,
-    to,
-  );
-  return (
-    exercise: moved.indexWhere((p) => p.index == current.exercise),
-    set: current.set,
-  );
-}
+) => current == null
+    ? null
+    : (
+        exercise: exerciseAfterMove(before, current.exercise, from, to),
+        set: current.set,
+      );
+
+/// Where exercise [index] of [before] went once the one at [from] was moved
+/// to [to] as [moveItem] moves it.
+int exerciseAfterMove(
+  List<WorkoutExercise> before,
+  int index,
+  int from,
+  int to,
+) => moveItem(
+  [for (final (i, exercise) in before.indexed) _Position(i, exercise.group)],
+  from,
+  to,
+).indexWhere((position) => position.index == index);
 
 /// After exercises were added to [before], making [after]: the first one
 /// added opened when [before] had no set left to do, else [current].
@@ -151,10 +166,72 @@ bool _rated(Workout? workout, SetRef ref) {
   return set != null && set.done && !set.isWarmup;
 }
 
-/// The set the set bar asks the effort of, in place of the selected set's
-/// values: [asking] (the working set just ticked) while it is still done.
-SetRef? questionSet(Workout? workout, SetRef? asking) =>
-    asking != null && _rated(workout, asking) ? asking : null;
+/// Where an edit put each exercise, null for one it removed.
+typedef MovedTo = int? Function(int exercise);
+
+/// Whose effort is asked once an edit made [after] of [before], where
+/// [asking] was: the exercises it finished, by a tick or by taking away the
+/// last undone set, with renewed true; else those of [asking] that are
+/// left. An exercise is finished once none of its working sets is to do, in
+/// a superset or circuit none of the group's, which is then asked as a
+/// whole. Finishing again what is rated already leaves an open question.
+({List<int> asking, bool renewed}) effortAsked(
+  Workout before,
+  Workout after,
+  List<int> asking, {
+  MovedTo? movedTo,
+}) {
+  int? to(int exercise) => movedTo == null ? exercise : movedTo(exercise);
+  final left = [for (final i in asking) ?to(i)]..sort();
+  final finished = {
+    for (var i = 0; i < before.exercises.length; i++)
+      if (_finishedWith(before, i) == null)
+        if (to(i) case final at?) ...?_finishedWith(after, at),
+  }.toList()..sort();
+  final renewed =
+      finished.isNotEmpty &&
+      (unratedSet(after, finished) != null || unratedSet(after, left) == null);
+  return (asking: renewed ? finished : left, renewed: renewed);
+}
+
+/// The exercises of the group of [exercise] that have working sets, once
+/// all of these are done, else null.
+List<int>? _finishedWith(Workout workout, int exercise) {
+  final exercises = workout.exercises;
+  final (start, end) = groupRange(exercises, exercise);
+  final working = [
+    for (var i = start; i < end; i++)
+      if (exercises[i].sets.any((set) => !set.isWarmup)) i,
+  ];
+  return working.every((i) => _lastRated(workout, i) != null) ? working : null;
+}
+
+/// The first set asked about in [asking] that has no effort yet.
+SetRef? unratedSet(Workout? workout, List<int> asking) {
+  for (final exercise in asking) {
+    final ref = questionSet(workout, asking, exercise);
+    if (ref != null && !workout!.exercises[exercise].sets[ref.set].hasEffort) {
+      return ref;
+    }
+  }
+  return null;
+}
+
+/// The set the effort question of [exercise] is about, its last working
+/// one; null when it is not among those [asking] or a working set of it is
+/// to do again.
+SetRef? questionSet(Workout? workout, List<int> asking, int exercise) =>
+    asking.contains(exercise) ? _lastRated(workout, exercise) : null;
+
+/// The last working set of [exercise] once all of them are done, else null.
+SetRef? _lastRated(Workout? workout, int exercise) {
+  final sets = workout?.exercises.elementAtOrNull(exercise)?.sets;
+  if (sets == null || sets.any((set) => !set.isWarmup && !set.done)) {
+    return null;
+  }
+  final last = sets.lastIndexWhere((set) => !set.isWarmup);
+  return last < 0 ? null : (exercise: exercise, set: last);
+}
 
 /// The set whose effort row the set bar shows under its values: the
 /// selected set when it is done and not a warm-up; never an undone set.
