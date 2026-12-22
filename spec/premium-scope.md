@@ -51,9 +51,9 @@ measurement summary does the same.
 
 ## Plates in the workout
 
-- For barbell, EZ and trap bar exercises a one-side bar strip sits under the
-  set panel's values; it collapses to a "Plates" row. A free user sees a
-  locked "Plates per side" row. While Premium is unknown neither shows.
+- For barbell, EZ and trap bar exercises a set's options show one side of the
+  bar. A free user sees a locked "Plates per side" row. While Premium is
+  unknown neither shows.
 - Bar and plates has a "Plates in the workout" switch that hides it, the free
   row too.
 - A tap opens a plates sheet for that weight: below the bar it says so; when
@@ -124,8 +124,8 @@ muscle by state and its ready-in. `lib/features/recovery/`; the numbers are
 
 ## Timed sets
 
-Free. Duration exercises get a stopwatch in the set panel after a 3 s lead-in,
-with Pause and Stop; Stop writes the time, logs the set and starts the rest.
+Free. Duration exercises get a stopwatch, begun in the set's row after a 3 s
+lead-in, with Pause and Stop at the bottom; Stop writes the time, logs the set and starts the rest.
 
 - Unilateral: right side, a 5 s switch, left side; the shorter one is logged.
 - Stop before a second is counted logs nothing: it ends a stopwatch with no

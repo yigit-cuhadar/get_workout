@@ -16,42 +16,46 @@ import '../../settings/domain/user_settings.dart';
 import '../../settings/presentation/settings_cubit.dart';
 import '../domain/workout.dart';
 import '../domain/warmups.dart';
-import 'set_bubbles.dart';
 import '../../programs/presentation/exercise_picker_page.dart';
+import 'active_workout_cubit.dart';
+import 'effort_views.dart';
+import 'keep_in_view.dart';
 import 'progression_view.dart';
+import 'set_rows.dart';
+import 'set_typing.dart';
 import 'widgets/exercise_card.dart';
+import 'widgets/large_text.dart';
 import 'workout_editor.dart';
 import 'workout_editor_view.dart';
 import 'workout_text.dart';
 import '../../settings/presentation/app_language.dart';
 
-/// The exercises of the workout [editor] edits, as a sliver: a card for
-/// each one or each superset or circuit. Only the card of the selected set
-/// is open, showing its set bubbles; the others show each exercise's
-/// progress on one line, and tapping one opens it. [picker] is the route
-/// of the exercise picker above the page.
+/// The exercises of the workout in progress, as a sliver: a card for each
+/// one or each superset or circuit. Only the card of the selected set is
+/// open, showing its sets as rows under today's target; the others say
+/// their plan and last time, or what was done, on one line, and tapping one
+/// opens it. What was finished last asks on its card how hard it was.
+/// [picker] is the route of the exercise picker above the page.
 ///
 /// Holding an exercise's header shows every card as its one-line exercises,
 /// then drags its card (a group as one) to another place; once it is
 /// dropped the cards open as before, the selection having followed its
 /// exercise. Screen readers move a card up or down instead.
-///
-/// In the workout in progress ([running]) a group's label says its rest,
-/// the open card suggests a heavier load when last time allows it, and
-/// each exercise's menu changes its rest and warm-ups.
 class ExerciseCards extends StatefulWidget {
   const ExerciseCards({
     super.key,
     required this.state,
-    required this.editor,
+    required this.cubit,
+    required this.typing,
+    required this.places,
     required this.picker,
     required this.exerciseRoute,
-    this.running,
   });
 
-  final EditedWorkout state;
-  final WorkoutEditor<EditedWorkout> editor;
-  final RunningWorkout? running;
+  final ActiveWorkoutState state;
+  final ActiveWorkoutCubit cubit;
+  final SetTyping typing;
+  final WorkoutPlaces places;
   final String Function({required int max, required bool multiple}) picker;
 
   /// Where an exercise's detail page opens above the page.
@@ -110,7 +114,7 @@ class _ExerciseCardsState extends State<ExerciseCards> {
   Widget build(BuildContext context) => SliverReorderableList(
     itemCount: groupBlocks(widget.state.workout!.exercises).length,
     onReorderStart: (_) => _dragging = true,
-    onReorderItem: widget.editor.moveBlock,
+    onReorderItem: widget.cubit.moveBlock,
     proxyDecorator: (_, index, animation) {
       _expandWhenDropped(animation);
       // The proxy is built in the navigator's overlay, above this page's
@@ -132,10 +136,10 @@ class _ExerciseCardsState extends State<ExerciseCards> {
     final blocks = groupBlocks(exercises);
     final (start, _) = blocks[block];
     // Nothing to hold while a card moves or edits are refused.
-    final holdable = !proxy && !_collapsed && widget.editor.canEdit;
+    final holdable = !proxy && !_collapsed && widget.cubit.canEdit;
     final moves = holdable ? _moves(block, blocks.length) : null;
-    return _Card(
-      key: key,
+    final card = _Card(
+      key: proxy ? null : widget.places.card(block),
       block: block,
       form: proxy
           ? ExerciseCardForm.lifted
@@ -143,8 +147,9 @@ class _ExerciseCardsState extends State<ExerciseCards> {
           ? ExerciseCardForm.line
           : null,
       state: widget.state,
-      editor: widget.editor,
-      running: proxy ? null : widget.running,
+      cubit: widget.cubit,
+      typing: widget.typing,
+      places: widget.places,
       picker: widget.picker,
       exerciseRoute: widget.exerciseRoute,
       wrapLine: (item, line) {
@@ -168,6 +173,7 @@ class _ExerciseCardsState extends State<ExerciseCards> {
             : wrapped;
       },
     );
+    return KeyedSubtree(key: key, child: card);
   }
 
   Map<CustomSemanticsAction, VoidCallback> _moves(int block, int count) {
@@ -175,10 +181,10 @@ class _ExerciseCardsState extends State<ExerciseCards> {
     return {
       if (block > 0)
         CustomSemanticsAction(label: labels.reorderItemUp): () =>
-            widget.editor.moveBlock(block, block - 1),
+            widget.cubit.moveBlock(block, block - 1),
       if (block < count - 1)
         CustomSemanticsAction(label: labels.reorderItemDown): () =>
-            widget.editor.moveBlock(block, block + 1),
+            widget.cubit.moveBlock(block, block + 1),
     };
   }
 
@@ -382,8 +388,9 @@ class _Card extends StatelessWidget {
     required this.block,
     required this.form,
     required this.state,
-    required this.editor,
-    required this.running,
+    required this.cubit,
+    required this.typing,
+    required this.places,
     required this.picker,
     required this.exerciseRoute,
     required this.wrapLine,
@@ -391,9 +398,10 @@ class _Card extends StatelessWidget {
 
   final int block;
   final ExerciseCardForm? form;
-  final EditedWorkout state;
-  final WorkoutEditor<EditedWorkout> editor;
-  final RunningWorkout? running;
+  final ActiveWorkoutState state;
+  final ActiveWorkoutCubit cubit;
+  final SetTyping typing;
+  final WorkoutPlaces places;
   final String Function({required int max, required bool multiple}) picker;
   final String Function(String id) exerciseRoute;
   final Widget Function(int item, Widget line) wrapLine;
@@ -417,44 +425,63 @@ class _Card extends StatelessWidget {
     final group = grouped
         ? l10n.groupLabel(exercises[start].group!, end - start)
         : null;
-    final roundRest = group == null ? null : running?.roundRestS(start);
-    // The exercise whose load it suggests: the card's, or the selected one
-    // of an open group.
-    final suggested = open ? (grouped ? selected : start) : null;
-    final progression = suggested == null
-        ? null
-        : running?.progressionCard(suggested);
+    final roundRest = group == null || !open ? null : cubit.roundRestS(start);
     return Padding(
       padding: const EdgeInsets.all(Gap.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Gap.sm,
-        children: [
-          ExerciseCard(
-            form: form,
-            optionsLabel: l10n.programItemActions,
-            group: roundRest == null
-                ? group
-                : l10n.workoutGroupRest(
-                    group!,
-                    l10n.elapsedText(Duration(seconds: roundRest)),
-                  ),
-            wrapLine: wrapLine,
-            items: [
-              for (var i = start; i < end; i++)
-                _item(context, i, open: open, grouped: grouped, unit: unit),
-            ],
-          ),
-          if (progression != null)
-            ProgressionView(
-              card: progression,
-              exercise: exercises[suggested!],
-              index: suggested,
-              running: running!,
-              unit: unit,
-            ),
+      child: ExerciseCard(
+        form: form,
+        optionsLabel: l10n.programItemActions,
+        group: roundRest == null
+            ? group
+            : l10n.workoutGroupRest(
+                group!,
+                l10n.elapsedText(Duration(seconds: roundRest)),
+              ),
+        wrapLine: wrapLine,
+        rows: open
+            ? _rows(start, end, grouped ? selected! : start, unit)
+            : null,
+        effort: FinishedEffort.asked(state, start, end)
+            ? FinishedEffort(state: state, cubit: cubit, start: start, end: end)
+            : null,
+        items: [
+          for (var i = start; i < end; i++)
+            _item(context, i, open: open, grouped: grouped, unit: unit),
         ],
       ),
+    );
+  }
+
+  /// The sets from exercise [start] to before [end], under today's target
+  /// of [suggested]: the card's exercise, or the selected one of a group.
+  Widget _rows(int start, int end, int suggested, WeightUnit unit) {
+    final progression = cubit.progressionCard(suggested);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (progression != null)
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 14,
+              vertical: Gap.xs,
+            ),
+            child: ProgressionView(
+              card: progression,
+              exercise: state.workout!.exercises[suggested],
+              index: suggested,
+              running: cubit,
+              unit: unit,
+            ),
+          ),
+        SetRows(
+          state: state,
+          cubit: cubit,
+          typing: typing,
+          places: places,
+          start: start,
+          end: end,
+        ),
+      ],
     );
   }
 
@@ -470,6 +497,7 @@ class _Card extends StatelessWidget {
     final exercise = exercises[index];
     final total = exercise.sets.length;
     final done = exercise.doneSets.length;
+    final known = state.stats.containsKey(exercise.exerciseId);
     final last = state.stats[exercise.exerciseId]?.last;
     return ExerciseCardItem(
       name: exercise.name,
@@ -477,29 +505,34 @@ class _Card extends StatelessWidget {
       progress: total == 0 ? 0 : done / total,
       allDone: total > 0 && done == total,
       letter: grouped ? groupItemLabel(exercises, index) : null,
-      details: open
-          ? [
-              ?l10n.goalText(exercise, unit),
-              if (last != null)
-                l10n.lastSessionText(last, exercise.loggingType, unit),
-              ?exercise.note,
-            ]
-          : const [],
-      sets: open ? setBubbles(context, index, state, editor) : null,
-      // Only in the workout in progress (Design › HA4).
-      openAction: open && running != null
+      current: grouped && state.openSet?.exercise == index,
+      summary: open
+          ? null
+          : l10n.closedCardText(exercise, last, unit, known: known),
+      details: !open
+          ? const []
+          : grouped
+          ? [?l10n.goalText(exercise, unit), ?exercise.note]
+          : l10n.openCardLines(
+              exercise,
+              last,
+              unit,
+              known: known,
+              apart: isLargeText(context),
+            ),
+      openAction: open
           ? ExerciseMotionButton(
               key: ValueKey(exercise.exerciseId),
               exerciseId: exercise.exerciseId,
               detailRoute: exerciseRoute(exercise.exerciseId),
             )
           : null,
-      onTap: !open || grouped ? () => editor.openExercise(index) : null,
+      onTap: !open || grouped ? () => cubit.openExercise(index) : null,
       onOptions: (button) => ExerciseMenu(
         index: index,
         state: state,
-        editor: editor,
-        running: running,
+        editor: cubit,
+        running: cubit,
         picker: picker,
         exerciseRoute: exerciseRoute,
       ).show(button),

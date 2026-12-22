@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/features/programs/domain/active_program.dart';
@@ -6,8 +5,8 @@ import 'package:get_workout/features/programs/domain/program.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_workout/features/workout/presentation/active_workout_cubit.dart';
-import 'package:get_workout/features/workout/presentation/widgets/effort_question.dart';
-import 'package:get_workout/features/workout/presentation/widgets/rest_panel.dart';
+import 'package:get_workout/features/workout/presentation/effort_views.dart';
+import 'package:get_workout/features/workout/presentation/widgets/workout_bottom_bar.dart';
 import 'package:get_workout/features/workout/presentation/workout_page.dart';
 
 import '../features/programs/fixtures.dart';
@@ -54,32 +53,12 @@ void main() {
     return world;
   }
 
-  /// Types [value] into the set panel's field whose unit is [unit], as a
-  /// tap on its value opens it for typing.
-  Future<void> enterValue(
-    WidgetTester tester,
-    String unit,
-    String value,
-  ) async {
-    final field = find.widgetWithText(StepperField, unit);
-    await tester.tap(find.descendant(of: field, matching: find.text(unit)));
-    await tester.pump();
-    await tester.enterText(
-      find.descendant(of: field, matching: find.byType(TextField)),
-      value,
-    );
-    await tester.pump();
+  /// Enters and logs the open set.
+  Future<void> log(WidgetTester tester, String kg, String reps) async {
+    await typeInBox(tester, 0, kg);
+    await typeInBox(tester, 1, reps);
+    await tapOn(tester, logCheck());
   }
-
-  /// Answers the effort question an exercise's last working set asks; it
-  /// has no Skip.
-  Future<void> answerEffort(WidgetTester tester) => tapOn(
-    tester,
-    find.descendant(
-      of: find.byType(EffortQuestion),
-      matching: find.text('Moderate'),
-    ),
-  );
 
   testWidgets('the first Start asks about rest alerts before the workout', (
     tester,
@@ -111,9 +90,7 @@ void main() {
     expect(find.byType(WorkoutPage), findsOneWidget);
 
     // Asked once on this device: the log never asks.
-    await enterValue(tester, 'kg', '100');
-    await enterValue(tester, 'reps', '5');
-    await tapText(tester, 'Log set');
+    await log(tester, '100', '5');
     expect(find.text('Get alerts when rest ends?'), findsNothing);
 
     await app.stop(tester);
@@ -158,10 +135,8 @@ void main() {
     final app = world(restTimer: false);
     await app.start(tester);
     await tapText(tester, 'Start Lower');
-    await enterValue(tester, 'kg', '100');
-    await enterValue(tester, 'reps', '5');
     app.now = flowStart.add(const Duration(minutes: 20));
-    await tapText(tester, 'Log set');
+    await log(tester, '100', '5');
     expect(app.endNotice.scheduled?.title, 'Ended ${'Upper Lower · Lower'}');
 
     app.now = flowStart.add(const Duration(hours: 5));
@@ -191,12 +166,10 @@ void main() {
     expect(find.byType(WorkoutPage), findsOneWidget);
     expect(find.text('Back Squat'), findsWidgets);
 
-    await enterValue(tester, 'kg', '100');
-    await enterValue(tester, 'reps', '5');
-    await tapText(tester, 'Log set');
+    await log(tester, '100', '5');
     // A set is left, so no effort is asked yet.
-    expect(find.byType(EffortQuestion), findsNothing);
-    expect(find.byType(RestPanel), findsOneWidget);
+    expect(find.byType(FinishedEffort), findsNothing);
+    expect(find.byType(RestBar), findsOneWidget);
 
     app.now = flowStart.add(const Duration(minutes: 40));
     await tapText(tester, 'Finish');
@@ -227,12 +200,10 @@ void main() {
     await app.start(tester);
 
     await tapText(tester, 'Start Lower');
-    await enterValue(tester, 'kg', '100');
-    await enterValue(tester, 'reps', '5');
-    await tapText(tester, 'Log set');
+    await log(tester, '100', '5');
 
-    expect(find.byType(RestPanel), findsNothing);
-    expect(find.text('Log set'), findsOneWidget);
+    expect(find.byType(RestBar), findsNothing);
+    expect(logCheck(), findsOneWidget);
 
     await app.stop(tester);
   });
@@ -260,9 +231,7 @@ void main() {
     final app = world();
     await app.start(tester);
     await tapText(tester, 'Start Lower');
-    await enterValue(tester, 'kg', '100');
-    await enterValue(tester, 'reps', '5');
-    await tapText(tester, 'Log set');
+    await log(tester, '100', '5');
 
     await tapOn(tester, find.bySemanticsLabel('Workout options'));
     await tapText(tester, 'Discard workout');
@@ -289,10 +258,15 @@ void main() {
     await tapOn(tester, find.widgetWithText(ForgeButton, 'Add exercises'));
     await tapText(tester, 'Bench Press');
     await tapText(tester, 'Add 1 exercise');
-    await enterValue(tester, 'kg', '60');
-    await enterValue(tester, 'reps', '8');
-    await tapText(tester, 'Log set');
-    await answerEffort(tester);
+    await log(tester, '60', '8');
+    // Its exercise is done, so its effort is asked on the card.
+    await tapOn(
+      tester,
+      find.descendant(
+        of: find.byType(FinishedEffort),
+        matching: find.text('Moderate'),
+      ),
+    );
     await tapText(tester, 'Finish');
 
     // Every set done: nothing to confirm.

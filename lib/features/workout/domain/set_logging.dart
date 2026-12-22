@@ -194,17 +194,21 @@ WorkoutSet? completeSet(
   LoggingType type,
   SetValues suggestion,
 ) {
-  final filled = set.copyWith(
-    weightKg: () =>
-        type.logsWeight ? set.weightKg ?? suggestion.weightKg : set.weightKg,
-    reps: () => type.logsReps ? set.reps ?? suggestion.reps : set.reps,
-    durationS: () => type.isDurationBased
-        ? set.durationS ?? suggestion.durationS
-        : set.durationS,
-    done: true,
-  );
+  final filled = filledSet(set, type, suggestion).copyWith(done: true);
   return validateSet(filled, type).isEmpty ? filled : null;
 }
+
+/// [set] with its empty values taken from [suggestion], as far as [type]
+/// records them; [validateSet] of it tells what keeps it from being ticked.
+WorkoutSet filledSet(WorkoutSet set, LoggingType type, SetValues suggestion) =>
+    set.copyWith(
+      weightKg: () =>
+          type.logsWeight ? set.weightKg ?? suggestion.weightKg : set.weightKg,
+      reps: () => type.logsReps ? set.reps ?? suggestion.reps : set.reps,
+      durationS: () => type.isDurationBased
+          ? set.durationS ?? suggestion.durationS
+          : set.durationS,
+    );
 
 /// A stepper's [steps] (−1 or +1) applied to a lifted weight of [kg], or
 /// of [hint] while it is empty, else of none: moved by its unit's

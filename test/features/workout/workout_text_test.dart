@@ -7,6 +7,7 @@ import 'package:get_workout/features/programs/presentation/program_text.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/workout/domain/effort.dart';
 import 'package:get_workout/features/workout/domain/exercise_stats.dart';
+import 'package:get_workout/features/workout/domain/set_logging.dart';
 import 'package:get_workout/features/workout/domain/set_stopwatch.dart';
 import 'package:get_workout/features/workout/domain/workout.dart';
 import 'package:get_workout/features/workout/domain/workout_lock_screen.dart';
@@ -584,6 +585,158 @@ void main() {
     test('volume keeps its own formatting', () {
       expect(l10n.weightText(kg80, lb), '176.4 lb');
       expect(l10n.weightText(kg80, lb), '176.4 lb');
+    });
+  });
+
+  group('the workout page', () {
+    const kg = WeightUnit.kg;
+    const none = (weightKg: null, reps: null, durationS: null);
+    final last = LastSession(
+      date: DateTime(2026, 12, 7),
+      workoutId: 'before',
+      sets: [lift(72.5, 8), lift(70, 8)],
+    );
+    final bench = exercise('Bench', [
+      lift(40, 8, type: SetType.warmup),
+      lift(85, 8),
+      lift(82.5, 7),
+    ]).copyWith(goal: () => item('Bench', sets: 4, repMin: 6, repMax: 8));
+
+    test('a set in a row has no unit, an added load its sign', () {
+      expect(
+        l10n.setRowText(lift(82.5, 7), LoggingType.weightReps, kg),
+        '82.5 × 7',
+      );
+      expect(
+        l10n.setRowText(lift(5, 7), LoggingType.weightedBodyweight, kg),
+        '+5 × 7',
+      );
+      expect(
+        l10n.setRowText(lift(0, 7), LoggingType.weightedBodyweight, kg),
+        '7',
+      );
+      expect(
+        l10n.setRowText(
+          const WorkoutSet(durationS: 45),
+          LoggingType.duration,
+          kg,
+        ),
+        '45 s',
+      );
+    });
+
+    test('a set and last time read weight first right to left', () {
+      final ar = lookupAppLocalizations(const Locale('ar'));
+      expect(
+        ar.setRowText(lift(85, 7), LoggingType.weightReps, kg),
+        '\u206685 × 7\u2069',
+      );
+      expect(
+        ar.lastTimeStacked(bench, 1, lift(85, 7), kg),
+        contains('\u206685 × 7\u2069'),
+      );
+    });
+
+    test('the open card says the goal and the day of the last time', () {
+      List<String> lines(LastSession? last, {bool known = true}) =>
+          l10n.openCardLines(bench, last, kg, known: known, apart: false);
+      expect(lines(last), ['Goal: 4 × 6–8 · last time Mon, Dec 7']);
+      expect(lines(null), ['Goal: 4 × 6–8']);
+      expect(l10n.openCardLines(bench, last, kg, known: true, apart: true), [
+        'Goal: 4 × 6–8',
+        'Last time Mon, Dec 7',
+      ]);
+      final free = bench.copyWith(goal: () => null, note: () => 'Slow');
+      expect(l10n.openCardLines(free, null, kg, known: true, apart: false), [
+        'First time',
+        'Slow',
+      ]);
+      expect(l10n.openCardLines(free, null, kg, known: false, apart: false), [
+        'Slow',
+      ]);
+    });
+
+    test('a closed card says its plan, once done its working sets', () {
+      final open = bench.copyWith(sets: [lift(85, 8), const WorkoutSet()]);
+      String? line(LastSession? last, {bool known = true}) =>
+          l10n.closedCardText(open, last, kg, known: known);
+      expect(line(last), '4 × 6–8 · last 72.5 kg × 8');
+      expect(line(null), '4 × 6–8 · first time');
+      expect(line(null, known: false), '4 × 6–8');
+      expect(
+        l10n.closedCardText(bench, last, kg, known: true),
+        '85 × 8 · 82.5 × 7',
+      );
+    });
+
+    test('last time beside a set', () {
+      expect(l10n.lastTimeColumn(bench, 0, lift(40, 8), kg), 'Warm-up');
+      expect(l10n.lastTimeColumn(bench, 1, null, kg), '—');
+      expect(l10n.lastTimeColumn(bench, 1, lift(80, 7), kg), '80 × 7');
+      expect(l10n.lastTimeStacked(bench, 0, lift(40, 8), kg), 'Warm-up');
+      expect(l10n.lastTimeStacked(bench, 1, null, kg), '—');
+      expect(l10n.lastTimeStacked(bench, 1, lift(80, 7), kg), 'Last 80 × 7');
+    });
+
+    test('the rest bar names the set, the round or the exercise next', () {
+      final session = workout('w', [
+        bench,
+        exercise('Curl', [lift(14, 11), const WorkoutSet()], group: 'A'),
+        exercise('Row', [lift(35, 8), const WorkoutSet()], group: 'A'),
+      ]);
+      ({String title, String values}) next(
+        SetRef? next,
+        SetRef? after, [
+        SetValues values = none,
+      ]) => l10n.restBarText(session, next, after, (_) => values, kg);
+      expect(next((exercise: 0, set: 2), (exercise: 0, set: 1)), (
+        title: 'Next: set 2',
+        values: '82.5 kg × 7',
+      ));
+      expect(
+        next((exercise: 1, set: 1), (exercise: 2, set: 0), (
+          weightKg: 14,
+          reps: 11,
+          durationS: null,
+        )),
+        (title: 'Next: round 2', values: 'A1 · 14 kg × 11'),
+      );
+      expect(next((exercise: 1, set: 0), (exercise: 0, set: 2)), (
+        title: 'Next: Curl',
+        values: 'A1 · 14 kg × 11',
+      ));
+      // After a restart the set the rest followed may be unknown.
+      expect(next((exercise: 0, set: 1), null).title, 'Next: Bench');
+      expect(next((exercise: 2, set: 1), (exercise: 1, set: 1)), (
+        title: 'Next: round 2',
+        values: 'A2',
+      ));
+      expect(next(null, null), (title: 'All sets done', values: ''));
+    });
+
+    test('the stopwatch bar names its set and goal', () {
+      final plank = exercise('Plank', const [
+        WorkoutSet(),
+        WorkoutSet(),
+      ], type: LoggingType.duration);
+      expect(l10n.stopwatchBarText(plank, 1), 'Plank · set 2');
+      expect(
+        l10n.stopwatchBarText(
+          plank.copyWith(goal: () => item('Plank', durationS: 45)),
+          1,
+        ),
+        'Plank · set 2 · goal 45 s',
+      );
+    });
+
+    test('an effort chip says the reps left', () {
+      expect(
+        [
+          for (final step in EffortScale.byFeel.steps)
+            l10n.effortChipMeaning(step, EffortScale.byFeel),
+        ],
+        ['4+ left', '2–3 left', '1 left', '0 left', 'missed'],
+      );
     });
   });
 

@@ -81,6 +81,7 @@ import 'package:get_workout/features/workout/domain/workout_usecases.dart';
 import 'package:get_workout/features/workout/presentation/active_workout_cubit.dart';
 import 'package:get_workout/features/workout/presentation/rest_timer_cubit.dart';
 import 'package:get_workout/features/workout/presentation/stopwatch_cubit.dart';
+import 'package:get_workout/features/workout/presentation/widgets/value_box.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
@@ -920,6 +921,25 @@ Future<void> tapOn(WidgetTester tester, Finder finder) async {
   await tester.tap(finder);
   await settle(tester);
 }
+
+/// The open set's boxes on the workout page, as `kg`, reps or seconds, then
+/// its drops'.
+Finder openBoxes() => find.byType(ValueBox);
+
+/// Types [value] into the box of [openBoxes] at [index].
+Future<void> typeInBox(WidgetTester tester, int index, String value) async {
+  final box = openBoxes().at(index);
+  await tester.tap(box);
+  await tester.pump();
+  await tester.enterText(
+    find.descendant(of: box, matching: find.byType(TextField)),
+    value,
+  );
+  await tester.pump();
+}
+
+/// The check of the open set.
+Finder logCheck() => find.bySemanticsLabel(RegExp('^Log set, '));
 
 /// [text] in the dialog in front.
 Finder inDialog(String text) =>

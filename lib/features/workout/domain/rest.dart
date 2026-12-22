@@ -213,6 +213,11 @@ int groupRounds(List<WorkoutExercise> exercises, int index) {
   return rounds;
 }
 
+/// The position of [exercise]'s set in [round] of its superset or circuit,
+/// from 0; null once it has none left.
+int? workingSet(WorkoutExercise exercise, int round) =>
+    _working(exercise).elementAtOrNull(round);
+
 /// The positions of [exercise]'s working (non-warm-up) sets.
 List<int> _working(WorkoutExercise exercise) => [
   for (final (j, set) in exercise.sets.indexed)

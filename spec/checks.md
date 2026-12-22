@@ -1,0 +1,58 @@
+# Checks left
+
+What no one has seen work yet, by where it can be checked. Delete a line once
+it passes; a failure becomes an item under `SPEC.md` › Open.
+
+## The workout page as rows, on the simulator and the emulator
+
+Against the last section of `design/canvas/workout-rows.html`. The software
+keyboard on, a program day with warm-ups, exercises done before and one never
+done.
+
+**A set, start to finish**
+- The check on the open row logs its faded values; the row under it opens and
+  the rest bar comes up. A quick double tap logs one set.
+- A tap on a weight opens the number pad with the step bar over it and the row
+  in view above both. − and + change the box, "Reps ›" and "‹ kg" move the
+  typing without the pad closing, Log logs and closes it.
+- A tap on a value of a closed row opens that row and the pad in one go.
+- The decimal key of the region's pad types a decimal.
+- A done row: "Not done" unticks it and keeps its values, its rest ends. A
+  value corrected with Done returns to the set to do while the rest runs on;
+  the box emptied and left shows the old value and the set stays done.
+- The check of the first-time exercise without a weight: the message, the red
+  box and the pad open in it.
+- The options from the number, on an open, a closed and a done row: plates,
+  effort (done), kind, note, remove. The note field stays above the keyboard;
+  closing the sheet does not bring the number pad back.
+- After an exercise's last set its card closes at the top with the effort
+  question and the next opens under it; the answer moves nothing.
+- A scroll away from the open row stays when the rest bar goes; minimize and
+  reopen keeps the place.
+- Holding an exercise's header reorders the cards, the open one included.
+
+**Other sets**
+- A superset with warm-ups: the order A1, A2, round by round, the filled
+  letter, the rest only after a round, "Next: round 2", both effort questions
+  at the end.
+- A drop set: a drop added, typed, stepped and removed; one check logs all.
+- A timed set: Start, the row and the bar count together, Pause, Resume, Stop;
+  Stop on a weighted timed set without a weight opens the pad in the weight.
+
+**With the rest of the app**
+- The lock screen's −15 s, +15 s and Skip during a rest move the rest bar and
+  the step bar's time.
+- A workout begun in the version before, some sets done and a rest running,
+  goes on after the update at the same set.
+- A finished workout the server refused opens again: its header shows the time
+  it took, and it can be corrected and finished.
+
+**Languages and text size**
+- Text at 1.5, 2 and 3 times: last time under the values, the bars on two
+  lines, the open row whole above the keyboard.
+- German: the rest bar's next exercise, the step bar and the effort chips are
+  readable. Finnish: the same.
+- Arabic: rows run right to left, "85 × 7" does not read "7 × 85"; Arabic
+  digits typed or pasted are taken.
+- VoiceOver on a row: which set, done or not, "suggested" for a faded value,
+  which drop; Log and the boxes work.

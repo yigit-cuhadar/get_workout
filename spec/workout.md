@@ -60,8 +60,13 @@ confirmed, and exercises whose stats need rebuilding.
   the first that has it: this workout's previous done set of the same type and
   exercise, the same working set last time, the program target. A warm-up only
   follows the warm-up before it.
-- A done set edited to something invalid is unticked. A weighted or assisted
-  bodyweight set without a weight gets none added.
+- Typing never unticks a done set: an empty box, or a value it could not have
+  been done with, leaves the stored one, which shows again when the typing
+  ends. Any other edit that leaves a done set invalid does. A weighted or
+  assisted bodyweight set without a weight gets none added.
+- The boxes take only what reads as a number: any of the languages' digits,
+  "," or "." before the decimals, thousands apart, six digits at most. A value
+  out of range is ringed when the set is logged, not while typing.
 - Implausible weight: more than double the reference asks first. The reference
   is the closest earlier done set in this workout of the same type and
   exercise with a weight, so a working set is never held against a warm-up,
@@ -70,9 +75,27 @@ confirmed, and exercises whose stats need rebuilding.
 
 ## Workout screen
 
-Shared by the workout in progress and by editing a stored or past workout. One
-card per exercise or group; only the selected set's card is open. The exercise
-page opens above the workout, so back returns to it as it was.
+The workout in progress only; a stored or past one is edited in a table
+(`spec/history-and-editing.md`). One card per exercise or group; only the
+selected set's card is open, its sets as rows, a group's round by round after
+its warm-ups. The exercise page opens above the workout, so back returns to it
+as it was.
+
+- One row is open (`ActiveWorkoutState.openSet`): the selected set, or none
+  once the last set is ticked, until a done one is picked. Only its check
+  logs; a tap on another row opens that one. For half a second after a set was
+  logged taps do nothing (`TapPause`), so a double tap logs one set.
+- A refused log opens the keyboard in the first value missing or out of range.
+  "Done" over the keyboard, on a done set, goes back to the set to do.
+- The bottom shows one thing: the step bar while typing, else the stopwatch,
+  the rest, Finish workout once every set is done, nothing.
+- Each second of a rest or a stopwatch rebuilds only the bottom and the row
+  being timed.
+- The open row stays in view as another opens and as the keyboard or a bar
+  takes room, unless the user scrolled away (`KeepInView`); every card is laid
+  out, so any can be scrolled to.
+- The set's options stay with their set when a change of kind moves it, and
+  close when the set or the workout goes.
 
 - Reordering: holding an exercise header collapses all cards; a group moves as
   one and is never split or dropped inside another. Not while edits are
@@ -112,10 +135,9 @@ step again clears it.
   or not, and is not kept on the device. A working set to do again in it (one
   added or unticked) hides it until that is done; finishing a rated exercise
   again leaves an unanswered one open.
-- The panel shows it in place of its values only until it is answered, a set
-  is picked or ticked, an edit moves sets, or the page is reopened without a
-  rest (`panelAsks`). It has no Skip and no timeout. While the rest its tick
-  started runs, the panel is the rest countdown after the answer.
+- It stands on the finished exercise's card, closed or open, and stays after
+  the answer. It has no Skip and no timeout. Any other done working set is
+  rated in its options.
 
 ## Automatic warm-up sets
 

@@ -191,6 +191,192 @@ extension WorkoutText on AppLocalizations {
     return ltrFigure('${weightField(kg, unit)} × $work');
   }
 
+  /// [set] as the rows of the workout page say it, e.g. `82.5 × 7`,
+  /// `+5 × 7` with a load added to the body, `45 s`: the weight in [unit]
+  /// without the unit, in the language's digits as in their boxes.
+  String setRowText(WorkoutSet set, LoggingType type, WeightUnit unit) {
+    final kg = set.weightKg;
+    final work = setText(
+      WorkoutSet(reps: set.reps, durationS: set.durationS),
+      type,
+      unit,
+    );
+    if (!type.logsWeight || kg == null || kg == 0) return work;
+    final weight = (NumberFormat.decimalPattern(
+      localeName,
+    )..maximumFractionDigits = 2).format(unit.shownFromKg(kg));
+    final sign = type == LoggingType.weightedBodyweight ? '+' : '';
+    return ltrFigure('$sign$weight × $work');
+  }
+
+  /// The lines of [exercise]'s open card: its goal and the day of its [last]
+  /// time, on one line unless [apart], then its note. What of it is not
+  /// known yet ([known]) is left out.
+  List<String> openCardLines(
+    WorkoutExercise exercise,
+    LastSession? last,
+    WeightUnit unit, {
+    required bool known,
+    required bool apart,
+  }) {
+    final goal = goalText(exercise, unit);
+    final time = last != null
+        ? workoutLastOn(DateFormat.MMMEd(localeName).format(last.date))
+        : known && goal == null
+        ? workoutFirstTime
+        : null;
+    final parts = [?goal, ?time];
+    return [
+      if (apart)
+        for (final part in parts) _sentence(part)
+      else if (parts.isNotEmpty)
+        _sentence(parts.join(partSeparator)),
+      ?exercise.note,
+    ];
+  }
+
+  /// The line of [exercise]'s closed card: once every set is done its
+  /// working sets, `85 × 8 · 85 × 7`; before that its plan and the best of
+  /// its [last] time, `4 × 6–8 · last 72.5 kg × 8`, or that this is the
+  /// first. Null while there is nothing to say or it is not [known] yet.
+  String? closedCardText(
+    WorkoutExercise exercise,
+    LastSession? last,
+    WeightUnit unit, {
+    required bool known,
+  }) {
+    final type = exercise.loggingType;
+    final sets = exercise.sets;
+    if (sets.isNotEmpty && sets.every((set) => set.done)) {
+      final working = sets.where((set) => !set.isWarmup);
+      return [
+        for (final set in working.isEmpty ? sets : working)
+          setRowText(set, type, unit),
+      ].join(partSeparator);
+    }
+    final goal = exercise.goal;
+    final best = last == null ? null : bestSet(last.sets, type);
+    final parts = [
+      if (goal != null) itemSummary(goal, unit),
+      if (best != null)
+        workoutLastValues(setWithUnitText(best, type, unit))
+      else if (known && last == null)
+        workoutFirstTime,
+    ];
+    return parts.isEmpty ? null : _sentence(parts.join(partSeparator));
+  }
+
+  String _sentence(String text) => toBeginningOfSentenceCase(text, localeName);
+
+  /// Last time beside set [index] of [exercise], where it was [last]:
+  /// `82.5 × 7`, `Warm-up` for one, `—` for none.
+  String lastTimeColumn(
+    WorkoutExercise exercise,
+    int index,
+    WorkoutSet? last,
+    WeightUnit unit,
+  ) => exercise.sets[index].isWarmup
+      ? workoutSetWarmup
+      : last == null
+      ? '—'
+      : setRowText(last, exercise.loggingType, unit);
+
+  /// [lastTimeColumn] where no column says what it is: `Last 82.5 × 7`.
+  String lastTimeStacked(
+    WorkoutExercise exercise,
+    int index,
+    WorkoutSet? last,
+    WeightUnit unit,
+  ) {
+    final column = lastTimeColumn(exercise, index, last, unit);
+    return last == null || exercise.sets[index].isWarmup
+        ? column
+        : _sentence(workoutLastValues(column));
+  }
+
+  /// The name of round [number] over its rows.
+  String roundTitle(int number) => _sentence(workoutRoundName(number));
+
+  /// What the rest bar says of [next], the set after the rest that followed
+  /// [after]: `Next: set 4`, in a superset or circuit going on `Next: round
+  /// 2`, of another exercise its name; and under it its [values], entered or
+  /// else suggested, `85 kg × 7`, led by its place in a group.
+  ({String title, String values}) restBarText(
+    Workout workout,
+    SetRef? next,
+    SetRef? after,
+    SetValues Function(SetRef ref) values,
+    WeightUnit unit,
+  ) {
+    if (next == null) return (title: restPanelAllSetsDone, values: '');
+    final exercises = workout.exercises;
+    final exercise = exercises[next.exercise];
+    final set = exercise.sets[next.set];
+    final (start, end) = groupRange(exercises, next.exercise);
+    final number = exercise.sets
+        .take(next.set + 1)
+        .where((s) => !s.isWarmup)
+        .length;
+    final grouped = end - start > 1;
+    final goesOn =
+        after != null && after.exercise >= start && after.exercise < end;
+    final what = set.isWarmup || !goesOn
+        ? exercise.name
+        : grouped
+        ? workoutRoundName(number)
+        : set.type == SetType.drop
+        ? effortAskDropSetName(number)
+        : effortAskSetName(number);
+    final shown = setWithUnitText(
+      filledSet(set, exercise.loggingType, values(next)),
+      exercise.loggingType,
+      unit,
+    );
+    return (
+      title: restBarNext(what),
+      values: [
+        if (grouped) groupItemLabel(exercises, next.exercise),
+        if (shown.isNotEmpty) shown,
+      ].join(partSeparator),
+    );
+  }
+
+  /// The set a stopwatch times and its goal, `Plank · set 2 · goal 45 s`.
+  String stopwatchBarText(WorkoutExercise exercise, int index) {
+    final number = exercise.sets
+        .take(index + 1)
+        .where((s) => !s.isWarmup)
+        .length;
+    return [
+      exercise.name,
+      exercise.sets[index].isWarmup
+          ? workoutSetWarmup
+          : effortAskSetName(number),
+      ?stopwatchGoalText(exercise),
+    ].join(partSeparator);
+  }
+
+  /// The effort question of an exercise just finished, about its last set.
+  String effortLastTitle(EffortScale scale) => switch (scale) {
+    EffortScale.byFeel => effortAskLast,
+    EffortScale.rir => effortRirTitle,
+    EffortScale.rpe => effortRpeTitle,
+  };
+
+  /// What [step] of [scale] means on its chip: `4+ left`, `2–3 left`,
+  /// `missed`.
+  String effortChipMeaning(EffortStep step, EffortScale scale) => step.failed
+      ? effortMissed
+      : effortLeft(
+          ltrFigure(
+            scale == EffortScale.byFeel && step.rir == 2
+                ? '2–3'
+                : step == scale.steps.first
+                ? '${step.rir}+'
+                : '${step.rir}',
+          ),
+        );
+
   /// The program goal of [exercise], e.g. `3 × 8–12 · 60 kg`.
   String? goalText(WorkoutExercise exercise, WeightUnit unit) {
     final goal = exercise.goal;
