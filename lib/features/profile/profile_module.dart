@@ -1,7 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../core/user_document.dart';
 import 'data/firestore_profile_repository.dart';
 import 'domain/obstacle.dart';
 import 'domain/profile_repository.dart';
@@ -30,7 +32,11 @@ class ProfileModule implements FeatureModule {
   void register(GetIt sl) {
     sl
       ..registerLazySingleton<ProfileRepository>(
-        () => FirestoreProfileRepository(FirebaseFirestore.instance),
+        () => FirestoreProfileRepository(
+          FirebaseFirestore.instance,
+          isGuest: (uid) => isGuestUser(sl(), uid),
+          deletionUnderway: sl<DeletionUnderway>(),
+        ),
       )
       ..registerFactory(() => WatchProfile(sl()))
       ..registerFactory(() => UpdateProfile(sl(), sl()))

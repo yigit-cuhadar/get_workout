@@ -181,6 +181,30 @@ void main() {
     });
   });
 
+  group('a weight logged before the profile is loaded', () {
+    Future<void> log(DateTime date) async {
+      world.profiles.loaded = false;
+      world.repository.entries['w'] = BodyEntry(
+        id: 'w',
+        date: date,
+        weightKg: 82,
+      );
+      await syncProfileWeight(world.repository, world.profiles, now: () => now)(
+        'u1',
+      );
+    }
+
+    test('of today reaches it', () async {
+      await log(DateTime(now.year, now.month, now.day, 1));
+      expect(world.profiles.profile.weightKg, 82);
+    });
+
+    test('of an earlier day does not: a newer one may be stored', () async {
+      await log(now.subtract(const Duration(days: 2)));
+      expect(world.profiles.profile.weightKg, isNull);
+    });
+  });
+
   group('delete', () {
     final entry = BodyEntry(
       id: 'e1',

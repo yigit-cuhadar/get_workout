@@ -93,10 +93,8 @@ class AppCapture implements CaptureScreens {
     // The seed completes onboarding.
     await _until(sl<ProfileCubit>(), (s) => s.uid == uid && s.pastOnboarding);
     final settings = sl<SettingsCubit>();
-    final loaded = await _until(settings, (s) => s.loaded);
-    await settings.update(
-      loaded.settings.copyWith(muscleHintPlays: muscleHintLimit),
-    );
+    await _until(settings, (s) => s.loaded);
+    await settings.update((s) => s.copyWith(muscleHintPlays: muscleHintLimit));
     // A settings update never writes the seen tips.
     for (final tip in Tip.values) {
       await settings.tipSeen(tip);

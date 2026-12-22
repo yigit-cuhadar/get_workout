@@ -27,6 +27,7 @@ import 'package:mocktail/mocktail.dart';
 import '../../../fake_analytics.dart';
 import '../../exercises/fixtures.dart' as catalogue;
 import '../fixtures.dart';
+import '../../../settings_updates.dart';
 
 class _MockSettingsCubit extends MockCubit<SettingsState>
     implements SettingsCubit {}
@@ -48,7 +49,7 @@ Calculation<PlateLoad> _loadPlates(
 void main() {
   setUpAll(() {
     registerFallbackValue((exercise: 0, set: 0));
-    registerFallbackValue(UserSettings.defaultsFor(null));
+    registerFallbackValue(unchangedSettings);
   });
 
   late _MockEditor editor;
@@ -203,17 +204,13 @@ void main() {
   ) async {
     await pump(tester, set: lift(82.5, 8, done: false));
     await tester.tap(find.bySemanticsLabel('Hide plates'));
-    final folded =
-        verify(() => settings.update(captureAny())).captured.single
-            as UserSettings;
+    final folded = settingsUpdates(settings).single;
     expect(folded.platesCollapsed, isTrue);
 
     await pump(tester, set: lift(82.5, 8, done: false), collapsed: true);
     expect(texts(), 'Plates');
     await tester.tap(strip());
-    final shown =
-        verify(() => settings.update(captureAny())).captured.single
-            as UserSettings;
+    final shown = settingsUpdates(settings).single;
     expect(shown.platesCollapsed, isFalse);
   });
 

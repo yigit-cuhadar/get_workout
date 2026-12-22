@@ -37,7 +37,7 @@ class WorkoutSettingsGroups extends StatelessWidget {
               selected: settings.weightUnit,
               labelOf: l10n.weightUnitLabel,
               onChanged: (unit) =>
-                  cubit.update(settings.copyWith(weightUnit: unit)),
+                  cubit.update((s) => s.copyWith(weightUnit: unit)),
             ),
             ChoiceSettingRow(
               title: l10n.settingsLength,
@@ -48,7 +48,7 @@ class WorkoutSettingsGroups extends StatelessWidget {
                 LengthUnit.inch => l10n.unitIn,
               },
               onChanged: (unit) =>
-                  cubit.update(settings.copyWith(lengthUnit: unit)),
+                  cubit.update((s) => s.copyWith(lengthUnit: unit)),
             ),
           ],
         ),
@@ -76,9 +76,9 @@ class WorkoutSettingsGroups extends StatelessWidget {
               },
               // Off keeps the scale efforts are shown and picked in.
               onChanged: (choice) => cubit.update(
-                choice == _EffortChoice.off
-                    ? settings.copyWith(askEffort: false)
-                    : settings.copyWith(
+                (s) => choice == _EffortChoice.off
+                    ? s.copyWith(askEffort: false)
+                    : s.copyWith(
                         askEffort: true,
                         effortScale: EffortScale.values.byName(choice.name),
                       ),
@@ -102,7 +102,7 @@ class WorkoutSettingsGroups extends StatelessWidget {
                 ProgressionMode.autofill => l10n.progressionAutofillInfo,
               },
               onChanged: (mode) =>
-                  cubit.update(settings.copyWith(progression: mode)),
+                  cubit.update((s) => s.copyWith(progression: mode)),
             ),
             ListRow(
               title: l10n.settingsAutoWarmups,
@@ -133,7 +133,7 @@ class WorkoutSettingsGroups extends StatelessWidget {
               trailing: ForgeSwitch(
                 value: settings.keepScreenOn,
                 onChanged: (on) =>
-                    cubit.update(settings.copyWith(keepScreenOn: on)),
+                    cubit.update((s) => s.copyWith(keepScreenOn: on)),
               ),
             ),
           ],
@@ -175,7 +175,7 @@ class AppearanceGroup extends StatelessWidget {
             ThemePreference.dark => ThemeMode.dark,
           },
           onChanged: (mode) => cubit.update(
-            settings.copyWith(
+            (s) => s.copyWith(
               themePreference: switch (mode) {
                 ThemeMode.system => ThemePreference.system,
                 ThemeMode.light => ThemePreference.light,
@@ -197,7 +197,7 @@ class AppearanceGroup extends StatelessWidget {
             WeekStart.saturday => l10n.weekdayLong(DateTime.saturday),
           },
           onChanged: (start) =>
-              cubit.update(settings.copyWith(weekStart: start)),
+              cubit.update((s) => s.copyWith(weekStart: start)),
         ),
         ListRow(
           title: l10n.settingsLanguage,
@@ -223,7 +223,7 @@ class AppearanceGroup extends StatelessWidget {
               form: ChoiceListForm.inline,
             );
             if (picked != null) {
-              await cubit.update(settings.copyWith(language: picked));
+              await cubit.update((s) => s.copyWith(language: picked));
             }
           },
         ),

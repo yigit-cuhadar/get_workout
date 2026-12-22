@@ -18,6 +18,7 @@ import 'package:get_workout/features/workout/presentation/rest_timer_cubit.dart'
 import 'package:mocktail/mocktail.dart';
 
 import 'fixtures.dart';
+import '../../settings_updates.dart';
 
 class MockWorkoutCubit extends MockCubit<ActiveWorkoutState>
     implements ActiveWorkoutCubit {}
@@ -60,7 +61,7 @@ void main() {
   late bool askedHere;
 
   setUpAll(() {
-    registerFallbackValue(base);
+    registerFallbackValue(unchangedSettings);
     registerFallbackValue(DateTime(2000));
     registerFallbackValue(RestAlert.off);
     registerFallbackValue(
@@ -87,7 +88,8 @@ void main() {
     when(() => settings.stream).thenAnswer((_) => settingsStates.stream);
     when(() => settings.update(any())).thenAnswer((call) async {
       settingsState = SettingsState(
-        call.positionalArguments.single as UserSettings,
+        (call.positionalArguments.single
+            as UserSettings Function(UserSettings))(settingsState.settings),
       );
     });
 

@@ -1,10 +1,14 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forge_account/forge_account.dart';
+import 'package:forge_core/forge_core.dart';
 import 'package:get_workout/features/body/domain/body_entry.dart';
 import 'package:get_workout/features/programs/domain/calendar_date.dart';
 import 'package:get_workout/features/settings/data/firestore_settings_repository.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
+
+import '../../user_document_snapshots.dart';
 
 void main() {
   const defaults = UserSettings(
@@ -16,14 +20,40 @@ void main() {
 
   setUp(() {
     firestore = FakeFirebaseFirestore();
-    repository = FirestoreSettingsRepository(firestore, defaults: defaults);
+    repository = FirestoreSettingsRepository(
+      firestore,
+      defaults: defaults,
+      isGuest: (_) => false,
+      deletionUnderway: DeletionUnderway(),
+    );
   });
 
   DocumentReference<Map<String, dynamic>> user() =>
       firestore.collection('users').doc('u1');
 
+  /// Saves [settings] over what is stored, as the app shows it.
+  Future<Result<void>> save(UserSettings settings) async =>
+      repository.saveSettings(
+        'u1',
+        settings,
+        from: await repository.watchSettings('u1').first,
+      );
+
   test('a missing document gives the defaults', () async {
     expect(await repository.watchSettings('u1').first, defaults);
+  });
+
+  test('offline, an account never loaded here has no settings yet', () async {
+    final snapshots = UserDocumentSnapshots();
+    final settings = FirestoreSettingsRepository(
+      snapshots.firestore,
+      defaults: defaults,
+      isGuest: (_) => false,
+      deletionUnderway: DeletionUnderway(),
+    ).watchSettings('u1').first;
+    final fails = expectLater(settings, throwsA(isA<NetworkFailure>()));
+    snapshots.add(null, cached: true);
+    await fails;
   });
 
   test('a document without a settings map gives the defaults', () async {
@@ -39,6 +69,24 @@ void main() {
       await repository.watchSettings('u1').first,
       defaults.copyWith(weightUnit: WeightUnit.kg),
     );
+  });
+
+  test('a scale picked is stored with its question, on whatever stands '
+      'stored; the question alone leaves the scale', () async {
+    final asked = defaults.copyWith(effortScale: EffortScale.rpe);
+    await repository.saveSettings('u1', asked, from: defaults);
+    expect((await user().get()).data(), {
+      'settings': {'effortScale': 'rpe', 'askEffort': true},
+    });
+    await user().delete();
+    await repository.saveSettings(
+      'u1',
+      asked.copyWith(askEffort: false),
+      from: asked,
+    );
+    expect((await user().get()).data(), {
+      'settings': {'askEffort': false},
+    });
   });
 
   test('the effort scale reads its codes, by feel when unknown', () async {
@@ -63,6 +111,8 @@ void main() {
     final rpeByDefault = FirestoreSettingsRepository(
       firestore,
       defaults: defaults.copyWith(effortScale: EffortScale.rpe),
+      isGuest: (_) => false,
+      deletionUnderway: DeletionUnderway(),
     );
     for (final code in ['off', 'feel']) {
       await user().set({
@@ -75,42 +125,76 @@ void main() {
     }
   });
 
-  test('save writes the settings map with stored codes', () async {
+  test('save writes what changed, with stored codes', () async {
     const settings = UserSettings(
       weightUnit: WeightUnit.kg,
       lengthUnit: LengthUnit.inch,
       themePreference: ThemePreference.dark,
       effortScale: EffortScale.rpe,
       askEffort: false,
+      restTimer: RestTimerSettings(defaultS: 120),
     );
 
-    final result = await repository.saveSettings('u1', settings);
+    final result = await save(settings);
 
     expect(result.isOk, isTrue);
     expect((await user().get()).data(), {
       'settings': {
         'weightUnit': 'kg',
-        'lengthUnit': 'in',
         'themeMode': 'dark',
         'effortScale': 'rpe',
         'askEffort': false,
-        'restTimer': {'enabled': true, 'defaultS': 90, 'alert': 'chimeVibrate'},
-        'keepScreenOn': true,
-        'warmups': {
-          'scheme': 'standard',
-          'custom': <Object?>[],
-          'scope': 'every',
-        },
-        'autoWarmups': true,
-        'stepGoal': 10000,
-        'muscleHintPlays': 0,
-        'reminders': {
-          'workout': {'enabled': false, 'minute': 480},
-          'measurement': {'enabled': false, 'everyWeeks': 4, 'minute': 540},
-        },
+        'restTimer': {'defaultS': 120},
       },
     });
     expect(await repository.watchSettings('u1').first, settings);
+  });
+
+  test('a change made on the defaults keeps all that is stored', () async {
+    final own = {
+      'weightUnit': 'kg',
+      'language': 'de',
+      'barWeightKg': 15.0,
+      'plates': [
+        {'weightKg': 20.0, 'pairs': 2},
+      ],
+      'trackedMeasurements': ['neck'],
+      'stepGoal': 7000,
+      'restTimer': {'enabled': false, 'defaultS': 60, 'alert': 'off'},
+      'reminders': {
+        'workout': {'enabled': true, 'minute': 420},
+      },
+    };
+    await user().set({'settings': own});
+
+    await repository.saveSettings(
+      'u1',
+      defaults.copyWith(
+        themePreference: ThemePreference.dark,
+        restTimer: const RestTimerSettings(notify: true),
+      ),
+      from: defaults,
+    );
+
+    expect((await user().get()).data()!['settings'], {
+      ...own,
+      'themeMode': 'dark',
+      'restTimer': {
+        'enabled': false,
+        'defaultS': 60,
+        'alert': 'off',
+        'notify': true,
+      },
+    });
+  });
+
+  test('without a change nothing is written', () async {
+    await repository.saveSettings(
+      'u1',
+      defaults.copyWith(seenTips: {Tip.effort}, progressionSteps: {'e': 1}),
+      from: defaults,
+    );
+    expect((await user().get()).exists, isFalse);
   });
 
   test('the effort question is asked unless turned off', () async {
@@ -140,8 +224,7 @@ void main() {
         (ProgressionMode.off, 'off'),
         (ProgressionMode.autofill, 'autofill'),
       ]) {
-        await repository.saveSettings(
-          'u1',
+        await save(
           UserSettings(
             weightUnit: WeightUnit.kg,
             lengthUnit: LengthUnit.cm,
@@ -152,8 +235,7 @@ void main() {
         expect(settings['progression'], code);
         expect((await repository.watchSettings('u1').first).progression, mode);
       }
-      await repository.saveSettings(
-        'u1',
+      await save(
         const UserSettings(
           weightUnit: WeightUnit.kg,
           lengthUnit: LengthUnit.cm,
@@ -166,8 +248,7 @@ void main() {
     test(
       'a step is written per exercise beside the settings, and removed',
       () async {
-        await repository.saveSettings(
-          'u1',
+        await save(
           const UserSettings(
             weightUnit: WeightUnit.kg,
             lengthUnit: LengthUnit.cm,
@@ -196,8 +277,7 @@ void main() {
 
     test('saving the settings keeps the steps', () async {
       await repository.saveProgressionStep('u1', 'squat', 2);
-      await repository.saveSettings(
-        'u1',
+      await save(
         const UserSettings(
           weightUnit: WeightUnit.lb,
           lengthUnit: LengthUnit.cm,
@@ -235,7 +315,7 @@ void main() {
         WeekStart.saturday,
       ]) {
         final settings = defaults.copyWith(weekStart: start);
-        await repository.saveSettings('u1', settings);
+        await save(settings);
         expect(
           ((await user().get()).data()!['settings'] as Map)['weekStart'],
           start.name,
@@ -249,7 +329,7 @@ void main() {
         'settings': {'weekStart': 'sunday'},
       });
 
-      await repository.saveSettings('u1', defaults);
+      await save(defaults);
 
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored.containsKey('weekStart'), isFalse);
@@ -282,7 +362,7 @@ void main() {
         (AppLanguage.japanese, 'ja'),
       ]) {
         final settings = defaults.copyWith(language: language);
-        await repository.saveSettings('u1', settings);
+        await save(settings);
         expect(
           ((await user().get()).data()!['settings'] as Map)['language'],
           code,
@@ -296,7 +376,7 @@ void main() {
         'settings': {'language': 'tr'},
       });
 
-      await repository.saveSettings('u1', defaults);
+      await save(defaults);
 
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored.containsKey('language'), isFalse);
@@ -335,7 +415,7 @@ void main() {
         ),
       );
 
-      await repository.saveSettings('u1', settings);
+      await save(settings);
 
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored['reminders'], {
@@ -384,7 +464,7 @@ void main() {
     test('is stored and read back', () async {
       final settings = defaults.copyWith(keepScreenOn: false);
 
-      await repository.saveSettings('u1', settings);
+      await save(settings);
 
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored['keepScreenOn'], false);
@@ -406,7 +486,7 @@ void main() {
         platesCollapsed: true,
       );
 
-      await repository.saveSettings('u1', settings);
+      await save(settings);
 
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored['platesInWorkout'], false);
@@ -417,13 +497,11 @@ void main() {
     test(
       'are absent when on and open, which clears an earlier write',
       () async {
-        await repository.saveSettings(
-          'u1',
+        await save(
           defaults.copyWith(platesInWorkout: false, platesCollapsed: true),
         );
 
-        await repository.saveSettings(
-          'u1',
+        await save(
           defaults.copyWith(platesInWorkout: true, platesCollapsed: false),
         );
 
@@ -453,7 +531,7 @@ void main() {
     test('is stored only when picked, and read back', () async {
       final picked = defaults.withStrengthCardExercise('bench_press');
 
-      await repository.saveSettings('u1', picked);
+      await save(picked);
 
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored['strengthCardExerciseId'], 'bench_press');
@@ -461,15 +539,9 @@ void main() {
     });
 
     test('automatic is absent, which clears an earlier pick', () async {
-      await repository.saveSettings(
-        'u1',
-        defaults.withStrengthCardExercise('bench_press'),
-      );
+      await save(defaults.withStrengthCardExercise('bench_press'));
 
-      await repository.saveSettings(
-        'u1',
-        defaults.withStrengthCardExercise(null),
-      );
+      await save(defaults.withStrengthCardExercise(null));
 
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored.containsKey('strengthCardExerciseId'), isFalse);
@@ -499,7 +571,7 @@ void main() {
         ),
       );
 
-      await repository.saveSettings('u1', settings);
+      await save(settings);
 
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored['restTimer'], {
@@ -569,7 +641,7 @@ void main() {
           ),
         );
 
-        await repository.saveSettings('u1', settings);
+        await save(settings);
 
         final stored = (await user().get()).data()!['settings'] as Map;
         expect(stored['warmups'], {
@@ -587,14 +659,33 @@ void main() {
     );
 
     test('off is written as the old switch off', () async {
-      await repository.saveSettings(
-        'u1',
+      await save(
         defaults.copyWith(
           warmups: const WarmupSettings(scheme: WarmupScheme.off),
         ),
       );
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored['autoWarmups'], false);
+    });
+
+    test('a scheme picked before the stored one was seen counts', () async {
+      await user().set({
+        'settings': {
+          'warmups': {'scheme': 'off'},
+          'autoWarmups': false,
+        },
+      });
+      await repository.saveSettings(
+        'u1',
+        defaults.copyWith(
+          warmups: const WarmupSettings(scheme: WarmupScheme.full),
+        ),
+        from: defaults,
+      );
+      expect(
+        (await repository.watchSettings('u1').first).warmups.scheme,
+        WarmupScheme.full,
+      );
     });
 
     test('the old switch reads as standard or off', () async {
@@ -680,7 +771,7 @@ void main() {
       await repository.markTipSeen('u1', Tip.effort);
       await repository.markTipSeen('u1', Tip.muscleModel);
       // A whole save leaves them alone.
-      await repository.saveSettings('u1', defaults);
+      await save(defaults);
 
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored['seenTips'], [
@@ -738,7 +829,7 @@ void main() {
     test('is stored and read back', () async {
       final settings = defaults.copyWith(stepGoal: 7500);
 
-      await repository.saveSettings('u1', settings);
+      await save(settings);
 
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored['stepGoal'], 7500);
@@ -786,7 +877,7 @@ void main() {
         },
       );
 
-      await repository.saveSettings('u1', settings);
+      await save(settings);
 
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored['trackedMeasurements'], ['neck', 'leftCalf']);
@@ -796,7 +887,7 @@ void main() {
     test('none tracked stays none', () async {
       final settings = defaults.copyWith(customTrackedMeasurements: {});
 
-      await repository.saveSettings('u1', settings);
+      await save(settings);
 
       expect(
         (await repository.watchSettings('u1').first).customTrackedMeasurements,
@@ -811,7 +902,7 @@ void main() {
         },
       });
 
-      await repository.saveSettings('u1', defaults);
+      await save(defaults);
 
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored.containsKey('trackedMeasurements'), isFalse);
@@ -841,35 +932,11 @@ void main() {
       'settings': {'reminderTimes': true, 'weightUnit': 'lb'},
     });
 
-    await repository.saveSettings(
-      'u1',
-      defaults.copyWith(weightUnit: WeightUnit.kg),
-    );
+    await save(defaults.copyWith(weightUnit: WeightUnit.kg));
 
     expect((await user().get()).data(), {
       'profile': {'goal': 'get_stronger'},
-      'settings': {
-        'reminderTimes': true,
-        'weightUnit': 'kg',
-        'lengthUnit': 'in',
-        'themeMode': 'system',
-        'effortScale': 'feel',
-        'askEffort': true,
-        'restTimer': {'enabled': true, 'defaultS': 90, 'alert': 'chimeVibrate'},
-        'keepScreenOn': true,
-        'warmups': {
-          'scheme': 'standard',
-          'custom': <Object?>[],
-          'scope': 'every',
-        },
-        'autoWarmups': true,
-        'stepGoal': 10000,
-        'muscleHintPlays': 0,
-        'reminders': {
-          'workout': {'enabled': false, 'minute': 480},
-          'measurement': {'enabled': false, 'everyWeeks': 4, 'minute': 540},
-        },
-      },
+      'settings': {'reminderTimes': true, 'weightUnit': 'kg'},
     });
   });
 
@@ -877,7 +944,7 @@ void main() {
     await user().set({
       'settings': {'analyticsConsent': false},
     });
-    await repository.saveSettings('u1', defaults);
+    await save(defaults.copyWith(stepGoal: 6000));
     expect((await user().get()).data()!['settings']['analyticsConsent'], false);
   });
 
@@ -886,7 +953,7 @@ void main() {
     final emitted = repository.watchSettings('u1');
     final expectation = expectLater(emitted, emitsInOrder([defaults, light]));
 
-    await repository.saveSettings('u1', light);
+    await save(light);
 
     await expectation;
   });
@@ -904,7 +971,7 @@ void main() {
     );
 
     test('custom equipment is stored and read back', () async {
-      await repository.saveSettings('u1', custom);
+      await save(custom);
 
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored['barWeightKg'], 15);
@@ -920,9 +987,9 @@ void main() {
     test(
       'standard equipment is not stored, and clears custom equipment',
       () async {
-        await repository.saveSettings('u1', custom);
+        await save(custom);
 
-        await repository.saveSettings('u1', custom.withStandardEquipment());
+        await save(custom.withStandardEquipment());
 
         final stored = (await user().get()).data()!['settings'] as Map;
         expect(stored.containsKey('barWeightKg'), isFalse);
@@ -942,7 +1009,7 @@ void main() {
         'settings': {'reminderTimes': true, 'weightUnit': 'kg'},
       });
 
-      await repository.saveSettings('u1', custom);
+      await save(custom);
 
       final data = (await user().get()).data()!;
       expect(data['profile'], {'goal': 'get_stronger'});

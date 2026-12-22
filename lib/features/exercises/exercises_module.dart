@@ -3,12 +3,14 @@ import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/services.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_model_viewer/forge_model_viewer.dart';
 import 'package:forge_motion/forge_motion.dart';
 import 'package:get_it/get_it.dart';
 
 import '../analytics/domain/analytics.dart';
+import '../../core/user_document.dart';
 import 'data/firestore_custom_exercise_repository.dart';
 import 'data/firestore_exercise_repository.dart';
 import 'data/firestore_exercise_source.dart';
@@ -69,7 +71,11 @@ class ExercisesModule implements FeatureModule {
         ),
       )
       ..registerLazySingleton<UserLibraryRepository>(
-        () => FirestoreUserLibraryRepository(FirebaseFirestore.instance),
+        () => FirestoreUserLibraryRepository(
+          FirebaseFirestore.instance,
+          isGuest: (uid) => isGuestUser(sl(), uid),
+          deletionUnderway: sl<DeletionUnderway>(),
+        ),
       )
       ..registerLazySingleton<CustomExerciseRepository>(
         () => FirestoreCustomExerciseRepository(FirebaseFirestore.instance),

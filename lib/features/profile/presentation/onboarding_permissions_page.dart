@@ -113,9 +113,7 @@ class _StepsState extends State<_Steps> {
   Future<void> _turnOnReminders() => _whileAsking(() async {
     final settings = context.read<SettingsCubit>();
     if (await context.read<NotificationsCubit>().allow()) {
-      await settings.update(
-        settings.state.settings.withWorkoutReminder(enabled: true),
-      );
+      await settings.update((s) => s.withWorkoutReminder(enabled: true));
     }
     _go(_Step.health);
   });

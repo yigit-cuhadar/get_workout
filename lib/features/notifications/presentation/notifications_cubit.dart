@@ -11,8 +11,8 @@ import '../../programs/domain/program.dart';
 import '../../programs/domain/program_usecases.dart';
 import '../../programs/domain/program_schedule.dart';
 import '../../programs/presentation/program_list_cubit.dart';
-import '../../settings/domain/settings_usecases.dart';
 import '../../settings/domain/user_settings.dart';
+import '../../settings/presentation/settings_cubit.dart';
 import '../domain/notification_repository.dart';
 import '../domain/notifications_usecases.dart';
 import '../domain/reminder_plan.dart';
@@ -34,7 +34,8 @@ typedef NotificationText = ({String title, String body});
 /// is: the workout reminders while the programs load or the premium status
 /// of a premium copy is unknown, the measurement reminders while the
 /// measurement days load, all reminders while the user's settings
-/// load, so an app start never drops them. A change of user drops the
+/// load (but a workout reminder turned on meanwhile), so an app start never
+/// drops them. A change of user drops the
 /// previous user's at once.
 ///
 /// Its state is whether the device lets the app notify
@@ -42,7 +43,7 @@ typedef NotificationText = ({String title, String body});
 class NotificationsCubit extends NotificationAccessCubit {
   NotificationsCubit({
     required WatchAuthUser watchAuthUser,
-    required WatchSettings watchSettings,
+    required this._settings,
     required WatchMeasuredDates watchMeasured,
     required ProgramListCubit programs,
     required WatchPremium watchPremium,
@@ -65,22 +66,14 @@ class NotificationsCubit extends NotificationAccessCubit {
       _programs = state;
       _resync();
     });
-    _settings = UserStreamFollower(
-      userIds: watchAuthUser().map((user) => user?.id),
-      watch: watchSettings.call,
-      onUser: _onUser,
-      onData: (settings) {
-        final languageChanged = settings.language != _userSettings?.language;
-        _userSettings = settings;
-        _resync();
-        if (languageChanged && state.allowed == true) unawaited(_follow());
-      },
-      logTag: 'notifications',
-    );
+    _settingsSubscription = _settings.stream.listen((_) => _settingsChanged());
     _measuredDates = UserStreamFollower(
       userIds: watchAuthUser().map((user) => user?.id),
       watch: watchMeasured.call,
-      onUser: (_) => _measured = null,
+      onUser: (uid) {
+        _measured = null;
+        _onUser(uid);
+      },
       onData: (measured) {
         _measured = measured;
         _resync();
@@ -91,6 +84,7 @@ class NotificationsCubit extends NotificationAccessCubit {
       _premium = premium;
       if (state.allowed == true) unawaited(_follow());
     });
+    _settingsChanged();
     unawaited(check());
   }
 
@@ -110,15 +104,20 @@ class NotificationsCubit extends NotificationAccessCubit {
   final String Function(AppLanguage language) _language;
   final DateTime Function() _clock;
   late final StreamSubscription<ProgramListState> _programSubscription;
-  late final UserStreamFollower<UserSettings> _settings;
+  final SettingsCubit _settings;
+  late final StreamSubscription<SettingsState> _settingsSubscription;
   late final UserStreamFollower<Set<CalendarDate>> _measuredDates;
 
   /// The dates the current user already measured on; null until known.
   Set<CalendarDate>? _measured;
   ProgramListState _programs;
 
-  /// The current user's settings; null until they arrive.
-  UserSettings? _userSettings;
+  /// The current user's settings; null until they are loaded.
+  UserSettings? get _userSettings =>
+      _settings.state.loaded ? _settings.state.settings : null;
+
+  /// [_userSettings]' language when they last changed.
+  AppLanguage? _userLanguage;
   var _sawUser = false;
   var _signedIn = false;
 
@@ -134,8 +133,15 @@ class NotificationsCubit extends NotificationAccessCubit {
   Future<void> _queue = Future.value();
   var _resyncQueued = false;
 
+  void _settingsChanged() {
+    _resync();
+    final language = _userSettings?.language;
+    if (language == _userLanguage) return;
+    _userLanguage = language;
+    if (language != null && state.allowed == true) unawaited(_follow());
+  }
+
   void _onUser(String? uid) {
-    _userSettings = null;
     _signedIn = uid != null;
     // The first user at start is the one the reminders were made for.
     if (_sawUser || uid == null) _enqueue(_clear);
@@ -207,8 +213,9 @@ class NotificationsCubit extends NotificationAccessCubit {
       });
 
   Future<void> _syncNow() async {
-    final settings = _userSettings;
-    if (settings == null) return;
+    final SettingsState(:settings, :loaded) = _settings.state;
+    // Until they are loaded only a reminder turned on meanwhile is known.
+    if (!loaded && !settings.workoutReminder.enabled) return;
     final now = _clock();
     // Turned off is cleared whatever is known about the programs.
     if (!settings.workoutReminder.enabled) {
@@ -223,6 +230,7 @@ class NotificationsCubit extends NotificationAccessCubit {
           ),
       ]);
     }
+    if (!loaded) return;
     if (!settings.measurementReminder.enabled) {
       await _syncKind(ReminderKind.measurement, const []);
     } else if (_measured case final measured?) {
@@ -281,7 +289,7 @@ class NotificationsCubit extends NotificationAccessCubit {
   @override
   Future<void> close() async {
     await _programSubscription.cancel();
-    await _settings.cancel();
+    await _settingsSubscription.cancel();
     await _measuredDates.cancel();
     await _premiumSubscription.cancel();
     return super.close();

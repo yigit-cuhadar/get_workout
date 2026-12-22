@@ -129,9 +129,8 @@ class ProgressStrengthCubit extends Cubit<ProgressStrengthState> {
   /// the settings. Compared with the stored pick, so Automatic also clears
   /// one the choices no longer hold.
   Future<void> select(String? id) async {
-    final settings = _settings.state.settings;
-    if (id == settings.strengthCardExerciseId) return;
-    await _settings.update(settings.withStrengthCardExercise(id));
+    if (id == _settings.state.settings.strengthCardExerciseId) return;
+    await _settings.update((s) => s.withStrengthCardExercise(id));
   }
 
   void _publish() {

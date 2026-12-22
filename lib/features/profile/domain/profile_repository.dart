@@ -4,7 +4,9 @@ import 'user_profile.dart';
 
 abstract interface class ProfileRepository {
   /// Emits the profile of user [uid] (empty when nothing is stored), and
-  /// again on every change. Errors arrive as [Failure]s.
+  /// again on every change. Errors arrive as [Failure]s, after which it
+  /// has to be watched again; one is that an account's profile was never
+  /// loaded on this device and there is no connection.
   Stream<UserProfile> watchProfile(String uid);
 
   /// Stores only [fields] of [profile]; a field [profile] leaves unanswered

@@ -76,7 +76,8 @@ Read and written by the owner only, unless noted.
   `onboardingCompletedAt` (server time; its presence means onboarding is
   done). `equipment` is changed by adding and removing single codes, so codes
   of a newer app version survive.
-- `settings` (an absent field is its default):
+- `settings` (an absent field is its default; a change writes only the fields
+  it changes, so a default nobody touched is not stored):
   - `weightUnit` (`kg` \| `lb`), `lengthUnit` (`cm` \| `in`); by default
     pounds and inches in the US, Liberia and Myanmar;
   - `themeMode` (`system` \| `light` \| `dark`), `language` and `weekStart`

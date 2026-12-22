@@ -26,6 +26,7 @@ import 'package:mocktail/mocktail.dart';
 import '../../auth_users.dart';
 import '../../fake_analytics.dart';
 import '../../features/programs/fixtures.dart' show FixedPremium;
+import '../../loaded_settings.dart';
 import 'fixtures.dart';
 
 class _Auth extends Mock implements AuthRepository {}
@@ -158,7 +159,7 @@ void main() {
       updateProgramDay: UpdateProgramDay(SaveProgram(_Programs())),
       programs: programs,
       catalogue: cubitCatalogue,
-      watchSettings: WatchSettings(settingsRepository),
+      settingsCubit: settingsOver(settingsRepository, auth),
       saveStep: SaveProgressionStep(settingsRepository),
       watchPremium: const WatchPremium(FixedPremium(true)),
       loadPlates: const LoadPlates(),

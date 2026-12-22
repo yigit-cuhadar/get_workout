@@ -17,6 +17,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../auth_users.dart';
 import '../programs/fixtures.dart';
+import '../../settings_updates.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
@@ -260,7 +261,7 @@ void main() {
   );
 
   group('select', () {
-    setUpAll(() => registerFallbackValue(UserSettings.defaultsFor(null)));
+    setUpAll(() => registerFallbackValue(unchangedSettings));
 
     test('saves a pick; Automatic clears even a stale one', () async {
       whenListen(
@@ -277,9 +278,9 @@ void main() {
 
       await cubit.select(null);
       await cubit.select('bench');
-      final saved = verify(() => settings.update(captureAny())).captured;
+      final saved = settingsUpdates(settings);
       expect(
-        [for (final s in saved.cast<UserSettings>()) s.strengthCardExerciseId],
+        [for (final s in saved) s.strengthCardExerciseId],
         [null, 'bench'],
       );
       await cubit.close();

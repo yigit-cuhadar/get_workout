@@ -12,6 +12,7 @@ import 'package:forge_remote_config/forge_remote_config.dart';
 import 'package:forge_review/forge_review.dart';
 import 'package:intl/intl.dart';
 
+import '../core/offline_reports.dart';
 import '../features/body/body_module.dart';
 import '../features/account/account_module.dart';
 import '../features/analytics/analytics_module.dart';
@@ -46,6 +47,7 @@ Future<void> bootstrap(AppEnv env, FirebaseOptions options) async {
     env: env,
     collectUnanswered: true,
   );
+  Log.onError = exceptOffline(Log.onError!);
   await AppAccountModule.clearDeletedAccountCache();
   const RemoteConfigModule(
     defaults: {

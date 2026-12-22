@@ -19,6 +19,7 @@ import 'package:get_workout/features/workout/presentation/rest_timer_cubit.dart'
 import 'package:mocktail/mocktail.dart';
 
 import '../../../component_harness.dart';
+import '../../../settings_updates.dart';
 
 class _SettingsCubit extends MockCubit<SettingsState>
     implements SettingsCubit {}
@@ -43,7 +44,7 @@ void main() {
   late _NotificationsCubit notifications;
   late _RestTimerCubit rest;
 
-  setUpAll(() => registerFallbackValue(metric));
+  setUpAll(() => registerFallbackValue(unchangedSettings));
 
   setUp(() {
     settings = _SettingsCubit();
@@ -151,9 +152,7 @@ void main() {
       await tester.tap(find.text('Off'));
       await tester.pumpAndSettle();
 
-      final saved =
-          verify(() => settings.update(captureAny())).captured.single
-              as UserSettings;
+      final saved = settingsUpdates(settings).single;
       expect(saved.askEffort, isFalse);
       expect(saved.effortScale, EffortScale.byFeel);
     });
@@ -172,9 +171,7 @@ void main() {
       await tester.tap(find.text('RIR · reps in reserve'));
       await tester.pumpAndSettle();
 
-      final saved =
-          verify(() => settings.update(captureAny())).captured.single
-              as UserSettings;
+      final saved = settingsUpdates(settings).single;
       expect(saved.askEffort, isTrue);
       expect(saved.effortScale, EffortScale.rir);
     });
@@ -200,9 +197,7 @@ void main() {
       await tester.tap(find.text('Auto-fill'));
       await tester.pumpAndSettle();
 
-      final saved =
-          verify(() => settings.update(captureAny())).captured.single
-              as UserSettings;
+      final saved = settingsUpdates(settings).single;
       expect(saved.progression, ProgressionMode.autofill);
     });
 
@@ -213,9 +208,7 @@ void main() {
       await tester.tap(find.text('Vibrate'));
       await tester.pumpAndSettle();
 
-      final saved =
-          verify(() => settings.update(captureAny())).captured.single
-              as UserSettings;
+      final saved = settingsUpdates(settings).single;
       expect(saved.restTimer.alert, RestAlert.vibrate);
     });
 
@@ -230,9 +223,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final saved =
-          verify(() => settings.update(captureAny())).captured.single
-              as UserSettings;
+      final saved = settingsUpdates(settings).single;
       expect(saved.keepScreenOn, isFalse);
     });
 

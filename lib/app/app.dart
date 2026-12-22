@@ -29,6 +29,7 @@ import '../features/settings/domain/user_settings.dart';
 import '../features/settings/presentation/app_language.dart';
 import '../features/settings/presentation/first_weekday.dart';
 import '../features/settings/presentation/settings_cubit.dart';
+import '../features/settings/presentation/settings_failure_notice.dart';
 import '../features/workout/domain/rest_usecases.dart';
 import '../features/workout/domain/workout_usecases.dart';
 import '../features/workout/presentation/active_workout_cubit.dart';
@@ -298,7 +299,7 @@ class _AppState extends State<App> {
                             strings: appGateStrings(
                               AppLocalizations.of(context),
                             ),
-                            child: child!,
+                            child: SettingsFailureNotice(child: child!),
                           ),
                         ),
                       ),

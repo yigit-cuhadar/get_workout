@@ -15,6 +15,7 @@ import '../vocabulary_labels.dart';
 Future<bool> showEquipmentPicker(BuildContext context) async {
   final l10n = AppLocalizations.of(context);
   final cubit = context.read<EquipmentCubit>();
+  final opened = cubit.state;
   final owned = await showForgeCheckSheet<Equipment>(
     context: context,
     title: l10n.equipmentTitle,
@@ -23,13 +24,13 @@ Future<bool> showEquipmentPicker(BuildContext context) async {
       for (final item in Equipment.values)
         if (item != Equipment.bodyweight) item,
     ],
-    selected: cubit.state.owned ?? const {},
+    selected: opened.owned ?? const {},
     labelOf: l10n.equipmentName,
     saveLabel: l10n.equipmentSave,
   );
   if (owned == null) return false;
   // Not awaited: offline, a write completes only once it reaches the
   // server, but the cubit sees it from the local cache at once.
-  unawaited(cubit.save(owned));
-  return true;
+  unawaited(cubit.save(owned, opened: opened));
+  return opened.loaded;
 }

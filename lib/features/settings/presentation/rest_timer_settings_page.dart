@@ -27,8 +27,9 @@ class RestTimerSettingsPage extends StatelessWidget {
     );
     final cubit = context.read<SettingsCubit>();
     final rest = settings.restTimer;
-    void updateRest(RestTimerSettings rest) =>
-        cubit.update(settings.copyWith(restTimer: rest));
+    void updateRest(
+      RestTimerSettings Function(RestTimerSettings rest) change,
+    ) => cubit.update((s) => s.copyWith(restTimer: change(s.restTimer)));
     return Scaffold(
       appBar: ForgeAppBar(title: l10n.settingsRestTimer),
       body: PageBody(
@@ -42,7 +43,8 @@ class RestTimerSettingsPage extends StatelessWidget {
                   detail: l10n.settingsRestTimerOn,
                   trailing: ForgeSwitch(
                     value: rest.enabled,
-                    onChanged: (on) => updateRest(rest.copyWith(enabled: on)),
+                    onChanged: (on) =>
+                        updateRest((r) => r.copyWith(enabled: on)),
                   ),
                 ),
                 // A rest timer that is off has nothing to set.
@@ -56,7 +58,7 @@ class RestTimerSettingsPage extends StatelessWidget {
                     selected: rest.defaultS,
                     labelOf: l10n.restClock,
                     onChanged: (seconds) =>
-                        updateRest(rest.copyWith(defaultS: seconds)),
+                        updateRest((r) => r.copyWith(defaultS: seconds)),
                   ),
                   ListRow(
                     title: l10n.settingsRestNotify,
@@ -73,7 +75,7 @@ class RestTimerSettingsPage extends StatelessWidget {
                         ? l10n.settingDefault(l10n.restAlertLabel(alert))
                         : l10n.restAlertLabel(alert),
                     onChanged: (alert) =>
-                        updateRest(rest.copyWith(alert: alert)),
+                        updateRest((r) => r.copyWith(alert: alert)),
                   ),
                 ],
               ],

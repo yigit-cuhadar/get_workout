@@ -520,11 +520,16 @@ class TrainingWorld {
     final settingsRepository = _MockSettingsRepository();
     when(() => settingsRepository.watchSettings(any()))
         .thenAnswer((_) => Stream.value(settings));
-    when(() => settingsRepository.saveSettings(any(), any()))
-        .thenAnswer((call) async {
-          savedSettings = call.positionalArguments[1] as UserSettings;
-          return const Ok(null);
-        });
+    when(
+      () => settingsRepository.saveSettings(
+        any(),
+        any(),
+        from: any(named: 'from'),
+      ),
+    ).thenAnswer((call) async {
+      savedSettings = call.positionalArguments[1] as UserSettings;
+      return const Ok(null);
+    });
     when(() => settingsRepository.markTipSeen(any(), any()))
         .thenAnswer((_) async => const Ok(null));
     final settingsCubit = SettingsCubit(
@@ -609,7 +614,7 @@ class TrainingWorld {
       updateProgramDay: UpdateProgramDay(SaveProgram(programs)),
       programs: list,
       catalogue: exerciseCatalogue,
-      watchSettings: WatchSettings(settingsRepository),
+      settingsCubit: settingsCubit,
       saveStep: SaveProgressionStep(settingsRepository),
       watchPremium: WatchPremium(FixedPremium(premium)),
       loadPlates: const LoadPlates(),

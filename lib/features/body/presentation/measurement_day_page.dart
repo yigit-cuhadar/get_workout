@@ -9,6 +9,7 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
+import '../../../core/set_changes.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../profile/domain/user_profile.dart';
 import '../../profile/presentation/profile_cubit.dart';
@@ -90,9 +91,7 @@ Future<void> _setTracked(
 ) async {
   final settings = context.read<SettingsCubit>();
   if (setEquals(chosen, _tracked(context))) return;
-  await settings.update(
-    settings.state.settings.copyWith(customTrackedMeasurements: chosen),
-  );
+  await settings.update((s) => s.copyWith(customTrackedMeasurements: chosen));
 }
 
 class _MeasurementDayView extends StatefulWidget {
@@ -577,14 +576,19 @@ class _MeasurementDayViewState extends State<_MeasurementDayView> {
   }
 
   Future<void> _editTracked() async {
+    final opened = _tracked(context);
     final chosen = await showForgeDialog<Set<BodyMeasurement>>(
       context: context,
       builder: (_) => BlocProvider.value(
         value: context.read<ProfileCubit>(),
-        child: _TrackedDialog(_tracked(context)),
+        child: _TrackedDialog(opened),
       ),
     );
-    if (chosen != null && mounted) await _setTracked(context, chosen);
+    if (chosen == null || !mounted) return;
+    await _setTracked(
+      context,
+      _tracked(context).withChanges(opened: opened, picked: chosen),
+    );
   }
 }
 

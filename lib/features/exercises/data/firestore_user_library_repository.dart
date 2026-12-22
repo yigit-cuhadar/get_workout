@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_firebase/forge_firebase.dart';
 
+import '../../../core/user_document.dart';
 import '../domain/user_library_repository.dart';
 import '../domain/vocabulary.dart';
 
@@ -12,21 +14,36 @@ import '../domain/vocabulary.dart';
 /// features, so writes always merge. `FirestoreCollection` only offers
 /// whole-document writes, hence the direct Firestore access.
 class FirestoreUserLibraryRepository implements UserLibraryRepository {
-  const FirestoreUserLibraryRepository(this._firestore);
+  const FirestoreUserLibraryRepository(
+    this._firestore, {
+    required this.isGuest,
+    required this.deletionUnderway,
+  });
 
   final FirebaseFirestore _firestore;
+
+  /// See [watchUserDocument].
+  final bool Function(String uid) isGuest;
+  final ValueListenable<bool> deletionUnderway;
 
   static const _favorites = 'favoriteExerciseIds';
 
   @override
-  Stream<Set<Equipment>?> watchEquipment(String uid) => _watch(uid, (data) {
-    final profile = data?['profile'];
-    final raw = profile is Map ? profile['equipment'] : null;
-    if (raw is! List) return null;
-    // Unknown codes (a newer app version's) are skipped, not fatal.
-    return {for (final code in raw) ?Equipment.values.byCode(code)}
-      ..remove(Equipment.bodyweight);
-  });
+  Stream<Set<Equipment>?> watchEquipment(String uid) =>
+      watchUserDocument(
+        _firestore,
+        uid,
+        isGuest: isGuest,
+        deletionUnderway: deletionUnderway,
+        logTag: 'library',
+      ).map((user) {
+        final profile = user['profile'];
+        final raw = profile is Map ? profile['equipment'] : null;
+        if (raw is! List) return null;
+        // Unknown codes (a newer app version's) are skipped, not fatal.
+        return {for (final code in raw) ?Equipment.values.byCode(code)}
+          ..remove(Equipment.bodyweight);
+      });
 
   /// Changes only the codes this version knows: codes stored by a newer
   /// version stay as they are. Two array operations in one batch need no

@@ -15,6 +15,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../fake_analytics.dart';
+import '../../settings_updates.dart';
 
 class _EntitlementCubit extends MockCubit<EntitlementState>
     implements EntitlementCubit {}
@@ -168,12 +169,7 @@ void main() {
     const free = EntitlementInactive();
 
     setUpAll(() {
-      registerFallbackValue(
-        const UserSettings(
-          weightUnit: WeightUnit.kg,
-          lengthUnit: LengthUnit.cm,
-        ),
-      );
+      registerFallbackValue(unchangedSettings);
       registerFallbackValue(Tip.autoWarmups);
     });
 
@@ -248,11 +244,7 @@ void main() {
         custom: [WarmupStep(50, 8), WarmupStep(75, 4)],
       );
 
-      List<WarmupStep> saved() =>
-          (verify(() => cubit.update(captureAny())).captured.single
-                  as UserSettings)
-              .warmups
-              .custom;
+      List<WarmupStep> saved() => settingsUpdates(cubit).single.warmups.custom;
 
       testWidgets('each set is a row with steppers for percent and reps', (
         tester,
@@ -305,9 +297,7 @@ void main() {
     testWidgets('a scope is chosen with the segmented control', (tester) async {
       await pump(tester, const WarmupSettings());
       await tester.tap(find.text('First per muscle group'));
-      final saved =
-          verify(() => cubit.update(captureAny())).captured.single
-              as UserSettings;
+      final saved = settingsUpdates(cubit).single;
       expect(saved.warmups.scope, WarmupScope.firstPerMuscle);
     });
     group('Advanced is Premium', () {
@@ -342,9 +332,7 @@ void main() {
         await tester.tap(find.text('Full'));
         await tester.pumpAndSettle();
 
-        final saved =
-            verify(() => cubit.update(captureAny())).captured.single
-                as UserSettings;
+        final saved = settingsUpdates(cubit).single;
         expect(saved.warmups.scheme, WarmupScheme.full);
         expect(find.text('Paywall'), findsNothing);
       });
@@ -355,9 +343,7 @@ void main() {
         await tester.tap(find.text('Advanced'));
         await tester.pumpAndSettle();
 
-        final saved =
-            verify(() => cubit.update(captureAny())).captured.single
-                as UserSettings;
+        final saved = settingsUpdates(cubit).single;
         expect(saved.warmups.scheme, WarmupScheme.custom);
         expect(find.text('Paywall'), findsNothing);
       });
@@ -427,9 +413,7 @@ void main() {
         await tester.tap(find.text('Unlocked'));
         await tester.pumpAndSettle();
 
-        final saved =
-            verify(() => cubit.update(captureAny())).captured.single
-                as UserSettings;
+        final saved = settingsUpdates(cubit).single;
         expect(saved.warmups.scheme, WarmupScheme.custom);
         expect(saved.weightUnit, WeightUnit.lb);
       });
@@ -442,9 +426,7 @@ void main() {
         await tester.tap(find.text('Light'));
         await tester.pumpAndSettle();
 
-        final saved =
-            verify(() => cubit.update(captureAny())).captured.single
-                as UserSettings;
+        final saved = settingsUpdates(cubit).single;
         expect(saved.warmups.scheme, WarmupScheme.light);
       });
     });

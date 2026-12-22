@@ -32,7 +32,8 @@
 
 ## Profile tab
 
-Every change saves at once; a failed save shows a snackbar.
+Every change saves at once; a failed save shows a snackbar, from one place
+around every page (`SettingsFailureNotice`).
 
 - An Apple relay address (`@privaterelay.appleid.com`) is never shown: a named
   user shows the name alone; with no name and no other address the account
@@ -47,6 +48,32 @@ Every change saves at once; a failed save shows a snackbar.
   before asking. Hidden without a health store.
 - Keep screen on (`settings.keepScreenOn`) holds only while a workout is in
   progress.
+
+## Before the user's document is loaded
+
+`users/{uid}` holds the settings and the profile. Firestore gives a document
+never loaded on the device, or last heard is missing, as missing, or as only
+the fields written there since, even online until the server answers
+(`lib/core/user_document.dart`). For an account the server is then asked, and
+without its answer the document is not loaded, never empty. For a guest
+missing is empty, so that onboarding opens offline (a guest session that
+outlived a reinstall on iOS, whose keychain keeps it, reads as new there).
+
+- The splash stays meanwhile, without a connection for about the 10 s
+  Firestore takes to call the app offline. Then the app opens past onboarding, Your profile
+  offers Retry, and the read is retried (1 s, doubling to 30 s) until it
+  loads. Only then can an account that never finished onboarding be sent
+  there. Failures for want of a connection are not reported to Crashlytics.
+- Settings show the device defaults meanwhile. A change shows at once, also in
+  the workout and the reminders, and is written as its own fields, which
+  Firestore keeps through a restart and puts on top of what is stored. What
+  builds on a stored value (a list: plates, tracked measurements, own warm-up
+  sets, owned equipment; the start of the measurement reminder) would replace
+  it unseen, so it is refused with a failed-save snackbar.
+- While an account is being deleted the document is neither followed nor
+  asked for: Firestore is terminated then (`spec/account-and-privacy.md`).
+- The profile's weight follows a weight of today logged meanwhile, not an
+  older one: a newer one may be stored.
 
 ## Rest sound
 
@@ -68,7 +95,8 @@ vibration. iOS cannot vibrate without sound, so Vibrate is silent there.
 
 ## Units
 
-- Stored metric; kg or lb and cm or in are the user's choice.
+- Stored metric; kg or lb and cm or in are the user's choice, stored when
+  onboarding ends, so that another region on the phone does not change them.
 - A lifted weight that matches the user's unit within two decimals was typed
   in it and shows as typed. Otherwise it shows rounded: whole lb (80 kg → 176
   lb), half kg (45 lb → 20.5 kg), or two decimals when rounding would show a

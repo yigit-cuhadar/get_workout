@@ -65,11 +65,6 @@ class _StepsViewState extends State<_StepsView> {
               current.failureShown == StepsFailureShown.snack,
           listener: (_, _) => snack(l10n.stepsRefreshFailed),
         ),
-        BlocListener<SettingsCubit, SettingsState>(
-          listenWhen: (previous, current) =>
-              current.failure != null && current.failure != previous.failure,
-          listener: (_, _) => snack(l10n.settingsSaveFailed),
-        ),
       ],
       child: BlocBuilder<StepsCubit, StepsState>(
         builder: (context, state) => Scaffold(
@@ -363,8 +358,7 @@ class _GoalEditorState extends State<_GoalEditor> {
   }
 
   void _write(int goal) {
-    final settings = context.read<SettingsCubit>();
-    settings.update(settings.state.settings.copyWith(stepGoal: goal));
+    context.read<SettingsCubit>().update((s) => s.copyWith(stepGoal: goal));
   }
 
   @override

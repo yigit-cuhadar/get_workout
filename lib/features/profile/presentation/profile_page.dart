@@ -12,7 +12,6 @@ import '../../account/presentation/account_auth_page.dart';
 import '../../account/presentation/auth_strings.dart';
 import '../../account/presentation/help_privacy_section.dart';
 import '../../notifications/presentation/reminder_settings_group.dart';
-import '../../settings/presentation/settings_cubit.dart';
 import '../../settings/presentation/settings_section.dart';
 import '../../steps/presentation/connected_apps_group.dart';
 import '../../steps/presentation/health_access_cubit.dart';
@@ -42,15 +41,6 @@ class ProfilePage extends StatelessWidget {
             );
             context.read<ProfileCubit>().rejectionShown();
           },
-        ),
-        BlocListener<SettingsCubit, SettingsState>(
-          listenWhen: (previous, current) =>
-              current.failure != null && current.failure != previous.failure,
-          listener: (context, _) => showForgeSnackbar(
-            context,
-            message: l10n.settingsSaveFailed,
-            error: true,
-          ),
         ),
       ],
       child: MultiBlocProvider(
