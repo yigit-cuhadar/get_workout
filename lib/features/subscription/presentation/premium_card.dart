@@ -14,8 +14,8 @@ import 'subscription_text.dart';
 /// name with the store's trial as a tag, its benefits checked and Get
 /// Premium (the paywall); needs a [TrialCubit] above. Otherwise a
 /// [FeaturedCard] prompt: the user's state as the title over what Premium
-/// is, with the store's manage page for a subscriber. No action while the
-/// status is unknown or for Premium with no expiry.
+/// is, with the store's manage page for a subscriber
+/// ([SubscriptionSummary.canManage]).
 class PremiumCard extends StatelessWidget {
   const PremiumCard({super.key});
 
@@ -38,9 +38,7 @@ class PremiumCard extends StatelessWidget {
       },
       note: l10n.premiumCardPitch,
       moreActions: [
-        // Lifetime or granted Premium has no subscription to manage.
-        if (summary is! SubscriptionChecking &&
-            summary is! SubscriptionLifetime)
+        if (summary.canManage)
           FeaturedAction(l10n.premiumManage, context.manageSubscription),
       ],
     );

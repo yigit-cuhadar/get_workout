@@ -282,6 +282,7 @@ extension SubscriptionText on AppLocalizations {
     SubscriptionLifetime() => premiumRowLifetime,
     SubscriptionTrial(:final date) => premiumRowTrial(_date(date)),
     SubscriptionRenews(:final date) => premiumRowRenews(_date(date)),
+    SubscriptionGranted(:final date) ||
     SubscriptionEnds(:final date) => premiumRowEnds(_date(date)),
   };
 

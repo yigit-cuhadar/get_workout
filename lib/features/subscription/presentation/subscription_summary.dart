@@ -11,6 +11,8 @@ sealed class SubscriptionSummary extends Equatable {
     EntitlementActive(:final entitlement) => switch (entitlement) {
       Entitlement(hasBillingIssue: true) => const SubscriptionBillingIssue(),
       Entitlement(expiresAt: null) => const SubscriptionLifetime(),
+      Entitlement(store: PurchaseStore.promotional, :final expiresAt?) =>
+        SubscriptionGranted(expiresAt),
       Entitlement(isInTrial: true, :final expiresAt?) => SubscriptionTrial(
         expiresAt,
       ),
@@ -19,6 +21,19 @@ sealed class SubscriptionSummary extends Equatable {
       ),
       Entitlement(:final expiresAt?) => SubscriptionEnds(expiresAt),
     },
+  };
+
+  /// Whether there is a store subscription to manage: not while checking,
+  /// free, lifetime or granted by us.
+  bool get canManage => switch (this) {
+    SubscriptionChecking() ||
+    SubscriptionFree() ||
+    SubscriptionLifetime() ||
+    SubscriptionGranted() => false,
+    SubscriptionBillingIssue() ||
+    SubscriptionTrial() ||
+    SubscriptionRenews() ||
+    SubscriptionEnds() => true,
   };
 
   @override
@@ -35,7 +50,6 @@ final class SubscriptionFree extends SubscriptionSummary {
   const SubscriptionFree();
 }
 
-/// The rest but [SubscriptionLifetime] offer the store's manage page.
 final class SubscriptionBillingIssue extends SubscriptionSummary {
   const SubscriptionBillingIssue();
 }
@@ -59,6 +73,11 @@ final class SubscriptionTrial extends SubscriptionDated {
 
 final class SubscriptionRenews extends SubscriptionDated {
   const SubscriptionRenews(super.date);
+}
+
+/// Given for a time from the admin panel, without a store: ends on [date].
+final class SubscriptionGranted extends SubscriptionDated {
+  const SubscriptionGranted(super.date);
 }
 
 /// Auto-renew is off: Premium ends on [date].
