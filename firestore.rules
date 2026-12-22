@@ -60,8 +60,13 @@ rules_version = '2';
 //                            below, id 32 lowercase hex
 //   users/*/devices/{id}     admin claim                            allow deny
 //   users/{uid}              owner (writes validated, see below)    allow allow
-//   users/{uid}/**           owner                                  allow allow
+//   users/{uid}/cardio,      owner (writes validated, see below)    allow allow
+//     bodyEntries, programs,
+//     workouts, exerciseStats,
+//     customExercises/{id}
 //   users/{uid}/**           anyone else                            deny  deny
+//   users/{uid}/**           the owner included, any path not       deny  deny
+//                            named above, at any depth
 //   anything else            anyone                                 deny  deny
 //
 // Firestore ORs every matching `allow`, so a path a validating rule guards
@@ -450,69 +455,56 @@ service cloud.firestore {
         && data.lastSeenAt == request.time;
     }
 
-    // A user's own data, guest or not.
+    // A user's own data, guest or not. Every subcollection has its own rule;
+    // no wildcard here.
     match /users/{uid} {
       allow read, delete: if isOwner(uid);
       allow create, update: if isOwner(uid) && isUser(request.resource.data);
 
-      // Validated; only reachable here, the rule below excludes it.
       match /cardio/{id} {
         allow read, delete: if isOwner(uid);
         allow create, update: if isOwner(uid) && isCardio(request.resource.data);
       }
 
-      // Validated; only reachable here, the rule below excludes it.
       match /bodyEntries/{id} {
         allow read, delete: if isOwner(uid);
         allow create, update: if isOwner(uid) && isBodyEntry(request.resource.data);
       }
 
-      // Validated; only reachable here, the rule below excludes it.
       match /programs/{id} {
         allow read, delete: if isOwner(uid);
         allow create, update: if isOwner(uid) && isProgram(request.resource.data);
       }
 
-      // Validated; only reachable here, the rule below excludes it.
       match /workouts/{id} {
         allow read, delete: if isOwner(uid);
         allow create, update: if isOwner(uid) && isWorkout(request.resource.data);
       }
 
-      // Validated; only reachable here, the rule below excludes it.
       match /exerciseStats/{exerciseId} {
         allow read, delete: if isOwner(uid);
         allow create, update: if isOwner(uid)
           && isExerciseStats(request.resource.data);
       }
 
-      // Validated; only reachable here, the rule below excludes it.
       match /customExercises/{id} {
         allow read, delete: if isOwner(uid);
         allow create, update: if isOwner(uid)
           && isCustomExercise(id, request.resource.data);
       }
 
-      // Sent once, never read back; admins read them below. Only
-      // reachable here, the rule below excludes it.
+      // Sent once, never read back; admins read them below.
       match /feedback/{id} {
         allow create: if isOwner(uid) && isFeedback(uid, request.resource.data);
       }
 
       // This install of the app, for the admin panel; written by the app
-      // (FirestoreDeviceRepository), never read back. Only reachable here,
-      // the rule below excludes it.
+      // (FirestoreDeviceRepository), never read back.
       match /devices/{installId} {
         allow read: if isAdmin();
         allow create, update: if isOwner(uid)
           && installId.matches('^[0-9a-f]{32}$')
           && isDevice(request.resource.data);
-      }
-
-      // Every other subcollection, at any depth, as before.
-      match /{collection}/{document=**} {
-        allow read, write: if isOwner(uid)
-          && !(collection in ['cardio', 'bodyEntries', 'programs', 'workouts', 'exerciseStats', 'customExercises', 'feedback', 'devices']);
       }
     }
 
