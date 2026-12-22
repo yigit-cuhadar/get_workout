@@ -1,9 +1,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forge_core/forge_core.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/profile/data/firestore_profile_repository.dart';
 import 'package:get_workout/features/profile/domain/user_profile.dart';
+
+import '../../user_document_snapshots.dart';
 
 void main() {
   late FakeFirebaseFirestore firestore;
@@ -11,7 +14,7 @@ void main() {
 
   setUp(() {
     firestore = FakeFirebaseFirestore();
-    repository = FirestoreProfileRepository(firestore);
+    repository = FirestoreProfileRepository(firestore, isGuest: (_) => false);
   });
 
   DocumentReference<Map<String, dynamic>> user() =>
@@ -33,6 +36,27 @@ void main() {
 
   test('a missing document gives an empty profile', () async {
     expect(await repository.watchProfile('u1').first, const UserProfile());
+  });
+
+  test('offline, an account never loaded here is no empty profile', () async {
+    final snapshots = UserDocumentSnapshots();
+    final profile = FirestoreProfileRepository(
+      snapshots.firestore,
+      isGuest: (_) => false,
+    ).watchProfile('u1').first;
+    final fails = expectLater(profile, throwsA(isA<NetworkFailure>()));
+    snapshots.add(null, cached: true);
+    await fails;
+  });
+
+  test('offline, a new guest has an empty profile', () async {
+    final snapshots = UserDocumentSnapshots();
+    final profile = FirestoreProfileRepository(
+      snapshots.firestore,
+      isGuest: (uid) => uid == 'u1',
+    ).watchProfile('u1').first;
+    snapshots.add(null, cached: true);
+    expect(await profile, const UserProfile());
   });
 
   test('a document without a profile map gives an empty profile', () async {

@@ -48,6 +48,26 @@ Every change saves at once; a failed save shows a snackbar.
 - Keep screen on (`settings.keepScreenOn`) holds only while a workout is in
   progress.
 
+## Before the user's document is loaded
+
+`users/{uid}` holds the settings and the profile. Offline, Firestore gives a
+document never loaded on the device as missing, or as only the fields written
+there since (`lib/core/user_document.dart`): for an account both are not
+loaded, never empty. A guest lives on one device, so for a guest missing is
+empty and onboarding opens offline.
+
+- Firestore answers from the cache after 10 s without a connection at the
+  latest, so the splash ends: the app opens past onboarding, Your profile
+  offers Retry, and the read is retried (1 s, doubling to 30 s) until it
+  loads. Only then can an account that never finished onboarding be sent
+  there.
+- Settings show the device defaults meanwhile. A change shows at once and is
+  written as its own fields, which Firestore keeps through a restart and puts
+  on top of what is stored. A change to a list (plates, tracked measurements,
+  own warm-up sets) would replace the stored list, so it is refused with the
+  failed-save snackbar.
+- The profile's weight does not follow a weight logged meanwhile.
+
 ## Rest sound
 
 `settings.restTimer.alert`. A rest reaching zero in the app plays

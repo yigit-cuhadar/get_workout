@@ -21,7 +21,7 @@ void main() {
 
   setUp(() {
     firestore = FakeFirebaseFirestore();
-    profiles = FirestoreProfileRepository(firestore);
+    profiles = FirestoreProfileRepository(firestore, isGuest: (_) => false);
     library = FirestoreUserLibraryRepository(firestore);
     final saveEquipment = SaveOwnedEquipment(library);
     updateProfile = UpdateProfile(profiles, saveEquipment);

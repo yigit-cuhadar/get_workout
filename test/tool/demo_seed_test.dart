@@ -391,9 +391,10 @@ void main() {
         'profile': {...demoProfile, 'onboardingCompletedAt': Timestamp.now()},
         'favoriteExerciseIds': demoFavorites,
       });
-      final profile = await FirestoreProfileRepository(firestore)
-          .watchProfile('u')
-          .first;
+      final profile = await FirestoreProfileRepository(
+        firestore,
+        isGuest: (_) => false,
+      ).watchProfile('u').first;
       expect(profile.goal, Goal.buildMuscle);
       expect(profile.level, Level.intermediate);
       expect(profile.daysPerWeek, 4);

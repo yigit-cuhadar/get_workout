@@ -144,6 +144,15 @@ class _MeasurementDayViewState extends State<_MeasurementDayView> {
               current.settings.customTrackedMeasurements,
           listener: (context, _) => _cubit.setTracked(_tracked(context)),
         ),
+        BlocListener<SettingsCubit, SettingsState>(
+          listenWhen: (previous, current) =>
+              current.failure != null && current.failure != previous.failure,
+          listener: (context, _) => showForgeSnackbar(
+            context,
+            message: l10n.settingsSaveFailed,
+            error: true,
+          ),
+        ),
         // The default follows the sex.
         BlocListener<ProfileCubit, ProfileState>(
           listenWhen: (previous, current) =>

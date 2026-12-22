@@ -24,7 +24,11 @@ void main() {
         collection: AppAccountModule.consentCollection,
         field: AppAccountModule.consentField,
       );
-      settings = FirestoreSettingsRepository(firestore, defaults: defaults);
+      settings = FirestoreSettingsRepository(
+        firestore,
+        defaults: defaults,
+        isGuest: (_) => false,
+      );
     });
 
     test(
@@ -48,6 +52,7 @@ void main() {
       await settings.saveSettings(
         'u1',
         defaults.copyWith(weightUnit: WeightUnit.lb),
+        from: defaults,
       );
       expect((await consent.watchConsent('u1').first).consent, isFalse);
       expect(

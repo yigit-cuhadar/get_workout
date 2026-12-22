@@ -1,9 +1,8 @@
-import 'dart:async';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_firebase/forge_firebase.dart';
 
+import '../../../core/user_document.dart';
 import '../../exercises/domain/vocabulary.dart';
 import '../domain/profile_repository.dart';
 import '../domain/user_profile.dart';
@@ -15,27 +14,22 @@ import '../domain/user_profile.dart';
 /// `FirestoreCollection` only offers whole-document writes, hence the direct
 /// Firestore access.
 class FirestoreProfileRepository implements ProfileRepository {
-  const FirestoreProfileRepository(this._firestore);
+  const FirestoreProfileRepository(this._firestore, {required this.isGuest});
 
   final FirebaseFirestore _firestore;
+
+  /// See [watchUserDocument].
+  final bool Function(String uid) isGuest;
 
   static const _completedAt = 'onboardingCompletedAt';
 
   @override
-  Stream<UserProfile> watchProfile(String uid) =>
-      _user(uid)
-          .snapshots()
-          .map((snap) => _fromMap(snap.data()?['profile']))
-          .transform(
-            StreamTransformer.fromHandlers(
-              handleError: (error, stack, sink) {
-                final failure =
-                    mapFirebaseError(error) ?? UnknownFailure('$error', error);
-                Log.e('profile', failure.message, error, stack);
-                sink.addError(failure, stack);
-              },
-            ),
-          );
+  Stream<UserProfile> watchProfile(String uid) => watchUserDocument(
+    _firestore,
+    uid,
+    isGuest: isGuest,
+    logTag: 'profile',
+  ).map((user) => _fromMap(user['profile']));
 
   @override
   Future<Result<void>> saveFields(

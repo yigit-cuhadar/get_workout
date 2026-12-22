@@ -1,21 +1,29 @@
-import 'dart:async';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:collection/collection.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_firebase/forge_firebase.dart';
 
+import '../../../core/user_document.dart';
 import '../../body/domain/body_entry.dart';
 import '../../programs/domain/calendar_date.dart';
 import '../domain/settings_repository.dart';
 import '../domain/user_settings.dart';
 
 /// Settings live in the `settings` map of `users/{uid}`, a document shared
-/// with other features, so writes always merge. `FirestoreCollection` only
-/// offers whole-document writes, hence the direct Firestore access.
+/// with other features, so writes always merge and name only what changed.
+/// `FirestoreCollection` only offers whole-document writes, hence the direct
+/// Firestore access.
 class FirestoreSettingsRepository implements SettingsRepository {
-  const FirestoreSettingsRepository(this._firestore, {required this.defaults});
+  const FirestoreSettingsRepository(
+    this._firestore, {
+    required this.defaults,
+    required this.isGuest,
+  });
 
   final FirebaseFirestore _firestore;
+
+  /// See [watchUserDocument].
+  final bool Function(String uid) isGuest;
 
   /// Used for whatever the document does not store (yet).
   final UserSettings defaults;
@@ -33,13 +41,13 @@ class FirestoreSettingsRepository implements SettingsRepository {
     EffortScale.rpe: 'rpe',
   };
 
-  /// [WeekStart.automatic] is stored as no value.
   /// [ProgressionMode.suggest] is stored as no value.
   static const _progressionCodes = {
     ProgressionMode.off: 'off',
     ProgressionMode.autofill: 'autofill',
   };
 
+  /// [WeekStart.automatic] is stored as no value.
   static const _weekStartCodes = {
     WeekStart.monday: 'monday',
     WeekStart.sunday: 'sunday',
@@ -80,31 +88,50 @@ class FirestoreSettingsRepository implements SettingsRepository {
   };
 
   @override
-  Stream<UserSettings> watchSettings(String uid) => _user(uid)
-      .snapshots()
-      .map(
-        (snap) => _fromMap(
-          snap.data()?['settings'],
-          snap.data()?['progressionSteps'],
-        ),
-      )
-      .transform(
-        StreamTransformer.fromHandlers(
-          handleError: (error, stack, sink) {
-            final failure =
-                mapFirebaseError(error) ?? UnknownFailure('$error', error);
-            Log.e('settings', failure.message, error, stack);
-            sink.addError(failure, stack);
-          },
-        ),
-      );
+  Stream<UserSettings> watchSettings(String uid) => watchUserDocument(
+    _firestore,
+    uid,
+    isGuest: isGuest,
+    logTag: 'settings',
+  ).map((user) => _fromMap(user['settings'], user['progressionSteps']));
 
   @override
-  Future<Result<void>> saveSettings(String uid, UserSettings settings) => guard(
-    () =>
-        _user(uid).set({'settings': _toMap(settings)}, SetOptions(merge: true)),
-    mapper: mapFirebaseError,
-  );
+  Future<Result<void>> saveSettings(
+    String uid,
+    UserSettings settings, {
+    required UserSettings from,
+  }) => guard(() async {
+    final changes = _changes(_toMap(from), _toMap(settings));
+    // What app versions before the schemes read. It outweighs the scheme
+    // (see [_warmups]), so the two are always written together.
+    if (changes['warmups'] case {'scheme': _}) {
+      changes['autoWarmups'] = settings.warmups.scheme != WarmupScheme.off;
+    }
+    if (changes.isEmpty) return;
+    await _user(uid).set({'settings': changes}, SetOptions(merge: true));
+  }, mapper: mapFirebaseError);
+
+  /// The leaves of [to] that differ from [from]'s, those [to] lacks as
+  /// deletions; a list is one leaf.
+  static Map<String, Object?> _changes(
+    Map<String, Object?> from,
+    Map<String, Object?> to,
+  ) {
+    final changes = <String, Object?>{};
+    for (final key in {...from.keys, ...to.keys}) {
+      final value = to[key];
+      if (value is Map<String, Object?>) {
+        final nested = _changes(
+          from[key] as Map<String, Object?>? ?? const {},
+          value,
+        );
+        if (nested.isNotEmpty) changes[key] = nested;
+      } else if (!const DeepCollectionEquality().equals(from[key], value)) {
+        changes[key] = value ?? FieldValue.delete();
+      }
+    }
+    return changes;
+  }
 
   DocumentReference<Map<String, dynamic>> _user(String uid) =>
       _firestore.collection('users').doc(uid);
@@ -181,11 +208,6 @@ class FirestoreSettingsRepository implements SettingsRepository {
         }
       : const {};
 
-  /// The progression mode, week start, language, the plates switch and
-  /// fold, bars, plates, tracked measurements and the Strength card's
-  /// exercise are written only while chosen or customised; deleting them
-  /// returns the user to the default. Seen tips are only ever added, by
-  /// [markTipSeen].
   @override
   Future<Result<void>> markTipSeen(String uid, Tip tip) => guard(
     () => _user(uid).set({
@@ -196,16 +218,19 @@ class FirestoreSettingsRepository implements SettingsRepository {
     mapper: mapFirebaseError,
   );
 
+  /// The progression mode, week start, language, the plates switch and
+  /// fold, bars, plates, tracked measurements and the Strength card's
+  /// exercise are there only while chosen or customised: without them they
+  /// read as the default. Seen tips are only ever added, by [markTipSeen].
   static Map<String, Object?> _toMap(UserSettings settings) => {
     'weightUnit': _weightCodes[settings.weightUnit],
     'lengthUnit': _lengthCodes[settings.lengthUnit],
     'themeMode': _themeCodes[settings.themePreference],
     'effortScale': _effortCodes[settings.effortScale],
     'askEffort': settings.askEffort,
-    'progression':
-        _progressionCodes[settings.progression] ?? FieldValue.delete(),
-    'weekStart': _weekStartCodes[settings.weekStart] ?? FieldValue.delete(),
-    'language': _languageCodes[settings.language] ?? FieldValue.delete(),
+    'progression': ?_progressionCodes[settings.progression],
+    'weekStart': ?_weekStartCodes[settings.weekStart],
+    'language': ?_languageCodes[settings.language],
     'restTimer': {
       'enabled': settings.restTimer.enabled,
       'defaultS': settings.restTimer.defaultS,
@@ -213,8 +238,8 @@ class FirestoreSettingsRepository implements SettingsRepository {
       'alert': _alertCodes[settings.restTimer.alert],
     },
     'keepScreenOn': settings.keepScreenOn,
-    'platesInWorkout': settings.platesInWorkout ? FieldValue.delete() : false,
-    'platesCollapsed': settings.platesCollapsed ? true : FieldValue.delete(),
+    if (!settings.platesInWorkout) 'platesInWorkout': false,
+    if (settings.platesCollapsed) 'platesCollapsed': true,
     'warmups': {
       'scheme': _schemeCodes[settings.warmups.scheme],
       'custom': [
@@ -223,8 +248,6 @@ class FirestoreSettingsRepository implements SettingsRepository {
       ],
       'scope': _scopeCodes[settings.warmups.scope],
     },
-    // What app versions before the schemes read.
-    'autoWarmups': settings.warmups.scheme != WarmupScheme.off,
     'stepGoal': settings.stepGoal,
     'muscleHintPlays': settings.muscleHintPlays,
     'reminders': {
@@ -239,21 +262,16 @@ class FirestoreSettingsRepository implements SettingsRepository {
         'minute': settings.measurementReminder.minute,
       },
     },
-    'barWeightKg': settings.customBarWeightKg ?? FieldValue.delete(),
-    'ezBarWeightKg': settings.customEzBarWeightKg ?? FieldValue.delete(),
-    'trapBarWeightKg': settings.customTrapBarWeightKg ?? FieldValue.delete(),
-    'plates':
-        settings.customPlates
-            ?.map((plate) => {'weightKg': plate.weightKg, 'pairs': plate.pairs})
-            .toList() ??
-        FieldValue.delete(),
-    'trackedMeasurements':
-        settings.customTrackedMeasurements
-            ?.map((measurement) => measurement.code)
-            .toList() ??
-        FieldValue.delete(),
-    'strengthCardExerciseId':
-        settings.strengthCardExerciseId ?? FieldValue.delete(),
+    'barWeightKg': ?settings.customBarWeightKg,
+    'ezBarWeightKg': ?settings.customEzBarWeightKg,
+    'trapBarWeightKg': ?settings.customTrapBarWeightKg,
+    'plates': ?settings.customPlates
+        ?.map((plate) => {'weightKg': plate.weightKg, 'pairs': plate.pairs})
+        .toList(),
+    'trackedMeasurements': ?settings.customTrackedMeasurements
+        ?.map((measurement) => measurement.code)
+        .toList(),
+    'strengthCardExerciseId': ?settings.strengthCardExerciseId,
   };
 
   /// Unknown codes are dropped; anything but a list reads as not chosen.
@@ -331,11 +349,11 @@ class FirestoreSettingsRepository implements SettingsRepository {
     );
   }
 
-  /// Anything but a number reads as the default; a number is rounded and
-  /// clamped to the limits.
   int _count(Object? raw) =>
       raw is num && raw.isFinite ? raw.round().clamp(0, 99) : 0;
 
+  /// Anything but a number reads as the default; a number is rounded and
+  /// clamped to the limits.
   int _stepGoal(Object? raw) => raw is num && raw.isFinite
       ? raw.round().clamp(StepGoal.min, StepGoal.max)
       : defaults.stepGoal;

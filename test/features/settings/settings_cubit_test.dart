@@ -1,9 +1,12 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
+import 'package:get_workout/features/body/domain/body_entry.dart';
+import 'package:get_workout/features/settings/data/firestore_settings_repository.dart';
 import 'package:get_workout/features/settings/domain/settings_repository.dart';
 import 'package:get_workout/features/settings/domain/settings_usecases.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
@@ -11,10 +14,25 @@ import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../auth_users.dart';
+import '../../fake_time.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
 class MockSettingsRepository extends Mock implements SettingsRepository {}
+
+/// The stored settings, arriving only once [_arrive] completes.
+class _LateSettings extends FirestoreSettingsRepository {
+  _LateSettings(super.firestore, UserSettings defaults, this._arrive)
+    : super(defaults: defaults, isGuest: (_) => false);
+
+  final Future<void> _arrive;
+
+  @override
+  Stream<UserSettings> watchSettings(String uid) async* {
+    await _arrive;
+    yield* super.watchSettings(uid);
+  }
+}
 
 void main() {
   const defaults = UserSettings(
@@ -42,22 +60,25 @@ void main() {
     users = AuthUsers();
     stored = {};
     when(() => auth.watchUser()).thenAnswer((_) => users.stream);
+    // Each subscription gets a fresh stream, as a re-listen does in
+    // Firestore; [stored] holds the latest one per user.
     when(() => settings.watchSettings(any())).thenAnswer(
-      (call) => stored
-          .putIfAbsent(
-            call.positionalArguments.first as String,
-            StreamController<UserSettings>.new,
-          )
-          .stream,
+      (call) =>
+          (stored[call.positionalArguments.first as String] =
+                  StreamController<UserSettings>())
+              .stream,
     );
   });
 
-  SettingsCubit build() => SettingsCubit(
+  const retryDelay = Duration(milliseconds: 10);
+
+  SettingsCubit build([SettingsRepository? repository]) => SettingsCubit(
     watchAuthUser: WatchAuthUser(auth),
-    watchSettings: WatchSettings(settings),
-    updateSettings: UpdateSettings(settings),
-    markTipSeen: MarkTipSeen(settings),
+    watchSettings: WatchSettings(repository ?? settings),
+    updateSettings: UpdateSettings(repository ?? settings),
+    markTipSeen: MarkTipSeen(repository ?? settings),
     defaults: defaults,
+    retryDelay: retryDelay,
   );
 
   test('starts with the defaults', () {
@@ -89,9 +110,9 @@ void main() {
 
   blocTest<SettingsCubit, SettingsState>(
     "after a user change, the previous user's settings are never used",
-    setUp: () =>
-        when(() => settings.saveSettings(any(), any()))
-            .thenAnswer((_) async => const Ok(null)),
+    setUp: () => when(
+      () => settings.saveSettings(any(), any(), from: any(named: 'from')),
+    ).thenAnswer((_) async => const Ok(null)),
     build: build,
     act: (cubit) async {
       users.add(guest);
@@ -109,9 +130,126 @@ void main() {
     expect: () => [
       SettingsState(pounds, loaded: true),
       const SettingsState(defaults),
+      SettingsState(dark),
     ],
-    verify: (_) => verify(() => settings.saveSettings('u1', dark)).called(1),
+    // Only the theme, whatever the member has stored.
+    verify: (_) =>
+        verify(() => settings.saveSettings('u1', dark, from: defaults))
+            .called(1),
   );
+
+  group('a change before the settings arrive', () {
+    test('lands on top of what is stored', () async {
+      final firestore = FakeFirebaseFirestore();
+      final own = {'weightUnit': 'lb', 'language': 'de', 'stepGoal': 7000};
+      await firestore.doc('users/u1').set({'settings': own});
+      final arrives = Completer<void>();
+      final cubit = build(_LateSettings(firestore, defaults, arrives.future));
+      addTearDown(cubit.close);
+      users.add(member);
+      await pumpEventQueue();
+
+      await cubit.update(dark);
+      expect(cubit.state, SettingsState(dark));
+      arrives.complete();
+      await pumpEventQueue();
+
+      expect((await firestore.doc('users/u1').get()).data(), {
+        'settings': {...own, 'themeMode': 'dark'},
+      });
+      expect(
+        cubit.state,
+        SettingsState(
+          dark.copyWith(
+            weightUnit: WeightUnit.lb,
+            language: AppLanguage.german,
+            stepGoal: 7000,
+          ),
+          loaded: true,
+        ),
+      );
+    });
+
+    blocTest<SettingsCubit, SettingsState>(
+      'builds on the one before it',
+      setUp: () => when(
+        () => settings.saveSettings(any(), any(), from: any(named: 'from')),
+      ).thenAnswer((_) async => const Ok(null)),
+      build: build,
+      act: (cubit) async {
+        users.add(member);
+        await pumpEventQueue();
+        await cubit.update(dark);
+        await cubit.update(cubit.state.settings.copyWith(stepGoal: 7000));
+      },
+      expect: () => [
+        SettingsState(dark),
+        SettingsState(dark.copyWith(stepGoal: 7000)),
+      ],
+      verify: (_) => verify(
+        () => settings.saveSettings(
+          'u1',
+          dark.copyWith(stepGoal: 7000),
+          from: dark,
+        ),
+      ).called(1),
+    );
+
+    blocTest<SettingsCubit, SettingsState>(
+      'that fails is taken back',
+      setUp: () => when(
+        () => settings.saveSettings(any(), any(), from: any(named: 'from')),
+      ).thenAnswer((_) async => const Err(PermissionFailure())),
+      build: build,
+      act: (cubit) async {
+        users.add(member);
+        await pumpEventQueue();
+        await cubit.update(dark);
+      },
+      expect: () => [
+        SettingsState(dark),
+        const SettingsState(defaults, failure: PermissionFailure()),
+      ],
+    );
+
+    for (final (list, change) in [
+      (
+        'plates',
+        defaults.copyWith(customPlates: const [Plate(weightKg: 10, pairs: 1)]),
+      ),
+      (
+        'measurements',
+        defaults.copyWith(customTrackedMeasurements: {BodyMeasurement.waist}),
+      ),
+      ('warm-up sets', defaults.copyWith(warmups: defaults.warmups.toCustom())),
+    ]) {
+      blocTest<SettingsCubit, SettingsState>(
+        'to the $list fails each time, as the stored list is not known',
+        build: build,
+        act: (cubit) async {
+          users.add(member);
+          await pumpEventQueue();
+          await cubit.update(change);
+          await cubit.update(change);
+        },
+        expect: () => [
+          const SettingsState(defaults),
+          isA<SettingsState>()
+              .having((s) => s.settings, 'settings', defaults)
+              .having((s) => s.failure, 'failure', isA<NetworkFailure>()),
+          const SettingsState(defaults),
+          isA<SettingsState>().having(
+            (s) => s.failure,
+            'failure',
+            isA<NetworkFailure>(),
+          ),
+        ],
+        verify: (_) => verifyNever(
+          () => settings.saveSettings(any(), any(), from: any(named: 'from')),
+        ),
+      );
+    }
+  });
 
   blocTest<SettingsCubit, SettingsState>(
     'signing out shows the defaults',
@@ -142,26 +280,30 @@ void main() {
 
   blocTest<SettingsCubit, SettingsState>(
     'update saves for the current user',
-    setUp: () =>
-        when(() => settings.saveSettings(any(), any()))
-            .thenAnswer((_) async => const Ok(null)),
+    setUp: () => when(
+      () => settings.saveSettings(any(), any(), from: any(named: 'from')),
+    ).thenAnswer((_) async => const Ok(null)),
     build: build,
     act: (cubit) async {
       users.add(member);
       await pumpEventQueue();
+      stored['u1']!.add(defaults);
+      await pumpEventQueue();
       await cubit.update(dark);
     },
-    expect: () => const <SettingsState>[],
-    verify: (_) => verify(() => settings.saveSettings('u1', dark)).called(1),
+    expect: () => [const SettingsState(defaults, loaded: true)],
+    verify: (_) =>
+        verify(() => settings.saveSettings('u1', dark, from: defaults))
+            .called(1),
   );
 
   const failure = NetworkFailure();
 
   blocTest<SettingsCubit, SettingsState>(
     'a failed update keeps the previous settings and reports the failure',
-    setUp: () =>
-        when(() => settings.saveSettings(any(), any()))
-            .thenAnswer((_) async => const Err(failure)),
+    setUp: () => when(
+      () => settings.saveSettings(any(), any(), from: any(named: 'from')),
+    ).thenAnswer((_) async => const Err(failure)),
     build: build,
     act: (cubit) async {
       users.add(member);
@@ -177,24 +319,53 @@ void main() {
   );
 
   blocTest<SettingsCubit, SettingsState>(
-    'a stream error keeps the last settings',
+    "a previous user's failure is not reported",
     build: build,
-    act: (_) async {
+    act: (cubit) async {
+      final answer = Completer<Result<void>>();
+      when(() => settings.saveSettings(any(), any(), from: any(named: 'from')))
+          .thenAnswer((_) => answer.future);
+      users.add(guest);
+      await pumpEventQueue();
+      stored['g1']!.add(pounds);
+      await pumpEventQueue();
+      final saving = cubit.update(dark);
       users.add(member);
       await pumpEventQueue();
+      answer.complete(const Err(failure));
+      await saving;
+    },
+    expect: () => [
+      SettingsState(pounds, loaded: true),
+      const SettingsState(defaults),
+    ],
+  );
+
+  test('a stream error keeps the settings and follows them again', () {
+    final states = onFakeTime(build, (async, _) {
+      users.add(member);
+      async.flushMicrotasks();
       stored['u1']!
         ..add(pounds)
         ..addError(const PermissionFailure());
-    },
-    expect: () => [SettingsState(pounds, loaded: true)],
-  );
+      async.elapse(retryDelay);
+      stored['u1']!.add(dark);
+    });
+    expect(states, [
+      SettingsState(pounds, loaded: true),
+      SettingsState(dark, loaded: true),
+    ]);
+    verify(() => settings.watchSettings('u1')).called(2);
+  });
 
   blocTest<SettingsCubit, SettingsState>(
     'update without a user saves nothing',
     build: build,
     act: (cubit) => cubit.update(dark),
     expect: () => const <SettingsState>[],
-    verify: (_) => verifyNever(() => settings.saveSettings(any(), any())),
+    verify: (_) => verifyNever(
+      () => settings.saveSettings(any(), any(), from: any(named: 'from')),
+    ),
   );
 
   blocTest<SettingsCubit, SettingsState>(
@@ -219,7 +390,9 @@ void main() {
     verify: (_) {
       verify(() => settings.markTipSeen('u1', Tip.setTypes)).called(1);
       verifyNever(() => settings.markTipSeen('u1', Tip.effort));
-      verifyNever(() => settings.saveSettings(any(), any()));
+      verifyNever(
+        () => settings.saveSettings(any(), any(), from: any(named: 'from')),
+      );
     },
   );
 }

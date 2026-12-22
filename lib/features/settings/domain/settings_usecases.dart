@@ -3,7 +3,11 @@ import 'package:forge_core/forge_core.dart';
 import 'settings_repository.dart';
 import 'user_settings.dart';
 
-typedef SettingsUpdate = ({String uid, UserSettings settings});
+typedef SettingsUpdate = ({
+  String uid,
+  UserSettings from,
+  UserSettings settings,
+});
 
 class WatchSettings {
   const WatchSettings(this._repository);
@@ -18,7 +22,7 @@ class UpdateSettings implements UseCase<void, SettingsUpdate> {
 
   @override
   Future<Result<void>> call(SettingsUpdate params) =>
-      _repository.saveSettings(params.uid, params.settings);
+      _repository.saveSettings(params.uid, params.settings, from: params.from);
 }
 
 typedef TipSeen = ({String uid, Tip tip});

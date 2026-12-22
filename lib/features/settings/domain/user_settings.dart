@@ -666,6 +666,7 @@ class UserSettings extends Equatable {
     Set<BodyMeasurement>? customTrackedMeasurements,
     String? strengthCardExerciseId,
     bool automaticStrengthCard = false,
+    bool standardEquipment = false,
   }) => UserSettings(
     weightUnit: weightUnit ?? this.weightUnit,
     lengthUnit: lengthUnit ?? this.lengthUnit,
@@ -686,10 +687,16 @@ class UserSettings extends Equatable {
     muscleHintPlays: muscleHintPlays ?? this.muscleHintPlays,
     workoutReminder: workoutReminder ?? this.workoutReminder,
     measurementReminder: measurementReminder ?? this.measurementReminder,
-    customBarWeightKg: customBarWeightKg ?? this.customBarWeightKg,
-    customEzBarWeightKg: customEzBarWeightKg ?? this.customEzBarWeightKg,
-    customTrapBarWeightKg: customTrapBarWeightKg ?? this.customTrapBarWeightKg,
-    customPlates: customPlates ?? this.customPlates,
+    customBarWeightKg: standardEquipment
+        ? null
+        : customBarWeightKg ?? this.customBarWeightKg,
+    customEzBarWeightKg: standardEquipment
+        ? null
+        : customEzBarWeightKg ?? this.customEzBarWeightKg,
+    customTrapBarWeightKg: standardEquipment
+        ? null
+        : customTrapBarWeightKg ?? this.customTrapBarWeightKg,
+    customPlates: standardEquipment ? null : customPlates ?? this.customPlates,
     customTrackedMeasurements:
         customTrackedMeasurements ?? this.customTrackedMeasurements,
     strengthCardExerciseId: automaticStrengthCard
@@ -710,29 +717,15 @@ class UserSettings extends Equatable {
   };
 
   /// Drops the custom bars and plates, back to the standard set of the unit.
-  UserSettings withStandardEquipment() => UserSettings(
-    weightUnit: weightUnit,
-    lengthUnit: lengthUnit,
-    themePreference: themePreference,
-    effortScale: effortScale,
-    askEffort: askEffort,
-    progression: progression,
-    progressionSteps: progressionSteps,
-    weekStart: weekStart,
-    language: language,
-    restTimer: restTimer,
-    keepScreenOn: keepScreenOn,
-    platesInWorkout: platesInWorkout,
-    platesCollapsed: platesCollapsed,
-    warmups: warmups,
-    seenTips: seenTips,
-    stepGoal: stepGoal,
-    muscleHintPlays: muscleHintPlays,
-    customTrackedMeasurements: customTrackedMeasurements,
-    workoutReminder: workoutReminder,
-    measurementReminder: measurementReminder,
-    strengthCardExerciseId: strengthCardExerciseId,
-  );
+  UserSettings withStandardEquipment() => copyWith(standardEquipment: true);
+
+  /// Whether this changes one of the lists of [shown]. The change then holds
+  /// the rest of that list too, so it is only right when [shown] is what the
+  /// user has stored.
+  bool editsListOf(UserSettings shown) =>
+      customPlates != shown.customPlates ||
+      customTrackedMeasurements != shown.customTrackedMeasurements ||
+      warmups.custom != shown.warmups.custom;
 
   @override
   List<Object?> get props => [

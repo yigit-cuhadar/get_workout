@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../core/user_document.dart';
 import 'data/firestore_settings_repository.dart';
 import 'domain/settings_repository.dart';
 import 'domain/settings_usecases.dart';
@@ -24,6 +25,7 @@ class SettingsModule implements FeatureModule {
         () => FirestoreSettingsRepository(
           FirebaseFirestore.instance,
           defaults: defaults,
+          isGuest: (uid) => isGuestUser(sl(), uid),
         ),
       )
       ..registerFactory(() => WatchSettings(sl()))

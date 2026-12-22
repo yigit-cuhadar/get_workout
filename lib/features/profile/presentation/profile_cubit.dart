@@ -10,7 +10,8 @@ enum ProfileStatus {
   loading,
   loaded,
 
-  /// The first read failed. It is retried; the app carries on meanwhile.
+  /// The first read failed, or found no connection and nothing on this
+  /// device. It is retried; the app carries on meanwhile.
   unavailable,
 }
 
