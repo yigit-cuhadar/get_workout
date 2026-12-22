@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_live_activity/forge_live_activity.dart';
@@ -293,6 +295,13 @@ void main() {
       'done': [true, false, false],
     };
 
+    test('the Runner names the activity as Dart does', () {
+      expect(
+        File('ios/Runner/AppDelegate.swift').readAsStringSync(),
+        contains('activity: "${IosWorkoutLockScreen.activityId}"'),
+      );
+    });
+
     test('show sends the workout, times in milliseconds', () async {
       expect((await ios.show(training)).isOk, isTrue);
       verify(
@@ -384,7 +393,8 @@ void main() {
     });
 
     test('taps are the activity\'s', () async {
-      when(activity.taps).thenAnswer((_) => Stream.value(null));
+      when(activity.taps)
+          .thenAnswer((_) => Stream.value(Uri.parse('getworkout://workout')));
       expect(await ios.taps().length, 1);
     });
 

@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <b>Live on the App Store</b> · Google Play in closed testing · 24 languages · iOS and Android from one Flutter codebase
+  <b>Live on the App Store</b> · Google Play in closed testing · 33 languages · iOS and Android from one Flutter codebase
 </p>
 
 # GetWorkout
@@ -65,7 +65,7 @@ Estimated one-rep max and records for every lift, weekly sets per muscle on the 
 
 ## In numbers
 
-| 419 | 795 | 29 | 24 | 5 |
+| 419 | 795 | 29 | 33 | 5 |
 |:-:|:-:|:-:|:-:|:-:|
 | exercises animated in 3D | form mistakes shown on the model | ready-made programs | languages | countries at launch |
 
@@ -73,7 +73,7 @@ Estimated one-rep max and records for every lift, weekly sets per muscle on the 
 
 - **iOS**: version 1.0.0 passed App Review and went live in December 2026
   in the US, the UK, Canada, Australia and New Zealand. Version 1.1.0, with
-  24 languages, is in review.
+  33 languages, is in review.
 - **Android**: the same build is in Google Play's closed testing.
 - **Free and Premium**: logging, the full exercise library and six programs
   are free; Premium is a monthly or yearly subscription.
@@ -84,7 +84,7 @@ GetWorkout is one of the apps built with
 [MobileAppForge](https://github.com/yigit-cuhadar/MobileAppForge), my system
 for building Flutter + Firebase apps with AI coding agents. The product
 decisions are mine; the agents write, test and review the code, draw the
-design studio and run the store uploads.
+designs and run the store uploads.
 
 - **Flutter / Dart**: Clean Architecture by feature (`lib/features/*`), Bloc
   and Cubit state, `get_it`, `go_router`.

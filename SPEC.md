@@ -223,7 +223,8 @@ Everything still open, each item once; an item goes when done.
   arrived (allow, then background and back); the Live Activity: a rest button
   pressed after the rest's stale date changes nothing, swiped away then back
   to the app it returns, a press with the app killed applies when the app is
-  opened within 4 h (`workoutIdleLimit`) and is dropped after; Manage
+  opened within 4 h (`workoutIdleLimit`) and is dropped after, and (Forge
+  v0.140.0) updating from 1.1.0 during a workout leaves one activity; Manage
   subscription opens RevenueCat's Customer Center for a subscriber (on since
   2026-12-14), its cancel path offering the free month, and the store's page
   where it cannot show. In the panels: Sync from RevenueCat and the refunds
@@ -469,9 +470,9 @@ Paths are from the app root; `tools/` is the forge's, run from the forge root.
 
 ## Design
 
-The code is the source, Widgetbook its catalog (the forge's
-`workflow/design.md`). `design/studio.html` is where new looks are drawn;
-every batch's picks are in `design/decisions.md`.
+The code is the source. New looks are drawn in `design/canvas/` (the forge's
+`workflow/design.md`); `design/studio.html` is an archive; every batch's
+picks are in `design/decisions.md`.
 
 Rules the code does not show:
 - Colours muted; black is not a default accent; plates' competition colours

@@ -26,8 +26,7 @@ jobs:
         run: |
           ref="$(sed -n '/forge_core:/,/path:/s/ *ref: *//p' pubspec.yaml)"
           forge="https://raw.githubusercontent.com/yigit-cuhadar/MobileAppForge/$ref"
-          curl -fsSL "$forge/AGENTS.md" -o "$RUNNER_TEMP/AGENTS.md"
-          curl -fsSL "$forge/tools/docs_check.py" | python3 - . --rules "$RUNNER_TEMP/AGENTS.md"
+          curl -fsSL "$forge/tools/docs_check.py" | python3 - .
           if [ -d lib/l10n ]; then curl -fsSL "$forge/tools/arb_check.py" | python3 - lib/l10n; fi
       - name: Validate content
         run: dart run tool/validate_content.dart
@@ -40,15 +39,6 @@ jobs:
           for tz in Europe/Berlin America/New_York; do
             TZ=$tz flutter test test/features/cardio/cardio_domain_test.dart test/features/programs/program_schedule_test.dart test/features/steps
           done
-      - name: Widgetbook generates, analyzes and builds
-        working-directory: widgetbook
-        run: |
-          flutter pub get
-          dart run build_runner build -d
-          dart format --output=none --set-exit-if-changed lib test
-          flutter analyze
-          flutter test
-          flutter build web
   functions:
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -15,15 +15,16 @@ import UserNotifications
     // The workout on the lock screen (forge_live_activity), set at launch:
     // a rest button may launch the app in the background, where Flutter
     // does not start. A press moves the rest shown at once.
-    ForgeLiveActivityPlugin.tapURL = WorkoutActivityLink.url
-    ForgeLiveActivityPlugin.contentAfterPress = { action, json in
+    ForgeLiveActivityPlugin.tapURLs = [WorkoutActivityLink.url]
+    ForgeLiveActivityPlugin.contentAfterPress = { _, action, json in
       guard let action = RestAction(rawValue: action),
         let moved = WorkoutActivityContent(json: json)?.moved(action)
       else { return nil }
       return (moved.json, moved.rest?.endsAt)
     }
     RestActions.handler = { action in
-      await ForgeLiveActivityPlugin.press(action.rawValue)
+      // `IosWorkoutLockScreen.activityId` in Dart.
+      await ForgeLiveActivityPlugin.press(action.rawValue, activity: "workout")
     }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
