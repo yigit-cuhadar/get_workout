@@ -1,7 +1,7 @@
 # GetWorkout design decisions
 
 What was offered and picked in each design batch, one row per batch; a pick
-a later row replaces leaves the row. Looks live in the code and Widgetbook; rules that
+a later row replaces leaves the row. Looks live in the code; rules that
 bind behaviour are in `SPEC.md` › Design and `spec/`. Read this only
 when a design question touches an earlier pick. A canvas is a file or
 folder in `design/canvas/`; a row whose canvas could not be copied out of

@@ -142,7 +142,7 @@ struct WorkoutActivityContent: Codable, Hashable {
 }
 
 /// Opens the app on the workout: the activity's widgetURL, taken by
-/// forge_live_activity (ForgeLiveActivityPlugin.tapURL, set in
+/// forge_live_activity (ForgeLiveActivityPlugin.tapURLs, set in
 /// AppDelegate.swift).
 enum WorkoutActivityLink {
   static let url = URL(string: "getworkout://workout")!

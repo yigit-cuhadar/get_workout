@@ -22,8 +22,12 @@ class IosWorkoutLockScreen implements WorkoutLockScreen {
   const IosWorkoutLockScreen({
     required this.restButtons,
     required this.timerButtons,
-    this._activity = const LiveActivity(),
+    this._activity = const LiveActivity(activityId),
   });
+
+  /// The activity's name in forge_live_activity, the same in
+  /// `AppDelegate.swift`; it must not change between versions.
+  static const activityId = 'workout';
 
   final ({String shorten, String extend, String skip}) Function() restButtons;
   final ({String pause, String resume, String stop}) Function() timerButtons;
@@ -76,7 +80,7 @@ class IosWorkoutLockScreen implements WorkoutLockScreen {
   Future<Result<void>> clear() => _activity.end();
 
   @override
-  Stream<void> taps() => _activity.taps();
+  Stream<void> taps() => _activity.taps().map((_) {});
 
   /// The buttons' actions are [LockScreenRestAction]'s names
   /// (`RestAction` in `WorkoutActivityIntents.swift`). Kept presses are
