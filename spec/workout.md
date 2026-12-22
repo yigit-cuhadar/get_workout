@@ -41,8 +41,10 @@ confirmed, and exercises whose stats need rebuilding.
   set done, the workout is stored ending at that last set, or thrown away with
   no set done.
 - One the server refused never ends itself: only the user finishes or discards
-  it. `lastSetAt` then holds the end it had, which Finish stores, until a set
-  is ticked again.
+  it. `lastSetAt` then holds the end it had, which Finish stores; a set ticked
+  within 4 h of it moves it, a later one is a correction and does not. It
+  neither keeps the screen on nor shows on the lock screen, and its sets
+  recover from that end.
 - A program day ending itself waits up to 5 s for the programs, which at a
   launch arrive after the workout, so that its program moves on.
 - A local notification saying which is scheduled for that moment and moved

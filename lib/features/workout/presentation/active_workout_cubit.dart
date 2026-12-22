@@ -63,6 +63,7 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     this.summary,
     this.failure,
     this.restored,
+    this.keptEnd,
     this.localUnreadable = false,
     this.savingProgram = false,
     this.savedProgramId,
@@ -114,6 +115,10 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
   /// The server refused a finished workout, now in progress again; tell
   /// the user its name, then call [ActiveWorkoutCubit.restoredShown].
   final String? restored;
+
+  /// When [workout] had ended, while it is one the server refused, so back
+  /// in progress though nobody may be training; null for any other.
+  final DateTime? keptEnd;
 
   /// Workouts kept on the device could not be read and were set aside; tell
   /// the user, then call [ActiveWorkoutCubit.localUnreadableShown].
@@ -243,6 +248,7 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     WorkoutSummary? Function()? summary,
     Failure? Function()? failure,
     String? Function()? restored,
+    DateTime? Function()? keptEnd,
     bool? localUnreadable,
     bool? savingProgram,
     String? Function()? savedProgramId,
@@ -273,6 +279,7 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     summary: summary != null ? summary() : this.summary,
     failure: failure != null ? failure() : this.failure,
     restored: restored != null ? restored() : this.restored,
+    keptEnd: keptEnd != null ? keptEnd() : this.keptEnd,
     localUnreadable: localUnreadable ?? this.localUnreadable,
     savingProgram: savingProgram ?? this.savingProgram,
     savedProgramId: savedProgramId != null
@@ -308,6 +315,7 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     summary,
     failure,
     restored,
+    keptEnd,
     localUnreadable,
     savingProgram,
     savedProgramId,
@@ -413,8 +421,8 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   final DateTime Function() _clock;
 
   /// When a set of the workout in progress was last ticked done, null
-  /// before any; for one the server refused, when it had ended until a set
-  /// is ticked again. Kept on the device only.
+  /// before any; for one the server refused, when it had ended (see
+  /// [ActiveWorkoutState.keptEnd]). Kept on the device only.
   DateTime? _lastSetAt;
 
   /// Ends the workout in progress once it has been left
@@ -548,7 +556,10 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
         ? kept.copyWith(draft: () => null, rest: () => null)
         : kept;
     _local = local;
-    _lastSetAt = local.lastSetAt;
+    // A refused one whose end an older version did not keep: from now on.
+    final noteEnd =
+        local.lastSetAt == null && local.refused.contains(local.draft?.id);
+    _lastSetAt = noteEnd ? _clock() : local.lastSetAt;
     if (result.failureOrNull case final failure?) {
       Log.e('workout', 'kept workouts unreadable: ${failure.message}');
       emit(state.copyWith(localUnreadable: true));
@@ -561,6 +572,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       picked: local.picked,
       choices: local.progression,
     );
+    if (noteEnd) _keep();
     _followIdle();
     unawaited(_sync(uid));
   }
@@ -734,15 +746,12 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     if (state.inProgress && state.status == WorkoutStatus.active) {
       unawaited(_analytics.workoutDiscard());
     }
-    await _discard(byUser: true);
+    await _discard();
   }
 
-  /// Only the user throws done sets away: unless [byUser], a workout with
-  /// any stays.
-  Future<void> _discard({bool byUser = false}) async {
+  Future<void> _discard() async {
     final uid = _uid;
     if (uid == null || state.status != WorkoutStatus.active) return;
-    if (!byUser && (state.workout?.hasDoneSets ?? false)) return;
     _emitWorkout(null, status: WorkoutStatus.none, rest: () => null);
     _lastSetAt = null;
     _keep();
@@ -1111,7 +1120,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   /// Brings back [workout], refused by the server, as the workout in
   /// progress, unless another is in progress or its summary is open; it is
   /// then tried again after that one. It never ends by itself and keeps the
-  /// end it had unless a set is ticked (see [_lastSetAt]). Finishing it
+  /// end it had unless training goes on (see [_noteTick]). Finishing it
   /// again logs nothing: it was logged the first time.
   void _restore(Workout workout) {
     if (state.status != WorkoutStatus.none) return;
@@ -1273,7 +1282,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       changed,
       movesSets: movesSets,
     );
-    if (newlyDone(workout, changed) != null) _lastSetAt = _clock();
+    if (newlyDone(workout, changed) != null) _noteTick();
     _emitWorkout(
       changed,
       status: WorkoutStatus.active,
@@ -1292,6 +1301,17 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     );
     _keep();
     _followIdle();
+  }
+
+  /// A set was ticked now. In a workout the server refused, one ticked
+  /// [workoutIdleLimit] or more after its end is a correction, not training,
+  /// and leaves the end.
+  void _noteTick() {
+    final now = _clock();
+    final end = state.keptEnd;
+    if (end == null || now.isBefore(end.add(workoutIdleLimit))) {
+      _lastSetAt = now;
+    }
   }
 
   /// A new pick drops the message of a set that could not be ticked and
@@ -1373,7 +1393,17 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   }
 
   @override
-  void emit(ActiveWorkoutState state) => super.emit(_withProgression(state));
+  void emit(ActiveWorkoutState state) => super.emit(
+    _withProgression(
+      state.copyWith(
+        keptEnd: () => switch (state.workout) {
+          final workout? when state.inProgress && _isRefused(workout) =>
+            _lastSetAt,
+          _ => null,
+        },
+      ),
+    ),
+  );
 
   /// [state] with the progression offers of its workout, and the choices
   /// of another workout forgotten.

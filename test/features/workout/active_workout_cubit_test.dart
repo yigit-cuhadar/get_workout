@@ -1882,18 +1882,37 @@ void main() {
         await cubit.close();
       });
 
-      test('stays when an older version brought it back, its end '
-          'unknown', () async {
+      test('keeps its end when a set is corrected days later', () async {
+        final cubit = await signedIn(local: LocalWorkouts(finished: [refused]));
+        expect(cubit.state.keptEnd, end);
+        clock = end.add(workoutIdleLimit);
+        const set = (exercise: 0, set: 0);
+        cubit
+          ..setWeight(set, '', WeightUnit.kg)
+          ..setWeight(set, '95', WeightUnit.kg)
+          ..toggleDone(set);
+        expect(cubit.state.workout!.exercises.first.sets.first, lift(95, 5));
+        expect(cubit.state.keptEnd, end);
+        await cubit.finish();
+        expect(cubit.state.workout!.finishedAt, end);
+        expect(cubit.state.keptEnd, isNull);
+        await cubit.close();
+      });
+
+      test('stays when an older version brought it back, ending when first '
+          'seen', () async {
         final draft = workout('w0', refused.exercises, startedAt: now);
-        clock = now.add(const Duration(hours: 20));
+        final seen = clock = now.add(const Duration(hours: 20));
         final cubit = await signedIn(
           local: LocalWorkouts(draft: draft, refused: const {'w0'}),
         );
+        expect(keptLocal().lastSetAt, seen);
         clock = clock.add(const Duration(hours: 20));
         cubit.appShown();
         await pumpEventQueue();
         expect(cubit.state.status, WorkoutStatus.active);
         expect(cubit.state.workout, draft);
+        expect(cubit.state.keptEnd, seen);
         await cubit.close();
       });
     });
@@ -2063,6 +2082,46 @@ void main() {
         async.flushMicrotasks();
         expect(streams, hasLength(2));
         expect(cubit.state.stats, {'squat': const ExerciseStats()});
+      });
+    });
+
+    // In real time: closing waits for subscriptions made outside fake time.
+    test('are not followed again once the cubit closed', () async {
+      final cubit = await signedIn(draft: saved);
+      streams.single.addError(const NetworkFailure());
+      await Future<void>.delayed(Duration.zero);
+      await cubit.close();
+      await Future<void>.delayed(retryDelay * 3);
+      expect(streams, hasLength(1));
+    });
+
+    test('followed again during a finish leave the others followed', () {
+      when(() => store.load('u1')).thenAnswer(
+        (_) async => Ok(
+          LocalWorkouts(
+            draft: workout('w1', [
+              exercise('squat', [lift(100, 5)]),
+              exercise('bench', [lift(60, 5)]),
+            ]),
+          ),
+        ),
+      );
+      onFakeTime(build, (async, cubit) {
+        final read = Completer<Result<Map<String, StatsRead>>>();
+        when(() => repository.getStats('u1', any()))
+            .thenAnswer((_) => read.future);
+        users.add(alice);
+        async.flushMicrotasks();
+        streams.single.addError(const NetworkFailure());
+        async.flushMicrotasks();
+        unawaited(cubit.finish());
+        async.elapse(retryDelay);
+        read.complete(const Err(NetworkFailure()));
+        async.flushMicrotasks();
+        expect(cubit.state.status, WorkoutStatus.active);
+        expect(streams, hasLength(2));
+        expect(streams.last.hasListener, isTrue);
+        expect(stats['bench']!.hasListener, isTrue);
       });
     });
 
