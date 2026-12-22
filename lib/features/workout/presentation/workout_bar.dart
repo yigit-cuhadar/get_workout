@@ -70,11 +70,8 @@ class RunningWorkoutBar extends StatelessWidget {
                 previous.remainingS != current.remainingS,
             builder: (context, rest) => switch (rest.phase) {
               RestPhase.none => EverySecond(
-                builder: (_) => bar(
-                  l10n.elapsedText(
-                    DateTime.now().difference(workout.startedAt),
-                  ),
-                ),
+                builder: (_) =>
+                    bar(l10n.elapsedText(state.elapsedAt(DateTime.now()))),
               ),
               RestPhase.running => bar(
                 l10n.restRemaining(

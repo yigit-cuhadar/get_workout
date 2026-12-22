@@ -705,6 +705,18 @@ void main() {
         });
       });
 
+      test('one the server refused is not shown', () {
+        workoutState = ActiveWorkoutState(
+          status: WorkoutStatus.active,
+          workout: squats,
+          keptEnd: start,
+        );
+        run((async, cubit) {
+          verify(lockScreen.clear).called(1);
+          verifyNotShown();
+        });
+      });
+
       test('it waits while the workout loads', () {
         workoutState = const ActiveWorkoutState();
         run((async, cubit) {

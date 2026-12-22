@@ -70,8 +70,10 @@ class RecoveryCubit extends Cubit<RecoveryState> {
   int _generation = 0;
   CalendarDate? _followedDay;
 
-  static Workout? _activeOf(ActiveWorkoutState state) =>
-      state.inProgress ? state.workout : null;
+  /// One the server refused counts at the end it had, not as running.
+  static Workout? _activeOf(ActiveWorkoutState state) => state.inProgress
+      ? state.workout?.copyWith(finishedAt: state.keptEnd)
+      : null;
 
   /// Reads the fatigue again with the clock, the window of workouts too
   /// once the day has changed, and everything again after a failure.

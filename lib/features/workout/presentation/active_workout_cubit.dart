@@ -63,6 +63,7 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     this.summary,
     this.failure,
     this.restored,
+    this.keptEnd,
     this.localUnreadable = false,
     this.savingProgram = false,
     this.savedProgramId,
@@ -114,6 +115,15 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
   /// The server refused a finished workout, now in progress again; tell
   /// the user its name, then call [ActiveWorkoutCubit.restoredShown].
   final String? restored;
+
+  /// When [workout] had ended, while it is one the server refused, so back
+  /// in progress though nobody may be training; null for any other.
+  final DateTime? keptEnd;
+
+  /// How long [workout] has run at [now]; one the server refused, how long
+  /// it ran.
+  Duration elapsedAt(DateTime now) =>
+      (keptEnd ?? now).difference(workout!.startedAt);
 
   /// Workouts kept on the device could not be read and were set aside; tell
   /// the user, then call [ActiveWorkoutCubit.localUnreadableShown].
@@ -243,6 +253,7 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     WorkoutSummary? Function()? summary,
     Failure? Function()? failure,
     String? Function()? restored,
+    DateTime? Function()? keptEnd,
     bool? localUnreadable,
     bool? savingProgram,
     String? Function()? savedProgramId,
@@ -273,6 +284,7 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     summary: summary != null ? summary() : this.summary,
     failure: failure != null ? failure() : this.failure,
     restored: restored != null ? restored() : this.restored,
+    keptEnd: keptEnd != null ? keptEnd() : this.keptEnd,
     localUnreadable: localUnreadable ?? this.localUnreadable,
     savingProgram: savingProgram ?? this.savingProgram,
     savedProgramId: savedProgramId != null
@@ -308,6 +320,7 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     summary,
     failure,
     restored,
+    keptEnd,
     localUnreadable,
     savingProgram,
     savedProgramId,
@@ -412,8 +425,9 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   final Analytics _analytics;
   final DateTime Function() _clock;
 
-  /// When a set of the workout in progress was last ticked done; null
-  /// before any. Kept on the device only.
+  /// When a set of the workout in progress was last ticked done, null
+  /// before any; for one the server refused, when it had ended (see
+  /// [ActiveWorkoutState.keptEnd]). Kept on the device only.
   DateTime? _lastSetAt;
 
   /// Ends the workout in progress once it has been left
@@ -425,7 +439,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   EndNotice? _notice;
 
   /// How long to wait before syncing again after the server could not be
-  /// asked.
+  /// asked, and before following failed stats again.
   final Duration retryDelay;
 
   /// The plates to load on a [barKg] bar from [plates] for the set's
@@ -454,6 +468,11 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   /// be read.
   var _settingsReady = Completer<UserSettings?>();
   final _statsSubscriptions = <String, StreamSubscription<ExerciseStats?>>{};
+
+  /// How often the stats of each exercise of the workout in progress failed;
+  /// [_statsRetry] follows them again, up to [maxStatsRetries] times each.
+  final _statsFailures = <String, int>{};
+  Timer? _statsRetry;
   String? _uid;
 
   /// The user [releaseUser] let go of.
@@ -479,6 +498,12 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
 
   /// How long starting a program day waits for the catalogue.
   static const catalogueWait = Duration(seconds: 10);
+
+  /// How long a program day that ended itself waits for the programs, which
+  /// at a launch arrive after the workout, so that its program moves on.
+  static const programsWait = Duration(seconds: 5);
+
+  static const maxStatsRetries = 5;
 
   @override
   WarmupSettings? get warmupSettings => _settings?.warmups;
@@ -536,10 +561,17 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
         ? kept.copyWith(draft: () => null, rest: () => null)
         : kept;
     _local = local;
-    // Kept by a version that did not note it: the sets count from now.
-    _lastSetAt =
-        local.lastSetAt ??
-        (local.draft?.hasDoneSets ?? false ? _clock() : null);
+    // A refused one whose end an older version did not keep: now, but no
+    // later than an untouched workout would have ended.
+    final noteEnd =
+        local.lastSetAt == null && local.refused.contains(local.draft?.id);
+    final now = _clock();
+    final latest = local.draft?.startedAt.add(workoutIdleLimit);
+    _lastSetAt = !noteEnd
+        ? local.lastSetAt
+        : latest!.isBefore(now)
+        ? latest
+        : now;
     if (result.failureOrNull case final failure?) {
       Log.e('workout', 'kept workouts unreadable: ${failure.message}');
       emit(state.copyWith(localUnreadable: true));
@@ -552,6 +584,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       picked: local.picked,
       choices: local.progression,
     );
+    if (noteEnd) _keep();
     _followIdle();
     unawaited(_sync(uid));
   }
@@ -882,26 +915,32 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   /// the summary says it did not.
   Future<void> finish() => _finish();
 
-  /// [finish] at [at] (null: now); [selfEnded] when it ended itself.
+  /// [finish] at [at] (null: now, or for a workout the server refused the
+  /// end it has kept); [selfEnded] when it ended itself.
   Future<void> _finish({DateTime? at, bool selfEnded = false}) async {
     final uid = _uid;
     final workout = state.workout;
-    final local = _local;
     if (uid == null ||
         workout == null ||
-        local == null ||
+        _local == null ||
         state.status != WorkoutStatus.active) {
       return;
     }
     emit(state.copyWith(status: WorkoutStatus.finishing));
     _finishes++;
-    // Logged when first finished, before the server refused it.
-    final logged = local.refused.contains(workout.id);
+    final refused = _isRefused(workout);
+    if (selfEnded && workout.isFromProgram) {
+      await _programsArrived();
+      if (isClosed || _uid != uid || state.status != WorkoutStatus.finishing) {
+        return;
+      }
+    }
     final programs = _programs.state;
     final dayProgram = programs.programs
         .where((program) => program.id == workout.programId)
         .firstOrNull;
-    final dayChanges = dayProgram == null
+    // Without the catalogue every exercise would look like a change.
+    final dayChanges = dayProgram == null || _catalogue.state is! CatalogueReady
         ? null
         : editing.changedProgramDay(workout, dayProgram, knownExercises);
     final result = await _finishWorkout((
@@ -910,9 +949,13 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       program: programs.status == ProgramListStatus.ready
           ? (active: programs.active, program: programs.activeProgram)
           : null,
-      at: at,
+      at: at ?? (refused ? _lastSetAt : null),
     ));
-    if (isClosed || _uid != uid) return;
+    // Not finishing any more: the user left and is back, with the workout
+    // loaded anew.
+    if (isClosed || _uid != uid || state.status != WorkoutStatus.finishing) {
+      return;
+    }
     switch (result) {
       case Err(:final failure):
         emit(
@@ -920,9 +963,13 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
         );
         // One that ended itself tries again when the app shows next.
         if (!selfEnded) _followIdle();
+        unawaited(_sync(uid));
       case Ok(:final value):
         _stopStats();
-        _local = LocalWorkouts(
+        // As it is now: a stored workout may have changed meanwhile. [_keep]
+        // drops what belonged to the workout in progress.
+        final local = _local!;
+        _local = local.copyWith(
           finished: [
             for (final w in local.finished)
               if (w.id != value.workout.id) w,
@@ -948,9 +995,26 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
         _keep();
         _followIdle();
         unawaited(_sync(uid));
-        if (!logged) _logFinished(value, selfEnded: selfEnded);
+        // Logged when first finished, before the server refused it.
+        if (!refused) _logFinished(value, selfEnded: selfEnded);
     }
   }
+
+  /// Waits until the programs are known or failed, at most [programsWait].
+  Future<void> _programsArrived() async {
+    bool settled(ProgramListState state) =>
+        state.status != ProgramListStatus.loading;
+    if (settled(_programs.state)) return;
+    try {
+      await _programs.stream.firstWhere(settled).timeout(programsWait);
+    } on Object {
+      // Finished without them, as [finish] is.
+    }
+  }
+
+  /// Whether the server refused [workout], now in progress again.
+  bool _isRefused(Workout workout) =>
+      _local?.refused.contains(workout.id) ?? false;
 
   /// The user's finished workouts with [finished]; 1 for the first one
   /// even when the server could not count them.
@@ -1030,6 +1094,8 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     }
     if (_local?.finished.isNotEmpty ?? true) return true;
     for (final id in [..._local!.staleStats]) {
+      // A finish writes the stats it read before; it syncs again after.
+      if (state.status == WorkoutStatus.finishing) return true;
       final finishes = _finishes;
       _rebuilding = id;
       _rebuildOutdated = false;
@@ -1065,8 +1131,9 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
 
   /// Brings back [workout], refused by the server, as the workout in
   /// progress, unless another is in progress or its summary is open; it is
-  /// then tried again after that one. Finishing it again logs nothing: it
-  /// was logged the first time.
+  /// then tried again after that one. It never ends by itself and keeps the
+  /// end it had unless training goes on (see [_noteTick]). Finishing it
+  /// again logs nothing: it was logged the first time.
   void _restore(Workout workout) {
     if (state.status != WorkoutStatus.none) return;
     final restored = Workout(
@@ -1086,6 +1153,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       ],
       refused: {...local.refused, workout.id},
     );
+    _lastSetAt = workout.finishedAt;
     _emitWorkout(restored, status: WorkoutStatus.active);
     emit(state.copyWith(restored: () => workout.name));
     _keep();
@@ -1226,7 +1294,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       changed,
       movesSets: movesSets,
     );
-    if (newlyDone(workout, changed) != null) _lastSetAt = _clock();
+    if (newlyDone(workout, changed) != null) _noteTick();
     _emitWorkout(
       changed,
       status: WorkoutStatus.active,
@@ -1245,6 +1313,17 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     );
     _keep();
     _followIdle();
+  }
+
+  /// A set was ticked now. In a workout the server refused, one ticked
+  /// [workoutIdleLimit] or more after its end is a correction, not training,
+  /// and leaves the end.
+  void _noteTick() {
+    final now = _clock();
+    final end = state.keptEnd;
+    if (end == null || now.isBefore(end.add(workoutIdleLimit))) {
+      _lastSetAt = now;
+    }
   }
 
   /// A new pick drops the message of a set that could not be ticked and
@@ -1326,7 +1405,17 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   }
 
   @override
-  void emit(ActiveWorkoutState state) => super.emit(_withProgression(state));
+  void emit(ActiveWorkoutState state) => super.emit(
+    _withProgression(
+      state.copyWith(
+        keptEnd: () => switch (state.workout) {
+          final workout? when state.inProgress && _isRefused(workout) =>
+            _lastSetAt,
+          _ => null,
+        },
+      ),
+    ),
+  );
 
   /// [state] with the progression offers of its workout, and the choices
   /// of another workout forgotten.
@@ -1549,21 +1638,24 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
 
   /// Ends the workout in progress once [idleEnd] has come, and until then
   /// keeps a timer and the device's notice for that moment; with none in
-  /// progress, cancels both.
+  /// progress, or one the server refused, which only the user ends, cancels
+  /// both.
   void _followIdle() {
     _idleTimer?.cancel();
     _idleTimer = null;
     final workout = state.workout;
     if (state.status != WorkoutStatus.active ||
         workout == null ||
-        !state.inProgress) {
+        !state.inProgress ||
+        _isRefused(workout)) {
       if (_notice != null) {
         _notice = null;
         unawaited(_log(_cancelEndNotice(const NoParams())));
       }
       return;
     }
-    final lastSetAt = workout.hasDoneSets ? _lastSetAt : null;
+    // Not noted by an older version: the sets count from now.
+    final lastSetAt = workout.hasDoneSets ? _lastSetAt ??= _clock() : null;
     final end = idleEnd(workout, lastSetAt);
     final wait = end.difference(_clock());
     if (wait <= Duration.zero) {
@@ -1626,10 +1718,13 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     );
   }
 
-  /// Follows the stats of exactly the exercises of the workout in progress.
-  void _followStats() {
+  /// Follows the stats of exactly the exercises of the workout in progress;
+  /// those that failed only with [retry].
+  void _followStats({bool retry = false}) {
     final uid = _uid;
-    final ids = state.status == WorkoutStatus.active
+    final ids =
+        state.status == WorkoutStatus.active ||
+            state.status == WorkoutStatus.finishing
         ? state.workout?.exerciseIds.toSet() ?? const <String>{}
         : const <String>{};
     for (final id in [..._statsSubscriptions.keys]) {
@@ -1637,18 +1732,30 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
         unawaited(_statsSubscriptions.remove(id)!.cancel());
       }
     }
+    _statsFailures.removeWhere((id, _) => !ids.contains(id));
     if (uid == null) return;
     for (final id in ids) {
-      _statsSubscriptions[id] ??= _watchStats((uid: uid, exerciseId: id))
-          .listen(
-            (stats) {
-              if (_uid != uid) return;
-              emit(state.copyWith(stats: {...state.stats, id: stats}));
-            },
-            // Without them "last time" stays empty; nothing else needs them.
-            onError: (Object error, StackTrace stack) =>
-                Log.e('workout', 'stats of $id failed', error, stack),
-          );
+      final failures = _statsFailures[id] ?? 0;
+      if (_statsSubscriptions.containsKey(id) ||
+          failures > maxStatsRetries ||
+          (failures > 0 && !retry)) {
+        continue;
+      }
+      _statsSubscriptions[id] = _watchStats((uid: uid, exerciseId: id)).listen(
+        (stats) {
+          if (_uid != uid) return;
+          emit(state.copyWith(stats: {...state.stats, id: stats}));
+        },
+        // Without them "last time" stays empty; nothing else needs them.
+        onError: (Object error, StackTrace stack) {
+          Log.e('workout', 'stats of $id failed', error, stack);
+          // A failed stream gives nothing more.
+          unawaited(_statsSubscriptions.remove(id)?.cancel());
+          _statsFailures.update(id, (n) => n + 1, ifAbsent: () => 1);
+          if (_statsRetry?.isActive ?? false) return;
+          _statsRetry = Timer(retryDelay, () => _followStats(retry: true));
+        },
+      );
     }
   }
 
@@ -1657,6 +1764,8 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       unawaited(subscription.cancel());
     }
     _statsSubscriptions.clear();
+    _statsRetry?.cancel();
+    _statsFailures.clear();
     if (state.stats.isNotEmpty) emit(state.copyWith(stats: const {}));
   }
 

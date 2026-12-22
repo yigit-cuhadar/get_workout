@@ -25,8 +25,9 @@ class WatchRecoveryWorkouts {
 }
 
 /// The recovery at [now] from the [stored] workouts and the [active] one
-/// in progress, whose done sets count as done just now. A stored copy of
-/// the active workout is left out, so no set counts twice.
+/// in progress, whose done sets count as done just now unless it has an
+/// end. A stored copy of the active workout is left out, so no set counts
+/// twice.
 class GetRecovery {
   const GetRecovery();
 

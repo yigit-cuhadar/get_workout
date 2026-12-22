@@ -131,7 +131,8 @@ typedef StopwatchText =
 /// It also keeps the workout in progress on the lock screen
 /// ([WorkoutLockScreen]): from the moment it is in progress
 /// ([ActiveWorkoutState.inProgress]) until it is finished, discarded or
-/// dropped with its user, showing a running rest instead of the workout
+/// dropped with its user (never one the server refused,
+/// [ActiveWorkoutState.keptEnd]), showing a running rest instead of the workout
 /// while the rest timer is on in the settings. What is shown is settled
 /// once the workout is loaded, so one left from an earlier run is shown
 /// again or removed at start. It never alerts: a rest's end is the
@@ -417,7 +418,9 @@ class RestTimerCubit extends Cubit<RestTimerState> {
 
   LockScreenWorkout? _lockScreenWorkout(ActiveWorkoutState active) {
     final workout = active.workout;
-    if (!active.inProgress || workout == null) return null;
+    if (!active.inProgress || workout == null || active.keptEnd != null) {
+      return null;
+    }
     final rest = _rest;
     final settings = _settings.state.settings;
     final text = _lockScreenText(

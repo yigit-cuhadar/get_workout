@@ -200,6 +200,29 @@ void main() {
   );
 
   blocTest<RecoveryCubit, RecoveryState>(
+    'one the server refused counts at the end it had, not as done now',
+    build: () {
+      when(() => active.state).thenReturn(
+        ActiveWorkoutState(
+          status: WorkoutStatus.active,
+          workout: workoutOf('run', sets: 2, running: true),
+          keptEnd: now.subtract(const Duration(days: 3)),
+        ),
+      );
+      return build();
+    },
+    act: (_) async {
+      users.add(alice);
+      await pumpEventQueue();
+      window('u1').add([]);
+    },
+    verify: (cubit) {
+      expect(cubit.state.recovery!.of(Muscle.pec).fatigue, 0);
+    },
+    expect: () => [isA<RecoveryState>()],
+  );
+
+  blocTest<RecoveryCubit, RecoveryState>(
     'a stored copy of the workout in progress is not counted twice',
     build: () {
       when(() => active.state).thenReturn(

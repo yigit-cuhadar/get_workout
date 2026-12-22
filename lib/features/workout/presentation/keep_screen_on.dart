@@ -10,7 +10,8 @@ import 'active_workout_cubit.dart';
 
 /// Keeps the screen awake while a workout is in progress, if the user's
 /// settings want it, and lets it sleep again once the workout ends or the
-/// setting is turned off. Needs [ActiveWorkoutCubit] and [SettingsCubit]
+/// setting is turned off. One the server refused may lie open for days, so
+/// it does not. Needs [ActiveWorkoutCubit] and [SettingsCubit]
 /// above it.
 class KeepScreenOn extends StatelessWidget {
   const KeepScreenOn({super.key, required this.child});
@@ -20,7 +21,10 @@ class KeepScreenOn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final on =
-        context.select((ActiveWorkoutCubit cubit) => cubit.state.inProgress) &&
+        context.select(
+          (ActiveWorkoutCubit cubit) =>
+              cubit.state.inProgress && cubit.state.keptEnd == null,
+        ) &&
         context.select(
           (SettingsCubit cubit) => cubit.state.settings.keepScreenOn,
         );

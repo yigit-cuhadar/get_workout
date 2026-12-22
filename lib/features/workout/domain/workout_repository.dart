@@ -163,8 +163,9 @@ class LocalWorkouts extends Equatable {
   /// The stopwatch of a duration set of [draft]; never without it.
   final SetStopwatch? stopwatch;
 
-  /// When a set of [draft] was last ticked done, by this device's clock;
-  /// never without it, and never stored anywhere else. See [idleEnd].
+  /// When a set of [draft] was last ticked done, by this device's clock, or
+  /// when a [refused] one had ended; never without it, and never stored
+  /// anywhere else. See [idleEnd].
   final DateTime? lastSetAt;
 
   /// What the user last picked in [draft], so the workout opens where they

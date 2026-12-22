@@ -429,7 +429,7 @@ class _Header extends StatelessWidget implements PreferredSizeWidget {
         label: l10n.workoutMinimize,
         onPressed: () => context.pop(),
       ),
-      value: l10n.elapsedText(DateTime.now().difference(workout.startedAt)),
+      value: l10n.elapsedText(state.elapsedAt(DateTime.now())),
       title: l10n.workoutShortName(workout, programs),
       subtitle: l10n.workoutHeaderPlace(workout, state.selection),
       actions: [
