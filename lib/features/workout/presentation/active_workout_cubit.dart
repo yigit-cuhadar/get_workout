@@ -1289,7 +1289,8 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       changed,
       movesSets: movesSets,
     );
-    final ticked = newlyDone(workout, changed) != null;
+    // By position, so sets that moved would compare as ticked.
+    final ticked = !movesSets && newlyDone(workout, changed) != null;
     if (ticked) _noteTick();
     final (:asking, :renewed) = _asksEffort
         ? effortAsked(workout, changed, state.asking, movedTo: movedTo)

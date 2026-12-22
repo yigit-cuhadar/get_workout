@@ -1184,6 +1184,30 @@ void main() {
       await other.close();
     });
 
+    test('making the last undone set a warm-up asks, not in the bar', () async {
+      final cubit = await twoLifts();
+      cubit
+        ..toggleDone(first)
+        ..setType(second, SetType.warmup);
+      expect(cubit.state.asking, [0]);
+      expect(asked(cubit, 0), second);
+      expect(cubit.state.panelAsks, isFalse);
+      await cubit.close();
+    });
+
+    test('ungrouping asks the finished exercise that waited for its '
+        'partner', () async {
+      final cubit = await twoLifts(group: 'A');
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(second);
+      expect(cubit.state.asking, isEmpty);
+      cubit.ungroup(0);
+      expect(cubit.state.asking, [0]);
+      expect(cubit.state.panelAsks, isFalse);
+      await cubit.close();
+    });
+
     test('the done part of a swapped exercise is asked', () async {
       final cubit = await twoLifts();
       cubit
@@ -2064,6 +2088,15 @@ void main() {
         await cubit.finish();
         expect(cubit.state.workout!.finishedAt, end);
         expect(cubit.state.keptEnd, isNull);
+        await cubit.close();
+      });
+
+      test('keeps its end when its undone set becomes a warm-up', () async {
+        final cubit = await signedIn(local: LocalWorkouts(finished: [refused]));
+        clock = now.add(const Duration(hours: 3));
+        cubit.setType((exercise: 0, set: 1), SetType.warmup);
+        expect(cubit.state.workout!.exercises.first.sets.last, lift(100, 5));
+        expect(cubit.state.keptEnd, end);
         await cubit.close();
       });
 
