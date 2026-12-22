@@ -528,7 +528,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       state.copyWith(
         weightUnit: () => settings?.weightUnit,
         warmupSteps: settings?.warmups.rampSteps ?? const [],
-        asking: asksEffort ? null : const [],
+        asking: _asksEffort ? null : const [],
       ),
     );
   }
@@ -1277,6 +1277,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   void edit(
     Workout Function(Workout workout) change, {
     bool movesSets = false,
+    MovedTo? movedTo,
     SetSelection? Function(Workout after)? select,
   }) {
     final workout = state.workout;
@@ -1288,7 +1289,18 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       changed,
       movesSets: movesSets,
     );
-    if (newlyDone(workout, changed) != null) _noteTick();
+    final ticked = newlyDone(workout, changed) != null;
+    if (ticked) _noteTick();
+    final (:asking, :renewed) = _asksEffort
+        ? effortAsked(workout, changed, state.asking, movedTo: movedTo)
+        : (asking: const <int>[], renewed: false);
+    final panelAsks =
+        unratedSet(changed, asking) != null &&
+        (ticked
+            ? renewed
+            : state.panelAsks &&
+                  !movesSets &&
+                  changed.doneSetCount == workout.doneSetCount);
     _emitWorkout(
       changed,
       status: WorkoutStatus.active,
@@ -1296,15 +1308,13 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       stopwatch: () =>
           state.stopwatch?.followEdit(changed, movesSets: movesSets),
       picked: select == null ? state.picked : select(changed),
-      asking: askingAfterEdit(workout, changed, state.asking),
-      panelAsks: state.panelAsks && !movesSets,
+      asking: asking,
+      panelAsks: panelAsks,
+      askingWithRest: panelAsks && (ticked ? started : state.askingWithRest),
       entryWaitsForRest: started
           ? nextSet(changed, null) != null
           : rest != null && state.entryWaitsForRest,
-      doneSetPicked:
-          state.doneSetPicked &&
-          !changed.hasUndoneSets &&
-          newlyDone(workout, changed) == null,
+      doneSetPicked: state.doneSetPicked && !changed.hasUndoneSets && !ticked,
     );
     _keep();
     _followIdle();
@@ -1348,18 +1358,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     }
   }
 
-  @override
-  bool get asksEffort => _settingsCubit.state.settings.askEffort;
-
-  @override
-  void emitAsking(List<int> asking, {SetRef? ticked}) => emit(
-    state.copyWith(
-      asking: asking,
-      panelAsks: ticked != null,
-      askingWithRest:
-          ticked != null && restStartedBy(state.rest, ticked, _clock()),
-    ),
-  );
+  bool get _asksEffort => _settingsCubit.state.settings.askEffort;
 
   @override
   void noteWarmupsAdded() {
@@ -1606,6 +1605,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     SetSelection? picked,
     List<int> asking = const [],
     bool panelAsks = false,
+    bool askingWithRest = false,
     bool entryWaitsForRest = false,
     bool doneSetPicked = false,
     bool? warmupsAdded,
@@ -1622,6 +1622,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
         picked: () => picked,
         asking: asking,
         panelAsks: panelAsks,
+        askingWithRest: askingWithRest,
         entryWaitsForRest: entryWaitsForRest,
         doneSetPicked: doneSetPicked,
         warmupsAdded: warmupsAdded,

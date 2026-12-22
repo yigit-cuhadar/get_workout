@@ -24,7 +24,7 @@ abstract interface class EditedWorkout {
   SetSelection? get picked;
 
   /// The exercises whose effort is asked, answered or not: those last
-  /// finished (see [exercisesToRate]), until the next ones are.
+  /// finished (see [effortAsked]), until the next ones are.
   List<int> get asking;
 
   /// Whether the set bar shows the question of [asking] in place of the
@@ -33,8 +33,7 @@ abstract interface class EditedWorkout {
   bool get panelAsks;
 
   /// Whether the tick that made [panelAsks] true started a rest, so the
-  /// question shows the rest under it and stays when the page is left; see
-  /// [restStartedBy].
+  /// question shows the rest under it and stays when the page is left.
   bool get askingWithRest;
 
   /// The stats of the workout's exercises that have arrived.
@@ -60,17 +59,7 @@ extension EditedSelection on EditedWorkout {
 
   /// The set the set bar asks the effort of instead of showing the selected
   /// set: while [panelAsks], the first of [asking] not answered yet.
-  SetRef? get questionRef {
-    if (!panelAsks) return null;
-    for (final exercise in asking) {
-      final ref = askedSet(exercise);
-      if (ref != null &&
-          !workout!.exercises[exercise].sets[ref.set].hasEffort) {
-        return ref;
-      }
-    }
-    return null;
-  }
+  SetRef? get questionRef => panelAsks ? unratedSet(workout, asking) : null;
 
   /// The set whose effort row shows under the selected set's values; see
   /// [effortRowSet].
@@ -123,10 +112,12 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
   /// Applies [change] to the workout, when it can be edited now, with the
   /// selection [select] gives for the changed workout (unchanged without
   /// it). [movesSets] tells that sets may have moved or gone, so a
-  /// reference to one held elsewhere may no longer point at it.
+  /// reference to one held elsewhere may no longer point at it, and
+  /// [movedTo] where the exercises went when any did.
   void edit(
     Workout Function(Workout workout) change, {
     bool movesSets = false,
+    MovedTo? movedTo,
     SetSelection? Function(Workout after)? select,
   });
 
@@ -136,14 +127,6 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
   /// Emits the state with [picked] as the selection; any pick ends
   /// [EditedWorkout.panelAsks].
   void emitPicked(SetSelection? picked);
-
-  /// Whether finishing an exercise asks its effort; see
-  /// [EditedWorkout.asking].
-  bool get asksEffort;
-
-  /// Emits the state with [asking] as [EditedWorkout.asking] and, with the
-  /// set whose tick finished them, [EditedWorkout.panelAsks].
-  void emitAsking(List<int> asking, {SetRef? ticked});
 
   /// Notes that warm-ups were added to the workout automatically.
   void noteWarmupsAdded();
@@ -160,11 +143,6 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
 
   /// Keyed by set and drop (null for the set's own weight).
   final _retyped = RetypedWeights<(SetRef, int?)>();
-
-  /// Ends [EditedWorkout.panelAsks] once everything asked is answered.
-  void _endAnswered() {
-    if (state.panelAsks && state.questionRef == null) emitAsking(state.asking);
-  }
 
   void selectSet(SetRef ref) {
     if (hasSet(ref)) emitPicked(ref);
@@ -213,6 +191,7 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
     _editExercises(
       (list) => _has(list, index) ? grouping.removeItem(list, index) : list,
       movesSets: true,
+      movedTo: (i) => exerciseAfterRemoval(i, index),
       select: (_) => selectionAfterExerciseRemoved(current, index),
     );
   }
@@ -254,6 +233,7 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
             i == split.swapped ? kept : e,
         ],
         movesSets: true,
+        movedTo: split.movedTo,
         select: (after) => openedExercise(after, split.swapped),
       );
       return true;
@@ -292,6 +272,7 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
     _editExercises(
       (list) => grouping.moveItem(list, from, to),
       movesSets: true,
+      movedTo: (i) => exerciseAfterMove(before, i, from, to),
       select: (_) => selectionAfterExerciseMoved(before, current, from, to),
     );
   }
@@ -494,11 +475,8 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
       _editSet(ref, (set, _) => set.copyWith(note: () => _note(text)));
 
   /// Null clears it.
-  void setEffort(SetRef ref, EffortStep? step) {
-    if (!canEdit) return;
-    _editSet(ref, (set, _) => set.withEffort(step));
-    _endAnswered();
-  }
+  void setEffort(SetRef ref, EffortStep? step) =>
+      _editSet(ref, (set, _) => set.withEffort(step));
 
   void addDrop(SetRef ref) => _editSet(
     ref,
@@ -552,25 +530,11 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
 
   /// Puts [toggled] (see [toggledSet]) in the place of [ref]; ticked done,
   /// the next set to do is selected, see [selectionAfterTick], else [ref].
-  /// Exercises the tick finishes (see [exercisesToRate]) are asked their
-  /// effort where [asksEffort]; one that finishes none leaves those asked.
-  void applyToggled(SetRef ref, WorkoutSet toggled) {
-    if (!canEdit) return;
-    _replaceSet(
-      ref,
-      toggled,
-      select: (after) => toggled.done ? selectionAfterTick(after, ref) : ref,
-    );
-    final finished = asksEffort && toggled.done
-        ? exercisesToRate(state.workout!, ref)
-        : const <int>[];
-    if (finished.isEmpty) {
-      emitAsking(state.asking);
-    } else {
-      emitAsking(finished, ticked: ref);
-      _endAnswered();
-    }
-  }
+  void applyToggled(SetRef ref, WorkoutSet toggled) => _replaceSet(
+    ref,
+    toggled,
+    select: (after) => toggled.done ? selectionAfterTick(after, ref) : ref,
+  );
 
   void _replaceSet(
     SetRef ref,
@@ -629,12 +593,14 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
   void _editExercises(
     List<WorkoutExercise> Function(List<WorkoutExercise> list) change, {
     bool movesSets = false,
+    MovedTo? movedTo,
     SetSelection? Function(Workout after)? select,
   }) {
     if (movesSets) _retyped.clear();
     edit(
       (workout) => workout.copyWith(exercises: change(workout.exercises)),
       movesSets: movesSets,
+      movedTo: movedTo,
       select: select,
     );
   }

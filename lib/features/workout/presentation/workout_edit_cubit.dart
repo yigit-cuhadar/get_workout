@@ -77,7 +77,8 @@ class WorkoutEditState extends Equatable implements EditedWorkout {
   @override
   final SetSelection? picked;
 
-  /// Never: see [WorkoutEditCubit.asksEffort].
+  /// Never: all of a past workout is logged after the fact. A selected done
+  /// set shows its effort row.
   @override
   List<int> get asking => const [];
 
@@ -323,6 +324,7 @@ class WorkoutEditCubit extends Cubit<WorkoutEditState>
   void edit(
     Workout Function(Workout workout) change, {
     bool movesSets = false,
+    MovedTo? movedTo,
     SetSelection? Function(Workout after)? select,
   }) {
     final workout = state.workout;
@@ -346,14 +348,6 @@ class WorkoutEditCubit extends Cubit<WorkoutEditState>
   @override
   void emitPicked(SetSelection? picked) =>
       emit(state.copyWith(picked: () => picked, invalidSet: () => null));
-
-  /// All of a past workout is logged after the fact: ticking asks nothing,
-  /// a selected done set shows its effort row.
-  @override
-  bool get asksEffort => false;
-
-  @override
-  void emitAsking(List<int> asking, {SetRef? ticked}) {}
 
   /// Never: see [warmupSettings].
   @override

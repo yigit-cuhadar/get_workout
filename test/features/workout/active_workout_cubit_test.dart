@@ -1123,8 +1123,7 @@ void main() {
       await cubit.close();
     });
 
-    test('it follows its set within the exercise and goes when the '
-        'exercise moves', () async {
+    test('it follows its set and its exercise', () async {
       final cubit = await twoLifts();
       cubit
         ..toggleDone(first)
@@ -1133,7 +1132,93 @@ void main() {
       expect(asked(cubit, 0), (exercise: 0, set: 2));
       expect(cubit.state.questionRef, isNull);
       cubit.moveExercise(0, 1);
+      expect(cubit.state.asking, [1]);
+      expect(asked(cubit, 1), (exercise: 1, set: 2));
+      cubit.removeExercise(0);
+      expect(asked(cubit, 0), (exercise: 0, set: 2));
+      cubit.removeExercise(0);
       expect(cubit.state.asking, isEmpty);
+      await cubit.close();
+    });
+
+    test('an exercise whose undone set is removed is asked, not in the '
+        'bar', () async {
+      final cubit = await twoLifts();
+      cubit
+        ..toggleDone(first)
+        ..removeSet(second);
+      expect(asked(cubit, 0), first);
+      expect(cubit.state.panelAsks, isFalse);
+      expect(cubit.state.questionRef, isNull);
+      await cubit.close();
+    });
+
+    test('one left with an undone set is not asked', () async {
+      final cubit = await twoLifts();
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(benchFirst)
+        ..toggleDone(benchSecond);
+      expect(cubit.state.asking, [1]);
+      await cubit.close();
+    });
+
+    test('a superset is asked once its last undone set or the partner that '
+        'had it is removed', () async {
+      final cubit = await twoLifts(group: 'A');
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(benchFirst)
+        ..toggleDone(second)
+        ..removeSet(benchSecond);
+      expect((asked(cubit, 0), asked(cubit, 1)), (second, benchFirst));
+      await cubit.close();
+
+      final other = await twoLifts(group: 'A');
+      other
+        ..toggleDone(benchFirst)
+        ..toggleDone(benchSecond);
+      expect(other.state.asking, isEmpty);
+      other.removeExercise(0);
+      expect(asked(other, 0), second);
+      await other.close();
+    });
+
+    test('the done part of a swapped exercise is asked', () async {
+      final cubit = await twoLifts();
+      cubit
+        ..toggleDone(first)
+        ..swapExercise(0, plank, 'en');
+      expect(cubit.state.asking, [0]);
+      expect(asked(cubit, 0), first);
+      await cubit.close();
+
+      // In a superset it leaves the group, to before it.
+      final grouped = await twoLifts(group: 'A');
+      grouped
+        ..toggleDone(benchFirst)
+        ..swapExercise(1, plank, 'en');
+      expect(grouped.state.workout!.exercises.map((e) => e.exerciseId), [
+        'bench',
+        'squat',
+        'plank',
+      ]);
+      expect(grouped.state.asking, [0]);
+      await grouped.close();
+    });
+
+    test('correcting a rated exercise leaves the open question', () async {
+      final cubit = await twoLifts();
+      cubit
+        ..toggleDone(first)
+        ..toggleDone(second)
+        ..setEffort(second, const EffortStep.reserve(2))
+        ..toggleDone(benchFirst)
+        ..toggleDone(benchSecond)
+        ..toggleDone(first)
+        ..toggleDone(first);
+      expect(asked(cubit, 1), benchSecond);
+      expect(asked(cubit, 0), isNull);
       await cubit.close();
     });
 
