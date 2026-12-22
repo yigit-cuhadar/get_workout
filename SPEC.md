@@ -21,6 +21,8 @@ has it.
      release.
   2. Once Google approves the closed test, its link goes to the 12 testers for
      14 days (Open › Waits on the owner).
+  3. Meanwhile, the features of the version after 1.1.0 (Open › An agent can
+     do now).
 - **Waits on the owner**: the growth choices and the checks on a real phone
   (Open › Waits on the owner).
 - **Waits outside**: Apple's reviews and trader verification, Google's review
@@ -113,6 +115,9 @@ App-wide decisions only.
   - A build without a RevenueCat key (`--dart-define=REVENUECAT_IOS_KEY=…`,
     `REVENUECAT_ANDROID_KEY`) uses the fake store in debug/profile and has no
     purchases in release.
+- **Settled, not to be raised again** (the owner): the question before the
+  rating prompt stays; no trial reminder once auto-renew is cancelled; no CSV
+  import; the Premium locks and the onboarding tour stay as they are.
 - **Backend**: Blaze plan. Cloud Functions do what a client cannot be trusted
   with or cannot do (list: `spec/data-model.md` › Cloud Functions). The
   program generator is a rule-based server engine in a Cloud Function, no LLM,
@@ -172,10 +177,9 @@ readiness, UX pass, design in code, analytics, admin panel, generator rebuild,
 exercise animations, Premium scope.
 
 Later (owner's list):
-- Health improvements.
+- Health improvements beyond writing workouts.
 - Apple Watch improvements.
-- Home screen widgets.
-- Streaks, weekly goals, achievements and the like.
+- Streaks, achievements and the like.
 - Quick routines and templates outside programs.
 - Exercise images and videos (beyond the animations).
 - Rest set per series.
@@ -186,6 +190,22 @@ Everything still open, each item once; an item goes when done.
 
 ### An agent can do now
 
+- **The version after 1.1.0**, in this order; looks: "Product ideas" in
+  `design/decisions.md`.
+  1. The workout page in rows (branch `workout-rows`, four PRs), with effort
+     asked once per exercise.
+  2. The share card of a finished workout (GP6).
+  3. The free program offered after the onboarding paywall (GP1).
+  4. Today's Recovery card below the shortcuts (GP4).
+  5. Values in the Strength list (GP5).
+  6. The "Free" filter (GP10).
+  7. Writing workouts to Apple Health / Health Connect (GP7).
+  8. The weekly goal with its notification (GP9, GP9b).
+  9. The home screen widget (GP8).
+
+  Also in it: the paywall layout fixed at `b`, only the benefits test staying
+  (the code still reads `paywall_layout`); the trial reminder cancelled once
+  auto-renew is off (it still comes today).
 - **Small iPhone** (iPhone SE): the body figure on the plan-building screen
   overlaps its title and list.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
@@ -220,7 +240,10 @@ Everything still open, each item once; an item goes when done.
   product (Cloud Monitoring's `firebaseappcheck.googleapis.com` metrics show
   only Authentication: on prod 35 requests to 2026-12-15, all valid); then add
   `enforceAppCheck: true` to the app's callables
-  (`spec/account-and-privacy.md` › App Check).
+  (`spec/account-and-privacy.md` › App Check). Not on Firestore until most
+  users have the first version with #435 (1.1.0 is without it): before it, a
+  workout the server refuses can be lost. Until then the rules of `workouts`,
+  `exerciseStats` and `users/{uid}` change only with great care.
 
 - **BigQuery on dev**: once its first export lands, set the Analytics
   dataset's default table expiration to 425 days, as on prod.
@@ -265,9 +288,7 @@ Everything still open, each item once; an item goes when done.
   Ads diagnostic of 300-500 USD in mid-January on exact-match terms and the
   custom pages (no Apple Ads account exists; needs RevenueCat's set-up,
   below); faceless short videos from the mistake animations (the owner opens
-  the accounts and posts); the next build's order: share cards (workout
-  summary, record, weekly), then workouts written to Apple Health, an App
-  Shortcut and a widget.
+  the accounts and posts).
 - **Age rating**: App Store Connect shows a banner "Review New Questions on
   Age Ratings" (location sharing, dating). The API shows every answer given;
   the owner opens App Information › Age Ratings once to confirm.
@@ -288,7 +309,8 @@ Everything still open, each item once; an item goes when done.
   figures, large text, Weekly volume's 12-week trend and a chart range beyond
   2 weeks.
 
-- **Paywall benefits test in the console** (2026-12-11): create the
+- **Paywall benefits test in the console** (2026-12-11), the only paywall
+  test: create the
   `paywall_benefits` Remote Config parameter (`rows`, default) and its A/B
   Testing experiment (arms `rows` and `table`, goal `paywall_purchase`) on dev
   and prod once the redesign is released (`paywall_layout`'s console default
