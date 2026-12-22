@@ -76,19 +76,16 @@ class FileBodyPhotoStore implements BodyPhotoStore {
   }
 
   @override
-  Future<Map<String, String>> find(Iterable<String> paths) async {
-    final found = <String, String>{};
-    try {
-      for (final path in paths.toSet()) {
-        if (!_photoPath.hasMatch(path)) continue;
-        final file = await _file(path);
-        if (await file.exists()) found[path] = file.path;
-      }
-    } on Object catch (error, stack) {
-      Log.e('body', 'could not look for photos', error, stack);
-    }
-    return found;
-  }
+  Future<Result<Map<String, String>>> find(Iterable<String> paths) =>
+      guard(() async {
+        final found = <String, String>{};
+        for (final path in paths.toSet()) {
+          if (!_photoPath.hasMatch(path)) continue;
+          final file = await _file(path);
+          if (await file.exists()) found[path] = file.path;
+        }
+        return found;
+      });
 
   /// Also removes the entry's folder once it is empty.
   @override

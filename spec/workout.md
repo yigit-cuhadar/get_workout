@@ -140,6 +140,8 @@ N" or rest.
 - With sets done, only the undone ones move to the new exercise, placed after
   the old one, which keeps its done sets. In a group the new one takes the old
   one's place and the finished one leaves the group, just before it.
+- At 40 exercises a swap with sets done is refused as adding is: it would
+  make one more.
 - Swap leaves the menu once every set is done.
 
 ## Rest timer

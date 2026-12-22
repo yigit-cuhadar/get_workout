@@ -6,12 +6,14 @@ import 'package:forge_purchases/forge_purchases.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_review/forge_review.dart';
 import 'package:forge_ui/forge_ui.dart';
+import 'package:get_workout/app/router.dart';
 import 'package:get_workout/app/theme.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/exercises/presentation/body_model_cubit.dart';
 import 'package:get_workout/features/exercises/presentation/equipment_cubit.dart';
 import 'package:get_workout/features/exercises/presentation/exercise_catalogue_cubit.dart';
 import 'package:get_workout/features/programs/domain/program.dart';
+import 'package:get_workout/features/programs/presentation/exercise_picker_page.dart';
 import 'package:get_workout/features/programs/presentation/program_list_cubit.dart';
 import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/settings/presentation/settings_cubit.dart';
@@ -26,6 +28,7 @@ import 'package:get_workout/features/workout/presentation/rest_timer_cubit.dart'
 import 'package:get_workout/features/workout/presentation/widgets/rest_panel.dart';
 import 'package:get_workout/features/workout/presentation/workout_page.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../app/review_prompt_stand_in.dart';
@@ -157,11 +160,23 @@ void main() {
           BlocProvider<BodyModelCubit>.value(value: body),
           BlocProvider<EntitlementCubit>.value(value: entitlement),
         ],
-        child: MaterialApp(
+        child: MaterialApp.router(
           theme: AppPreset.shipped.lightTheme(),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const WorkoutPage(),
+          routerConfig: GoRouter(
+            routes: [
+              GoRoute(path: '/', builder: (_, _) => const WorkoutPage()),
+              // Stands in for the picker; its button picks the bench.
+              GoRoute(
+                path: '${Routes.workout}/$pickStepPath',
+                builder: (context, _) => TextButton(
+                  onPressed: () => context.pop([move('bench')]),
+                  child: const Text('Pick'),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -394,6 +409,27 @@ void main() {
     );
     expect(finish.loading, isTrue);
     expect(find.byType(Progress), findsOneWidget);
+  });
+
+  testWidgets('a swap refused as the workout is full says so', (tester) async {
+    await pump(tester, active([squat], picked: (exercise: 0, set: 1)));
+    final bench = move('bench');
+    registerFallbackValue(bench);
+    when(() => cubit.knownExercises).thenReturn({'bench': bench});
+    for (final swapped in [true, false]) {
+      when(() => cubit.swapExercise(any(), any(), any())).thenReturn(swapped);
+      await tester.tap(find.bySemanticsLabel('Exercise options').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Swap exercise'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Pick'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text("Couldn't add it: the workout is full."),
+        swapped ? findsNothing : findsOneWidget,
+      );
+    }
+    verify(() => cubit.swapExercise(0, bench, 'en')).called(2);
   });
 
   testWidgets('Swap leaves the menu once every set is done', (tester) async {

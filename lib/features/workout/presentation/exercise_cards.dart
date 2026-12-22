@@ -643,8 +643,8 @@ class ExerciseMenu {
     if (seconds != null) running.setExerciseRest(index, seconds);
   }
 
-  /// The picked exercise takes its place; done sets stay (see
-  /// [WorkoutEditor.swapExercise]).
+  /// The picked exercise takes its place; done sets stay, which a full
+  /// workout has no room for (see [WorkoutEditor.swapExercise]).
   Future<void> _swap(BuildContext context) async {
     final language = context.appLanguageCode;
     final exercise = state.workout!.exercises[index];
@@ -656,9 +656,16 @@ class ExerciseMenu {
       picker: picker,
     );
     final replacement = editor.knownExercises[id];
-    if (replacement != null) {
-      editor.swapExercise(index, replacement, language);
+    if (replacement == null ||
+        editor.swapExercise(index, replacement, language) ||
+        !context.mounted) {
+      return;
     }
+    showForgeSnackbar(
+      context,
+      message: AppLocalizations.of(context).workoutAddFailed,
+      error: true,
+    );
   }
 
   Future<void> _editNote(BuildContext context, WorkoutExercise exercise) async {

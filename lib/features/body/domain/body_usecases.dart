@@ -77,13 +77,14 @@ class SaveBodyChart implements UseCase<void, BodyChartSave> {
       _store.save(params.uid, params.choice);
 }
 
-/// The files of the photos at those paths that are on this device.
+/// The files of the photos at those paths that are on this device; none when
+/// it cannot be read.
 class FindBodyPhotos {
   const FindBodyPhotos(this._store);
   final BodyPhotoStore _store;
 
-  Future<Map<String, String>> call(Iterable<String> paths) =>
-      _store.find(paths);
+  Future<Map<String, String>> call(Iterable<String> paths) async =>
+      (await _store.find(paths)).valueOrNull ?? const {};
 }
 
 /// The file of a photo, fetched from the backup when it is not on this

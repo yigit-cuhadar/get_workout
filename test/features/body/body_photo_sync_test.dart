@@ -157,6 +157,25 @@ void main() {
     await pumpEventQueue();
 
     expect(backup.calls, isEmpty);
+    expect(queue.saved, isEmpty);
+  });
+
+  test('a photo that cannot be looked for stays queued and is uploaded '
+      'later', () async {
+    sync.start(users.stream);
+    await signIn('u1');
+    store
+      ..files[front] = 'local/front'
+      ..unreadable = true;
+
+    await sync.upload([front]);
+    await pumpEventQueue();
+    expect(backup.calls, isEmpty);
+    expect(queue.saved, {front: BackupState.upload});
+
+    store.unreadable = false;
+    await sync.run();
+    expect(backup.remote, {front: 'local/front'});
     expect(queue.saved, {front: BackupState.uploaded});
   });
 
