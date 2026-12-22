@@ -71,8 +71,8 @@ void main() {
     await tester.pump();
   }
 
-  /// Answers the effort question a ticked working set asks; it has no
-  /// Skip.
+  /// Answers the effort question an exercise's last working set asks; it
+  /// has no Skip.
   Future<void> answerEffort(WidgetTester tester) => tapOn(
     tester,
     find.descendant(
@@ -162,7 +162,6 @@ void main() {
     await enterValue(tester, 'reps', '5');
     app.now = flowStart.add(const Duration(minutes: 20));
     await tapText(tester, 'Log set');
-    await answerEffort(tester);
     expect(app.endNotice.scheduled?.title, 'Ended ${'Upper Lower · Lower'}');
 
     app.now = flowStart.add(const Duration(hours: 5));
@@ -195,8 +194,8 @@ void main() {
     await enterValue(tester, 'kg', '100');
     await enterValue(tester, 'reps', '5');
     await tapText(tester, 'Log set');
-    // The effort question comes first; the rest runs under it.
-    await answerEffort(tester);
+    // A set is left, so no effort is asked yet.
+    expect(find.byType(EffortQuestion), findsNothing);
     expect(find.byType(RestPanel), findsOneWidget);
 
     app.now = flowStart.add(const Duration(minutes: 40));
@@ -231,7 +230,6 @@ void main() {
     await enterValue(tester, 'kg', '100');
     await enterValue(tester, 'reps', '5');
     await tapText(tester, 'Log set');
-    await answerEffort(tester);
 
     expect(find.byType(RestPanel), findsNothing);
     expect(find.text('Log set'), findsOneWidget);
@@ -265,7 +263,6 @@ void main() {
     await enterValue(tester, 'kg', '100');
     await enterValue(tester, 'reps', '5');
     await tapText(tester, 'Log set');
-    await answerEffort(tester);
 
     await tapOn(tester, find.bySemanticsLabel('Workout options'));
     await tapText(tester, 'Discard workout');
