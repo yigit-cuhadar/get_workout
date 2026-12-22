@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' show SemanticsRole;
 
 import 'package:forge_ui/forge_ui.dart';
@@ -12,7 +13,8 @@ typedef EffortChip = ({String label, String meaning});
 /// The steps of an effort scale side by side, the chosen one in accent. A
 /// tap chooses, or on the chosen one clears it (null). A scale of more than
 /// five takes two lines, large text three to a line; the chips of all lines
-/// are one size.
+/// are one size, and so are their texts, which shrink together until the
+/// longest fits.
 class EffortChips extends StatelessWidget {
   const EffortChips({
     super.key,
@@ -28,14 +30,39 @@ class EffortChips extends StatelessWidget {
   final ValueChanged<int?> onSelected;
 
   static const double _gap = 5;
+  static const double _padding = Gap.xs;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => _build(context, constraints.maxWidth),
+  );
+
+  Widget _build(BuildContext context, double width) {
     final columns = isLargeText(context)
         ? 3
         : chips.length > 5
         ? (chips.length / 2).ceil()
         : chips.length;
+    final text = Theme.of(context).textTheme;
+    final room = (width - (columns - 1) * _gap) / columns - 2 * _padding;
+    TextStyle fitted(TextStyle style, Iterable<String> texts) {
+      final widest = texts.fold(
+        0.0,
+        (widest, text) => math.max(widest, textWidth(context, text, style)),
+      );
+      return widest <= room
+          ? style
+          : style.copyWith(fontSize: style.fontSize! * room / widest);
+    }
+
+    final labelStyle = fitted(
+      text.bodySmall!.copyWith(fontWeight: FontWeight.w600),
+      [for (final chip in chips) chip.label],
+    );
+    final meaningStyle = fitted(
+      text.labelSmall!.copyWith(fontWeight: FontWeight.w400),
+      [for (final chip in chips) chip.meaning],
+    );
     return Semantics(
       container: true,
       role: SemanticsRole.radioGroup,
@@ -52,7 +79,7 @@ class EffortChips extends StatelessWidget {
                   for (var i = start; i < start + columns; i++)
                     Expanded(
                       child: i < chips.length
-                          ? _chip(context, i)
+                          ? _chip(context, i, labelStyle, meaningStyle)
                           : const SizedBox.shrink(),
                     ),
                 ],
@@ -63,12 +90,17 @@ class EffortChips extends StatelessWidget {
     );
   }
 
-  Widget _chip(BuildContext context, int index) {
+  Widget _chip(
+    BuildContext context,
+    int index,
+    TextStyle labelStyle,
+    TextStyle meaningStyle,
+  ) {
     final style = ForgeStyle.of(context);
     final colors = style.colors;
-    final text = Theme.of(context).textTheme;
     final chosen = index == selected;
     final ink = chosen ? colors.onAccent : colors.ink;
+    // Catches what the measured size leaves over by rounding.
     Widget line(String text, TextStyle style) => FittedBox(
       fit: BoxFit.scaleDown,
       child: Text(text, maxLines: 1, style: style),
@@ -85,7 +117,7 @@ class EffortChips extends StatelessWidget {
         onTap: () => onSelected(chosen ? null : index),
         child: Container(
           constraints: const BoxConstraints(minHeight: 52),
-          padding: const EdgeInsets.all(Gap.xs),
+          padding: const EdgeInsets.all(_padding),
           decoration: BoxDecoration(
             color: chosen ? colors.accent : colors.surfaceSunken,
             borderRadius: BorderRadius.circular(style.radii.sm),
@@ -93,17 +125,10 @@ class EffortChips extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              line(
-                chip.label,
-                text.bodySmall!.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: ink,
-                ),
-              ),
+              line(chip.label, labelStyle.copyWith(color: ink)),
               line(
                 chip.meaning,
-                text.labelSmall!.copyWith(
-                  fontWeight: FontWeight.w400,
+                meaningStyle.copyWith(
                   color: chosen ? ink.withValues(alpha: 0.8) : colors.inkMuted,
                 ),
               ),

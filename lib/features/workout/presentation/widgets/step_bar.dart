@@ -33,33 +33,30 @@ class StepBarOther {
 }
 
 /// The bar over the number keyboard while a value of a set is typed: one
-/// [step] down or up, kept within [min] and [max], from the [value] or,
-/// without one, the [hint]; the [other] value of the set; and [log], which
-/// is [logLabel]. A running [rest] is its top line and its time.
+/// step down or up ([onStep] with -1 or 1), each labelled with how much it
+/// is ([step]) and off where the value is [atLeast] or [atMost] already; the
+/// [other] value of the set; and [onLog] under [logLabel]. A running [rest]
+/// is its top line and its time.
 ///
 /// Presses leave the keyboard open. Large text or a narrow screen gives the
 /// bar two lines.
 class StepBar extends StatelessWidget {
   const StepBar({
     super.key,
-    required this.value,
-    required this.hint,
     required this.step,
-    required this.min,
-    required this.max,
-    required this.onChanged,
+    required this.onStep,
     required this.logLabel,
     required this.onLog,
+    this.atLeast = false,
+    this.atMost = false,
     this.other,
     this.rest,
   });
 
-  final double? value;
-  final double? hint;
   final double step;
-  final double min;
-  final double max;
-  final ValueChanged<double> onChanged;
+  final ValueChanged<int> onStep;
+  final bool atLeast;
+  final bool atMost;
   final String logLabel;
   final VoidCallback onLog;
 
@@ -75,13 +72,6 @@ class StepBar extends StatelessWidget {
   static const double _timeWidth = 34;
   static const double _side = 10;
   static const double _oneLineFrom = 375;
-
-  double _moved(int direction) {
-    final next = double.parse(
-      ((value ?? hint ?? min) + direction * step).toStringAsFixed(10),
-    );
-    return next.clamp(min, max);
-  }
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -100,11 +90,10 @@ class StepBar extends StatelessWidget {
     )..maximumFractionDigits = 2).format(step);
 
     Widget stepButton(int direction) {
-      final to = _moved(direction);
       final up = direction > 0;
       return RowButton(
         semanticLabel: '${up ? '+' : '−'}$amount',
-        onTap: to == value ? null : () => onChanged(to),
+        onTap: (up ? atMost : atLeast) ? null : () => onStep(direction),
         height: height,
         look: RowButtonLook.secondary,
         child: RowButtonLabel(

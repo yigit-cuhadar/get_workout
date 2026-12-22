@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:forge_ui/forge_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -59,13 +61,35 @@ class _TimeLine extends StatelessWidget {
   final int detailLines;
   final bool faded;
 
+  static const double _gap = 12;
+
+  static TextStyle _timeStyle(BuildContext context, double size) =>
+      ForgeStyle.of(context).dataLg
+          .copyWith(fontSize: size, height: 1, letterSpacing: -0.02 * size);
+
+  static TextStyle _titleStyle(BuildContext context) => Theme.of(context)
+      .textTheme
+      .bodySmall!
+      .copyWith(
+        fontWeight: FontWeight.w600,
+        color: ForgeStyle.of(context).colors.ink,
+      );
+
+  /// What it takes to show its texts whole.
+  double widthIn(BuildContext context) =>
+      textWidth(context, time, _timeStyle(context, size)) +
+      _gap +
+      math.max(
+        textWidth(context, title, _titleStyle(context)),
+        textWidth(context, detail, Theme.of(context).textTheme.bodySmall!),
+      );
+
   @override
   Widget build(BuildContext context) {
     final style = ForgeStyle.of(context);
-    final lineStyle = Theme.of(context).textTheme.bodySmall!;
     return LayoutBuilder(
       builder: (context, constraints) => Row(
-        spacing: 12,
+        spacing: _gap,
         children: [
           ConstrainedBox(
             constraints: BoxConstraints(maxWidth: constraints.maxWidth * 0.6),
@@ -73,12 +97,10 @@ class _TimeLine extends StatelessWidget {
               fit: BoxFit.scaleDown,
               child: Text(
                 time,
-                style: style.dataLg.copyWith(
-                  fontSize: size,
-                  height: 1,
-                  letterSpacing: -0.02 * size,
-                  color: faded ? style.colors.inkMuted : null,
-                ),
+                style: _timeStyle(
+                  context,
+                  size,
+                ).copyWith(color: faded ? style.colors.inkMuted : null),
               ),
             ),
           ),
@@ -91,16 +113,13 @@ class _TimeLine extends StatelessWidget {
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: lineStyle.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: style.colors.ink,
-                  ),
+                  style: _titleStyle(context),
                 ),
                 Text(
                   detail,
                   maxLines: detailLines,
                   overflow: TextOverflow.ellipsis,
-                  style: lineStyle,
+                  style: Theme.of(context).textTheme.bodySmall,
                 ),
               ],
             ),
@@ -112,8 +131,8 @@ class _TimeLine extends StatelessWidget {
 }
 
 /// The running rest: the [time] left, large, the [next] set with its
-/// [values], more time ([onAddTime]) and [onSkip]. Large text or a narrow
-/// screen puts the buttons under them. [RestBar.over] is the moment it
+/// [values], more time ([onAddTime]) and [onSkip]. Large text, a narrow
+/// screen or texts too long to go beside the buttons put these under them. [RestBar.over] is the moment it
 /// ends, without buttons on a full line.
 class RestBar extends StatelessWidget {
   const RestBar({
@@ -153,6 +172,13 @@ class RestBar extends StatelessWidget {
   final VoidCallback? onSkip;
 
   static const double _oneLineFrom = 360;
+  static const double _gap = 10;
+
+  double _buttonsWidth(BuildContext context) => [
+    for (final label in [addTimeLabel!, skipLabel!])
+      textWidth(context, label, Theme.of(context).textTheme.labelLarge!) +
+          2 * Gap.md,
+  ].fold(Gap.sm, (sum, width) => sum + width);
 
   @override
   Widget build(BuildContext context) => _Bar(
@@ -180,7 +206,10 @@ class RestBar extends StatelessWidget {
         // As wide as the page, which the bar's padding narrows.
         final width = constraints.maxWidth + 28;
         if (buttons.isNotEmpty &&
-            (isLargeText(context) || width < _oneLineFrom)) {
+            (isLargeText(context) ||
+                width < _oneLineFrom ||
+                what.widthIn(context) + _gap + _buttonsWidth(context) >
+                    constraints.maxWidth)) {
           return Column(
             spacing: Gap.xs,
             children: [
@@ -195,7 +224,7 @@ class RestBar extends StatelessWidget {
         return ConstrainedBox(
           constraints: const BoxConstraints(minHeight: ForgeTheme.tapMin),
           child: Row(
-            spacing: 10,
+            spacing: _gap,
             children: [
               Expanded(child: what),
               if (buttons.isNotEmpty) Row(spacing: Gap.sm, children: buttons),

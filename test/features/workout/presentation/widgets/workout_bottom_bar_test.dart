@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/theme.dart';
@@ -32,10 +33,10 @@ void main() {
     ),
   );
 
-  RestBar rest() => RestBar(
+  RestBar rest({String next = 'Next: set 4'}) => RestBar(
     time: '1:58',
     progress: 0.02,
-    next: 'Next: Dumbbell Shoulder Press',
+    next: next,
     values: '22.5 kg × 8',
     addTimeLabel: '+15 s',
     onAddTime: () => calls.add('add'),
@@ -71,13 +72,22 @@ void main() {
     double under() =>
         tester.getCenter(find.text('Skip')).dy -
         tester.getCenter(find.text('1:58')).dy;
-    await pump(tester, rest());
+    // The test font is about twice as wide as the app's.
+    await pump(tester, rest(), width: 560);
     expect(under().abs(), lessThan(1));
     for (final (width, scale) in [(390.0, 1.5), (320.0, 1.0), (320.0, 3.1)]) {
       await pump(tester, rest(), width: width, textScale: scale);
       expect(tester.takeException(), isNull);
       expect(under(), greaterThan(30));
     }
+    // One that would be cut off beside the buttons is told whole.
+    const press = 'Next: Dumbbell Shoulder Press';
+    await pump(tester, rest(next: press), width: 560);
+    expect(under(), greaterThan(30));
+    expect(
+      tester.renderObject<RenderParagraph>(find.text(press)).didExceedMaxLines,
+      isFalse,
+    );
   });
 
   testWidgets('the stopwatch pauses and stops', (tester) async {

@@ -51,8 +51,8 @@ class SetRowLabels {
 /// "Not done". A drop set's [drops] follow with "Add drop", then its [note]
 /// and the [error] or, without one, the [hint] of what to do.
 ///
-/// A closed row logs nothing: its end only calls [onSelect]. The bubble and
-/// last time open the set's options on any row.
+/// A closed row logs nothing: its end only calls [onSelect]. The bubble
+/// opens the set's options on any row, and so does last time beside it.
 ///
 /// A timed set has Start ([onStart]) beside its seconds, or under a weight
 /// and its seconds; while its stopwatch runs [running] shows the time in
@@ -145,15 +145,22 @@ class SetRow extends StatelessWidget {
             _Line(
               columns: columns,
               open: open,
-              lead: _Bubble(
-                label: label,
-                warmup: warmup,
-                done: done,
-                open: open,
+              lead: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: columns.stacked
+                    ? _Columns.largestBubble
+                    : double.infinity,
+                child: _Bubble(
+                  label: label,
+                  warmup: warmup,
+                  done: done,
+                  open: open,
+                ),
               ),
               last: columns.stacked ? lastStacked : last,
               onLead: onOptions,
-              onLast: onOptions,
+              // Under the values of a closed row it is part of what they
+              // open, not of the bubble.
+              onLast: columns.stacked && !open ? onSelect : onOptions,
               leadLabel: '${labels.options}, $semanticLabel, $lastStacked',
               values: _values(context, columns, onStart),
               end: _end(context, columns),
@@ -500,7 +507,6 @@ class _Columns {
 
   factory _Columns.of(BuildContext context, double width) {
     final scale = textScaleOf(context);
-    final bubble = SetBubble.sizeOf(context, small: true);
     if (!isLargeText(context)) {
       for (final (weight, count, log, gap) in const [
         (72.0, 48.0, 68.0, 8.0),
@@ -508,7 +514,7 @@ class _Columns {
       ]) {
         final columns = _Columns._(
           scale: scale,
-          bubble: bubble,
+          bubble: SetBubble.sizeOf(context, small: true),
           weight: weight,
           count: count,
           log: log,
@@ -521,6 +527,8 @@ class _Columns {
     }
     const log = 68.0;
     const gap = 8.0;
+    // The bubble leaves the room to the values.
+    final bubble = SetBubble.smallDiameter * scale.clamp(1, largestBubble);
     final values = width - (edge + bubble + 4 * gap + times + log + edge);
     return _Columns._(
       scale: scale,
@@ -533,6 +541,9 @@ class _Columns {
   }
 
   static const _leastLast = 54.0;
+
+  /// How much a bubble grows with the text where the rows are [stacked].
+  static const largestBubble = 1.5;
 
   /// From the card's edge to a row's lines and the open row's fill.
   static const double inset = 8;
@@ -835,39 +846,47 @@ class _ValueText extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = ForgeStyle.of(context);
     final shown = value.shown(AppLocalizations.of(context));
-    return Semantics(
-      button: true,
-      label: '${shown ?? ''} ${value.unit}'.trim(),
-      onTap: value.onOpen,
-      excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    // Tapped while another value is typed, it takes the typing over without
+    // the keyboard closing.
+    return TextFieldTapRegion(
+      child: Semantics(
+        button: true,
+        label: '${shown ?? ''} ${value.unit}'.trim(),
         onTap: value.onOpen,
-        child: Padding(
-          padding: padding,
-          child: Row(
-            children: [
-              Expanded(
-                child: Center(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      shown ?? '—',
-                      maxLines: 1,
-                      style: style.data.copyWith(
-                        fontSize: 18,
-                        height: 24 / 18,
-                        fontWeight: done ? FontWeight.w600 : FontWeight.w400,
-                        color: value.value == null
-                            ? style.colors.inkSubtle
-                            : style.colors.ink,
+        excludeSemantics: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: value.onOpen,
+          child: Padding(
+            padding: padding,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Center(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        shown ?? '—',
+                        maxLines: 1,
+                        style: style.data.copyWith(
+                          fontSize: 18,
+                          height: 24 / 18,
+                          fontWeight: done
+                              ? FontWeight.w600
+                              : value.value == null
+                              ? FontWeight.w400
+                              : FontWeight.w500,
+                          color: value.value == null
+                              ? style.colors.inkMuted
+                              : style.colors.ink,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              ?after,
-            ],
+                ?after,
+              ],
+            ),
           ),
         ),
       ),

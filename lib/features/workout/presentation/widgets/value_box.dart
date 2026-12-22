@@ -155,11 +155,17 @@ class _ValueBoxState extends State<ValueBox> {
     final style = ForgeStyle.of(context);
     final colors = style.colors;
     final value = widget.value;
-    final textStyle = style.mono.copyWith(
+    final hintStyle = style.mono.copyWith(
       fontSize: 21,
       height: 28 / 21,
-      letterSpacing: -0.8,
-      color: value.value == null ? colors.inkSubtle : colors.ink,
+      // Closed up, a right-to-left text loses its end: the marks around the
+      // sign count as letters.
+      letterSpacing: value.signed ? 0 : -0.8,
+      color: colors.inkMuted,
+    );
+    final valueStyle = hintStyle.copyWith(
+      fontWeight: FontWeight.w500,
+      color: colors.ink,
     );
     final missing = value.missing && value.value == null && !_typing;
     final ring = value.invalid
@@ -184,8 +190,10 @@ class _ValueBoxState extends State<ValueBox> {
               maxLines: 1,
               style: shown == null && missing
                   ? Theme.of(context).textTheme.bodyLarge!
-                        .copyWith(color: colors.inkSubtle)
-                  : textStyle,
+                        .copyWith(color: colors.inkMuted)
+                  : value.value == null
+                  ? hintStyle
+                  : valueStyle,
             ),
           ),
         Opacity(
@@ -206,7 +214,7 @@ class _ValueBoxState extends State<ValueBox> {
                       decimal: value.decimal,
                     ),
                     textAlign: TextAlign.center,
-                    style: textStyle.copyWith(color: colors.ink),
+                    style: valueStyle,
                     // Collapsed alone keeps the theme's borders, fill and padding.
                     decoration: InputDecoration(
                       isCollapsed: true,
@@ -216,7 +224,7 @@ class _ValueBoxState extends State<ValueBox> {
                       enabledBorder: InputBorder.none,
                       focusedBorder: InputBorder.none,
                       hintText: _typing ? shown : null,
-                      hintStyle: textStyle.copyWith(color: colors.inkSubtle),
+                      hintStyle: hintStyle,
                     ),
                     cursorWidth: 2,
                   ),
@@ -244,27 +252,30 @@ class _ValueBoxState extends State<ValueBox> {
       ),
       child: content,
     );
-    return Semantics(
-      textField: true,
-      label: value.unit,
-      value: shown,
-      onTap: _typing ? null : _focus.requestFocus,
-      // A tap here while another box is typed in moves the typing here
-      // without the keyboard closing.
-      child: TextFieldTapRegion(
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          excludeFromSemantics: true,
-          onTap: _typing ? null : _focus.requestFocus,
-          child: Padding(
-            padding: widget.padding,
-            child: Row(
-              children: [
-                Expanded(
-                  child: ExcludeSemantics(excluding: !_typing, child: box),
-                ),
-                ?widget.after,
-              ],
+    // One field to screen readers, also while it is typed in.
+    return MergeSemantics(
+      child: Semantics(
+        textField: true,
+        label: value.unit,
+        value: _typing ? null : shown,
+        onTap: _typing ? null : _focus.requestFocus,
+        // A tap here while another box is typed in moves the typing here
+        // without the keyboard closing.
+        child: TextFieldTapRegion(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            excludeFromSemantics: true,
+            onTap: _typing ? null : _focus.requestFocus,
+            child: Padding(
+              padding: widget.padding,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: ExcludeSemantics(excluding: !_typing, child: box),
+                  ),
+                  ?widget.after,
+                ],
+              ),
             ),
           ),
         ),

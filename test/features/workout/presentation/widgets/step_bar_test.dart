@@ -13,19 +13,15 @@ void main() {
   setUp(() => calls = []);
 
   StepBar bar({
-    double? value = 82.5,
-    double? hint,
-    double step = 2.5,
-    double max = 500,
+    bool atLeast = false,
+    bool atMost = false,
     bool alone = false,
     StepBarRest? rest = _rest,
   }) => StepBar(
-    value: value,
-    hint: hint,
-    step: step,
-    min: 0,
-    max: max,
-    onChanged: calls.add,
+    step: 2.5,
+    onStep: calls.add,
+    atLeast: atLeast,
+    atMost: atMost,
     logLabel: 'Log',
     onLog: () => calls.add('log'),
     other: alone
@@ -87,28 +83,26 @@ void main() {
     // Between the buttons too.
     await tester.tap(find.text('1:12'));
     await tester.pump();
-    expect(calls, [80.0, 85.0, 'other', 'log']);
+    expect(calls, [-1, 1, 'other', 'log']);
     expect(focus.hasFocus, isTrue);
   });
 
-  testWidgets('an empty value steps from its hint, or from the least', (
-    tester,
-  ) async {
-    await pump(tester, bar(value: null, hint: 60));
+  testWidgets('taps faster than the page rebuilds all count', (tester) async {
+    await pump(tester, bar());
     await tester.tap(plus);
-    await pump(tester, bar(value: null));
     await tester.tap(plus);
-    expect(calls, [62.5, 2.5]);
+    await tester.tap(plus);
+    expect(calls, [1, 1, 1]);
   });
 
-  testWidgets('stops at its bounds', (tester) async {
-    await pump(tester, bar(value: 1, max: 2));
+  testWidgets('no step past the bounds', (tester) async {
+    await pump(tester, bar(atLeast: true));
     await tester.tap(minus);
     await tester.tap(plus);
-    expect(calls, [0.0, 2.0]);
-    await pump(tester, bar(value: 0));
+    await pump(tester, bar(atMost: true));
+    await tester.tap(plus);
     await tester.tap(minus);
-    expect(calls, hasLength(2));
+    expect(calls, [1, -1]);
   });
 
   testWidgets('the line and time are the rest\'s, gone without one', (

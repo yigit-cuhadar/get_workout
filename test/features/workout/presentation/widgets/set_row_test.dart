@@ -1,3 +1,5 @@
+import 'package:flutter/rendering.dart' show RenderParagraph;
+import 'package:flutter/semantics.dart' show SemanticsFlag;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/theme.dart';
@@ -25,10 +27,15 @@ Future<void> _pump(
   double width = _cardWidth,
   double textScale = 1,
   TextDirection direction = TextDirection.ltr,
+  Locale? locale,
 }) => tester.pumpWidget(
   MaterialApp(
+    locale: locale,
     theme: AppPreset.slate.lightTheme(),
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    localizationsDelegates: const [
+      AppLocalizations.delegate,
+      ...GlobalMaterialLocalizations.delegates,
+    ],
     supportedLocales: AppLocalizations.supportedLocales,
     // The app's, which closes the keyboard on a tap outside a field.
     builder: (context, child) => MediaQuery(
@@ -56,6 +63,7 @@ SetRowValue _value(
   double? hint,
   String unit = 'kg',
   bool missing = false,
+  bool signed = false,
   FocusNode? focusNode,
   String? name,
 }) => SetRowValue(
@@ -64,6 +72,7 @@ SetRowValue _value(
   unit: unit,
   decimal: unit == 'kg',
   missing: missing,
+  signed: signed,
   focusNode: focusNode,
   onChanged: (typed) => _calls.add('$unit $typed'),
   onOpen: () => _calls.add('type ${name ?? unit}'),
@@ -255,6 +264,27 @@ void main() {
     expect(fields.map((f) => f.focusNode.hasFocus), [false, true]);
   });
 
+  testWidgets('a value of another row is tapped without the keyboard '
+      'closing', (tester) async {
+    await _pump(
+      tester,
+      Column(
+        children: [
+          _row(open: true),
+          _row(values: [_value(90, name: 'other')]),
+        ],
+      ),
+    );
+    await tester.tap(find.text('85'));
+    await tester.pump();
+    final field = tester.widget<EditableText>(find.byType(EditableText).first);
+    final finger = await tester.startGesture(tester.getCenter(find.text('90')));
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(field.focusNode.hasFocus, isTrue);
+    await finger.up();
+    expect(_calls, ['type other']);
+  });
+
   testWidgets('a value stepped from outside shows in the box being typed '
       'in', (tester) async {
     final focus = FocusNode();
@@ -393,6 +423,9 @@ void main() {
     await tester.tapAt(row.bottomRight - const Offset(1, 1));
     await tester.tap(find.text('Last 85 × 7').first);
     expect(_calls, ['toggle', 'options']);
+    // Under a closed row's values it picks the set like the rest of them.
+    await tester.tap(find.text('Last 85 × 7').last);
+    expect(_calls.last, 'select');
   });
 
   testWidgets('the narrowest phone and the largest text fit', (tester) async {
@@ -424,6 +457,52 @@ void main() {
     }
   });
 
+  testWidgets('a weight stays readable on the narrowest phone with the '
+      'largest text', (tester) async {
+    await _pump(
+      tester,
+      _row(
+        open: true,
+        values: [
+          _value(107.5),
+          _value(8, unit: 'reps'),
+        ],
+      ),
+      width: 288,
+      textScale: 3.1,
+    );
+    expect(tester.getRect(find.text('107.5')).width, greaterThan(50));
+  });
+
+  testWidgets('in Arabic an added weight keeps its last digit', (tester) async {
+    for (final open in [true, false]) {
+      await _pump(
+        tester,
+        _row(
+          open: open,
+          values: [
+            _value(5, signed: true),
+            _value(8, unit: 'reps'),
+          ],
+        ),
+        direction: TextDirection.rtl,
+        locale: const Locale('ar'),
+      );
+      await tester.pump();
+      const text = '\u2066+5\u2069';
+      final paragraph = tester.renderObject<RenderParagraph>(find.text(text));
+      expect(
+        paragraph.getBoxesForSelection(
+          TextSelection(
+            baseOffset: text.indexOf('5'),
+            extentOffset: text.indexOf('5') + 1,
+          ),
+        ),
+        isNotEmpty,
+      );
+    }
+  });
+
   testWidgets('right to left, the check is at the left edge', (tester) async {
     await _pump(tester, _row(open: true), direction: TextDirection.rtl);
     final row = tester.getRect(find.byType(SetRow));
@@ -446,6 +525,16 @@ void main() {
     expect(
       tester.getSemantics(find.bySemanticsLabel('reps')),
       isSemantics(isTextField: true, value: '7', hasTapAction: true),
+    );
+    // Still one field while it is typed in.
+    await tester.tap(find.text('7'));
+    await tester.pump();
+    expect(
+      find.semantics
+          .byFlag(SemanticsFlag.isTextField)
+          .evaluate()
+          .where((node) => !node.isMergedIntoParent),
+      hasLength(2),
     );
     await _pump(tester, _row(open: true, done: true));
     expect(find.bySemanticsLabel('Not done, Set 3'), findsOne);

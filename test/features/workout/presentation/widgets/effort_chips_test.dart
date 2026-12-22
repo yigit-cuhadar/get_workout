@@ -80,6 +80,30 @@ void main() {
     expect(_lines(tester, _feel), [3, 2]);
   });
 
+  testWidgets('the longest text sets the size of all', (tester) async {
+    const german = [
+      (label: 'Leicht', meaning: '4+ übrig'),
+      (label: 'Mittelschwer', meaning: '2–3 übrig'),
+      (label: 'Schwer', meaning: '1 übrig'),
+      (label: 'Max', meaning: '0 übrig'),
+      (label: 'Nicht geschafft', meaning: 'abgebrochen'),
+    ];
+    await _pump(
+      tester,
+      EffortChips(chips: german, selected: 1, onSelected: (_) {}),
+    );
+    for (final texts in [
+      german.map((chip) => chip.label),
+      german.map((chip) => chip.meaning),
+    ]) {
+      final drawn = {
+        for (final text in texts)
+          tester.getRect(find.text(text)).height.toStringAsFixed(1),
+      };
+      expect(drawn, hasLength(1));
+    }
+  });
+
   testWidgets('are read as one choice', (tester) async {
     final semantics = tester.ensureSemantics();
     await _pump(
