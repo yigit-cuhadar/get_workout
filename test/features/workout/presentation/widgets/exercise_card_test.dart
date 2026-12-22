@@ -171,4 +171,69 @@ void main() {
       findsNothing,
     );
   });
+
+  testWidgets('collapsed with a summary: the line in place of the bar, a '
+      'finished one checked, the question under it', (tester) async {
+    ExerciseCardItem item(String letter, {required bool done}) =>
+        ExerciseCardItem(
+          name: 'Curl $letter',
+          count: '3/3',
+          progress: 1,
+          letter: letter,
+          allDone: done,
+          summary: '14 × 11 · $letter',
+          onOptions: (_) {},
+        );
+    await _pump(
+      tester,
+      ExerciseCard(
+        optionsLabel: 'Exercise options',
+        group: 'Superset A',
+        items: [item('A1', done: true), item('A2', done: false)],
+        effort: const Text('How hard?'),
+      ),
+    );
+    expect(find.text('14 × 11 · A1'), findsOneWidget);
+    expect(find.byType(FractionallySizedBox), findsNothing);
+    expect(find.text('A1'), findsNothing);
+    expect(find.text('A2'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('How hard?')).dy,
+      greaterThan(tester.getBottomLeft(find.text('14 × 11 · A2')).dy),
+    );
+  });
+
+  testWidgets('open: the rows across the card, the current exercise\'s letter '
+      'filled', (tester) async {
+    ExerciseCardItem item(String letter, {bool current = false}) =>
+        ExerciseCardItem(
+          name: 'Curl $letter',
+          count: '0/3',
+          progress: 0,
+          letter: letter,
+          current: current,
+          onOptions: (_) {},
+        );
+    await _pump(
+      tester,
+      ExerciseCard(
+        optionsLabel: 'Exercise options',
+        form: ExerciseCardForm.open,
+        group: 'Superset A',
+        items: [item('A1', current: true), item('A2')],
+        rows: const SizedBox(key: Key('rows'), height: 40),
+        effort: const Text('How hard?'),
+      ),
+    );
+    expect(
+      tester.widgetList<SetBubble>(find.byType(SetBubble)).map((b) => b.done),
+      [true, false],
+    );
+    // All of the card inside its 1.5px border.
+    expect(
+      tester.getSize(find.byKey(const Key('rows'))).width,
+      tester.getSize(find.byType(ExerciseCard)).width - 3,
+    );
+    expect(find.text('How hard?'), findsOneWidget);
+  });
 }

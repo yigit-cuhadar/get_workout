@@ -9,7 +9,7 @@ enum ExerciseCardForm {
   collapsed,
 
   /// One card at a time: grown, with its goal, last time and note and the
-  /// set bubbles, in an accent border.
+  /// set bubbles or the card's rows, in an accent border.
   open,
 
   /// While the cards are reordered: each exercise on one short line.
@@ -43,6 +43,8 @@ class ExerciseCardItem {
     required this.onOptions,
     this.allDone = false,
     this.letter,
+    this.current = false,
+    this.summary,
     this.details = const [],
     this.sets,
     this.openAction,
@@ -60,6 +62,14 @@ class ExerciseCardItem {
 
   /// Its place in a superset or circuit, e.g. `A1`.
   final String? letter;
+
+  /// The next set is its own, among the exercises of an open group: its
+  /// [letter] is filled.
+  final bool current;
+
+  /// Shown collapsed in place of the progress bar: its plan and last time,
+  /// or its done sets.
+  final String? summary;
 
   /// Shown open: its goal, last time and note, a line each.
   final List<String> details;
@@ -80,6 +90,9 @@ class ExerciseCardItem {
 ///
 /// [wrapLine] wraps each exercise's line, all of it but its menu, e.g. to
 /// hold it for a drag.
+///
+/// An open card has its set [rows] across its whole width. An [effort]
+/// question stands at the end of a collapsed or open card.
 class ExerciseCard extends StatelessWidget {
   const ExerciseCard({
     super.key,
@@ -87,6 +100,8 @@ class ExerciseCard extends StatelessWidget {
     required this.optionsLabel,
     this.form = ExerciseCardForm.collapsed,
     this.group,
+    this.rows,
+    this.effort,
     this.wrapLine,
   });
 
@@ -96,6 +111,8 @@ class ExerciseCard extends StatelessWidget {
   final String optionsLabel;
   final ExerciseCardForm form;
   final String? group;
+  final Widget? rows;
+  final Widget? effort;
   final Widget Function(int item, Widget line)? wrapLine;
 
   static const double _checkSize = 22;
@@ -176,7 +193,7 @@ class ExerciseCard extends StatelessWidget {
         for (final (i, item) in items.indexed)
           DecoratedBox(
             decoration: BoxDecoration(
-              border: i == 0
+              border: i == 0 || item.summary != null
                   ? null
                   : Border(top: BorderSide(color: colors.line)),
             ),
@@ -188,7 +205,9 @@ class ExerciseCard extends StatelessWidget {
                     InkWell(
                       onTap: item.onTap,
                       child: Container(
-                        constraints: const BoxConstraints(minHeight: 52),
+                        constraints: BoxConstraints(
+                          minHeight: item.summary == null ? 52 : 58,
+                        ),
                         padding: const EdgeInsetsDirectional.fromSTEB(
                           Gap.md,
                           Gap.xs,
@@ -198,17 +217,29 @@ class ExerciseCard extends StatelessWidget {
                         child: Row(
                           spacing: 10,
                           children: [
-                            if (item.letter case final letter?)
-                              SetBubble.letter(letter)
-                            else if (item.allDone)
-                              const _DoneCheck(),
+                            if (item.allDone &&
+                                (item.letter == null || item.summary != null))
+                              const _DoneCheck()
+                            else if (item.letter case final letter?)
+                              SetBubble.letter(letter),
                             Expanded(
                               child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                                spacing: 6,
+                                spacing: item.summary == null ? 6 : 1,
                                 children: [
                                   _name(context, item, muted: item.allDone),
-                                  _Bar(item.progress),
+                                  if (item.summary case final summary?)
+                                    Text(
+                                      summary,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall,
+                                    )
+                                  else
+                                    _Bar(item.progress),
                                 ],
                               ),
                             ),
@@ -223,6 +254,11 @@ class ExerciseCard extends StatelessWidget {
               ],
             ),
           ),
+        if (effort case final effort?)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+            child: effort,
+          ),
       ],
     );
   }
@@ -232,10 +268,10 @@ class ExerciseCard extends StatelessWidget {
     final colors = ForgeStyle.of(context).colors;
     final grouped = group != null;
     return Padding(
-      padding: const EdgeInsets.only(top: 10, bottom: Gap.md),
+      padding: EdgeInsets.only(top: 10, bottom: rows == null ? Gap.md : 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
+        spacing: rows == null ? 12 : 4,
         children: [
           if (grouped)
             _groupLabel(
@@ -259,7 +295,10 @@ class ExerciseCard extends StatelessWidget {
                                 spacing: 10,
                                 children: [
                                   if (item.letter case final letter?)
-                                    SetBubble.letter(letter),
+                                    SetBubble.letter(
+                                      letter,
+                                      current: item.current,
+                                    ),
                                   Expanded(
                                     child: Column(
                                       crossAxisAlignment:
@@ -349,6 +388,16 @@ class ExerciseCard extends StatelessWidget {
                 letters: [for (final item in items) item.letter ?? ''],
                 sets: [for (final item in items) item.sets!],
               ),
+            ),
+          ?rows,
+          if (effort case final effort?)
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: Gap.sm),
+              padding: const EdgeInsets.fromLTRB(6, Gap.xs, 6, 10),
+              decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: colors.line)),
+              ),
+              child: effort,
             ),
         ],
       ),
