@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:get_workout/app/store_capture/capture_health.dart';
 import 'package:get_workout/features/body/data/firestore_body_repository.dart';
 import 'package:get_workout/features/body/domain/entry_body_fat.dart';
@@ -394,6 +395,7 @@ void main() {
       final profile = await FirestoreProfileRepository(
         firestore,
         isGuest: (_) => false,
+        deletionUnderway: DeletionUnderway(),
       ).watchProfile('u').first;
       expect(profile.goal, Goal.buildMuscle);
       expect(profile.level, Level.intermediate);
@@ -409,6 +411,7 @@ void main() {
         await FirestoreUserLibraryRepository(
           firestore,
           isGuest: (_) => false,
+          deletionUnderway: DeletionUnderway(),
         ).watchFavorites('u').first,
         demoFavorites.toSet(),
       );

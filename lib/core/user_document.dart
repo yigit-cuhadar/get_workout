@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_firebase/forge_firebase.dart';
@@ -20,15 +21,23 @@ const _serverWait = Duration(seconds: 10);
 /// does not report a document the server then finds missing too. For a guest
 /// ([isGuest]) what the device knows counts, so that onboarding opens
 /// offline.
+///
+/// While [deletionUnderway] nothing is followed or asked: Firestore is
+/// terminated then, and a call meanwhile can crash the app. The stream stays
+/// open, and goes on if the account was not deleted.
 Stream<Map<String, dynamic>> watchUserDocument(
   FirebaseFirestore firestore,
   String uid, {
   required bool Function(String uid) isGuest,
+  required ValueListenable<bool> deletionUnderway,
   required String logTag,
 }) => Stream.multi((listener) {
   // Once known, later snapshots build on it, offline too.
   var known = false;
   var asking = false;
+  StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? snapshots;
+  // An answer that comes too late to count.
+  bool late() => known || deletionUnderway.value || listener.isClosed;
   void add(DocumentSnapshot<Map<String, dynamic>> snap) {
     known = true;
     listener.add(snap.data() ?? const {});
@@ -41,35 +50,48 @@ Stream<Map<String, dynamic>> watchUserDocument(
           .get(const GetOptions(source: Source.server))
           .timeout(_serverWait);
       // It holds the writes made here too.
-      if (!known) add(answer);
+      if (!late()) add(answer);
     } on Object {
-      if (!known) listener.addError(const NetworkFailure('user not cached'));
+      if (!late()) listener.addError(const NetworkFailure('user not cached'));
     } finally {
       asking = false;
     }
   }
 
-  final snapshots = firestore
-      .collection('users')
-      .doc(uid)
-      .snapshots()
-      .listen(
-        (snap) {
-          if (known || isGuest(uid) || _isStored(snap)) {
-            add(snap);
-          } else if (!asking) {
-            unawaited(ask(snap.reference));
-          }
-        },
-        onError: (Object error, StackTrace stack) {
-          final failure =
-              mapFirebaseError(error) ?? UnknownFailure('$error', error);
-          Log.e(logTag, failure.message, error, stack);
-          listener.addError(failure, stack);
-        },
-        onDone: listener.close,
-      );
-  listener.onCancel = snapshots.cancel;
+  void follow() {
+    if (deletionUnderway.value) {
+      unawaited(snapshots?.cancel());
+      snapshots = null;
+      return;
+    }
+    snapshots ??= firestore
+        .collection('users')
+        .doc(uid)
+        .snapshots()
+        .listen(
+          (snap) {
+            if (known || isGuest(uid) || _isStored(snap)) {
+              add(snap);
+            } else if (!asking) {
+              unawaited(ask(snap.reference));
+            }
+          },
+          onError: (Object error, StackTrace stack) {
+            final failure =
+                mapFirebaseError(error) ?? UnknownFailure('$error', error);
+            Log.e(logTag, failure.message, error, stack);
+            listener.addError(failure, stack);
+          },
+          onDone: listener.close,
+        );
+  }
+
+  deletionUnderway.addListener(follow);
+  follow();
+  listener.onCancel = () {
+    deletionUnderway.removeListener(follow);
+    return snapshots?.cancel();
+  };
 });
 
 /// Whether [snap] is what the server has, not only what this device wrote:

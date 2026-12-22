@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
 import 'package:get_workout/features/profile/data/firestore_profile_repository.dart';
@@ -14,7 +15,11 @@ void main() {
 
   setUp(() {
     firestore = FakeFirebaseFirestore();
-    repository = FirestoreProfileRepository(firestore, isGuest: (_) => false);
+    repository = FirestoreProfileRepository(
+      firestore,
+      isGuest: (_) => false,
+      deletionUnderway: DeletionUnderway(),
+    );
   });
 
   DocumentReference<Map<String, dynamic>> user() =>
@@ -43,6 +48,7 @@ void main() {
     final profile = FirestoreProfileRepository(
       snapshots.firestore,
       isGuest: (_) => false,
+      deletionUnderway: DeletionUnderway(),
     ).watchProfile('u1').first;
     final fails = expectLater(profile, throwsA(isA<NetworkFailure>()));
     snapshots.add(null, cached: true);
@@ -55,6 +61,7 @@ void main() {
     final profile = FirestoreProfileRepository(
       snapshots.firestore,
       isGuest: (_) => false,
+      deletionUnderway: DeletionUnderway(),
     ).watchProfile('u1').first;
     snapshots.add(null, cached: true);
     expect(await profile, const UserProfile());
@@ -65,6 +72,7 @@ void main() {
     final profile = FirestoreProfileRepository(
       snapshots.firestore,
       isGuest: (uid) => uid == 'u1',
+      deletionUnderway: DeletionUnderway(),
     ).watchProfile('u1').first;
     snapshots.add(null, cached: true);
     expect(await profile, const UserProfile());

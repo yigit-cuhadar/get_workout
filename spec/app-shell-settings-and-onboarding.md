@@ -70,6 +70,8 @@ outlived a reinstall on iOS, whose keychain keeps it, reads as new there).
   builds on a stored value (a list: plates, tracked measurements, own warm-up
   sets, owned equipment; the start of the measurement reminder) would replace
   it unseen, so it is refused with a failed-save snackbar.
+- While an account is being deleted the document is neither followed nor
+  asked for: Firestore is terminated then (`spec/account-and-privacy.md`).
 - The profile's weight follows a weight of today logged meanwhile, not an
   older one: a newer one may be stored.
 

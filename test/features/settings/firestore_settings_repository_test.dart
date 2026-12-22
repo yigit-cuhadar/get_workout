@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:get_workout/features/body/domain/body_entry.dart';
 import 'package:get_workout/features/programs/domain/calendar_date.dart';
@@ -23,6 +24,7 @@ void main() {
       firestore,
       defaults: defaults,
       isGuest: (_) => false,
+      deletionUnderway: DeletionUnderway(),
     );
   });
 
@@ -47,6 +49,7 @@ void main() {
       snapshots.firestore,
       defaults: defaults,
       isGuest: (_) => false,
+      deletionUnderway: DeletionUnderway(),
     ).watchSettings('u1').first;
     final fails = expectLater(settings, throwsA(isA<NetworkFailure>()));
     snapshots.add(null, cached: true);
@@ -109,6 +112,7 @@ void main() {
       firestore,
       defaults: defaults.copyWith(effortScale: EffortScale.rpe),
       isGuest: (_) => false,
+      deletionUnderway: DeletionUnderway(),
     );
     for (final code in ['off', 'feel']) {
       await user().set({

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_firebase/forge_firebase.dart';
 
@@ -14,12 +15,17 @@ import '../domain/user_profile.dart';
 /// `FirestoreCollection` only offers whole-document writes, hence the direct
 /// Firestore access.
 class FirestoreProfileRepository implements ProfileRepository {
-  const FirestoreProfileRepository(this._firestore, {required this.isGuest});
+  const FirestoreProfileRepository(
+    this._firestore, {
+    required this.isGuest,
+    required this.deletionUnderway,
+  });
 
   final FirebaseFirestore _firestore;
 
   /// See [watchUserDocument].
   final bool Function(String uid) isGuest;
+  final ValueListenable<bool> deletionUnderway;
 
   static const _completedAt = 'onboardingCompletedAt';
 
@@ -28,6 +34,7 @@ class FirestoreProfileRepository implements ProfileRepository {
     _firestore,
     uid,
     isGuest: isGuest,
+    deletionUnderway: deletionUnderway,
     logTag: 'profile',
   ).map((user) => _fromMap(user['profile']));
 

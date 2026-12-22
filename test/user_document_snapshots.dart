@@ -49,6 +49,9 @@ class UserDocumentSnapshots {
   /// How often the server was asked.
   int asked = 0;
 
+  /// Whether the document is followed.
+  bool get followed => _snapshots.hasListener;
+
   final FirebaseFirestore firestore = _Firestore();
   final _snapshots =
       StreamController<DocumentSnapshot<Map<String, dynamic>>>.broadcast();

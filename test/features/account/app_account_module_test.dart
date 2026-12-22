@@ -28,6 +28,7 @@ void main() {
         firestore,
         defaults: defaults,
         isGuest: (_) => false,
+        deletionUnderway: DeletionUnderway(),
       );
     });
 

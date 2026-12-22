@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_firebase/forge_firebase.dart';
 
@@ -16,12 +17,14 @@ class FirestoreUserLibraryRepository implements UserLibraryRepository {
   const FirestoreUserLibraryRepository(
     this._firestore, {
     required this.isGuest,
+    required this.deletionUnderway,
   });
 
   final FirebaseFirestore _firestore;
 
   /// See [watchUserDocument].
   final bool Function(String uid) isGuest;
+  final ValueListenable<bool> deletionUnderway;
 
   static const _favorites = 'favoriteExerciseIds';
 
@@ -31,6 +34,7 @@ class FirestoreUserLibraryRepository implements UserLibraryRepository {
         _firestore,
         uid,
         isGuest: isGuest,
+        deletionUnderway: deletionUnderway,
         logTag: 'library',
       ).map((user) {
         final profile = user['profile'];

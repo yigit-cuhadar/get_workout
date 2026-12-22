@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:collection/collection.dart';
+import 'package:flutter/foundation.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:forge_firebase/forge_firebase.dart';
 
@@ -18,12 +19,14 @@ class FirestoreSettingsRepository implements SettingsRepository {
     this._firestore, {
     required this.defaults,
     required this.isGuest,
+    required this.deletionUnderway,
   });
 
   final FirebaseFirestore _firestore;
 
   /// See [watchUserDocument].
   final bool Function(String uid) isGuest;
+  final ValueListenable<bool> deletionUnderway;
 
   /// Used for whatever the document does not store (yet).
   final UserSettings defaults;
@@ -92,6 +95,7 @@ class FirestoreSettingsRepository implements SettingsRepository {
     _firestore,
     uid,
     isGuest: isGuest,
+    deletionUnderway: deletionUnderway,
     logTag: 'settings',
   ).map((user) => _fromMap(user['settings'], user['progressionSteps']));
 

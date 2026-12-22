@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:get_it/get_it.dart';
 
@@ -26,6 +27,7 @@ class SettingsModule implements FeatureModule {
           FirebaseFirestore.instance,
           defaults: defaults,
           isGuest: (uid) => isGuestUser(sl(), uid),
+          deletionUnderway: sl<DeletionUnderway>(),
         ),
       )
       ..registerFactory(() => WatchSettings(sl()))

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:get_workout/core/user_document.dart';
@@ -14,15 +15,18 @@ class _MockAuth extends Mock implements AuthRepository {}
 void main() {
   late UserDocumentSnapshots snapshots;
   late List<Object> events;
+  late DeletionUnderway deletionUnderway;
 
   /// Follows the document of u1, values and errors into [events].
-  void watch({bool guest = false}) {
+  void watch({bool guest = false, bool deleting = false}) {
     snapshots = UserDocumentSnapshots();
     events = [];
+    deletionUnderway = DeletionUnderway()..value = deleting;
     final subscription = watchUserDocument(
       snapshots.firestore,
       'u1',
       isGuest: (_) => guest,
+      deletionUnderway: deletionUnderway,
       logTag: 'test',
     ).listen(events.add, onError: events.add);
     addTearDown(subscription.cancel);
@@ -150,6 +154,55 @@ void main() {
       expect(events, [isEmpty]);
       expect(snapshots.asked, 0);
     });
+  });
+
+  group('while the account is being deleted', () {
+    test('it is not followed, and followed on when it was not', () async {
+      watch();
+      snapshots.add(settings);
+      await pumpEventQueue();
+      deletionUnderway.value = true;
+      expect(snapshots.followed, isFalse);
+      deletionUnderway.value = false;
+      expect(snapshots.followed, isTrue);
+      snapshots.add(onboarded);
+      await pumpEventQueue();
+      expect(events, [settings, onboarded]);
+    });
+
+    test('a follow that starts waits for the end', () async {
+      watch(deleting: true);
+      expect(snapshots.followed, isFalse);
+      deletionUnderway.value = false;
+      expect(snapshots.followed, isTrue);
+    });
+
+    for (final (name, answer) in [
+      ('an answer', () async => null),
+      ('no answer', () async => throw StateError('terminated')),
+    ]) {
+      test('$name of the server that arrives says nothing', () async {
+        watch();
+        final arrives = Completer<void>();
+        snapshots
+          ..server = (() => arrives.future.then((_) => answer()))
+          ..add(null, cached: true);
+        await pumpEventQueue();
+        expect(snapshots.asked, 1);
+        deletionUnderway.value = true;
+        arrives.complete();
+        await pumpEventQueue();
+        expect(events, isEmpty);
+        // Not deleted after all: asked again.
+        deletionUnderway.value = false;
+        snapshots
+          ..server = (() async => settings)
+          ..add(null, cached: true);
+        await pumpEventQueue();
+        expect(snapshots.asked, 2);
+        expect(events, [settings]);
+      });
+    }
   });
 
   test('only the signed-in guest is a guest', () {

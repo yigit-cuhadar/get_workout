@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:get_it/get_it.dart';
 
@@ -34,6 +35,7 @@ class ProfileModule implements FeatureModule {
         () => FirestoreProfileRepository(
           FirebaseFirestore.instance,
           isGuest: (uid) => isGuestUser(sl(), uid),
+          deletionUnderway: sl<DeletionUnderway>(),
         ),
       )
       ..registerFactory(() => WatchProfile(sl()))

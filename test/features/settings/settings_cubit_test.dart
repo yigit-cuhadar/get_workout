@@ -4,6 +4,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' show SetOptions;
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forge_account/forge_account.dart';
 import 'package:forge_auth/forge_auth.dart';
 import 'package:forge_core/forge_core.dart';
 import 'package:get_workout/features/body/domain/body_entry.dart';
@@ -18,6 +19,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../auth_users.dart';
 import '../../fake_time.dart';
+import '../../user_document_snapshots.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
@@ -26,7 +28,11 @@ class MockSettingsRepository extends Mock implements SettingsRepository {}
 /// The stored settings, arriving only once [_arrive] completes.
 class _LateSettings extends FirestoreSettingsRepository {
   _LateSettings(super.firestore, UserSettings defaults, this._arrive)
-    : super(defaults: defaults, isGuest: (_) => false);
+    : super(
+        defaults: defaults,
+        isGuest: (_) => false,
+        deletionUnderway: DeletionUnderway(),
+      );
 
   final Future<void> _arrive;
 
@@ -273,6 +279,7 @@ void main() {
         firestore,
         defaults: defaults,
         isGuest: (_) => false,
+        deletionUnderway: DeletionUnderway(),
       ),
     );
     addTearDown(cubit.close);
@@ -287,6 +294,40 @@ void main() {
     expect((await firestore.doc('users/u1').get()).data(), {
       'settings': {'weightUnit': 'lb', 'stepGoal': 9000},
     });
+  });
+
+  test('after a deletion the new guest has settings, no restart', () async {
+    final snapshots = UserDocumentSnapshots();
+    final deletionUnderway = DeletionUnderway();
+    final cubit = build(
+      FirestoreSettingsRepository(
+        snapshots.firestore,
+        defaults: defaults,
+        isGuest: (uid) => uid == guest.id,
+        deletionUnderway: deletionUnderway,
+      ),
+    );
+    addTearDown(cubit.close);
+    users.add(member);
+    await pumpEventQueue();
+    // Offline: the next try would come in the middle of the deletion.
+    snapshots.add(null, cached: true);
+    await pumpEventQueue();
+    deletionUnderway.value = true;
+    await Future<void>.delayed(shortRetry * 3);
+    expect(snapshots.followed, isFalse);
+    expect(snapshots.asked, 1);
+    // The new guest may be there before the deletion is over.
+    users
+      ..add(null)
+      ..add(guest);
+    await pumpEventQueue();
+    expect(snapshots.followed, isFalse);
+    deletionUnderway.value = false;
+    snapshots.add(null, cached: true);
+    await pumpEventQueue();
+    expect(cubit.state, const SettingsState(defaults, loaded: true));
+    expect(snapshots.asked, 1);
   });
 
   test('keeping the units stores both, though they are the defaults', () async {
