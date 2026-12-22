@@ -14,7 +14,7 @@ ends in -dev; in prod only the RevenueCat webhook writes entitlements. The
 token needs Firestore write access to the project.
 
 Either replaces the whole document, including what the webhook keeps to
-order events (lastEventMs, lastEventId), so the next store event for the
+order events (lastEventMs, lastEventIds), so the next store event for the
 user applies whatever its time.
 
 This is the server's view only: the app's own Premium state comes from the

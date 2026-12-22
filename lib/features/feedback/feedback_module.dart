@@ -26,8 +26,8 @@ class FeedbackModule implements FeatureModule {
   /// The id of each user's feedback collection, which the admin panel's
   /// support inbox reads as a collection group. It must match
   /// `firestore.rules` (`match /feedback/{id}` and the collection-group
-  /// match), `firestore.indexes.json` and `THREAD_PATH` in
-  /// `threads` in `functions/src/config.ts`.
+  /// match), `firestore.indexes.json` and `threads` in
+  /// `functions/src/config.ts`.
   static const collection = 'feedback';
 
   /// User [uid]'s feedback collection.

@@ -9,7 +9,7 @@ import 'settings_cubit.dart';
 /// The first day of the week of [locale] as an ISO weekday (1 Monday to 7
 /// Sunday): its region's (see [regionFirstWeekday]), so English in Turkey
 /// starts on Monday; without a region, its language's in intl's date
-/// symbols, else Monday. Not the app's language: English is its only one.
+/// symbols, else Monday. The phone's [locale], not the app's language.
 int localeFirstWeekday(Locale locale) {
   final country = locale.countryCode;
   if (country != null && country.isNotEmpty) {
