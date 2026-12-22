@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -42,6 +43,7 @@ void main() {
       store,
       Future.value(notifications),
       support,
+      firestore,
       releaseWorkouts: (uid) async => workouts.add('release $uid'),
       resumeWorkouts: () async => workouts.add('resume'),
       stopPhotoBackup: StopBodyPhotoBackup(photos.sync),
@@ -51,6 +53,8 @@ void main() {
     when(() => store.remove(any())).thenAnswer((_) async => const Ok(null));
     when(() => notifications.cancelAll())
         .thenAnswer((_) async => const Ok(null));
+    when(() => firestore.waitForPendingWrites()).thenAnswer((_) async {});
+    when(() => firestore.terminate()).thenAnswer((_) async {});
     when(() => firestore.clearPersistence()).thenAnswer((_) async {});
   });
 
@@ -114,25 +118,56 @@ void main() {
       verifyNever(() => firestore.clearPersistence());
     });
 
-    test('is cleared at the next start after a deletion, once', () async {
-      await data.clear('u1');
-      verifyNever(() => firestore.clearPersistence());
+    test('is cleared with the deletion, and never at a later start, when a '
+        "guest's entries may be in it", () async {
+      expect((await data.clear('u1')).isOk, isTrue);
+      verifyInOrder([
+        () => firestore.terminate(),
+        () => firestore.clearPersistence(),
+      ]);
 
       await DeviceAccountData.clearOfflineCopyIfMarked(support, firestore);
-      verify(() => firestore.clearPersistence()).called(1);
-
-      await DeviceAccountData.clearOfflineCopyIfMarked(support, firestore);
-      verifyNever(() => firestore.clearPersistence());
+      verifyNoMoreInteractions(firestore);
     });
 
-    test('a failed clear is tried again at the start after', () async {
-      await data.clear('u1');
-      when(() => firestore.clearPersistence()).thenThrow(Exception('in use'));
-      await DeviceAccountData.clearOfflineCopyIfMarked(support, firestore);
+    group('not cleared with the deletion', () {
+      setUp(() async {
+        when(() => firestore.clearPersistence()).thenThrow(Exception('in use'));
+        expect((await data.clear('u1')).isOk, isFalse);
+        clearInteractions(firestore);
+      });
 
-      when(() => firestore.clearPersistence()).thenAnswer((_) async {});
-      await DeviceAccountData.clearOfflineCopyIfMarked(support, firestore);
-      verify(() => firestore.clearPersistence()).called(2);
+      test('is tried at every start until it worked, once what the guest '
+          'entered is sent', () async {
+        await DeviceAccountData.clearOfflineCopyIfMarked(support, firestore);
+        verify(() => firestore.clearPersistence()).called(1);
+        clearInteractions(firestore);
+
+        when(() => firestore.clearPersistence()).thenAnswer((_) async {});
+        await DeviceAccountData.clearOfflineCopyIfMarked(support, firestore);
+        verifyInOrder([
+          () => firestore.waitForPendingWrites(),
+          () => firestore.terminate(),
+          () => firestore.clearPersistence(),
+        ]);
+
+        await DeviceAccountData.clearOfflineCopyIfMarked(support, firestore);
+        verifyNoMoreInteractions(firestore);
+      });
+
+      test('is cleared at the next start offline too', () async {
+        when(() => firestore.waitForPendingWrites())
+            .thenAnswer((_) => Completer<void>().future);
+        when(() => firestore.clearPersistence()).thenAnswer((_) async {});
+
+        await DeviceAccountData.clearOfflineCopyIfMarked(
+          support,
+          firestore,
+          pendingWritesWait: Duration.zero,
+        );
+
+        verify(() => firestore.clearPersistence()).called(1);
+      });
     });
   });
 }

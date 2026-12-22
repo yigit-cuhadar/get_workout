@@ -14,14 +14,16 @@ import '../../workout/domain/workout_repository.dart';
 /// signed in), and Firestore's offline copy. Their writes are the workout
 /// in progress, which stops keeping and syncing, and the photo backup.
 ///
-/// The offline copy can only be cleared before Firestore is first used, so
-/// [clear] leaves a marker file in [_directory] and
-/// [clearOfflineCopyIfMarked] does it at the next start.
+/// [clear] removes the offline copy at once, while the deleted user is still
+/// signed in, so nothing the next guest enters is in it. A marker file in
+/// [_directory] stays until that worked; [clearOfflineCopyIfMarked] tries
+/// again at the next start.
 class DeviceAccountData implements LocalAccountData {
   const DeviceAccountData(
     this._workouts,
     this._notifications,
-    this._directory, {
+    this._directory,
+    this._firestore, {
     required this._releaseWorkouts,
     required this._resumeWorkouts,
     required this._stopPhotoBackup,
@@ -39,6 +41,7 @@ class DeviceAccountData implements LocalAccountData {
   final LocalWorkoutStore _workouts;
   final Future<Notifications> _notifications;
   final Future<Directory> Function() _directory;
+  final FirebaseFirestore _firestore;
 
   static const _marker = 'clear_offline_copy';
 
@@ -62,6 +65,7 @@ class DeviceAccountData implements LocalAccountData {
         final marker = File('${(await _directory()).path}/$_marker');
         await marker.parent.create(recursive: true);
         await marker.writeAsString('', flush: true);
+        await _clearOfflineCopy(_firestore, marker);
       }),
       _workouts.remove(uid),
       _notifications.then((notifications) => notifications.cancelAll()),
@@ -72,17 +76,34 @@ class DeviceAccountData implements LocalAccountData {
     );
   }
 
-  /// Call at start, before anything uses [firestore]. Best effort: a
-  /// failure is logged and the marker kept, so the next start tries again.
+  /// Firestore starts anew on its next use; what listens to it now gets no
+  /// more events, and everything listens again for the next user.
+  static Future<void> _clearOfflineCopy(
+    FirebaseFirestore firestore,
+    File marker,
+  ) async {
+    // The offline copy cannot be cleared while Firestore runs.
+    await firestore.terminate();
+    await firestore.clearPersistence();
+    await marker.delete();
+  }
+
+  /// Call at start, before anything uses [firestore]. What a guest entered
+  /// since the deletion is sent first, waiting at most [pendingWritesWait];
+  /// offline it is lost, as the deleted account's data must go. A failure
+  /// is logged and the marker kept, so the next start tries again.
   static Future<void> clearOfflineCopyIfMarked(
     Future<Directory> Function() directory,
-    FirebaseFirestore firestore,
-  ) async {
+    FirebaseFirestore firestore, {
+    Duration pendingWritesWait = const Duration(seconds: 5),
+  }) async {
     final result = await guard(() async {
       final marker = File('${(await directory()).path}/$_marker');
       if (!marker.existsSync()) return;
-      await firestore.clearPersistence();
-      await marker.delete();
+      await guard(
+        () => firestore.waitForPendingWrites().timeout(pendingWritesWait),
+      );
+      await _clearOfflineCopy(firestore, marker);
     });
     if (result.failureOrNull case final failure?) {
       Log.e('account', 'offline copy not cleared: ${failure.message}');

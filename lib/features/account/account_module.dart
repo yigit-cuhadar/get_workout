@@ -31,7 +31,8 @@ class AppAccountModule implements FeatureModule {
   static const deleteFunction = 'deleteAccount';
 
   /// Call right after `initFirebase`, before anything uses
-  /// Firestore: removes the offline copy a deleted account left.
+  /// Firestore: removes the offline copy of a deleted account that could
+  /// not be removed then.
   static Future<void> clearDeletedAccountCache() =>
       DeviceAccountData.clearOfflineCopyIfMarked(
         getApplicationSupportDirectory,
@@ -54,6 +55,7 @@ class AppAccountModule implements FeatureModule {
           sl(),
           sl.getAsync<Notifications>(),
           getApplicationSupportDirectory,
+          FirebaseFirestore.instance,
           releaseWorkouts: sl<ActiveWorkoutCubit>().releaseUser,
           resumeWorkouts: sl<ActiveWorkoutCubit>().resumeUser,
           stopPhotoBackup: sl(),
