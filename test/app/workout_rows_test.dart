@@ -473,6 +473,31 @@ void main() {
     await app.stop(tester);
   });
 
+  testWidgets('holding the open exercise\'s header moves it', (tester) async {
+    final app = await open(tester, [bench, row, plank]);
+    final hold = await tester.startGesture(
+      tester.getCenter(find.text('bench')),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await settle(tester);
+    expect(find.byType(SetRow), findsNothing, reason: 'every card closes');
+    for (var i = 0; i < 10; i++) {
+      await hold.moveBy(const Offset(0, 15));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await hold.up();
+    await settle(tester);
+    final names = [
+      for (final e in cubitOf(tester).state.workout!.exercises) e.name,
+    ];
+    expect(names.first, isNot('bench'));
+    expect(names, unorderedEquals(['bench', 'row', 'plank']));
+    // Still the open one, at the same set.
+    expect(rows(tester), hasLength(3));
+    expect(openRow(tester), 1);
+    await app.stop(tester);
+  });
+
   group('the options of a set', () {
     Future<void> openOptions(WidgetTester tester, int row) async {
       await tester.tap(find.bySemanticsLabel(RegExp('^Set options, ')).at(row));
@@ -496,9 +521,7 @@ void main() {
       await app.stop(tester);
     });
 
-    testWidgets('are locked plates for a free user, none once turned off', (
-      tester,
-    ) async {
+    testWidgets('have locked plates for a free user', (tester) async {
       final app = await open(tester, [bench]);
       await openOptions(tester, 1);
       expect(find.text('Plates per side'), findsOneWidget);
