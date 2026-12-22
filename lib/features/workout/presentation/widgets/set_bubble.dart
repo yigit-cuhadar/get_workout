@@ -50,17 +50,22 @@ class SetBubble extends StatelessWidget {
        letter = false,
        onSunken = false;
 
-  /// A group letter: no set, nothing to tap.
-  const SetBubble.letter(String this.label, {super.key, this.onSunken = false})
-    : semanticLabel = label,
-      onTap = null,
-      done = false,
-      selected = false,
-      warmup = false,
-      onLongPress = null,
-      actions = null,
-      small = true,
-      letter = true;
+  /// A group letter: no set, nothing to tap. The [current] exercise's is
+  /// filled in accent.
+  const SetBubble.letter(
+    String this.label, {
+    super.key,
+    this.onSunken = false,
+    bool current = false,
+  }) : semanticLabel = label,
+       onTap = null,
+       done = current,
+       selected = false,
+       warmup = false,
+       onLongPress = null,
+       actions = null,
+       small = true,
+       letter = true;
 
   final String? label;
   final String semanticLabel;
