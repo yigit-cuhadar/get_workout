@@ -232,6 +232,15 @@ void main() {
       expect(groupRounds(uneven.exercises, 3), 1);
     });
 
+    test(
+      'a round\'s set skips the warm-ups, none once an exercise ran out',
+      () {
+        expect(workingSet(w.exercises[0], 0), 1);
+        expect(workingSet(w.exercises[1], 0), 0);
+        expect(workingSet(w.exercises[1], 3), isNull);
+      },
+    );
+
     test('the next set follows the same rounds, warm-ups first', () {
       expect(nextSet(w, null), (exercise: 0, set: 0));
       expect(nextSet(w, (exercise: 0, set: 0)), (exercise: 0, set: 1));
@@ -264,6 +273,18 @@ void main() {
         exercise('bench', [lift(60, 8)]),
         exercise('squat', [lift(100, 5), open()]),
       ]);
+      expect(newlyDone(before, after), isNull);
+    });
+
+    test('newlyDone ignores a set made a warm-up, which moves the others', () {
+      final after = edited([
+        exercise('squat', [
+          const WorkoutSet(type: SetType.warmup),
+          lift(100, 5),
+        ]),
+        exercise('bench', [open()]),
+      ]);
+      expect(sameShape(before, after), isFalse);
       expect(newlyDone(before, after), isNull);
     });
 

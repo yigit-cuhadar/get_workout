@@ -310,9 +310,17 @@ class StopwatchBar extends StatelessWidget {
 
 /// Every set is done: Finish workout.
 class FinishBar extends StatelessWidget {
-  const FinishBar({super.key, required this.label, required this.onFinish});
+  const FinishBar({
+    super.key,
+    required this.label,
+    required this.loading,
+    required this.onFinish,
+  });
 
   final String label;
+
+  /// Whether the workout is being saved.
+  final bool loading;
   final VoidCallback onFinish;
 
   @override
@@ -320,6 +328,7 @@ class FinishBar extends StatelessWidget {
     child: ForgeButton(
       label: label,
       onPressed: onFinish,
+      loading: loading,
       size: ForgeButtonSize.large,
     ),
   );

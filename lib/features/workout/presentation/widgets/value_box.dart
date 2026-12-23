@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/ltr_figure.dart';
 import '../../../../l10n/app_localizations.dart';
+import 'typed_number.dart';
 
 /// One value of a [SetRow] or [SetRowDrop], a weight or a count.
 class SetRowValue {
@@ -14,6 +15,7 @@ class SetRowValue {
     this.hint,
     this.decimal = false,
     this.signed = false,
+    this.name,
     this.missing = false,
     this.invalid = false,
     this.focusNode,
@@ -25,10 +27,14 @@ class SetRowValue {
   /// Shown faded while there is no [value].
   final double? hint;
 
-  /// What screen readers add to the value; an empty [missing] box shows it.
+  /// An empty [missing] box shows it.
   final String unit;
 
-  /// What was typed, null once the box is empty.
+  /// What screen readers call the value; the [unit] unless given.
+  final String? name;
+
+  /// What was typed, null once the box is empty; a [value] that stays then
+  /// shows faded, and whole again when the typing ends.
   final ValueChanged<double?> onChanged;
   final bool decimal;
 
@@ -56,6 +62,12 @@ class SetRowValue {
     )..maximumFractionDigits = 2).format(value);
     return signed && value > 0 ? l10n.ltrFigure('+$text') : text;
   }
+
+  /// [shown] to a screen reader, which cannot see that a hint is faded.
+  String? spoken(AppLocalizations l10n) => switch (shown(l10n)) {
+    final shown? when value == null => l10n.workoutValueSuggested(shown),
+    final shown => shown,
+  };
 }
 
 /// A value of the open row in a box to type in; a tap in its whole zone
@@ -85,13 +97,16 @@ class _ValueBoxState extends State<ValueBox> {
   final _controller = TextEditingController();
   bool _typing = false;
 
+  /// Until the page has taken in what was typed: a value that comes back
+  /// changed then answers the typing and leaves its text alone.
+  bool _entered = false;
+
   /// A weight typed in pounds comes back from kilos a hair off.
   static const _sameWithin = 0.05;
 
   FocusNode get _focus => widget.value.focusNode ?? (_ownFocus ??= FocusNode());
 
-  double? get _typed =>
-      double.tryParse(_controller.text.trim().replaceAll(',', '.'));
+  double? get _typed => typedNumber(_controller.text);
 
   @override
   void initState() {
@@ -119,7 +134,9 @@ class _ValueBoxState extends State<ValueBox> {
       }
     }
     final value = widget.value.value;
-    if (!_typing || value == null || value == old.value.value) return;
+    if (!_typing || _entered || value == null || value == old.value.value) {
+      return;
+    }
     final typed = _typed;
     if (typed == null || (typed - value).abs() > _sameWithin) _showValue();
   }
@@ -136,6 +153,12 @@ class _ValueBoxState extends State<ValueBox> {
     if (_typing == _focus.hasFocus) return;
     setState(() => _typing = _focus.hasFocus);
     _showValue();
+  }
+
+  void _changed() {
+    _entered = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _entered = false);
+    widget.value.onChanged(_typed);
   }
 
   /// The value selected whole while typing, nothing otherwise.
@@ -175,7 +198,8 @@ class _ValueBoxState extends State<ValueBox> {
         : missing
         ? (colors.lineStrong, 1.5)
         : null;
-    final shown = value.shown(AppLocalizations.of(context));
+    final l10n = AppLocalizations.of(context);
+    final shown = value.shown(l10n);
     final radius = BorderRadius.circular(style.radii.sm);
     // The field stays built so that focus can reach it from outside; it
     // shows only while typing, in place of the value.
@@ -209,7 +233,10 @@ class _ValueBoxState extends State<ValueBox> {
                   child: TextField(
                     controller: _controller,
                     focusNode: _focus,
-                    onChanged: (_) => value.onChanged(_typed),
+                    onChanged: (_) => _changed(),
+                    inputFormatters: [
+                      TypedNumberFormatter(decimal: value.decimal),
+                    ],
                     keyboardType: TextInputType.numberWithOptions(
                       decimal: value.decimal,
                     ),
@@ -256,8 +283,8 @@ class _ValueBoxState extends State<ValueBox> {
     return MergeSemantics(
       child: Semantics(
         textField: true,
-        label: value.unit,
-        value: _typing ? null : shown,
+        label: value.name ?? value.unit,
+        value: _typing ? null : value.spoken(l10n),
         onTap: _typing ? null : _focus.requestFocus,
         // A tap here while another box is typed in moves the typing here
         // without the keyboard closing.

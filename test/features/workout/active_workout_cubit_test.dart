@@ -1477,6 +1477,101 @@ void main() {
       await cubit.close();
     });
 
+    test('a value typed in its box goes to its set in kilos', () async {
+      final cubit = await withSquat();
+      cubit
+        ..typeWeight(first, 225, WeightUnit.lb)
+        ..typeCount(first, 5);
+      var set = cubit.state.workout!.exercises.first.sets.first;
+      expect(set.weightKg, closeTo(102.06, 0.01));
+      expect(set.reps, 5);
+      cubit
+        ..typeWeight(first, null, WeightUnit.lb)
+        ..typeCount(first, null);
+      set = cubit.state.workout!.exercises.first.sets.first;
+      expect((set.weightKg, set.reps), (null, null));
+      // A set that is gone meanwhile takes nothing.
+      final before = cubit.state;
+      cubit
+        ..typeWeight((exercise: 0, set: 9), 80, WeightUnit.kg)
+        ..typeCount((exercise: 9, set: 0), 8);
+      expect(cubit.state, before);
+      await cubit.close();
+    });
+
+    test('typing never unticks a done set', () async {
+      final cubit = await withSquat();
+      cubit
+        ..setType(first, SetType.drop)
+        ..addDrop(first)
+        ..typeWeight(first, 100, WeightUnit.kg)
+        ..typeCount(first, 5)
+        ..typeWeight(first, 80, WeightUnit.kg, drop: 0)
+        ..typeCount(first, 4, drop: 0)
+        ..toggleDone(first);
+      WorkoutSet set() => cubit.state.workout!.exercises.first.sets.first;
+      final done = set();
+      expect(done.done, isTrue);
+      cubit
+        ..typeWeight(first, null, WeightUnit.kg)
+        ..typeWeight(first, 99999, WeightUnit.kg)
+        ..typeCount(first, null)
+        ..typeCount(first, 0)
+        ..typeWeight(first, null, WeightUnit.kg, drop: 0)
+        ..typeCount(first, 0, drop: 0);
+      expect(set(), done);
+      cubit
+        ..typeCount(first, 6)
+        ..typeCount(first, 3, drop: 0);
+      expect(set().done, isTrue);
+      expect((set().reps, set().drops.single.reps), (6, 3));
+      await cubit.close();
+    });
+
+    test('a done set gets back the value from before the typing', () async {
+      final cubit = await withSquat();
+      cubit
+        ..setType(first, SetType.drop)
+        ..addDrop(first)
+        ..typeWeight(first, 100, WeightUnit.kg)
+        ..typeCount(first, 5)
+        ..typeWeight(first, 80, WeightUnit.kg, drop: 0)
+        ..typeCount(first, 4, drop: 0)
+        ..toggleDone(first);
+      WorkoutSet set() => cubit.state.workout!.exercises.first.sets.first;
+      final done = set();
+      cubit
+        ..typingStarted(first)
+        ..typeWeight(first, 8, WeightUnit.kg)
+        ..typeWeight(first, null, WeightUnit.kg)
+        ..typeCount(first, 12)
+        ..typeCount(first, 12345)
+        ..typeWeight(first, 7, WeightUnit.kg, drop: 0)
+        ..typeWeight(first, 99999, WeightUnit.kg, drop: 0)
+        ..typeCount(first, 6, drop: 0)
+        ..typeCount(first, null, drop: 0);
+      expect(set(), done);
+      cubit.typeCount(first, 6);
+      expect(set().reps, 6);
+      await cubit.close();
+    });
+
+    test('a drop\'s steppers move its own values', () async {
+      final cubit = await withSquat();
+      cubit
+        ..setType(first, SetType.drop)
+        ..addDrop(first)
+        ..typeWeight(first, 80, WeightUnit.kg, drop: 0)
+        ..typeCount(first, 8, drop: 0)
+        ..stepDropWeight(first, 0, -1, WeightUnit.kg)
+        ..stepDropReps(first, 0, 1);
+      expect(
+        cubit.state.workout!.exercises.first.sets.first.drops.single,
+        const Drop(weightKg: 77.5, reps: 9),
+      );
+      await cubit.close();
+    });
+
     test('weights are typed in the unit and kept in kg', () async {
       final cubit = await withSquat();
       cubit.setWeight(first, '225', WeightUnit.lb);
@@ -3227,6 +3322,18 @@ void main() {
         expect(cubit.state.doneSetPicked, isTrue);
         expect(cubit.state.selection, first);
         await cubit.close();
+      });
+
+      test('no row is open until a done set is picked', () async {
+        final cubit = await legsDay();
+        expect(cubit.state.openSet, first);
+        await cubit.close();
+
+        final finished = await done();
+        expect(finished.state.openSet, isNull);
+        finished.selectSet(first);
+        expect(finished.state.openSet, first);
+        await finished.close();
       });
 
       test('a set to do again ends it', () async {

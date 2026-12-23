@@ -481,7 +481,7 @@ class RestTimerCubit extends Cubit<RestTimerState> {
       return;
     }
     // Sets added, removed or moved (a warm-up goes before the working
-    // sets): its place may now name another done set.
+    // sets, one retyped too): its place may now name another done set.
     if (!sameShape(before, now)) {
       _lastTicked = null;
       return;

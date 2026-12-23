@@ -19,7 +19,8 @@ import 'workout_text.dart';
 
 /// The card of exercise [index] about today's target, as [card] says: the
 /// suggestion, the note of auto-filled targets or the free user's locked
-/// card.
+/// card. In a superset or circuit its text begins with [letter], the
+/// exercise's place there.
 class ProgressionView extends StatelessWidget {
   const ProgressionView({
     super.key,
@@ -28,6 +29,7 @@ class ProgressionView extends StatelessWidget {
     required this.index,
     required this.running,
     required this.unit,
+    required this.letter,
   });
 
   final ProgressionCard card;
@@ -35,17 +37,18 @@ class ProgressionView extends StatelessWidget {
   final int index;
   final RunningWorkout running;
   final WeightUnit unit;
+  final String? letter;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final offer = card.offer;
+    String led(String text) =>
+        letter == null ? text : '$letter${l10n.partSeparator}$text';
     return switch (card.kind) {
       ProgressionCardKind.suggest => ProgressionSuggestion(
-        title: l10n.progressionTodayText(
-          offer.target,
-          exercise.loggingType,
-          unit,
+        title: led(
+          l10n.progressionTodayText(offer.target, exercise.loggingType, unit),
         ),
         reason: l10n.progressionReasonText(offer.target),
         stepLabel: exercise.loggingType.logsLoad
@@ -58,12 +61,15 @@ class ProgressionView extends StatelessWidget {
         onNotToday: () => running.hideProgression(index),
       ),
       ProgressionCardKind.autofilled => ProgressionAutofilled(
-        text: offer.target.reason == ProgressionReason.deload
-            ? l10n.progressionLowered
-            : l10n.progressionRaised,
+        text: led(
+          offer.target.reason == ProgressionReason.deload
+              ? l10n.progressionLowered
+              : l10n.progressionRaised,
+        ),
         onUndo: () => running.undoProgression(index),
       ),
       ProgressionCardKind.locked => ProgressionLocked(
+        title: led(l10n.progressionLockedTitle),
         onSeePremium: () => context.unlockPremium(PremiumFeature.progression),
         onClose: running.dismissProgressionLock,
       ),

@@ -1,4 +1,5 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,7 +26,8 @@ import 'package:get_workout/features/workout/domain/progression_step.dart';
 import 'package:get_workout/features/workout/domain/workout.dart';
 import 'package:get_workout/features/workout/presentation/active_workout_cubit.dart';
 import 'package:get_workout/features/workout/presentation/rest_timer_cubit.dart';
-import 'package:get_workout/features/workout/presentation/widgets/rest_panel.dart';
+import 'package:get_workout/features/workout/presentation/widgets/set_row.dart';
+import 'package:get_workout/features/workout/presentation/widgets/workout_bottom_bar.dart';
 import 'package:get_workout/features/workout/presentation/workout_page.dart';
 import 'package:get_workout/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -72,19 +74,17 @@ void main() {
 
   ActiveWorkoutState active(
     List<WorkoutExercise> exercises, {
-    bool waits = false,
     Rest? rest,
     SetRef? picked,
   }) => ActiveWorkoutState(
     status: WorkoutStatus.active,
     workout: Workout(
       id: 'w',
-      startedAt: DateTime.now(),
+      startedAt: clock.now(),
       name: 'Legs',
       exercises: exercises,
     ),
     rest: rest,
-    entryWaitsForRest: waits,
     picked: picked,
     weightUnit: WeightUnit.kg,
   );
@@ -197,28 +197,25 @@ void main() {
     );
     expect(tester.getRect(find.text('0:00')).left, greaterThan(title.right));
     expect(find.text('Finish'), findsOneWidget);
-    expect(find.text('Log set'), findsOneWidget);
   });
 
-  testWidgets('an empty workout says how to begin, without a panel', (
+  testWidgets('an empty workout says how to begin, without rows', (
     tester,
   ) async {
     await pump(tester, active(const []));
     expect(find.text('Add exercises to start logging.'), findsOneWidget);
     expect(find.text('Legs'), findsOneWidget);
-    expect(find.text('Log set'), findsNothing);
+    expect(find.byType(SetRow), findsNothing);
   });
 
-  testWidgets('the rest a tick started takes the panel\'s place', (
-    tester,
-  ) async {
+  testWidgets('a rest shows at the bottom with the set after it, the rows '
+      'staying', (tester) async {
     await pump(
       tester,
       active(
         [squat],
-        waits: true,
         rest: Rest(
-          endsAt: DateTime.now().add(const Duration(seconds: 72)),
+          endsAt: clock.now().add(const Duration(seconds: 72)),
           after: (exercise: 0, set: 0),
         ),
       ),
@@ -228,34 +225,31 @@ void main() {
         totalS: 90,
       ),
     );
-    expect(find.byType(RestPanel), findsOneWidget);
-    expect(find.text('next: set 2 · 100 × 5'), findsOneWidget);
-    expect(find.text('Log set'), findsNothing);
+    expect(find.byType(SetRow), findsNWidgets(2));
+    final bar = find.byType(RestBar);
+    for (final text in ['1:12', 'Next: set 2', '100 kg × 5']) {
+      expect(
+        find.descendant(of: bar, matching: find.text(text)),
+        findsOneWidget,
+        reason: text,
+      );
+    }
+    when(() => cubit.extendRest()).thenReturn(null);
+    when(() => cubit.skipRest()).thenReturn(null);
+    await tester.tap(find.text('+15 s'));
+    verify(() => cubit.extendRest()).called(1);
+    await tester.tap(find.text('Skip'));
+    verify(() => cubit.skipRest()).called(1);
   });
 
-  testWidgets('a set picked while resting shows under the rest\'s line', (
-    tester,
-  ) async {
-    await pump(
-      tester,
-      active([squat], picked: (exercise: 0, set: 1)),
-      rest: const RestTimerState(
-        phase: RestPhase.running,
-        remainingS: 72,
-        totalS: 90,
-      ),
-    );
-    expect(find.byType(RestPanel), findsNothing);
-    expect(find.text('Rest 1:12'), findsOneWidget);
-    expect(find.text('Log set'), findsOneWidget);
-  });
-
-  testWidgets('every set done offers to finish', (tester) async {
+  testWidgets('every set done offers to finish, no row open', (tester) async {
     final done = squat.copyWith(sets: [lift(100, 5), lift(100, 5)]);
     await pump(tester, active([done]));
-    expect(find.text('All sets done'), findsOneWidget);
     expect(find.text('Finish workout'), findsOneWidget);
-    expect(find.text('Legs'), findsOneWidget);
+    expect(
+      tester.widgetList<SetRow>(find.byType(SetRow)).map((row) => row.open),
+      [false, false],
+    );
   });
 
   group('the progression card', () {
@@ -298,6 +292,29 @@ void main() {
       await tester.tap(find.text('Not today'));
       verify(() => cubit.hideProgression(0)).called(1);
     });
+
+    for (final (kind, text) in [
+      (ProgressionCardKind.suggest, 'A2 · Today: 102.5 kg × 5–8'),
+      (ProgressionCardKind.autofilled, 'A2 · Targets raised from last time'),
+      (ProgressionCardKind.locked, "A2 · Today's target is ready"),
+    ]) {
+      testWidgets('in a superset says whose it is: ${kind.name}', (
+        tester,
+      ) async {
+        await pump(
+          tester,
+          active(
+            [
+              squat.copyWith(group: () => 'A'),
+              exercise('Bench', [lift(80, 8, done: false)], group: 'A'),
+            ],
+            picked: (exercise: 1, set: 0),
+          ),
+          progression: card(kind),
+        );
+        expect(find.text(text), findsOneWidget);
+      });
+    }
 
     testWidgets('the step chip opens the sheet and saves a pick', (
       tester,
@@ -411,6 +428,22 @@ void main() {
     expect(find.byType(Progress), findsOneWidget);
   });
 
+  testWidgets('Finish workout shows its loading state while finishing', (
+    tester,
+  ) async {
+    final state = active([
+      exercise('Squat', [lift(100, 5)]),
+    ]);
+    await pump(
+      tester,
+      ActiveWorkoutState(
+        status: WorkoutStatus.finishing,
+        workout: state.workout,
+      ),
+    );
+    expect(tester.widget<FinishBar>(find.byType(FinishBar)).loading, isTrue);
+  });
+
   testWidgets('a swap refused as the workout is full says so', (tester) async {
     await pump(tester, active([squat], picked: (exercise: 0, set: 1)));
     final bench = move('bench');
@@ -496,7 +529,7 @@ void main() {
         status: WorkoutStatus.active,
         workout: Workout(
           id: 'w',
-          startedAt: DateTime.now(),
+          startedAt: clock.now(),
           programId: 'p1',
           dayIndex: 0,
           name: 'Upper/Lower 4-Day · Lower 1',
@@ -528,20 +561,6 @@ void main() {
     );
     expect(find.text('Legs'), findsOneWidget);
     expect(find.textContaining('Exercise 1'), findsNothing);
-  });
-
-  testWidgets('a warm-up\'s line is in the body font, not the data font', (
-    tester,
-  ) async {
-    final rdl = exercise('Romanian Deadlift', [
-      lift(60, 8, type: SetType.warmup, done: false),
-      lift(100, 8, done: false),
-    ]);
-    await pump(tester, active([rdl], picked: (exercise: 0, set: 0)));
-    final line = tester.widget<Text>(
-      find.text('A lighter set to get ready. Not counted in your stats.'),
-    );
-    expect(line.style!.fontFamily, isNot(contains('Mono')));
   });
 
   group('summary', () {

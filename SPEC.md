@@ -192,8 +192,9 @@ Everything still open, each item once; an item goes when done.
 
 - **The version after 1.1.0**, in this order; looks: "Product ideas" in
   `design/decisions.md`.
-  1. The workout page in rows (branch `workout-rows`, four PRs), with effort
-     asked once per exercise.
+  1. The workout page in rows: its device walk (`spec/checks.md`), removing
+     the old widgets and texts, and new pictures of it: the store shot
+     `logger`, `docs/readme/04_logger.webp` and `demo_logger.webp`.
   2. The share card of a finished workout (GP6).
   3. The free program offered after the onboarding paywall (GP1).
   4. Today's Recovery card below the shortcuts (GP4).
@@ -479,7 +480,7 @@ Rules the code does not show:
 - Colours muted; black is not a default accent; plates' competition colours
   are the one exception.
 - Forge owns theme engine, type scale, controls, cards, feedback states; the
-  app keeps its product's own (set bubbles, set panel, exercise cards, what
+  app keeps its product's own (set bubbles and rows, exercise cards, what
   calendar marks mean).
 - An edit form has Save in the top bar; an action ending or starting a flow is
   a full-width button in the Scaffold's bottom bar (so a snackbar sits above

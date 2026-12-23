@@ -33,6 +33,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
+  clock: ^1.1.2
   collection: ^1.19.0
 
   # The following adds the Cupertino Icons font to your application.

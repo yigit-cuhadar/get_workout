@@ -195,6 +195,16 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
   /// What the user did about the offers in this workout.
   final ProgressionChoices choices;
 
+  /// The set whose row is open: the selected one, but none once the last
+  /// set was ticked, until a done one is picked.
+  SetRef? get openSet {
+    final selected = selection;
+    final set = selected?.set;
+    if (selected == null || set == null) return null;
+    final ref = (exercise: selected.exercise, set: set);
+    return workout!.hasUndoneSets || doneSetPicked ? ref : null;
+  }
+
   /// A workout is in progress (or being finished), so another cannot start.
   /// An empty one is not ([Workout.isEmpty]): it is not kept, shows nowhere
   /// and another simply replaces it.
@@ -869,7 +879,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
   /// to the left; otherwise the counted seconds are written to the set and
   /// it is ticked as Log set does, so its rest follows. Nothing counted yet
   /// ends it without a trace. A set that cannot be ticked (no weight) keeps
-  /// the seconds and is marked as invalid.
+  /// the seconds, is selected and marked as invalid.
   void stopStopwatch({DateTime? at}) {
     final stopwatch = state.stopwatch;
     if (!canEdit || stopwatch == null) return;
@@ -890,6 +900,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     );
     if (done == null) {
       setDuration(ref, '$seconds');
+      selectSet(ref);
       emit(state.copyWith(invalidSet: () => ref));
       return;
     }

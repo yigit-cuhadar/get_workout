@@ -845,13 +845,13 @@ class _ValueText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = ForgeStyle.of(context);
-    final shown = value.shown(AppLocalizations.of(context));
+    final l10n = AppLocalizations.of(context);
     // Tapped while another value is typed, it takes the typing over without
     // the keyboard closing.
     return TextFieldTapRegion(
       child: Semantics(
         button: true,
-        label: '${shown ?? ''} ${value.unit}'.trim(),
+        label: [?value.spoken(l10n), value.name ?? value.unit].join(' '),
         onTap: value.onOpen,
         excludeSemantics: true,
         child: GestureDetector(
@@ -866,7 +866,7 @@ class _ValueText extends StatelessWidget {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        shown ?? '—',
+                        value.shown(l10n) ?? '—',
                         maxLines: 1,
                         style: style.data.copyWith(
                           fontSize: 18,

@@ -524,7 +524,7 @@ void main() {
     expect(find.bySemanticsLabel('Log, Set 3'), findsOne);
     expect(
       tester.getSemantics(find.bySemanticsLabel('reps')),
-      isSemantics(isTextField: true, value: '7', hasTapAction: true),
+      isSemantics(isTextField: true, value: '7, suggested', hasTapAction: true),
     );
     // Still one field while it is typed in.
     await tester.tap(find.text('7'));

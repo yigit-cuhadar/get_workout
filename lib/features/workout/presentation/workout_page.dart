@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forge_core/forge_core.dart';
@@ -14,18 +15,16 @@ import '../../programs/domain/program.dart';
 import '../../programs/presentation/program_list_cubit.dart';
 import '../../settings/presentation/settings_cubit.dart';
 import '../../settings/domain/user_settings.dart';
+import '../domain/rest.dart';
 import '../domain/workout.dart';
 import '../domain/workout_tips.dart';
 import 'active_workout_cubit.dart';
 import 'elapsed_text.dart';
 import 'exercise_cards.dart';
-import '../domain/rest.dart';
-import '../domain/set_logging.dart';
-import 'widgets/effort_question.dart';
-import 'widgets/rest_panel.dart';
-import 'widgets/set_panel.dart';
-import 'rest_timer_cubit.dart';
-import 'set_bar.dart';
+import 'keep_in_view.dart';
+import 'set_typing.dart';
+import 'widgets/tap_pause.dart';
+import 'workout_bottom.dart';
 import 'workout_editor.dart';
 import 'workout_editor_view.dart';
 import 'workout_summary_view.dart';
@@ -99,9 +98,13 @@ class _WorkoutPageState extends State<WorkoutPage> {
         }
         // Discarded, put away after the summary, or another user; not when
         // leaving the page ended it.
+        final page = ModalRoute.of(context);
         if ((state.status == WorkoutStatus.none ||
                 state.status == WorkoutStatus.loading) &&
-            (ModalRoute.of(context)?.isActive ?? false)) {
+            page != null &&
+            page.isActive) {
+          // A sheet over the page goes with it, not in its place.
+          Navigator.of(context).popUntil((route) => route == page);
           context.canPop() ? context.pop() : context.go(Routes.home);
         }
       },
@@ -116,7 +119,7 @@ class _WorkoutPageState extends State<WorkoutPage> {
 }
 
 /// The workout loading: shimmering bars where the header, an open card
-/// with its bubbles, two closed cards and the set panel will be.
+/// with its rows and two closed cards will be.
 class _Loading extends StatelessWidget {
   const _Loading();
 
@@ -139,7 +142,24 @@ class _Loading extends StatelessWidget {
         ),
       ),
     );
-    const bubble = SkeletonBar(width: 40, height: 40, radius: 20);
+    const row = SizedBox(
+      height: 42,
+      child: Row(
+        spacing: Gap.md,
+        children: [
+          SkeletonBar(width: 28, height: 28, radius: 14),
+          Expanded(
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: SkeletonBar(width: 56, height: 10),
+            ),
+          ),
+          SkeletonBar(width: 48, height: 14),
+          SkeletonBar(width: 28, height: 14),
+          SizedBox(width: 60),
+        ],
+      ),
+    );
     return Scaffold(
       body: PageBody(
         child: SafeArea(
@@ -181,53 +201,16 @@ class _Loading extends StatelessWidget {
                       card(const [
                         SkeletonBar(widthFactor: 0.45, height: 14),
                         SkeletonBar(widthFactor: 0.7, height: 10),
-                        SkeletonBar(widthFactor: 0.5, height: 10),
-                        Wrap(
-                          spacing: Gap.sm,
-                          children: [bubble, bubble, bubble, bubble, bubble],
-                        ),
+                        row,
+                        row,
+                        row,
+                        row,
                       ]),
                       for (var i = 0; i < 2; i++)
                         card(const [
                           SkeletonBar(widthFactor: 0.45, height: 14),
                           SkeletonBar(widthFactor: 0.4, height: 10),
                         ]),
-                    ],
-                  ),
-                ),
-              ),
-              SetPanel.showing(
-                child: Padding(
-                  padding: SetPanel.padding,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 12,
-                    children: [
-                      const SkeletonBar(widthFactor: 0.5, height: 14),
-                      const Row(
-                        spacing: 10,
-                        children: [
-                          Expanded(
-                            child: SkeletonBar(
-                              widthFactor: 1,
-                              height: 50,
-                              radius: 25,
-                            ),
-                          ),
-                          Expanded(
-                            child: SkeletonBar(
-                              widthFactor: 1,
-                              height: 50,
-                              radius: 25,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SkeletonBar(
-                        widthFactor: 1,
-                        height: 52,
-                        radius: style.radii.md,
-                      ),
                     ],
                   ),
                 ),
@@ -240,14 +223,66 @@ class _Loading extends StatelessWidget {
   }
 }
 
-/// The exercises above the bottom panel ([_Panel]), the header on top
-/// with the time since the start; an empty workout says how to begin.
-class _ActiveWorkout extends StatelessWidget {
+/// The exercises above what the moment needs at the bottom
+/// ([WorkoutBottom]), the header on top with the time since the start; an
+/// empty workout says how to begin.
+class _ActiveWorkout extends StatefulWidget {
   const _ActiveWorkout(this.state);
   final ActiveWorkoutState state;
 
   @override
+  State<_ActiveWorkout> createState() => _ActiveWorkoutState();
+}
+
+class _ActiveWorkoutState extends State<_ActiveWorkout> {
+  final _typing = SetTyping();
+  final _places = WorkoutPlaces();
+  final _view = GlobalKey<KeepInViewState>();
+
+  /// The set to do that was open before a done one was picked to correct.
+  SetRef? _left;
+
+  @override
+  void initState() {
+    super.initState();
+    _typing.addListener(_typingChanged);
+  }
+
+  void _typingChanged() {
+    if (_typing.typed case final typed?) {
+      context.read<ActiveWorkoutCubit>().typingStarted(typed.set);
+    }
+  }
+
+  @override
+  void didUpdateWidget(_ActiveWorkout old) {
+    super.didUpdateWidget(old);
+    final workout = widget.state.workout!;
+    final (before, open) = (old.state.openSet, widget.state.openSet);
+    final stands = sameShape(old.state.workout!, workout);
+    if (!stands) _left = null;
+    if (open == before) return;
+    _typing.rowChanged();
+    bool done(SetRef ref) => workout.exercises[ref.exercise].sets[ref.set].done;
+    if (open == null || !done(open)) {
+      _left = null;
+    } else if (stands && before != null && !done(before)) {
+      _left = before;
+    }
+  }
+
+  /// Every card is laid out, so any of them can be scrolled to.
+  static const _whole = ScrollCacheExtent.pixels(100000);
+
+  @override
+  void dispose() {
+    _typing.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final state = widget.state;
     final l10n = AppLocalizations.of(context);
     final cubit = context.read<ActiveWorkoutCubit>();
     final workout = state.workout!;
@@ -264,93 +299,106 @@ class _ActiveWorkout extends StatelessWidget {
       child: Scaffold(
         appBar: _Header(state),
         body: PageBody(
-          child: Column(
-            children: [
-              if (state.status == WorkoutStatus.finishing)
-                Progress.indeterminate(label: l10n.workoutSaving),
-              Expanded(
-                child: SetBarLayout(
-                  // A done set's effort steps show whole, without scrolling.
-                  fullHeight: state.effortRowRef != null,
-                  panel: workout.isEmpty
-                      ? const SizedBox.shrink()
-                      : _Panel(state: state),
-                  content: CustomScrollView(
-                    slivers: [
-                      SliverList.list(
-                        children: [
-                          if (autoWarmupsTipDue(
-                            seen,
-                            added: state.warmupsAdded,
-                          ))
-                            Padding(
-                              padding: const EdgeInsets.all(Gap.sm),
-                              child: TipBanner(
-                                message: l10n.tipAutoWarmups,
-                                dismissLabel: l10n.tipDismiss,
-                                onDismiss: () => context
-                                    .read<SettingsCubit>()
-                                    .tipSeen(Tip.autoWarmups),
-                              ),
-                            ),
-                          if (workout.isEmpty)
-                            Padding(
-                              padding: const EdgeInsets.all(Gap.sm),
-                              // In place of the exercise cards.
-                              child: EmptyView(
-                                icon: ForgeIcons.fitnessCenter,
-                                message: l10n.workoutEmpty,
-                                card: true,
-                                actions: [
-                                  ForgeButton(
-                                    label: l10n.programAddExercises,
-                                    leadingIcon: ForgeIcons.add,
-                                    onPressed: add,
-                                  ),
-                                ],
-                              ),
-                            ),
-                        ],
-                      ),
-                      ExerciseCards(
-                        state: state,
-                        editor: cubit,
-                        running: cubit,
-                        picker: Routes.workoutPicker,
-                        exerciseRoute: Routes.workoutExercise,
-                      ),
-                      SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(
-                          Gap.sm,
-                          0,
-                          Gap.sm,
-                          Gap.xl,
-                        ),
-                        sliver: SliverList.list(
+          child: TapPause(
+            child: Column(
+              children: [
+                if (state.status == WorkoutStatus.finishing)
+                  Progress.indeterminate(label: l10n.workoutSaving),
+                Expanded(
+                  child: KeepInView(
+                    key: _view,
+                    state: state,
+                    typing: _typing,
+                    places: _places,
+                    child: CustomScrollView(
+                      scrollCacheExtent: _whole,
+                      slivers: [
+                        SliverList.list(
                           children: [
-                            if (!workout.isEmpty && !full)
+                            if (autoWarmupsTipDue(
+                              seen,
+                              added: state.warmupsAdded,
+                            ))
                               Padding(
                                 padding: const EdgeInsets.all(Gap.sm),
-                                child: ForgeAddButton(
-                                  label: l10n.programAddExercises,
-                                  onPressed: add,
+                                child: TipBanner(
+                                  message: l10n.tipAutoWarmups,
+                                  dismissLabel: l10n.tipDismiss,
+                                  onDismiss: () => context
+                                      .read<SettingsCubit>()
+                                      .tipSeen(Tip.autoWarmups),
                                 ),
                               ),
-                            Padding(
-                              padding: const EdgeInsets.all(Gap.sm),
-                              child: WorkoutNoteCard(
-                                note: workout.note,
-                                onSaved: cubit.setNote,
+                            if (workout.isEmpty)
+                              Padding(
+                                padding: const EdgeInsets.all(Gap.sm),
+                                // In place of the exercise cards.
+                                child: EmptyView(
+                                  icon: ForgeIcons.fitnessCenter,
+                                  message: l10n.workoutEmpty,
+                                  card: true,
+                                  actions: [
+                                    ForgeButton(
+                                      label: l10n.programAddExercises,
+                                      leadingIcon: ForgeIcons.add,
+                                      onPressed: add,
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ),
                           ],
                         ),
-                      ),
-                    ],
+                        ExerciseCards(
+                          state: state,
+                          cubit: cubit,
+                          typing: _typing,
+                          places: _places,
+                          picker: Routes.workoutPicker,
+                          exerciseRoute: Routes.workoutExercise,
+                        ),
+                        SliverPadding(
+                          padding: EdgeInsets.fromLTRB(
+                            Gap.sm,
+                            0,
+                            Gap.sm,
+                            // With no bar the list ends over the home
+                            // indicator.
+                            Gap.xl + MediaQuery.paddingOf(context).bottom,
+                          ),
+                          sliver: SliverList.list(
+                            children: [
+                              if (!workout.isEmpty && !full)
+                                Padding(
+                                  padding: const EdgeInsets.all(Gap.sm),
+                                  child: ForgeAddButton(
+                                    label: l10n.programAddExercises,
+                                    onPressed: add,
+                                  ),
+                                ),
+                              Padding(
+                                padding: const EdgeInsets.all(Gap.sm),
+                                child: WorkoutNoteCard(
+                                  note: workout.note,
+                                  onSaved: cubit.setNote,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+                WorkoutBottom(
+                  state: state,
+                  cubit: cubit,
+                  typing: _typing,
+                  left: _left,
+                  onTouched: () => _view.currentState?.showOpenRow(),
+                  onFinish: () => finishWorkout(context, state),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -373,8 +421,8 @@ class _ActiveWorkout extends StatelessWidget {
 }
 
 /// The grabber, then minimize, the workout's name with the selected
-/// exercise's place under it, the time since the start, Finish (its loading state while it
-/// finishes) and ⋯ with Discard workout.
+/// exercise's place under it, the time since the start, Finish (its loading
+/// state while it finishes) and ⋯ with Discard workout.
 class _Header extends StatelessWidget implements PreferredSizeWidget {
   const _Header(this.state);
   final ActiveWorkoutState state;
@@ -429,7 +477,7 @@ class _Header extends StatelessWidget implements PreferredSizeWidget {
         label: l10n.workoutMinimize,
         onPressed: () => context.pop(),
       ),
-      value: l10n.elapsedText(state.elapsedAt(DateTime.now())),
+      value: l10n.elapsedText(state.elapsedAt(clock.now())),
       title: l10n.workoutShortName(workout, programs),
       subtitle: l10n.workoutHeaderPlace(workout, state.selection),
       actions: [
@@ -523,115 +571,4 @@ Future<void> finishWorkout(
     return;
   }
   await cubit.finish();
-}
-
-/// The bottom panel of the workout in progress, as [workoutPanel] picks:
-/// the effort question or the selected set ([SetBar], under the rest's
-/// line while one runs), the rest's countdown ([RestPanel]) and its end,
-/// or Finish workout once every set is done. Asks once whether to notify
-/// when a rest is over. Only this rebuilds as the seconds pass.
-class _Panel extends StatelessWidget {
-  const _Panel({required this.state});
-  final ActiveWorkoutState state;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final cubit = context.read<ActiveWorkoutCubit>();
-    final unit = context.select(
-      (SettingsCubit cubit) => cubit.state.settings.weightUnit,
-    );
-    return BlocBuilder<RestTimerCubit, RestTimerState>(
-      buildWhen: (previous, current) =>
-          previous.phase != current.phase ||
-          previous.remainingS != current.remainingS ||
-          previous.totalS != current.totalS,
-      builder: (context, rest) {
-        final workout = state.workout!;
-        final panel = workoutPanel(
-          asking: state.questionRef != null && cubit.canEdit,
-          entryWaitsForRest: state.entryWaitsForRest,
-          allDone: !workout.hasUndoneSets && workout.doneSetCount > 0,
-          doneSetPicked: state.doneSetPicked,
-          phase: rest.phase,
-        );
-        String next() {
-          final after = state.rest?.after;
-          final to = nextSet(workout, after);
-          return l10n.restPanelNextText(
-            workout,
-            to,
-            after,
-            to == null ? _noValues : state.suggestion(to),
-            unit,
-          );
-        }
-
-        // What does not fit the panel's share of the page scrolls.
-        Widget showing(Widget child) =>
-            SetPanel.showing(child: SingleChildScrollView(child: child));
-        return switch (panel) {
-          WorkoutPanel.question || WorkoutPanel.entry => SetBar(
-            state: state,
-            editor: cubit,
-            loadPlates: cubit.loadPlates,
-            stopwatch: (
-              running: state.stopwatch,
-              onStart: cubit.startStopwatch,
-              onPause: cubit.pauseStopwatch,
-              onResume: cubit.resumeStopwatch,
-              onStop: cubit.stopStopwatch,
-            ),
-            rest: rest.phase == RestPhase.running
-                ? EffortRest(
-                    time: l10n.elapsedText(Duration(seconds: rest.remainingS)),
-                    progress: rest.progress,
-                    onAddTime: cubit.extendRest,
-                    onSkip: cubit.skipRest,
-                  )
-                : null,
-          ),
-          WorkoutPanel.rest => showing(
-            RestPanel(
-              time: l10n.elapsedText(Duration(seconds: rest.remainingS)),
-              progress: rest.progress,
-              next: next(),
-              onAddTime: cubit.extendRest,
-              onSkip: cubit.skipRest,
-            ),
-          ),
-          WorkoutPanel.restOver => showing(
-            RestPanel.over(time: l10n.elapsedText(Duration.zero), next: next()),
-          ),
-          WorkoutPanel.finish => showing(
-            Padding(
-              padding: SetPanel.padding,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 10,
-                children: [
-                  Text(
-                    l10n.restPanelAllSetsDone,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  ForgeButton(
-                    label: l10n.workoutFinishWorkout,
-                    onPressed: () => finishWorkout(context, state),
-                    size: ForgeButtonSize.large,
-                    loading: state.status == WorkoutStatus.finishing,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        };
-      },
-    );
-  }
-
-  static const SetValues _noValues = (
-    weightKg: null,
-    reps: null,
-    durationS: null,
-  );
 }

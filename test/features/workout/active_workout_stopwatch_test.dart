@@ -404,7 +404,9 @@ void main() {
       'a set that cannot be ticked keeps the seconds and is marked',
       () async {
         final cubit = await start([timed(loaded, goalS: null)], [loaded]);
-        cubit.startStopwatch(first);
+        cubit
+          ..startStopwatch(first)
+          ..selectSet(second);
         after(3 + 20);
         cubit.stopStopwatch();
 
@@ -412,6 +414,7 @@ void main() {
         expect(set.durationS, 20);
         expect(set.done, isFalse);
         expect(cubit.state.invalidSet, first);
+        expect(cubit.state.openSet, first);
         expect(cubit.state.stopwatch, isNull);
         await cubit.close();
       },

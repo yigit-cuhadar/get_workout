@@ -136,7 +136,7 @@ void main() {
       expect(find.text('By feel (default)'), findsOneWidget);
       await tester.tap(find.text('Effort question'));
       await tester.pumpAndSettle();
-      expect(find.text('Asked after each set you log.'), findsOneWidget);
+      expect(find.text("Asked after an exercise's last set."), findsOneWidget);
       expect(find.text('0, 1, 2, 3 or 4+ reps left'), findsOneWidget);
       // Off first, then the scales.
       final labels = tester

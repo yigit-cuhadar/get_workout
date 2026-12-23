@@ -70,7 +70,9 @@ class Rest extends Equatable {
 }
 
 /// Whether [before] and [after] have the same exercises in the same order
-/// with as many sets each, so a set's place means the same set in both.
+/// with as many sets each, warm-ups in the same places, so a set's place
+/// means the same set in both: one retyped to or from a warm-up moves the
+/// others without a change of their number.
 bool sameShape(Workout before, Workout after) {
   final old = before.exercises;
   final now = after.exercises;
@@ -79,6 +81,9 @@ bool sameShape(Workout before, Workout after) {
     if (old[i].exerciseId != now[i].exerciseId ||
         old[i].sets.length != now[i].sets.length) {
       return false;
+    }
+    for (var j = 0; j < now[i].sets.length; j++) {
+      if (old[i].sets[j].isWarmup != now[i].sets[j].isWarmup) return false;
     }
   }
   return true;
@@ -207,6 +212,11 @@ int groupRounds(List<WorkoutExercise> exercises, int index) {
   }
   return rounds;
 }
+
+/// The position of [exercise]'s set in [round] of its superset or circuit,
+/// from 0; null once it has none left.
+int? workingSet(WorkoutExercise exercise, int round) =>
+    _working(exercise).elementAtOrNull(round);
 
 /// The positions of [exercise]'s working (non-warm-up) sets.
 List<int> _working(WorkoutExercise exercise) => [

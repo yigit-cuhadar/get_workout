@@ -4,6 +4,7 @@ import '../../../core/grouping.dart' as grouping;
 import '../../exercises/domain/exercise.dart';
 import '../../exercises/domain/exercise_queries.dart';
 import '../../exercises/domain/vocabulary.dart';
+import '../../programs/domain/program.dart';
 import '../../settings/domain/retyped_weights.dart';
 import '../../settings/domain/user_settings.dart';
 import '../domain/effort.dart';
@@ -508,6 +509,123 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
 
   void setDropReps(SetRef ref, int drop, String text) =>
       _editDrop(ref, drop, (d) => d.copyWith(reps: () => _whole(text)));
+
+  /// The set being typed in, as it was when that began.
+  (SetRef, WorkoutSet)? _typedFrom;
+
+  /// The typing in a box of set [ref] begins; see [typeWeight].
+  void typingStarted(SetRef ref) => _typedFrom = hasSet(ref)
+      ? (ref, state.workout!.exercises[ref.exercise].sets[ref.set])
+      : null;
+
+  /// The weight box of set [ref], or of its [drop], was typed to [value] in
+  /// [unit], null once empty. Typing never unticks a done set: while the box
+  /// is empty or holds a weight it could not have been done with, it has the
+  /// one from before the typing, not a part of what was typed since.
+  void typeWeight(SetRef ref, double? value, WeightUnit unit, {int? drop}) {
+    final kg = value == null ? null : unit.toKg(value);
+    final text = value?.toStringAsFixed(2) ?? '';
+    _type(
+      ref,
+      drop,
+      empty: kg == null,
+      onSet: (set) => set.copyWith(weightKg: () => kg),
+      onDrop: (drop) => drop.copyWith(weightKg: () => kg),
+      store: () => drop == null
+          ? setWeight(ref, text, unit)
+          : setDropWeight(ref, drop, text, unit),
+      setBack: (set, from) => set.copyWith(weightKg: () => from.weightKg),
+      dropBack: (drop, from) => drop.copyWith(weightKg: () => from.weightKg),
+    );
+  }
+
+  /// As [typeWeight], the reps or, of a timed set, the seconds.
+  void typeCount(SetRef ref, int? value, {int? drop}) {
+    final exercise = state.workout?.exercises.elementAtOrNull(ref.exercise);
+    final timed = exercise?.loggingType.isDurationBased ?? false;
+    final text = '${value ?? ''}';
+    _type(
+      ref,
+      drop,
+      empty: value == null,
+      onSet: (set) => timed
+          ? set.copyWith(durationS: () => value)
+          : set.copyWith(reps: () => value),
+      onDrop: (drop) => drop.copyWith(reps: () => value),
+      store: () => drop != null
+          ? setDropReps(ref, drop, text)
+          : timed
+          ? setDuration(ref, text)
+          : setReps(ref, text),
+      setBack: (set, from) =>
+          set.copyWith(reps: () => from.reps, durationS: () => from.durationS),
+      dropBack: (drop, from) => drop.copyWith(reps: () => from.reps),
+    );
+  }
+
+  void _type(
+    SetRef ref,
+    int? drop, {
+    required bool empty,
+    required WorkoutSet Function(WorkoutSet set) onSet,
+    required Drop Function(Drop drop) onDrop,
+    required void Function() store,
+    required WorkoutSet Function(WorkoutSet set, WorkoutSet from) setBack,
+    required Drop Function(Drop drop, Drop from) dropBack,
+  }) {
+    if (!hasSet(ref)) return;
+    if (_takesTyped(ref, drop, empty: empty, onSet: onSet, onDrop: onDrop)) {
+      return store();
+    }
+    if (_typedFrom case (final typed, final from)
+        when typed == ref && from.done) {
+      if (drop == null) {
+        _editSet(ref, (set, _) => setBack(set, from));
+      } else if (from.drops.elementAtOrNull(drop) case final before?) {
+        _editDrop(ref, drop, (d) => dropBack(d, before));
+      }
+    }
+  }
+
+  bool _takesTyped(
+    SetRef ref,
+    int? drop, {
+    required bool empty,
+    required WorkoutSet Function(WorkoutSet set) onSet,
+    required Drop Function(Drop drop) onDrop,
+  }) {
+    final exercise = state.workout!.exercises[ref.exercise];
+    final set = exercise.sets[ref.set];
+    if (!set.done) return true;
+    if (empty) return false;
+    final typed = drop == null
+        ? onSet(set)
+        : set.copyWith(
+            drops: [
+              for (final (i, d) in set.drops.indexed) i == drop ? onDrop(d) : d,
+            ],
+          );
+    return validateSet(typed, exercise.loggingType).isEmpty;
+  }
+
+  /// As [stepWeight], of a drop, which has no suggestion.
+  void stepDropWeight(SetRef ref, int drop, int steps, WeightUnit unit) =>
+      _editDrop(
+        ref,
+        drop,
+        (d) => d.copyWith(
+          weightKg: () => steppedWeightKg(d.weightKg, null, steps, unit),
+        ),
+      );
+
+  /// As [stepReps], of a drop.
+  void stepDropReps(SetRef ref, int drop, int steps) => _editDrop(
+    ref,
+    drop,
+    (d) => d.copyWith(
+      reps: () => steppedCount(d.reps, null, steps, WorkoutLimits.maxReps),
+    ),
+  );
 
   /// Whether the workout has the set [ref].
   bool hasSet(SetRef ref) =>

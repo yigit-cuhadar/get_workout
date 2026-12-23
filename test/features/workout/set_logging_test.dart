@@ -189,6 +189,18 @@ void main() {
     expect(lastTimeSet(today, 3, last), isNull);
   });
 
+  test('filledSet takes only what is empty and the type records', () {
+    const suggestion = (weightKg: 80.0, reps: 8, durationS: 30);
+    expect(
+      filledSet(const WorkoutSet(reps: 6), LoggingType.weightReps, suggestion),
+      const WorkoutSet(weightKg: 80, reps: 6),
+    );
+    expect(
+      filledSet(const WorkoutSet(), LoggingType.duration, suggestion),
+      const WorkoutSet(durationS: 30),
+    );
+  });
+
   group('completeSet', () {
     const hint = (weightKg: 60.0, reps: 8, durationS: 30);
 

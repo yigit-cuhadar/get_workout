@@ -118,10 +118,12 @@ class ProgressionAutofilled extends StatelessWidget {
 class ProgressionLocked extends StatelessWidget {
   const ProgressionLocked({
     super.key,
+    required this.title,
     required this.onSeePremium,
     required this.onClose,
   });
 
+  final String title;
   final VoidCallback onSeePremium;
   final VoidCallback onClose;
 
@@ -147,7 +149,7 @@ class ProgressionLocked extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
-                      l10n.progressionLockedTitle,
+                      title,
                       style: text.labelLarge!.copyWith(color: colors.ink),
                     ),
                     ForgeTag(l10n.cataloguePremium, kind: ForgeTagKind.premium),
