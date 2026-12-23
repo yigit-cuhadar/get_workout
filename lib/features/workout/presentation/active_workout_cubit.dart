@@ -73,9 +73,6 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     this.dayUpdated = false,
     this.picked,
     this.asking = const [],
-    this.panelAsks = false,
-    this.askingWithRest = false,
-    this.entryWaitsForRest = false,
     this.doneSetPicked = false,
     this.warmupsAdded = false,
     this.weightUnit,
@@ -147,16 +144,6 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
   final SetSelection? picked;
   @override
   final List<int> asking;
-  @override
-  final bool panelAsks;
-  @override
-  final bool askingWithRest;
-
-  /// The last tick started the rest and left a set to do, so that set's
-  /// values wait until the rest is over (see [workoutPanel]): while it
-  /// runs, the panel shows the rest. Picking a set or adding one shows it
-  /// at once.
-  final bool entryWaitsForRest;
 
   /// A set was picked while every set was done, so the panel shows it
   /// instead of offering to finish (see [workoutPanel]); until a set is
@@ -276,9 +263,6 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     bool? dayUpdated,
     SetSelection? Function()? picked,
     List<int>? asking,
-    bool? panelAsks,
-    bool? askingWithRest,
-    bool? entryWaitsForRest,
     bool? doneSetPicked,
     bool? warmupsAdded,
     WeightUnit? Function()? weightUnit,
@@ -310,9 +294,6 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     dayUpdated: dayUpdated ?? this.dayUpdated,
     picked: picked != null ? picked() : this.picked,
     asking: asking ?? this.asking,
-    panelAsks: panelAsks ?? this.panelAsks,
-    askingWithRest: askingWithRest ?? this.askingWithRest,
-    entryWaitsForRest: entryWaitsForRest ?? this.entryWaitsForRest,
     doneSetPicked: doneSetPicked ?? this.doneSetPicked,
     warmupsAdded: warmupsAdded ?? this.warmupsAdded,
     weightUnit: weightUnit != null ? weightUnit() : this.weightUnit,
@@ -345,9 +326,6 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
     dayUpdated,
     picked,
     asking,
-    panelAsks,
-    askingWithRest,
-    entryWaitsForRest,
     doneSetPicked,
     warmupsAdded,
     weightUnit,
@@ -736,17 +714,10 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
 
   /// The workout page opened, anew after it was left: it goes on where the
   /// user left it, as what they picked stays (kept on the device, so also
-  /// after a relaunch). The set bar's question goes when its tick started no
-  /// rest.
+  /// after a relaunch).
   void pageOpened() {
-    final dropsQuestion = state.panelAsks && !state.askingWithRest;
-    if (state.invalidSet == null && !dropsQuestion) return;
-    emit(
-      state.copyWith(
-        invalidSet: () => null,
-        panelAsks: dropsQuestion ? false : null,
-      ),
-    );
+    if (state.invalidSet == null) return;
+    emit(state.copyWith(invalidSet: () => null));
   }
 
   /// Ends the open workout when the user leaves it while it is empty; one
@@ -844,9 +815,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
           goalS: exercise.goal?.durationS,
         ),
         rest: () => null,
-        panelAsks: false,
         invalidSet: () => null,
-        entryWaitsForRest: false,
       ),
     );
     _keep();
@@ -1295,24 +1264,10 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     if (!canEdit || workout == null) return;
     final changed = change(workout);
     if (changed == workout) return;
-    final (rest, started) = _restAfterEdit(
-      workout,
-      changed,
-      movesSets: movesSets,
-    );
+    final rest = _restAfterEdit(workout, changed, movesSets: movesSets);
     // By position, so sets that moved would compare as ticked.
     final ticked = !movesSets && newlyDone(workout, changed) != null;
     if (ticked) _noteTick();
-    final (:asking, :renewed) = _asksEffort
-        ? effortAsked(workout, changed, state.asking, movedTo: movedTo)
-        : (asking: const <int>[], renewed: false);
-    final panelAsks =
-        unratedSet(changed, asking) != null &&
-        (ticked
-            ? renewed
-            : state.panelAsks &&
-                  !movesSets &&
-                  changed.doneSetCount == workout.doneSetCount);
     _emitWorkout(
       changed,
       status: WorkoutStatus.active,
@@ -1320,12 +1275,9 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       stopwatch: () =>
           state.stopwatch?.followEdit(changed, movesSets: movesSets),
       picked: select == null ? state.picked : select(changed),
-      asking: asking,
-      panelAsks: panelAsks,
-      askingWithRest: panelAsks && (ticked ? started : state.askingWithRest),
-      entryWaitsForRest: started
-          ? nextSet(changed, null) != null
-          : rest != null && state.entryWaitsForRest,
+      asking: _asksEffort
+          ? effortAsked(workout, changed, state.asking, movedTo: movedTo)
+          : const [],
       doneSetPicked: state.doneSetPicked && !changed.hasUndoneSets && !ticked,
     );
     _keep();
@@ -1343,8 +1295,7 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     }
   }
 
-  /// A new pick drops the message of a set that could not be ticked and
-  /// shows the picked set even while resting or asked an effort. It is
+  /// A new pick drops the message of a set that could not be ticked. It is
   /// kept, so the workout opens on it again.
   @override
   void emitPicked(SetSelection? picked) {
@@ -1352,22 +1303,11 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
       state.copyWith(
         picked: () => picked,
         invalidSet: () => null,
-        panelAsks: false,
-        entryWaitsForRest: false,
         doneSetPicked:
             picked != null && !(state.workout?.hasUndoneSets ?? true),
       ),
     );
     _keep();
-  }
-
-  /// The set added is shown even while resting.
-  @override
-  void addSet(int index, SetType type) {
-    super.addSet(index, type);
-    if (state.entryWaitsForRest) {
-      emit(state.copyWith(entryWaitsForRest: false));
-    }
   }
 
   bool get _asksEffort => _settingsCubit.state.settings.askEffort;
@@ -1578,13 +1518,12 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     return true;
   }
 
-  /// The rest once an edit made [after] of [before], and whether the edit
-  /// started it: a set ticked done starts the rest [restAfterTick] gives,
-  /// replacing the running one, and the last set to do ends the running
-  /// one; otherwise the running one goes on, ends
-  /// when the set that started it is no longer done, or forgets that set
-  /// when the edit [movesSets] (see [Rest.followEdit]).
-  (Rest?, bool) _restAfterEdit(
+  /// The rest once an edit made [after] of [before]: a set ticked done
+  /// starts the rest [restAfterTick] gives, replacing the running one, and
+  /// the last set to do ends the running one; otherwise the running one goes
+  /// on, ends when the set that started it is no longer done, or forgets
+  /// that set when the edit [movesSets] (see [Rest.followEdit]).
+  Rest? _restAfterEdit(
     Workout before,
     Workout after, {
     required bool movesSets,
@@ -1599,12 +1538,12 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
         exerciseRestS: (id) => catalogue[id]?.defaultRestS,
       );
       if (duration != null) {
-        return (Rest(endsAt: _clock().add(duration), after: ticked), true);
+        return Rest(endsAt: _clock().add(duration), after: ticked);
       }
       // The last set to do: nothing is left to rest for.
-      if (!after.hasUndoneSets) return (null, false);
+      if (!after.hasUndoneSets) return null;
     }
-    return (state.rest?.followEdit(after, movesSets: movesSets), false);
+    return state.rest?.followEdit(after, movesSets: movesSets);
   }
 
   /// [picked] is null, the next set to do, for a workout that did not
@@ -1616,9 +1555,6 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
     SetStopwatch? Function()? stopwatch,
     SetSelection? picked,
     List<int> asking = const [],
-    bool panelAsks = false,
-    bool askingWithRest = false,
-    bool entryWaitsForRest = false,
     bool doneSetPicked = false,
     bool? warmupsAdded,
     ProgressionChoices? choices,
@@ -1633,9 +1569,6 @@ class ActiveWorkoutCubit extends Cubit<ActiveWorkoutState>
         invalidSet: () => null,
         picked: () => picked,
         asking: asking,
-        panelAsks: panelAsks,
-        askingWithRest: askingWithRest,
-        entryWaitsForRest: entryWaitsForRest,
         doneSetPicked: doneSetPicked,
         warmupsAdded: warmupsAdded,
       ),

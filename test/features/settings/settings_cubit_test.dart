@@ -60,7 +60,7 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(defaults);
-    registerFallbackValue(Tip.effort);
+    registerFallbackValue(Tip.autoWarmups);
   });
 
   setUp(() {
@@ -544,17 +544,20 @@ void main() {
       await pumpEventQueue();
       // Nothing known yet: no write over what is stored.
       await cubit.tipSeen(Tip.setTypes);
-      stored['u1']!.add(defaults.copyWith(seenTips: {Tip.effort}));
+      stored['u1']!.add(defaults.copyWith(seenTips: {Tip.autoWarmups}));
       await pumpEventQueue();
-      await cubit.tipSeen(Tip.effort);
+      await cubit.tipSeen(Tip.autoWarmups);
       await cubit.tipSeen(Tip.setTypes);
     },
     expect: () => [
-      SettingsState(defaults.copyWith(seenTips: {Tip.effort}), loaded: true),
+      SettingsState(
+        defaults.copyWith(seenTips: {Tip.autoWarmups}),
+        loaded: true,
+      ),
     ],
     verify: (_) {
       verify(() => settings.markTipSeen('u1', Tip.setTypes)).called(1);
-      verifyNever(() => settings.markTipSeen('u1', Tip.effort));
+      verifyNever(() => settings.markTipSeen('u1', Tip.autoWarmups));
       verifyNever(
         () => settings.saveSettings(any(), any(), from: any(named: 'from')),
       );

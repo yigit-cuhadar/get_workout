@@ -300,8 +300,8 @@ extension WorkoutText on AppLocalizations {
   /// What the rest bar says of [next], the set after the rest that followed
   /// [after]: `Next: set 4`, in a superset or circuit going on `Next: round
   /// 2`, of another exercise, or when the card of [open] is another one, its
-  /// name; and under it its [values], entered or
-  /// else suggested, `85 kg × 7`, led by its place in a group.
+  /// name; and under it its [values], entered or else suggested, `85 kg ×
+  /// 7`, led by its place in a group.
   ({String title, String values}) restBarText(
     Workout workout,
     SetRef? next,
@@ -408,13 +408,6 @@ extension WorkoutText on AppLocalizations {
     SetType.drop => workoutSetDrop,
   };
 
-  /// What a set of [type] is, in one line.
-  String setTypeHint(SetType type) => switch (type) {
-    SetType.normal => workoutSetNormalHint,
-    SetType.warmup => workoutSetWarmupHint,
-    SetType.drop => workoutSetDropHint,
-  };
-
   /// What [step] of [scale] means in one line, e.g. `1 rep left`; the
   /// scale's easiest step stands for that many reps left or more.
   String effortStepMeaning(EffortStep step, EffortScale scale) {
@@ -476,61 +469,6 @@ extension WorkoutText on AppLocalizations {
     return toBeginningOfSentenceCase(place, localeName);
   }
 
-  /// The open card's last time: its date and best working set
-  /// ([bestSet]) in [unit], e.g. `Last time: Fri, Nov 6 · 82.5 kg × 6`.
-  String lastSessionText(LastSession last, LoggingType type, WeightUnit unit) {
-    final best = bestSet(last.sets, type);
-    final date = DateFormat.MMMEd(localeName).format(last.date);
-    return best == null
-        ? workoutLastTime(date)
-        : workoutLastTimeBest(date, setWithUnitText(best, type, unit));
-  }
-
-  /// The rest panel's line on what comes after the rest, [next] of
-  /// [workout] when one is left: `next: set 4 · 82.5 × 8` with its
-  /// [values] (none while unknown), the exercise named instead of the set
-  /// when it is not [after]'s; `All sets done` otherwise.
-  String restPanelNextText(
-    Workout workout,
-    SetRef? next,
-    SetRef? after,
-    SetValues values,
-    WeightUnit unit,
-  ) {
-    if (next == null) return restPanelAllSetsDone;
-    final exercise = workout.exercises[next.exercise];
-    final set = exercise.sets[next.set];
-    final number = exercise.sets
-        .take(next.set + 1)
-        .where((s) => !s.isWarmup)
-        .length;
-    final what = next.exercise != after?.exercise || set.isWarmup
-        ? exercise.name
-        : set.type == SetType.drop
-        ? effortAskDropSetName(number)
-        : effortAskSetName(number);
-    final shown = setText(
-      WorkoutSet(
-        weightKg: values.weightKg,
-        reps: values.reps,
-        durationS: values.durationS,
-      ),
-      exercise.loggingType,
-      unit,
-    );
-    return restPanelNext(shown.isEmpty ? what : '$what$partSeparator$shown');
-  }
-
-  /// Set [index] of [exercise] by its kind and number among the working
-  /// sets, e.g. `Set 2`, `Drop set 3`.
-  String ratedSetName(WorkoutExercise exercise, int index) {
-    final sets = exercise.sets;
-    final number = sets.take(index + 1).where((s) => !s.isWarmup).length;
-    return sets[index].type == SetType.drop
-        ? effortDropSetName(number)
-        : effortSetName(number);
-  }
-
   /// The effort question about set [index] of [exercise] just done, e.g.
   /// `How hard was set 3?`, `RPE of drop set 2?`.
   String effortAskTitle(
@@ -549,76 +487,6 @@ extension WorkoutText on AppLocalizations {
       EffortScale.rpe => effortRpeTitle,
     };
   }
-
-  /// What the effort row of [scale] asks about selected done set [index]
-  /// of [exercise], e.g. `Set 1 · how hard was it?`.
-  String effortRowQuestion(
-    EffortScale scale,
-    WorkoutExercise exercise,
-    int index,
-  ) {
-    final set = ratedSetName(exercise, index);
-    return switch (scale) {
-      EffortScale.byFeel => effortRowFeel(set),
-      EffortScale.rir => effortRowRir(set),
-      EffortScale.rpe => effortRowRpe(set),
-    };
-  }
-
-  /// What set [asked] of [workout] just did, under its effort question,
-  /// in [unit]: `80 kg × 8`, its exercise first when it is not the
-  /// [selected] one.
-  String effortAskValues(
-    Workout workout,
-    SetRef asked,
-    SetSelection? selected,
-    WeightUnit unit,
-  ) {
-    final exercise = workout.exercises[asked.exercise];
-    final values = setWithUnitText(
-      exercise.sets[asked.set],
-      exercise.loggingType,
-      unit,
-    );
-    return selected?.exercise == asked.exercise
-        ? values
-        : effortAskValuesOf(exercise.name, values);
-  }
-
-  /// The effort question of [scale] asked while no rest runs, under the
-  /// set it is about ([effortDoneValues]), e.g. `How hard was it?`.
-  String effortQuestionText(EffortScale scale) => switch (scale) {
-    EffortScale.byFeel => effortQuestionFeel,
-    EffortScale.rir => effortRirTitle,
-    EffortScale.rpe => effortRpeTitle,
-  };
-
-  /// Set [asked] of [workout] as done, over the effort question asked
-  /// while no rest runs, in [unit]: `Set 1 done · 82.5 kg × 8`, its
-  /// exercise first when it is not the [selected] one.
-  String effortDoneValues(
-    Workout workout,
-    SetRef asked,
-    SetSelection? selected,
-    WeightUnit unit,
-  ) {
-    final exercise = workout.exercises[asked.exercise];
-    final done = effortQuestionDone(
-      ratedSetName(exercise, asked.set),
-      setWithUnitText(exercise.sets[asked.set], exercise.loggingType, unit),
-    );
-    return selected?.exercise == asked.exercise
-        ? done
-        : effortAskValuesOf(exercise.name, done);
-  }
-
-  /// The progress of [exercise] in working sets, e.g. `Squat · 1/3`, as
-  /// "of N" counts them everywhere.
-  String exerciseProgress(WorkoutExercise exercise) => workoutExerciseProgress(
-    exercise.name,
-    workingSets(exercise.sets).length,
-    exercise.sets.where((s) => !s.isWarmup).length,
-  );
 
   /// [step] as a choice of [scale] shows it: `Easy`, `4` (RIR), `RPE 7`,
   /// `RPE 6 or less`, `Failed`.
@@ -716,29 +584,6 @@ extension WorkoutText on AppLocalizations {
     return rest == 0 ? workoutHours(hours) : workoutHoursMinutes(hours, rest);
   }
 
-  /// The header of the set table of an exercise of [type]: set, the values
-  /// [setValues] gives, then effort.
-  List<String> setColumns(LoggingType type, WeightUnit unit) => [
-    historySet,
-    if (type.logsWeight) weightLabel(type, unit),
-    if (type.logsReps) workoutReps,
-    if (type.isDurationBased) historyTime,
-    historyEffort,
-  ];
-
-  /// [set] in the value columns of [setColumns]: the weight in [unit]
-  /// without the unit (none when there is none or it is 0, as [setText]),
-  /// reps or time.
-  List<String> setValues(WorkoutSet set, LoggingType type, WeightUnit unit) {
-    final kg = set.weightKg;
-    final seconds = set.durationS;
-    return [
-      if (type.logsWeight) kg == null || kg == 0 ? '' : weightField(kg, unit),
-      if (type.logsReps) '${set.reps ?? ''}',
-      if (type.isDurationBased) seconds == null ? '' : programSeconds(seconds),
-    ];
-  }
-
   /// Today's target of an exercise of [type], e.g. `Today: 85 kg × 6–8`,
   /// `Today: 9 reps` or `Today: 50 s`.
   String progressionTodayText(
@@ -777,9 +622,6 @@ extension WorkoutText on AppLocalizations {
     ProgressionReason.addBodyweightRep => progressionReasonAddBodyweightRep,
     ProgressionReason.repeatLast => progressionReasonRepeatLast,
   };
-
-  String lastTimeText(DateTime date) =>
-      workoutLastTime(DateFormat.MMMEd(localeName).format(date));
 }
 
 /// Exercise [index] of a superset or circuit by its group and place in it,

@@ -256,9 +256,8 @@ until dismissed.
 
 ## Explanations for beginners
 
-Each set type has a one-line description in the add-set sheet and the bubble's
-long-press menu. The set bar, the lock screen and the rest notification name
-the kind of set in words (warm-up 1 of 2, drop set 2 of 3). A help button by
+Each set type has a one-line description in the add-set sheet. The lock screen
+and the rest notification name the kind of set in words (warm-up 1 of 2, drop set 2 of 3). A help button by
 the effort question opens one sheet on effort and set types: when the app does
 something new with effort or warm-ups, update it.
 

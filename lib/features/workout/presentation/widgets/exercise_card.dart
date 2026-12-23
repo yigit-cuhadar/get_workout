@@ -9,7 +9,7 @@ enum ExerciseCardForm {
   collapsed,
 
   /// One card at a time: grown, with its goal, last time and note and the
-  /// set bubbles or the card's rows, in an accent border.
+  /// card's rows, in an accent border.
   open,
 
   /// While the cards are reordered: each exercise on one short line.
@@ -17,21 +17,6 @@ enum ExerciseCardForm {
 
   /// The card being dragged: its lines, lifted with a shadow.
   lifted,
-}
-
-/// The [SetBubble]s of an exercise in an open card: its [warmups], then its
-/// [working] sets in order (one per round in a superset or circuit), then
-/// the [add] bubble.
-class ExerciseCardSets {
-  const ExerciseCardSets({
-    required this.warmups,
-    required this.working,
-    required this.add,
-  });
-
-  final List<Widget> warmups;
-  final List<Widget> working;
-  final Widget add;
 }
 
 /// One exercise of an [ExerciseCard].
@@ -46,7 +31,6 @@ class ExerciseCardItem {
     this.current = false,
     this.summary,
     this.details = const [],
-    this.sets,
     this.openAction,
     this.onTap,
   });
@@ -73,9 +57,6 @@ class ExerciseCardItem {
 
   /// Shown open: its goal, last time and note, a line each.
   final List<String> details;
-
-  /// Its bubbles, shown open.
-  final ExerciseCardSets? sets;
 
   /// Shown open, before its menu button.
   final Widget? openAction;
@@ -364,31 +345,6 @@ class ExerciseCard extends StatelessWidget {
                 ],
               ),
             ),
-          if (!grouped)
-            if (items.single.sets case final sets?)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Gap.md),
-                child: Wrap(
-                  spacing: Gap.sm,
-                  runSpacing: Gap.sm,
-                  children: [...sets.warmups, ...sets.working, sets.add],
-                ),
-              ),
-          if (grouped && items.every((item) => item.sets != null))
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                20,
-                Gap.xs,
-                Gap.md,
-                0,
-              ),
-              clipBehavior: Clip.none,
-              child: _RoundGrid(
-                letters: [for (final item in items) item.letter ?? ''],
-                sets: [for (final item in items) item.sets!],
-              ),
-            ),
           ?rows,
           if (effort case final effort?)
             Container(
@@ -488,7 +444,6 @@ class _Bar extends StatelessWidget {
   }
 }
 
-/// An exercise's place in its group, e.g. `A1`, in a sunken circle.
 /// Every set done: a check in an accent circle.
 class _DoneCheck extends StatelessWidget {
   const _DoneCheck();
@@ -523,103 +478,4 @@ class _Options extends StatelessWidget {
     label: label,
     onPressed: () => item.onOptions(context),
   );
-}
-
-/// The bubbles of an open superset or circuit: a row per exercise led by
-/// its letter, its warm-ups first, then a column per round whose bubbles
-/// are joined on a surface-sunken capsule, then its add bubble.
-class _RoundGrid extends StatelessWidget {
-  const _RoundGrid({required this.letters, required this.sets});
-
-  final List<String> letters;
-  final List<ExerciseCardSets> sets;
-
-  static const double _labelWidth = 22;
-  static const double _columnGap = 12;
-  static const double _capsuleMargin = 4;
-
-  @override
-  Widget build(BuildContext context) {
-    final style = ForgeStyle.of(context);
-    final size = SetBubble.sizeOf(context);
-    final warmupSlots = sets.fold(
-      0,
-      (n, s) => s.warmups.length > n ? s.warmups.length : n,
-    );
-    final rounds = sets.fold(
-      0,
-      (n, s) => s.working.length > n ? s.working.length : n,
-    );
-    final columns = warmupSlots + rounds + 1;
-    double x(int column) =>
-        _labelWidth + _columnGap + column * (size + _columnGap);
-    double y(int row) => row * (size + Gap.sm);
-    final width = x(columns) - _columnGap;
-    final height = y(sets.length) - Gap.sm;
-    return SizedBox(
-      width: width,
-      height: height,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          for (var round = 0; round < rounds; round++)
-            if (_rowsWith(round) case (final first, final last))
-              PositionedDirectional(
-                start: x(warmupSlots + round) - _capsuleMargin,
-                top: y(first) - _capsuleMargin,
-                width: size + 2 * _capsuleMargin,
-                height: y(last) - y(first) + size + 2 * _capsuleMargin,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: style.colors.surfaceSunken,
-                    borderRadius: BorderRadius.circular(
-                      size / 2 + _capsuleMargin,
-                    ),
-                  ),
-                ),
-              ),
-          for (final (row, exercise) in sets.indexed) ...[
-            PositionedDirectional(
-              start: 0,
-              top: y(row),
-              width: _labelWidth,
-              height: size,
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  letters[row],
-                  style: style.data.copyWith(
-                    fontSize: 11,
-                    color: style.colors.inkMuted,
-                  ),
-                ),
-              ),
-            ),
-            for (final (slot, bubble) in exercise.warmups.indexed)
-              PositionedDirectional(start: x(slot), top: y(row), child: bubble),
-            for (final (round, bubble) in exercise.working.indexed)
-              PositionedDirectional(
-                start: x(warmupSlots + round),
-                top: y(row),
-                child: bubble,
-              ),
-            PositionedDirectional(
-              start: x(warmupSlots + rounds),
-              top: y(row),
-              child: exercise.add,
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  /// The first and last rows with a set in [round].
-  (int, int)? _rowsWith(int round) {
-    final rows = [
-      for (final (row, exercise) in sets.indexed)
-        if (round < exercise.working.length) row,
-    ];
-    return rows.isEmpty ? null : (rows.first, rows.last);
-  }
 }

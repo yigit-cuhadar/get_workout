@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import 'large_text.dart';
-import 'rest_panel.dart';
+import 'rest_track.dart';
 import 'row_button.dart';
 
 /// The rest shown while a value is typed: its [time] left and how much of

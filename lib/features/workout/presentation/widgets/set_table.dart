@@ -440,7 +440,6 @@ class _Row extends StatelessWidget {
           SetBubble(
             label: row.label,
             semanticLabel: row.label,
-            onTap: null,
             done: true,
             small: true,
           ),
@@ -621,7 +620,6 @@ class _EditRow extends StatelessWidget {
                       child: SetBubble(
                         label: row.label,
                         semanticLabel: row.label,
-                        onTap: null,
                         done: row.done,
                         small: true,
                       ),

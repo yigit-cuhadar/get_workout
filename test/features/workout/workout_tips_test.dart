@@ -3,12 +3,6 @@ import 'package:get_workout/features/settings/domain/user_settings.dart';
 import 'package:get_workout/features/workout/domain/workout_tips.dart';
 
 void main() {
-  test('effort: due until seen, once settings are known', () {
-    expect(effortTipDue(const {}), isTrue);
-    expect(effortTipDue(const {Tip.effort}), isFalse);
-    expect(effortTipDue(null), isFalse);
-  });
-
   test('set types: due until seen, once settings are known', () {
     expect(setTypesTipDue(const {}), isTrue);
     expect(setTypesTipDue(const {Tip.setTypes}), isFalse);

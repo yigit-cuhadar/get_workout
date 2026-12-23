@@ -29,7 +29,7 @@ void main() {
   bool? allowed;
   var redirectPaywall = false;
 
-  setUpAll(() => registerFallbackValue(Tip.effort));
+  setUpAll(() => registerFallbackValue(Tip.setTypes));
 
   setUp(() {
     paywallMoment = null;

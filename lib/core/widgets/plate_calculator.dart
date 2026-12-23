@@ -209,8 +209,8 @@ class PlateCalculator extends StatelessWidget {
 }
 
 /// One side of the bar with its [plates] (heaviest first), drawn as the
-/// calculator draws it but without the weights under the plates: the
-/// strip of the workout's set panel. Its height follows its width.
+/// calculator draws it but without the weights under the plates, for a
+/// set's options. Its height follows its width.
 class PlateBar extends StatelessWidget {
   const PlateBar({super.key, required this.plates});
 

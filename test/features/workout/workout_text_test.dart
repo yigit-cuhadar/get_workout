@@ -129,76 +129,6 @@ void main() {
     expect(l10n.effortText(const WorkoutSet(), EffortScale.rir), isNull);
   });
 
-  group('a stored workout\'s set table', () {
-    const kg = WeightUnit.kg;
-
-    test('has the columns of the exercise\'s logging type', () {
-      expect(l10n.setColumns(LoggingType.weightReps, kg), [
-        'Set',
-        'kg',
-        'Reps',
-        'Effort',
-      ]);
-      expect(l10n.setColumns(LoggingType.assistedBodyweight, WeightUnit.lb), [
-        'Set',
-        '−lb',
-        'Reps',
-        'Effort',
-      ]);
-      expect(l10n.setColumns(LoggingType.duration, kg), [
-        'Set',
-        'Time',
-        'Effort',
-      ]);
-      expect(l10n.setColumns(LoggingType.weightDuration, kg), [
-        'Set',
-        'kg',
-        'Time',
-        'Effort',
-      ]);
-    });
-
-    test('every row, a drop row too, fills every column', () {
-      for (final type in LoggingType.values) {
-        final columns = l10n.setColumns(type, kg).length;
-        expect(
-          l10n.setValues(const WorkoutSet(), type, kg).length + 2,
-          columns,
-        );
-        // Drop rows are built from a set of the drop's weight and reps.
-        expect(
-          l10n
-                  .setValues(const WorkoutSet(weightKg: 20, reps: 6), type, kg)
-                  .length +
-              2,
-          columns,
-        );
-      }
-    });
-
-    test('fills one value per column, leaving out a missing weight', () {
-      expect(l10n.setValues(lift(60, 8), LoggingType.weightReps, kg), [
-        '60',
-        '8',
-      ]);
-      expect(l10n.setValues(lift(0, 8), LoggingType.weightedBodyweight, kg), [
-        '',
-        '8',
-      ]);
-      expect(
-        l10n.setValues(
-          const WorkoutSet(weightKg: 20, durationS: 45),
-          LoggingType.weightDuration,
-          kg,
-        ),
-        ['20', '45 s'],
-      );
-      expect(l10n.setValues(const WorkoutSet(), LoggingType.duration, kg), [
-        '',
-      ]);
-    });
-  });
-
   group('sets as the set column numbers them', () {
     final bench = exercise('Bench Press', [
       lift(40, 10, type: SetType.warmup),
@@ -301,53 +231,13 @@ void main() {
       );
     });
 
-    test('the effort question and row name the set', () {
-      final w = workout('w', [
-        bench,
-        exercise('Squat', [lift(100, 5)]),
-      ]);
-      const selected = (exercise: 0, set: 3);
+    test('the effort question names the set', () {
       expect(
         l10n.effortAskTitle(EffortScale.byFeel, bench, 1),
         'How hard was set 1?',
       );
       expect(l10n.effortAskTitle(EffortScale.rpe, bench, 2), 'RPE');
       expect(l10n.effortAskTitle(EffortScale.rir, bench, 1), 'RIR');
-      expect(
-        l10n.effortAskValues(w, (exercise: 0, set: 1), selected, WeightUnit.kg),
-        '80 kg × 8',
-      );
-      expect(
-        l10n.effortAskValues(w, (exercise: 1, set: 0), selected, WeightUnit.kg),
-        'Squat · 100 kg × 5',
-      );
-      expect(
-        l10n.effortRowQuestion(EffortScale.rir, bench, 1),
-        'Set 1 · how many more reps could you have done?',
-      );
-      expect(
-        l10n.effortDoneValues(
-          w,
-          (exercise: 0, set: 1),
-          selected,
-          WeightUnit.kg,
-        ),
-        'Set 1 done · 80 kg × 8',
-      );
-      expect(
-        l10n.effortDoneValues(
-          w,
-          (exercise: 1, set: 0),
-          selected,
-          WeightUnit.kg,
-        ),
-        'Squat · Set 1 done · 100 kg × 5',
-      );
-      expect(l10n.effortQuestionText(EffortScale.rpe), 'RPE');
-    });
-
-    test('progress counts working sets only', () {
-      expect(l10n.exerciseProgress(bench), 'Bench Press · 2/3');
     });
 
     test('after a rest the next set is named as the set to do', () {
@@ -481,52 +371,6 @@ void main() {
       );
       expect(l10n.workoutShortName(day, [program]), 'Lower 1');
       expect(l10n.workoutShortName(day, const []), day.name);
-    });
-
-    test('last time shows the best working set', () {
-      final last = LastSession(
-        date: DateTime(2026, 11, 6),
-        workoutId: 'w0',
-        sets: [
-          lift(40, 8, type: SetType.warmup),
-          lift(80, 8),
-          lift(82.5, 6),
-          lift(82.5, 5),
-        ],
-      );
-      expect(
-        l10n.lastSessionText(last, LoggingType.weightReps, WeightUnit.kg),
-        'Last time: Fri, Nov 6 · 82.5 kg × 6',
-      );
-    });
-
-    test('the rest names the next set, or its exercise when it changes', () {
-      const values = (weightKg: 82.5, reps: 8, durationS: null);
-      const kg = WeightUnit.kg;
-      expect(
-        l10n.restPanelNextText(
-          w,
-          (exercise: 0, set: 1),
-          (exercise: 0, set: 0),
-          values,
-          kg,
-        ),
-        'next: set 2 · 82.5 × 8',
-      );
-      expect(
-        l10n.restPanelNextText(
-          w,
-          (exercise: 1, set: 0),
-          (exercise: 0, set: 1),
-          (weightKg: null, reps: null, durationS: null),
-          kg,
-        ),
-        'next: Squat',
-      );
-      expect(
-        l10n.restPanelNextText(w, null, null, values, kg),
-        'All sets done',
-      );
     });
   });
 

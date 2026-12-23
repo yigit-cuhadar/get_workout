@@ -79,7 +79,6 @@ class FirestoreSettingsRepository implements SettingsRepository {
     WarmupScope.firstPerMuscle: 'firstPerMuscle',
   };
   static const _tipCodes = {
-    Tip.effort: 'effort',
     Tip.setTypes: 'setTypes',
     Tip.autoWarmups: 'autoWarmups',
     Tip.muscleModel: 'muscleModel',
@@ -177,7 +176,6 @@ class FirestoreSettingsRepository implements SettingsRepository {
         _ => defaults.keepScreenOn,
       },
       platesInWorkout: map['platesInWorkout'] != false,
-      platesCollapsed: map['platesCollapsed'] == true,
       warmups: _warmups(map['warmups'], map['autoWarmups']),
       seenTips: _tips(map['seenTips']),
       stepGoal: _stepGoal(map['stepGoal']),
@@ -227,8 +225,8 @@ class FirestoreSettingsRepository implements SettingsRepository {
     mapper: mapFirebaseError,
   );
 
-  /// The progression mode, week start, language, the plates switch and
-  /// fold, bars, plates, tracked measurements and the Strength card's
+  /// The progression mode, week start, language, the plates switch,
+  /// bars, plates, tracked measurements and the Strength card's
   /// exercise are there only while chosen or customised: without them they
   /// read as the default. Seen tips are only ever added, by [markTipSeen].
   static Map<String, Object?> _toMap(UserSettings settings) => {
@@ -248,7 +246,6 @@ class FirestoreSettingsRepository implements SettingsRepository {
     },
     'keepScreenOn': settings.keepScreenOn,
     if (!settings.platesInWorkout) 'platesInWorkout': false,
-    if (settings.platesCollapsed) 'platesCollapsed': true,
     'warmups': {
       'scheme': _schemeCodes[settings.warmups.scheme],
       'custom': [

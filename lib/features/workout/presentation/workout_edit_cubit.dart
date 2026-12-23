@@ -82,12 +82,6 @@ class WorkoutEditState extends Equatable implements EditedWorkout {
   @override
   List<int> get asking => const [];
 
-  @override
-  bool get panelAsks => false;
-
-  @override
-  bool get askingWithRest => false;
-
   /// A stored workout has nothing to compare with, so no last time is shown.
   @override
   Map<String, ExerciseStats?> get stats => const {};

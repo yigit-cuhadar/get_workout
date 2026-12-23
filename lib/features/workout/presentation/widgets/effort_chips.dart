@@ -4,7 +4,7 @@ import 'dart:ui' show SemanticsRole;
 import 'package:forge_ui/forge_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'effort_question.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'large_text.dart';
 
 /// One answer of [EffortChips]: "Hard", meaning "1 left".
@@ -173,7 +173,7 @@ class EffortAsk extends StatelessWidget {
         Row(
           children: [
             Expanded(child: Text(question, style: text.labelLarge)),
-            EffortHelpButton(onPressed: onHelp),
+            _HelpButton(onPressed: onHelp),
           ],
         ),
         for (final (i, set) in sets.indexed) ...[
@@ -187,4 +187,18 @@ class EffortAsk extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The "?" opening the effort help.
+class _HelpButton extends StatelessWidget {
+  const _HelpButton({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => ForgeIconButton(
+    icon: ForgeIcons.help,
+    label: AppLocalizations.of(context).workoutHelp,
+    onPressed: onPressed,
+  );
 }

@@ -152,7 +152,6 @@ class SetTypeMenu extends StatelessWidget {
                             child: SetBubble(
                               label: type.bubble,
                               semanticLabel: type.bubble,
-                              onTap: null,
                               warmup: type.warmup,
                               small: true,
                             ),
@@ -219,7 +218,6 @@ class SetTypeList extends StatelessWidget {
                         child: SetBubble(
                           label: type.bubble,
                           semanticLabel: type.bubble,
-                          onTap: null,
                           warmup: type.warmup,
                           small: true,
                         ),
@@ -234,7 +232,6 @@ class SetTypeList extends StatelessWidget {
   }
 }
 
-/// The bubble a type would give the set, small and pending.
 class _MenuRoute extends PopupRoute<void> {
   _MenuRoute({
     required this.anchor,
@@ -362,7 +359,6 @@ class AddSetSheet extends StatelessWidget {
                         label: option.bubble,
                         semanticLabel: option.label,
                         warmup: option.warmup,
-                        onTap: null,
                       ),
                     ),
                     Expanded(

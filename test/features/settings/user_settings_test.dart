@@ -133,7 +133,6 @@ void main() {
         weekStart: WeekStart.monday,
         stepGoal: 6000,
         platesInWorkout: false,
-        platesCollapsed: true,
         strengthCardExerciseId: 'bench_press',
         customBarWeightKg: 15,
         customEzBarWeightKg: 8,
@@ -147,7 +146,6 @@ void main() {
           weekStart: WeekStart.monday,
           stepGoal: 6000,
           platesInWorkout: false,
-          platesCollapsed: true,
           strengthCardExerciseId: 'bench_press',
         ),
       );

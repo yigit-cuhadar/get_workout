@@ -19,7 +19,7 @@ SettingsCubit loadedSettings({Set<Tip> seenTips = const {}}) {
       loaded: true,
     ),
   );
-  registerFallbackValue(Tip.effort);
+  registerFallbackValue(Tip.setTypes);
   when(() => cubit.tipSeen(any())).thenAnswer((_) async {});
   return cubit;
 }

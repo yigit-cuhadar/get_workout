@@ -733,7 +733,6 @@ class _Bubble extends StatelessWidget {
     final bubble = SetBubble(
       label: label,
       semanticLabel: label,
-      onTap: null,
       small: true,
       done: done,
       selected: open && !done,

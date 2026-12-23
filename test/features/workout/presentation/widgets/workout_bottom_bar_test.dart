@@ -2,7 +2,7 @@ import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forge_ui/forge_ui.dart';
 import 'package:get_workout/app/theme.dart';
-import 'package:get_workout/features/workout/presentation/widgets/rest_panel.dart';
+import 'package:get_workout/features/workout/presentation/widgets/rest_track.dart';
 import 'package:get_workout/features/workout/presentation/widgets/workout_bottom_bar.dart';
 import 'package:material_ui/material_ui.dart';
 

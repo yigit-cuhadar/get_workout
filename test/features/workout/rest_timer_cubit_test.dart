@@ -237,53 +237,6 @@ void main() {
     return done;
   }
 
-  group('the workout panel', () {
-    WorkoutPanel panel({
-      bool asking = false,
-      bool waits = false,
-      bool allDone = false,
-      bool picked = false,
-      RestPhase phase = RestPhase.none,
-    }) => workoutPanel(
-      asking: asking,
-      entryWaitsForRest: waits,
-      allDone: allDone,
-      doneSetPicked: picked,
-      phase: phase,
-    );
-
-    test('asks the effort first', () {
-      expect(
-        panel(asking: true, waits: true, phase: RestPhase.running),
-        WorkoutPanel.question,
-      );
-    });
-
-    test('counts the rest a tick started down, then says it is over', () {
-      expect(panel(waits: true, phase: RestPhase.running), WorkoutPanel.rest);
-      expect(panel(waits: true, phase: RestPhase.over), WorkoutPanel.restOver);
-      expect(panel(waits: true), WorkoutPanel.entry);
-    });
-
-    test('shows a set picked during the rest with the rest above it', () {
-      // A relaunch leaves nothing waiting either.
-      expect(panel(phase: RestPhase.running), WorkoutPanel.entry);
-    });
-
-    test('offers to finish once every set is done, after the rest', () {
-      expect(panel(allDone: true, phase: RestPhase.running), WorkoutPanel.rest);
-      expect(
-        panel(allDone: true, phase: RestPhase.over),
-        WorkoutPanel.restOver,
-      );
-      expect(panel(allDone: true), WorkoutPanel.finish);
-    });
-
-    test('shows a done set picked once every set is done', () {
-      expect(panel(allDone: true, picked: true), WorkoutPanel.entry);
-    });
-  });
-
   group('countdown', () {
     test('counts down to the end, says it is over, then hides', () {
       run((async, cubit) {

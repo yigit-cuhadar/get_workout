@@ -296,17 +296,16 @@ void main() {
       await cubit.close();
     });
 
-    test('a tick asks nothing; a selected done set has its row', () async {
+    test('a tick asks nothing', () async {
       final cubit = await editing();
       expect(cubit.state.selection, (exercise: 0, set: 0));
-      expect(cubit.state.effortRowRef, (exercise: 0, set: 0));
       cubit
         ..addSet(0, SetType.normal)
         ..setReps((exercise: 0, set: 1), '5')
         ..setWeight((exercise: 0, set: 1), '100', WeightUnit.kg)
         ..toggleDone((exercise: 0, set: 1));
       expect(cubit.state.workout!.exercises[0].sets[1].done, isTrue);
-      expect(cubit.state.questionRef, isNull);
+      expect(cubit.state.asking, isEmpty);
       await cubit.close();
     });
 

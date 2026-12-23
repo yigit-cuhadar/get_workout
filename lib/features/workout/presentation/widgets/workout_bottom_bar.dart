@@ -4,7 +4,7 @@ import 'package:forge_ui/forge_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'large_text.dart';
-import 'rest_panel.dart';
+import 'rest_track.dart';
 
 /// The bar at the bottom of the workout page, over the list: the
 /// [progress] (0 to 1) of what counts as its top line, or a plain line,
