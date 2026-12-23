@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Na każdą stronę",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Twoimi talerzami nie da się uzyskać {target}. Pokazujemy {closest}; dodaj mniejsze talerze poniżej.",
-  "plateCalculatorCompact": "{weight} · na stronę {perSide}",
-  "plateCalculatorOnBar": "na gryfie {bar}",
   "onboardingQuestionBack": "Wstecz",
   "workoutHeaderProgress": "{name} · ćwiczenie {number} z {count}",
   "settingsProgression": "Progresja",

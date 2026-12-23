@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "แต่ละข้าง",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "แผ่นน้ำหนักของคุณทำ {target} ไม่ได้ จึงแสดง {closest} แทน เพิ่มแผ่นที่เล็กกว่าด้านล่าง",
-  "plateCalculatorCompact": "{weight} · ข้างละ {perSide}",
-  "plateCalculatorOnBar": "บนบาร์ {bar}",
   "onboardingQuestionBack": "ย้อนกลับ",
   "workoutHeaderProgress": "{name} · ท่าที่ {number} จาก {count}",
   "settingsProgression": "การเพิ่มความหนัก",

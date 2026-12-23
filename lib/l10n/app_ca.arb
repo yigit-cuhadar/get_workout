@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Cada costat",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Amb els teus discos no es pot fer {target}. Es mostra {closest}; afegeix discos més petits a sota.",
-  "plateCalculatorCompact": "{weight} · cada costat {perSide}",
-  "plateCalculatorOnBar": "en una barra de {bar}",
   "onboardingQuestionBack": "Enrere",
   "workoutHeaderProgress": "{name} · exercici {number} de {count}",
   "settingsProgression": "Progressió",

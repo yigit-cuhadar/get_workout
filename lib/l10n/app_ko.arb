@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "한쪽당",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "가진 원판으로는 목표 {target}에 맞출 수 없어요. 가장 가까운 값: {closest}. 아래에서 더 작은 원판을 추가하세요.",
-  "plateCalculatorCompact": "{weight} · 한쪽당 {perSide}",
-  "plateCalculatorOnBar": "{bar} 바 기준",
   "onboardingQuestionBack": "뒤로",
   "workoutHeaderProgress": "{name} · 운동 {number}/{count}",
   "settingsProgression": "점진적 과부하",

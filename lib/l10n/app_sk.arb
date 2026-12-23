@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Každá strana",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Z tvojich kotúčov nenaložíš {target}. Zobrazuje sa {closest}; nižšie pridaj menšie kotúče.",
-  "plateCalculatorCompact": "{weight} · na stranu {perSide}",
-  "plateCalculatorOnBar": "na tyči {bar}",
   "onboardingQuestionBack": "Späť",
   "workoutHeaderProgress": "{name} · cvik {number} z {count}",
   "settingsProgression": "Progresia",

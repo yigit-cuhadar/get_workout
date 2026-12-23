@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Per lato",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Con i tuoi dischi non puoi fare {target}. Mostro {closest}; aggiungi dischi più piccoli qui sotto.",
-  "plateCalculatorCompact": "{weight} · per lato {perSide}",
-  "plateCalculatorOnBar": "su un bilanciere da {bar}",
   "onboardingQuestionBack": "Indietro",
   "workoutHeaderProgress": "{name} · esercizio {number} di {count}",
   "settingsProgression": "Progressione",

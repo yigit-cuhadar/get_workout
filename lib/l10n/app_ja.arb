@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "片側",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "手持ちのプレートでは{target}にできません。{closest}を表示しています。下で小さいプレートを追加してください。",
-  "plateCalculatorCompact": "{weight}・片側{perSide}",
-  "plateCalculatorOnBar": "{bar}のバーで",
   "onboardingQuestionBack": "戻る",
   "workoutHeaderProgress": "{name}・種目 {number}/{count}",
   "settingsProgression": "プログレッション",

@@ -28,8 +28,6 @@ class PlateStack {
 /// with their count and the load on each side ([perSide]).
 /// [PlateCalculator.closest] is the card when the plates can't make the
 /// [target]: the [closest] load below it, why, and its plates.
-/// [PlateCalculator.compact] is the small box over the set panel: the
-/// [target], the load per side, the plates as tags and the [bar].
 /// Every plate is drawn in its own size and colour ([PlateLook]).
 class PlateCalculator extends StatelessWidget {
   const PlateCalculator({
@@ -38,8 +36,7 @@ class PlateCalculator extends StatelessWidget {
     required String this.bar,
     required this.plates,
     required String this.perSide,
-  }) : closest = null,
-       _compact = false;
+  }) : closest = null;
 
   const PlateCalculator.closest({
     super.key,
@@ -47,24 +44,13 @@ class PlateCalculator extends StatelessWidget {
     required String this.closest,
     required this.plates,
   }) : bar = null,
-       perSide = null,
-       _compact = false;
-
-  const PlateCalculator.compact({
-    super.key,
-    required this.target,
-    required String this.bar,
-    required this.plates,
-    required String this.perSide,
-  }) : closest = null,
-       _compact = true;
+       perSide = null;
 
   final String target;
   final String? bar;
   final List<PlateStack> plates;
   final String? perSide;
   final String? closest;
-  final bool _compact;
 
   @override
   Widget build(BuildContext context) {
@@ -72,41 +58,12 @@ class PlateCalculator extends StatelessWidget {
     final style = ForgeStyle.of(context);
     final colors = style.colors;
     final text = Theme.of(context).textTheme;
-    final caption = text.labelMedium!.copyWith(
-      fontWeight: FontWeight.w400,
-      color: colors.inkMuted,
-    );
     final big = style.dataLg.copyWith(
       fontSize: 24,
       height: 1.2,
       color: colors.ink,
     );
     final closest = this.closest;
-    if (_compact) {
-      return _Card(
-        padding: const EdgeInsets.all(14),
-        spacing: 6,
-        children: [
-          Text(
-            l10n.plateCalculatorCompact(target, perSide!),
-            style: text.bodySmall!.copyWith(
-              fontWeight: FontWeight.w700,
-              color: colors.ink,
-            ),
-          ),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              for (final plate in plates)
-                for (var i = 0; i < plate.count; i++) ForgeTag(plate.short),
-              Text(l10n.plateCalculatorOnBar(bar!), style: caption),
-            ],
-          ),
-        ],
-      );
-    }
     if (closest != null) {
       return _Card(
         padding: const EdgeInsets.fromLTRB(Gap.md, 14, Gap.md, Gap.md),

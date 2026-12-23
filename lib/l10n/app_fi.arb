@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Yhdelle puolelle",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Levyilläsi ei saa painoa {target}. Näytetään {closest}; lisää pienempiä levyjä alempana.",
-  "plateCalculatorCompact": "{weight} · {perSide} / puoli",
-  "plateCalculatorOnBar": "{bar} tangolla",
   "onboardingQuestionBack": "Takaisin",
   "workoutHeaderProgress": "{name} · liike {number}/{count}",
   "settingsProgression": "Progressio",

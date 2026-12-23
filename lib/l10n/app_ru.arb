@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "С каждой стороны",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Из твоих блинов не набрать {target}. Показано {closest}; добавь блины полегче ниже.",
-  "plateCalculatorCompact": "{weight} · на сторону {perSide}",
-  "plateCalculatorOnBar": "на грифе {bar}",
   "onboardingQuestionBack": "Назад",
   "workoutHeaderProgress": "{name} · упражнение {number} из {count}",
   "settingsProgression": "Прогрессия",

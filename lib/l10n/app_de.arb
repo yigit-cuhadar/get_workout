@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Pro Seite",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Mit deinen Scheiben geht {target} nicht. Angezeigt wird {closest}; füge unten kleinere Scheiben hinzu.",
-  "plateCalculatorCompact": "{weight} · pro Seite {perSide}",
-  "plateCalculatorOnBar": "auf einer {bar}-Stange",
   "onboardingQuestionBack": "Zurück",
   "workoutHeaderProgress": "{name} · Übung {number} von {count}",
   "settingsProgression": "Progression",

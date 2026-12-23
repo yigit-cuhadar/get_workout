@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Cada lado",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Suas anilhas não chegam a {target}. Mostrando {closest}; adicione anilhas menores abaixo.",
-  "plateCalculatorCompact": "{weight} · cada lado {perSide}",
-  "plateCalculatorOnBar": "em uma barra de {bar}",
   "onboardingQuestionBack": "Voltar",
   "workoutHeaderProgress": "{name} · exercício {number} de {count}",
   "settingsProgression": "Progressão",

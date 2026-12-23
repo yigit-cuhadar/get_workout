@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Mỗi bên",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Bánh tạ của bạn không ghép được {target}. Đang hiện {closest}; hãy thêm bánh tạ nhỏ hơn bên dưới.",
-  "plateCalculatorCompact": "{weight} · mỗi bên {perSide}",
-  "plateCalculatorOnBar": "trên đòn {bar}",
   "onboardingQuestionBack": "Quay lại",
   "workoutHeaderProgress": "{name} · bài {number}/{count}",
   "settingsProgression": "Tăng tiến",

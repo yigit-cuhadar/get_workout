@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Oldalanként",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "A tárcsáidból nem jön ki ennyi: {target}. A legközelebbi: {closest}; adj hozzá kisebb tárcsákat lent.",
-  "plateCalculatorCompact": "{weight} · oldalanként {perSide}",
-  "plateCalculatorOnBar": "{bar} súlyú rúdon",
   "onboardingQuestionBack": "Vissza",
   "workoutHeaderProgress": "{name} · gyakorlat: {number}/{count}",
   "settingsProgression": "Progresszió",

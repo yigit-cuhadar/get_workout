@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Chaque côté",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Tes disques ne permettent pas d'atteindre {target}. Affichage de {closest} ; ajoute des disques plus petits ci-dessous.",
-  "plateCalculatorCompact": "{weight} · chaque côté {perSide}",
-  "plateCalculatorOnBar": "sur une barre de {bar}",
   "onboardingQuestionBack": "Retour",
   "workoutHeaderProgress": "{name} · exercice {number} sur {count}",
   "settingsProgression": "Progression",

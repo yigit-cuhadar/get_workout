@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Setiap sisi",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Plat anda tidak dapat mencapai {target}. Memaparkan {closest}; tambah plat yang lebih kecil di bawah.",
-  "plateCalculatorCompact": "{weight} · setiap sisi {perSide}",
-  "plateCalculatorOnBar": "pada bar {bar}",
   "onboardingQuestionBack": "Kembali",
   "workoutHeaderProgress": "{name} · senaman {number} daripada {count}",
   "settingsProgression": "Progresi",

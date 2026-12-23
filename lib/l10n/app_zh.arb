@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "每側",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "你的槓片湊不到 {target}。目前顯示 {closest}；請在下方加入較小的槓片。",
-  "plateCalculatorCompact": "{weight} · 每側 {perSide}",
-  "plateCalculatorOnBar": "使用 {bar} 槓鈴",
   "onboardingQuestionBack": "返回",
   "workoutHeaderProgress": "{name} · 第 {number}/{count} 個動作",
   "settingsProgression": "漸進超負荷",

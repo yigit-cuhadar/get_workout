@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Po strani",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "S tvojim kolutima nije moguće postići {target}. Prikazano je {closest}; dolje dodaj manje kolute.",
-  "plateCalculatorCompact": "{weight} · po strani {perSide}",
-  "plateCalculatorOnBar": "na šipci {bar}",
   "onboardingQuestionBack": "Natrag",
   "workoutHeaderProgress": "{name} · vježba {number} od {count}",
   "settingsProgression": "Progresija",

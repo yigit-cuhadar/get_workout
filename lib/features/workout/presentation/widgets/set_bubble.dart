@@ -72,11 +72,7 @@ class SetBubble extends StatelessWidget {
         ? (colors.accent, 2.5)
         : (colors.lineStrong, 1.5);
     final labelStyle = style.data.copyWith(
-      fontSize: small
-          ? 11
-          : selected
-          ? 15
-          : 14,
+      fontSize: small ? 11 : 14,
       height: 1,
       fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
       color: done

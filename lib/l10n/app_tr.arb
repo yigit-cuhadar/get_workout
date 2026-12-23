@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Her yana",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Plakaların {target} değerini tutturamıyor. {closest} gösteriliyor; aşağıdan daha küçük plakalar ekle.",
-  "plateCalculatorCompact": "{weight} · her yana {perSide}",
-  "plateCalculatorOnBar": "{bar} bar üzerinde",
   "onboardingQuestionBack": "Geri",
   "workoutHeaderProgress": "{name} · egzersiz {number}/{count}",
   "settingsProgression": "İlerleme",

@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Hver side",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Skivene dine kan ikke gi {target}. Viser {closest}; legg til mindre skiver nedenfor.",
-  "plateCalculatorCompact": "{weight} · hver side {perSide}",
-  "plateCalculatorOnBar": "på en stang på {bar}",
   "onboardingQuestionBack": "Tilbake",
   "workoutHeaderProgress": "{name} · øvelse {number} av {count}",
   "settingsProgression": "Progresjon",

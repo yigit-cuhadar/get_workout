@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Cada lado",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Con tus discos no se llega a {target}. Se muestra {closest}; añade discos más pequeños abajo.",
-  "plateCalculatorCompact": "{weight} · cada lado {perSide}",
-  "plateCalculatorOnBar": "en una barra de {bar}",
   "onboardingQuestionBack": "Atrás",
   "workoutHeaderProgress": "{name} · ejercicio {number} de {count}",
   "settingsProgression": "Progresión",

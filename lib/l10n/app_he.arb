@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "בכל צד",
   "plateCalculatorCount": "⁦× {count}⁩",
   "plateCalculatorCannotMake": "הפלטות שלך לא מגיעות ל-{target}. מוצג {closest}; אפשר להוסיף פלטות קטנות יותר למטה.",
-  "plateCalculatorCompact": "{weight} · בכל צד {perSide}",
-  "plateCalculatorOnBar": "על מוט של {bar}",
   "onboardingQuestionBack": "חזרה",
   "workoutHeaderProgress": "⁨{name}⁩ · תרגיל {number} מתוך {count}",
   "settingsProgression": "התקדמות עומסים",

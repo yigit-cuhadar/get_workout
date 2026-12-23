@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Tiap sisi",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Piringanmu tidak bisa mencapai {target}. Ditampilkan {closest}; tambahkan piringan yang lebih kecil di bawah.",
-  "plateCalculatorCompact": "{weight} · tiap sisi {perSide}",
-  "plateCalculatorOnBar": "di bar {bar}",
   "onboardingQuestionBack": "Kembali",
   "workoutHeaderProgress": "{name} · gerakan {number} dari {count}",
   "settingsProgression": "Progresi",

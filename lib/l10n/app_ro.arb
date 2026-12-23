@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Pe fiecare parte",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Discurile tale nu pot face {target}. Arătăm {closest}; adaugă discuri mai mici mai jos.",
-  "plateCalculatorCompact": "{weight} · pe fiecare parte {perSide}",
-  "plateCalculatorOnBar": "pe o bară de {bar}",
   "onboardingQuestionBack": "Înapoi",
   "workoutHeaderProgress": "{name} · exercițiul {number} din {count}",
   "settingsProgression": "Progresie",

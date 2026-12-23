@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Varje sida",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Dina viktskivor räcker inte till {target}. Visar {closest}; lägg till mindre skivor nedan.",
-  "plateCalculatorCompact": "{weight} · varje sida {perSide}",
-  "plateCalculatorOnBar": "på en {bar}-stång",
   "onboardingQuestionBack": "Tillbaka",
   "workoutHeaderProgress": "{name} · övning {number} av {count}",
   "settingsProgression": "Progression",

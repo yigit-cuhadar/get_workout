@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "每侧",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "你的杠铃片凑不出 {target}。当前显示 {closest}；请在下方添加更小的杠铃片。",
-  "plateCalculatorCompact": "{weight} · 每侧 {perSide}",
-  "plateCalculatorOnBar": "装在 {bar} 的杠铃杆上",
   "onboardingQuestionBack": "返回",
   "workoutHeaderProgress": "{name} · 第 {number} / {count} 个动作",
   "settingsProgression": "渐进加重",

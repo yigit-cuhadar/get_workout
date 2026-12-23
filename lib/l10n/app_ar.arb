@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "كل جانب",
   "plateCalculatorCount": "⁦× {count}⁩",
   "plateCalculatorCannotMake": "لا يمكن لأقراصك الوصول إلى {target}. نعرض {closest}؛ أضف أقراصًا أصغر أدناه.",
-  "plateCalculatorCompact": "{weight} · كل جانب {perSide}",
-  "plateCalculatorOnBar": "على بار {bar}",
   "onboardingQuestionBack": "رجوع",
   "workoutHeaderProgress": "⁨{name}⁩ · التمرين {number} من {count}",
   "settingsProgression": "التدرج",

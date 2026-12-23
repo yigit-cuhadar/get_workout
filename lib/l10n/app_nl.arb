@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Per kant",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Met je schijven kom je niet op {target}. We tonen {closest}; voeg hieronder kleinere schijven toe.",
-  "plateCalculatorCompact": "{weight} · per kant {perSide}",
-  "plateCalculatorOnBar": "op een stang van {bar}",
   "onboardingQuestionBack": "Terug",
   "workoutHeaderProgress": "{name} · oefening {number} van {count}",
   "settingsProgression": "Progressie",

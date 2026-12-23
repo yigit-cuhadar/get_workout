@@ -145,9 +145,8 @@ class ActiveWorkoutState extends Equatable implements EditedWorkout {
   @override
   final List<int> asking;
 
-  /// A set was picked while every set was done, so the panel shows it
-  /// instead of offering to finish (see [workoutPanel]); until a set is
-  /// to do again or the app starts anew.
+  /// A set was picked while every set was done, so it is open
+  /// (see [openSet]); until a set is to do again or the app starts anew.
   final bool doneSetPicked;
 
   /// Warm-ups were added to this workout automatically, which its tip

@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "З кожного боку",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Твоїми дисками не набрати {target}. Показано {closest}; додай менші диски нижче.",
-  "plateCalculatorCompact": "{weight} · з кожного боку {perSide}",
-  "plateCalculatorOnBar": "на грифі {bar}",
   "onboardingQuestionBack": "Назад",
   "workoutHeaderProgress": "{name} · вправа {number} з {count}",
   "settingsProgression": "Прогресія",

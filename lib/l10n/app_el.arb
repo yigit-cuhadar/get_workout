@@ -1685,8 +1685,6 @@
   "plateCalculatorEachSide": "Κάθε πλευρά",
   "plateCalculatorCount": "× {count}",
   "plateCalculatorCannotMake": "Οι δίσκοι σου δεν δίνουν {target}. Εμφανίζεται {closest}. Πρόσθεσε μικρότερους δίσκους παρακάτω.",
-  "plateCalculatorCompact": "{weight} · κάθε πλευρά {perSide}",
-  "plateCalculatorOnBar": "σε μπάρα {bar}",
   "onboardingQuestionBack": "Πίσω",
   "workoutHeaderProgress": "{name} · άσκηση {number} από {count}",
   "settingsProgression": "Εξέλιξη φορτίου",
