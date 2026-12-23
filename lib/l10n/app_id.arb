@@ -2110,7 +2110,7 @@
   "workoutColumnLast": "Terakhir",
   "workoutColumnSeconds": "Detik",
   "workoutColumnReps": "Rep",
-  "workoutNotDone": "Batalkan",
+  "workoutNotDone": "Urungkan",
   "workoutLogShort": "Catat",
   "workoutLastValues": "terakhir {set}",
   "workoutLastOn": "terakhir {date}",

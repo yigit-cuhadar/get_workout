@@ -2121,7 +2121,7 @@
   "workoutAddSetOf": "הוספת סט ⁨{exercise}⁩",
   "workoutNoteLine": "הערה: ⁨{note}⁩",
   "workoutValueSuggested": "{value}, הצעה",
-  "effortLeft": "נשארו {count}",
+  "effortLeft": "עוד {count}",
   "effortMissed": "לא הושלם",
   "restBarNext": "הבא: {set}"
 }

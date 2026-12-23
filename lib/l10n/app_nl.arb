@@ -2116,7 +2116,7 @@
   "workoutLastOn": "vorige keer {date}",
   "workoutFirstTime": "eerste keer",
   "effortAskLast": "Hoe zwaar was de laatste set?",
-  "workoutFirstTimeHint": "Eerste keer: tik op {unit} en vul je gewicht in.",
+  "workoutFirstTimeHint": "Eerste keer: tik op {unit} en vul het gewicht in.",
   "workoutRoundName": "ronde {number}",
   "workoutAddSetOf": "Set {exercise} toevoegen",
   "workoutNoteLine": "Notitie: {note}",

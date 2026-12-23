@@ -61,8 +61,8 @@ confirmed, and exercises whose stats need rebuilding.
   exercise, the same working set last time, the program target. A warm-up only
   follows the warm-up before it.
 - Typing never unticks a done set: an empty box, or a value it could not have
-  been done with, leaves the stored one, which shows again when the typing
-  ends. Any other edit that leaves a done set invalid does. A weighted or
+  been done with, leaves the one from before the typing, which shows again
+  when the typing ends. Any other edit that leaves a done set invalid does. A weighted or
   assisted bodyweight set without a weight gets none added.
 - The boxes take only what reads as a number: any of the languages' digits,
   "," or "." before the decimals, thousands apart, six digits at most. A value
@@ -86,7 +86,8 @@ as it was.
   logs; a tap on another row opens that one. For half a second after a set was
   logged taps do nothing (`TapPause`), so a double tap logs one set.
 - A refused log opens the keyboard in the first value missing or out of range.
-  "Done" over the keyboard, on a done set, goes back to the set to do.
+  "Done" over the keyboard, on a done set, goes back to the set to do it was
+  picked from.
 - The bottom shows one thing: the step bar while typing, else the stopwatch,
   the rest, Finish workout once every set is done, nothing.
 - Each second of a rest or a stopwatch rebuilds only the bottom and the row

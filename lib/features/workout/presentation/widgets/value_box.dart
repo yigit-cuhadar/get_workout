@@ -97,6 +97,10 @@ class _ValueBoxState extends State<ValueBox> {
   final _controller = TextEditingController();
   bool _typing = false;
 
+  /// Until the page has taken in what was typed: a value that comes back
+  /// changed then answers the typing and leaves its text alone.
+  bool _entered = false;
+
   /// A weight typed in pounds comes back from kilos a hair off.
   static const _sameWithin = 0.05;
 
@@ -130,7 +134,9 @@ class _ValueBoxState extends State<ValueBox> {
       }
     }
     final value = widget.value.value;
-    if (!_typing || value == null || value == old.value.value) return;
+    if (!_typing || _entered || value == null || value == old.value.value) {
+      return;
+    }
     final typed = _typed;
     if (typed == null || (typed - value).abs() > _sameWithin) _showValue();
   }
@@ -147,6 +153,12 @@ class _ValueBoxState extends State<ValueBox> {
     if (_typing == _focus.hasFocus) return;
     setState(() => _typing = _focus.hasFocus);
     _showValue();
+  }
+
+  void _changed() {
+    _entered = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _entered = false);
+    widget.value.onChanged(_typed);
   }
 
   /// The value selected whole while typing, nothing otherwise.
@@ -221,7 +233,7 @@ class _ValueBoxState extends State<ValueBox> {
                   child: TextField(
                     controller: _controller,
                     focusNode: _focus,
-                    onChanged: (_) => value.onChanged(_typed),
+                    onChanged: (_) => _changed(),
                     inputFormatters: [
                       TypedNumberFormatter(decimal: value.decimal),
                     ],

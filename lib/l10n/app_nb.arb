@@ -2116,7 +2116,7 @@
   "workoutLastOn": "forrige gang {date}",
   "workoutFirstTime": "første gang",
   "effortAskLast": "Hvor tungt var det siste settet?",
-  "workoutFirstTimeHint": "Første gang: trykk på {unit} og skriv inn vekten din.",
+  "workoutFirstTimeHint": "Første gang: trykk på {unit} og skriv inn vekten.",
   "workoutRoundName": "runde {number}",
   "workoutAddSetOf": "Legg til sett {exercise}",
   "workoutNoteLine": "Notat: {note}",

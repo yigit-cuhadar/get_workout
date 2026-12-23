@@ -2116,7 +2116,7 @@
   "workoutLastOn": "letztes Mal {date}",
   "workoutFirstTime": "erstes Mal",
   "effortAskLast": "Wie schwer war der letzte Satz?",
-  "workoutFirstTimeHint": "Erstes Mal: Tippe auf {unit} und gib dein Gewicht ein.",
+  "workoutFirstTimeHint": "Erstes Mal: Tippe auf {unit} und gib das Gewicht ein.",
   "workoutRoundName": "Runde {number}",
   "workoutAddSetOf": "Satz {exercise} hinzufügen",
   "workoutNoteLine": "Notiz: {note}",

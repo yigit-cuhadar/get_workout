@@ -2116,7 +2116,7 @@
   "workoutLastOn": "पिछली बार {date}",
   "workoutFirstTime": "पहली बार",
   "effortAskLast": "आखिरी सेट कितना मुश्किल था?",
-  "workoutFirstTimeHint": "पहली बार: {unit} पर टैप करें और अपना वज़न डालें।",
+  "workoutFirstTimeHint": "पहली बार: {unit} पर टैप करें और वज़न डालें।",
   "workoutRoundName": "राउंड {number}",
   "workoutAddSetOf": "{exercise} सेट जोड़ें",
   "workoutNoteLine": "नोट: {note}",

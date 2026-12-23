@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 
 import '../domain/workout.dart';
@@ -12,6 +14,7 @@ typedef TypedValue = ({SetRef set, int? drop, bool count});
 class SetTyping extends ChangeNotifier {
   final _nodes = <TypedValue, FocusNode>{};
   TypedValue? _typed;
+  bool _disposed = false;
 
   /// The value being typed, null for none.
   TypedValue? get typed => _typed;
@@ -27,6 +30,15 @@ class SetTyping extends ChangeNotifier {
     if (_typed case final typed?) nodeOf(typed).unfocus();
   }
 
+  /// Another row may have opened in place of the one typed in: its boxes
+  /// are gone, which no node tells. After the focus asked for meanwhile has
+  /// moved, so that typing on in the new row is no end of it.
+  void rowChanged() => WidgetsBinding.instance.addPostFrameCallback(
+    (_) => scheduleMicrotask(() {
+      if (!_disposed) _changed();
+    }),
+  );
+
   void _changed() {
     final typed = _nodes.entries
         .where((entry) => entry.value.hasFocus)
@@ -39,6 +51,7 @@ class SetTyping extends ChangeNotifier {
 
   @override
   void dispose() {
+    _disposed = true;
     for (final node in _nodes.values) {
       node
         ..removeListener(_changed)

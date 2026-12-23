@@ -2116,7 +2116,7 @@
   "workoutLastOn": "ultima volta {date}",
   "workoutFirstTime": "prima volta",
   "effortAskLast": "Quanto è stato duro l'ultimo set?",
-  "workoutFirstTimeHint": "Prima volta: tocca {unit} e inserisci il tuo peso.",
+  "workoutFirstTimeHint": "Prima volta: tocca {unit} e inserisci il peso.",
   "workoutRoundName": "giro {number}",
   "workoutAddSetOf": "Aggiungi set {exercise}",
   "workoutNoteLine": "Nota: {note}",

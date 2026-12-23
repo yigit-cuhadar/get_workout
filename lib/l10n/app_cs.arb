@@ -2110,7 +2110,7 @@
   "workoutColumnLast": "Minule",
   "workoutColumnSeconds": "Sekundy",
   "workoutColumnReps": "Opak.",
-  "workoutNotDone": "Zrušit",
+  "workoutNotDone": "Vrátit",
   "workoutLogShort": "Zapsat",
   "workoutLastValues": "minule {set}",
   "workoutLastOn": "minule {date}",
@@ -2121,7 +2121,7 @@
   "workoutAddSetOf": "Přidat sérii {exercise}",
   "workoutNoteLine": "Poznámka: {note}",
   "workoutValueSuggested": "{value}, návrh",
-  "effortLeft": "zbývá {count}",
+  "effortLeft": "rezerva {count}",
   "effortMissed": "nedokončeno",
   "restBarNext": "Další: {set}"
 }

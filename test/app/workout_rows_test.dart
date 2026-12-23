@@ -47,6 +47,7 @@ void main() {
     bool premium = false,
     UserSettings? settings,
     SetRef? picked,
+    List<WorkoutSet>? lastBench,
   }) async {
     final app = TrainingWorld(
       premium: premium,
@@ -61,7 +62,7 @@ void main() {
       last: LastSession(
         date: DateTime(2026, 11, 4),
         workoutId: 'before',
-        sets: [lift(77.5, 8), lift(77.5, 7)],
+        sets: lastBench ?? [lift(77.5, 8), lift(77.5, 7)],
       ),
     );
     app.local.kept = LocalWorkouts(
@@ -185,6 +186,34 @@ void main() {
     await app.stop(tester);
   });
 
+  testWidgets('another row opening while typing ends it, by a tap or from '
+      'outside', (tester) async {
+    final app = await open(tester, [bench, row]);
+    Future<void> typeInRow(int row) async {
+      cubitOf(tester).selectSet((exercise: 0, set: row));
+      await settle(tester);
+      await tester.tap(openBoxes().first);
+      await tester.pump();
+      expect(typing(tester), isTrue);
+    }
+
+    for (final openOther in [
+      () => tester.tapAt(
+        tester.getRect(find.byType(SetRow).at(2)).centerRight -
+            const Offset(10, 0),
+      ),
+      () async => cubitOf(tester).selectSet((exercise: 0, set: 2)),
+    ]) {
+      await typeInRow(1);
+      await openOther();
+      await settle(tester);
+      expect(openRow(tester), 2);
+      expect(find.byType(StepBar), findsNothing);
+      expect(tester.testTextInput.isVisible, isFalse);
+    }
+    await app.stop(tester);
+  });
+
   testWidgets('a set without a weight is refused into its box', (tester) async {
     final app = await open(tester, [
       exercise('row', const [WorkoutSet(reps: 8)]),
@@ -273,6 +302,61 @@ void main() {
     expect(setAt(tester, 0, 0), lift(80, 9));
     expect(openRow(tester), 1);
     expect(typing(tester), isFalse);
+    await app.stop(tester);
+  });
+
+  testWidgets('a done set keeps its values when what is typed ends up empty '
+      'or out of range', (tester) async {
+    final app = await open(tester, [bench], picked: (exercise: 0, set: 0));
+    String text(int box) => tester
+        .widget<TextField>(find.byType(TextField).at(box))
+        .controller!
+        .text;
+    Future<void> type(int box, List<String> texts) async {
+      for (final text in texts) {
+        await tester.enterText(find.byType(TextField).at(box), text);
+        await tester.pump();
+      }
+    }
+
+    await tester.tap(openBoxes().first);
+    await tester.pump();
+    await type(0, ['8', '']);
+    expect(text(0), isEmpty, reason: 'the typing is not answered in the box');
+    expect(setAt(tester, 0, 0), lift(80, 8));
+    await tester.tap(inBar('Reps'));
+    await tester.pump();
+    await tester.pump();
+    await type(1, ['1', '12', '123', '1234', '12345']);
+    expect(text(1), '12345');
+    await tester.tap(inBar('Done'));
+    await settle(tester);
+    expect(setAt(tester, 0, 0), lift(80, 8));
+    // A step still shows in the box.
+    await tester.tap(
+      find.descendant(of: find.byType(SetRow).first, matching: find.text('80')),
+    );
+    await tester.pump();
+    await tester.pump();
+    await type(0, ['85']);
+    await tester.tap(inBar('2.5').last);
+    await tester.pump();
+    expect(text(0), '87.5');
+    await app.stop(tester);
+  });
+
+  testWidgets('Done goes back to the set a done one was picked from', (
+    tester,
+  ) async {
+    final app = await open(tester, [bench], picked: (exercise: 0, set: 2));
+    await tester.tap(
+      find.descendant(of: find.byType(SetRow).first, matching: find.text('80')),
+    );
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(inBar('Done'));
+    await settle(tester);
+    expect(openRow(tester), 2);
     await app.stop(tester);
   });
 
@@ -418,6 +502,23 @@ void main() {
     await app.stop(tester);
   });
 
+  testWidgets('the page opens at its open row, however far down', (
+    tester,
+  ) async {
+    final long = [for (var i = 0; i < 25; i++) lift(60, 10, done: false)];
+    final app = await open(
+      tester,
+      [exercise('bench', long), exercise('row', long)],
+      picked: (exercise: 1, set: 20),
+    );
+    final page = tester.getRect(find.byType(CustomScrollView).last);
+    final opened = tester.getRect(find.byType(SetRow).at(openRow(tester)));
+    expect(openRow(tester), 20);
+    expect(opened.top, greaterThanOrEqualTo(page.top));
+    expect(opened.bottom, lessThanOrEqualTo(page.bottom));
+    await app.stop(tester);
+  });
+
   testWidgets('the open row stays above the keyboard and the bar, and a '
       'finished exercise comes to the top', (tester) async {
     final long = [for (var i = 0; i < 12; i++) lift(60, 10, done: false)];
@@ -518,6 +619,25 @@ void main() {
         tester.widget<PlateCalculator>(find.byType(PlateCalculator)).target,
         '80 kg',
       );
+      await app.stop(tester);
+    });
+
+    testWidgets('say the whole of last time, drops too', (tester) async {
+      final app = await open(
+        tester,
+        [bench],
+        lastBench: [
+          lift(25, 12),
+          lift(25, 10, drops: const [Drop(weightKg: 20, reps: 8)]),
+        ],
+      );
+      expect(find.text('25 × 10'), findsOneWidget);
+      await openOptions(tester, 1);
+      expect(find.text('Last time: 25 kg × 10 · 20 × 8'), findsOneWidget);
+      await tester.tapAt(const Offset(200, 80));
+      await settle(tester);
+      await openOptions(tester, 2);
+      expect(find.textContaining('Last time: '), findsNothing);
       await app.stop(tester);
     });
 

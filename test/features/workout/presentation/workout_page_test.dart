@@ -405,6 +405,22 @@ void main() {
     expect(find.byType(Progress), findsOneWidget);
   });
 
+  testWidgets('Finish workout shows its loading state while finishing', (
+    tester,
+  ) async {
+    final state = active([
+      exercise('Squat', [lift(100, 5)]),
+    ]);
+    await pump(
+      tester,
+      ActiveWorkoutState(
+        status: WorkoutStatus.finishing,
+        workout: state.workout,
+      ),
+    );
+    expect(tester.widget<FinishBar>(find.byType(FinishBar)).loading, isTrue);
+  });
+
   testWidgets('a swap refused as the workout is full says so', (tester) async {
     await pump(tester, active([squat], picked: (exercise: 0, set: 1)));
     final bench = move('bench');

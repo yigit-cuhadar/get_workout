@@ -2116,7 +2116,7 @@
   "workoutLastOn": "ครั้งก่อน {date}",
   "workoutFirstTime": "ครั้งแรก",
   "effortAskLast": "เซ็ตสุดท้ายหนักแค่ไหน",
-  "workoutFirstTimeHint": "ครั้งแรก: แตะ {unit} แล้วใส่น้ำหนักของคุณ",
+  "workoutFirstTimeHint": "ครั้งแรก: แตะ {unit} แล้วใส่น้ำหนัก",
   "workoutRoundName": "รอบที่ {number}",
   "workoutAddSetOf": "เพิ่มเซ็ต {exercise}",
   "workoutNoteLine": "โน้ต: {note}",

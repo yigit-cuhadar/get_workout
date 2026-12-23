@@ -2116,7 +2116,7 @@
   "workoutLastOn": "τελευταία φορά {date}",
   "workoutFirstTime": "πρώτη φορά",
   "effortAskLast": "Πόσο δύσκολο ήταν το τελευταίο σετ;",
-  "workoutFirstTimeHint": "Πρώτη φορά: πάτησε {unit} και γράψε το βάρος σου.",
+  "workoutFirstTimeHint": "Πρώτη φορά: πάτησε {unit} και γράψε το βάρος.",
   "workoutRoundName": "γύρος {number}",
   "workoutAddSetOf": "Προσθήκη σετ {exercise}",
   "workoutNoteLine": "Σημείωση: {note}",

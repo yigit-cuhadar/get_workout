@@ -2116,7 +2116,7 @@
   "workoutLastOn": "förra gången {date}",
   "workoutFirstTime": "första gången",
   "effortAskLast": "Hur tungt var det sista setet?",
-  "workoutFirstTimeHint": "Första gången: tryck på {unit} och ange din vikt.",
+  "workoutFirstTimeHint": "Första gången: tryck på {unit} och ange vikten.",
   "workoutRoundName": "varv {number}",
   "workoutAddSetOf": "Lägg till set {exercise}",
   "workoutNoteLine": "Anteckning: {note}",

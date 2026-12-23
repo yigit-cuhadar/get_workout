@@ -116,7 +116,11 @@ void main() {
   testWidgets('Finish workout', (tester) async {
     await pump(
       tester,
-      FinishBar(label: 'Finish workout', onFinish: () => calls.add('finish')),
+      FinishBar(
+        label: 'Finish workout',
+        loading: false,
+        onFinish: () => calls.add('finish'),
+      ),
     );
     await tester.tap(find.text('Finish workout'));
     expect(calls, ['finish']);

@@ -31,12 +31,16 @@ class WorkoutBottom extends StatelessWidget {
     required this.state,
     required this.cubit,
     required this.typing,
+    required this.left,
     required this.onFinish,
   });
 
   final ActiveWorkoutState state;
   final ActiveWorkoutCubit cubit;
   final SetTyping typing;
+
+  /// The set to do that was left to correct a done one, null for none.
+  final SetRef? left;
   final VoidCallback onFinish;
 
   @override
@@ -110,7 +114,11 @@ class WorkoutBottom extends StatelessWidget {
             );
     }
     return !workout.hasUndoneSets && workout.doneSetCount > 0
-        ? FinishBar(label: l10n.workoutFinishWorkout, onFinish: onFinish)
+        ? FinishBar(
+            label: l10n.workoutFinishWorkout,
+            loading: state.status == WorkoutStatus.finishing,
+            onFinish: onFinish,
+          )
         : const SizedBox(width: double.infinity);
   }
 
@@ -195,10 +203,15 @@ class WorkoutBottom extends StatelessWidget {
     );
   }
 
-  /// A done set was put right: back to the set to do.
+  /// A done set was put right: back to the set to do it was picked from.
   void _corrected(SetRef ref) {
     typing.stop();
-    final next = nextSet(state.workout!, state.rest?.after ?? ref);
+    final workout = state.workout!;
+    final left = this.left;
+    final next =
+        left != null && !workout.exercises[left.exercise].sets[left.set].done
+        ? left
+        : nextSet(workout, state.rest?.after ?? ref);
     if (next != null) cubit.selectSet(next);
   }
 }

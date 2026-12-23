@@ -1528,6 +1528,34 @@ void main() {
       await cubit.close();
     });
 
+    test('a done set gets back the value from before the typing', () async {
+      final cubit = await withSquat();
+      cubit
+        ..setType(first, SetType.drop)
+        ..addDrop(first)
+        ..typeWeight(first, 100, WeightUnit.kg)
+        ..typeCount(first, 5)
+        ..typeWeight(first, 80, WeightUnit.kg, drop: 0)
+        ..typeCount(first, 4, drop: 0)
+        ..toggleDone(first);
+      WorkoutSet set() => cubit.state.workout!.exercises.first.sets.first;
+      final done = set();
+      cubit
+        ..typingStarted(first)
+        ..typeWeight(first, 8, WeightUnit.kg)
+        ..typeWeight(first, null, WeightUnit.kg)
+        ..typeCount(first, 12)
+        ..typeCount(first, 12345)
+        ..typeWeight(first, 7, WeightUnit.kg, drop: 0)
+        ..typeWeight(first, 99999, WeightUnit.kg, drop: 0)
+        ..typeCount(first, 6, drop: 0)
+        ..typeCount(first, null, drop: 0);
+      expect(set(), done);
+      cubit.typeCount(first, 6);
+      expect(set().reps, 6);
+      await cubit.close();
+    });
+
     test('a drop\'s steppers move its own values', () async {
       final cubit = await withSquat();
       cubit

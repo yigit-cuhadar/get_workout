@@ -92,8 +92,21 @@ class _SetOptionsState extends State<_SetOptions> {
         if (_has(state)) _shown = state;
         final exercise = _shown.workout!.exercises[_ref.exercise];
         final set = exercise.sets[_ref.set];
+        final last = _shown.lastTime(_ref);
         return ForgeBottomSheet(
           title: l10n.setToDo(exercise, _ref.set),
+          // Whole, as its row has no room for the drops.
+          subtitle: last == null
+              ? null
+              : l10n.workoutLastTimeSet(
+                  l10n.setWithDropsText(
+                    last,
+                    exercise.loggingType,
+                    context.select(
+                      (SettingsCubit cubit) => cubit.state.settings.weightUnit,
+                    ),
+                  ),
+                ),
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,

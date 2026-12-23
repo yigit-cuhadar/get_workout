@@ -2110,7 +2110,7 @@
   "workoutColumnLast": "Legutóbb",
   "workoutColumnSeconds": "Mp",
   "workoutColumnReps": "Ism.",
-  "workoutNotDone": "Mégsem",
+  "workoutNotDone": "Nincs kész",
   "workoutLogShort": "Rögzítés",
   "workoutLastValues": "legutóbb {set}",
   "workoutLastOn": "legutóbb {date}",

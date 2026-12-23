@@ -2116,12 +2116,12 @@
   "workoutLastOn": "última vez {date}",
   "workoutFirstTime": "primeira vez",
   "effortAskLast": "Quão difícil foi o último set?",
-  "workoutFirstTimeHint": "Primeira vez: toque em {unit} e digite seu peso.",
+  "workoutFirstTimeHint": "Primeira vez: toque em {unit} e digite o peso.",
   "workoutRoundName": "rodada {number}",
   "workoutAddSetOf": "Adicionar set {exercise}",
   "workoutNoteLine": "Observação: {note}",
   "workoutValueSuggested": "{value}, sugerido",
-  "effortLeft": "sobram {count}",
+  "effortLeft": "{count} em reserva",
   "effortMissed": "falhou",
   "restBarNext": "Próximo: {set}"
 }

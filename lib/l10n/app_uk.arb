@@ -2110,7 +2110,7 @@
   "workoutColumnLast": "Раніше",
   "workoutColumnSeconds": "Секунди",
   "workoutColumnReps": "Повт.",
-  "workoutNotDone": "Скасувати",
+  "workoutNotDone": "Не зроблено",
   "workoutLogShort": "Записати",
   "workoutLastValues": "минулого разу {set}",
   "workoutLastOn": "минулого разу {date}",

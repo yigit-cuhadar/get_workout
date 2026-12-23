@@ -2116,7 +2116,7 @@
   "workoutLastOn": "geçen sefer {date}",
   "workoutFirstTime": "ilk kez",
   "effortAskLast": "Son set ne kadar zordu?",
-  "workoutFirstTimeHint": "İlk kez: {unit} kutusuna dokun ve ağırlığını gir.",
+  "workoutFirstTimeHint": "İlk kez: {unit} kutusuna dokun ve ağırlığı gir.",
   "workoutRoundName": "{number}. tur",
   "workoutAddSetOf": "{exercise} seti ekle",
   "workoutNoteLine": "Not: {note}",

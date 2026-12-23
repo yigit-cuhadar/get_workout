@@ -2116,12 +2116,12 @@
   "workoutLastOn": "última vegada {date}",
   "workoutFirstTime": "primera vegada",
   "effortAskLast": "Quin esforç ha suposat l'última sèrie?",
-  "workoutFirstTimeHint": "Primera vegada: toca {unit} i introdueix el teu pes.",
+  "workoutFirstTimeHint": "Primera vegada: toca {unit} i introdueix el pes.",
   "workoutRoundName": "ronda {number}",
   "workoutAddSetOf": "Afegeix sèrie {exercise}",
   "workoutNoteLine": "Nota: {note}",
   "workoutValueSuggested": "{value}, suggerit",
-  "effortLeft": "queden {count}",
+  "effortLeft": "{count} en reserva",
   "effortMissed": "fallada",
   "restBarNext": "Següent: {set}"
 }

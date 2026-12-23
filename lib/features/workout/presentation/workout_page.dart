@@ -15,6 +15,7 @@ import '../../programs/domain/program.dart';
 import '../../programs/presentation/program_list_cubit.dart';
 import '../../settings/presentation/settings_cubit.dart';
 import '../../settings/domain/user_settings.dart';
+import '../domain/rest.dart';
 import '../domain/workout.dart';
 import '../domain/workout_tips.dart';
 import 'active_workout_cubit.dart';
@@ -237,6 +238,38 @@ class _ActiveWorkoutState extends State<_ActiveWorkout> {
   final _typing = SetTyping();
   final _places = WorkoutPlaces();
 
+  /// The set to do that was open before a done one was picked to correct.
+  SetRef? _left;
+
+  @override
+  void initState() {
+    super.initState();
+    _typing.addListener(_typingChanged);
+  }
+
+  void _typingChanged() {
+    if (_typing.typed case final typed?) {
+      context.read<ActiveWorkoutCubit>().typingStarted(typed.set);
+    }
+  }
+
+  @override
+  void didUpdateWidget(_ActiveWorkout old) {
+    super.didUpdateWidget(old);
+    final workout = widget.state.workout!;
+    final (before, open) = (old.state.openSet, widget.state.openSet);
+    final stands = sameShape(old.state.workout!, workout);
+    if (!stands) _left = null;
+    if (open == before) return;
+    _typing.rowChanged();
+    bool done(SetRef ref) => workout.exercises[ref.exercise].sets[ref.set].done;
+    if (open == null || !done(open)) {
+      _left = null;
+    } else if (stands && before != null && !done(before)) {
+      _left = before;
+    }
+  }
+
   /// Every card is laid out, so any of them can be scrolled to.
   static const _whole = ScrollCacheExtent.pixels(100000);
 
@@ -358,6 +391,7 @@ class _ActiveWorkoutState extends State<_ActiveWorkout> {
                   state: state,
                   cubit: cubit,
                   typing: _typing,
+                  left: _left,
                   onFinish: () => finishWorkout(context, state),
                 ),
               ],

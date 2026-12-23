@@ -2110,7 +2110,7 @@
   "workoutColumnLast": "Ранее",
   "workoutColumnSeconds": "Секунды",
   "workoutColumnReps": "Повт.",
-  "workoutNotDone": "Отменить",
+  "workoutNotDone": "Не сделано",
   "workoutLogShort": "Записать",
   "workoutLastValues": "в прошлый раз {set}",
   "workoutLastOn": "в прошлый раз {date}",

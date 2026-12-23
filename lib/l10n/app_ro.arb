@@ -2121,7 +2121,7 @@
   "workoutAddSetOf": "Adaugă set {exercise}",
   "workoutNoteLine": "Notă: {note}",
   "workoutValueSuggested": "{value}, sugerat",
-  "effortLeft": "{count} rămase",
+  "effortLeft": "rezervă {count}",
   "effortMissed": "ratată",
   "restBarNext": "Urmează: {set}"
 }
