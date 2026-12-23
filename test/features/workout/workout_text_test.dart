@@ -373,6 +373,37 @@ void main() {
       expect(l10n.workoutShortName(day, const []), day.name);
     });
 
+    test('a name that is not program and day stays whole', () {
+      const push = Program(
+        id: 'p1',
+        name: 'Push',
+        days: [ProgramDay(name: 'ups', items: [])],
+      );
+      String short(String name) => l10n.workoutShortName(
+        Workout(
+          id: 'w',
+          startedAt: DateTime(2026, 11, 13),
+          programId: 'p1',
+          dayIndex: 0,
+          name: name,
+        ),
+        [push],
+      );
+      expect(short('Push · ups'), 'ups');
+      expect(short('\u2068Push\u2069 · \u2068ups\u2069'), 'ups');
+      for (final name in [
+        'Push·ups',
+        '\u2068Push\u2069·\u2068ups\u2069',
+        // Cut to the longest name there may be, or a day without a name.
+        'Push · ',
+        'Push・',
+        '\u2068Push\u2069 · \u2068',
+        '\u2068Push\u2069 · \u2068\u2069',
+      ]) {
+        expect(short(name), name);
+      }
+    });
+
     test('a program day started in any language is short in every other', () {
       const program = Program(
         id: 'p1',

@@ -451,7 +451,7 @@ extension WorkoutText on AppLocalizations {
     // each part isolated for its direction.
     final day = RegExp(
       '^\\u2068?${RegExp.escape(program.name)}\\u2069?'
-      r'\s*[·・]\s*\u2068?(.+?)\u2069?$',
+      r'(?: · |・)\u2068?([^\u2068\u2069]*[^\s\u2068\u2069])\s*\u2069?$',
     ).firstMatch(workout.name);
     return day?.group(1) ?? workout.name;
   }
