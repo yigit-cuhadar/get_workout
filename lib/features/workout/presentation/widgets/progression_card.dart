@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:forge_ui/forge_ui.dart';
 
 import '../../../../l10n/app_localizations.dart';
+import 'large_text.dart';
 
 /// The band under an exercise card with today's target: a trending-up icon
 /// and [title] (`Today: 85 kg × 6–8`), the [stepLabel] chip that opens the
@@ -47,7 +48,11 @@ class ProgressionSuggestion extends StatelessWidget {
                 ),
               ),
               if (stepLabel case final label?)
-                ForgeChip.menu(label: label, onPressed: onStep),
+                // A chip's height does not grow with its text.
+                MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: largestTightText,
+                  child: ForgeChip.menu(label: label, onPressed: onStep),
+                ),
             ],
           ),
           Text(reason, style: text.bodySmall!.copyWith(color: colors.inkMuted)),

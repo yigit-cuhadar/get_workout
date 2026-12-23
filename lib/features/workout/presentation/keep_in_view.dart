@@ -85,7 +85,7 @@ class KeepInViewState extends State<KeepInView> {
         asked: true,
         opened: opened,
         // Still laid out as before the last set was logged.
-        place: card == null
+        place: card == null || unratedSet(now.workout, now.asking) == null
             ? null
             : _openBlock(now) == block + 1
             ? 0

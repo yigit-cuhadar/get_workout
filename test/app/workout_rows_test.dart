@@ -804,6 +804,23 @@ void main() {
       await app.stop(tester);
     });
 
+    testWidgets('gives way at once when its effort is known', (tester) async {
+      final app = await finishLast(tester);
+      await tester.tap(find.text('Moderate'));
+      await settle(tester);
+      cubitOf(tester).selectSet((exercise: 10, set: 1));
+      await settle(tester);
+      await tester.tap(find.bySemanticsLabel(RegExp('^Not done, ')));
+      await settle(tester);
+      expect(cubitOf(tester).state.openSet, (exercise: 10, set: 1));
+      await tester.tap(logCheck());
+      await settle(tester);
+      expect(cubitOf(tester).state.openSet, (exercise: 1, set: 0));
+      expect(setAt(tester, 10, 1).rir, isNotNull);
+      expectOpenRowInView(tester);
+      await app.stop(tester);
+    });
+
     testWidgets('stays in view until the bar is touched', (tester) async {
       // Logged from the bar, whose second tap must not count.
       final app = await finishLast(tester, fromBar: true);

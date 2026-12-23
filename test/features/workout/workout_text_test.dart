@@ -372,6 +372,31 @@ void main() {
       expect(l10n.workoutShortName(day, [program]), 'Lower 1');
       expect(l10n.workoutShortName(day, const []), day.name);
     });
+
+    test('a program day started in any language is short in every other', () {
+      const program = Program(
+        id: 'p1',
+        name: 'Upper/Lower (4 days)',
+        days: [ProgramDay(name: 'Lower · 1', items: [])],
+      );
+      for (final started in AppLocalizations.supportedLocales) {
+        final day = Workout(
+          id: 'w',
+          startedAt: DateTime(2026, 11, 13),
+          programId: 'p1',
+          dayIndex: 0,
+          name: lookupAppLocalizations(started)
+              .workoutProgramDayName(program.name, 'Lower · 1'),
+        );
+        for (final shown in AppLocalizations.supportedLocales) {
+          expect(
+            lookupAppLocalizations(shown).workoutShortName(day, [program]),
+            'Lower · 1',
+            reason: 'started in $started, shown in $shown',
+          );
+        }
+      }
+    });
   });
 
   group('a weight typed in the other unit shows rounded', () {

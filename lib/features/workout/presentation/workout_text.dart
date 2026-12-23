@@ -447,11 +447,13 @@ extension WorkoutText on AppLocalizations {
         .where((p) => p.id == workout.programId)
         .firstOrNull;
     if (program == null || !workout.isFromProgram) return workout.name;
-    final prefix = workoutProgramDayName(program.name, '');
-    final name = workout.name;
-    return name.startsWith(prefix) && name.length > prefix.length
-        ? name.substring(prefix.length)
-        : name;
+    // In the format of the language it was started in: another separator, or
+    // each part isolated for its direction.
+    final day = RegExp(
+      '^\\u2068?${RegExp.escape(program.name)}\\u2069?'
+      r'\s*[·・]\s*\u2068?(.+?)\u2069?$',
+    ).firstMatch(workout.name);
+    return day?.group(1) ?? workout.name;
   }
 
   /// The workout header's subtitle: while a set is to do, the [selected]
