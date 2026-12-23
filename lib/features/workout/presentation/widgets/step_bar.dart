@@ -74,8 +74,11 @@ class StepBar extends StatelessWidget {
   static const double _oneLineFrom = 375;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) => _build(context, constraints.maxWidth),
+  Widget build(BuildContext context) => MediaQuery.withClampedTextScaling(
+    maxScaleFactor: largestTightText,
+    child: LayoutBuilder(
+      builder: (context, constraints) => _build(context, constraints.maxWidth),
+    ),
   );
 
   Widget _build(BuildContext context, double width) {

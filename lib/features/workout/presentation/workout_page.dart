@@ -23,6 +23,7 @@ import 'elapsed_text.dart';
 import 'exercise_cards.dart';
 import 'keep_in_view.dart';
 import 'set_typing.dart';
+import 'widgets/large_text.dart';
 import 'widgets/tap_pause.dart';
 import 'workout_bottom.dart';
 import 'workout_editor.dart';
@@ -457,7 +458,10 @@ class _Header extends StatelessWidget implements PreferredSizeWidget {
           MediaQuery.removePadding(
             context: context,
             removeTop: true,
-            child: _bar(context, l10n, workout, finishing, programs),
+            child: MediaQuery.withClampedTextScaling(
+              maxScaleFactor: largestTightText,
+              child: _bar(context, l10n, workout, finishing, programs),
+            ),
           ),
         ],
       ),

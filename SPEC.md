@@ -192,9 +192,10 @@ Everything still open, each item once; an item goes when done.
 
 - **The version after 1.1.0**, in this order; looks: "Product ideas" in
   `design/decisions.md`.
-  1. The workout page in rows: its device walk (`spec/checks.md`), removing
-     the old widgets and texts, and new pictures of it: the store shot
-     `logger`, `docs/readme/04_logger.webp` and `demo_logger.webp`.
+  1. The workout page in rows is built. Left: the device checks of
+     `spec/checks.md`, before the release, and new pictures of it with the
+     release: the store shot `logger` (its caption: Waits on the owner),
+     `docs/readme/04_logger.webp` and `demo_logger.webp`.
   2. The share card of a finished workout (GP6).
   3. The free program offered after the onboarding paywall (GP1).
   4. Today's Recovery card below the shortcuts (GP4).
@@ -207,11 +208,20 @@ Everything still open, each item once; an item goes when done.
   Before any build that contains #437: re-pin to the forge release with
   MobileAppForge #268 (`forge_account`: the sync status stops listening during
   a deletion, or iOS can crash in `terminate()`; a failed retry keeps the
-  writes held).
+  writes held). With it: drop announcement taps while a deletion is under way
+  (`lib/app/tapped_pages.dart`) and adapt `test/app/flow_harness.dart` and
+  `test/app/router_test.dart`.
 
   Also in it: the paywall layout fixed at `b`, only the benefits test staying
   (the code still reads `paywall_layout`); the trial reminder cancelled once
   auto-renew is off (it still comes today).
+- **A superset finished again** with one effort question still open is not
+  held in view (`keep_in_view.dart`, `didUpdateWidget`).
+- **Unused texts**: 54 strings of `lib/l10n/app_en.arb` that no code reads;
+  remove them from every language in one PR, with a CI check against new ones.
+- **`ForgeChip` at large text**: its height is fixed, so its text is cut in
+  the calendar, the program pages, the area picker and the exercise library;
+  it has to grow in `forge_ui`.
 - **Small iPhone** (iPhone SE): the body figure on the plan-building screen
   overlaps its title and list.
 - **Onboarding redesign** (2026-12-11): the owner's picks of
@@ -288,6 +298,12 @@ Everything still open, each item once; an item goes when done.
 
 ### Waits on the owner
 
+- **Effort in Recovery**, an open question: does an exercise's one effort
+  answer count for its unrated sets too
+  (`lib/features/recovery/domain/recovery.dart`, `effortOf`)? Today it counts
+  for its last working set only.
+- **Caption of the store shot `logger`**: it promises plates, which the
+  workout page now keeps in a set's options; asked when the shot is remade.
 - **Growth choices, put to the owner and unanswered**; January is the
   category's peak, so earlier is worth more: one January in-app event
   (reverses Decisions › In-app events); a web exercise library with

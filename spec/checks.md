@@ -50,13 +50,16 @@ done.
   goes on after the update at the same set.
 - A finished workout the server refused opens again: its header shows the time
   it took, and it can be corrected and finished.
+- 40 exercises in a profile build: scrolling, logging and typing stay smooth.
 
 **Languages and text size**
-- Text at 1.5, 2 and 3 times: last time under the values, the bars on two
-  lines, the open row whole above the keyboard.
+- Text at 1.5, 2, 2.8 and 3.12 times: last time under the values, the bars on
+  two lines, the open row whole above the keyboard, a superset's warm-up row
+  under its target band too; at 375 x 667 at least the box typed in.
 - German: the rest bar's next exercise, the step bar and the effort chips are
   readable. Finnish: the same.
 - Arabic: rows run right to left, "85 × 7" does not read "7 × 85"; Arabic
-  digits typed or pasted are taken.
+  digits typed or pasted are taken. The header of a program day started in
+  English shows the day's name alone.
 - VoiceOver on a row: which set, done or not, "suggested" for a faded value,
   which drop; Log and the boxes work.
