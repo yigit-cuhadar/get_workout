@@ -71,9 +71,8 @@ Estimated one-rep max and records for every lift, weekly sets per muscle on the 
 
 ## Status
 
-- **iOS**: version 1.0.0 passed App Review and went live in December 2026
-  in the US, the UK, Canada, Australia and New Zealand. Version 1.1.0, with
-  33 languages, is in review.
+- **iOS**: version 1.1.0, with 33 languages, went live in December 2026 in
+  147 countries; the EU follows once Apple verifies the trader status.
 - **Android**: the same build is in Google Play's closed testing.
 - **Free and Premium**: logging, the full exercise library and six programs
   are free; Premium is a monthly or yearly subscription.

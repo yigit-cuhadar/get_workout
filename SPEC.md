@@ -6,27 +6,23 @@ has it.
 
 ## Now
 
-- **App Store**: 1.0.0 is out in US, GB, CA, AU and NZ. 1.1.0 (build 401, 33
-  languages) waits for App Review in one submission with the subscription
-  group's version, both subscriptions' versions and the three custom product
-  pages; both promoted purchases are in review with it. Manual release (Open ›
-  Waits outside).
+- **App Store**: 1.1.0 (build 401, 33 languages) is live since 2026-12-23,
+  on sale in 147 countries; the 27 EU ones are switched on and wait for
+  Apple's trader status (Open › Waits outside).
 - **Google Play**: in Google's review for the closed test; not tried on a real
   Android phone.
 - **Features**: groups 1-16 are built and on main; content, functions and the
   admin panel are live on dev and prod.
 - **Next**:
-  1. Once 1.1.0 is approved, release it by hand and open the countries (Open ›
-     Waits outside), then Open › An agent can do now › App Store, after the
-     release.
+  1. Open › An agent can do now › App Store, after the release.
   2. Once Google approves the closed test, its link goes to the 12 testers for
      14 days (Open › Waits on the owner).
   3. Meanwhile, the features of the version after 1.1.0 (Open › An agent can
      do now).
 - **Waits on the owner**: the growth choices and the checks on a real phone
   (Open › Waits on the owner).
-- **Waits outside**: Apple's reviews and trader verification, Google's review
-  (Open › Waits outside).
+- **Waits outside**: Apple's trader verification, Google's review (Open ›
+  Waits outside).
 
 ## Product
 
@@ -58,7 +54,7 @@ App-wide decisions only.
   phone's script, else its region (TW, HK, MO Traditional). The app follows
   the phone's language; Profile › Appearance › Language overrides it.
 - **Countries**: every App Store territory but mainland China, new ones
-  automatically, opened when 1.1.0 is released (the owner's call, for reach);
+  automatically (the owner's call, for reach);
   the EU ones need Apple's trader status. Google Play the same at its
   production release (`spec/languages.md` › Countries).
 - **App Store marketing URL**: empty, with no landing page to make (the
@@ -267,26 +263,23 @@ Everything still open, each item once; an item goes when done.
   dataset's default table expiration to 425 days, as on prod.
 - **Events on Android** (`spec/analytics.md`): seen only on the iOS simulator.
 
-- **App Store, after the release** of 1.1.0 and the countries (Waits
-  outside), in order; the commands: `workflow/store-screenshots.md` › Upload.
-  1. The three existing pages' keywords in every locale (step 4; its command
-     names the three on purpose). Apple takes only a live version's terms;
-     until then they hold en-US picks from 1.0.0's. It is the first write
-     `tools/asc_pages.py` makes: dry run first; whether Apple takes a keyword
-     change on an approved page without a new page version is unproven.
-  2. On the owner's word, create "Home & dumbbell plan", "Muscle recovery
+- **Plate pinch carry's new walk**: approved and on dev; import it to prod,
+  as 1.1.0 is out.
+- **App Store, after the release** of 1.1.0; the commands:
+  `workflow/store-screenshots.md` › Upload.
+  1. On the owner's word, create "Home & dumbbell plan", "Muscle recovery
      map" and "Body & progress" of `store/custom_product_pages.json`, upload
      their screenshots and submit them for review (step 5). The first keeps
      its screenshot order although its first shot shows a "Full gym" plan
      (the owner's call).
-  3. On a non-English storefront, see whether the product page header and
+  2. On a non-English storefront, see whether the product page header and
      search image show: they are set on en-US alone (no other locale, no
      custom page), and the fallback `workflow/store-screenshots.md` › Upload
      counts on is unproven. If not, add them to every locale with the next
      version.
 - **With the next app version**: the keyword fields of 13
   `store/app_store_*.txt` files (their notes say so) differ from 1.1.0's,
-  locked in review, and go in with `tools/asc_listing.py`; once it is live
+  the live ones, and go in with `tools/asc_listing.py`; once that is live
   those locales' page keywords are picked again from them. TestFlight's What
   to Test goes with each build. Not made: an app preview video, a privacy
   choices page.
@@ -317,7 +310,7 @@ Everything still open, each item once; an item goes when done.
   Age Ratings" (location sharing, dating). The API shows every answer given;
   the owner opens App Information › Age Ratings once to confirm.
 - **Win-back offers**: their "App Store Status" column on the website is
-  blank; look once 1.1.0 is live.
+  blank; look now that 1.1.0 is live and both are promoted (2026-12-23).
 - **Vendor number** (App Store Connect › Payments and Financial Reports) into
   the forge's `LOCAL.md`, for sales reports through the API (low).
 
@@ -325,7 +318,7 @@ Everything still open, each item once; an item goes when done.
   in `spec/subscription-and-paywall.md` › Hard paywall for paid traffic.
 - **Email change**: confirming one and landing on the new address, not checked
   on a device (`spec/account-and-privacy.md`).
-- **1.1.0 on the phone** (the internal TestFlight build): Sign in with Apple
+- **1.1.0 on the phone** (from the App Store): Sign in with Apple
   and a purchase, which the simulator could not show.
 - **Slate+ on the phone** (2026-12-04): built, and seen on the simulator with
   demo data: Today, the workout header, Progress in light and dark, Strength,
@@ -401,31 +394,9 @@ Everything still open, each item once; an item goes when done.
 ### Waits outside
 
 - **Featuring nomination** "GetWorkout 1.1: a fitting program, in 33
-  languages", sent to Apple with 7 January 2027 as its date. If 1.1.0 comes
-  out later, move the date through the API (the PATCH needs `"submitted":
-  true` beside it).
-- **App Review of 1.1.0** (build 401), in one submission with the version of
-  the subscription group "GetWorkout Premium", the versions of "Premium
-  Monthly" and "Premium Yearly" (their new localizations and images) and the
-  three custom product pages; both promoted purchases are in review with it,
-  and the new product page header and search image (`store/creative/`) go
-  live with it. Apple's holiday notice says reviews may take longer. If App
-  Review comes back, answer it: the review notes open
-  with a section on guideline 3.1.2(c), under which an earlier build was
-  rejected (the trial outshining the billed amount; fixed on the paywall).
-  Once approved, the owner releases it by hand (manual release, no phased
-  release), well before the featuring date of 7 January 2027, for everyone at
-  once; then turn on every territory but mainland China and "available in
-  new territories" (Decisions › Countries), and read the availability back:
-  on GoodNight the website's confirm switched China on although its box was
-  empty.
-  Then: the win-back offers promoted on the product page
-  (`promotionIntent` `USE_AUTO_GENERATED_ASSETS`, the owner's call).
-- **Plate pinch carry's new walk**: approved and on dev; import it to prod
-  once 1.1.0's new build (Forge v0.122.0) is released.
+  languages", sent to Apple with 7 January 2027 as its date.
 - **Apple's verification of the trader status** (EU DSA), sent by the owner
-  2026-12-01, before the EU countries of Decisions › Countries (Ireland is
-  switched on already but "cannot sell" until then): App Store
+  2026-12-01: until then the 27 EU countries, switched on, cannot sell. App Store
   Connect › Business › Complete Compliance Requirements, as a trader with the
   Apple account's address, the owner's phone and getworkout.support@gmail.com.
   An agent fills the form; the owner enters the email and SMS codes and

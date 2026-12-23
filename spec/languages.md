@@ -47,7 +47,6 @@ English); Profile › Appearance › Language overrides it.
 ## Countries
 
 Every App Store territory but mainland China (ICP filing, Google services
-blocked), new ones automatically, from 1.1.0's release on; Google Play the
-same at its production release. A country without a listing in its language
-shows the English one. The EU ones need Apple's trader status (EU DSA), whose
+blocked), new ones automatically; Google Play the same at its production
+release. A country without a listing in its language shows the English one. The EU ones need Apple's trader status (EU DSA), whose
 address, phone and email are public on the App Store.

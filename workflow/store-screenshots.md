@@ -148,7 +148,7 @@ given. A version or a page inside a review submission is not one it finds,
 and ready for or in review its screenshots are locked: to change them its
 item leaves the submission first (the forge's `workflow/release.md` has the
 steps for one already sent). Version 1.1.0 and the three pages that have an
-`id` in `store/custom_product_pages.json` are in App Review with the sets of
+`id` in `store/custom_product_pages.json` are live with the sets of
 this file. `APP_ID` is in `LOCAL.md`. Each command with `--dry-run` first: it reads App
 Store Connect and prints what would change, changing nothing. `upload.sh`
 refuses a language without this set's eight.
@@ -175,7 +175,7 @@ refuses a language without this set's eight.
    not take yet (it takes only the live version's keyword field) is skipped
    and named. Not while a page is in review: its keywords are locked.
 5. A page without an `id` does not exist yet and is created only on the
-   owner's word, after 1.1.0 is live: the command of step 4 with that
+   owner's word: the command of step 4 with that
    page's name alone creates it with its promotional text in every locale
    and the keywords Apple takes. Its `id` then goes into the JSON, its
    screenshots go in as in step 3, and its name joins step 4's command.
@@ -188,14 +188,13 @@ Separately:
 - The header and search image (`store/creative/header.png`, `search.png`)
   are in the Asset Library (uploaded on the website) and set on version
   1.1.0's product page in English (U.S.); every other locale uses it. They
-  are in App Review with 1.1.0; the approved ones stay in use until it is
-  live.
+  are live with 1.1.0.
 - The nine Play feature graphics (`store/screenshots/<lang>/feature_graphic.png`,
   de en es fr it ja ko pt tr) wait for Google's review of the closed test
   (`SPEC.md` › Waits outside); the Play API's `edits.images` takes them
   (`featureGraphic`), with no tool for it in `tools/` yet.
 - `promo_yearly.png` and `promo_monthly.png` are the subscriptions' images,
-  in review with their promoted purchases.
+  live with their promoted purchases.
 
 ## Traps
 
