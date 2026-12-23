@@ -12,21 +12,6 @@ Future<void> _pump(WidgetTester tester, ExerciseCard card) => tester.pumpWidget(
   ),
 );
 
-/// The set bubbles, not the group letters.
-final _setBubbles = find.byWidgetPredicate((w) => w is SetBubble && !w.letter);
-
-SetBubble _bubble(String label) =>
-    SetBubble(label: label, semanticLabel: label, onTap: () {});
-
-ExerciseCardSets _sets(
-  List<String> working, {
-  List<String> warmups = const [],
-}) => ExerciseCardSets(
-  warmups: [for (final l in warmups) _bubble(l)],
-  working: [for (final l in working) _bubble(l)],
-  add: SetBubble.add(semanticLabel: 'Add set', onTap: () {}),
-);
-
 void main() {
   testWidgets('collapsed: a tap opens the exercise, ⋯ its menu', (
     tester,
@@ -62,7 +47,7 @@ void main() {
     expect(menuAt, isNotNull);
   });
 
-  testWidgets('open: its goal, last time, note and bubbles', (tester) async {
+  testWidgets('open: its goal, last time, and note', (tester) async {
     await _pump(
       tester,
       ExerciseCard(
@@ -74,7 +59,6 @@ void main() {
             count: '3/5',
             progress: 0.6,
             details: const ['Goal: 4 × 6–8', 'Use the flat bench'],
-            sets: _sets(['1', '2', '3', '4'], warmups: ['W']),
             onOptions: (_) {},
           ),
         ],
@@ -82,12 +66,9 @@ void main() {
     );
     expect(find.text('Goal: 4 × 6–8'), findsOneWidget);
     expect(find.text('Use the flat bench'), findsOneWidget);
-    expect(_setBubbles, findsNWidgets(6));
   });
 
-  testWidgets('a group shows its label and letters; open, a round grid', (
-    tester,
-  ) async {
+  testWidgets('an open group shows its label and letters', (tester) async {
     final selected = <int>[];
     await _pump(
       tester,
@@ -102,7 +83,6 @@ void main() {
               count: '0/3',
               progress: 0,
               letter: 'A${i + 1}',
-              sets: _sets(['1', '2', '3']),
               onTap: () => selected.add(i),
               onOptions: (_) {},
             ),
@@ -110,13 +90,8 @@ void main() {
       ),
     );
     expect(find.text('Superset A'), findsOneWidget);
-    // Each letter leads its line and its row of bubbles.
-    expect(find.text('A1'), findsNWidgets(2));
-    expect(_setBubbles, findsNWidgets(8));
-    // A round's bubbles share a column.
-    final first = _setBubbles.at(0);
-    final below = _setBubbles.at(4);
-    expect(tester.getTopLeft(first).dx, tester.getTopLeft(below).dx);
+    expect(find.text('A1'), findsOneWidget);
+    expect(find.text('A2'), findsOneWidget);
     await tester.tap(find.text('Triceps Pushdown'));
     expect(selected, [1]);
   });

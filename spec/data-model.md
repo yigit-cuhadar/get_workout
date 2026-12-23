@@ -91,8 +91,7 @@ Read and written by the owner only, unless noted.
     `custom[]` of `{percent, reps}`; `scope`: `every` \| `firstPerMuscle`);
     `autoWarmups` is its legacy form;
   - `barWeightKg`, `ezBarWeightKg`, `trapBarWeightKg`, `plates[]` (`{weightKg,
-    pairs}`), only while customised; `platesInWorkout` only when off,
-    `platesCollapsed` only when collapsed;
+    pairs}`), only while customised; `platesInWorkout` only when off;
   - `reminders.workout` (`enabled`, `minute`), `reminders.measurement`
     (`enabled`, `everyWeeks` 1, 2 or 4, `from`, `minute`);
   - `stepGoal`, `trackedMeasurements[]`, `strengthCardExerciseId` (absent is

@@ -191,7 +191,7 @@ void main() {
   test('without a change nothing is written', () async {
     await repository.saveSettings(
       'u1',
-      defaults.copyWith(seenTips: {Tip.effort}, progressionSteps: {'e': 1}),
+      defaults.copyWith(seenTips: {Tip.setTypes}, progressionSteps: {'e': 1}),
       from: defaults,
     );
     expect((await user().get()).exists, isFalse);
@@ -480,51 +480,34 @@ void main() {
   });
 
   group('plates in the workout', () {
-    test('are stored only when off or folded, and read back', () async {
-      final settings = defaults.copyWith(
-        platesInWorkout: false,
-        platesCollapsed: true,
-      );
+    test('are stored only when off, and read back', () async {
+      final settings = defaults.copyWith(platesInWorkout: false);
 
       await save(settings);
 
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored['platesInWorkout'], false);
-      expect(stored['platesCollapsed'], true);
       expect(await repository.watchSettings('u1').first, settings);
     });
 
-    test(
-      'are absent when on and open, which clears an earlier write',
-      () async {
-        await save(
-          defaults.copyWith(platesInWorkout: false, platesCollapsed: true),
-        );
+    test('are absent when on, which clears an earlier write', () async {
+      await save(defaults.copyWith(platesInWorkout: false));
 
-        await save(
-          defaults.copyWith(platesInWorkout: true, platesCollapsed: false),
-        );
+      await save(defaults.copyWith(platesInWorkout: true));
 
-        final stored = (await user().get()).data()!['settings'] as Map;
-        expect(stored.containsKey('platesInWorkout'), isFalse);
-        expect(stored.containsKey('platesCollapsed'), isFalse);
-        final read = await repository.watchSettings('u1').first;
-        expect(read.platesInWorkout, true);
-        expect(read.platesCollapsed, false);
-      },
-    );
+      final stored = (await user().get()).data()!['settings'] as Map;
+      expect(stored.containsKey('platesInWorkout'), isFalse);
+      final read = await repository.watchSettings('u1').first;
+      expect(read.platesInWorkout, true);
+    });
 
-    test(
-      'anything but false reads as shown, anything but true as open',
-      () async {
-        await user().set({
-          'settings': {'platesInWorkout': 'no', 'platesCollapsed': 1},
-        });
-        final read = await repository.watchSettings('u1').first;
-        expect(read.platesInWorkout, true);
-        expect(read.platesCollapsed, false);
-      },
-    );
+    test('anything but false reads as shown', () async {
+      await user().set({
+        'settings': {'platesInWorkout': 'no'},
+      });
+      final read = await repository.watchSettings('u1').first;
+      expect(read.platesInWorkout, true);
+    });
   });
 
   group('Strength card exercise', () {
@@ -766,9 +749,9 @@ void main() {
         },
       });
 
-      await repository.markTipSeen('u1', Tip.effort);
       await repository.markTipSeen('u1', Tip.setTypes);
-      await repository.markTipSeen('u1', Tip.effort);
+      await repository.markTipSeen('u1', Tip.autoWarmups);
+      await repository.markTipSeen('u1', Tip.setTypes);
       await repository.markTipSeen('u1', Tip.muscleModel);
       // A whole save leaves them alone.
       await save(defaults);
@@ -776,13 +759,13 @@ void main() {
       final stored = (await user().get()).data()!['settings'] as Map;
       expect(stored['seenTips'], [
         'later',
-        'effort',
         'setTypes',
+        'autoWarmups',
         'muscleModel',
       ]);
       expect((await repository.watchSettings('u1').first).seenTips, {
-        Tip.effort,
         Tip.setTypes,
+        Tip.autoWarmups,
         Tip.muscleModel,
       });
     });

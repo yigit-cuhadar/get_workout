@@ -90,26 +90,6 @@ void main() {
     );
   });
 
-  testWidgets('the compact box lists each plate as a tag', (tester) async {
-    await pumpComponent(
-      tester,
-      const PlateCalculator.compact(
-        target: '82.5 kg',
-        bar: '20 kg',
-        perSide: '31.25',
-        plates: [
-          PlateStack(kg: 25, weight: '25 kg', short: '25', count: 1),
-          PlateStack(kg: 5, weight: '5 kg', short: '5', count: 1),
-          PlateStack(kg: 1.25, weight: '1.25 kg', short: '1.25', count: 1),
-        ],
-      ),
-    );
-
-    expect(find.text('82.5 kg · each side 31.25'), findsOneWidget);
-    expect(find.byType(ForgeTag), findsNWidgets(3));
-    expect(find.text('on a 20 kg bar'), findsOneWidget);
-  });
-
   test('each kilo plate has its own size, heaviest biggest', () {
     expect(
       [for (final look in PlateLook.values) (look.kg, look.width, look.height)],

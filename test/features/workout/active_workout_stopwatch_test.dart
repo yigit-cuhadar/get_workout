@@ -21,7 +21,6 @@ import 'package:get_workout/features/workout/domain/workout_end_notice.dart';
 import 'package:get_workout/features/workout/domain/workout_repository.dart';
 import 'package:get_workout/features/workout/domain/workout_usecases.dart';
 import 'package:get_workout/features/workout/presentation/active_workout_cubit.dart';
-import 'package:get_workout/features/workout/presentation/workout_editor.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../auth_users.dart';
@@ -232,7 +231,7 @@ void main() {
       await cubit.close();
     });
 
-    test('ends a running rest and the question that waits', () async {
+    test('ends a running rest, not the effort question', () async {
       final cubit = await start([timed(plank)], [plank]);
       cubit
         ..addExercises([sidePlank], 'en')
@@ -241,14 +240,11 @@ void main() {
         ..setDuration(second, '30')
         ..toggleDone(second);
       expect(cubit.state.rest, isNotNull);
-      expect(cubit.state.questionRef, second);
 
       cubit.startStopwatch((exercise: 1, set: 0));
 
       expect(cubit.state.rest, isNull);
-      expect(cubit.state.questionRef, isNull);
       expect(cubit.state.asking, [0]);
-      expect(cubit.state.entryWaitsForRest, isFalse);
       await cubit.close();
     });
   });

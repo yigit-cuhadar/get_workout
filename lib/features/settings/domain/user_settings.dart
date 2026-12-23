@@ -113,9 +113,6 @@ const muscleHintLimit = 3;
 /// A first-use tip, or a paywall moment, the app shows once
 /// (`settings.seenTips`).
 enum Tip {
-  /// After the first set is ticked: effort can be logged.
-  effort,
-
   /// In the add-set sheet: what the set types are.
   setTypes,
 
@@ -489,7 +486,6 @@ class UserSettings extends Equatable {
     this.restTimer = const RestTimerSettings(),
     this.keepScreenOn = true,
     this.platesInWorkout = true,
-    this.platesCollapsed = false,
     this.warmups = const WarmupSettings(),
     this.seenTips = const {},
     this.stepGoal = StepGoal.standard,
@@ -539,12 +535,9 @@ class UserSettings extends Equatable {
   /// Whether the screen stays awake while a workout is in progress.
   final bool keepScreenOn;
 
-  /// Whether the set panel shows the bar's plates under the weight of a
-  /// barbell exercise (the strip, or its free placeholder).
+  /// Whether the options of a barbell exercise's set show the bar's plates
+  /// (locked for a free user).
   final bool platesInWorkout;
-
-  /// Whether that strip is folded to its "Plates" row.
-  final bool platesCollapsed;
 
   /// Which warm-up sets exercises logged with a weight and reps start with
   /// in a workout in progress, and which exercises; see `warmedUp`.
@@ -652,7 +645,6 @@ class UserSettings extends Equatable {
     RestTimerSettings? restTimer,
     bool? keepScreenOn,
     bool? platesInWorkout,
-    bool? platesCollapsed,
     WarmupSettings? warmups,
     Set<Tip>? seenTips,
     int? stepGoal,
@@ -680,7 +672,6 @@ class UserSettings extends Equatable {
     restTimer: restTimer ?? this.restTimer,
     keepScreenOn: keepScreenOn ?? this.keepScreenOn,
     platesInWorkout: platesInWorkout ?? this.platesInWorkout,
-    platesCollapsed: platesCollapsed ?? this.platesCollapsed,
     warmups: warmups ?? this.warmups,
     seenTips: seenTips ?? this.seenTips,
     stepGoal: stepGoal ?? this.stepGoal,
@@ -743,7 +734,6 @@ class UserSettings extends Equatable {
     restTimer,
     keepScreenOn,
     platesInWorkout,
-    platesCollapsed,
     warmups,
     seenTips,
     stepGoal,

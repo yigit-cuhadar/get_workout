@@ -30,10 +30,8 @@ void main() {
         Scaffold(
           body: Center(
             child: Builder(
-              builder: (context) => SetBubble(
-                label: '3',
-                semanticLabel: 'Set 3',
-                onTap: () {},
+              builder: (context) => GestureDetector(
+                child: const SetBubble(label: '3', semanticLabel: 'Set 3'),
                 onLongPress: () => showSetTypeMenu(
                   context: context,
                   types: [

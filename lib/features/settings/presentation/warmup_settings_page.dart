@@ -276,7 +276,6 @@ class _WarmupBubble extends StatelessWidget {
   Widget build(BuildContext context) => SetBubble(
     label: warmupMark,
     semanticLabel: l10n.workoutWarmupBubble,
-    onTap: null,
     warmup: true,
     small: true,
   );

@@ -16,7 +16,7 @@ import '../domain/workout.dart';
 import '../domain/warmups.dart';
 import '../domain/workout_editing.dart' as editing;
 
-/// What the exercise cards and the set bar show of a workout being edited.
+/// What the exercise cards show of a workout being edited.
 abstract interface class EditedWorkout {
   Workout? get workout;
 
@@ -27,15 +27,6 @@ abstract interface class EditedWorkout {
   /// The exercises whose effort is asked, answered or not: those last
   /// finished (see [effortAsked]), until the next ones are.
   List<int> get asking;
-
-  /// Whether the set bar shows the question of [asking] in place of the
-  /// selected set: from the tick that finished them until all are answered,
-  /// a set is picked or ticked, or an edit moves sets.
-  bool get panelAsks;
-
-  /// Whether the tick that made [panelAsks] true started a rest, so the
-  /// question shows the rest under it and stays when the page is left.
-  bool get askingWithRest;
 
   /// The stats of the workout's exercises that have arrived.
   Map<String, ExerciseStats?> get stats;
@@ -57,14 +48,6 @@ extension EditedSelection on EditedWorkout {
   /// The set the effort question of [exercise] is about, null while none is
   /// asked; see [questionSet].
   SetRef? askedSet(int exercise) => questionSet(workout, asking, exercise);
-
-  /// The set the set bar asks the effort of instead of showing the selected
-  /// set: while [panelAsks], the first of [asking] not answered yet.
-  SetRef? get questionRef => panelAsks ? unratedSet(workout, asking) : null;
-
-  /// The set whose effort row shows under the selected set's values; see
-  /// [effortRowSet].
-  SetRef? get effortRowRef => effortRowSet(workout, selection);
 }
 
 /// What only the workout in progress offers beside editing: the rest
@@ -125,8 +108,7 @@ mixin WorkoutEditor<S extends EditedWorkout> on Cubit<S> {
   /// Whether [edit] changes the workout now.
   bool get canEdit;
 
-  /// Emits the state with [picked] as the selection; any pick ends
-  /// [EditedWorkout.panelAsks].
+  /// Emits the state with [picked] as the selection.
   void emitPicked(SetSelection? picked);
 
   /// Notes that warm-ups were added to the workout automatically.

@@ -330,7 +330,7 @@ void main() {
       }) => exercise(id, [
         for (final d in done) lift(60, 5, done: d).copyWith(rir: () => rir),
       ], group: group);
-      ({List<int> asking, bool renewed}) asked(
+      List<int> asked(
         List<WorkoutExercise> before,
         List<WorkoutExercise> after, {
         List<int> asking = const [],
@@ -353,9 +353,8 @@ void main() {
           lifts('row', [false]),
         ];
         final open = asked(group(false, false), group(true, false));
-        expect(open.asking, isEmpty);
-        expect(open.renewed, isFalse);
-        expect(asked(group(true, false), group(true, true)).asking, [0, 2]);
+        expect(open, isEmpty);
+        expect(asked(group(true, false), group(true, true)), [0, 2]);
       });
 
       test('took the last undone set away', () {
@@ -367,8 +366,7 @@ void main() {
             lifts('squat', [true]),
           ],
         );
-        expect(after.asking, [0]);
-        expect(after.renewed, true);
+        expect(after, [0]);
         // Nothing was done, or nothing was to do.
         expect(
           asked(
@@ -380,8 +378,8 @@ void main() {
               exercise('squat', const []),
               lifts('bench', [true]),
             ],
-          ).renewed,
-          isFalse,
+          ),
+          isEmpty,
         );
       });
 
@@ -392,15 +390,13 @@ void main() {
           lifts('bench', [true], rir: benchRir),
         ];
         final open = asked(squat(false), squat(true), asking: const [1]);
-        expect(open.asking, [1]);
-        expect(open.renewed, false);
+        expect(open, [1]);
         final answered = asked(
           squat(false, benchRir: 1),
           squat(true, benchRir: 1),
           asking: const [1],
         );
-        expect(answered.asking, [0]);
-        expect(answered.renewed, true);
+        expect(answered, [0]);
       });
 
       test('and follows its exercise', () {
@@ -415,7 +411,7 @@ void main() {
             list.sublist(1),
             asking: const [1],
             movedTo: (i) => exerciseAfterRemoval(i, 0),
-          ).asking,
+          ),
           [0],
         );
         expect(
@@ -424,7 +420,7 @@ void main() {
             [list[0], list[2]],
             asking: const [1],
             movedTo: (i) => exerciseAfterRemoval(i, 1),
-          ).asking,
+          ),
           isEmpty,
         );
         expect(
@@ -433,17 +429,10 @@ void main() {
             [list[1], list[2], list[0]],
             asking: const [2],
             movedTo: (i) => exerciseAfterMove(list, i, 0, 2),
-          ).asking,
+          ),
           [1],
         );
       });
-    });
-
-    test('the effort row is the selected set when it is done', () {
-      expect(effortRowSet(w, (exercise: 0, set: 1)), (exercise: 0, set: 1));
-      expect(effortRowSet(w, (exercise: 0, set: 2)), isNull);
-      expect(effortRowSet(w, (exercise: 0, set: 0)), isNull);
-      expect(effortRowSet(w, (exercise: 0, set: null)), isNull);
     });
   });
 }

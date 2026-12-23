@@ -156,26 +156,16 @@ class _Position implements Groupable<_Position> {
   _Position withGroup(String? group) => _Position(index, group);
 }
 
-/// Whether [ref] is a done working set of [workout]: one that has an
-/// effort (warm-ups are not rated).
-bool _rated(Workout? workout, SetRef ref) {
-  final set = workout?.exercises
-      .elementAtOrNull(ref.exercise)
-      ?.sets
-      .elementAtOrNull(ref.set);
-  return set != null && set.done && !set.isWarmup;
-}
-
 /// Where an edit put each exercise, null for one it removed.
 typedef MovedTo = int? Function(int exercise);
 
 /// Whose effort is asked once an edit made [after] of [before], where
 /// [asking] was: the exercises it finished, by a tick or by taking away the
-/// last undone set, with renewed true; else those of [asking] that are
+/// last undone set; else those of [asking] that are
 /// left. An exercise is finished once none of its working sets is to do, in
 /// a superset or circuit none of the group's, which is then asked as a
 /// whole. Finishing again what is rated already leaves an open question.
-({List<int> asking, bool renewed}) effortAsked(
+List<int> effortAsked(
   Workout before,
   Workout after,
   List<int> asking, {
@@ -191,7 +181,7 @@ typedef MovedTo = int? Function(int exercise);
   final renewed =
       finished.isNotEmpty &&
       (unratedSet(after, finished) != null || unratedSet(after, left) == null);
-  return (asking: renewed ? finished : left, renewed: renewed);
+  return renewed ? finished : left;
 }
 
 /// The exercises of the group of [exercise] that have working sets, once
@@ -231,13 +221,4 @@ SetRef? _lastRated(Workout? workout, int exercise) {
   }
   final last = sets.lastIndexWhere((set) => !set.isWarmup);
   return last < 0 ? null : (exercise: exercise, set: last);
-}
-
-/// The set whose effort row the set bar shows under its values: the
-/// selected set when it is done and not a warm-up; never an undone set.
-SetRef? effortRowSet(Workout? workout, SetSelection? selection) {
-  final index = selection?.set;
-  if (selection == null || index == null) return null;
-  final ref = (exercise: selection.exercise, set: index);
-  return _rated(workout, ref) ? ref : null;
 }
