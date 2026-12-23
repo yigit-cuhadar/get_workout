@@ -360,6 +360,30 @@ void main() {
     await app.stop(tester);
   });
 
+  for (final (change, edit) in [
+    ('removed', (ActiveWorkoutCubit cubit) => cubit.removeExercise(1)),
+    ('moved', (ActiveWorkoutCubit cubit) => cubit.moveBlock(1, 2)),
+  ]) {
+    testWidgets('Done goes on from the corrected set when the exercise it was '
+        'picked from was $change', (tester) async {
+      final app = await open(
+        tester,
+        [bench, row, plank],
+        picked: (exercise: 1, set: 1),
+      );
+      cubitOf(tester).selectSet((exercise: 0, set: 0));
+      await settle(tester);
+      await tester.tap(openBoxes().first);
+      await tester.pump();
+      edit(cubitOf(tester));
+      await settle(tester);
+      await tester.tap(inBar('Done'));
+      await settle(tester);
+      expect(cubitOf(tester).state.openSet, (exercise: 0, set: 1));
+      await app.stop(tester);
+    });
+  }
+
   testWidgets('Not done takes a logged set back with its values', (
     tester,
   ) async {
@@ -814,6 +838,115 @@ void main() {
       expect(typing(tester), isTrue);
       expectOpenRowInView(tester);
       keyboard(tester, up: false);
+      await app.stop(tester);
+    });
+  });
+
+  group('an exercise finished over the keyboard', () {
+    /// Logs the last set of an exercise from the bar on a small phone, the
+    /// one under it with [doneNext] sets above its open row; the keyboard,
+    /// a high one unless [keyboard] says else, is then still up.
+    Future<TrainingWorld> finish(
+      WidgetTester tester, {
+      int doneNext = 0,
+      double keyboard = 380,
+    }) async {
+      final app = await open(tester, [
+        for (var i = 0; i < 2; i++) exercise('done $i', [lift(60, 10)]),
+        exercise('first', [lift(60, 10), lift(60, 10, done: false)]),
+        exercise('next', [
+          for (var i = 0; i < doneNext; i++) lift(60, 10),
+          lift(60, 10, done: false),
+        ]),
+        for (var i = 0; i < 9; i++) exercise('later $i', [lift(60, 10)]),
+      ]);
+      tester.view.physicalSize = const Size(393 * 3, 667 * 3);
+      await tester.tap(openBoxes().first);
+      tester.view.viewInsets = FakeViewPadding(bottom: keyboard * 3);
+      await settle(tester);
+      await tester.tap(inBar('Log'));
+      await tester.pump();
+      await tester.pump();
+      expect(cubitOf(tester).state.openSet, (exercise: 3, set: doneNext));
+      return app;
+    }
+
+    /// Lowers the keyboard as a phone does, step by step.
+    Future<void> lower(WidgetTester tester) async {
+      final from = tester.view.viewInsets.bottom;
+      for (final part in [0.6, 0.3, 0]) {
+        tester.view.viewInsets = FakeViewPadding(bottom: from * part);
+        await tester.pump();
+        await tester.pump();
+      }
+      await settle(tester);
+    }
+
+    Rect page(WidgetTester tester) =>
+        tester.getRect(find.byType(CustomScrollView).last);
+
+    void expectOnTop(WidgetTester tester) {
+      expect(
+        tester.getTopLeft(find.text('first')).dy - page(tester).top,
+        inInclusiveRange(0, 40),
+      );
+      expect(
+        tester.getRect(find.text('Moderate')).bottom,
+        lessThan(page(tester).bottom),
+      );
+    }
+
+    testWidgets('comes to the top with the next one once it closes', (
+      tester,
+    ) async {
+      final app = await finish(tester);
+      final row = find.byType(SetRow).at(openRow(tester));
+      expect(
+        page(tester).contains(tester.getRect(row).bottomCenter),
+        isFalse,
+        reason: 'the two do not fit over the keyboard',
+      );
+      await lower(tester);
+      expectOnTop(tester);
+      expect(tester.getRect(row).bottom, lessThan(page(tester).bottom));
+      await app.stop(tester);
+    });
+
+    for (final keyboard in [380.0, 0.0]) {
+      testWidgets('goes to the top when only the start of the next one fits '
+          'under it, keyboard $keyboard', (tester) async {
+        final app = await finish(tester, doneNext: 9, keyboard: keyboard);
+        await lower(tester);
+        expectOnTop(tester);
+        expect(
+          tester.getTopLeft(find.text('next')).dy,
+          lessThan(page(tester).bottom),
+        );
+        await app.stop(tester);
+      });
+    }
+
+    testWidgets('stays where the user scrolled to', (tester) async {
+      final app = await finish(tester);
+      await tester.drag(
+        find.byType(CustomScrollView).last,
+        const Offset(0, -300),
+      );
+      await tester.pump();
+      double place() => tester
+          .state<ScrollableState>(
+            find
+                .descendant(
+                  of: find.byType(CustomScrollView).last,
+                  matching: find.byType(Scrollable),
+                )
+                .first,
+          )
+          .position
+          .pixels;
+      final before = place();
+      await lower(tester);
+      expect(place(), before);
       await app.stop(tester);
     });
   });

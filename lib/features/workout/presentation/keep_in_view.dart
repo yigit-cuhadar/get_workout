@@ -25,9 +25,9 @@ class WorkoutPlaces {
 /// one opens, and when the keyboard or a bar takes room from the list,
 /// unless the user had scrolled away from it. An exercise just finished
 /// comes to the top with its effort question, the next one under it. Where
-/// the two do not fit together the finished one stays where it is, in view,
-/// until its question is answered, another row opens or [KeepInViewState
-/// .showOpenRow] is called.
+/// the two do not fit together the finished one stays in view, at the top
+/// when the next one is right under it, else where it is, until its question
+/// is answered, another row opens or [KeepInViewState.showOpenRow] is called.
 class KeepInView extends StatefulWidget {
   const KeepInView({
     super.key,
@@ -52,6 +52,9 @@ class KeepInViewState extends State<KeepInView> {
   /// Whether the finished card is kept in view, not the open row.
   bool _held = false;
 
+  /// Whether the user scrolled since the last exercise was finished.
+  bool _scrolled = false;
+
   /// The list's height as last laid out.
   double? _height;
 
@@ -75,14 +78,17 @@ class KeepInViewState extends State<KeepInView> {
         _askedBlock(now) != _askedBlock(before);
     final opened = _openBlock(now) != _openBlock(before);
     if (asked) {
-      _held = false;
-      final card = _card(_askedBlock(now));
+      _held = _scrolled = false;
+      final block = _askedBlock(now)!;
+      final card = _card(block);
       _revealAfterLayout(
         asked: true,
         opened: opened,
         // Still laid out as before the last set was logged.
         place: card == null
             ? null
+            : _openBlock(now) == block + 1
+            ? 0
             : _atTop(card) - (_positionOf(card)?.pixels ?? 0),
       );
     } else if (opened || now.openSet != before.openSet) {
@@ -224,7 +230,15 @@ class KeepInViewState extends State<KeepInView> {
     final typed = open != null && widget.typing.typed?.set == open;
     if (typed) _held = false;
     final wanted = _wanted;
-    if (before == null || height >= before || wanted == null) return false;
+    if (before == null || height == before || wanted == null) return false;
+    if (height > before) {
+      // The keyboard the last set was logged over closes.
+      if (_held && !_scrolled) {
+        _held = !_fitTogether;
+        _reveal(asked: !_held, opened: !_held);
+      }
+      return false;
+    }
     final wasInView =
         _atTop(wanted) >= metrics.pixels - 0.5 &&
         _atBottom(wanted) - (before - height) <= metrics.pixels + 0.5;
@@ -232,10 +246,21 @@ class KeepInViewState extends State<KeepInView> {
     return false;
   }
 
+  bool _scrolling(UserScrollNotification notification) {
+    if (notification.depth == 0 &&
+        notification.direction != ScrollDirection.idle) {
+      _scrolled = true;
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) =>
       NotificationListener<ScrollMetricsNotification>(
         onNotification: _measured,
-        child: widget.child,
+        child: NotificationListener<UserScrollNotification>(
+          onNotification: _scrolling,
+          child: widget.child,
+        ),
       );
 }

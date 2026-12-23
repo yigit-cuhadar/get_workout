@@ -25,8 +25,9 @@ done.
 - The options from the number, on an open, a closed and a done row: plates,
   effort (done), kind, note, remove. The note field stays above the keyboard;
   closing the sheet does not bring the number pad back.
-- After an exercise's last set its card closes at the top with the effort
-  question and the next opens under it; the answer moves nothing.
+- After an exercise's last set, logged by its check or over the keyboard, its
+  card closes at the top with the effort question and the next opens under it;
+  the answer moves nothing.
 - The last set of an exercise far from the next one to do: its card stays in
   view with the question. An answer, or a tap on the bar, goes to the open row.
 - A scroll away from the open row stays when the rest bar goes. Minimize and
