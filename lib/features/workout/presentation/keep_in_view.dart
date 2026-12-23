@@ -24,7 +24,10 @@ class WorkoutPlaces {
 /// Keeps the open row of [child], the list of cards, in view: when another
 /// one opens, and when the keyboard or a bar takes room from the list,
 /// unless the user had scrolled away from it. An exercise just finished
-/// comes to the top with its effort question, the next one under it.
+/// comes to the top with its effort question, the next one under it. Where
+/// the two do not fit together the finished one stays where it is, in view,
+/// until its question is answered, another row opens or [KeepInViewState
+/// .showOpenRow] is called.
 class KeepInView extends StatefulWidget {
   const KeepInView({
     super.key,
@@ -40,11 +43,14 @@ class KeepInView extends StatefulWidget {
   final Widget child;
 
   @override
-  State<KeepInView> createState() => _KeepInViewState();
+  State<KeepInView> createState() => KeepInViewState();
 }
 
-class _KeepInViewState extends State<KeepInView> {
+class KeepInViewState extends State<KeepInView> {
   static const double _margin = 8;
+
+  /// Whether the finished card is kept in view, not the open row.
+  bool _held = false;
 
   /// The list's height as last laid out.
   double? _height;
@@ -60,17 +66,38 @@ class _KeepInViewState extends State<KeepInView> {
   }
 
   @override
-  void didUpdateWidget(KeepInView old) {
-    super.didUpdateWidget(old);
-    final (before, now) = (old.state, widget.state);
+  void didUpdateWidget(KeepInView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final (before, now) = (oldWidget.state, widget.state);
     final asked =
         now.workout!.doneSetCount > before.workout!.doneSetCount &&
         _askedBlock(now) != null &&
         _askedBlock(now) != _askedBlock(before);
     final opened = _openBlock(now) != _openBlock(before);
-    if (asked || opened || now.openSet != before.openSet) {
-      _revealAfterLayout(asked: asked, opened: opened);
+    if (asked) {
+      _held = false;
+      final card = _card(_askedBlock(now));
+      _revealAfterLayout(
+        asked: true,
+        opened: opened,
+        // Still laid out as before the last set was logged.
+        place: card == null
+            ? null
+            : _atTop(card) - (_positionOf(card)?.pixels ?? 0),
+      );
+    } else if (opened || now.openSet != before.openSet) {
+      _held = false;
+      _revealAfterLayout(asked: false, opened: opened);
+    } else if (unratedSet(now.workout, now.asking) == null) {
+      showOpenRow();
     }
+  }
+
+  /// Leaves the finished card kept in view for the open row.
+  void showOpenRow() {
+    if (!_held) return;
+    _held = false;
+    _revealAfterLayout(asked: false, opened: true);
   }
 
   static int? _openBlock(ActiveWorkoutState state) =>
@@ -87,10 +114,33 @@ class _KeepInViewState extends State<KeepInView> {
       : groupBlocks(state.workout!.exercises)
             .indexWhere((b) => exercise >= b.$1 && exercise < b.$2);
 
-  void _revealAfterLayout({required bool asked, required bool opened}) =>
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _reveal(asked: asked, opened: opened);
-      });
+  void _revealAfterLayout({
+    required bool asked,
+    required bool opened,
+    double? place,
+  }) => WidgetsBinding.instance
+    ..addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (place != null && !_fitTogether) {
+        _held = true;
+        _reveal(place: place);
+      } else {
+        _reveal(asked: asked, opened: opened);
+      }
+    })
+    ..scheduleFrame();
+
+  /// Whether the open row and the card with the question can be seen at
+  /// once; so too when either is missing.
+  bool get _fitTogether {
+    final open = widget.state.openSet;
+    final row = open == null ? null : _box(widget.places.row(open));
+    final card = _card(_askedBlock(widget.state));
+    return row == null ||
+        card == null ||
+        math.max(_atBottom(row) + _margin, _atBottom(card)) <=
+            math.min(_atTop(row) - _margin, _atTop(card));
+  }
 
   RenderBox? _box(GlobalKey? key) {
     final box = key?.currentContext?.findRenderObject();
@@ -100,9 +150,10 @@ class _KeepInViewState extends State<KeepInView> {
   RenderBox? _card(int? block) =>
       block == null ? null : _box(widget.places.card(block));
 
-  /// The open row; once every set is done, the card with the question.
+  /// The open row; once every set is done, and while it is kept in view,
+  /// the card with the question.
   RenderBox? get _wanted {
-    final open = widget.state.openSet;
+    final open = _held ? null : widget.state.openSet;
     return open != null
         ? _box(widget.places.row(open))
         : _card(_askedBlock(widget.state));
@@ -114,7 +165,9 @@ class _KeepInViewState extends State<KeepInView> {
   static double _atBottom(RenderBox box) =>
       RenderAbstractViewport.of(box).getOffsetToReveal(box, 1).offset;
 
-  void _reveal({bool asked = false, bool opened = false}) {
+  /// With [place] the wanted card stays that far down the page, as far as
+  /// it is in view there.
+  void _reveal({bool asked = false, bool opened = false, double? place}) {
     final askedCard = asked ? _card(_askedBlock(widget.state)) : null;
     final openCard = opened ? _card(_openBlock(widget.state)) : null;
     final wanted = _wanted;
@@ -123,7 +176,9 @@ class _KeepInViewState extends State<KeepInView> {
     final position = _positionOf(any);
     if (position == null) return;
     var offset = position.pixels;
-    if (askedCard != null) {
+    if (place != null && wanted != null) {
+      offset = _atTop(wanted) - place;
+    } else if (askedCard != null) {
       offset = _atTop(askedCard);
     } else if (openCard != null) {
       offset = math.min(offset, _atTop(openCard));
@@ -133,7 +188,7 @@ class _KeepInViewState extends State<KeepInView> {
       final most = _atTop(wanted) - _margin;
       if (least <= most) {
         offset = offset.clamp(least, most);
-      } else if (widget.state.openSet == null) {
+      } else if (_held || widget.state.openSet == null) {
         // The question is at the card's end.
         offset = least;
       } else if (widget.typing.typed == null) {
@@ -165,10 +220,11 @@ class _KeepInViewState extends State<KeepInView> {
     final height = metrics.viewportDimension;
     final before = _height;
     _height = height;
-    final wanted = _wanted;
-    if (before == null || height >= before || wanted == null) return false;
     final open = widget.state.openSet;
     final typed = open != null && widget.typing.typed?.set == open;
+    if (typed) _held = false;
+    final wanted = _wanted;
+    if (before == null || height >= before || wanted == null) return false;
     final wasInView =
         _atTop(wanted) >= metrics.pixels - 0.5 &&
         _atBottom(wanted) - (before - height) <= metrics.pixels + 0.5;

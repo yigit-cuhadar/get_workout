@@ -24,6 +24,8 @@ class TapPause extends StatefulWidget {
 class TapPauseState extends State<TapPause> {
   Timer? _timer;
 
+  bool get paused => _timer != null;
+
   void start() {
     _timer?.cancel();
     _timer = Timer(TapPause.length, () => _timer = null);
@@ -40,7 +42,7 @@ class TapPauseState extends State<TapPause> {
     excludeFromSemantics: true,
     gestures: {
       _TapSwallower: GestureRecognizerFactoryWithHandlers<_TapSwallower>(
-        () => _TapSwallower(active: () => _timer != null),
+        () => _TapSwallower(active: () => paused),
         (_) {},
       ),
     },

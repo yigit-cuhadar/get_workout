@@ -471,6 +471,9 @@ class _Card extends StatelessWidget {
               index: suggested,
               running: cubit,
               unit: unit,
+              letter: end - start == 1
+                  ? null
+                  : groupItemLabel(state.workout!.exercises, suggested),
             ),
           ),
         SetRows(

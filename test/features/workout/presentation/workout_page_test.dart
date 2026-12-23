@@ -293,6 +293,29 @@ void main() {
       verify(() => cubit.hideProgression(0)).called(1);
     });
 
+    for (final (kind, text) in [
+      (ProgressionCardKind.suggest, 'A2 · Today: 102.5 kg × 5–8'),
+      (ProgressionCardKind.autofilled, 'A2 · Targets raised from last time'),
+      (ProgressionCardKind.locked, "A2 · Today's target is ready"),
+    ]) {
+      testWidgets('in a superset says whose it is: ${kind.name}', (
+        tester,
+      ) async {
+        await pump(
+          tester,
+          active(
+            [
+              squat.copyWith(group: () => 'A'),
+              exercise('Bench', [lift(80, 8, done: false)], group: 'A'),
+            ],
+            picked: (exercise: 1, set: 0),
+          ),
+          progression: card(kind),
+        );
+        expect(find.text(text), findsOneWidget);
+      });
+    }
+
     testWidgets('the step chip opens the sheet and saves a pick', (
       tester,
     ) async {

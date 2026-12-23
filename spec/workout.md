@@ -94,7 +94,9 @@ as it was.
   being timed.
 - The open row stays in view as another opens and as the keyboard or a bar
   takes room, unless the user scrolled away (`KeepInView`); every card is laid
-  out, so any can be scrolled to.
+  out, so any can be scrolled to. An exercise just finished whose effort
+  question does not fit on the screen with the open row stays in view instead,
+  until it is answered, another row opens or the bottom is touched.
 - The set's options stay with their set when a change of kind moves it, and
   close when the set or the workout goes.
 

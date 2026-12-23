@@ -237,6 +237,7 @@ class _ActiveWorkout extends StatefulWidget {
 class _ActiveWorkoutState extends State<_ActiveWorkout> {
   final _typing = SetTyping();
   final _places = WorkoutPlaces();
+  final _view = GlobalKey<KeepInViewState>();
 
   /// The set to do that was open before a done one was picked to correct.
   SetRef? _left;
@@ -305,6 +306,7 @@ class _ActiveWorkoutState extends State<_ActiveWorkout> {
                   Progress.indeterminate(label: l10n.workoutSaving),
                 Expanded(
                   child: KeepInView(
+                    key: _view,
                     state: state,
                     typing: _typing,
                     places: _places,
@@ -392,6 +394,7 @@ class _ActiveWorkoutState extends State<_ActiveWorkout> {
                   cubit: cubit,
                   typing: _typing,
                   left: _left,
+                  onTouched: () => _view.currentState?.showOpenRow(),
                   onFinish: () => finishWorkout(context, state),
                 ),
               ],

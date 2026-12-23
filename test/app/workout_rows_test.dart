@@ -716,4 +716,118 @@ void main() {
       await app.stop(tester);
     });
   });
+
+  group('an exercise finished far from the next one to do', () {
+    final far = [
+      for (var i = 0; i < 9; i++)
+        exercise('done $i', [lift(60, 10), lift(60, 10)]),
+    ];
+
+    /// Logs the last set of the last exercise, the second one being to do;
+    /// its card then stays, the question over the rest bar.
+    Future<TrainingWorld> finishLast(
+      WidgetTester tester, {
+      bool fromBar = false,
+    }) async {
+      final app = await open(
+        tester,
+        [
+          far.first,
+          exercise('to do', [
+            for (var i = 0; i < 5; i++) lift(60, 10, done: false),
+          ]),
+          ...far.skip(1),
+          exercise('last', [lift(60, 10), lift(60, 10, done: false)]),
+        ],
+        picked: (exercise: 10, set: 1),
+      );
+      final before = tester.getTopLeft(find.text('last')).dy;
+      if (fromBar) {
+        await tester.tap(openBoxes().first);
+        await tester.pump();
+        final log = tester.getCenter(inBar('Log'));
+        await tester.tapAt(log);
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.tapAt(log);
+      } else {
+        await tester.tap(logCheck());
+      }
+      await settle(tester);
+      expect(cubitOf(tester).state.openSet, (exercise: 1, set: 0));
+      final bar = tester.getRect(find.byType(RestBar));
+      expect(
+        before - tester.getTopLeft(find.text('last')).dy,
+        inInclusiveRange(0, bar.height),
+        reason: 'only as far up as the bar needs',
+      );
+      expect(tester.getRect(find.text('Moderate')).bottom, lessThan(bar.top));
+      return app;
+    }
+
+    void expectOpenRowInView(WidgetTester tester) {
+      final opened = tester.getRect(find.byType(SetRow).at(openRow(tester)));
+      final page = tester.getRect(find.byType(CustomScrollView).last);
+      expect(opened.top, greaterThanOrEqualTo(page.top));
+      expect(opened.bottom, lessThanOrEqualTo(page.bottom));
+    }
+
+    testWidgets('stays in view until its effort is answered', (tester) async {
+      final app = await finishLast(tester);
+      await tester.tap(find.text('Moderate'));
+      await settle(tester);
+      expect(setAt(tester, 10, 1).rir, isNotNull);
+      expectOpenRowInView(tester);
+      await app.stop(tester);
+    });
+
+    testWidgets('stays in view until the bar is touched', (tester) async {
+      // Logged from the bar, whose second tap must not count.
+      final app = await finishLast(tester, fromBar: true);
+      await tester.tap(find.text('+15 s'));
+      await settle(tester);
+      expectOpenRowInView(tester);
+      await app.stop(tester);
+    });
+
+    testWidgets('stays in view until a row is opened', (tester) async {
+      final app = await finishLast(tester);
+      await tester.tap(find.text('last'));
+      await settle(tester);
+      expect(cubitOf(tester).state.openSet?.exercise, 10);
+      expectOpenRowInView(tester);
+      // The rest leads to the other card's set, so by its name.
+      expect(find.text('Next: to do'), findsOneWidget);
+      await app.stop(tester);
+    });
+
+    testWidgets('gives way to the open row typed in', (tester) async {
+      final app = await finishLast(tester);
+      await tester.drag(
+        find.byType(CustomScrollView).last,
+        const Offset(0, 2000),
+      );
+      await settle(tester);
+      await tester.tap(openBoxes().first);
+      await tester.pump();
+      keyboard(tester, up: true);
+      await settle(tester);
+      expect(typing(tester), isTrue);
+      expectOpenRowInView(tester);
+      keyboard(tester, up: false);
+      await app.stop(tester);
+    });
+  });
+
+  testWidgets('the rest bar names the exercise once another card is open', (
+    tester,
+  ) async {
+    final app = await open(tester, [bench, row]);
+    await tester.tap(logCheck());
+    await settle(tester);
+    expect(find.text('Next: set 3'), findsOneWidget);
+    await tester.tap(find.text('row'));
+    await settle(tester);
+    expect(find.text('Next: bench'), findsOneWidget);
+    await app.stop(tester);
+  });
 }

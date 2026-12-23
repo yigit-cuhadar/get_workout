@@ -299,12 +299,14 @@ extension WorkoutText on AppLocalizations {
 
   /// What the rest bar says of [next], the set after the rest that followed
   /// [after]: `Next: set 4`, in a superset or circuit going on `Next: round
-  /// 2`, of another exercise its name; and under it its [values], entered or
+  /// 2`, of another exercise, or when the card of [open] is another one, its
+  /// name; and under it its [values], entered or
   /// else suggested, `85 kg × 7`, led by its place in a group.
   ({String title, String values}) restBarText(
     Workout workout,
     SetRef? next,
     SetRef? after,
+    int? open,
     SetValues Function(SetRef ref) values,
     WeightUnit unit,
   ) {
@@ -318,8 +320,9 @@ extension WorkoutText on AppLocalizations {
         .where((s) => !s.isWarmup)
         .length;
     final grouped = end - start > 1;
-    final goesOn =
-        after != null && after.exercise >= start && after.exercise < end;
+    bool here(int? exercise) =>
+        exercise != null && exercise >= start && exercise < end;
+    final goesOn = here(after?.exercise) && here(open);
     final what = set.isWarmup || !goesOn
         ? exercise.name
         : grouped

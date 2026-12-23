@@ -686,25 +686,46 @@ void main() {
       ]);
       ({String title, String values}) next(
         SetRef? next,
-        SetRef? after, [
+        SetRef? after, {
         SetValues values = none,
-      ]) => l10n.restBarText(session, next, after, (_) => values, kg);
+        int? open,
+      }) => l10n.restBarText(
+        session,
+        next,
+        after,
+        open ?? next?.exercise,
+        (_) => values,
+        kg,
+      );
       expect(next((exercise: 0, set: 2), (exercise: 0, set: 1)), (
         title: 'Next: set 2',
         values: '82.5 kg × 7',
       ));
       expect(
-        next((exercise: 1, set: 1), (exercise: 2, set: 0), (
-          weightKg: 14,
-          reps: 11,
-          durationS: null,
-        )),
+        next(
+          (exercise: 1, set: 1),
+          (exercise: 2, set: 0),
+          values: (weightKg: 14, reps: 11, durationS: null),
+        ),
         (title: 'Next: round 2', values: 'A1 · 14 kg × 11'),
       );
       expect(next((exercise: 1, set: 0), (exercise: 0, set: 2)), (
         title: 'Next: Curl',
         values: 'A1 · 14 kg × 11',
       ));
+      // With another card open the set alone would be read as that one's.
+      expect(
+        next((exercise: 0, set: 2), (exercise: 0, set: 1), open: 1).title,
+        'Next: Bench',
+      );
+      expect(
+        next((exercise: 1, set: 1), (exercise: 2, set: 0), open: 0).title,
+        'Next: Curl',
+      );
+      expect(
+        next((exercise: 1, set: 1), (exercise: 2, set: 0), open: 2).title,
+        'Next: round 2',
+      );
       // After a restart the set the rest followed may be unknown.
       expect(next((exercise: 0, set: 1), null).title, 'Next: Bench');
       expect(next((exercise: 2, set: 1), (exercise: 1, set: 1)), (

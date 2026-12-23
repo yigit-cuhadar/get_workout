@@ -27,8 +27,11 @@ done.
   closing the sheet does not bring the number pad back.
 - After an exercise's last set its card closes at the top with the effort
   question and the next opens under it; the answer moves nothing.
-- A scroll away from the open row stays when the rest bar goes; minimize and
-  reopen keeps the place.
+- The last set of an exercise far from the next one to do: its card stays in
+  view with the question. An answer, or a tap on the bar, goes to the open row.
+- A scroll away from the open row stays when the rest bar goes. Minimize and
+  reopen: the same card and set are open and in view, not the same scroll
+  position.
 - Holding an exercise's header reorders the cards, the open one included.
 
 **Other sets**

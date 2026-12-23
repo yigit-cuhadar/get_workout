@@ -19,6 +19,7 @@ import 'stopwatch_cubit.dart';
 import 'widgets/step_bar.dart';
 import 'widgets/tap_pause.dart';
 import 'widgets/workout_bottom_bar.dart';
+import 'workout_editor.dart';
 import 'workout_text.dart';
 
 /// The bottom of the workout page: over the keyboard the steps of the value
@@ -32,6 +33,7 @@ class WorkoutBottom extends StatelessWidget {
     required this.cubit,
     required this.typing,
     required this.left,
+    required this.onTouched,
     required this.onFinish,
   });
 
@@ -41,6 +43,9 @@ class WorkoutBottom extends StatelessWidget {
 
   /// The set to do that was left to correct a done one, null for none.
   final SetRef? left;
+
+  /// A touch anywhere on it, but for the second one of a double tap on Log.
+  final VoidCallback onTouched;
   final VoidCallback onFinish;
 
   @override
@@ -48,27 +53,32 @@ class WorkoutBottom extends StatelessWidget {
     final unit = context.select(
       (SettingsCubit cubit) => cubit.state.settings.weightUnit,
     );
-    return ListenableBuilder(
-      listenable: typing,
-      builder: (context, _) => BlocBuilder<RestTimerCubit, RestTimerState>(
-        buildWhen: (previous, current) =>
-            previous.phase != current.phase ||
-            previous.remainingS != current.remainingS ||
-            previous.totalS != current.totalS,
-        builder: (context, rest) {
-          final typed = typing.typed;
-          final set = typed == null
-              ? null
-              : state.workout!.exercises
-                    .elementAtOrNull(typed.set.exercise)
-                    ?.sets
-                    .elementAtOrNull(typed.set.set);
-          return typed != null &&
-                  set != null &&
-                  (typed.drop ?? -1) < set.drops.length
-              ? _steps(context, typed, set, unit, rest)
-              : _bar(context, unit, rest);
-        },
+    return Listener(
+      onPointerDown: (_) {
+        if (!TapPause.of(context).paused) onTouched();
+      },
+      child: ListenableBuilder(
+        listenable: typing,
+        builder: (context, _) => BlocBuilder<RestTimerCubit, RestTimerState>(
+          buildWhen: (previous, current) =>
+              previous.phase != current.phase ||
+              previous.remainingS != current.remainingS ||
+              previous.totalS != current.totalS,
+          builder: (context, rest) {
+            final typed = typing.typed;
+            final set = typed == null
+                ? null
+                : state.workout!.exercises
+                      .elementAtOrNull(typed.set.exercise)
+                      ?.sets
+                      .elementAtOrNull(typed.set.set);
+            return typed != null &&
+                    set != null &&
+                    (typed.drop ?? -1) < set.drops.length
+                ? _steps(context, typed, set, unit, rest)
+                : _bar(context, unit, rest);
+          },
+        ),
       ),
     );
   }
@@ -93,6 +103,7 @@ class WorkoutBottom extends StatelessWidget {
         workout,
         nextSet(workout, after),
         after,
+        state.selection?.exercise,
         state.suggestion,
         unit,
       );
