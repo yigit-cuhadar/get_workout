@@ -32,6 +32,7 @@ ask; never twice in one app version.
 - An ask is recorded when decided, so closing the app on it counts, and one
   covered before it shows is spent unseen. The history is in shared
   preferences: a reinstall restarts it.
-- The app's own question comes first: yes opens the platform's prompt, which
-  decides whether to show (iOS at most 3 a year, never in TestFlight); no
-  offers the feedback form.
+- The app's own question comes first, kept by the owner (2026-12-22) though
+  Google Play's in-app review rules forbid an opinion question before the
+  prompt: yes opens the platform's prompt, which decides whether to show (iOS
+  at most 3 a year, never in TestFlight); no offers the feedback form.
