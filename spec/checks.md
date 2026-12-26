@@ -63,3 +63,20 @@ done.
   English shows the day's name alone.
 - VoiceOver on a row: which set, done or not, "suggested" for a faded value,
   which drop; Log and the boxes work.
+
+## Account deletion and the hard paywall, before the next version
+
+With the forge release that has MobileAppForge #268 pinned (`SPEC.md` › Open).
+
+- iOS: a member with many workouts deletes the account and goes on as a guest
+  without a restart, five times, no "The client has already been terminated"
+  in the native log; once with an Apple-linked account and the app open for
+  more than 5 minutes; once with a workout and its Live Activity running.
+- After each no `clear_offline_copy` file is left and the log has no "left
+  after deletion". With that file made by hand, the next start clears the
+  offline copy, online and offline.
+- Offline right after a deletion: what is entered is still there after a kill
+  and an offline start.
+- The hard offering open: a tap on a reminder, an announcement and the lock
+  screen each waits, and opens its page once Premium is bought.
+- The Android emulator: the first three again.

@@ -217,6 +217,16 @@ Everything still open, each item once; an item goes when done.
   held in view (`keep_in_view.dart`, `didUpdateWidget`).
 - **Unused texts**: 54 strings of `lib/l10n/app_en.arb` that no code reads;
   remove them from every language in one PR, with a CI check against new ones.
+- **Clean-up** from the audit of 2026-12-22, a PR each, none started: helpers
+  only tests or nothing call (`decimalInput`, `bodyWeightRange`, `issueText`,
+  `catalogueTags`, `stepWeight`, `stepReps`, `stepDuration`); one stream-error
+  and late-refusal helper in `forge_firebase` for ten hand-written ones;
+  `_musclesOf`, twice in the volume cubits, then what `CalendarCubit` and
+  `TodayWeekCubit` follow alike; the server sync and the idle end out of
+  `active_workout_cubit.dart`; `lib/app/router.dart` split into names, tap
+  destinations and routes; `_pushPaywall` and `_pushedIn` of `premium.dart`
+  into a forge package; one JSON file store for four, the workout's file last
+  or never, as it holds unsynced workouts.
 - **`ForgeChip` at large text**: its height is fixed, so its text is cut in
   the calendar, the program pages, the area picker and the exercise library;
   it has to grow in `forge_ui`.
@@ -303,7 +313,8 @@ Everything still open, each item once; an item goes when done.
 - **Effort in Recovery**, an open question: does an exercise's one effort
   answer count for its unrated sets too
   (`lib/features/recovery/domain/recovery.dart`, `effortOf`)? Today it counts
-  for its last working set only.
+  for its last working set only. Recommended: for all of them, since the app
+  now asks once per exercise. Asked before the next version, which ships that.
 - **Caption of the store shot `logger`**: it promises plates, which the
   workout page now keeps in a set's options; asked when the shot is remade.
 - **Growth choices, put to the owner and unanswered**; January is the
