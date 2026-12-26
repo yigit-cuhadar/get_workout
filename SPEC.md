@@ -88,7 +88,9 @@ App-wide decisions only.
   - Paid traffic: installs attributed to Apple Search Ads campaigns get the
     hard (not dismissible) onboarding paywall, same plans and trial; anyone
     else or anything uncertain gets the soft one. Apple Search Ads only: no
-    ATT prompt, no MMP, no Play Install Referrer.
+    ATT prompt, no MMP, no Play Install Referrer. The January 2027 test
+    (Open › An agent can do now) keeps the soft one, as the app has no
+    ratings yet (the owner).
   - A hard paywall locks the app: past onboarding, a user whose current
     offering is hard and who has no Premium (trial counts) gets the
     full-screen hard paywall on every open (cold or from background) until
@@ -288,6 +290,13 @@ Everything still open, each item once; an item goes when done.
   column names come from Apple's documentation, not a real file: where it
   stops naming a header, fix the tool. No baseline: App Analytics and Trends
   show nothing for the last 90 days, and the app has no ratings.
+- **Apple Ads test**: two Canada campaigns, 2-15 January 2027, exact match,
+  49 USD at most: plan terms on the page Strength program, log terms on Gym
+  log (ids, bids and how to stop them: the forge's `LOCAL.md`). Read taps,
+  installs and spend from Apple's API, trials from RevenueCat's
+  `ad_campaign_id`, per campaign: some 20 taps each show only a large
+  difference. One that has spent 12 USD without an install: propose to the
+  owner to pause it. Raising a bid is the owner's call.
 
 ### Waits on the owner
 
@@ -301,10 +310,9 @@ Everything still open, each item once; an item goes when done.
   category's peak, so earlier is worth more: one January in-app event
   (reverses Decisions › In-app events); a web exercise library with
   universal links (reverses Decisions › App Store marketing URL); lower
-  prices in low-income storefronts while there are no subscribers; an Apple
-  Ads diagnostic of 300-500 USD in mid-January on exact-match terms and the
-  custom pages (no Apple Ads account exists; needs RevenueCat's set-up,
-  below); faceless short videos from the mistake animations (the owner opens
+  prices in low-income storefronts while there are no subscribers; after the
+  Apple Ads test, a bigger one of 300-500 USD with the hard paywall (needs
+  RevenueCat's set-up, below); faceless short videos from the mistake animations (the owner opens
   the accounts and posts).
 - **Age rating**: App Store Connect shows a banner "Review New Questions on
   Age Ratings" (location sharing, dating). The API shows every answer given;
