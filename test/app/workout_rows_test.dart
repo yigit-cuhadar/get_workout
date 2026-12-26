@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart' hide testWidgets;
+import 'package:flutter_test/flutter_test.dart' as flutter_test;
 import 'package:get_workout/app/router.dart';
 import 'package:get_workout/core/widgets/plate_calculator.dart';
 import 'package:get_workout/features/exercises/domain/vocabulary.dart';
@@ -22,6 +24,14 @@ import 'package:material_ui/material_ui.dart';
 import '../features/programs/fixtures.dart';
 import '../features/workout/fixtures.dart' show exercise, lift;
 import 'training_world.dart';
+
+/// The header reads `package:clock`: from the real time its elapsed time
+/// grows with the date, until it no longer fits.
+void testWidgets(String description, WidgetTesterCallback body) =>
+    flutter_test.testWidgets(
+      description,
+      (tester) => withClock(Clock.fixed(flowStart), () => body(tester)),
+    );
 
 /// The workout page with the app's own cubits behind it: rows, boxes, the
 /// keyboard and the bar at the bottom together.
